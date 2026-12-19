@@ -103,22 +103,17 @@ devi_stories = "".join(
     f'<b>{e(name.replace(" माँ", ""))}</b><small>{cnt[t]}</small></a>' for t, slug, name in DEVI if cnt.get(t))
 sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
 # मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
+sys.path.insert(0, str(ROOT / "tools"))
+import sahitya
 HOME_SAH = ""
-for sd in sorted(p for p in (ROOT / "data/sahitya").iterdir() if p.is_dir()):
-    sj = json.load(open(sd / "sant.json", encoding="utf-8")) if (sd / "sant.json").exists() else {}
-    bks = [bd for bd in sorted(p for p in sd.iterdir() if p.is_dir()) if (bd / f"{bd.name}.json").exists()]
-    order = sj.get("क्रम", [])
-    bks.sort(key=lambda bd: order.index(bd.name) if bd.name in order else 999)
-    meta = [(bd.name, json.load(open(bd / f"{bd.name}.json", encoding="utf-8"))) for bd in bks]
-    sname = sj.get("नाम") or (meta[0][1].get("विषय_संत", [sd.name])[0] if meta else sd.name)
-    simg = img(f"sant/{sd.name}")
-    HOME_SAH += (f'<a class="card srow" href="/sahitya/{sd.name}/">' + (f'<img class="sp" src="{simg}" alt="">' if simg else f'<span class="sp pf">{e(sname.replace("महात्मा ", "")[0])}</span>') +
-                 f'<span class="ax"><b>{e(sname)}</b><small>{e(" · ".join(m["शीर्षक"] for _, m in meta))}</small></span><i class="cv">›</i></a>')
-    for bid, m in meta:
-        bimg = img(f"granth/{bid}")
-        cnt_ = sum(1 for k in m["खंड"] for x in json.dumps(k, ensure_ascii=False).split('"मूल_पाठ"')[1:])
-        HOME_SAH += (f'<a class="card srow" href="/sahitya/{sd.name}/{bid}/">' + (f'<img class="cov xs" src="{bimg}" alt="">' if bimg else '<span class="cov xs cf"></span>') +
-                     f'<span class="ax"><b>{e(m["शीर्षक"])}</b><small>{e(m.get("उपशीर्षक", ""))} · {cnt_} छंद</small></span><i class="cv">›</i></a>')
+for st_ in sahitya.load(ROOT):
+    simg = img(f"sant/{st_.id}")
+    HOME_SAH += (f'<a class="card srow" href="/sahitya/{st_.id}/">' + (f'<img class="sp" src="{simg}" alt="">' if simg else f'<span class="sp pf">{e(st_.name.replace("महात्मा ", "")[0])}</span>') +
+                 f'<span class="ax"><b>{e(st_.name)}</b><small>{e(" · ".join(b_.d["शीर्षक"] for b_ in st_.books))}</small></span><i class="cv">›</i></a>')
+    for b_ in st_.books:
+        bimg = img(f"granth/{b_.id}")
+        HOME_SAH += (f'<a class="card srow" href="{b_.base}">' + (f'<img class="cov xs" src="{bimg}" alt="">' if bimg else '<span class="cov xs cf"></span>') +
+                     f'<span class="ax"><b>{e(b_.d["शीर्षक"])}</b><small>{e(sahitya.book_line(b_))}</small></span><i class="cv">›</i></a>')
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
@@ -162,8 +157,6 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
-sys.path.insert(0, str(ROOT / "tools"))
-import sahitya
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)

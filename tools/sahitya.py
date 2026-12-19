@@ -45,6 +45,20 @@ def chhand_label(c):
     return f'{c["प्रकार"]} {c["संख्या"]}'
 
 
+def book_line(b):
+    """कार्ड की छोटी पंक्ति: "32 सवैया · 16 सोरठा · 5 खंड" या अलग रचना के लिए किताब का नाम."""
+    if b.parent:
+        return f'“{b.parent.d["शीर्षक"]}” पुस्तक से'
+    return f'{type_count(b)} · {len(b.d["खंड"])} खंड'
+
+
+def type_count_n(nums):
+    c = {}
+    for _, x in nums:
+        c[x["प्रकार"]] = c.get(x["प्रकार"], 0) + 1
+    return " · ".join(f"{v} {k}" for k, v in c.items())
+
+
 def type_count(b):
     """जैसे "32 सवैया · 16 सोरठा" — छंद-प्रकार के हिसाब से गिनती."""
     c = {}
@@ -61,17 +75,34 @@ def plain(rr):
     return "".join(r["t"] for r in rr if not r.get("sup"))
 
 
+def has_prose(k):
+    """खंड में छंदों के अलावा कुछ पाठ (गद्य/पद्य) है?"""
+    for x in k.get("सामग्री", []):
+        if is_chhand(x):
+            continue
+        if isinstance(x.get("सामग्री"), list) and "पाठ" not in x and x["सामग्री"] and all(is_chhand(y) for y in x["सामग्री"]):
+            continue
+        return True
+    return False
+
+
+def is_mool(k):
+    """खंड "मूल रचना" है (कविता) या परिचय/भूमिका जैसा लेख."""
+    return "मूल" in (k.get("प्रकार") or "")
+
+
 class Book:
-    def __init__(self, sant, folder, data):
+    def __init__(self, sant, folder, data, vid=None, parent=None):
         self.sant, self.folder, self.d = sant, folder, data
-        self.id = folder.name
+        self.id = vid or folder.name
+        self.parent = parent  # अलग दिखाई गई रचना हो तो मूल किताब
         self.base = f"/sahitya/{sant.id}/{self.id}/"
         self.chh = []      # (क्रम, छंद, खंड-क्रम)
         self.khand_of = {}
         self.prasang = {}  # छंद → उसके ऊपर वाले उप-भाग का शीर्षक (जैसे "2. कच्छावतार प्रसंग")
         for ki, k in enumerate(data["खंड"], 1):
             self._collect(k.get("सामग्री", []), ki)
-        self.imgs = sorted(p for p in (folder / "images").glob("*") if p.suffix.lower() in IMG_EXT) if (folder / "images").is_dir() else []
+        self.imgs = [] if parent else (sorted(p for p in (folder / "images").glob("*") if p.suffix.lower() in IMG_EXT) if (folder / "images").is_dir() else [])
         self.img_i = 0
 
     def _collect(self, items, ki, parent=None):
@@ -96,12 +127,11 @@ def render_items(pg, book, items, depth=0):
     h = []
     for x in items:
         if is_chhand(x):
-            n = book.khand_of[id(x)]
-            first = plain(x["मूल_पाठ"][0]) if is_lines(x["मूल_पाठ"]) else plain(x["मूल_पाठ"])
-            h.append(f'<a class="crow" href="{book.chh_url(n)}"><span class="n">{x["संख्या"]}</span><span><span class="t">{e(chhand_label(x))}</span><span class="tags">{e(first)}</span></span></a>')
-            continue
+            continue  # छंद अपने पेज पर हैं; खंड-पेज पर सिर्फ़ बाकी पाठ
         t = x.get("प्रकार", "")
         if isinstance(x.get("सामग्री"), list) and "पाठ" not in x:  # अध्याय जैसा उप-भाग
+            if x["सामग्री"] and all(is_chhand(y) for y in x["सामग्री"]):
+                continue  # सिर्फ़ छंद वाला प्रसंग — नाम छंद-पेज पर ऊपर दिखता है
             if x.get("शीर्षक"):
                 h.append(f'<h3 class="sh">{pg.txt(x["शीर्षक"])}</h3>')
             h.append(render_items(pg, book, x["सामग्री"], depth + 1))
@@ -130,19 +160,20 @@ def crumbs(*parts):
     return '<nav class="crumb">' + " › ".join(out) + "</nav>"
 
 
-CTL = '<div class="ctl noprint"><button id="sh" aria-label="भेजें">📤 भेजें</button></div>'
+CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button id="sh" aria-label="भेजें">📤 भेजें</button></div>'
 
 
 def toc_block(book, open_=False, here=None):
-    ks = []
+    """छंद-पेज के ऊपर छोटी विषय-सूची: पहले मूल रचना (नंबर), फिर परिचय."""
+    mool, rest = [], []
     for ki, k in enumerate(book.d["खंड"], 1):
         nums = [(n, c) for n, c, kk in book.chh if kk == ki]
-        ks.append(f'<li><a href="{book.k_url(ki)}">{e(k["शीर्षक"])}</a>')
+        row = f'<li><a href="{book.k_url(ki)}">{e(k["शीर्षक"])}</a>'
         if nums:
-            ks.append('<div class="grid">' + "".join(
-                f'<a href="{book.chh_url(n)}"{" class=on" if n == here else ""}>{c["संख्या"]}</a>' for n, c in nums) + "</div>")
-        ks.append("</li>")
-    return f'<details class="toc box"{" open" if open_ else ""}><summary>📖 विषय-सूची</summary><ol class="kl">{"".join(ks)}</ol></details>'
+            row += '<div class="grid">' + "".join(f'<a href="{book.chh_url(n)}"{" class=on" if n == here else ""}>{c["संख्या"]}</a>' for n, c in nums) + "</div>"
+        (mool if is_mool(k) else rest).append(row + "</li>")
+    body = f'<ol class="kl">{"".join(mool)}</ol>' + (f'<div class="tocp">📖 परिचय व भूमिका</div><ol class="kl">{"".join(rest)}</ol>' if rest else "")
+    return f'<details class="toc box"{" open" if open_ else ""}><summary>📜 विषय-सूची</summary>{body}</details>'
 
 
 class Sant:
@@ -157,7 +188,21 @@ class Sant:
             if not j.exists():
                 print("  ⚠ छोड़ा (json नहीं मिला):", bf)
                 continue
-            self.books.append(Book(self, bf, json.load(open(j, encoding="utf-8"))))
+            data = json.load(open(j, encoding="utf-8"))
+            site = json.load(open(bf / "site.json", encoding="utf-8")) if (bf / "site.json").exists() else {}
+            parts = []
+            for sp in site.get("अलग_रचना", []):  # किताब का कोई खंड अलग रचना की तरह (पाठ वही, सिर्फ़ जगह अलग)
+                ks = [k for k in data["खंड"] if k["शीर्षक"] == sp["खंड"]]
+                if not ks:
+                    raise SystemExit(f"site.json: खंड नहीं मिला: {sp['खंड']}")
+                data = dict(data, **{"खंड": [k for k in data["खंड"] if k is not ks[0]]})
+                vd = {k: data[k] for k in ("रचयिता", "संपादक", "भाषा", "विषय_संत") if data.get(k)}
+                vd.update({"शीर्षक": ks[0]["शीर्षक"], "खंड": [ks[0]]})
+                parts.append((sp["id"], vd))
+            main = Book(self, bf, data)
+            self.books.append(main)
+            for vid, vd in parts:
+                self.books.append(Book(self, bf, vd, vid=vid, parent=main))
         order = meta.get("क्रम")
         if order:
             self.books.sort(key=lambda b: order.index(b.id) if b.id in order else 999)
@@ -165,12 +210,18 @@ class Sant:
         self.intro = meta.get("परिचय", "")
 
 
-def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
+def load(ROOT):
     src = ROOT / "data/sahitya"
     if not src.is_dir():
         return []
     sants = [Sant(p) for p in sorted(src.iterdir()) if p.is_dir()]
-    sants = [s for s in sants if s.books]
+    return [s for s in sants if s.books]
+
+
+def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
+    sants = load(ROOT)
+    if not sants:
+        return []
     urls, checks = [], []
 
     def put(path, title, desc, inner, pg=None, back="/sahitya/", h1="साहित्य", sub="", ld=None):
@@ -217,7 +268,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             mine = (not by) or stem in by
             card = (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
                     + ("" if mine else f'<small class="by">रचयिता: {e(by)}</small>') +
-                    f'<small>{e(type_count(b))} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
+                    f'<small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>')
             (own if mine else about).append(card)
             LLMS.append((f'{d["शीर्षक"]} (' + (f"रचयिता: {by}; विषय: {s.name}" if not mine else f"रचयिता: {s.name}") + ")", b.base))
             for ki, k in enumerate(d["खंड"], 1):
@@ -243,10 +294,27 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                     info.append(f"<div><b>{key}:</b> {pg.txt(d[key])}</div>")
             if d.get("भाषा"):
                 info.append("<div><b>भाषा:</b> " + ", ".join(pg.txt(x) for x in d["भाषा"]) + "</div>")
-            start = f'<a class="btn go" href="{b.chh_url(1)}">पढ़ना शुरू करें →</a>' if b.chh else ""
+            K = d["खंड"]
+            first_mool = next((ki for ki, k in enumerate(K, 1) if is_mool(k)), 1)
+            first_u = next((b.chh_url(n) for n, c, kk in b.chh if kk == first_mool), b.k_url(first_mool))
+            start = f'<a class="btn go" href="{first_u}">📜 पढ़ना शुरू करें →</a>'
+            if b.parent:
+                info.append(f'<div class="fromb">“{e(b.parent.d["शीर्षक"])}” पुस्तक से · <a href="{b.parent.base}">पूरी पुस्तक ›</a></div>')
+            tm, tp = [], []
+            for ki, k in enumerate(K, 1):
+                nums = [(n, c) for n, c, kk in b.chh if kk == ki]
+                if is_mool(k):
+                    tm.append(f'<div class="tk"><a class="tkh" href="{b.k_url(ki) if not nums else b.chh_url(nums[0][0])}"><b>{e(k["शीर्षक"])}</b>'
+                              f'<small>{e(type_count_n(nums)) if nums else "पूरा पाठ"}</small><i class="cv">›</i></a>' +
+                              ('<div class="grid g2">' + "".join(f'<a href="{b.chh_url(n)}">{c["संख्या"]}</a>' for n, c in nums) + "</div>" if nums else "") + "</div>")
+                else:
+                    tp.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span></span><i class="cv">›</i></a>')
+            tabs = ('<div class="tabs"><input type="radio" name="bt" id="bt1" checked><label for="bt1">📜 मूल रचना</label>' +
+                    (f'<input type="radio" name="bt" id="bt2"><label for="bt2">📖 परिचय व भूमिका <small>{len(tp)}</small></label>' if tp else "") +
+                    f'<div class="tp tp1">{"".join(tm)}</div>' + (f'<div class="tp tp2 box">{"".join(tp)}</div>' if tp else "") + "</div>")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}</div></div>' +
-                     "".join(info) + start + "</div>" + toc_block(b, open_=True))
+                     '<div class="meta">' + "".join(info) + "</div>" + start + "</div>" + tabs)
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},
@@ -261,15 +329,18 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 for im in b.imgs:
                     shutil.copy(im, OUT / b.base.strip("/") / "img" / im.name)
 
-            # पढ़ने का क्रम (flow.json): खंड, फिर उसके छंद
-            K = d["खंड"]
-            order = []
+            # पढ़ने के दो क्रम: flow.json = मूल रचना (खंड + उसके छंद), flow-p.json = परिचय व भूमिका
+            om, op = [], []
             for ki_, k_ in enumerate(K, 1):
-                order.append({"u": b.k_url(ki_), "t": k_["शीर्षक"]})
-                order += [{"u": b.chh_url(n_), "t": chhand_label(c_)} for n_, c_, kk in b.chh if kk == ki_]
+                kids = [n_ for n_, c_, kk in b.chh if kk == ki_]
+                tgt = om if is_mool(k_) else op
+                if not kids or has_prose(k_):  # सिर्फ़ छंदों वाला खंड-पेज धारा में नहीं, सीधे छंद
+                    tgt.append({"u": b.k_url(ki_), "t": k_["शीर्षक"]})
+                tgt += [{"u": b.chh_url(n_), "t": chhand_label(c_)} for n_, c_, kk in b.chh if kk == ki_]
             (OUT / b.base.strip("/")).mkdir(parents=True, exist_ok=True)
-            (OUT / b.base.strip("/") / "flow.json").write_text(json.dumps({"book": d["शीर्षक"], "items": order}, ensure_ascii=False), encoding="utf-8")
-            FLOW = lambda u: f'<div class="sflow" data-flow="{b.base}flow.json" data-cur="{u}">'
+            (OUT / b.base.strip("/") / "flow.json").write_text(json.dumps({"book": d["शीर्षक"], "items": om}, ensure_ascii=False), encoding="utf-8")
+            (OUT / b.base.strip("/") / "flow-p.json").write_text(json.dumps({"book": d["शीर्षक"], "items": op}, ensure_ascii=False), encoding="utf-8")
+            FLOW = lambda u, ki_=None: f'<div class="sflow" data-flow="{b.base}{"flow.json" if ki_ is None or is_mool(K[ki_-1]) else "flow-p.json"}" data-cur="{u}">'
             # खंड पेज
             b.img_i = 0
             for ki, k in enumerate(K, 1):
@@ -278,7 +349,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 nav = ((f'<a href="{b.k_url(ki-1)}">← पिछला</a>' if ki > 1 else "") + f'<a href="{b.base}">सूची</a>' +
                        (f'<a href="{b.k_url(ki+1)}">अगला →</a>' if ki < len(K) else ""))
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (None, k["शीर्षक"])) + toc_block(b) + CTL +
-                         FLOW(b.k_url(ki)) + f'<article class="sbody">{body}</article></div><div class="nav">{nav}</div>')
+                         FLOW(b.k_url(ki), ki) + f'<article class="sbody">{body}</article></div><div class="nav">{nav}</div>')
                 put(b.k_url(ki), f'{k["शीर्षक"]} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}: {k["शीर्षक"]}', inner, pg,
                     back=b.base, h1=k["शीर्षक"], sub=d["शीर्षक"])
 
@@ -308,7 +379,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
                          f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2></div></div>'
                          f'<div class="st mool lyr">{mool}</div>' +
-                         (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + extra +
+                         ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
                 put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
                     inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"],

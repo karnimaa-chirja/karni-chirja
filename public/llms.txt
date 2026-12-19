@@ -72,4 +72,5 @@
 
 - [संतों के ग्रंथ](https://karni-chirja.web.app/sahitya/)
 - [करण बत्तीसी व साँमळै रा सोरठा (रचयिता: महात्मा ईसरदास जी)](https://karni-chirja.web.app/sahitya/isardas-ji/karan-battisi/)
+- [अष्ट पदी (परभाती) (रचयिता: महात्मा ईसरदास जी)](https://karni-chirja.web.app/sahitya/isardas-ji/ashtapadi/)
 - [ईसरदास बत्तीसी (रचयिता: महादान सिंह बारहठ भादरेश ‘मधुकवि’; विषय: महात्मा ईसरदास जी)](https://karni-chirja.web.app/sahitya/isardas-ji/isardas-battisi/)

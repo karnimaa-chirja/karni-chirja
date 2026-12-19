@@ -419,6 +419,19 @@
   }
 
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
+  /* ---------- साहित्य: अर्थ छुपे/दिखें (पाठक साहित्य की तरह पढ़े, चाहे तो अर्थ खोले) ---------- */
+  function arthOn() { return store.get("arth", "0") === "1"; }
+  function applyArth(root) {
+    var on = arthOn();
+    [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
+    var bt = document.getElementById("arb"); if (bt) { bt.textContent = on ? "📖 अर्थ: दिख रहे" : "📖 अर्थ: छुपे"; bt.classList.toggle("on", on); }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !document.querySelector("[data-sahitya]")) return;
+    if (e.target.closest("#arb")) { store.set("arth", arthOn() ? "0" : "1"); applyArth(); return; }
+    var m = e.target.closest(".mool");
+    if (m && !e.target.closest("a")) { var d = m.parentNode.querySelector("details.arth"); if (d) { d.open = !d.open; if (d.open) setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30); } }
+  });
   function sahityaFlow() {
     var box = document.querySelector("[data-flow]"); if (!box || !window.fetch || !window.DOMParser) return;
     fetch(box.getAttribute("data-flow")).then(function (r) { return r.json(); }).then(function (F) {
@@ -428,6 +441,7 @@
       var h1 = document.querySelector(".top h1"), hs = document.querySelector(".top .hsub");
       FL = Flow({
         box: box, keys: keys, start: start, name: "lasts", initialEl: box.firstElementChild,
+        added: function (el) { applyArth(el); },
         render: function (i) {
           return fetch(keys[i]).then(function (r) { return r.text(); }).then(function (h) {
             var a = new DOMParser().parseFromString(h, "text/html").querySelector("[data-flow] > article");
@@ -446,7 +460,7 @@
     }).catch(function () {});
   }
   function sahitya() {
-    var b = function (id) { return document.getElementById(id); }; applyPrefs(); sahityaFlow();
+    var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); sahityaFlow();
     var sheet = null;
     function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
     document.addEventListener("click", function (e) {
