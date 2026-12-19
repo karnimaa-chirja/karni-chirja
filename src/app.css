@@ -107,18 +107,32 @@ mark{background:#ffd98a;color:inherit;border-radius:3px}
 .ctl button{flex:none;height:36px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:600;padding:0 13px;cursor:pointer}
 .ctl button.pri{background:var(--mar);color:#fff}
 .ctl button.on{background:var(--saf);color:#fff}
-.ctitle{margin:0 2px 4px;font-size:calc(var(--fs) - 1px);line-height:1.35}
-.dtags{display:flex;gap:5px;flex-wrap:wrap;margin:0 2px 10px}
-.dtags a{font-size:12.5px;padding:2px 10px;border-radius:12px;background:var(--tek);color:var(--mar);text-decoration:none;font-weight:700}
-.lyr{font-size:var(--fs);line-height:1.7}
-.st{margin:0 0 8px;padding:8px 12px 8px 8px;border-radius:16px;background:var(--card);box-shadow:var(--sh)}
-.st.tek{background:var(--tek);box-shadow:inset 3px 0 0 var(--saf),var(--sh)}
-.st .h{font-size:11.5px;color:var(--mar);font-weight:700;margin:0 0 0 4px;letter-spacing:.2px}
-.ln{display:flex;gap:6px}
-.ln i{flex:none;font-style:normal;font-size:10.5px;color:var(--mute);min-width:24px;text-align:right;padding-top:.62em;font-family:system-ui,sans-serif;opacity:.75}
-.ln span{flex:1;text-indent:-.7em;padding-left:.7em}
+.chead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 4px 8px}
+.ctitle{margin:0;font-size:calc(var(--fs) - 2px);line-height:1.35;color:var(--mar)}
+.dtags{display:flex;gap:5px;flex-wrap:wrap}
+.dtags a{font-size:12px;padding:1px 9px;border-radius:11px;background:var(--tek);color:var(--mar);text-decoration:none;font-weight:700}
+.lyr{font-size:var(--fs);line-height:1.62}
+.st{margin:0 0 8px;padding:8px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh)}
+/* पारंपरिक पन्ना: अंतरा-शीर्षक नहीं, दूसरी पंक्ति अंदर */
+.paper{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:10px 14px 12px}
+.paper .st{margin:0;padding:3px 0 9px;background:none;box-shadow:none;border-radius:0}
+.paper .st+.st{border-top:.5px dashed var(--line);padding-top:8px}
+.paper .st.tek{background:var(--tek);margin:-10px -14px 8px;padding:10px 14px 10px;border-radius:var(--r) var(--r) 0 0;box-shadow:inset 3px 0 0 var(--saf)}
+.paper .st.tek+.st{border-top:0;padding-top:0}
+.st .h{font-size:11px;color:var(--mar);font-weight:700}
+.ln{padding-left:1em;text-indent:-1em}
+.ln.in{padding-left:2.6em}
+.ln span{text-indent:inherit}
 .ln.hl{background:#ffe9b0;border-radius:8px}
 html.dark .ln.hl{background:#4a3410}
+/* टेर पट्टी: ऊपर चिपकी, लंबी हो तो धीरे-धीरे चलती */
+.terbar{position:sticky;z-index:9;display:flex;align-items:center;gap:8px;height:0;overflow:hidden;opacity:0;padding:0 12px;background:var(--tek);border-bottom:.5px solid var(--line);box-shadow:inset 3px 0 0 var(--saf);transition:height .18s,opacity .18s;cursor:pointer}
+.terbar.show{height:36px;opacity:1}
+.terbar b{flex:none;font-size:11px;color:#fff;background:var(--saf);border-radius:8px;padding:1px 7px}
+.terbar .tw{flex:1;overflow:hidden;white-space:nowrap}
+.terbar .tm{display:inline-block;font-size:calc(var(--fs) - 5px);font-weight:700;color:var(--mar)}
+.terbar .tm.run{animation:tmove var(--s,10s) ease-in-out 1s infinite alternate}
+@keyframes tmove{0%,8%{transform:translateX(0)}92%,100%{transform:translateX(var(--d))}}
 .nav{display:flex;gap:8px;margin-top:12px}
 .nav a{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;background:var(--card);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:700;color:var(--mar);text-align:center;line-height:1.2;padding:0 6px}
 .foot{text-align:center;font-size:12.5px;color:var(--mute);padding:18px 10px 8px}
@@ -216,6 +230,7 @@ html.bw .top{border-bottom:2.5px solid #000}
 html.bw .tabbar{border-top:2.5px solid #000}
 html.bw .card,html.bw .box,html.bw .st,html.bw .sant,html.bw .book,html.bw .nav a,html.bw .ctl button,html.bw .act,html.bw .chip,html.bw .srch,html.bw .numbar,html.bw .hz button,html.bw .top a.back,html.bw .kp button{border:2px solid #000;box-shadow:none}
 html.bw .st.tek,html.bw .mool{border-width:3px;box-shadow:none}
+html.bw .paper{border:2px solid #000;box-shadow:none}html.bw .paper .st{border:0}html.bw .paper .st+.st{border-top:2px dashed #000}html.bw .paper .st.tek{border:0;border-bottom:3px solid #000;box-shadow:none}html.bw .terbar{background:#fff;border-bottom:2.5px solid #000;box-shadow:none}html.bw .terbar b{background:#000}html.bw .terbar .tm{color:#000}
 html.bw .banner,html.bw .seg,html.bw .santhero{background:#fff!important;color:#000;border:3px solid #000;box-shadow:none}
 html.bw .banner{height:auto}
 html.bw .banner img,html.bw .seg .simg{display:none}
@@ -240,4 +255,4 @@ html.bw .pm .pg span{background:#000}
 html.bw a,html.bw .foot b{color:#000}
 
 @media (min-width:640px){.banner{height:220px}.seg{height:150px}}
-@media print{.top,.ctl,.nav,.foot,.noprint,.tabbar,.sbar{display:none!important}body{background:#fff;color:#000;padding:0}.st{box-shadow:none;background:none!important;padding:4px 0}.lyr{font-size:16pt}}
+@media print{.top,.ctl,.nav,.foot,.noprint,.tabbar,.sbar,.terbar{display:none!important}.paper{box-shadow:none}body{background:#fff;color:#000;padding:0}.st{box-shadow:none;background:none!important;padding:4px 0}.lyr{font-size:16pt}}

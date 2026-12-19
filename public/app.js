@@ -194,23 +194,24 @@
   var wl = null, scrollT = null;
   function wake() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wl = w; }).catch(function () {}); } catch (e) {} }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && /^\/c\//.test(location.pathname)) wake(); });
-  function stopReader() { if (wl) { try { wl.release(); } catch (e) {} wl = null; } if (scrollT) { clearInterval(scrollT); scrollT = null; } }
+  function stopReader() { if (terObs) { terObs.disconnect(); terObs = null; } if (wl) { try { wl.release(); } catch (e) {} wl = null; } if (scrollT) { clearInterval(scrollT); scrollT = null; } }
 
   function reader(n, hl) {
     stopReader();
     var c = D[n - 1];
     document.title = "चिरजा " + n + " — " + c.t + " | करणी माँ की चिरजाएँ";
-    var a = 0, body = c.s.map(function (s, si) {
-      var lab = s.k === "अंतरा" ? "अंतरा " + (++a) : s.k, pre = s.k === "टेर" ? "टे" : s.k === "अंतरा" ? String(a) : s.k === "दोहा" ? "दो" : "";
-      return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '"><div class="h">' + lab + '</div>' +
-        s.l.map(function (l, li) { return '<div class="ln" id="l' + si + "-" + li + '"><i>' + (pre ? pre + "." + (li + 1) : "") + '</i><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
-    }).join("");
+    var k = 0, ind = c["in"] || [], ter = null, body = '<div class="paper">' + c.s.map(function (s, si) {
+      if (s.k === "टेर" && !ter) ter = s;
+      return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '"' + (s.k === "टेर" ? ' id="ter"' : "") + '>' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
+        s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" id="l' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
+    }).join("") + '</div>';
     app.innerHTML =
       hdr('href="/chirja/" data-go aria-label="सूची"', "चिरजा " + n) +
+      (ter ? '<div class="terbar noprint" id="tb" aria-hidden="true"><b>टेर</b><div class="tw"><div class="tm" id="tm">' + esc(ter.l.join("  ·  ")) + '</div></div></div>' : "") +
       '<div class="wrap"><div class="ctl noprint">' +
       '<button id="pmb" class="pri" aria-label="पाठ-मोड">📺 पाठ-मोड</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
       '<button id="sh" aria-label="शेयर">📤 भेजें</button><button id="pr" aria-label="PDF">📄 PDF</button></div>' +
-      '<h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div>' +
+      '<div class="chead"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div></div>' +
       '<div class="lyr">' + body + '</div>' +
       '<div class="nav">' + (n > 1 ? '<a href="/c/' + (n - 1) + '/" data-go>← ' + (n - 1) + '</a>' : '') + '<a href="/chirja/" data-go>सूची</a>' + (n < D.length ? '<a href="/c/' + (n + 1) + '/" data-go>' + (n + 1) + ' →</a>' : '') + '</div>' +
       FOOT + '</div>';
@@ -227,9 +228,29 @@
     };
     document.getElementById("pr").onclick = function () { window.print(); };
     document.getElementById("pmb").onclick = function () { pathMode(c, n); }; applyPrefs();
+    terBar();
     if (new URLSearchParams(location.search).get("path") === "1") pathMode(c, n);
     wake();
     if (hl) { var el = document.getElementById("l" + hl); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 50); } }
+  }
+
+  /* ---------- टेर पट्टी: टेर ऊपर से निकल जाए तो छोटी पट्टी में ऊपर चिपकी, चलती रहे ---------- */
+  var terObs = null;
+  function terBar() {
+    if (terObs) { terObs.disconnect(); terObs = null; }
+    var tb = document.getElementById("tb"), t = document.getElementById("ter"), tm = document.getElementById("tm");
+    if (!tb || !t) return;
+    var top = document.querySelector(".top"); tb.style.top = (top ? top.offsetHeight : 0) + "px";
+    function fit() {
+      var d = tm.scrollWidth - tm.parentNode.clientWidth;
+      tm.classList.toggle("run", d > 4); tm.style.setProperty("--d", -Math.max(0, d + 12) + "px");
+      tm.style.setProperty("--s", Math.max(6, d / 22) + "s");
+    }
+    if ("IntersectionObserver" in window) {
+      terObs = new IntersectionObserver(function (en) { tb.classList.toggle("show", !en[0].isIntersecting && en[0].boundingClientRect.top < 0); fit(); }, { rootMargin: "-" + ((top ? top.offsetHeight : 0) + 4) + "px 0px 0px 0px" });
+      terObs.observe(t);
+    }
+    tb.onclick = function () { t.scrollIntoView({ behavior: "smooth", block: "center" }); };
   }
 
   /* ---------- 📺 पाठ-मोड: एक बार में एक अंतरा, अगली पंक्ति की झलक ---------- */
@@ -239,7 +260,7 @@
       seq = []; var a = 0, ter = null;
       c.s.forEach(function (s) { if (s.k === "टेर" && !ter) ter = s; });
       c.s.forEach(function (s) {
-        var lab = s.k === "अंतरा" ? "अंतरा " + (++a) : s.k;
+        var lab = s.k === "अंतरा" || s.k === "अंत" ? "" : s.k; a++;
         seq.push({ s: s, lab: lab });
         if (rep && ter && s.k === "अंतरा") seq.push({ s: ter, lab: "टेर (दोहराएँ)" });
       });
@@ -253,9 +274,9 @@
       el.style.setProperty("--pfs", pfs + "px");
       el.innerHTML = '<div class="pt"><b>चिरजा ' + n + ' · ' + esc(c.t) + '</b>' +
         '<button data-a="m">A−</button><button data-a="p">A+</button><button data-a="t" class="' + (rep ? "on" : "") + '">टेर ↻</button><button data-a="x" aria-label="बंद करें">✕</button></div>' +
-        '<div class="pb' + (cur.s.k === "टेर" ? " tk" : "") + '"><div class="lab">' + esc(cur.lab) + ' · ' + (i + 1) + '/' + seq.length + '</div>' +
+        '<div class="pb' + (cur.s.k === "टेर" ? " tk" : "") + '"><div class="lab">' + (cur.lab ? esc(cur.lab) + ' · ' : "") + (i + 1) + '/' + seq.length + '</div>' +
         cur.s.l.map(function (l) { return '<p class="pl">' + esc(l) + '</p>'; }).join("") + '</div>' +
-        '<div class="nx">' + (nx ? '<i>अगला (' + esc(nx.lab) + '):</i> ' + esc(nx.s.l[0]) : '<i>— पूर्ण —</i> जय माँ करणी 🙏') + '</div>' +
+        '<div class="nx">' + (nx ? '<i>अगला' + (nx.lab ? ' (' + esc(nx.lab) + ')' : "") + ':</i> ' + esc(nx.s.l[0]) : '<i>— पूर्ण —</i> जय माँ करणी 🙏') + '</div>' +
         '<div class="tz l" data-a="prev"></div><div class="tz r" data-a="next"></div><div class="pg"><span style="width:' + ((i + 1) / seq.length * 100) + '%"></span></div>';
     }
     function close() { el.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", key); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }

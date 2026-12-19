@@ -18,7 +18,9 @@ for f in ("mb.woff2",):
 shutil.copy(ROOT / "src/app.css", OUT / "app.css")
 shutil.copy(ROOT / "src/app.js", OUT / "app.js")
 ASSET_V = hashlib.sha1((ROOT / "src/app.css").read_bytes() + (ROOT / "src/app.js").read_bytes() + (ROOT / "data/chirja.json").read_bytes()).hexdigest()[:8]
-(OUT / "data.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+# पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
+LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
+(OUT / "data.json").write_text(json.dumps([dict(c, **({"in": LAYOUT[str(c["n"])]} if str(c["n"]) in LAYOUT else {})) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 e = html.escape
 
 # तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
@@ -71,15 +73,16 @@ def page(path, title, desc, body, extra_head=""):
 
 
 def stanzas(c):
-    a, parts = 0, []
+    """पारंपरिक रूप: "अंतरा" जैसे शीर्षक नहीं, मूल docx की तरह दूसरी पंक्ति अंदर खिसकी।"""
+    ind, k, parts = LAYOUT.get(str(c["n"]), []), 0, []
     for si, s in enumerate(c["s"]):
-        if s["k"] == "अंतरा":
-            a += 1
-        lab = f"अंतरा {a}" if s["k"] == "अंतरा" else s["k"]
-        pre = "टे" if s["k"] == "टेर" else str(a) if s["k"] == "अंतरा" else "दो" if s["k"] == "दोहा" else ""
-        lines = "".join(f'<div class="ln" id="l{si}-{li}"><i>{pre + "." + str(li + 1) if pre else ""}</i><span>{e(l)}</span></div>' for li, l in enumerate(s["l"]))
-        parts.append(f'<div class="st{" tek" if s["k"] == "टेर" else ""}"><div class="h">{lab}</div>{lines}</div>')
-    return "".join(parts)
+        lines = ""
+        for li, l in enumerate(s["l"]):
+            lines += f'<div class="ln{" in" if k < len(ind) and ind[k] else ""}" id="l{si}-{li}"><span>{e(l)}</span></div>'
+            k += 1
+        lab = '<div class="h">दोहा</div>' if s["k"] == "दोहा" else ""
+        parts.append(f'<div class="st{" tek" if s["k"] == "टेर" else ""}">{lab}{lines}</div>')
+    return '<div class="paper">' + "".join(parts) + "</div>"
 
 
 # मुख पेज (static; app.js सिर्फ़ नंबर-डिब्बा और "आज की चिरजा" चलाता है)
@@ -222,7 +225,7 @@ body{{font-family:M;font-size:15pt;line-height:1.6;color:#1a1008}}
 .cover{{text-align:center;padding-top:60mm;page-break-after:always}}.cover h1{{font-size:34pt;color:#7B1E1E;margin:10mm 0 4mm}}.jai{{color:#E2711D;font-size:14pt}}.cr{{margin-top:40mm;font-weight:700}}.url{{color:#7a6553}}
 .tocw{{page-break-after:always}}.toc{{font-size:12pt;line-height:1.5}}h2{{color:#7B1E1E;font-size:20pt;margin:0 0 1mm}}.tg{{color:#7a6553;font-size:11pt;margin:0 0 3mm}}
 section{{page-break-before:always}}.st{{margin:0 0 4mm;break-inside:avoid}}.st.tek{{background:#FDEBD3;padding:2mm 3mm;border-radius:2mm}}.h{{font-size:10pt;color:#7B1E1E;font-weight:700}}
-.ln{{display:flex}}.ln i{{font-style:normal;font-size:8pt;color:#9a8673;width:9mm;flex:none;padding-top:2mm}}"""
+.ln{{padding-left:6mm;text-indent:-6mm}}.ln.in{{padding-left:18mm}}"""
 HTML(string=book).write_pdf(OUT / "karni-chirja.pdf", stylesheets=[CSS(string=css)])
 
 # service worker (version = content hash)
