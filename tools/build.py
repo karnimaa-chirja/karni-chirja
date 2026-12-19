@@ -102,6 +102,23 @@ devi_stories = "".join(
     f'<a class="dv" href="/chirja/?d={t}"><span class="dc dc-{slug}">{pic("devi/" + slug, "dimg", name) or e(t[0] if t != "हिंगलाज" else "हिं")}</span>'
     f'<b>{e(name.replace(" माँ", ""))}</b><small>{cnt[t]}</small></a>' for t, slug, name in DEVI if cnt.get(t))
 sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
+# मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
+HOME_SAH = ""
+for sd in sorted(p for p in (ROOT / "data/sahitya").iterdir() if p.is_dir()):
+    sj = json.load(open(sd / "sant.json", encoding="utf-8")) if (sd / "sant.json").exists() else {}
+    bks = [bd for bd in sorted(p for p in sd.iterdir() if p.is_dir()) if (bd / f"{bd.name}.json").exists()]
+    order = sj.get("क्रम", [])
+    bks.sort(key=lambda bd: order.index(bd.name) if bd.name in order else 999)
+    meta = [(bd.name, json.load(open(bd / f"{bd.name}.json", encoding="utf-8"))) for bd in bks]
+    sname = sj.get("नाम") or (meta[0][1].get("विषय_संत", [sd.name])[0] if meta else sd.name)
+    simg = img(f"sant/{sd.name}")
+    HOME_SAH += (f'<a class="card srow" href="/sahitya/{sd.name}/">' + (f'<img class="sp" src="{simg}" alt="">' if simg else f'<span class="sp pf">{e(sname.replace("महात्मा ", "")[0])}</span>') +
+                 f'<span class="ax"><b>{e(sname)}</b><small>{e(" · ".join(m["शीर्षक"] for _, m in meta))}</small></span><i class="cv">›</i></a>')
+    for bid, m in meta:
+        bimg = img(f"granth/{bid}")
+        cnt_ = sum(1 for k in m["खंड"] for x in json.dumps(k, ensure_ascii=False).split('"मूल_पाठ"')[1:])
+        HOME_SAH += (f'<a class="card srow" href="/sahitya/{sd.name}/{bid}/">' + (f'<img class="cov xs" src="{bimg}" alt="">' if bimg else '<span class="cov xs cf"></span>') +
+                     f'<span class="ax"><b>{e(m["शीर्षक"])}</b><small>{e(m.get("उपशीर्षक", ""))} · {cnt_} छंद</small></span><i class="cv">›</i></a>')
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
@@ -115,10 +132,7 @@ HOME = (
     '<div class="card aaj" id="cont"></div><div class="card aaj" id="aaj"></div>'
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
-    '<a class="card srow" href="/sahitya/isardas-ji/">' + (f'<img class="sp" src="{sant_img}" alt="">' if sant_img else '<span class="sp pf">ई</span>') +
-    '<span class="ax"><b>महात्मा ईसरदास जी</b><small>संत-कवि · हरिरस, देवियाण (जल्दी) · ईसरदास बत्तीसी</small></span><i class="cv">›</i></a>'
-    '<a class="card srow" href="/sahitya/isardas-ji/isardas-battisi/">' + (f'<img class="cov xs" src="{book_img}" alt="">' if book_img else "") +
-    '<span class="ax"><b>ईसरदास बत्तीसी</b><small>32 सवैया · व्याख्या और शब्दार्थ सहित</small></span><i class="cv">›</i></a>'
+    + HOME_SAH +
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
 page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",

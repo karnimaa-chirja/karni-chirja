@@ -45,6 +45,14 @@ def chhand_label(c):
     return f'{c["प्रकार"]} {c["संख्या"]}'
 
 
+def type_count(b):
+    """जैसे "32 सवैया · 16 सोरठा" — छंद-प्रकार के हिसाब से गिनती."""
+    c = {}
+    for _, x, _ in b.chh:
+        c[x["प्रकार"]] = c.get(x["प्रकार"], 0) + 1
+    return " · ".join(f"{v} {k}" for k, v in c.items()) or "छंद"
+
+
 def is_chhand(x):
     return isinstance(x, dict) and "मूल_पाठ" in x
 
@@ -60,19 +68,22 @@ class Book:
         self.base = f"/sahitya/{sant.id}/{self.id}/"
         self.chh = []      # (क्रम, छंद, खंड-क्रम)
         self.khand_of = {}
+        self.prasang = {}  # छंद → उसके ऊपर वाले उप-भाग का शीर्षक (जैसे "2. कच्छावतार प्रसंग")
         for ki, k in enumerate(data["खंड"], 1):
             self._collect(k.get("सामग्री", []), ki)
         self.imgs = sorted(p for p in (folder / "images").glob("*") if p.suffix.lower() in IMG_EXT) if (folder / "images").is_dir() else []
         self.img_i = 0
 
-    def _collect(self, items, ki):
+    def _collect(self, items, ki, parent=None):
         for x in items:
             if is_chhand(x):
                 self.chh.append((len(self.chh) + 1, x, ki))
                 self.khand_of[id(x)] = len(self.chh)
+                if parent:
+                    self.prasang[id(x)] = parent
                 self._collect(x.get("सामग्री", []), ki)
             elif isinstance(x, dict) and isinstance(x.get("सामग्री"), list):
-                self._collect(x["सामग्री"], ki)
+                self._collect(x["सामग्री"], ki, x.get("शीर्षक"))
 
     def chh_url(self, n):
         return f"{self.base}{n}/"
@@ -206,7 +217,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             mine = (not by) or stem in by
             card = (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
                     + ("" if mine else f'<small class="by">रचयिता: {e(by)}</small>') +
-                    f'<small>{len(b.chh)} {e(b.chh[0][1]["प्रकार"]) if b.chh else "छंद"} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
+                    f'<small>{e(type_count(b))} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
             (own if mine else about).append(card)
             LLMS.append((f'{d["शीर्षक"]} (' + (f"रचयिता: {by}; विषय: {s.name}" if not mine else f"रचयिता: {s.name}") + ")", b.base))
             for ki, k in enumerate(d["खंड"], 1):
@@ -275,6 +286,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             for n, c, ki in b.chh:
                 pg = Page()
                 lab = chhand_label(c)
+                prs = f'<div class="prs">{pg.txt(b.prasang[id(c)])}</div>' if b.prasang.get(id(c)) else ""
                 sha = c.get("शब्दार्थ") or []
                 ids = {}
                 for i, w in enumerate(sha, 1):
@@ -294,7 +306,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 nxt = f'<a href="{b.chh_url(n+1)}">{e(chhand_label(b.chh[n][1]))} →</a>' if n < len(b.chh) else f'<a href="{b.base}">सूची →</a>'
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (b.k_url(ki), K[ki-1]["शीर्षक"]), (None, lab)) +
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
-                         f'<article><div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2></div></div>'
+                         f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2></div></div>'
                          f'<div class="st mool lyr">{mool}</div>' +
                          (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')

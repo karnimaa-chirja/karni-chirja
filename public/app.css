@@ -293,3 +293,5 @@ html.bw .pp{background:#000}html.bw .rt{background:#000;border:2px solid #fff}
 html.bw .inst{background:#fff;color:#000;border:2.5px solid #000;box-shadow:none}
 html.bw .inst .it small{color:#000}html.bw .inst .go1{background:#000;color:#fff}html.bw .inst .ix{background:#fff;color:#000;border:2px solid #000}html.bw .inst .ii{background:#000;color:#fff}
 @media print{.pos,.inst,.terbar{display:none!important}}
+.prs{font-size:13px;font-weight:700;color:var(--saf);margin:0 4px 2px;letter-spacing:.2px}
+html.bw .prs{color:#000}
