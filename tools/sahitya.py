@@ -119,8 +119,7 @@ def crumbs(*parts):
     return '<nav class="crumb">' + " › ".join(out) + "</nav>"
 
 
-CTL = ('<div class="ctl noprint"><button id="am" aria-label="अक्षर छोटे">A−</button><button id="ap" aria-label="अक्षर बड़े">A+</button>'
-       '<button id="dk" aria-label="रात मोड">🌙</button><button id="sh" aria-label="भेजें">📤 भेजें</button></div>')
+CTL = '<div class="ctl noprint"><button id="sh" aria-label="भेजें">📤 भेजें</button></div>'
 
 
 def toc_block(book, open_=False, here=None):
@@ -164,8 +163,9 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     urls, checks = [], []
 
     def put(path, title, desc, inner, pg=None, back="/sahitya/", h1="साहित्य", sub="", ld=None):
-        body = (f'<header class="top"><div class="row"><a class="back" href="{back}" aria-label="पीछे">←</a><div>{JAI}'
-                f'<h1>{e(h1)}</h1>{f"<div class=hsub>{e(sub)}</div>" if sub else ""}</div></div></header>'
+        body = (f'<header class="top"><a class="back" href="{back}" aria-label="पीछे">‹</a><div class="tt">{JAI}'
+                f'<h1>{e(h1)}</h1>{f"<div class=hsub>{e(sub)}</div>" if sub else ""}</div>'
+                '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
                 f'<div class="wrap" data-sahitya>{inner}{FOOT}</div>')
         head = ""
         if ld:

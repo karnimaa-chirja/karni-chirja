@@ -1,5 +1,6 @@
 /* करणी माँ की चिरजाएँ — app.js (no libraries, works offline) */
 (function () {
+  var VER = ((document.currentScript && document.currentScript.src) || "").split("v=")[1] || "";
   "use strict";
   var D = null, IDX = [], app = document.getElementById("app");
   var TAGS = ["करणी", "आवड़", "हिंगलाज", "राजल", "देवल", "बायण", "माताजी"];
@@ -14,6 +15,14 @@
   var MODE_LAB = { "0": ["🌙", "रात"], "1": ["◐", "काला-सफ़ेद"], "2": ["☀", "सामान्य"] };
   function nextMode() { var m = store.get("dark", "0"); store.set("dark", m === "0" ? "1" : m === "1" ? "2" : "0"); applyPrefs(); }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tabbar .md")) { e.preventDefault(); nextMode(); } });
+  function hdr(a, t) {
+    return '<header class="top"><a class="back" ' + a + '>‹</a><div class="tt">' + JAI + '<h1>' + esc(t) + '</h1></div>' +
+      '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".fsm,.fsp"); if (!b) return;
+    fs = b.classList.contains("fsp") ? Math.min(34, fs + 2) : Math.max(15, fs - 2); store.set("fs", fs); applyPrefs();
+  });
   function applyPrefs() {
     document.documentElement.style.setProperty("--fs", fs + "px");
     var md = store.get("dark", "0");
@@ -112,7 +121,7 @@
       var all = JSON.parse(document.getElementById("aajd").textContent); max = all.length;
       var now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
       var c = all[(day * 7) % all.length], box = document.getElementById("aaj");
-      if (box) box.innerHTML = '<p class="lbl">🌼 आज की चिरजा</p><a class="aajl" href="/c/' + c[0] + '/"><span class="n">' + c[0] + '</span><span><span class="t">' + esc(c[1]) + '</span><span class="tags">' + c[2].join(" · ") + '</span></span><b>पढ़ें →</b></a>';
+      if (box) box.innerHTML = '<a class="aajl" href="/c/' + c[0] + '/"><span class="n">' + c[0] + '</span><span class="ax"><small>🌼 आज की चिरजा</small><span class="t">' + esc(c[1]) + '</span></span><i class="cv">›</i></a>';
     } catch (e) {}
     if (f) f.onsubmit = function (e) {
       e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10);
@@ -134,23 +143,18 @@
     var cnt = {}; TAGS.forEach(function (t) { cnt[t] = D.filter(function (c) { return c.tags.indexOf(t) >= 0; }).length; });
     var keys = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split(" ");
     app.innerHTML =
-      '<header class="top"><div class="row"><a class="back" href="/" aria-label="मुख्य">←</a><div>' + JAI + '<h1>चिरजाएँ</h1></div></div></header>' +
-      '<div class="wrap">' +
-      '<div class="box"><p class="lbl">चिरजा नंबर डालें</p><form class="num" id="nf"><input id="ni" type="number" inputmode="numeric" min="1" max="' + D.length + '" placeholder="1 – ' + D.length + '" aria-label="चिरजा नंबर"><button class="btn">खोलें</button></form></div>' +
-      '<div class="box"><p class="lbl">खोजें — कोई भी शब्द, पहले अक्षर (जैसे: म द क) या English (karni)</p>' +
-      '<div class="srch"><input id="q" type="search" autocomplete="off" placeholder="खोजें…" aria-label="खोजें" value="' + esc(st.q) + '"><button class="btn alt sm" id="kpb" type="button">क ख ग</button></div>' +
+      hdr('href="/" aria-label="मुख्य"', "चिरजाएँ") +
+      '<div class="sbar"><div class="srch"><span class="si">⌕</span><input id="q" type="search" enterkeyhint="go" autocomplete="off" placeholder="नंबर, शब्द, पहले अक्षर या karni" aria-label="खोजें" value="' + esc(st.q) + '">' +
+      '<button id="kpb" type="button" aria-label="अक्षर पैड">क ख</button></div>' +
       '<div class="kp" id="kp">' + keys.map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join("") +
-      '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div></div>' +
-      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी</button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + t + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div>' +
-      '<div class="box"><ul class="list" id="res"></ul></div>' +
-      '<div class="box big noprint"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/karni-chirja.pdf" download>📄 पूरी पुस्तक PDF डाउनलोड करें</a>' +
-      '<button class="btn alt" id="off" type="button">📥 सारी चिरजाएँ ऑफलाइन सेव करें</button></div>' +
+      '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>' +
+      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी <small>' + D.length + '</small></button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + t + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div></div>' +
+      '<div class="wrap">' +
+      '<ul class="list card" id="res"></ul>' +
+      '<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>📄 पूरी पुस्तक PDF</a><button class="act" id="off" type="button">📥 ऑफलाइन सेव</button></div>' +
       FOOT + '</div>';
     var q = document.getElementById("q");
-    document.getElementById("nf").onsubmit = function (e) {
-      e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10);
-      if (n >= 1 && n <= D.length) go("/c/" + n + "/"); else toast("1 से " + D.length + " तक नंबर डालें");
-    };
+    q.onkeydown = function (e) { if (e.key === "Enter") { var n = parseInt(q.value, 10); if (/^\s*\d+\s*$/.test(q.value) && n >= 1 && n <= D.length) go("/c/" + n + "/"); else q.blur(); } };
     q.oninput = function () { st.q = q.value; list(); };
     document.getElementById("kpb").onclick = function () { document.getElementById("kp").classList.toggle("on"); };
     document.getElementById("kp").onclick = function (e) {
@@ -183,7 +187,7 @@
   }
   function row(c, hit, href) {
     return '<li><a href="' + href + '" data-go><span class="n">' + c.n + '</span><span><span class="t">' + esc(c.t) + '</span>' +
-      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.join(" · ") + '</span>') + '</span></a></li>';
+      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.join(" · ") + '</span>') + '</span><i class="cv">›</i></a></li>';
   }
 
   /* ---------- reader ---------- */
@@ -202,18 +206,14 @@
         s.l.map(function (l, li) { return '<div class="ln" id="l' + si + "-" + li + '"><i>' + (pre ? pre + "." + (li + 1) : "") + '</i><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
     }).join("");
     app.innerHTML =
-      '<header class="top"><div class="row"><a class="back" href="/chirja/" data-go aria-label="सूची">←</a><div>' + JAI + '<h1>चिरजा ' + n + '</h1></div></div></header>' +
+      hdr('href="/chirja/" data-go aria-label="सूची"', "चिरजा " + n) +
       '<div class="wrap"><div class="ctl noprint">' +
-      '<button id="am" aria-label="अक्षर छोटे">A−</button><button id="ap" aria-label="अक्षर बड़े">A+</button>' +
-      '<button id="dk" aria-label="रात मोड">🌙</button><button id="pmb" aria-label="पाठ-मोड">📺 पाठ-मोड</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
+      '<button id="pmb" class="pri" aria-label="पाठ-मोड">📺 पाठ-मोड</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
       '<button id="sh" aria-label="शेयर">📤 भेजें</button><button id="pr" aria-label="PDF">📄 PDF</button></div>' +
-      '<h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div>' +
+      '<h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div>' +
       '<div class="lyr">' + body + '</div>' +
       '<div class="nav">' + (n > 1 ? '<a href="/c/' + (n - 1) + '/" data-go>← ' + (n - 1) + '</a>' : '') + '<a href="/chirja/" data-go>सूची</a>' + (n < D.length ? '<a href="/c/' + (n + 1) + '/" data-go>' + (n + 1) + ' →</a>' : '') + '</div>' +
       FOOT + '</div>';
-    document.getElementById("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
-    document.getElementById("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
-    document.getElementById("dk").onclick = nextMode;
     document.getElementById("sc").onclick = function () {
       var b = this;
       if (scrollT) { clearInterval(scrollT); scrollT = null; b.textContent = "▶ चलाएँ"; b.classList.remove("on"); return; }
@@ -327,9 +327,6 @@
       }
       if (sheet && (!sheet.contains(e.target) || e.target.closest(".sx,.sl"))) closeSheet();
     });
-    if (b("am")) b("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
-    if (b("ap")) b("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
-    if (b("dk")) b("dk").onclick = nextMode;
     if (b("sh")) b("sh").onclick = function () {
       var txt = "🙏 " + document.title.split(" | ")[0] + "\n" + location.origin + location.pathname;
       if (navigator.share) navigator.share({ title: document.title, text: txt }).catch(function () {});
@@ -339,7 +336,7 @@
   markTab();
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
   else if (document.querySelector("[data-home]")) { landing(); window.addEventListener("popstate", function () { if (location.pathname !== "/") location.reload(); }); }
-  else fetch("/data.json").then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
+  else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
     .catch(function () { /* keep the pre-rendered page */ });
 
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
