@@ -182,7 +182,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<div class="wrap" id="about-tpl"><div class="box"><p>यह साइट करणी माँ, आवड़ माँ और चारण परंपरा की देवियों की चिरजाओं को एक जगह, सरल रूप में सबके लिए उपलब्ध कराने का प्रयास है, ताकि मंदिर में, घर में या सामूहिक पाठ में कोई भी फोन पर आसानी से पढ़कर गा सके।</p>'
      f'<p>हर चिरजा का एक स्थायी नंबर है। सामूहिक पाठ में बस नंबर बोलिए, सब वही चिरजा खोल लेंगे।</p>'
      f'<p>हमारी सांस्कृतिक धरोहर आगे बढ़े, यही उद्देश्य है। यहाँ महात्मा ईसरदास जी का साहित्य (हरिरस, देवियांण, करण बत्तीसी आदि) और ज्ञान-कोश में चारण साहित्य की पूरी सूची भी है — आगे और ग्रंथ जुड़ते रहेंगे।</p>'
-     f'<h2 class="sec">संकलनकर्ता</h2><p><b>विक्रम चारण</b><br>सुपुत्र श्री गोपदान जी मुहड़<br>गाँव दारोई, बाड़मेर (राजस्थान)</p>'
+     f'<h2 class="sec">संकलनकर्ता</h2><p><b>विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़<br>गाँव- धारोई, बाड़मेर (राजस्थान)</p>'
      f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
      f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
      f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
@@ -297,7 +297,7 @@ section{{page-break-before:always}}.st{{margin:0 0 4mm;break-inside:avoid}}.st.t
 .ch{{break-inside:avoid;margin:0 0 5mm}}.ch .lb{{font-weight:700;color:#7B1E1E;font-size:12pt}}.mool{{font-size:15pt;margin:1mm 0 1.5mm}}
 .ar{{font-size:11.5pt;line-height:1.55;color:#3d2a18;background:rgba(184,134,43,.08);padding:1.5mm 3mm}}.ar b{{color:#7B1E1E}}
 .pr{{font-size:12pt;line-height:1.6;margin:0 0 3mm}}.end{{text-align:center;color:#B8862B;margin-top:8mm}}"""
-CREDIT_PDF = f"<b>संकलन एवं सेवा: विक्रम चारण</b><br>सुपुत्र श्री गोपदान जी मुहड़, गाँव दारोई<br>बाड़मेर (राजस्थान) · सुझाव: 9509553600"
+CREDIT_PDF = f"<b>संकलन एवं सेवा: विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़, गाँव- धारोई<br>बाड़मेर (राजस्थान) · सुझाव: 9509553600"
 def pdf(html_body, out, foot):
     out.parent.mkdir(parents=True, exist_ok=True)
     HTML(string=f'<html lang="hi"><body><span class="ft">{e(foot)}</span>{html_body}</body></html>').write_pdf(out, stylesheets=[CSS(string=PDF_CSS)])
