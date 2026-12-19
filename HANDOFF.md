@@ -39,3 +39,14 @@
 - **रिसर्च प्रॉम्प्ट:** `docs/research-prompt.md`
 - **अलग रचना:** किसी किताब के एक खंड को अलग रचना की तरह दिखाने के लिए किताब के फ़ोल्डर में `site.json` बनाओ, जैसे `{"अलग_रचना":[{"id":"ashtapadi","खंड":"<खंड का शीर्षक>"}]}`। फिर `sant.json` के "क्रम" में वह id भी जोड़ दो।
 - **खंड का प्रकार:** जिस खंड के "प्रकार" में "मूल" लिखा है, वह "मूल रचना" टैब में आता है। बाकी खंड "परिचय व भूमिका" टैब में आते हैं।
+
+## हरिरस — एक ही ग्रंथ (v15)
+- data/sahitya/isardas-ji/hariras/hariras.json = पाठ क (महादान जी बारहठ, अभी दोहा 1–104) + आगे पाठ ख (गुजराती स्रोत, 105–361)।
+- महादान जी का आगे का पाठ मिले → vbe-order-tracker की data/hariras-k.js में भरें (या नई JSON) → `node tools/import-vot-granth.js <vot-path>` → build।
+  स्क्रिप्ट अपने-आप जितना पाठ क है उतना लेगी, बाकी पाठ ख से; पाठ ख वाले छंदों पर "गुजराती स्रोत" का निशान अपने-आप लगता है।
+- पुराने /sahitya/isardas-ji/hariras-kh/N/ पते firebase.json redirect से /hariras/N/ पर जाते हैं।
+
+## सर्व-खोज, शेयर, PDF (v15)
+- 🔍 हर header में (app.js addSearchBtn) — चिरजाएँ (data.json) → साहित्य (public/search-sahitya.json) → ज्ञान-कोश (public/kosh.json)।
+- WhatsApp/कॉपी: app.js chirjaText / sahText — पूरा पाठ + लिंक + संकलनकर्ता-संपर्क।
+- PDF: build.py — assets/pdf/frame.svg किनारा; public/karni-chirja.pdf, public/pdf/c/N.pdf, public/pdf/<ग्रंथ>.pdf।

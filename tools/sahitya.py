@@ -160,6 +160,7 @@ def crumbs(*parts):
     return '<nav class="crumb">' + " › ".join(out) + "</nav>"
 
 
+SRCNOTE = '<small class="srcn">गुजराती स्रोत (पाठ ख) से · महादान जी का पाठ मिलने पर बदलेगा</small>'
 CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button id="sh" aria-label="भेजें">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
 
 
@@ -377,7 +378,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 nxt = f'<a href="{b.chh_url(n+1)}">{e(chhand_label(b.chh[n][1]))} →</a>' if n < len(b.chh) else f'<a href="{b.base}">सूची →</a>'
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (b.k_url(ki), K[ki-1]["शीर्षक"]), (None, lab)) +
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
-                         f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2></div></div>'
+                         f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>'
                          f'<div class="st mool lyr">{mool}</div>' +
                          ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
@@ -391,7 +392,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     return urls
 
 
-def strings(o, skip=("प्रकार", "id")):
+def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल")):
     if isinstance(o, str):
         yield o
     elif isinstance(o, list):

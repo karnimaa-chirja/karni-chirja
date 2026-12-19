@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+ <defs>
+  <radialGradient id="pg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#FFF8E9"/><stop offset=".7" stop-color="#F8EACB"/><stop offset="1" stop-color="#EBD3A3"/></radialGradient>
+  <g id="cn" fill="none" stroke="#8B1E1E" stroke-width=".45">
+   <path d="M0 22 Q0 0 22 0"/><path d="M4 22 Q4 4 22 4" stroke="#B8862B"/>
+   <circle cx="11" cy="11" r="5.2" fill="#B8862B" fill-opacity=".18"/><circle cx="11" cy="11" r="2.2" fill="#8B1E1E"/>
+   <path d="M11 3.2 L12.4 7.4 L11 6.6 L9.6 7.4Z M18.8 11 L14.6 12.4 L15.4 11 L14.6 9.6Z M11 18.8 L9.6 14.6 L11 15.4 L12.4 14.6Z M3.2 11 L7.4 9.6 L6.6 11 L7.4 12.4Z" fill="#8B1E1E"/>
+   <path d="M22 2 q6 3 12 0 q6 -3 12 0" stroke="#B8862B"/><path d="M2 22 q3 6 0 12 q-3 6 0 12" stroke="#B8862B"/>
+  </g>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".55" fill="#B8862B"/></pattern>
+ </defs>
+ <rect width="210" height="297" fill="#F9EDD2"/><rect width="210" height="297" fill="url(#pg)" opacity=".8"/>
+ <rect x="7" y="7" width="196" height="283" fill="none" stroke="#8B1E1E" stroke-width="1.1"/>
+ <rect x="9" y="9" width="192" height="279" fill="none" stroke="#B8862B" stroke-width=".5"/>
+ <rect x="10.2" y="10.2" width="189.6" height="276.6" fill="none" stroke="url(#dots)" stroke-width="1.6"/>
+ <rect x="12" y="12" width="186" height="273" fill="none" stroke="#8B1E1E" stroke-width=".35"/>
+ <use href="#cn" transform="translate(9 9)"/>
+ <use href="#cn" transform="translate(201 9) scale(-1 1)"/>
+ <use href="#cn" transform="translate(9 288) scale(1 -1)"/>
+ <use href="#cn" transform="translate(201 288) scale(-1 -1)"/>
+ <g transform="translate(105 9)" fill="#8B1E1E"><path d="M-14 0 q7 -4 14 0 q7 -4 14 0" fill="none" stroke="#B8862B" stroke-width=".5"/><circle r="2.4" fill="#FFF8E9" stroke="#8B1E1E" stroke-width=".5"/><circle r="1"/></g>
+ <g transform="translate(105 288)" fill="#8B1E1E"><path d="M-14 0 q7 4 14 0 q7 4 14 0" fill="none" stroke="#B8862B" stroke-width=".5"/><circle r="2.4" fill="#FFF8E9" stroke="#8B1E1E" stroke-width=".5"/><circle r="1"/></g>
+</svg>

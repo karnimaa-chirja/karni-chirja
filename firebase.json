@@ -79,6 +79,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "regex": "^/sahitya/isardas-ji/hariras-kh/(.*)$",
+        "destination": "/sahitya/isardas-ji/hariras/:1",
+        "type": 301
+      }
     ]
   }
 }

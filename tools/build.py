@@ -59,7 +59,8 @@ def dcirc(t):
     return f'<span class="dn"><i>श्री</i><b>{e(mid)}</b>' + ('<i>माँ</i>' if t != "माताजी" else "") + '</span>'
 
 JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>'
-FOOT = f'<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a href="/about/">इस साइट के बारे में</a></div>'
+FOOT = (f'<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br>'
+        '<a class="fwa" href="https://wa.me/919509553600?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%BE%2C%20%E0%A4%9A%E0%A4%BF%E0%A4%B0%E0%A4%9C%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%B5%3A%20">💬 सुझाव / संपर्क: 9509553600</a> · <a href="/about/">परिचय</a></div>')
 
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
@@ -129,6 +130,7 @@ for st_ in sahitya.load(ROOT):
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
+    '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">🔍</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><div id="ringh"></div>'
     f'<a class="banner" href="/chirja/">' + (f'<img src="{hero_img}" alt="" fetchpriority="high">' if hero_img else "") +
     f'<span class="bx"><small>जय माँ करणी · जय माँ आवड़</small><b>{len(D)} चिरजाएँ, एक जगह</b><i>नंबर बोलिए, सब साथ गाइए</i></span></a>'
     f'<form class="numbar" id="nf" action="/chirja/"><label for="ni">चिरजा नंबर</label><input id="ni" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
@@ -179,12 +181,22 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<header class="top"><a class="back" href="/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>साइट के बारे में</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
      f'<div class="wrap" id="about-tpl"><div class="box"><p>यह साइट करणी माँ, आवड़ माँ और चारण परंपरा की देवियों की चिरजाओं को एक जगह, सरल रूप में सबके लिए उपलब्ध कराने का प्रयास है, ताकि मंदिर में, घर में या सामूहिक पाठ में कोई भी फोन पर आसानी से पढ़कर गा सके।</p>'
      f'<p>हर चिरजा का एक स्थायी नंबर है। सामूहिक पाठ में बस नंबर बोलिए, सब वही चिरजा खोल लेंगे।</p>'
-     f'<p>हमारी सांस्कृतिक धरोहर आगे बढ़े, यही उद्देश्य है। आगे महात्मा ईसरदास जी का देवियाण और अन्य डिंगल साहित्य भी जोड़ा जाएगा।</p>'
+     f'<p>हमारी सांस्कृतिक धरोहर आगे बढ़े, यही उद्देश्य है। यहाँ महात्मा ईसरदास जी का साहित्य (हरिरस, देवियांण, करण बत्तीसी आदि) और ज्ञान-कोश में चारण साहित्य की पूरी सूची भी है — आगे और ग्रंथ जुड़ते रहेंगे।</p>'
+     f'<h2 class="sec">संकलनकर्ता</h2><p><b>विक्रम चारण</b><br>सुपुत्र श्री गोपदान जी मुहड़<br>गाँव दारोई, बाड़मेर (राजस्थान)</p>'
+     f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
+     f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
      f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
+# सर्व-खोज के लिए साहित्य का हल्का सूचकांक: [पता, ग्रंथ, छंद-नाम, मूल पाठ]
+_si = []
+for _s in sahitya.load(ROOT):
+    for _b in _s.books:
+        for _n, _c, _kk in _b.chh:
+            _si.append([_b.chh_url(_n), _b.d["शीर्षक"], sahitya.chhand_label(_c), " / ".join(sahitya.plain(l) for l in _c.get("मूल_पाठ", []))])
+(OUT / "search-sahitya.json").write_text(json.dumps(_si, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव
 for _sid, _rx in {"isardas-ji": "ईसरदास|इसरदास|ईशरदास|इशरदास"}.items():
@@ -263,21 +275,77 @@ def lastmod(u):
 (OUT / "robots.txt").write_text(f"User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + (f"\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)\n" + "\n".join(f"- [{t}]({SITE}{u})" for t, u in sahitya.LLMS) if SAH else "") + "\n", encoding="utf-8")
 
-# book PDF
+# PDF — ऐतिहासिक किनारे वाले पेज (assets/pdf/frame.svg): पूरी पुस्तक, हर चिरजा अलग, हर ग्रंथ अलग
 from weasyprint import HTML, CSS
-font = (ROOT / "fonts/m.ttf").as_uri(); fontb = (ROOT / "fonts/mb.ttf").as_uri()
-toc = "".join(f'<div class="toc"><span>{c["n"]}. {e(c["t"])}</span></div>' for c in D)
-chs = "".join(f'<section><h2>चिरजा {c["n"]}</h2><p class="tg">{" · ".join(c["tags"])}</p>{stanzas(c)}</section>' for c in D)
-book = f"""<html lang="hi"><body><div class="cover"><p class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</p><h1>{NAME}</h1><p>{len(D)} चिरजाएँ</p><p class="cr">{CREDIT}</p><p class="url">{SITE.replace('https://','')}</p></div>
-<div class="tocw"><h2>सूची</h2>{toc}</div>{chs}</body></html>"""
-css = f"""@font-face{{font-family:M;src:url({font});font-weight:400}}@font-face{{font-family:M;src:url({fontb});font-weight:700}}
-@page{{size:A4;margin:16mm 16mm 18mm;@bottom-center{{content:"{NAME} · " counter(page);font-family:M;font-size:9pt;color:#7a6553}}}}
-body{{font-family:M;font-size:15pt;line-height:1.6;color:#1a1008}}
-.cover{{text-align:center;padding-top:60mm;page-break-after:always}}.cover h1{{font-size:34pt;color:#7B1E1E;margin:10mm 0 4mm}}.jai{{color:#E2711D;font-size:14pt}}.cr{{margin-top:40mm;font-weight:700}}.url{{color:#7a6553}}
-.tocw{{page-break-after:always}}.toc{{font-size:12pt;line-height:1.5}}h2{{color:#7B1E1E;font-size:20pt;margin:0 0 1mm}}.tg{{color:#7a6553;font-size:11pt;margin:0 0 3mm}}
-section{{page-break-before:always}}.st{{margin:0 0 4mm;break-inside:avoid}}.st.tek{{background:#FDEBD3;padding:2mm 3mm;border-radius:2mm}}.h{{font-size:10pt;color:#7B1E1E;font-weight:700}}
-.ln{{padding-left:6mm;text-indent:-6mm}}.ln.in{{padding-left:18mm}}"""
-HTML(string=book).write_pdf(OUT / "karni-chirja.pdf", stylesheets=[CSS(string=css)])
+font = (ROOT / "fonts/m.ttf").as_uri(); fontb = (ROOT / "fonts/mb.ttf").as_uri(); frame = (ROOT / "assets/pdf/frame.svg").as_uri()
+PDF_CSS = f"""@font-face{{font-family:M;src:url({font});font-weight:400}}@font-face{{font-family:M;src:url({fontb});font-weight:700}}
+@page{{size:A4;margin:24mm 22mm 24mm;background:url({frame}) no-repeat;background-size:210mm 297mm;background-position:-22mm -24mm;
+ @top-center{{content:"॥ जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़ ॥";font-family:M;font-size:9pt;color:#9a6a1f;padding-top:6mm}}
+ @bottom-center{{content:string(ft) " · " counter(page);font-family:M;font-size:8.5pt;color:#7a5a3a;padding-bottom:5mm}}}}
+@page:first{{@top-center{{content:none}}}}
+body{{font-family:M;font-size:15pt;line-height:1.62;color:#24140a}}
+.ft{{string-set:ft content();font-size:0;line-height:0;height:0;overflow:hidden}}.ks{{margin-top:8mm}}.ks h2{{border-top:.3mm solid #c9a76a;padding-top:4mm}}
+.cover{{text-align:center;padding-top:42mm;page-break-after:always}}.cover h1{{font-size:32pt;color:#7B1E1E;margin:8mm 0 3mm;line-height:1.25}}
+.cover .om{{font-size:30pt;color:#B8862B}}.jai{{color:#C2410C;font-size:13pt}}.sub{{font-size:14pt;color:#5a3a1a}}
+.cr{{margin-top:34mm;font-size:12pt;line-height:1.7}}.cr b{{color:#7B1E1E;font-size:14pt}}.url{{color:#7a5a3a;font-size:12pt}}
+.orn{{color:#B8862B;letter-spacing:3mm;font-size:12pt;margin:5mm 0}}
+.tocw{{page-break-after:always}}.toc{{font-size:12pt;line-height:1.5;border-bottom:.2mm dotted #c9a76a;padding:.6mm 0}}
+h2{{color:#7B1E1E;font-size:19pt;margin:0 0 1mm;text-align:center}}h3{{color:#7B1E1E;font-size:15pt;margin:5mm 0 2mm;border-bottom:.3mm solid #B8862B}}
+.tg{{color:#8a6a3a;font-size:11pt;margin:0 0 4mm;text-align:center}}
+section{{page-break-before:always}}.st{{margin:0 0 4mm;break-inside:avoid}}.st.tek{{background:rgba(226,113,29,.12);padding:2mm 3mm;border-left:1mm solid #C2410C}}
+.h{{font-size:10pt;color:#7B1E1E;font-weight:700}}.ln{{padding-left:6mm;text-indent:-6mm}}.ln.in{{padding-left:18mm}}
+.ch{{break-inside:avoid;margin:0 0 5mm}}.ch .lb{{font-weight:700;color:#7B1E1E;font-size:12pt}}.mool{{font-size:15pt;margin:1mm 0 1.5mm}}
+.ar{{font-size:11.5pt;line-height:1.55;color:#3d2a18;background:rgba(184,134,43,.08);padding:1.5mm 3mm}}.ar b{{color:#7B1E1E}}
+.pr{{font-size:12pt;line-height:1.6;margin:0 0 3mm}}.end{{text-align:center;color:#B8862B;margin-top:8mm}}"""
+CREDIT_PDF = f"<b>संकलन एवं सेवा: विक्रम चारण</b><br>सुपुत्र श्री गोपदान जी मुहड़, गाँव दारोई<br>बाड़मेर (राजस्थान) · सुझाव: 9509553600"
+def pdf(html_body, out, foot):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    HTML(string=f'<html lang="hi"><body><span class="ft">{e(foot)}</span>{html_body}</body></html>').write_pdf(out, stylesheets=[CSS(string=PDF_CSS)])
+def cover(title, sub):
+    return (f'<div class="cover"><div class="om">॥ श्री ॥</div><p class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</p><h1>{e(title)}</h1><p class="sub">{e(sub)}</p>'
+            f'<div class="orn">✦ ✦ ✦</div><p class="cr">{CREDIT_PDF}</p><p class="url">{SITE.replace("https://", "")}</p></div>')
+def chirja_sec(c):
+    return f'<section><h2>चिरजा {c["n"]}</h2><h2 style="font-size:16pt">{e(c["t"])}</h2><p class="tg">{" · ".join(DN.get(t, t) for t in c["tags"])}</p>{stanzas(c)}<div class="end">॥ जय माँ ॥</div></section>'
+toc = "".join(f'<div class="toc">{c["n"]}. {e(c["t"])}</div>' for c in D)
+pdf(cover(NAME, f"{len(D)} चिरजाएँ") + f'<div class="tocw"><h2>सूची</h2>{toc}</div>' + "".join(chirja_sec(c) for c in D), OUT / "karni-chirja.pdf", NAME)
+for c in D:  # हर चिरजा का अपना PDF
+    pdf(chirja_sec(c).replace("<section>", '<section style="page-break-before:auto">') + f'<p class="tg" style="margin-top:10mm">{CREDIT_PDF}<br>{SITE.replace("https://", "")}/c/{c["n"]}/</p>',
+        OUT / "pdf/c" / f'{c["n"]}.pdf', f'चिरजा {c["n"]} · {NAME}')
+def sah_items(items):
+    h = ""
+    for x in items:
+        if "मूल_पाठ" in x:
+            mp = x["मूल_पाठ"]
+            lines = mp if sahitya.is_lines(mp) else [mp]
+            h += f'<div class="ch"><div class="lb">{e(sahitya.chhand_label(x))}</div><div class="mool">' + "".join(f'<div class="ln">{e(sahitya.plain(l))}</div>' for l in lines) + "</div>"
+            vy = x.get("व्याख्या") or []
+            if vy:
+                h += '<div class="ar"><b>अर्थ:</b> ' + " ".join(e(sahitya.plain(v)) for v in vy) + "</div>"
+            h += "</div>"
+        elif "पाठ" in x:
+            pp = x["पाठ"]
+            if sahitya.is_lines(pp):
+                h += '<div class="pr">' + "<br>".join(e(sahitya.plain(l)) for l in pp) + "</div>"
+            else:
+                h += f'<div class="pr">{e(sahitya.plain(pp))}</div>'
+        elif "सामग्री" in x:
+            h += (f'<h3>{e(x.get("शीर्षक", ""))}</h3>' if x.get("शीर्षक") else "") + sah_items(x["सामग्री"])
+    return h
+SAH_PDF = {}
+for _s in sahitya.load(ROOT):
+    for _b in _s.books:
+        d_ = _b.d
+        body = cover(d_["शीर्षक"], (d_.get("उपशीर्षक", "") + " · " + d_.get("रचयिता", _s.name)).strip(" ·"))
+        body += f'<div class="tocw"><h2>विषय-सूची</h2>' + "".join(f'<div class="toc">{i}. {e(k["शीर्षक"])}</div>' for i, k in enumerate(d_["खंड"], 1)) + "</div>"
+        body += "".join(f'<div class="ks"><h2>{e(k["शीर्षक"])}</h2>{sah_items(k.get("सामग्री", []))}</div>' for k in d_["खंड"])
+        pdf(body, OUT / "pdf" / f"{_b.id}.pdf", f'{d_["शीर्षक"]} · {_s.name}')
+        SAH_PDF[_b.base] = f"/pdf/{_b.id}.pdf"
+# ग्रंथ के हर पेज के बटनों में उसी ग्रंथ का PDF लिंक
+for _base, _pu in SAH_PDF.items():
+    for _f in (OUT / _base.strip("/")).rglob("index.html"):
+        _h = _f.read_text(encoding="utf-8")
+        if 'id="fvs"' in _h:
+            _f.write_text(_h.replace('♡ पसंद</button></div>', f'♡ पसंद</button><a class="pdfb" href="{_pu}" download>📕 PDF</a></div>', 1), encoding="utf-8")
 
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 (OUT / "version.json").write_text(json.dumps({"v": ASSET_V}), encoding="utf-8")

@@ -129,6 +129,147 @@
     return res.slice(0, 60);
   }
 
+  /* ---------- 🔍 सर्व-खोज: हर पेज के ऊपर — पहले चिरजाएँ, फिर साहित्य, फिर ज्ञान-कोश ---------- */
+  var RING = [["श्री करणी माँ", "करणी"], ["श्री आवड़ माँ", "आवड़"], ["श्री हिंगलाज माँ", "हिंगलाज"], ["श्री राजल माँ", "राजल"], ["श्री देवल माँ", "देवल"],
+    ["श्री बायण माँ", "बायण"], ["श्री इन्द्रबाईसा", "इन्द्र"], ["श्री सोनल माँ", "सोनल"], ["श्री मोगल माँ", "मोगल"], ["श्री खोडियार माँ", "खोडियार"],
+    ["श्री तेमड़ेराय", "तेमड"], ["श्री डूंगरराय", "डूंगरराय"], ["श्री चाळराय", "चाळराय"], ["देशनोक धाम", "देशनोक"], ["महात्मा ईसरदास जी", "ईसरदास"],
+    ["हरिरस", "हरिरस"], ["देवियांण", "देवियांण"], ["रातीजगा चिरजा", "रातीजगा"], ["मेहाई महिमा", "मेहाई"], ["बीसहथी माँ", "बीसहथ"]];
+  var TYPE_MSG = ["माँ की आराधना खोजें…", "चिरजा का कोई भी शब्द लिखें…", "साहित्य और छंद खोजें…", "कवि या ग्रंथ का नाम…", "जैसे: करणी, देशनोक, हरिरस…"];
+  function ringHTML(cls) {
+    var one = RING.map(function (r) { return '<button type="button" class="rn" data-q="' + r[1] + '">' + r[0] + '</button>'; }).join("");
+    return '<div class="ring ' + (cls || "") + '" aria-label="माँ के नाम"><div class="rt">' + one + one + '</div></div>';
+  }
+  function runRing(el) { // अपने-आप तेज़ घूमे, छूने पर रुके, हाथ से भी सरके
+    if (!el || el._r) return; el._r = 1;
+    var hold = 0, last = 0;
+    function stop() { hold = Date.now() + 2500; }
+    el.addEventListener("touchstart", stop, { passive: true }); el.addEventListener("mousedown", stop); el.addEventListener("wheel", stop, { passive: true });
+    (function step(t) {
+      if (!document.body.contains(el)) return;
+      var dt = last ? Math.min(50, t - last) : 16; last = t;
+      if (Date.now() > hold) { el.scrollLeft += dt * 0.09; var half = el.scrollWidth / 2; if (el.scrollLeft >= half) el.scrollLeft -= half; }
+      requestAnimationFrame(step);
+    })(0);
+  }
+  function typeAnim(inp) { // खोज-पट्टी में अपने-आप टाइप होता संदेश
+    var m = 0, i = 0, dir = 1;
+    (function tick() {
+      if (!document.body.contains(inp)) return;
+      if (inp.value) { inp.placeholder = ""; setTimeout(tick, 400); return; }
+      var w = TYPE_MSG[m]; i += dir;
+      inp.placeholder = "🔍 " + w.slice(0, i);
+      if (i >= w.length) { dir = -1; setTimeout(tick, 1300); return; }
+      if (i <= 0) { dir = 1; m = (m + 1) % TYPE_MSG.length; }
+      setTimeout(tick, dir > 0 ? 70 : 28);
+    })();
+  }
+  var SX = null; // {sah:[...], kosh:[...]}
+  function sk2(x) { return skel(String(x)); }
+  function loadAll() {
+    var ps = [];
+    if (!D) ps.push(fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); }));
+    else if (!IDX.length) buildIndex();
+    if (!SX) ps.push(Promise.all([fetch("/search-sahitya.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("/kosh.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (a) {
+        SX = { sah: a[0].map(function (x) { return { x: x, k: sk2(x[1] + " " + x[2] + " " + x[3]) }; }), kosh: a[1].map(function (x) { return { x: x, k: sk2(x[0] + " " + x[1] + " " + x[2]) }; }) };
+      }));
+    return Promise.all(ps);
+  }
+  function openSearch(q0) {
+    if (document.querySelector(".usx")) return;
+    var o = document.createElement("div"); o.className = "usx";
+    o.innerHTML = '<div class="ush"><button class="usc" type="button" aria-label="बंद करें">‹</button><input id="uq" type="search" enterkeyhint="search" autocomplete="off" aria-label="सब में खोजें"></div>' +
+      ringHTML("rs") + '<div class="usr" id="usr"><p class="ush2">🪔 चिरजाएँ · 📜 साहित्य · 📚 ज्ञान-कोश — सब एक जगह। ऊपर घूमते नाम दबाएँ या कुछ भी लिखें।</p></div>';
+    document.body.appendChild(o); document.documentElement.classList.add("usopen");
+    var inp = o.querySelector("#uq"), out = o.querySelector("#usr"), t = null;
+    typeAnim(inp); runRing(o.querySelector(".ring"));
+    function close() { o.remove(); document.documentElement.classList.remove("usopen"); }
+    o.querySelector(".usc").onclick = close;
+    o.addEventListener("click", function (e) {
+      var r = e.target.closest(".rn"); if (r) { inp.value = r.getAttribute("data-q"); run(); }
+      if (e.target.closest("a")) setTimeout(close, 0);
+    });
+    function run() {
+      var q = inp.value.trim();
+      if (q.length < 1) { out.innerHTML = ""; return; }
+      out.innerHTML = '<p class="ush2">खोज रहे हैं…</p>';
+      loadAll().then(function () {
+        if (inp.value.trim() !== q) return;
+        var oldTag = st.tag; st.tag = ""; var ch = search(q); st.tag = oldTag;
+        var seen = {}, chs = [];
+        ch.forEach(function (r) { if (!seen[r.e.c.n]) { seen[r.e.c.n] = 1; chs.push(r); } });
+        var dev = Object.keys(DN).filter(function (k) { return q.indexOf(k) >= 0 || k.indexOf(q) === 0; })[0];
+        var sq = skel(q), toks = sq.split(" ").filter(Boolean);
+        function hit(k) { return toks.length && toks.every(function (w) { return k.indexOf(w) >= 0; }); }
+        var sh = SX.sah.filter(function (e) { return hit(e.k); }).slice(0, 40), kh = SX.kosh.filter(function (e) { return hit(e.k); }).slice(0, 60);
+        var h = "";
+        if (dev) h += '<a class="card srow" href="/chirja/?d=' + encodeURIComponent(dev) + '"><span class="n">🙏</span><span class="ax"><b>' + dn(dev) + ' — पूरा पेज</b><small>चिरजाएँ + ज्ञान-कोश की सारी रचनाएँ, वीडियो</small></span><i class="cv">›</i></a>';
+        h += '<h3 class="ugh">🪔 चिरजाएँ <small>' + chs.length + '</small></h3>' + (chs.length ? '<ul class="list card">' + chs.slice(0, 25).map(function (r) { return row(r.e.c, r.e.t, "/c/" + r.e.c.n + "/?l=" + r.e.si + "-" + r.e.li); }).join("") + "</ul>" : '<p class="ush2">चिरजाओं में नहीं मिला।</p>');
+        h += '<h3 class="ugh">📜 साहित्य <small>' + sh.length + '</small></h3>' + (sh.length ? '<ul class="list card">' + sh.map(function (e) { var x = e.x; return '<li><a href="' + esc(x[0]) + '"><span class="n">📜</span><span><span class="t">' + esc(x[2]) + ' — ' + esc(x[1]) + '</span><span class="hit">' + esc(x[3].slice(0, 90)) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + "</ul>" : '<p class="ush2">साहित्य में नहीं मिला।</p>');
+        h += '<h3 class="ugh">📚 ज्ञान-कोश <small>' + kh.length + '</small></h3>' + (kh.length ? '<ul class="list card klist">' + kh.map(function (e) { var r = e.x; return kRow([r[0], r[1], r[2], r[3], r[4]]); }).join("") + "</ul>" : '<p class="ush2">ज्ञान-कोश में नहीं मिला।</p>');
+        out.innerHTML = h; paintFav(out);
+      });
+    }
+    inp.addEventListener("input", function () { clearTimeout(t); t = setTimeout(run, 200); });
+    if (q0) { inp.value = q0; run(); } else setTimeout(function () { inp.focus(); }, 50);
+    loadAll();
+  }
+  function addSearchBtn() {
+    [].forEach.call(document.querySelectorAll(".top .hz"), function (hz) {
+      if (hz.querySelector(".usb")) return;
+      var b = document.createElement("button"); b.className = "usb"; b.type = "button"; b.setAttribute("aria-label", "सब में खोजें"); b.textContent = "🔍";
+      hz.insertBefore(b, hz.firstChild);
+    });
+    var tw = document.getElementById("tw");
+    if (tw && !tw._t) { tw._t = 1; var m = 0, i = 0, dir = 1; (function tk() { if (!document.body.contains(tw)) return; var w = TYPE_MSG[m]; i += dir; tw.textContent = w.slice(0, Math.max(1, i)); if (i >= w.length) { dir = -1; setTimeout(tk, 1300); return; } if (i <= 0) { dir = 1; m = (m + 1) % TYPE_MSG.length; } setTimeout(tk, dir > 0 ? 70 : 28); })(); }
+    var rh = document.getElementById("ringh"); if (rh && !rh.firstChild) { rh.innerHTML = ringHTML(); runRing(rh.querySelector(".ring")); }
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".usb,.usbig")) { e.preventDefault(); openSearch(); return; }
+    var r = e.target.closest && e.target.closest("#ringh .rn");
+    if (r) { var q = r.getAttribute("data-q"); if (DN[q]) location.href = "/chirja/?d=" + encodeURIComponent(q); else openSearch(q); }
+  });
+
+  /* ---------- 📲 WhatsApp पर भेजें / कॉपी: पूरा पाठ + साइट का लिंक ---------- */
+  var WASVG = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  var SIG = "\n\n— 🙏 करणी माँ की चिरजाएँ व चारण साहित्य\n" + location.origin + "\nसंकलन: विक्रम चारण · सुझाव: 9509553600";
+  function chirjaText(c, n) {
+    return "🙏 *चिरजा " + n + " — " + c.t + "*\n(" + c.tags.map(dn).join(", ") + ")\n\n" +
+      c.s.map(function (s) { return s.l.join("\n"); }).join("\n\n") + "\n\n📖 पढ़ें: " + location.origin + "/c/" + n + "/" + SIG;
+  }
+  function copyText(t) {
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t); } catch (e) {}
+    return new Promise(function (ok) { var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); ok(); });
+  }
+  function shareText(t, how) {
+    var p = copyText(t);
+    if (how === "cp") { Promise.resolve(p).then(function () { toast("📋 पाठ और लिंक कॉपी हो गया — कहीं भी पेस्ट करें"); }, function () { toast("कॉपी नहीं हो पाया"); }); return; }
+    toast("📋 कॉपी हो गया · WhatsApp खुल रहा है…");
+    location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+  }
+  function sahText(a) {
+    var lab = (a.querySelector(".ctitle") || {}).textContent || document.title.split(" | ")[0];
+    var book = (document.querySelector(".top .hsub") || {}).textContent || "";
+    var st = a.querySelector(".st.mool") || a.querySelector(".st");
+    var body = "";
+    if (st) { var cl = st.cloneNode(true); [].forEach.call(cl.querySelectorAll("sup"), function (x) { x.remove(); }); body = [].map.call(cl.querySelectorAll(".ln"), function (x) { return x.textContent.trim(); }).filter(Boolean).join("\n") || cl.textContent.trim(); }
+    var u = location.origin + (a.getAttribute("data-u") || location.pathname);
+    return "🙏 *" + lab.trim() + (book ? " — " + book.trim() : "") + "*\n\n" + body + "\n\n📖 अर्थ सहित पढ़ें: " + u + SIG;
+  }
+  function decorateSah(root) {
+    [].forEach.call((root || document).querySelectorAll("[data-flow] article, .sflow article"), function (a) {
+      var h = a.querySelector(".ahead"); if (!h || h.querySelector(".wa")) return;
+      if (!a.getAttribute("data-u")) a.setAttribute("data-u", location.pathname);
+      var w = document.createElement("span"); w.className = "abt";
+      w.innerHTML = '<button class="ib wa" data-sa="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sa="cp" aria-label="पाठ कॉपी करें">📋</button>';
+      h.appendChild(w);
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sa]"); if (!b) return;
+    shareText(sahText(b.closest("article")), b.getAttribute("data-sa"));
+  });
+
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
@@ -154,7 +295,7 @@
   window.addEventListener("popstate", route);
 
   var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
-  var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a href="/about/" data-go>इस साइट के बारे में</a></div>';
+  var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600">💬 सुझाव / संपर्क: 9509553600</a> · <a href="/about/" data-go>परिचय</a></div>';
 
   /* ---------- 📲 ऐप की तरह सेव (PWA) ---------- */
   var deferredPrompt = null;
@@ -204,6 +345,7 @@
     };
   }
   function markTab() {
+    setTimeout(addSearchBtn, 0);
     var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/kosh\//.test(p) ? "/kosh/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
@@ -382,7 +524,7 @@
     a.setAttribute("data-n", n);
     a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
       c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + dn(t) + '</a>'; }).join("") + '</div></div>' +
-      '<button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib" data-a="sh" aria-label="भेजें">📤</button><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></div>' +
+      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-a="cp" aria-label="पाठ कॉपी करें">📋</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
       '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
           s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
@@ -415,12 +557,9 @@
     flow.onclick = function (e) {
       var b = e.target.closest("[data-a]"); if (!b) return;
       var m = +b.closest("article").getAttribute("data-n"), c = D[m - 1];
-      if (b.getAttribute("data-a") === "pm") pathMode(c, m);
-      else {
-        var url = location.origin + "/c/" + m + "/", txt = "🙏 चिरजा " + m + ": " + c.t + "\n" + url;
-        if (navigator.share) navigator.share({ title: "चिरजा " + m, text: txt }).catch(function () {});
-        else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
-      }
+      var act = b.getAttribute("data-a");
+      if (act === "pm") pathMode(c, m);
+      else if (act === "wa" || act === "cp") shareText(chirjaText(c, m), act);
     };
     applyPrefs(); wake();
     if (new URLSearchParams(location.search).get("path") === "1") pathMode(c0, n);
@@ -524,10 +663,11 @@
       var h1 = document.querySelector(".top h1"), hs = document.querySelector(".top .hsub");
       FL = Flow({
         box: box, keys: keys, start: start, name: "lasts", initialEl: box.firstElementChild,
-        added: function (el) { applyArth(el); },
+        added: function (el) { applyArth(el); decorateSah(el.parentNode || el); },
         render: function (i) {
           return fetch(keys[i]).then(function (r) { return r.text(); }).then(function (h) {
             var a = new DOMParser().parseFromString(h, "text/html").querySelector("[data-flow] > article");
+            if (a) a.setAttribute("data-u", keys[i]);
             return a ? document.importNode(a, true) : null;
           });
         },
@@ -543,7 +683,7 @@
     }).catch(function () {});
   }
   function sahitya() {
-    var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); sahityaFlow();
+    var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); decorateSah(); sahityaFlow();
     var sheet = null;
     function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
     document.addEventListener("click", function (e) {
