@@ -359,7 +359,7 @@ a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center
 .kmore{display:block;margin:8px 4px 2px;font-size:14px;font-weight:700;color:var(--mar);text-decoration:none}
 /* ❤️ पसंद + चिरजा के नीचे ज्ञान-कोश */
 li.kr{position:relative}ul.list li.kr>a{padding-right:70px}
-button.fv{position:absolute;right:34px;top:8px;border:0;background:none;font-size:19px;line-height:1;padding:6px;cursor:pointer;color:var(--mar)}
+button.fv{position:absolute;right:34px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:19px;line-height:1;padding:6px;cursor:pointer;color:var(--mar)}
 .ib.fvb.on,button.fv.on{color:#c0262d}
 .ctl .fvb{border:0;background:var(--card);box-shadow:var(--sh);border-radius:16px;height:40px;padding:0 14px;font:inherit;font-size:15px;font-weight:700}
 .krel{margin:10px 2px 4px}
@@ -368,3 +368,10 @@ details.kdet>summary{cursor:pointer;font-weight:700;color:var(--mar);font-size:1
 details.kdet>summary::-webkit-details-marker{display:none}details.kdet>summary small{color:var(--mute);font-weight:400}
 details.kdet[open]>summary{margin-bottom:6px}
 .kt:nth-child(8){background:linear-gradient(135deg,#fff,#ffe4e6)}
+/* देवी के गोल बटन: अंदर पूरा नाम */
+.dc .dn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-align:center;padding:0 3px}
+.dc .dn i{font-style:normal;font-size:10.5px;font-weight:600;opacity:.92}
+.dc .dn b{font-size:14px;font-weight:800;margin:1px 0;letter-spacing:-.2px}
+.dv{width:78px}.dv b{font-size:12.5px}
+.kgrp{margin-bottom:10px}.kgrp>b{display:block;font-size:16px;color:var(--mar);padding:2px 2px 4px}
+.kdh{scroll-margin-top:150px}

@@ -4,6 +4,8 @@
   "use strict";
   var D = null, IDX = [], app = document.getElementById("app");
   var TAGS = ["करणी", "आवड़", "हिंगलाज", "राजल", "देवल", "बायण", "माताजी"];
+  var DN = { "करणी": "श्री करणी माँ", "आवड़": "श्री आवड़ माँ", "हिंगलाज": "श्री हिंगलाज माँ", "राजल": "श्री राजल माँ", "देवल": "श्री देवल माँ", "बायण": "श्री बायण माँ", "माताजी": "श्री माताजी" };
+  function dn(t) { return DN[t] || t; }
   var st = { tag: "", q: "" };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -212,7 +214,7 @@
     var qs = new URLSearchParams(location.search);
     if (qs.get("d") !== null) st.tag = qs.get("d");
     if (qs.get("n") && +qs.get("n") >= 1 && +qs.get("n") <= D.length) { location.replace("/c/" + (+qs.get("n")) + "/"); return; }
-    document.title = (st.tag ? st.tag + " माँ की चिरजाएँ" : "सभी " + D.length + " चिरजाएँ") + " | करणी माँ की चिरजाएँ";
+    document.title = (st.tag ? dn(st.tag) + " की चिरजाएँ" : "सभी " + D.length + " चिरजाएँ") + " | करणी माँ की चिरजाएँ";
     var cnt = {}; TAGS.forEach(function (t) { cnt[t] = D.filter(function (c) { return c.tags.indexOf(t) >= 0; }).length; });
     var keys = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split(" ");
     app.innerHTML =
@@ -221,9 +223,9 @@
       '<button id="kpb" type="button" aria-label="अक्षर पैड">क ख</button></div>' +
       '<div class="kp" id="kp">' + keys.map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join("") +
       '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>' +
-      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी <small>' + D.length + '</small></button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + t + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div></div>' +
+      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी <small>' + D.length + '</small></button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + dn(t) + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div></div>' +
       '<div class="wrap">' +
-      '<ul class="list card" id="res"></ul>' +
+      '<ul class="list card" id="res"></ul><div id="kdevi"></div>' +
       '<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>📄 पूरी पुस्तक PDF</a><button class="act" id="off" type="button">📥 ऑफलाइन सेव</button></div>' +
       FOOT + '</div>';
     var q = document.getElementById("q");
@@ -239,10 +241,10 @@
     };
     document.getElementById("chips").onclick = function (e) {
       var t = e.target.getAttribute("data-t"); if (t === null) return;
-      st.tag = t; history.replaceState({}, "", "/chirja/" + (t ? "?d=" + encodeURIComponent(t) : "")); [].forEach.call(this.children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); list();
+      st.tag = t; history.replaceState({}, "", "/chirja/" + (t ? "?d=" + encodeURIComponent(t) : "")); [].forEach.call(this.children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); list(); kdevi();
     };
     document.getElementById("off").onclick = saveOffline;
-    list();
+    list(); kdevi();
   }
   function list() {
     var ul = document.getElementById("res"); if (!ul) return;
@@ -260,7 +262,7 @@
   }
   function row(c, hit, href) {
     return '<li><a href="' + href + '" data-go><span class="n">' + c.n + '</span><span><span class="t">' + esc(c.t) + '</span>' +
-      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.join(" · ") + '</span>') + '</span><i class="cv">›</i></a></li>';
+      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.map(dn).join(" · ") + '</span>') + '</span><i class="cv">›</i></a></li>';
   }
 
   /* ---------- reader ---------- */
@@ -335,28 +337,51 @@
 
   /* ---------- चिरजा: एक लेख ---------- */
   function terOf(c) { for (var i = 0; i < c.s.length; i++) if (c.s[i].k === "टेर") return c.s[i]; return null; }
-  var KMAA = { "करणी": ["d0", "करणी माँ"], "आवड़": ["d1", "आवड़ माँ"], "हिंगलाज": ["d2", "हिंगलाज माँ"] };
-  function koshMore(c) {
-    var t = c.tags.filter(function (x) { return KMAA[x]; })[0], m = t ? KMAA[t] : ["d4", "अन्य शक्तियों"];
-    return '<div class="krel noprint" data-d="' + m[0] + '"><a class="kmore" href="/kosh/maa/#' + m[0] + '">📚 ' + m[1] + ' की और चिरजाएँ, स्तुतियाँ — ज्ञान-कोश ›</a></div>';
-  }
+  /* ---------- ज्ञान-कोश से देवी-वार रचनाएँ (kosh-rel.json) ---------- */
   var RELP = null;
+  function rel() { RELP = RELP || fetch("/kosh-rel.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return null; }); return RELP; }
+  var VIC = { "चिरजा": "🪔", "गीत": "🎶", "छंद": "📿", "दोहे": "✒️", "कवित्त-सवैया": "📜", "काव्य": "🌼", "कविता": "🖋️", "ग़ज़ल": "🎼", "बात": "🗣️", "लेख": "📰", "जीवनी": "👤", "वीडियो": "▶️", "ग्रंथ-सूची": "📚" };
+  function ytB(v) { return '<button class="yt" data-v="' + v[0] + '" type="button" aria-label="वीडियो: ' + esc(v[1]) + '"><img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span><b>' + esc(v[1]) + '</b></button>'; }
+  function kRow(r) {
+    return '<li class="kr"><a href="https://charans.org' + esc(r[3]) + '" target="_blank" rel="noopener"><span class="n">' + (VIC[r[2]] || "📄") + '</span><span><span class="t">' + esc(r[0]) + '</span><span class="tags">' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + (r[4] ? " · ▶" : "") + '</span></span><i class="ext">↗</i></a>' +
+      '<button class="fv" type="button" aria-label="पसंद" data-t="' + esc(r[0]) + '" data-u="https://charans.org' + esc(r[3]) + '" data-s="' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + '">♡</button></li>';
+  }
+  function koshMore(c) {
+    var t = c.tags[0] || "माताजी";
+    return '<div class="krel noprint" data-d="' + t + '"><a class="kmore" href="/chirja/?d=' + encodeURIComponent(t) + '#kdevi">📚 ' + dn(t) + ' की और रचनाएँ — ज्ञान-कोश ›</a></div>';
+  }
   function fillRel(a) {
     var box = a.querySelector(".krel"); if (!box) return;
-    RELP = RELP || fetch("/kosh-rel.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return null; });
-    RELP.then(function (R) {
-      var g = R && R[box.getAttribute("data-d")]; if (!g) return;
-      box.innerHTML = '<details class="kdet"><summary>📚 ' + esc(g.n) + ' की और ' + g.c + ' रचनाएँ' + (g.v.length ? " · ▶ वीडियो" : "") + ' <small>ज्ञान-कोश से</small></summary>' +
-        (g.v.length ? '<div class="ytg">' + g.v.map(function (v) { return '<button class="yt" data-v="' + v[0] + '" type="button" aria-label="वीडियो: ' + esc(v[1]) + '"><img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span><b>' + esc(v[1]) + '</b></button>'; }).join("") + '</div>' : "") +
-        '<ul class="list klist">' + g.r.map(function (r) { return '<li class="kr"><a href="https://charans.org' + esc(r[3]) + '" target="_blank" rel="noopener"><span class="n">🪔</span><span><span class="t">' + esc(r[0]) + '</span><span class="tags">' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + '</span></span><i class="ext">↗</i></a></li>'; }).join("") + '</ul>' +
-        '<a class="kmore" href="/kosh/maa/#' + box.getAttribute("data-d") + '">सभी ' + g.c + ' देखें ›</a></details>';
+    rel().then(function (R) {
+      var t = box.getAttribute("data-d"), g = R && R[t]; if (!g || !g.c) return;
+      box.innerHTML = '<details class="kdet"><summary>📚 ' + dn(t) + ' की और ' + g.c + ' रचनाएँ' + (g.v.length ? " · ▶ वीडियो" : "") + ' <small>ज्ञान-कोश से</small></summary>' +
+        (g.v.length ? '<div class="ytg">' + g.v.slice(0, 4).map(ytB).join("") + '</div>' : "") +
+        '<ul class="list klist">' + g.r.slice(0, 6).map(kRow).join("") + '</ul>' +
+        '<a class="kmore" href="/chirja/?d=' + encodeURIComponent(t) + '#kdevi">सभी ' + g.c + ' रचनाएँ देखें ›</a></details>';
+      paintFav(box);
+    });
+  }
+  function kdevi() {
+    var box = document.getElementById("kdevi"); if (!box) return;
+    var t = st.tag; box.innerHTML = "";
+    if (!t) return;
+    rel().then(function (R) {
+      var g = R && R[t]; if (!g || !g.c || st.tag !== t) return;
+      var by = {}, order = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"];
+      g.r.forEach(function (r) { (by[r[2]] = by[r[2]] || []).push(r); });
+      box.innerHTML = '<h2 class="sec kdh">📚 ' + dn(t) + ' — ज्ञान-कोश से <small class="cnt">' + g.c + ' रचनाएँ</small></h2>' +
+        '<p class="knote">ये रचनाएँ charans.org की हैं, कवियों की अपनी। टैप करते ही पूरा पाठ वहाँ खुलेगा। ♡ दबाकर "मेरी पसंद" में रखें।</p>' +
+        (g.v.length ? '<div class="box"><b>▶ वीडियो</b><div class="ytg">' + g.v.map(ytB).join("") + '</div></div>' : "") +
+        order.filter(function (v) { return by[v]; }).map(function (v) { return '<div class="box kgrp"><b>' + (VIC[v] || "📄") + " " + v + ' <small class="cnt">' + by[v].length + '</small></b><ul class="list klist">' + by[v].map(kRow).join("") + '</ul></div>'; }).join("");
+      paintFav(box);
+      if (location.hash === "#kdevi") setTimeout(function () { box.scrollIntoView(); }, 50);
     });
   }
   function chirjaArticle(n) {
     var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
     a.setAttribute("data-n", n);
     a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
-      c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div></div>' +
+      c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + dn(t) + '</a>'; }).join("") + '</div></div>' +
       '<button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib" data-a="sh" aria-label="भेजें">📤</button><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></div>' +
       '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +

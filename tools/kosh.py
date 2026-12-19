@@ -19,6 +19,10 @@ BHAG = ["चारण परिचय", "चारण कीर्ति स्�
 RELATED = lambda rx, title: ""
 
 
+def maa_vids_all(V):
+    return [v for v in V if re.search(r"चिरजा|माता|माँ|मां|भवानी|रातीजगा|देवी", v["t"] + v["on"])]
+
+
 def slug(i):
     return str(i)
 
@@ -83,16 +87,29 @@ def build(ROOT, OUT, page, JAI, FOOT):
             rs.sort(key=lambda r: (VORDER.index(r["v"]) if r["v"] in VORDER else 99, r["t"]))
             chips.append(f'<a class="chip" href="#d{i}">{e(dname)} <small>{len(rs)}</small></a>')
             parts.append(f'<h2 class="sec" id="d{i}">🙏 {e(dname)} <small class="cnt">{len(rs)}</small></h2><div class="box">{rlist(rs)}</div>')
-    # हर चिरजा के नीचे दिखाने के लिए: देवी-वार चुनी रचनाएँ + वीडियो (public/kosh-rel.json)
-    REL = {}
-    PRI = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य"]
-    for i, (dname, rx) in enumerate(DEVIS):
-        rs = [r for r in maa if re.search(rx, r["t"])]
-        rs.sort(key=lambda r: (PRI.index(r["v"]) if r["v"] in PRI else 9, -len(r["yt"])))
-        vs = [v["v"] for v in V if re.search(rx, v["t"] + " " + v["on"])]
-        vs += [y for r in rs for y in r["yt"] if y not in vs]
-        REL["d" + str(i)] = {"n": dname, "r": [[r["t"], r["p"], r["v"], r["u"].replace(SRC, "")] for r in rs[:6]], "c": len(rs),
-                             "v": [[y, VT.get(y, {}).get("t", "")] for y in vs[:4]]}
+    # देवी-वार (हमारी चिरजाओं के tag के हिसाब से): पूरे कोश में जहाँ भी उस देवी का नाम आया — public/kosh-rel.json
+    NAMES = r"करणीदान|करणी दान|देवीदान|देवी दान|हिंगलाज ?दान|हिंगऴाज ?दान|हिंगळाज ?दान|करणी ई |न करणी"
+    DRX = {"करणी": r"करणी|करनी|करणीजी|करन्नल|करनल|करनेल|करनला|करनादे|देशाण|देसाण|देशनोक|किनियाण|किनियांण|मेहाई|बीसहथ|सुवाप|मथाणियाराय|डाढाळी",
+           "आवड़": r"आवड|तेमड|तैमड|तनोट|हाकरा|स्वांगिया|सांगिया|नेस आवड",
+           "हिंगलाज": r"हिंगलाज|हिंगळाज|हिंगऴाज",
+           "राजल": r"राजल",
+           "देवल": r"देवलजी|देवल माता|देवल मा|देवल रो|देवल महिमा|श्रीदेवल|छँद देवल|महादेवी देवल|शक्ति देवल|देवल वंदना",
+           "बायण": r"बायण|बायांण"}
+    PRI = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"]
+    REL, taken = {}, set()
+    def head(t):
+        return re.sub(NAMES, "", t.split(" – ")[0].split(" - ")[0])
+    def pack(rs, vs, n):
+        rs.sort(key=lambda r: (PRI.index(r["v"]) if r["v"] in PRI else 99, -len(r["yt"])))
+        vids = list(dict.fromkeys(vs + [y for r in rs for y in r["yt"]]))
+        return {"n": n, "c": len(rs), "r": [[r["t"], r["p"], r["v"], r["u"].replace(SRC, ""), 1 if r["yt"] else 0] for r in rs],
+                "v": [[y, VT.get(y, {}).get("t", "")] for y in vids[:12]]}
+    for tag, rx in DRX.items():
+        rs = [r for r in R if re.search(rx, head(r["t"]))]
+        taken |= {r["u"] for r in rs}
+        vs = [v["v"] for v in V if re.search(rx, re.sub(NAMES, "", v["t"] + " " + v["on"]))]
+        REL[tag] = pack(rs, vs, tag)
+    REL["माताजी"] = pack([r for r in maa if r["u"] not in taken], [v["v"] for v in maa_vids_all(V)], "माताजी")
     (OUT / "kosh-rel.json").write_text(json.dumps(REL, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rest = [r for r in maa if r["u"] not in used]
     if rest:
