@@ -32,9 +32,14 @@ if (ROOT / "assets/img").is_dir():
             (OUT / "img" / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, OUT / "img" / rel)
             IMG.add(rel)
+            if f.suffix.lower() in (".jpg", ".jpeg", ".png") and f.stat().st_size > 60_000:  # भारी फ़ोटो का हल्का WebP
+                from PIL import Image as _I
+                w = rel.rsplit(".", 1)[0] + ".webp"
+                _im = _I.open(f).convert("RGB"); _im.thumbnail((1080, 1080)); _im.save(OUT / "img" / w, "WEBP", quality=74, method=4)
+                IMG.add(w)
 def img(stem):
     """stem जैसे 'hero' या 'devi/karni' — jpg/png/webp में जो मिले उसका पता, नहीं तो None."""
-    for ext in (".jpg", ".jpeg", ".webp", ".png"):
+    for ext in (".webp", ".jpg", ".jpeg", ".png"):
         if stem + ext in IMG:
             return f"/img/{stem}{ext}"
     return None
@@ -129,6 +134,7 @@ HOME = (
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
     + HOME_SAH +
+    f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
 page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
@@ -140,13 +146,21 @@ page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अ
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
 
 # chirja pages
+KMAA = {"करणी": ("d0", "करणी माँ"), "आवड़": ("d1", "आवड़ माँ"), "हिंगलाज": ("d2", "हिंगलाज माँ")}
+def kosh_more(c):
+    """चिरजा पेज के नीचे: ज्ञान-कोश में इसी देवी की और रचनाएँ (65 वाली सूची अलग ही रहती है)"""
+    if not (ROOT / "data/kosh/charans-org.json").exists():
+        return ""
+    t = next((t for t in c["tags"] if t in KMAA), None)
+    a, n = KMAA[t] if t else ("d4", "अन्य शक्तियों")
+    return f'<a class="card srow kosh-cta" href="/kosh/maa/#{a}"><span class="n">📚</span><span class="ax"><b>{n} की और चिरजाएँ, स्तुतियाँ</b><small>ज्ञान-कोश · माँ का गुणगान</small></span><i class="cv">›</i></a>'
 for c in D:
     n = c["n"]
     ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": f"Karni Mata Chirja {n}", "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
     nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
     body = (f'<header class="top"><a class="back" href="/chirja/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>चिरजा {n}</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
             f'<div class="wrap"><h2 class="ctitle">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{t}</a>' for t in c["tags"])}</div>'
-            f'<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{FOOT}</div>')
+            f'<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
 
 # about
@@ -161,11 +175,25 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
 KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
+# संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव
+for _sid, _rx in {"isardas-ji": "ईसरदास|इसरदास|ईशरदास|इशरदास"}.items():
+    _f = OUT / "sahitya" / _sid / "index.html"
+    _x = kosh.RELATED(_rx, "ईसरदास जी — लेख, रचनाएँ, वीडियो")
+    if _f.exists() and _x:
+        _h = _f.read_text(encoding="utf-8")
+        _i = _h.rfind('<div class="foot">')
+        _f.write_text(_h[:_i] + _x + _h[_i:], encoding="utf-8")
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)
 
 # 404
-(OUT / "404.html").write_text((OUT / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
+page("/404/", f"पेज नहीं मिला | {NAME}", "यह पेज नहीं मिला।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>पेज नहीं मिला</h1></div></header>'
+     '<div class="wrap" data-sahitya><div class="box" style="text-align:center;padding:26px 16px"><div style="font-size:46px">🙏</div><h2 style="margin:8px 0">यह पेज नहीं मिला</h2>'
+     '<p class="intro">पता बदल गया होगा या गलत लिखा है। नीचे से आगे बढ़िए।</p>'
+     f'<p><a class="btn go" href="/">🏠 मुख्य पेज</a></p><p><a href="/chirja/">🪔 सभी {len(D)} चिरजाएँ</a> · <a href="/sahitya/">📜 साहित्य</a> · <a href="/kosh/">📚 ज्ञान-कोश</a></p></div>{FOOT}</div>')
+(OUT / "404.html").write_text((OUT / "404/index.html").read_text(encoding="utf-8").replace('<meta name="robots" content="max-image-preview:large">', '<meta name="robots" content="noindex">'), encoding="utf-8")
+shutil.rmtree(OUT / "404")
 
 # manifest + icons
 (OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone",
@@ -220,7 +248,7 @@ def lastmod(u):
         parts = u.strip("/").split("/")
         return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else gdate("data/sahitya")
     return d_site
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + f"<url><loc>{SITE}/karni-chirja.pdf</loc></url></urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + (f"\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)\n" + "\n".join(f"- [{t}]({SITE}{u})" for t, u in sahitya.LLMS) if SAH else "") + "\n", encoding="utf-8")
 

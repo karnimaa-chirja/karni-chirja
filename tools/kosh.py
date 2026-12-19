@@ -16,6 +16,9 @@ VICON = {"चिरजा": "🪔", "गीत": "🎶", "छंद": "📿", "�
 BHAG = ["चारण परिचय", "चारण कीर्ति स्तम्भ", "साहित्य", "चारणा री बातां", "गीत संगीत", "तीर्थस्थल", "काव्य जगत", "राजस्थानी सबदकोश", "अन्य"]
 
 
+RELATED = lambda rx, title: ""
+
+
 def slug(i):
     return str(i)
 
@@ -50,7 +53,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
                 + (f'<b>{e(v["t"])}</b>' if v["t"] else "") + '</button>')
 
     def row(r, show_poet=True):
-        meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + ([r["d"][:4]] if r.get("d") else [])
+        meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + (["पोस्ट: " + r["d"][:4]] if r.get("d") else [])
         yt = (f'<details class="kyt"><summary>▶ {len(r["yt"])} वीडियो</summary><div class="ytg">{"".join(ytbtn(v) for v in r["yt"])}</div></details>'
               if r["yt"] else "")
         return (f'<li class="kr"><a href="{e(r["u"])}" target="_blank" rel="noopener"><span class="n">{VICON.get(r["v"], "📄")}</span>'
@@ -134,9 +137,18 @@ def build(ROOT, OUT, page, JAI, FOOT):
         subs = defaultdict(list)
         for r in rs:
             subs[r["sub"] or b].append(r)
-        inner = "".join(f'<h2 class="sec">{e(s)} <small class="cnt">{len(x)}</small></h2><div class="box">{rlist(sorted(x, key=lambda r: r["d"]))}</div>'
-                        for s, x in sorted(subs.items(), key=lambda kv: -len(kv[1])))
-        put(f"/kosh/bhag/{BHAG.index(b) if b in BHAG else 99}/", b, b, f'<p class="intro">charans.org का "{e(b)}" भाग — {len(rs)} पेज।</p>' + NOTE + inner, sub=f"{len(rs)} पेज")
+        bi = BHAG.index(b) if b in BHAG else 99
+        inner, big = "", []
+        for si, (s, x) in enumerate(sorted(subs.items(), key=lambda kv: -len(kv[1]))):
+            x = sorted(x, key=lambda r: r["d"])
+            if len(x) > 40:  # भारी हिस्सा अपने अलग पेज पर, ताकि सस्ता फ़ोन न अटके
+                put(f"/kosh/bhag/{bi}/{si}/", s, s, f'<p class="intro">{e(b)} › {e(s)} — {len(x)} रचनाएँ, विधा के अनुसार।</p>' + NOTE + by_vidha(x),
+                    back=f"/kosh/bhag/{bi}/", sub=f"{len(x)} रचनाएँ")
+                big.append(f'<li><a href="/kosh/bhag/{bi}/{si}/"><span class="n">{len(x)}</span><span><span class="t">{e(s)}</span><span class="tags">पूरी सूची खोलें</span></span><i class="cv">›</i></a></li>')
+            else:
+                inner += f'<h2 class="sec">{e(s)} <small class="cnt">{len(x)}</small></h2><div class="box">{rlist(x)}</div>'
+        top = f'<div class="box"><ul class="list">{"".join(big)}</ul></div>' if big else ""
+        put(f"/kosh/bhag/{bi}/", b, b, f'<p class="intro">charans.org का "{e(b)}" भाग — {len(rs)} पेज।</p>' + NOTE + top + inner, sub=f"{len(rs)} पेज")
 
     # ---------- वीडियो ----------
     byp = defaultdict(list)
@@ -166,6 +178,18 @@ def build(ROOT, OUT, page, JAI, FOOT):
         f'<p class="intro" style="margin-top:14px">कुल {len(R)} रचनाएँ/पेज, {len(pc)} कवि, {len(V)} वीडियो — सूची {e(D.get("तारीख़", ""))} की।</p>' + NOTE,
         back="/", sub=f"{len(R)} रचनाएँ · {len(pc)} कवि · {len(V)} वीडियो",
         desc="चारण साहित्य का ज्ञान-कोश: माँ करणी, आवड़ की चिरजाएँ-स्तुतियाँ, कवि, ग्रंथ, विधा और भजन-वीडियो — व्यवस्थित सूची।")
+
+    # दूसरे हिस्सों से जोड़ने के लिए: किसी विषय की रचनाएँ + वीडियो
+    def related(rx, title):
+        rs = [r for r in R if re.search(rx, r["t"]) or re.search(rx, r["p"])]
+        vs = [v for v in V if re.search(rx, v["t"] + " " + v["on"])]
+        if not rs and not vs:
+            return ""
+        return (f'<h2 class="sec">📚 {e(title)} <small class="cnt">ज्ञान-कोश से</small></h2>'
+                + (f'<div class="box">{rlist(rs)}</div>' if rs else "")
+                + (f'<details class="box kg"><summary><b>▶ वीडियो</b> <small class="cnt">{len(vs)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in vs)}</div></details>' if vs else ""))
+    global RELATED
+    RELATED = related
 
     # खोज के लिए हल्की सूची
     (OUT / "kosh.json").write_text(json.dumps([[r["t"], r["p"], r["v"], r["u"].replace(SRC, ""), len(r["yt"])] for r in R], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

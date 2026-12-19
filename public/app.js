@@ -155,7 +155,7 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest) return;
     if (e.target.closest("[data-inst],.instbtn")) { e.preventDefault(); doInstall(); return; }
-    if (e.target.closest(".inst .ix")) { store.set("instx", String(Date.now() + 3 * 864e5)); var b = document.querySelector(".inst"); if (b) b.remove(); }
+    if (e.target.closest(".inst .ix")) { store.set("instx", String(Date.now() + 30 * 864e5)); var b = document.querySelector(".inst"); if (b) b.remove(); }
   });
 
   /* ---------- मुख पेज: पहले से बना है, सिर्फ़ नंबर-डिब्बा और आज की चिरजा ---------- */
@@ -309,6 +309,11 @@
 
   /* ---------- चिरजा: एक लेख ---------- */
   function terOf(c) { for (var i = 0; i < c.s.length; i++) if (c.s[i].k === "टेर") return c.s[i]; return null; }
+  var KMAA = { "करणी": ["d0", "करणी माँ"], "आवड़": ["d1", "आवड़ माँ"], "हिंगलाज": ["d2", "हिंगलाज माँ"] };
+  function koshMore(c) {
+    var t = c.tags.filter(function (x) { return KMAA[x]; })[0], m = t ? KMAA[t] : ["d4", "अन्य शक्तियों"];
+    return '<a class="kmore noprint" href="/kosh/maa/#' + m[0] + '">📚 ' + m[1] + ' की और चिरजाएँ, स्तुतियाँ — ज्ञान-कोश ›</a>';
+  }
   function chirjaArticle(n) {
     var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
     a.setAttribute("data-n", n);
@@ -318,7 +323,7 @@
       '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
           s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
-      }).join("") + '</div></div>';
+      }).join("") + '</div></div>' + koshMore(c);
     return a;
   }
   function reader(n, hl) {
@@ -537,7 +542,7 @@
     });
   }
   markTab(); setTimeout(showInstall, 0);
-  if (document.querySelector("[data-kosh]")) { kosh(); }
+  if (document.querySelector("[data-kosh],button.yt")) { kosh(); }
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
   else if (document.querySelector("[data-home]")) { landing(); window.addEventListener("popstate", function () { if (location.pathname !== "/") location.reload(); }); }
   else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })

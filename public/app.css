@@ -356,3 +356,4 @@ details.kg[open]>summary b::after{content:" ▴"}
 html.bw .kt:nth-child(1){background:#fff;border:2px solid #000}html.bw .kt:nth-child(1) b,html.bw .kt:nth-child(1) small{color:#000}
 html.bw .knote{background:#fff;border:2px dashed #000}
 a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:4px}
+.kmore{display:block;margin:8px 4px 2px;font-size:14px;font-weight:700;color:var(--mar);text-decoration:none}

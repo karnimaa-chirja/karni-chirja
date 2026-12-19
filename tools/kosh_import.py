@@ -10,6 +10,10 @@ OE = json.load(open(SRC / "oembed.json", encoding="utf-8")) if (SRC / "oembed.js
 VID = {"poetry (mixed)": "काव्य", "lekh": "लेख", "kavita": "कविता", "doha": "दोहे", "geet": "गीत", "baat": "बात", "chhand": "छंद",
        "gazal": "ग़ज़ल", "biography": "जीवनी", "other": "अन्य", "kavitt/savaiya": "कवित्त-सवैया", "chirja": "चिरजा", "video": "वीडियो", "granth index": "ग्रंथ-सूची"}
 MAA = re.compile("करणी|करनी|करनीजी|चिरज|आवड़|आवड|हिंगलाज|हिंगळाज|देशनोक|तेमड़|तनोट|चाळराय|चालराय|डूंगरराय|इन्द्रबाई|इंन्द्रबाई|इन्द्रकँवर|सायर|माताजी|मातेश्वरी|भवानी|देवी|बिरवड़ी|सोनल|मोगल|खोडियार|राजल|देवल|बायण|सैणी|चायणदे")
+DEAD = {"2jUB9TZN8mw", "Ho4JZI80k5s", "UjdZg9C2jdU", "c8GdTg4bDW0"}  # YouTube से हट चुके
+def vid_of(x):
+    m = re.search(r"(?:v=|youtu\.be/|embed/)([\w-]{11})", x) or re.fullmatch(r"([\w-]{11})", x)
+    return m and m.group(1)
 rows, seen = [], set()
 for r in F["rows"]:
     if r["section"] == "About" or r["url"] in seen:
@@ -20,11 +24,11 @@ for r in F["rows"]:
     head = re.sub(r"करणीदान|देवीदान|देवी दान|करणी ई |न करणी|गंगा", "", r["title"].split(" – ")[0].split(" - ")[0])
     maa = r["type"] == "chirja" or bool(MAA.search(head)) or any(c in ("माँ करनी", "देवियाँ", "तीर्थस्थल", "चिरजायें") for c in cats)
     rows.append({"id": r["id"], "t": r["title"], "p": poet, "v": VID.get(r["type"], "अन्य"), "s": r["section"].replace("Other (not under any menu section)", "अन्य"),
-                 "sub": r["sub"], "g": r["granth"], "u": r["url"], "d": r["date"], "yt": r["yt"], "maa": maa})
+                 "sub": r["sub"], "g": r["granth"], "u": r["url"], "d": r["date"], "yt": [v for v in dict.fromkeys(vid_of(y) for y in r["yt"]) if v and v not in DEAD], "maa": maa})
 vids, vseen = [], set()
 for y in F["ytrows"]:
     vid = re.search(r"v=([\w-]{11})", y[4]); vid = vid and vid.group(1)
-    if not vid or vid in vseen: continue
+    if not vid or vid in vseen or vid in DEAD: continue
     vseen.add(vid)
     o = OE.get(vid, {})
     vids.append({"v": vid, "t": o.get("t") or y[6] or y[1], "ch": o.get("a") or y[3], "on": y[2], "pg": y[5]})
