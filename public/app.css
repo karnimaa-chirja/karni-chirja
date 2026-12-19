@@ -58,3 +58,33 @@ html.dark .ln.hl{background:#4a3410}
 .big .btn{width:100%}
 .empty{color:var(--mute);padding:14px 4px}
 @media print{.top,.ctl,.nav,.foot,.noprint{display:none!important}body{background:#fff;color:#000}.st{border:0;background:none!important;padding:4px 0}.lyr{font-size:16pt}}
+/* ---------- साहित्य ---------- */
+.slink{display:block;text-decoration:none;font-weight:700;color:var(--mar);font-size:18px}
+.top .hsub{font-size:14px;opacity:.9}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.7}
+.crumb a{color:var(--mar)}
+.binfo h2{margin:0;color:var(--mar);font-size:24px;line-height:1.4}
+.binfo .sub{margin:2px 0 10px;color:var(--mute)}
+.binfo div{font-size:16px}
+.btn.go{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px}
+.toc summary{font-weight:700;color:var(--mar);cursor:pointer;font-size:18px;min-height:32px}
+.kl{margin:8px 0 0;padding-left:22px}
+.kl li{margin:6px 0}
+.kl li>a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0 4px -22px}
+.grid a{height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--tek);color:var(--mar);text-decoration:none;font-weight:700}
+.grid a.on{background:var(--mar);color:#fff}
+.tx{white-space:pre-wrap;tab-size:2;margin:0 0 10px;font-size:calc(var(--fs) - 3px);line-height:1.7}
+.s-title{font-size:calc(var(--fs) + 6px);font-weight:700;color:var(--mar);text-align:center}
+.s-cn{font-weight:700;text-align:center;color:var(--mar)}
+.s-pd{padding-left:14px;border-left:3px solid var(--gold)}
+.kh{color:var(--mar);font-size:22px;line-height:1.4;margin:6px 0 10px}
+.sh{color:var(--mar);font-size:20px}
+.mool{background:var(--tek);border-color:var(--gold)}
+.mool .ln span{white-space:pre-wrap;text-indent:0;padding-left:0}
+.mool sup a,.tx sup a{color:var(--mar);text-decoration:none;font-weight:700;padding:0 2px}
+.vy .tx:last-child,.sha .tx:last-child{margin-bottom:0}
+.sha .tx{margin:0 0 4px}
+.sha .tx:target{background:#ffe9b0;border-radius:6px}
+.crow{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.pic{display:block;max-width:100%;margin:10px auto;border-radius:10px}

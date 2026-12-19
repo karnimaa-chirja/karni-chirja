@@ -108,6 +108,7 @@
       '<header class="top">' + JAI + '<h1>करणी माँ की चिरजाएँ</h1></header>' +
       '<div class="wrap">' +
       '<div class="box"><p class="lbl">चिरजा नंबर डालें</p><form class="num" id="nf"><input id="ni" type="number" inputmode="numeric" min="1" max="' + D.length + '" placeholder="1 – ' + D.length + '" aria-label="चिरजा नंबर"><button class="btn">खोलें</button></form></div>' +
+      '<a class="box slink" href="/sahitya/">📚 साहित्य: ईसरदास जी और अन्य संतों के ग्रंथ →</a>' +
       '<div class="box"><p class="lbl">खोजें — कोई भी शब्द, पहले अक्षर (जैसे: म द क) या English (karni)</p>' +
       '<div class="srch"><input id="q" type="search" autocomplete="off" placeholder="खोजें…" aria-label="खोजें" value="' + esc(st.q) + '"><button class="btn alt sm" id="kpb" type="button">क ख ग</button></div>' +
       '<div class="kp" id="kp">' + keys.map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join("") +
@@ -218,6 +219,7 @@
   }
 
   function route() {
+    if (document.querySelector("[data-sahitya]")) return;
     var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/);
     if (m && +m[1] >= 1 && +m[1] <= D.length) {
       var l = new URLSearchParams(location.search).get("l");
@@ -226,7 +228,20 @@
     else home();
   }
 
-  fetch("/data.json").then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
+  /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
+  function sahitya() {
+    var b = function (id) { return document.getElementById(id); };
+    if (b("am")) b("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
+    if (b("ap")) b("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
+    if (b("dk")) b("dk").onclick = function () { store.set("dark", store.get("dark", "0") === "1" ? "0" : "1"); applyPrefs(); };
+    if (b("sh")) b("sh").onclick = function () {
+      var txt = "🙏 " + document.title.split(" | ")[0] + "\n" + location.origin + location.pathname;
+      if (navigator.share) navigator.share({ title: document.title, text: txt }).catch(function () {});
+      else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+    };
+  }
+  if (document.querySelector("[data-sahitya]")) { sahitya(); }
+  else fetch("/data.json").then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
     .catch(function () { /* keep the pre-rendered page */ });
 
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });

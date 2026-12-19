@@ -9,6 +9,7 @@ D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 NAME = "करणी माँ की चिरजाएँ"
 CREDIT = "संकलन एवं सेवा: विक्रम चारण, बाड़मेर (राजस्थान)"
 
+_poster = (OUT / "poster.pdf").read_bytes() if (OUT / "poster.pdf").exists() else None  # poster.py से बना, मिटना नहीं चाहिए
 if OUT.exists():
     shutil.rmtree(OUT)
 (OUT / "fonts").mkdir(parents=True)
@@ -56,7 +57,7 @@ def stanzas(c):
 rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(c["tags"])}</span></span></a></li>' for c in D)
 home_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "hi", "creator": {"@type": "Person", "name": "विक्रम चारण"}}, ensure_ascii=False)
 page("/", f"{NAME} — {len(D)} चिरजा, नंबर से खोजें", f"करणी माता और आवड़ माता की {len(D)} चिरजाएँ (चरजा) — नंबर से खोलें, पहले अक्षर से खोजें, बड़े अक्षर, ऑफलाइन, PDF डाउनलोड। Karni Mata chirja lyrics.",
-     f'<header class="top">{JAI}<h1>{NAME}</h1></header><div class="wrap"><p>करणी माता और आवड़ माता की {len(D)} चिरजाएँ। हर चिरजा का एक स्थायी नंबर है। Karni Mata &amp; Aavad Mata chirja (charja) lyrics.</p><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>',
+     f'<header class="top">{JAI}<h1>{NAME}</h1></header><div class="wrap"><p>करणी माता और आवड़ माता की {len(D)} चिरजाएँ। हर चिरजा का एक स्थायी नंबर है। Karni Mata &amp; Aavad Mata chirja (charja) lyrics.</p><a class="box slink" href="/sahitya/">📚 साहित्य: ईसरदास जी और अन्य संतों के ग्रंथ →</a><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>',
      f'<script type="application/ld+json">{home_ld}</script>')
 
 # chirja pages
@@ -77,6 +78,13 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<p>हमारी सांस्कृतिक धरोहर आगे बढ़े, यही उद्देश्य है। आगे महात्मा ईसरदास जी का देवियाण और अन्य डिंगल साहित्य भी जोड़ा जाएगा।</p>'
      f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
 
+# साहित्य (data/sahitya/ की हर किताब अपने आप)
+sys.path.insert(0, str(ROOT / "tools"))
+import sahitya
+SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT)
+if _poster:
+    (OUT / "poster.pdf").write_bytes(_poster)
+
 # 404
 (OUT / "404.html").write_text((OUT / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
 
@@ -93,10 +101,10 @@ for sz in (192, 512):
     im.save(OUT / f"icon-{sz}.png")
 
 # sitemap, robots, llms.txt
-urls = ["/", "/about/"] + [f"/c/{c['n']}/" for c in D]
+urls = ["/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-(OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + "\n", encoding="utf-8")
+(OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + ("\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)" if SAH else "") + "\n", encoding="utf-8")
 
 # book PDF
 from weasyprint import HTML, CSS
