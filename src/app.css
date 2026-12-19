@@ -159,3 +159,5 @@ html.dark .sant{background:var(--card)}
 .bhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}
 @media (min-width:640px){.segs{grid-template-columns:1fr 1fr}.devis{grid-template-columns:repeat(4,1fr)}}
 @media print{.tabbar,.hero{display:none!important}body{padding:0}}
+.seg:has(.simg),.seg:has(.simg) .sx{min-height:190px}
+.seg:has(.simg) .sx{background:linear-gradient(180deg,rgba(20,5,2,0) 25%,rgba(20,5,2,.55) 55%,rgba(20,5,2,.9) 100%);text-shadow:0 1px 6px rgba(0,0,0,.6)}
