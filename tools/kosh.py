@@ -57,7 +57,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         yt = (f'<details class="kyt"><summary>▶ {len(r["yt"])} वीडियो</summary><div class="ytg">{"".join(ytbtn(v) for v in r["yt"])}</div></details>'
               if r["yt"] else "")
         return (f'<li class="kr"><a href="{e(r["u"])}" target="_blank" rel="noopener"><span class="n">{VICON.get(r["v"], "📄")}</span>'
-                f'<span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span></span><i class="ext">↗</i></a>{yt}</li>')
+                f'<span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span></span><i class="ext">↗</i></a><button class="fv" type="button" aria-label="पसंद" data-t="{e(r["t"])}" data-u="{e(r["u"])}" data-s="{e(r["v"] + (" · " + r["p"] if r["p"] else ""))}">♡</button>{yt}</li>')
 
     def rlist(rs, show_poet=True):
         return f'<ul class="list klist">{"".join(row(r, show_poet) for r in rs)}</ul>'
@@ -83,6 +83,17 @@ def build(ROOT, OUT, page, JAI, FOOT):
             rs.sort(key=lambda r: (VORDER.index(r["v"]) if r["v"] in VORDER else 99, r["t"]))
             chips.append(f'<a class="chip" href="#d{i}">{e(dname)} <small>{len(rs)}</small></a>')
             parts.append(f'<h2 class="sec" id="d{i}">🙏 {e(dname)} <small class="cnt">{len(rs)}</small></h2><div class="box">{rlist(rs)}</div>')
+    # हर चिरजा के नीचे दिखाने के लिए: देवी-वार चुनी रचनाएँ + वीडियो (public/kosh-rel.json)
+    REL = {}
+    PRI = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य"]
+    for i, (dname, rx) in enumerate(DEVIS):
+        rs = [r for r in maa if re.search(rx, r["t"])]
+        rs.sort(key=lambda r: (PRI.index(r["v"]) if r["v"] in PRI else 9, -len(r["yt"])))
+        vs = [v["v"] for v in V if re.search(rx, v["t"] + " " + v["on"])]
+        vs += [y for r in rs for y in r["yt"] if y not in vs]
+        REL["d" + str(i)] = {"n": dname, "r": [[r["t"], r["p"], r["v"], r["u"].replace(SRC, "")] for r in rs[:6]], "c": len(rs),
+                             "v": [[y, VT.get(y, {}).get("t", "")] for y in vs[:4]]}
+    (OUT / "kosh-rel.json").write_text(json.dumps(REL, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rest = [r for r in maa if r["u"] not in used]
     if rest:
         rest.sort(key=lambda r: (VORDER.index(r["v"]) if r["v"] in VORDER else 99, r["t"]))
@@ -164,7 +175,10 @@ def build(ROOT, OUT, page, JAI, FOOT):
     def tile(href, ic, t, s):
         return f'<a class="kt" href="{href}"><span class="ki">{ic}</span><b>{t}</b><small>{s}</small></a>'
     tiles = (tile("/kosh/maa/", "🙏", "माँ का गुणगान", f"{len(maa)} चिरजाएँ, स्तुतियाँ") + tile("/kosh/video/", "🎵", "वीडियो", f"{len(V)} भजन व कार्यक्रम")
-             + tile("/kosh/kavi/", "✍️", "कवि", f"{len(pc)} कवि-लेखक") + tile("/kosh/granth/", "📚", "ग्रंथ", f"{len(G)} ग्रंथ"))
+             + tile(f"/kosh/bhag/{BHAG.index('साहित्य')}/", "📜", "साहित्य व ग्रंथ", f"{bc.get('साहित्य', 0)} ग्रंथ-भाग · {len(G)} ग्रंथ")
+             + tile(f"/kosh/bhag/{BHAG.index('काव्य जगत')}/", "🌼", "काव्य जगत", f"{bc.get('काव्य जगत', 0)} कविताएँ, गीत, दोहे")
+             + tile("/kosh/kavi/", "✍️", "कवि", f"{len(pc)} कवि-लेखक") + tile("/kosh/granth/", "📚", "ग्रंथ-सूची", f"{len(G)} ग्रंथ, अध्याय-वार")
+             + tile("/kosh/bhag/3/", "🗣️", "चारणां री बातां", f"{bc.get('चारणा री बातां', 0)} ऐतिहासिक बातें") + tile("/pasand/", "❤️", "मेरी पसंद", "जो पसंद आए, एक जगह"))
     vchips = "".join(f'<a class="chip" href="/kosh/vidha/{VORDER.index(v) if v in VORDER else 99}/">{VICON.get(v, "")} {e(v)} <small>{c}</small></a>'
                      for v, c in sorted(vc.items(), key=lambda x: VORDER.index(x[0]) if x[0] in VORDER else 99))
     bl = "".join(f'<li><a href="/kosh/bhag/{BHAG.index(b) if b in BHAG else 99}/"><span class="n">{c}</span><span><span class="t">{e(b)}</span></span><i class="cv">›</i></a></li>'

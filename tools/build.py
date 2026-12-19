@@ -134,6 +134,7 @@ HOME = (
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
     + HOME_SAH +
+    '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>जो चिरजा, छंद, रचना पसंद आए — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
     f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
@@ -162,6 +163,11 @@ for c in D:
             f'<div class="wrap"><h2 class="ctitle">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{t}</a>' for t in c["tags"])}</div>'
             f'<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
+
+# ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
+page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसंद की चिरजाएँ, छंद और रचनाएँ — एक जगह।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>❤️ मेरी पसंद</h1></div>{HZ}</header>'
+     f'<div class="wrap" data-sahitya><p class="intro">जो चिरजा, छंद या रचना पसंद आए, उस पर ♡ दबाइए — सब यहाँ एक जगह। (यह सूची आपके फ़ोन में ही रहती है)</p><div class="box" id="pasand"></div>{FOOT}</div>')
 
 # about
 page("/about/", f"इस साइट के बारे में | {NAME}", "करणी माँ की चिरजाएँ — उद्देश्य और संकलन।",
@@ -232,7 +238,7 @@ d.text((70, 520), SITE.replace("https://", ""), font=fj, fill="#FFF8E7")
 og.save(OUT / "og.jpg", quality=86)
 
 # sitemap, robots, llms.txt
-urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH
+urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH + ["/pasand/"]
 import subprocess, datetime
 def gdate(path):
     try:

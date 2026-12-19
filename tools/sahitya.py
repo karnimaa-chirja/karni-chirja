@@ -160,7 +160,7 @@ def crumbs(*parts):
     return '<nav class="crumb">' + " › ".join(out) + "</nav>"
 
 
-CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button id="sh" aria-label="भेजें">📤 भेजें</button></div>'
+CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button id="sh" aria-label="भेजें">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
 
 
 def toc_block(book, open_=False, here=None):

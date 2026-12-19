@@ -357,3 +357,14 @@ html.bw .kt:nth-child(1){background:#fff;border:2px solid #000}html.bw .kt:nth-c
 html.bw .knote{background:#fff;border:2px dashed #000}
 a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:4px}
 .kmore{display:block;margin:8px 4px 2px;font-size:14px;font-weight:700;color:var(--mar);text-decoration:none}
+/* ❤️ पसंद + चिरजा के नीचे ज्ञान-कोश */
+li.kr{position:relative}ul.list li.kr>a{padding-right:70px}
+button.fv{position:absolute;right:34px;top:8px;border:0;background:none;font-size:19px;line-height:1;padding:6px;cursor:pointer;color:var(--mar)}
+.ib.fvb.on,button.fv.on{color:#c0262d}
+.ctl .fvb{border:0;background:var(--card);box-shadow:var(--sh);border-radius:16px;height:40px;padding:0 14px;font:inherit;font-size:15px;font-weight:700}
+.krel{margin:10px 2px 4px}
+details.kdet{background:var(--card);box-shadow:var(--sh);border-radius:14px;padding:8px 12px}
+details.kdet>summary{cursor:pointer;font-weight:700;color:var(--mar);font-size:15px;list-style:none;padding:4px 0}
+details.kdet>summary::-webkit-details-marker{display:none}details.kdet>summary small{color:var(--mute);font-weight:400}
+details.kdet[open]>summary{margin-bottom:6px}
+.kt:nth-child(8){background:linear-gradient(135deg,#fff,#ffe4e6)}
