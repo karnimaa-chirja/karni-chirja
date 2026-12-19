@@ -21,7 +21,7 @@ for (const id of ids) {
   kh[kh.length - 1]["सामग्री"].push(c);
 }
 const types = [...new Set(ids.map(i => K[i].chhand))];
-const hariras = { id: "hariras", "शीर्षक": m.title, "उपशीर्षक": m.note, "रचयिता": m.author, "संपादक": "महादान जी बारहठ", "विषय_संत": ["ईसरदास जी"], "भाषा": ["डिंगल", "हिन्दी"], "छंद": types.join(", "), "खंड": kh };
+const hariras = { id: "hariras", "शीर्षक": m.title + " — पाठ क", "उपशीर्षक": m.note, "रचयिता": m.author, "संपादक": "महादान जी बारहठ", "विषय_संत": ["ईसरदास जी"], "भाषा": ["डिंगल", "हिन्दी"], "छंद": types.join(", "), "खंड": kh };
 
 // ---- देवियांण ----
 const d = window.GRANTH_DATA.deviyaan;
