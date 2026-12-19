@@ -114,6 +114,36 @@
   var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
   var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a href="/about/" data-go>इस साइट के बारे में</a></div>';
 
+  /* ---------- 📲 ऐप की तरह सेव (PWA) ---------- */
+  var deferredPrompt = null;
+  function standalone() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; showInstall(); });
+  window.addEventListener("appinstalled", function () { store.set("inst", "done"); var b = document.querySelector(".inst"); if (b) b.remove(); toast("✓ ऐप फ़ोन में सेव हो गया"); });
+  function showInstall() {
+    [].forEach.call(document.querySelectorAll(".instbtn"), function (b) { b.hidden = standalone(); });
+    if (standalone() || store.get("inst", "") === "done" || Date.now() < +store.get("instx", "0") || document.querySelector(".inst")) return;
+    var top = document.querySelector(".top"); if (!top) return;
+    var b = document.createElement("div"); b.className = "inst noprint";
+    b.innerHTML = '<span class="ii">माँ</span><span class="it"><b>इसे ऐप की तरह सेव करें</b><small>फ़ोन में रहेगा · बिना लिंक ढूँढे खुलेगा · बिना नेट भी</small></span><button class="go1" data-inst>सेव करें</button><button class="ix" aria-label="बंद करें">✕</button>';
+    top.parentNode.insertBefore(b, top.nextSibling);
+  }
+  function doInstall() {
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(function (r) { if (r.outcome === "accepted") store.set("inst", "done"); deferredPrompt = null; }); return; }
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), inapp = /WhatsApp|FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua), steps;
+    if (inapp) steps = ["यह पेज अभी WhatsApp या किसी ऐप के अंदर खुला है।", "ऊपर दाएँ <b>⋮</b> दबाएँ → <b>Chrome में खोलें</b> (iPhone पर <b>Safari में खोलें</b>)।", "फिर वहाँ फिर से <b>सेव करें</b> दबाएँ।"];
+    else if (ios) steps = ["नीचे बीच में <b>शेयर ⬆</b> बटन दबाएँ।", "सूची में <b>होम स्क्रीन पर जोड़ें</b> (Add to Home Screen) चुनें।", "ऊपर <b>जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
+    else steps = ["ऊपर दाएँ Chrome का <b>⋮</b> मेन्यू दबाएँ।", "<b>ऐप इंस्टॉल करें</b> या <b>होम स्क्रीन में जोड़ें</b> चुनें।", "<b>इंस्टॉल / जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
+    var sh = document.createElement("div"); sh.className = "sheet";
+    sh.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b>📲 फ़ोन में ऐप की तरह सेव करें</b><ol class="isteps">' + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>';
+    document.body.appendChild(sh);
+    sh.onclick = function (e) { if (e.target.closest(".sx")) sh.remove(); };
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest("[data-inst],.instbtn")) { e.preventDefault(); doInstall(); return; }
+    if (e.target.closest(".inst .ix")) { store.set("instx", String(Date.now() + 3 * 864e5)); var b = document.querySelector(".inst"); if (b) b.remove(); }
+  });
+
   /* ---------- मुख पेज: पहले से बना है, सिर्फ़ नंबर-डिब्बा और आज की चिरजा ---------- */
   function landing() {
     var f = document.getElementById("nf"), max = 65;
@@ -121,6 +151,9 @@
       var all = JSON.parse(document.getElementById("aajd").textContent); max = all.length;
       var now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
       var c = all[(day * 7) % all.length], box = document.getElementById("aaj");
+      var cont = document.getElementById("cont"), lc = null, ls = null;
+      try { lc = JSON.parse(store.get("lastc", "null")); ls = JSON.parse(store.get("lasts", "null")); } catch (e) {}
+      if (cont && (lc || ls)) cont.innerHTML = [lc, ls].filter(Boolean).map(function (x) { return '<a class="aajl" href="' + esc(x.u) + '"><span class="n">📖</span><span class="ax"><small>जारी रखें — जहाँ छोड़ा था</small><span class="t">' + esc(x.t) + '</span></span><i class="cv">›</i></a>'; }).join("");
       if (box) box.innerHTML = '<a class="aajl" href="/c/' + c[0] + '/"><span class="n">' + c[0] + '</span><span class="ax"><small>🌼 आज की चिरजा</small><span class="t">' + esc(c[1]) + '</span></span><i class="cv">›</i></a>';
     } catch (e) {}
     if (f) f.onsubmit = function (e) {
@@ -194,63 +227,120 @@
   var wl = null, scrollT = null;
   function wake() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wl = w; }).catch(function () {}); } catch (e) {} }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && /^\/c\//.test(location.pathname)) wake(); });
-  function stopReader() { if (terObs) { terObs.disconnect(); terObs = null; } if (wl) { try { wl.release(); } catch (e) {} wl = null; } if (scrollT) { clearInterval(scrollT); scrollT = null; } }
+  function stopReader() { flowStop(); if (wl) { try { wl.release(); } catch (e) {} wl = null; } if (scrollT) { clearInterval(scrollT); scrollT = null; } }
 
-  function reader(n, hl) {
-    stopReader();
-    var c = D[n - 1];
-    document.title = "चिरजा " + n + " — " + c.t + " | करणी माँ की चिरजाएँ";
-    var k = 0, ind = c["in"] || [], ter = null, body = '<div class="paper">' + c.s.map(function (s, si) {
-      if (s.k === "टेर" && !ter) ter = s;
-      return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '"' + (s.k === "टेर" ? ' id="ter"' : "") + '>' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
-        s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" id="l' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
-    }).join("") + '</div>';
-    app.innerHTML =
-      hdr('href="/chirja/" data-go aria-label="सूची"', "चिरजा " + n) +
-      (ter ? '<div class="terbar noprint" id="tb" aria-hidden="true"><b>टेर</b><div class="tw"><div class="tm" id="tm">' + esc(ter.l.join("  ·  ")) + '</div></div></div>' : "") +
-      '<div class="wrap"><div class="ctl noprint">' +
-      '<button id="pmb" class="pri" aria-label="पाठ-मोड">📺 पाठ-मोड</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
-      '<button id="sh" aria-label="शेयर">📤 भेजें</button><button id="pr" aria-label="PDF">📄 PDF</button></div>' +
-      '<div class="chead"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div></div>' +
-      '<div class="lyr">' + body + '</div>' +
-      '<div class="nav">' + (n > 1 ? '<a href="/c/' + (n - 1) + '/" data-go>← ' + (n - 1) + '</a>' : '') + '<a href="/chirja/" data-go>सूची</a>' + (n < D.length ? '<a href="/c/' + (n + 1) + '/" data-go>' + (n + 1) + ' →</a>' : '') + '</div>' +
-      FOOT + '</div>';
-    document.getElementById("sc").onclick = function () {
-      var b = this;
-      if (scrollT) { clearInterval(scrollT); scrollT = null; b.textContent = "▶ चलाएँ"; b.classList.remove("on"); return; }
-      b.textContent = "⏸ रोकें"; b.classList.add("on");
-      scrollT = setInterval(function () { window.scrollBy(0, 1); if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) { clearInterval(scrollT); scrollT = null; b.textContent = "▶ चलाएँ"; b.classList.remove("on"); } }, 60);
+  /* ---------- लगातार पढ़ना: Flow इंजन (चिरजा और साहित्य दोनों) ---------- */
+  var FL = null;
+  function flowStop() { if (FL) { FL.stop(); FL = null; } }
+  function topH() { var t = document.querySelector(".top"), b = document.getElementById("tb"); return (t ? t.offsetHeight : 0) + (b ? b.offsetHeight : 0); }
+  function Flow(o) {
+    var self = {}, box = o.box, lo = o.start, hi = o.start, busy = false, cur = -1, anchor = o.start, dwellT = null, userScrolled = false, raf = 0, dead = false, auto = null;
+    var pos = document.createElement("div"); pos.className = "pos noprint";
+    pos.innerHTML = '<button class="rt" hidden></button><div class="pp"><span class="pl"></span><i class="bar"><i></i></i><button class="as" aria-label="अपने आप चलाएँ">▶</button></div>';
+    document.body.appendChild(pos);
+    var rt = pos.querySelector(".rt"), pl = pos.querySelector(".pl"), bar = pos.querySelector(".bar i"), as = pos.querySelector(".as");
+    function mark(el, i) { el.classList.add("fl"); el.setAttribute("data-i", i); return el; }
+    function add(i, before) {
+      busy = true;
+      return Promise.resolve(o.render(i)).then(function (el) {
+        busy = false;
+        if (dead || !el) return;
+        mark(el, i);
+        if (before) { var h0 = document.documentElement.scrollHeight, y0 = window.scrollY; box.insertBefore(el, box.firstChild); window.scrollTo(0, y0 + document.documentElement.scrollHeight - h0); lo = i; }
+        else { box.appendChild(el); hi = i; }
+        o.added && o.added(el, i);
+        check();
+      }, function () { busy = false; });
+    }
+    function check() {
+      if (busy || dead) return;
+      var y = window.scrollY, H = document.documentElement.scrollHeight, vh = window.innerHeight;
+      if (hi < o.keys.length - 1 && y + vh > H - vh * 1.3) { add(hi + 1, false); return; }
+      if (userScrolled && lo > 0 && y < vh * 0.7) { add(lo - 1, true); return; }
+      if (auto && hi === o.keys.length - 1 && y + vh >= H - 2) as.onclick();
+    }
+    function current() {
+      var line = topH() + (window.innerHeight - topH()) * 0.25, best = null;
+      [].forEach.call(box.children, function (el) { var r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line) best = el; });
+      if (!best) best = box.firstElementChild;
+      if (!best) return;
+      var i = +best.getAttribute("data-i");
+      if (i === cur) return;
+      cur = i; pl.innerHTML = o.label(i); bar.style.width = ((i + 1) / o.keys.length * 100) + "%";
+      if (location.pathname !== o.keys[i]) try { history.replaceState(history.state, "", o.keys[i]); } catch (e) {}
+      o.onCur && o.onCur(i, best);
+      store.set(o.name, JSON.stringify({ u: o.keys[i], t: o.text(i) }));
+      clearTimeout(dwellT);
+      dwellT = setTimeout(function () { anchor = cur; rt.hidden = true; }, 3000);
+      if (Math.abs(cur - anchor) >= 2) { rt.hidden = false; rt.innerHTML = '↩ आप <b>' + esc(o.text(anchor)) + '</b> पढ़ रहे थे · <u>वापस जाएँ</u>'; }
+      else rt.hidden = true;
+    }
+    function onScroll() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (window.scrollY > 30) userScrolled = true; current(); check(); }); }
+    self.go = function (i) {
+      var el = box.querySelector('[data-i="' + i + '"]');
+      if (el) { anchor = i; rt.hidden = true; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - topH() - 6, behavior: "smooth" }); }
     };
-    document.getElementById("sh").onclick = function () {
-      var url = location.origin + "/c/" + n + "/", txt = "🙏 चिरजा " + n + ": " + c.t + "\n" + url;
-      if (navigator.share) navigator.share({ title: "चिरजा " + n, text: txt }).catch(function () {});
-      else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+    rt.onclick = function () { self.go(anchor); };
+    as.onclick = function () {
+      if (auto) { clearInterval(auto); auto = null; as.textContent = "▶"; as.classList.remove("on"); return; }
+      as.textContent = "⏸"; as.classList.add("on");
+      auto = setInterval(function () { window.scrollBy(0, 1); }, Math.max(28, 75 - (fs - 21) * 3));
     };
-    document.getElementById("pr").onclick = function () { window.print(); };
-    document.getElementById("pmb").onclick = function () { pathMode(c, n); }; applyPrefs();
-    terBar();
-    if (new URLSearchParams(location.search).get("path") === "1") pathMode(c, n);
-    wake();
-    if (hl) { var el = document.getElementById("l" + hl); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 50); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    self.stop = function () { dead = true; window.removeEventListener("scroll", onScroll); clearInterval(auto); clearTimeout(dwellT); pos.remove(); };
+    if (o.initialEl) { mark(o.initialEl, o.start); setTimeout(function () { current(); check(); }, 30); }
+    else add(o.start, false).then(function () { current(); o.ready && o.ready(); });
+    return self;
   }
 
-  /* ---------- टेर पट्टी: टेर ऊपर से निकल जाए तो छोटी पट्टी में ऊपर चिपकी, चलती रहे ---------- */
-  var terObs = null;
-  function terBar() {
-    if (terObs) { terObs.disconnect(); terObs = null; }
-    var tb = document.getElementById("tb"), t = document.getElementById("ter"), tm = document.getElementById("tm");
-    if (!tb || !t) return;
-    var top = document.querySelector(".top"); tb.style.top = (top ? top.offsetHeight : 0) + "px";
-    function fit() {
-      var d = tm.scrollWidth - tm.parentNode.clientWidth;
-      tm.classList.toggle("run", d > 4); tm.style.setProperty("--d", -Math.max(0, d + 12) + "px");
-      tm.style.setProperty("--s", Math.max(6, d / 22) + "s");
-    }
-    if ("IntersectionObserver" in window) {
-      terObs = new IntersectionObserver(function (en) { tb.classList.toggle("show", !en[0].isIntersecting && en[0].boundingClientRect.top < 0); fit(); }, { rootMargin: "-" + ((top ? top.offsetHeight : 0) + 4) + "px 0px 0px 0px" });
-      terObs.observe(t);
-    }
-    tb.onclick = function () { t.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  /* ---------- चिरजा: एक लेख ---------- */
+  function terOf(c) { for (var i = 0; i < c.s.length; i++) if (c.s[i].k === "टेर") return c.s[i]; return null; }
+  function chirjaArticle(n) {
+    var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
+    a.setAttribute("data-n", n);
+    a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
+      c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div></div>' +
+      '<button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib" data-a="sh" aria-label="भेजें">📤</button></div>' +
+      '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
+        return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
+          s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
+      }).join("") + '</div></div>';
+    return a;
+  }
+  function reader(n, hl) {
+    stopReader();
+    var c0 = D[n - 1];
+    app.innerHTML = hdr('href="/chirja/" data-go aria-label="सूची"', "चिरजा " + n) +
+      '<div class="terbar noprint" id="tb"><b>टेर</b><div class="tm" id="tm"></div></div>' +
+      '<div class="wrap"><div id="flow"></div><div class="fend">🙏 जय माँ करणी · सभी ' + D.length + ' चिरजाएँ पूरी</div>' + FOOT + '</div>';
+    var flow = document.getElementById("flow"), tm = document.getElementById("tm"), h1 = document.querySelector(".top h1");
+    var tb = document.getElementById("tb"), hd = document.querySelector(".top"); if (tb && hd) tb.style.top = hd.offsetHeight + "px";
+    FL = Flow({
+      box: flow, keys: D.map(function (c) { return "/c/" + c.n + "/"; }), start: n - 1, name: "lastc",
+      render: function (i) { return chirjaArticle(i + 1); },
+      label: function (i) { return '📍 <b>चिरजा ' + (i + 1) + '</b><small>' + (i + 1) + '/' + D.length + '</small>'; },
+      text: function (i) { return "चिरजा " + (i + 1); },
+      onCur: function (i) {
+        var c = D[i], t = terOf(c);
+        h1.textContent = "चिरजा " + c.n; document.title = "चिरजा " + c.n + " — " + c.t + " | करणी माँ की चिरजाएँ";
+        tm.innerHTML = t ? t.l.map(esc).join("<br>") : esc(c.t);
+      },
+      ready: function () {
+        if (hl) { var el = flow.querySelector('[data-l="' + hl + '"]'); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 60); } }
+      }
+    });
+    flow.onclick = function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var m = +b.closest("article").getAttribute("data-n"), c = D[m - 1];
+      if (b.getAttribute("data-a") === "pm") pathMode(c, m);
+      else {
+        var url = location.origin + "/c/" + m + "/", txt = "🙏 चिरजा " + m + ": " + c.t + "\n" + url;
+        if (navigator.share) navigator.share({ title: "चिरजा " + m, text: txt }).catch(function () {});
+        else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      }
+    };
+    applyPrefs(); wake();
+    if (new URLSearchParams(location.search).get("path") === "1") pathMode(c0, n);
   }
 
   /* ---------- 📺 पाठ-मोड: एक बार में एक अंतरा, अगली पंक्ति की झलक ---------- */
@@ -314,7 +404,7 @@
   }
 
   function route() {
-    markTab();
+    markTab(); setTimeout(showInstall, 0);
     if (document.querySelector("[data-sahitya]")) return;
     if (!D) { if (!document.querySelector("[data-home]")) location.reload(); return; }
     var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/);
@@ -329,8 +419,34 @@
   }
 
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
+  function sahityaFlow() {
+    var box = document.querySelector("[data-flow]"); if (!box || !window.fetch || !window.DOMParser) return;
+    fetch(box.getAttribute("data-flow")).then(function (r) { return r.json(); }).then(function (F) {
+      var keys = F.items.map(function (x) { return x.u; }), start = keys.indexOf(box.getAttribute("data-cur"));
+      if (start < 0) return;
+      document.body.classList.add("flowing");
+      var h1 = document.querySelector(".top h1"), hs = document.querySelector(".top .hsub");
+      FL = Flow({
+        box: box, keys: keys, start: start, name: "lasts", initialEl: box.firstElementChild,
+        render: function (i) {
+          return fetch(keys[i]).then(function (r) { return r.text(); }).then(function (h) {
+            var a = new DOMParser().parseFromString(h, "text/html").querySelector("[data-flow] > article");
+            return a ? document.importNode(a, true) : null;
+          });
+        },
+        label: function (i) { return '📍 <b>' + esc(F.items[i].t) + '</b><small>' + (i + 1) + '/' + keys.length + '</small>'; },
+        text: function (i) { return F.items[i].t; },
+        onCur: function (i) {
+          if (h1) h1.textContent = F.items[i].t;
+          if (hs) hs.textContent = F.book;
+          document.title = F.items[i].t + " — " + F.book + " | साहित्य";
+          [].forEach.call(document.querySelectorAll(".grid a"), function (a) { a.classList.toggle("on", a.getAttribute("href") === keys[i]); });
+        }
+      });
+    }).catch(function () {});
+  }
   function sahitya() {
-    var b = function (id) { return document.getElementById(id); }; applyPrefs();
+    var b = function (id) { return document.getElementById(id); }; applyPrefs(); sahityaFlow();
     var sheet = null;
     function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
     document.addEventListener("click", function (e) {
@@ -354,7 +470,7 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
   }
-  markTab();
+  markTab(); setTimeout(showInstall, 0);
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
   else if (document.querySelector("[data-home]")) { landing(); window.addEventListener("popstate", function () { if (location.pathname !== "/") location.reload(); }); }
   else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })

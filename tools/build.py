@@ -112,13 +112,14 @@ HOME = (
     f'<a class="seg" href="/chirja/">{pic("seg-chirja", "simg")}<span class="sx"><b>🪔 चिरजाएँ</b><small>{len(D)} चिरजाएँ · {len([1 for v in cnt.values() if v])} देवियाँ</small></span></a>'
     f'<a class="seg s2" href="/sahitya/">{pic("seg-sahitya", "simg")}<span class="sx"><b>📜 साहित्य</b><small>महात्मा ईसरदास जी</small></span></a>'
     '</div>'
-    '<div class="card aaj" id="aaj"></div>'
+    '<div class="card aaj" id="cont"></div><div class="card aaj" id="aaj"></div>'
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
     '<a class="card srow" href="/sahitya/isardas-ji/">' + (f'<img class="sp" src="{sant_img}" alt="">' if sant_img else '<span class="sp pf">ई</span>') +
     '<span class="ax"><b>महात्मा ईसरदास जी</b><small>संत-कवि · हरिरस, देवियाण (जल्दी) · ईसरदास बत्तीसी</small></span><i class="cv">›</i></a>'
     '<a class="card srow" href="/sahitya/isardas-ji/isardas-battisi/">' + (f'<img class="cov xs" src="{book_img}" alt="">' if book_img else "") +
     '<span class="ax"><b>ईसरदास बत्तीसी</b><small>32 सवैया · व्याख्या और शब्दार्थ सहित</small></span><i class="cv">›</i></a>'
+    '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
 page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
      HOME, f'<script type="application/ld+json">{home_ld}</script>')
@@ -157,7 +158,8 @@ if _poster:
 (OUT / "404.html").write_text((OUT / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
 
 # manifest + icons
-(OUT / "manifest.webmanifest").write_text(json.dumps({"name": NAME, "short_name": "चिरजाएँ", "lang": "hi", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#FFF8E7", "theme_color": "#7B1E1E",
+(OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone",
+    "shortcuts": [{"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "साहित्य", "url": "/sahitya/"}], "background_color": "#FFF8E7", "theme_color": "#7B1E1E",
     "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, ensure_ascii=False), encoding="utf-8")
 from PIL import Image, ImageDraw, ImageFont
 for sz in (192, 512):

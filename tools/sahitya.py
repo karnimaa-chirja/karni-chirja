@@ -250,8 +250,16 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 for im in b.imgs:
                     shutil.copy(im, OUT / b.base.strip("/") / "img" / im.name)
 
-            # खंड पेज
+            # पढ़ने का क्रम (flow.json): खंड, फिर उसके छंद
             K = d["खंड"]
+            order = []
+            for ki_, k_ in enumerate(K, 1):
+                order.append({"u": b.k_url(ki_), "t": k_["शीर्षक"]})
+                order += [{"u": b.chh_url(n_), "t": chhand_label(c_)} for n_, c_, kk in b.chh if kk == ki_]
+            (OUT / b.base.strip("/")).mkdir(parents=True, exist_ok=True)
+            (OUT / b.base.strip("/") / "flow.json").write_text(json.dumps({"book": d["शीर्षक"], "items": order}, ensure_ascii=False), encoding="utf-8")
+            FLOW = lambda u: f'<div class="sflow" data-flow="{b.base}flow.json" data-cur="{u}">'
+            # खंड पेज
             b.img_i = 0
             for ki, k in enumerate(K, 1):
                 pg = Page()
@@ -259,7 +267,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 nav = ((f'<a href="{b.k_url(ki-1)}">← पिछला</a>' if ki > 1 else "") + f'<a href="{b.base}">सूची</a>' +
                        (f'<a href="{b.k_url(ki+1)}">अगला →</a>' if ki < len(K) else ""))
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (None, k["शीर्षक"])) + toc_block(b) + CTL +
-                         f'<div class="sbody">{body}</div><div class="nav">{nav}</div>')
+                         FLOW(b.k_url(ki)) + f'<article class="sbody">{body}</article></div><div class="nav">{nav}</div>')
                 put(b.k_url(ki), f'{k["शीर्षक"]} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}: {k["शीर्षक"]}', inner, pg,
                     back=b.base, h1=k["शीर्षक"], sub=d["शीर्षक"])
 
@@ -271,7 +279,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 ids = {}
                 for i, w in enumerate(sha, 1):
                     m = re.match(r"\s*(\d+)", w)
-                    ids.setdefault(m.group(1) if m else str(i), f"w{i}")
+                    ids.setdefault(m.group(1) if m else str(i), f"w{n}-{i}")
                 def sup_href(t, ids=ids):
                     k_ = ids.get(t.strip())
                     return f"#{k_}" if k_ else None
@@ -280,15 +288,16 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 vy = c.get("व्याख्या") or []
                 vyh = f'<div class="h">{pg.txt(c["व्याख्या_शीर्षक"])}</div>' if c.get("व्याख्या_शीर्षक") else ""
                 vyb = "".join(f'<p class="tx">{runs(pg, p if isinstance(p, list) else [p])}</p>' for p in vy)
-                shb = ("<div class=\"st sha\"><div class=\"h\">शब्दार्थ</div>" + "".join(f'<div class="tx" id="w{i}">{pg.txt(w)}</div>' for i, w in enumerate(sha, 1)) + "</div>") if sha else ""
+                shb = ("<div class=\"st sha\"><div class=\"h\">शब्दार्थ</div>" + "".join(f'<div class="tx" id="w{n}-{i}">{pg.txt(w)}</div>' for i, w in enumerate(sha, 1)) + "</div>") if sha else ""
                 extra = render_items(pg, b, c.get("सामग्री", []))
                 prev = f'<a href="{b.chh_url(n-1)}">← {e(chhand_label(b.chh[n-2][1]))}</a>' if n > 1 else f'<a href="{b.k_url(ki)}">← {e(K[ki-1]["शीर्षक"])}</a>'
                 nxt = f'<a href="{b.chh_url(n+1)}">{e(chhand_label(b.chh[n][1]))} →</a>' if n < len(b.chh) else f'<a href="{b.base}">सूची →</a>'
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (b.k_url(ki), K[ki-1]["शीर्षक"]), (None, lab)) +
-                         toc_block(b, here=n) + CTL +
+                         toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
+                         f'<article><div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2></div></div>'
                          f'<div class="st mool lyr">{mool}</div>' +
                          (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + extra +
-                         f'<div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
+                         f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
                 put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
                     inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"],
                     ld=[{"@context": "https://schema.org", "@type": "Chapter", "name": f'{d["शीर्षक"]} — {lab}', "position": n, "inLanguage": "raj", "url": SITE_ + b.chh_url(n),
