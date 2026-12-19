@@ -51,7 +51,7 @@ FOOT = f'<div class="foot">संकलन एवं सेवा: <b>विक�
 
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
-        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/about/" data-tab="/about/">ℹ️<span>परिचय</span></a><a href="#" class="md" role="button" aria-label="रंग-मोड बदलें">🌙<span>रात</span></a></nav>')
+        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kosh/" data-tab="/kosh/">📚<span>ज्ञान-कोश</span></a><a href="#" class="md" role="button" aria-label="रंग-मोड बदलें">🌙<span>रात</span></a></nav>')
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -124,6 +124,7 @@ HOME = (
     f'<a class="seg" href="/chirja/">{pic("seg-chirja", "simg")}<span class="sx"><b>🪔 चिरजाएँ</b><small>{len(D)} चिरजाएँ · {len([1 for v in cnt.values() if v])} देवियाँ</small></span></a>'
     f'<a class="seg s2" href="/sahitya/">{pic("seg-sahitya", "simg")}<span class="sx"><b>📜 साहित्य</b><small>महात्मा ईसरदास जी</small></span></a>'
     '</div>'
+    '<a class="card srow kosh-cta" href="/kosh/"><span class="n">📚</span><span class="ax"><b>ज्ञान-कोश</b><small>माँ का गुणगान · कवि · ग्रंथ · भजन-वीडियो — चारण साहित्य की पूरी सूची</small></span><i class="cv">›</i></a>'
     '<div class="card aaj" id="cont"></div><div class="card aaj" id="aaj"></div>'
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
@@ -158,6 +159,8 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
+import kosh
+KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)
 
@@ -166,7 +169,7 @@ if _poster:
 
 # manifest + icons
 (OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone",
-    "shortcuts": [{"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "साहित्य", "url": "/sahitya/"}], "background_color": "#FFF8E7", "theme_color": "#7B1E1E",
+    "shortcuts": [{"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "साहित्य", "url": "/sahitya/"}, {"name": "ज्ञान-कोश", "url": "/kosh/"}], "background_color": "#FFF8E7", "theme_color": "#7B1E1E",
     "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, ensure_ascii=False), encoding="utf-8")
 from PIL import Image, ImageDraw, ImageFont
 for sz in (192, 512):
@@ -201,7 +204,7 @@ d.text((70, 520), SITE.replace("https://", ""), font=fj, fill="#FFF8E7")
 og.save(OUT / "og.jpg", quality=86)
 
 # sitemap, robots, llms.txt
-urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH
+urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH
 import subprocess, datetime
 def gdate(path):
     try:

@@ -176,7 +176,7 @@
     };
   }
   function markTab() {
-    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/about\//.test(p) ? "/about/" : "";
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/kosh\//.test(p) ? "/kosh/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
 
@@ -498,7 +498,46 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
   }
+  /* ---------- 📚 ज्ञान-कोश: वीडियो टैप पर ही लोड, खोज, कवि-छँटाई ---------- */
+  function kosh() {
+    document.addEventListener("click", function (e) {
+      var y = e.target.closest && e.target.closest("button.yt");
+      if (!y) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + y.getAttribute("data-v") + "?autoplay=1&rel=0";
+      f.className = "ytf"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = y.getAttribute("aria-label") || "वीडियो";
+      y.replaceWith(f);
+    });
+    var kf = document.querySelector(".kf");
+    if (kf) kf.addEventListener("input", function () {
+      var q = kf.value.trim().toLowerCase();
+      [].forEach.call(document.querySelectorAll(".kfl li"), function (li) { li.style.display = !q || li.textContent.toLowerCase().indexOf(q) >= 0 ? "" : "none"; });
+    });
+    var kq = document.getElementById("kq"), out = document.getElementById("kres"), K = null, t = null;
+    if (!kq) return;
+    var VI = { "चिरजा": "🪔", "गीत": "🎶", "छंद": "📿", "दोहे": "✒️", "कवित्त-सवैया": "📜", "काव्य": "🌼", "कविता": "🖋️", "ग़ज़ल": "🎼", "बात": "🗣️", "लेख": "📰", "जीवनी": "👤", "वीडियो": "▶️", "ग्रंथ-सूची": "📚" };
+    function norm(x) { return String(x).toLowerCase().replace(/[\u093c\u0901\u0902\u0903\u094d]/g, "").replace(/ळ/g, "ल").replace(/ड़/g, "ड").replace(/ढ़/g, "ढ").replace(/[“”"'‘’!।,.\-–]/g, " ").replace(/\s+/g, " ").trim(); }
+    function run() {
+      var q = norm(kq.value);
+      if (q.length < 2) { out.innerHTML = ""; return; }
+      var ws = q.split(" "), hits = [];
+      for (var i = 0; i < K.length && hits.length < 80; i++) {
+        var h = K[i]._n || (K[i]._n = norm(K[i][0] + " " + K[i][1] + " " + K[i][2]));
+        if (ws.every(function (w) { return h.indexOf(w) >= 0; })) hits.push(K[i]);
+      }
+      out.innerHTML = '<div class="box"><div class="khead">' + (hits.length ? hits.length + (hits.length === 80 ? "+" : "") + " मिले" : "कुछ नहीं मिला — दूसरा शब्द लिखें") + '</div><ul class="list klist">' +
+        hits.map(function (r) { return '<li class="kr"><a href="https://charans.org' + esc(r[3]) + '" target="_blank" rel="noopener"><span class="n">' + (VI[r[2]] || "📄") + '</span><span><span class="t">' + esc(r[0]) + '</span><span class="tags">' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + (r[4] ? " · ▶" : "") + '</span></span><i class="ext">↗</i></a></li>'; }).join("") + "</ul></div>";
+    }
+    kq.addEventListener("input", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (K) return run();
+        fetch("/kosh.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { K = d; run(); }).catch(function () { out.innerHTML = '<p class="intro">खोज के लिए नेट चाहिए।</p>'; });
+      }, 180);
+    });
+  }
   markTab(); setTimeout(showInstall, 0);
+  if (document.querySelector("[data-kosh]")) { kosh(); }
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
   else if (document.querySelector("[data-home]")) { landing(); window.addEventListener("popstate", function () { if (location.pathname !== "/") location.reload(); }); }
   else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
