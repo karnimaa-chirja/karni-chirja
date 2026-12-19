@@ -19,8 +19,36 @@ shutil.copy(ROOT / "src/app.css", OUT / "app.css")
 shutil.copy(ROOT / "src/app.js", OUT / "app.js")
 (OUT / "data.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 e = html.escape
+
+# तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
+IMG = set()
+if (ROOT / "assets/img").is_dir():
+    for f in (ROOT / "assets/img").rglob("*"):
+        if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            rel = f.relative_to(ROOT / "assets/img").as_posix()
+            (OUT / "img" / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(f, OUT / "img" / rel)
+            IMG.add(rel)
+def img(stem):
+    """stem जैसे 'hero' या 'devi/karni' — jpg/png/webp में जो मिले उसका पता, नहीं तो None."""
+    for ext in (".jpg", ".jpeg", ".webp", ".png"):
+        if stem + ext in IMG:
+            return f"/img/{stem}{ext}"
+    return None
+(OUT / "img").mkdir(exist_ok=True)
+(OUT / "img/orn.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><g fill="none" stroke="#F3C969" stroke-width="1.2" opacity=".55">'
+    + "".join(f'<ellipse rx="13" ry="40" transform="rotate({a}) translate(0,-48)"/>' for a in range(0, 360, 22))
+    + "".join(f'<ellipse rx="7" ry="20" transform="rotate({a+11}) translate(0,-26)"/>' for a in range(0, 360, 22))
+    + '<circle r="94"/><circle r="90" stroke-dasharray="2 4"/><circle r="12"/><circle r="5" fill="#F3C969"/></g></svg>', encoding="utf-8")
+
+DEVI = [("करणी", "karni", "करणी माँ"), ("आवड़", "aavad", "आवड़ माँ"), ("हिंगलाज", "hinglaj", "हिंगलाज माँ"), ("राजल", "rajal", "राजल माँ"),
+        ("देवल", "deval", "देवल माँ"), ("बायण", "bayan", "बायण माँ"), ("माताजी", "mataji", "माताजी")]
 JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>'
 FOOT = f'<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a href="/about/">इस साइट के बारे में</a></div>'
+
+
+TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
+        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/about/" data-tab="/about/">ℹ️<span>परिचय</span></a></nav>')
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -30,12 +58,12 @@ def page(path, title, desc, body, extra_head=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#7B1E1E">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/icon-512.png"><meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preload" href="/fonts/m.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">{extra_head}
 <script>try{{if(localStorage.getItem("dark")==="1")document.documentElement.classList.add("dark");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px")}}catch(e){{}}</script>
-</head><body><div id="app">{body}</div><script src="/app.js" defer></script></body></html>"""
+</head><body><div id="app">{body}</div>{TABS}<script src="/app.js" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc, encoding="utf-8")
@@ -53,20 +81,45 @@ def stanzas(c):
     return "".join(parts)
 
 
-# home
-rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(c["tags"])}</span></span></a></li>' for c in D)
+# मुख पेज (static; app.js सिर्फ़ नंबर-डिब्बा और "आज की चिरजा" चलाता है)
+def pic(stem, cls, alt=""):
+    u = img(stem)
+    return f'<img class="{cls}" src="{u}" alt="{e(alt)}" loading="lazy">' if u else ""
+
+cnt = {t: sum(1 for c in D if t in c["tags"]) for t, _, _ in DEVI}
+hero_img = img("hero")
+devi_tiles = "".join(
+    f'<a class="dt" href="/chirja/?d={t}"><span class="dc dc-{slug}">{pic("devi/" + slug, "dimg", name) or e(t[0] if t != "हिंगलाज" else "हिं")}</span>'
+    f'<b>{e(name)}</b><small>{cnt[t]} चिरजाएँ</small></a>' for t, slug, name in DEVI if cnt.get(t))
+aaj = json.dumps([[c["n"], c["t"], c["tags"]] for c in D], ensure_ascii=False, separators=(",", ":"))
 home_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "hi", "creator": {"@type": "Person", "name": "विक्रम चारण"}}, ensure_ascii=False)
-page("/", f"{NAME} — {len(D)} चिरजा, नंबर से खोजें", f"करणी माता और आवड़ माता की {len(D)} चिरजाएँ (चरजा) — नंबर से खोलें, पहले अक्षर से खोजें, बड़े अक्षर, ऑफलाइन, PDF डाउनलोड। Karni Mata chirja lyrics.",
-     f'<header class="top">{JAI}<h1>{NAME}</h1></header><div class="wrap"><p>करणी माता और आवड़ माता की {len(D)} चिरजाएँ। हर चिरजा का एक स्थायी नंबर है। Karni Mata &amp; Aavad Mata chirja (charja) lyrics.</p><a class="box slink" href="/sahitya/">📚 साहित्य: ईसरदास जी और अन्य संतों के ग्रंथ →</a><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>',
-     f'<script type="application/ld+json">{home_ld}</script>')
+HOME = (
+    f'<section class="hero{" hasimg" if hero_img else ""}">' + (f'<img class="hbg" src="{hero_img}" alt="">' if hero_img else "") +
+    f'<div class="hin">{JAI}<h1>{NAME}</h1><p class="hsub">चिरजाएँ · चारण साहित्य · महात्मा ईसरदास जी</p></div></section>'
+    '<div class="wrap" data-home>'
+    f'<div class="box numbox"><p class="lbl">🔢 चिरजा नंबर डालें (सामूहिक पाठ)</p><form class="num" id="nf" action="/chirja/"><input id="ni" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1 – {len(D)}" aria-label="चिरजा नंबर"><button class="btn">खोलें</button></form></div>'
+    '<div class="segs">'
+    f'<a class="seg seg-c" href="/chirja/">{pic("seg-chirja", "simg")}<span class="sx"><span class="se">🪔</span><b>चिरजाएँ</b><small>{len(D)} चिरजाएँ · {len([1 for v in cnt.values() if v])} देवियाँ · खोज · PDF</small><i>खोलें →</i></span></a>'
+    f'<a class="seg seg-s" href="/sahitya/">{pic("seg-sahitya", "simg")}<span class="sx"><span class="se">📜</span><b>साहित्य</b><small>महात्मा ईसरदास जी · ईसरदास बत्तीसी · 32 सवैया</small><i>खोलें →</i></span></a>'
+    '</div>'
+    '<div class="box aaj" id="aaj"></div>'
+    f'<h2 class="sec">देवी अनुसार चिरजाएँ</h2><div class="devis">{devi_tiles}</div>'
+    f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
+page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
+     HOME, f'<script type="application/ld+json">{home_ld}</script>')
+
+# चिरजा सूची /chirja/ (app.js इसे खोज के साथ दोबारा बनाता है)
+rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(c["tags"])}</span></span></a></li>' for c in D)
+page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — पहले अक्षर या English से खोजें।",
+     f'<header class="top"><div class="row"><a class="back" href="/" aria-label="मुख्य">←</a><div>{JAI}<h1>चिरजाएँ</h1></div></div></header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
 
 # chirja pages
 for c in D:
     n = c["n"]
     ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "inLanguage": "raj", "about": c["tags"], "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
-    nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
-    body = (f'<header class="top"><div class="row"><a class="back" href="/" aria-label="सूची">←</a><div>{JAI}<h1>चिरजा {n}</h1></div></div></header>'
-            f'<div class="wrap"><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">{e(c["t"])}</h2><div class="tags" style="margin-bottom:12px">{" · ".join(c["tags"])} · Karni Mata chirja {n}</div>'
+    nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
+    body = (f'<header class="top"><div class="row"><a class="back" href="/chirja/" aria-label="सूची">←</a><div>{JAI}<h1>चिरजा {n}</h1></div></div></header>'
+            f'<div class="wrap"><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{t}</a>' for t in c["tags"])}</div>'
             f'<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
 
@@ -81,7 +134,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya
-SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT)
+SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img)
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)
 
@@ -100,8 +153,31 @@ for sz in (192, 512):
     d.text((sz / 2, sz * .5), "माँ", font=f, fill="#FFF8E7", anchor="mm")
     im.save(OUT / f"icon-{sz}.png")
 
+# WhatsApp/Facebook शेयर-चित्र og.jpg (1200x630)
+W_, H_ = 1200, 630
+og = Image.new("RGB", (W_, H_), "#7B1E1E")
+if hero_img:
+    hb = Image.open(OUT / hero_img.lstrip("/")).convert("RGB")
+    r_ = max(W_ / hb.width, H_ / hb.height); hb = hb.resize((int(hb.width * r_) + 1, int(hb.height * r_) + 1))
+    og.paste(hb, ((W_ - hb.width) // 2, (H_ - hb.height) // 2))
+    og = Image.blend(og, Image.new("RGB", (W_, H_), "#2a0c06"), .55)
+else:
+    gd = ImageDraw.Draw(og)
+    for x in range(W_):
+        t_ = x / W_; gd.line([(x, 0), (x, H_)], fill=(int(123 + (226 - 123) * t_ * .8), int(30 + (113 - 30) * t_ * .8), int(30 - 10 * t_)))
+d = ImageDraw.Draw(og)
+d.ellipse([W_ - 330, -90, W_ + 90, 330], outline="#F3C969", width=3); d.ellipse([W_ - 290, -50, W_ + 50, 290], outline="#F3C969", width=1)
+fj = ImageFont.truetype(str(ROOT / "fonts/m.ttf"), 34, layout_engine=ImageFont.Layout.RAQM)
+fh = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 92, layout_engine=ImageFont.Layout.RAQM)
+fs_ = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 40, layout_engine=ImageFont.Layout.RAQM)
+d.text((70, 150), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=fj, fill="#F3C969")
+d.text((70, 215), NAME, font=fh, fill="#FFF8E7")
+d.text((70, 360), f"{len(D)} चिरजाएँ  ·  चारण साहित्य  ·  महात्मा ईसरदास जी", font=fs_, fill="#FFE2B8")
+d.text((70, 520), SITE.replace("https://", ""), font=fj, fill="#FFF8E7")
+og.save(OUT / "og.jpg", quality=86)
+
 # sitemap, robots, llms.txt
-urls = ["/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH
+urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + ("\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)" if SAH else "") + "\n", encoding="utf-8")

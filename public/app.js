@@ -92,28 +92,50 @@
   function go(path) { history.pushState({}, "", path); route(); window.scrollTo(0, 0); }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[data-go]");
-    if (a) { ev.preventDefault(); go(a.getAttribute("href")); }
+    if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preventDefault(); go(a.getAttribute("href")); }
   });
   window.addEventListener("popstate", route);
 
   var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
   var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a href="/about/" data-go>इस साइट के बारे में</a></div>';
 
-  /* ---------- home ---------- */
-  function home() {
+  /* ---------- मुख पेज: पहले से बना है, सिर्फ़ नंबर-डिब्बा और आज की चिरजा ---------- */
+  function landing() {
+    var f = document.getElementById("nf"), max = 65;
+    try {
+      var all = JSON.parse(document.getElementById("aajd").textContent); max = all.length;
+      var now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+      var c = all[(day * 7) % all.length], box = document.getElementById("aaj");
+      if (box) box.innerHTML = '<p class="lbl">🌼 आज की चिरजा</p><a class="aajl" href="/c/' + c[0] + '/"><span class="n">' + c[0] + '</span><span><span class="t">' + esc(c[1]) + '</span><span class="tags">' + c[2].join(" · ") + '</span></span><b>पढ़ें →</b></a>';
+    } catch (e) {}
+    if (f) f.onsubmit = function (e) {
+      e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10);
+      if (n >= 1 && n <= max) location.href = "/c/" + n + "/"; else toast("1 से " + max + " तक नंबर डालें");
+    };
+  }
+  function markTab() {
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/about\//.test(p) ? "/about/" : "";
+    [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
+  }
+
+  /* ---------- चिरजा सूची /chirja/ ---------- */
+  function chirjaList() {
     stopReader();
-    document.title = "करणी माँ की चिरजाएँ — 65 चिरजा, नंबर से खोजें";
+    var qs = new URLSearchParams(location.search);
+    if (qs.get("d") !== null) st.tag = qs.get("d");
+    if (qs.get("n") && +qs.get("n") >= 1 && +qs.get("n") <= D.length) { location.replace("/c/" + (+qs.get("n")) + "/"); return; }
+    document.title = (st.tag ? st.tag + " माँ की चिरजाएँ" : "सभी " + D.length + " चिरजाएँ") + " | करणी माँ की चिरजाएँ";
+    var cnt = {}; TAGS.forEach(function (t) { cnt[t] = D.filter(function (c) { return c.tags.indexOf(t) >= 0; }).length; });
     var keys = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split(" ");
     app.innerHTML =
-      '<header class="top">' + JAI + '<h1>करणी माँ की चिरजाएँ</h1></header>' +
+      '<header class="top"><div class="row"><a class="back" href="/" aria-label="मुख्य">←</a><div>' + JAI + '<h1>चिरजाएँ</h1></div></div></header>' +
       '<div class="wrap">' +
       '<div class="box"><p class="lbl">चिरजा नंबर डालें</p><form class="num" id="nf"><input id="ni" type="number" inputmode="numeric" min="1" max="' + D.length + '" placeholder="1 – ' + D.length + '" aria-label="चिरजा नंबर"><button class="btn">खोलें</button></form></div>' +
-      '<a class="box slink" href="/sahitya/">📚 साहित्य: ईसरदास जी और अन्य संतों के ग्रंथ →</a>' +
       '<div class="box"><p class="lbl">खोजें — कोई भी शब्द, पहले अक्षर (जैसे: म द क) या English (karni)</p>' +
       '<div class="srch"><input id="q" type="search" autocomplete="off" placeholder="खोजें…" aria-label="खोजें" value="' + esc(st.q) + '"><button class="btn alt sm" id="kpb" type="button">क ख ग</button></div>' +
       '<div class="kp" id="kp">' + keys.map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join("") +
       '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div></div>' +
-      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी</button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + t + '</button>'; })).join("") + '</div>' +
+      '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी</button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + t + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div>' +
       '<div class="box"><ul class="list" id="res"></ul></div>' +
       '<div class="box big noprint"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/karni-chirja.pdf" download>📄 पूरी पुस्तक PDF डाउनलोड करें</a>' +
       '<button class="btn alt" id="off" type="button">📥 सारी चिरजाएँ ऑफलाइन सेव करें</button></div>' +
@@ -134,7 +156,7 @@
     };
     document.getElementById("chips").onclick = function (e) {
       var t = e.target.getAttribute("data-t"); if (t === null) return;
-      st.tag = t; [].forEach.call(this.children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); list();
+      st.tag = t; history.replaceState({}, "", "/chirja/" + (t ? "?d=" + encodeURIComponent(t) : "")); [].forEach.call(this.children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); list();
     };
     document.getElementById("off").onclick = saveOffline;
     list();
@@ -174,14 +196,14 @@
         s.l.map(function (l, li) { return '<div class="ln" id="l' + si + "-" + li + '"><i>' + (pre ? pre + "." + (li + 1) : "") + '</i><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
     }).join("");
     app.innerHTML =
-      '<header class="top"><div class="row"><a class="back" href="/" data-go aria-label="सूची">←</a><div>' + JAI + '<h1>चिरजा ' + n + '</h1></div></div></header>' +
+      '<header class="top"><div class="row"><a class="back" href="/chirja/" data-go aria-label="सूची">←</a><div>' + JAI + '<h1>चिरजा ' + n + '</h1></div></div></header>' +
       '<div class="wrap"><div class="ctl noprint">' +
       '<button id="am" aria-label="अक्षर छोटे">A−</button><button id="ap" aria-label="अक्षर बड़े">A+</button>' +
       '<button id="dk" aria-label="रात मोड">🌙</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
       '<button id="sh" aria-label="शेयर">📤 भेजें</button><button id="pr" aria-label="PDF">📄 PDF</button></div>' +
-      '<h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">' + esc(c.t) + '</h2><div class="tags" style="margin-bottom:12px">' + c.tags.join(" · ") + '</div>' +
+      '<h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div>' +
       '<div class="lyr">' + body + '</div>' +
-      '<div class="nav">' + (n > 1 ? '<a href="/c/' + (n - 1) + '/" data-go>← ' + (n - 1) + '</a>' : '') + '<a href="/" data-go>सूची</a>' + (n < D.length ? '<a href="/c/' + (n + 1) + '/" data-go>' + (n + 1) + ' →</a>' : '') + '</div>' +
+      '<div class="nav">' + (n > 1 ? '<a href="/c/' + (n - 1) + '/" data-go>← ' + (n - 1) + '</a>' : '') + '<a href="/chirja/" data-go>सूची</a>' + (n < D.length ? '<a href="/c/' + (n + 1) + '/" data-go>' + (n + 1) + ' →</a>' : '') + '</div>' +
       FOOT + '</div>';
     document.getElementById("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
     document.getElementById("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
@@ -219,13 +241,18 @@
   }
 
   function route() {
+    markTab();
     if (document.querySelector("[data-sahitya]")) return;
+    if (!D) { if (!document.querySelector("[data-home]")) location.reload(); return; }
     var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/);
     if (m && +m[1] >= 1 && +m[1] <= D.length) {
       var l = new URLSearchParams(location.search).get("l");
       reader(+m[1], l);
     } else if (/^\/about\/?$/.test(p)) about();
-    else home();
+    else if (/^\/chirja\/?$/.test(p)) chirjaList();
+    else if (p === "/" && !document.querySelector("[data-home]")) location.reload();
+    else if (p === "/") landing();
+    else chirjaList();
   }
 
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
@@ -240,7 +267,9 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
   }
+  markTab();
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
+  else if (document.querySelector("[data-home]")) { landing(); window.addEventListener("popstate", function () { if (location.pathname !== "/") location.reload(); }); }
   else fetch("/data.json").then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
     .catch(function () { /* keep the pre-rendered page */ });
 

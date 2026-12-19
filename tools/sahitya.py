@@ -109,7 +109,11 @@ def render_items(pg, book, items, depth=0):
 
 def crumbs(*parts):
     out = ['<a href="/sahitya/">साहित्य</a>']
+    seen = set()
     for href, name in parts:
+        if name in seen:
+            continue
+        seen.add(name)
         out.append(f'<a href="{href}">{e(name)}</a>' if href else f"<span>{e(name)}</span>")
     return '<nav class="crumb">' + " › ".join(out) + "</nav>"
 
@@ -150,7 +154,7 @@ class Sant:
         self.intro = meta.get("परिचय", "")
 
 
-def build(ROOT, OUT, page, JAI, FOOT):
+def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
     src = ROOT / "data/sahitya"
     if not src.is_dir():
         return []
@@ -168,22 +172,42 @@ def build(ROOT, OUT, page, JAI, FOOT):
             checks.append((path, pg))
 
     # /sahitya/
-    rows = []
+    def portrait(sant, cls):
+        u = img(f"sant/{sant.id}")
+        return f'<img class="{cls}" src="{u}" alt="{e(sant.name)}" loading="lazy">' if u else f'<span class="{cls} pf">{e(sant.name.replace("महात्मा ", "")[0])}</span>'
+
+    def cover(b, cls="cov"):
+        u = img(f"granth/{b.id}")
+        if u:
+            return f'<img class="{cls}" src="{u}" alt="{e(b.d["शीर्षक"])}" loading="lazy">'
+        return f'<span class="{cls} cf"><span>{e(b.d["शीर्षक"])}</span><small>{e(b.sant.name)}</small></span>'
+
+    cards = []
     for s in sants:
-        rows.append(f'<li><a href="/sahitya/{s.id}/"><span class="n">📜</span><span><span class="t">{e(s.name)}</span>'
-                    f'<span class="tags">{" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</span></span></a></li>')
-    put("/sahitya/", "साहित्य — संतों और कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
-        f'<p>संतों और कवियों के ग्रंथ, मूल पाठ, व्याख्या और शब्दार्थ सहित।</p><div class="box"><ul class="list">{"".join(rows)}</ul></div>'
-        f'<p><a href="/">← करणी माँ की चिरजाएँ</a></p>', back="/")
+        cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
+                     f'<small>{len(s.books)} ग्रंथ · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
+    total_ch = sum(len(b.chh) for s in sants for b in s.books)
+    put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
+        f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
+        f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>'
+        f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div>', back="/")
 
     for s in sants:
-        rows = []
+        books = []
+        intros = []
         for b in s.books:
             d = b.d
-            rows.append(f'<li><a href="{b.base}"><span class="n">📖</span><span><span class="t">{e(d["शीर्षक"])}</span>'
-                        f'<span class="tags">{e(d.get("उपशीर्षक", ""))}</span></span></a></li>')
-        put(f"/sahitya/{s.id}/", f"{s.name} — ग्रंथ | साहित्य", f"{s.name} से जुड़े ग्रंथ।",
-            (f"<p>{e(s.intro)}</p>" if s.intro else "") + crumbs((None, s.name)) + f'<div class="box"><ul class="list">{"".join(rows)}</ul></div>',
+            books.append(f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
+                         f'<small>{len(b.chh)} {e(b.chh[0][1]["प्रकार"]) if b.chh else "छंद"} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
+            for ki, k in enumerate(d["खंड"], 1):
+                if "परिचय" in k["शीर्षक"]:
+                    intros.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span><span class="tags">{e(d["शीर्षक"])} से</span></span></a>')
+        put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
+            crumbs((None, s.name)) +
+            f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
+            f'<small>{len(s.books)} ग्रंथ</small></div></div>'
+            f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(books)}</div>' +
+            (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else ""),
             h1=s.name)
 
         for b in s.books:
@@ -199,7 +223,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
                 info.append("<div><b>भाषा:</b> " + ", ".join(pg.txt(x) for x in d["भाषा"]) + "</div>")
             start = f'<a class="btn go" href="{b.chh_url(1)}">पढ़ना शुरू करें →</a>' if b.chh else ""
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
-                     f'<div class="box binfo">{head}' +
+                     f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}</div></div>' +
                      "".join(info) + start + "</div>" + toc_block(b, open_=True))
             put(b.base, f'{d["शीर्षक"]} — {s.name} | साहित्य', f'{d["शीर्षक"]}: {d.get("उपशीर्षक", "")} — {len(b.chh)} छंद, मूल पाठ और व्याख्या सहित।',
                 inner, pg, back=f"/sahitya/{s.id}/", h1=d["शीर्षक"], sub=s.name)
