@@ -11,6 +11,7 @@ import html, json, re, shutil
 from pathlib import Path
 
 e = html.escape
+LLMS = []  # build.py इसे llms.txt में लिखता है
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 
 
@@ -154,7 +155,7 @@ class Sant:
         self.intro = meta.get("परिचय", "")
 
 
-def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
+def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     src = ROOT / "data/sahitya"
     if not src.is_dir():
         return []
@@ -162,11 +163,14 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
     sants = [s for s in sants if s.books]
     urls, checks = [], []
 
-    def put(path, title, desc, inner, pg=None, back="/sahitya/", h1="साहित्य", sub=""):
+    def put(path, title, desc, inner, pg=None, back="/sahitya/", h1="साहित्य", sub="", ld=None):
         body = (f'<header class="top"><div class="row"><a class="back" href="{back}" aria-label="पीछे">←</a><div>{JAI}'
                 f'<h1>{e(h1)}</h1>{f"<div class=hsub>{e(sub)}</div>" if sub else ""}</div></div></header>'
                 f'<div class="wrap" data-sahitya>{inner}{FOOT}</div>')
-        page(path, title, desc, body)
+        head = ""
+        if ld:
+            head = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+        page(path, title, desc, body, head)
         urls.append(path)
         if pg is not None:
             checks.append((path, pg))
@@ -193,20 +197,27 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
         f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div>', back="/")
 
     for s in sants:
-        books = []
+        own, about = [], []
         intros = []
+        stem = s.name.replace("महात्मा ", "").replace(" जी", "").strip()
         for b in s.books:
             d = b.d
-            books.append(f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
-                         f'<small>{len(b.chh)} {e(b.chh[0][1]["प्रकार"]) if b.chh else "छंद"} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
+            by = d.get("रचयिता", "")
+            mine = (not by) or stem in by
+            card = (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
+                    + ("" if mine else f'<small class="by">रचयिता: {e(by)}</small>') +
+                    f'<small>{len(b.chh)} {e(b.chh[0][1]["प्रकार"]) if b.chh else "छंद"} · {len(d["खंड"])} खंड</small><i>पढ़ें →</i></span></a>')
+            (own if mine else about).append(card)
+            LLMS.append((f'{d["शीर्षक"]} (' + (f"रचयिता: {by}; विषय: {s.name}" if not mine else f"रचयिता: {s.name}") + ")", b.base))
             for ki, k in enumerate(d["खंड"], 1):
                 if "परिचय" in k["शीर्षक"]:
                     intros.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span><span class="tags">{e(d["शीर्षक"])} से</span></span></a>')
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
             f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
-            f'<small>{len(s.books)} ग्रंथ</small></div></div>'
-            f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(books)}</div>' +
+            f'<small>{len(s.books)} ग्रंथ</small></div></div>' +
+            (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own)}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
+            (f'<h2 class="sec">इनके बारे में ग्रंथ</h2><div class="books">{"".join(about)}</div>' if about else "") +
             (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else ""),
             h1=s.name)
 
@@ -225,8 +236,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}</div></div>' +
                      "".join(info) + start + "</div>" + toc_block(b, open_=True))
+            bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
+            book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
+                       "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},
+                       "about": {"@type": "Person", "name": s.name}, "url": SITE_ + b.base}
             put(b.base, f'{d["शीर्षक"]} — {s.name} | साहित्य', f'{d["शीर्षक"]}: {d.get("उपशीर्षक", "")} — {len(b.chh)} छंद, मूल पाठ और व्याख्या सहित।',
-                inner, pg, back=f"/sahitya/{s.id}/", h1=d["शीर्षक"], sub=s.name)
+                inner, pg, back=f"/sahitya/{s.id}/", h1=d["शीर्षक"], sub=s.name,
+                ld=[book_ld, bc(("साहित्य", "/sahitya/"), (s.name, f"/sahitya/{s.id}/"), (d["शीर्षक"], b.base))])
 
             # images (सिर्फ़ तस्वीरें; docx/pdf कभी नहीं)
             if b.imgs:
@@ -274,7 +290,10 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None):
                          (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + extra +
                          f'<div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
                 put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
-                    inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"])
+                    inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"],
+                    ld=[{"@context": "https://schema.org", "@type": "Chapter", "name": f'{d["शीर्षक"]} — {lab}', "position": n, "inLanguage": "raj", "url": SITE_ + b.chh_url(n),
+                         "isPartOf": {"@type": "Book", "name": d["शीर्षक"], "url": SITE_ + b.base}},
+                        bc(("साहित्य", "/sahitya/"), (s.name, f"/sahitya/{s.id}/"), (d["शीर्षक"], b.base), (lab, b.chh_url(n)))])
 
     check(OUT, sants, checks)
     return urls

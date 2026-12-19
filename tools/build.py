@@ -13,7 +13,7 @@ _poster = (OUT / "poster.pdf").read_bytes() if (OUT / "poster.pdf").exists() els
 if OUT.exists():
     shutil.rmtree(OUT)
 (OUT / "fonts").mkdir(parents=True)
-for f in ("m.woff2", "mb.woff2"):
+for f in ("mb.woff2",):
     shutil.copy(ROOT / "fonts" / f, OUT / "fonts" / f)
 shutil.copy(ROOT / "src/app.css", OUT / "app.css")
 shutil.copy(ROOT / "src/app.js", OUT / "app.js")
@@ -60,7 +60,7 @@ def page(path, title, desc, body, extra_head=""):
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#7B1E1E">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
-<link rel="preload" href="/fonts/m.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="max-image-preview:large">
 <link rel="stylesheet" href="/app.css">{extra_head}
 <script>try{{if(localStorage.getItem("dark")==="1")document.documentElement.classList.add("dark");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px")}}catch(e){{}}</script>
 </head><body><div id="app">{body}</div>{TABS}<script src="/app.js" defer></script></body></html>"""
@@ -116,7 +116,7 @@ page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अ
 # chirja pages
 for c in D:
     n = c["n"]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "inLanguage": "raj", "about": c["tags"], "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": f"Karni Mata Chirja {n}", "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
     nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
     body = (f'<header class="top"><div class="row"><a class="back" href="/chirja/" aria-label="सूची">←</a><div>{JAI}<h1>चिरजा {n}</h1></div></div></header>'
             f'<div class="wrap"><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{t}</a>' for t in c["tags"])}</div>'
@@ -134,7 +134,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya
-SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img)
+SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)
 
@@ -178,9 +178,24 @@ og.save(OUT / "og.jpg", quality=86)
 
 # sitemap, robots, llms.txt
 urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-(OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + ("\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)" if SAH else "") + "\n", encoding="utf-8")
+import subprocess, datetime
+def gdate(path):
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        out = ""
+    return out or datetime.date.today().isoformat()
+d_chirja, d_site = gdate("data/chirja.json"), gdate("src")
+def lastmod(u):
+    if u.startswith("/c/") or u == "/chirja/":
+        return d_chirja
+    if u.startswith("/sahitya/"):
+        parts = u.strip("/").split("/")
+        return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else gdate("data/sahitya")
+    return d_site
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + (f"\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)\n" + "\n".join(f"- [{t}]({SITE}{u})" for t, u in sahitya.LLMS) if SAH else "") + "\n", encoding="utf-8")
 
 # book PDF
 from weasyprint import HTML, CSS
@@ -203,7 +218,7 @@ h = hashlib.sha1()
 for f in ("app.js", "app.css", "data.json", "index.html"):
     h.update((OUT / f).read_bytes())
 ver = h.hexdigest()[:10]
-(OUT / "sw.js").write_text(f"""const V="kc-{ver}",CORE=["/","/app.css","/app.js","/data.json","/fonts/m.woff2","/fonts/mb.woff2","/manifest.webmanifest","/icon-192.png"];
+(OUT / "sw.js").write_text(f"""const V="kc-{ver}",CORE=["/","/app.css","/app.js","/data.json","/manifest.webmanifest","/icon-192.png"];
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=="kc-pages").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
 self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;

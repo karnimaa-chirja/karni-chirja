@@ -1,3 +1,10 @@
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://karni-chirja.web.app/sitemap.xml

@@ -199,7 +199,7 @@
       '<header class="top"><div class="row"><a class="back" href="/chirja/" data-go aria-label="सूची">←</a><div>' + JAI + '<h1>चिरजा ' + n + '</h1></div></div></header>' +
       '<div class="wrap"><div class="ctl noprint">' +
       '<button id="am" aria-label="अक्षर छोटे">A−</button><button id="ap" aria-label="अक्षर बड़े">A+</button>' +
-      '<button id="dk" aria-label="रात मोड">🌙</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
+      '<button id="dk" aria-label="रात मोड">🌙</button><button id="pmb" aria-label="पाठ-मोड">📺 पाठ-मोड</button><button id="sc" aria-label="अपने आप चलाएँ">▶ चलाएँ</button>' +
       '<button id="sh" aria-label="शेयर">📤 भेजें</button><button id="pr" aria-label="PDF">📄 PDF</button></div>' +
       '<h2 style="margin:4px 0 2px;font-size:22px;line-height:1.4">' + esc(c.t) + '</h2><div class="dtags">' + c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + t + '</a>'; }).join("") + '</div>' +
       '<div class="lyr">' + body + '</div>' +
@@ -220,8 +220,54 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
     document.getElementById("pr").onclick = function () { window.print(); };
+    document.getElementById("pmb").onclick = function () { pathMode(c, n); };
+    if (new URLSearchParams(location.search).get("path") === "1") pathMode(c, n);
     wake();
     if (hl) { var el = document.getElementById("l" + hl); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 50); } }
+  }
+
+  /* ---------- 📺 पाठ-मोड: एक बार में एक अंतरा, अगली पंक्ति की झलक ---------- */
+  function pathMode(c, n) {
+    var rep = store.get("pmter", "1") === "1", pfs = +store.get("pfs", "34"), i = 0, seq = [];
+    function build() {
+      seq = []; var a = 0, ter = null;
+      c.s.forEach(function (s) { if (s.k === "टेर" && !ter) ter = s; });
+      c.s.forEach(function (s) {
+        var lab = s.k === "अंतरा" ? "अंतरा " + (++a) : s.k;
+        seq.push({ s: s, lab: lab });
+        if (rep && ter && s.k === "अंतरा") seq.push({ s: ter, lab: "टेर (दोहराएँ)" });
+      });
+    }
+    build();
+    var el = document.createElement("div"); el.className = "pm"; el.setAttribute("role", "dialog");
+    document.body.appendChild(el); document.body.style.overflow = "hidden";
+    try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+    function draw() {
+      var cur = seq[i], nx = seq[i + 1];
+      el.style.setProperty("--pfs", pfs + "px");
+      el.innerHTML = '<div class="pt"><b>चिरजा ' + n + ' · ' + esc(c.t) + '</b>' +
+        '<button data-a="m">A−</button><button data-a="p">A+</button><button data-a="t" class="' + (rep ? "on" : "") + '">टेर ↻</button><button data-a="x" aria-label="बंद करें">✕</button></div>' +
+        '<div class="pb' + (cur.s.k === "टेर" ? " tk" : "") + '"><div class="lab">' + esc(cur.lab) + ' · ' + (i + 1) + '/' + seq.length + '</div>' +
+        cur.s.l.map(function (l) { return '<p class="pl">' + esc(l) + '</p>'; }).join("") + '</div>' +
+        '<div class="nx">' + (nx ? '<i>अगला (' + esc(nx.lab) + '):</i> ' + esc(nx.s.l[0]) : '<i>— पूर्ण —</i> जय माँ करणी 🙏') + '</div>' +
+        '<div class="tz l" data-a="prev"></div><div class="tz r" data-a="next"></div><div class="pg"><span style="width:' + ((i + 1) / seq.length * 100) + '%"></span></div>';
+    }
+    function close() { el.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", key); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+    function go_(d) { i = Math.max(0, Math.min(seq.length - 1, i + d)); draw(); }
+    function key(e) {
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); go_(1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go_(-1); }
+      else if (e.key === "Escape") close();
+    }
+    document.addEventListener("keydown", key);
+    el.addEventListener("click", function (e) {
+      var a = e.target.getAttribute("data-a") || (e.target.closest(".pb,.nx") ? "next" : "");
+      if (a === "next") go_(1); else if (a === "prev") go_(-1);
+      else if (a === "x") close();
+      else if (a === "m" || a === "p") { pfs = Math.max(20, Math.min(72, pfs + (a === "p" ? 4 : -4))); store.set("pfs", pfs); draw(); }
+      else if (a === "t") { var cs = seq[i].s; rep = !rep; store.set("pmter", rep ? "1" : "0"); build(); i = Math.max(0, seq.findIndex(function (x) { return x.s === cs; })); draw(); }
+    });
+    wake(); draw();
   }
 
   function about() {
@@ -258,6 +304,23 @@
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
   function sahitya() {
     var b = function (id) { return document.getElementById(id); };
+    var sheet = null;
+    function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("sup a[href^='#']");
+      if (a) {
+        var t = document.getElementById(a.getAttribute("href").slice(1));
+        if (!t) return;
+        e.preventDefault(); closeSheet();
+        sheet = document.createElement("div"); sheet.className = "sheet";
+        var sp = a.parentNode.previousSibling, w = "";
+        while (sp && !w) { w = (sp.textContent || "").trim().split(/\s+/).pop() || ""; sp = sp.previousSibling; }
+        w = w.replace(/^[\u0027\u2018\u2019"(]+|[,।|.;:)]+$/g, "");
+        sheet.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b>शब्दार्थ' + (w ? ': <span style="color:var(--mar);font-size:1.15em">' + esc(w) + '</span>' : "") + '</b><div>' + esc(t.textContent) + '</div><a class="sl" href="#' + t.id + '">सारे शब्दार्थ देखें ↓</a>';
+        document.body.appendChild(sheet); return;
+      }
+      if (sheet && (!sheet.contains(e.target) || e.target.closest(".sx,.sl"))) closeSheet();
+    });
     if (b("am")) b("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
     if (b("ap")) b("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
     if (b("dk")) b("dk").onclick = function () { store.set("dark", store.get("dark", "0") === "1" ? "0" : "1"); applyPrefs(); };
