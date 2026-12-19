@@ -104,7 +104,21 @@
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
-  function go(path) { history.pushState({}, "", path); route(); window.scrollTo(0, 0); }
+  /* ---------- नया संस्करण आते ही अपने आप नया (रीफ़्रेश की ज़रूरत नहीं) ---------- */
+  var NEWV = false;
+  function checkVer(reloadNow) {
+    if (!VER || !window.fetch) return;
+    fetch("/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.v && j.v !== VER) { NEWV = true; if (reloadNow) location.reload(); }
+    }).catch(function () {});
+  }
+  setTimeout(function () { checkVer(false); }, 1500);
+  setInterval(function () { checkVer(false); }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    if (NEWV) location.reload(); else checkVer(true);
+  });
+  function go(path) { if (NEWV) { location.href = path; return; } history.pushState({}, "", path); route(); window.scrollTo(0, 0); }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[data-go]");
     if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preventDefault(); go(a.getAttribute("href")); }
@@ -490,5 +504,5 @@
   else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
     .catch(function () { /* keep the pre-rendered page */ });
 
-  if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function () {}); });
 })();

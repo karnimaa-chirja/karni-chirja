@@ -237,6 +237,9 @@ section{{page-break-before:always}}.st{{margin:0 0 4mm;break-inside:avoid}}.st.t
 .ln{{padding-left:6mm;text-indent:-6mm}}.ln.in{{padding-left:18mm}}"""
 HTML(string=book).write_pdf(OUT / "karni-chirja.pdf", stylesheets=[CSS(string=css)])
 
+# version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
+(OUT / "version.json").write_text(json.dumps({"v": ASSET_V}), encoding="utf-8")
+
 # service worker (version = content hash)
 h = hashlib.sha1()
 for f in ("app.js", "app.css", "data.json", "index.html"):
@@ -246,7 +249,7 @@ ver = h.hexdigest()[:10]
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=="kc-pages").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
 self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-if(r.mode==="navigate"){{e.respondWith(fetch(r).then(res=>{{const c=res.clone();caches.open("kc-pages").then(x=>x.put(r,c));return res}}).catch(()=>caches.match(r,{{ignoreSearch:true}}).then(m=>m||caches.match("/"))));return}}
+if(r.mode==="navigate"){{e.respondWith(fetch(r.url,{{cache:"no-cache",credentials:"same-origin"}}).then(res=>{{const c=res.clone();caches.open("kc-pages").then(x=>x.put(r,c));return res}}).catch(()=>caches.match(r,{{ignoreSearch:true}}).then(m=>m||caches.match("/"))));return}}
 e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{{if(res.ok){{const c=res.clone();caches.open(V).then(x=>x.put(r,c))}}return res}})))}});
 """, encoding="utf-8")
 total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
