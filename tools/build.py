@@ -48,7 +48,7 @@ FOOT = f'<div class="foot">संकलन एवं सेवा: <b>विक�
 
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
-        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/about/" data-tab="/about/">ℹ️<span>परिचय</span></a></nav>')
+        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/about/" data-tab="/about/">ℹ️<span>परिचय</span></a><a href="#" class="md" role="button" aria-label="रंग-मोड बदलें">🌙<span>रात</span></a></nav>')
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -62,7 +62,7 @@ def page(path, title, desc, body, extra_head=""):
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
 <link rel="stylesheet" href="/app.css">{extra_head}
-<script>try{{if(localStorage.getItem("dark")==="1")document.documentElement.classList.add("dark");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px")}}catch(e){{}}</script>
+<script>try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px")}}catch(e){{}}</script>
 </head><body><div id="app">{body}</div>{TABS}<script src="/app.js" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)

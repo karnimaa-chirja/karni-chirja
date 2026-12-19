@@ -11,9 +11,15 @@
 
   /* ---------- settings ---------- */
   var fs = +store.get("fs", 21);
+  var MODE_LAB = { "0": ["🌙", "रात"], "1": ["◐", "काला-सफ़ेद"], "2": ["☀", "सामान्य"] };
+  function nextMode() { var m = store.get("dark", "0"); store.set("dark", m === "0" ? "1" : m === "1" ? "2" : "0"); applyPrefs(); }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tabbar .md")) { e.preventDefault(); nextMode(); } });
   function applyPrefs() {
     document.documentElement.style.setProperty("--fs", fs + "px");
-    document.documentElement.classList.toggle("dark", store.get("dark", "0") === "1");
+    var md = store.get("dark", "0");
+    document.documentElement.classList.toggle("dark", md === "1");
+    document.documentElement.classList.toggle("bw", md === "2");
+    [].forEach.call(document.querySelectorAll("#dk,.tabbar .md"), function (b) { var t = MODE_LAB[md] || MODE_LAB["0"]; if (b.id === "dk") b.textContent = t[0]; else b.innerHTML = t[0] + "<span>" + t[1] + "</span>"; });
   }
   applyPrefs();
 
@@ -207,7 +213,7 @@
       FOOT + '</div>';
     document.getElementById("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
     document.getElementById("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
-    document.getElementById("dk").onclick = function () { store.set("dark", store.get("dark", "0") === "1" ? "0" : "1"); applyPrefs(); };
+    document.getElementById("dk").onclick = nextMode;
     document.getElementById("sc").onclick = function () {
       var b = this;
       if (scrollT) { clearInterval(scrollT); scrollT = null; b.textContent = "▶ चलाएँ"; b.classList.remove("on"); return; }
@@ -220,7 +226,7 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
     document.getElementById("pr").onclick = function () { window.print(); };
-    document.getElementById("pmb").onclick = function () { pathMode(c, n); };
+    document.getElementById("pmb").onclick = function () { pathMode(c, n); }; applyPrefs();
     if (new URLSearchParams(location.search).get("path") === "1") pathMode(c, n);
     wake();
     if (hl) { var el = document.getElementById("l" + hl); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 50); } }
@@ -303,7 +309,7 @@
 
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
   function sahitya() {
-    var b = function (id) { return document.getElementById(id); };
+    var b = function (id) { return document.getElementById(id); }; applyPrefs();
     var sheet = null;
     function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
     document.addEventListener("click", function (e) {
@@ -323,7 +329,7 @@
     });
     if (b("am")) b("am").onclick = function () { fs = Math.max(16, fs - 2); store.set("fs", fs); applyPrefs(); };
     if (b("ap")) b("ap").onclick = function () { fs = Math.min(36, fs + 2); store.set("fs", fs); applyPrefs(); };
-    if (b("dk")) b("dk").onclick = function () { store.set("dark", store.get("dark", "0") === "1" ? "0" : "1"); applyPrefs(); };
+    if (b("dk")) b("dk").onclick = nextMode;
     if (b("sh")) b("sh").onclick = function () {
       var txt = "🙏 " + document.title.split(" | ")[0] + "\n" + location.origin + location.pathname;
       if (navigator.share) navigator.share({ title: document.title, text: txt }).catch(function () {});

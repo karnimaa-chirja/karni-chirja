@@ -184,3 +184,36 @@ html.dark .sant{background:var(--card)}
 .pm .pg span{display:block;height:100%;background:#E2711D;transition:width .2s}
 .pm .tz{position:absolute;top:64px;bottom:70px;width:35%;}
 .pm .tz.l{left:0}.pm .tz.r{right:0}
+/* ---------- काला-सफ़ेद मोड (आँखों के लिए आसान, छपे कागज़ जैसा) ---------- */
+html.bw{--bg:#fff;--card:#fff;--ink:#000;--mute:#000;--line:#000;--tek:#fff;--mar:#000;--saf:#000;--gold:#000}
+html.bw body{font-weight:600}
+html.bw .top,html.bw .hero,html.bw .santhero{background:#fff!important;color:#000;border-bottom:3px solid #000}
+html.bw .top .jai,html.bw .hero .jai,html.bw .hsub,html.bw .santhero small{color:#000}
+html.bw .top a.back{background:#fff;border:2px solid #000;color:#000}
+html.bw .hero::before,html.bw .hero::after,html.bw .seg::after{display:none}
+html.bw .hero .hbg,html.bw .seg .simg{display:none}
+html.bw .hero.hasimg .hin{background:none;margin:0;padding:0}
+html.bw .hero h1{text-shadow:none}
+html.bw .box,html.bw .st,html.bw .book,html.bw .sant,html.bw .dt,html.bw .nav a,html.bw .ctl button{border:2px solid #000;background:#fff;box-shadow:none}
+html.bw .st.tek,html.bw .mool{border-width:3px}
+html.bw .seg{background:#fff!important;color:#000;border:3px solid #000;box-shadow:none;min-height:0}
+html.bw .seg .sx{min-height:0;background:none!important;text-shadow:none}
+html.bw .seg small{color:#000}
+html.bw .seg i,html.bw .btn,html.bw .chip.on,html.bw .ctl button.on,html.bw .grid a.on{background:#000!important;color:#fff!important;border-color:#000}
+html.bw .n,html.bw .grid a,html.bw .dtags a{background:#fff;color:#000;border:2px solid #000}
+html.bw .dc,html.bw .sp.pf,html.bw .cov.cf{background:#fff!important;color:#000;border:3px solid #000}
+html.bw .dimg,html.bw img.sp,html.bw img.cov{filter:grayscale(1) contrast(1.2)}
+html.bw ul.list li a,html.bw .crow{border-bottom:2px dashed #000}
+html.bw .tabbar{border-top:3px solid #000;box-shadow:none}
+html.bw .tabbar a{color:#000}
+html.bw .tabbar a.on span{border-bottom:3px solid #000}
+html.bw .ln.hl,html.bw .sha .tx:target,html.bw mark{background:#000;color:#fff}
+html.bw .sheet{border-top:4px solid #000}
+html.bw .pm{background:#fff;color:#000}
+html.bw .pm .pt,html.bw .pm .lab,html.bw .pm .nx i,html.bw .pm .tk .pl{color:#000}
+html.bw .pm .pt button{border:2px solid #000;background:#fff;color:#000}
+html.bw .pm .pt button.on{background:#000;color:#fff}
+html.bw .pm .nx{color:#000;border-top:3px dashed #000}
+html.bw .pm .pg span{background:#000}
+html.bw .foot b,html.bw a{color:#000}
+.tabbar .md span{white-space:nowrap}
