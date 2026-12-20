@@ -505,15 +505,20 @@
       paintFav(box);
     });
   }
+  var MATAP = null;
+  function mataLink(t) {
+    MATAP = MATAP || fetch("/mata.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    return MATAP.then(function (M) { var m = M && M[t]; return m ? '<a class="card srow" href="/mata/' + m[0] + '/"><span class="n">🎵</span><span class="ax"><b>' + dn(t) + ' के सभी ' + m[1] + ' भजन सुनें</b><small>चिरजाएँ व स्तुतियाँ — सभी कलाकारों की आवाज़ में</small></span><i class="cv">›</i></a>' : ""; });
+  }
   function kdevi() {
     var box = document.getElementById("kdevi"); if (!box) return;
     var t = st.tag; box.innerHTML = "";
     if (!t) return;
-    rel().then(function (R) {
-      var g = R && R[t]; if (!g || !g.c || st.tag !== t) return;
+    Promise.all([rel(), mataLink(t)]).then(function (X) { var R = X[0], ml = X[1];
+      var g = R && R[t]; if (st.tag !== t) return; if (!g || !g.c) { box.innerHTML = ml; return; }
       var by = {}, order = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"];
       g.r.forEach(function (r) { (by[r[2]] = by[r[2]] || []).push(r); });
-      box.innerHTML = '<h2 class="sec kdh">📚 ' + dn(t) + ' — ज्ञान-कोश से <small class="cnt">' + g.c + ' रचनाएँ</small></h2>' +
+      box.innerHTML = ml + '<h2 class="sec kdh">📚 ' + dn(t) + ' — ज्ञान-कोश से <small class="cnt">' + g.c + ' रचनाएँ</small></h2>' +
         '<p class="knote">ये रचनाएँ charans.org की हैं, कवियों की अपनी। टैप करते ही पूरा पाठ वहाँ खुलेगा। ♡ दबाकर "मेरी पसंद" में रखें।</p>' +
         (g.v.length ? '<div class="box"><b>▶ वीडियो</b><div class="ytg">' + g.v.map(ytB).join("") + '</div></div>' : "") +
         order.filter(function (v) { return by[v]; }).map(function (v) { return '<div class="box kgrp"><b>' + (VIC[v] || "📄") + " " + v + ' <small class="cnt">' + by[v].length + '</small></b><ul class="list klist">' + by[v].map(kRow).join("") + '</ul></div>'; }).join("");

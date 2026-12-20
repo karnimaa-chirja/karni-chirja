@@ -69,6 +69,11 @@ for f in sys.argv[1:]:
                "प्रकार": r.get("प्रकार", "").strip(), "चैनल": r.get("चैनल", "").strip(), "views": num(r.get("views")), "likes": num(r.get("likes")),
                "तारीख": r.get("अपलोड_तारीख", "").strip(), "अवधि": dur.strip()}
         if tsec(r.get("नोट")): row["शुरू"] = tsec(r.get("नोट"))
+        # v19: माँ-वार भजन — देवी, रचना का नाम, रचनाकार, बोल का लिंक (पाठ नहीं, सिर्फ़ लिंक)
+        dv = [x.strip() for x in re.split(r"[,/;|]", r.get("देवी") or "") if x.strip()]
+        if dv: row["देवी"] = dv
+        for c_, k_ in (("रचना", "रचना"), ("रचनाकार", "रचनाकार"), ("बोल_लिंक", "बोल")):
+            if (r.get(c_) or "").strip(): row[k_] = r[c_].strip()
         cn = re.sub(r"\D", "", r.get("चिरजा_नंबर", "") or "")
         if r.get("ग्रंथ", "").strip(): row["ग्रंथ"] = r["ग्रंथ"].strip()
         if cn:
@@ -77,7 +82,7 @@ for f in sys.argv[1:]:
         sk = (v, row.get("चिरजा") or row.get("ग्रंथ") or "")
         if sk in seen:
             old = seen[sk]
-            for k2 in ("views", "likes", "शुरू"):
+            for k2 in ("views", "likes", "शुरू", "देवी", "रचना", "रचनाकार", "बोल"):
                 if row.get(k2): old[k2] = row[k2]
             upd += 1
         else:

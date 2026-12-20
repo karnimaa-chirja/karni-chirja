@@ -420,6 +420,78 @@
    "उपाधि": "",
    "प्राथमिकता": 9,
    "समूह": "अन्य"
+  },
+  "jaisalmerstudio": {
+   "नाम": "Jaisalmer Studio",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "bhagwatsuthar": {
+   "नाम": "भगवत सुथार जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "omvaishnav": {
+   "नाम": "ओम वैष्णव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "kalusinghgangasara": {
+   "नाम": "कालू सिंह गंगासरा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "atozsomething": {
+   "नाम": "Atoz something",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "anilmusiccenterjaisalmer": {
+   "नाम": "Anil Music Center Jaisalmer",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "siddhivinayak99": {
+   "नाम": "Siddhi Vinayak 99",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "shivprakashvaishnav": {
+   "नाम": "शिव प्रकाश वैष्णव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "k47804": {
+   "नाम": "भक्ति रस",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "hamidkhan": {
+   "नाम": "हमीद खान जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "madhubalarao": {
+   "नाम": "मधुबाला राव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "moinuddinmanchalakeertijoshi": {
+   "नाम": "मोइनुद्दीन मनचला जी व कीर्ति जोशी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
   }
  },
  "भजन": [
@@ -2461,6 +2533,374 @@
    "तारीख": "2023-11-06",
    "अवधि": "6:02",
    "चिरजा": 47
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wfl2K33HNOw",
+   "कलाकार": "narayandan",
+   "शीर्षक": "चिरजा॥ अर्ज सुणो गिरराय मात मेरी शरण आपरी मे आया॥नारायण दान जी॥",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shree Indresh Anndata",
+   "views": 729,
+   "likes": 24,
+   "तारीख": "2020-06-07",
+   "अवधि": "8:41",
+   "चिरजा": 44
+  },
+  {
+   "यूट्यूब": "https://youtu.be/o4tMZJgc8EU",
+   "कलाकार": "shankardanbithu",
+   "शीर्षक": "श्री करणी माता चिरजा.. मम काज आज मम्माय भीड़ भयी भारी..  शंकर दान जी बासनी.. #karnimata",
+   "प्रकार": "चिरजा",
+   "चैनल": "श्री करणी माता चिरजा संग्रह",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2025-07-22",
+   "अवधि": "9:13",
+   "चिरजा": 51
+  },
+  {
+   "यूट्यूब": "https://youtu.be/D1d4XvYryXc",
+   "कलाकार": "narayandan",
+   "शीर्षक": "ह्रदय बेसो नी भवानी माँ | Basho Ni Bhawani Ma | Narayan Dan Ratanu | नारायण दान रत्नू | Anmol Chirja",
+   "प्रकार": "चिरजा",
+   "चैनल": "Anmol Chirja",
+   "views": 61992,
+   "likes": 538,
+   "तारीख": "2023-05-04",
+   "अवधि": "10:58",
+   "चिरजा": 57,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/C4LnZid1LDU",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "आजा मोरे कंठ।।AAJA MORE KANTH AMBE BARSO MAAT BHAWANI",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 247651,
+   "likes": 1647,
+   "तारीख": "2021-02-01",
+   "अवधि": "4:40",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sCLm_20LPIg",
+   "कलाकार": "jaisalmerstudio",
+   "शीर्षक": "Aaja More Kanth",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jaisalmer Studio",
+   "views": 202508,
+   "likes": 1213,
+   "तारीख": "2021-06-13",
+   "अवधि": "8:55",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/cUON4zl5-vE",
+   "कलाकार": "bhagwatsuthar",
+   "शीर्षक": "आजा मारे कंठ बसो माँ भवानी ! नया भजन नये अंदाज में ! Singer Bhagwat Suthar",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aashapura Digital Studio",
+   "views": 42101,
+   "likes": 718,
+   "तारीख": "2019-12-31",
+   "अवधि": "10:09",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Jx8svmiRvVw",
+   "कलाकार": "omvaishnav",
+   "शीर्षक": "सुप्रभात भजन | आजा मारे कंठा | बसो मां भवानी | Aaja Mare Kanth | Om Vaishnav Bhajan | आजा मारे कंठ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Om vaishnav Dangiyawas",
+   "views": 32516,
+   "likes": 366,
+   "तारीख": "2021-09-07",
+   "अवधि": "7:14",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pTNavq3v_gA",
+   "कलाकार": "kalusinghgangasara",
+   "शीर्षक": "आजा म्हारे कंठ अम्बा बसों मात भवानी | Aaja More Kanth Amba Baso Maat Bhawani | Kalu Singh Gangasara",
+   "प्रकार": "चिरजा",
+   "चैनल": "MARUDHAR RI RASDHAR (मरूधर री रसधार)",
+   "views": 9001,
+   "likes": 217,
+   "तारीख": "2025-08-22",
+   "अवधि": "10:39",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/OcykYYCC174",
+   "कलाकार": "atozsomething",
+   "शीर्षक": "आजा मोरे कंठ अम्बे बरसो मात भवानी ||Aaja More kanth Ambe barso maat Bhawani",
+   "प्रकार": "चिरजा",
+   "चैनल": "Atoz something",
+   "views": 739,
+   "likes": 29,
+   "तारीख": "2021-04-13",
+   "अवधि": "6:00",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XUQGBO2c29Q",
+   "कलाकार": "anilmusiccenterjaisalmer",
+   "शीर्षक": "आजा मोरे कंठ अंबे बरसो मात भवानी | Aaja More Kanth Anbe Barso Maat Bhawani | जोगमाया की आरती",
+   "प्रकार": "चिरजा",
+   "चैनल": "Anil Music Center Jaisalmer",
+   "views": 448,
+   "likes": 41,
+   "तारीख": "2022-09-25",
+   "अवधि": "5:27",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2L8HNCMjux4",
+   "कलाकार": "siddhivinayak99",
+   "शीर्षक": "आजा म्हारे कंठ अम्बे बरसो मात भवानी // मारवाड़ी भजन // #bhajan #song #marwadibhajan2024 #ambemaa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Siddhi Vinayak 99",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2024-06-13",
+   "अवधि": "7:01",
+   "चिरजा": 57
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4sKPaZ5TM6E",
+   "कलाकार": "shivprakashvaishnav",
+   "शीर्षक": "नवरात्री ￼स्पेशल भजनआजा मारे कंठा | बसो मां भवानी | Aaja Mare Kanth | Shiv Vaishnav Bhajan￼",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shiv Vaishnav Bhajan (Official)",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2022-10-01",
+   "अवधि": "6:43",
+   "चिरजा": 57,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vusQUPWDZ3E",
+   "कलाकार": "k47804",
+   "शीर्षक": "लोकप्रिय भजन आजा मोरे कंठ दुर्गा बसो जी भवानी",
+   "प्रकार": "चिरजा",
+   "चैनल": "भक्ति रस",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2022-03-10",
+   "अवधि": "5:30",
+   "चिरजा": 57,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/mYYxj6wQy_M",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Karni Ji Kaba Wala | करणी जी काबा वाला | Karni Mata Bhajan | Chirja | Song | Kalyan Singh Palawat",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kalyan Singh Palawat Official",
+   "views": 36424,
+   "likes": 323,
+   "तारीख": "2022-04-23",
+   "अवधि": "6:14",
+   "चिरजा": 60,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/cCb45_QZQo8",
+   "कलाकार": "hamidkhan",
+   "शीर्षक": "करणी जी काबा वाला।।KARNI JI KABA WALA||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 28105,
+   "likes": 257,
+   "तारीख": "2018-02-03",
+   "अवधि": "9:35",
+   "चिरजा": 60
+  },
+  {
+   "यूट्यूब": "https://youtu.be/OZG74ghDRG0",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "करणी जी काबा वाला चिरजा ll karni ji kaba vala chirja",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 15306,
+   "likes": 237,
+   "तारीख": "2020-04-04",
+   "अवधि": "6:19",
+   "चिरजा": 60
+  },
+  {
+   "यूट्यूब": "https://youtu.be/fpEZm62n8VA",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "करणी जी काबा वाला ।। KARNI JI KABA VALA ।। KARNI MATA BHAJAN । CHIRJA",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 2261,
+   "likes": 64,
+   "तारीख": "2021-02-28",
+   "अवधि": "9:15",
+   "चिरजा": 60
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Eqw_HKPUVU8",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "करणी जी काबा वाला  | Karni Ji Kaba Wala | Karni Mata Bhajan | Kalyan Singh Palawat official",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni music",
+   "views": 2066,
+   "likes": 97,
+   "तारीख": "2020-09-25",
+   "अवधि": "6:14",
+   "चिरजा": 60
+  },
+  {
+   "यूट्यूब": "https://youtu.be/CUv-jOHAqvI",
+   "कलाकार": "madhubalarao",
+   "शीर्षक": "madhubala rao ||करणी जी काबा वाला||थारे आवा पाला पाला ||Karni Ji Kabba Vala||Deshnok Karni Mataji",
+   "प्रकार": "चिरजा",
+   "चैनल": "Maa Ambe Studio",
+   "views": 784,
+   "likes": 47,
+   "तारीख": "2022-10-06",
+   "अवधि": "12:24",
+   "चिरजा": 60,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/eg0IQg-VIRw",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "करणी जी काबा वाला।।KARNI JI KABA WALA||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2018-01-31",
+   "अवधि": "6:20",
+   "चिरजा": 60
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_Bzz4xJE8DQ",
+   "कलाकार": "govinddan",
+   "शीर्षक": "कृपा करज्यो जी म्हारी आवड़ अम्बे।।KRIPA KARAJYO JI MHARI  AAVAD AMBE TEMDE WALI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 17832,
+   "likes": 166,
+   "तारीख": "2017-12-31",
+   "अवधि": "9:25",
+   "चिरजा": 63
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Xu_mkGg9Dtg",
+   "कलाकार": "aavaddanjudiya",
+   "शीर्षक": "आवड़ माता चिरजा | कृपा कर दिजो म्हारी आवड़ अम्बा तेमडे वाली  | आवड़ दान जुडिया",
+   "प्रकार": "चिरजा",
+   "चैनल": "IKK [ Icha Karni Kripa ]",
+   "views": 381400,
+   "likes": 3062,
+   "तारीख": "2021-03-26",
+   "अवधि": "10:06",
+   "चिरजा": 63
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XJN6HoCeR1k",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "कृपा करज्यो म्हारी आवड अम्बा ।। kripa karjyo mhari aavad amba aavad mata ji chirja।।jay indresh",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 17982,
+   "likes": 309,
+   "तारीख": "2020-06-17",
+   "अवधि": "7:55",
+   "चिरजा": 63
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ZJXqeQ1_5Ks",
+   "कलाकार": "kalujidarji",
+   "शीर्षक": "कृपा कर दिज्यो माँ आवड़ अम्बे माँ तेमड़ेवाली॥माता जी चिरजा",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shree Indresh Anndata",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2020-07-14",
+   "अवधि": "7:12",
+   "चिरजा": 63
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vhiJ6_znwKc",
+   "कलाकार": "moinuddinmanchalakeertijoshi",
+   "शीर्षक": "चवदस की है रात करनी माता की चिरजा मोइनुदीन मनचला , कीर्ति जोशी // Karni Mata Chirja Mp3 - Milan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Milan Cassettes",
+   "views": 1241597,
+   "likes": 8056,
+   "तारीख": "2022-09-08",
+   "अवधि": "45:02",
+   "चिरजा": 64,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xVgfp4LfeTM",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "चौदश की है रात।।CHAUDAS KI HAI RAAT||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 1064883,
+   "likes": 5542,
+   "तारीख": "2018-01-29",
+   "अवधि": "8:45",
+   "चिरजा": 64
+  },
+  {
+   "यूट्यूब": "https://youtu.be/66C0_B9F-VA",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Karni Mata Chirja l Chaudas Ki He Rat l चवदश की है रात l Chirja l Kalyan Singh Palawat l कल्याण सिंह",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kalyan Singh Palawat Official",
+   "views": 255515,
+   "likes": 1419,
+   "तारीख": "2019-04-21",
+   "अवधि": "8:39",
+   "चिरजा": 64
+  },
+  {
+   "यूट्यूब": "https://youtu.be/oH7RWsEGW4k",
+   "कलाकार": "moinuddinmanchalakeertijoshi",
+   "शीर्षक": "Chavdas Ki Hai Raat Karni Mata Bhajan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Moinuddin Manchala - Topic",
+   "views": 72418,
+   "likes": 794,
+   "तारीख": "2021-05-24",
+   "अवधि": "7:27",
+   "चिरजा": 64,
+   "शायद": true
+  },
+  {
+   "यूट्यूब": "https://youtu.be/3i39VjuI9cU",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "चौदस की है रात मैया आज थाने आणो है दर्शन देणो है।...jay indresh",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 56615,
+   "likes": 478,
+   "तारीख": "2018-06-13",
+   "अवधि": "8:15",
+   "चिरजा": 64
+  },
+  {
+   "यूट्यूब": "https://youtu.be/bSJb7NtImEM",
+   "कलाकार": "narayandan",
+   "शीर्षक": "karni mata chirja || जन्मोत्सव स्पेशल || नवरात्रि सुपरहिट चिरजा || चिरजा संग्रह ||  Sharkardanji",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio {chopasani}",
+   "views": 224973,
+   "likes": 1666,
+   "तारीख": "2023-10-21",
+   "अवधि": "98:05",
+   "शुरू": 938,
+   "चिरजा": 65
   }
  ]
 }
