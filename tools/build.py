@@ -145,7 +145,7 @@ def page(path, title, desc, body, extra_head=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#7B1E1E">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.jpg?v={ASSET_V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
 <link rel="stylesheet" href="/app.css?v={ASSET_V}">{extra_head}
@@ -379,7 +379,7 @@ HOME = (
     f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
-page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
+page("/", f"{NAME} — जागरण में सब साथ गाएँ 🙏", f"जागरण में चिरजा के बोल अब हर भक्त के मोबाइल में — {len(D)} चिरजाएँ, {len(ALLB):,} भजन चारण कलाकारों की आवाज़ में, हर माँ के भजन अलग, महात्मा ईसरदास जी का साहित्य। नंबर बोलिए, सब साथ गाइए। बिना नेट भी चले।",
      HOME, f'<script type="application/ld+json">{home_ld}</script>')
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
@@ -445,24 +445,29 @@ for sz in (192, 512):
 # WhatsApp/Facebook शेयर-चित्र og.jpg (1200x630)
 W_, H_ = 1200, 630
 og = Image.new("RGB", (W_, H_), "#7B1E1E")
-if hero_img:
-    hb = Image.open(OUT / hero_img.lstrip("/")).convert("RGB")
+_bg = img("devi/karni") or hero_img
+if _bg:
+    hb = Image.open(OUT / _bg.lstrip("/")).convert("RGB")
     r_ = max(W_ / hb.width, H_ / hb.height); hb = hb.resize((int(hb.width * r_) + 1, int(hb.height * r_) + 1))
     og.paste(hb, ((W_ - hb.width) // 2, (H_ - hb.height) // 2))
-    og = Image.blend(og, Image.new("RGB", (W_, H_), "#2a0c06"), .55)
-else:
-    gd = ImageDraw.Draw(og)
+    # बाएँ से गहरा मैरून → दाएँ मंदिर साफ़ दिखे
+    sh = Image.new("RGB", (W_, H_), "#2a0c06"); mk = Image.new("L", (W_, H_))
+    md_ = ImageDraw.Draw(mk)
     for x in range(W_):
-        t_ = x / W_; gd.line([(x, 0), (x, H_)], fill=(int(123 + (226 - 123) * t_ * .8), int(30 + (113 - 30) * t_ * .8), int(30 - 10 * t_)))
+        md_.line([(x, 0), (x, H_)], fill=int(235 * max(0, 1 - x / (W_ * .78)) ** 1.1))
+    og = Image.composite(sh, og, mk)
 d = ImageDraw.Draw(og)
-d.ellipse([W_ - 330, -90, W_ + 90, 330], outline="#F3C969", width=3); d.ellipse([W_ - 290, -50, W_ + 50, 290], outline="#F3C969", width=1)
-fj = ImageFont.truetype(str(ROOT / "fonts/m.ttf"), 34, layout_engine=ImageFont.Layout.RAQM)
-fh = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 92, layout_engine=ImageFont.Layout.RAQM)
-fs_ = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 40, layout_engine=ImageFont.Layout.RAQM)
-d.text((70, 150), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=fj, fill="#F3C969")
-d.text((70, 215), NAME, font=fh, fill="#FFF8E7")
-d.text((70, 360), f"{len(D)} चिरजाएँ  ·  चारण साहित्य  ·  महात्मा ईसरदास जी", font=fs_, fill="#FFE2B8")
-d.text((70, 520), SITE.replace("https://", ""), font=fj, fill="#FFF8E7")
+fj = ImageFont.truetype(str(ROOT / "fonts/m.ttf"), 30, layout_engine=ImageFont.Layout.RAQM)
+fh = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 84, layout_engine=ImageFont.Layout.RAQM)
+fm = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 46, layout_engine=ImageFont.Layout.RAQM)
+fs_ = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 34, layout_engine=ImageFont.Layout.RAQM)
+d.text((64, 110), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=fj, fill="#F3C969")
+d.text((64, 165), NAME, font=fh, fill="#FFF8E7")
+d.text((64, 290), "जागरण में सब साथ गाएँ", font=fm, fill="#FFD27A")
+d.text((64, 370), f"{len(D)} चिरजाएँ  ·  {len(ALLB):,} भजन  ·  {len(KTOP)} चारण कलाकार", font=fs_, fill="#FFE2B8")
+d.text((64, 418), "हर माँ के भजन  ·  ईसरदास जी का साहित्य", font=fs_, fill="#FFE2B8")
+d.rounded_rectangle([60, 520, 470, 578], 14, fill="#E8741A")
+d.text((84, 528), SITE.replace("https://", ""), font=fj, fill="#FFFFFF")
 og.save(OUT / "og.jpg", quality=86)
 
 # sitemap, robots, llms.txt
