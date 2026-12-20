@@ -15,7 +15,7 @@ PRIM = [("करणी", "karni", r"करणी|करनी|करनल|क�
         ("चंदू", "chandu", r"चंदू|चन्दू|ચંદુ|chandu"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने|chalkan"),
         ("सोनल", "sonal", r"सोनल|સોનલ|\bsonal"), ("मोगल", "mogal", r"मोगल|મોગલ|\bmogal"), ("खोडियार", "khodiyar", r"खोडियार|खोडल|ખોડિયાર|ખોડલ|khodiyar"),
         ("सैणी", "saini", r"सैणी|सेणी|\bsaini")]
-WARTA = r"वक्तव्य|વક્તવ્ય|आशीर्वचन|આર્શિવચન|આશીર્વચન|ashirvachan|प्रवचन|પ્રવચન|ફરજો|कथा|કથા|speech|interview|इंटरव्यू|समाचार|news"
+WARTA = r"वार्ता|વાર્તા|વાર્તા|लोकवार्ता|डायरो|ડાયરો|वक्तव्य|વક્તવ્ય|आशीर्वचन|આર્શિવચન|આશીર્વચન|ashirvachan|प्रवचन|પ્રવચન|ફરજો|कथा|કથા|speech|interview|इंटरव्यू|समाचार|news"
 def prim_of(t):
     best = None
     for nm, sl, rx in PRIM:
@@ -56,7 +56,7 @@ def hot_html():
     """🔥 सच में सबसे ज़्यादा सुनी गई: हर चिरजा का सबसे ज़्यादा देखा गया वीडियो (शायद वाले नहीं), फिर उन्हीं में ऊपर से 8"""
     best = []
     for n, l in YV.items():
-        ok = [r for r in l if r[5] and r[6] != "अन्य"]  # "शायद"/अन्य वाले कभी नहीं
+        ok = [r for r in l if r[5]]  # v23: शायद वाले भी (विक्रम जी के कहने पर)
         if ok:
             r = max(ok, key=lambda r: r[5]); best.append((r[5], n, r))
     seen_v, b2 = set(), []
@@ -76,9 +76,9 @@ def _ytid(x):
     m = _re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})", x) or _re.fullmatch(r"[\w-]{11}", x.strip())
     return m.group(1) if m and m.groups() else (m.group(0) if m else None)
 def _rank(b):
-    """दिखाने का क्रम: ⭐ विक्रम जी की पसंद → कलाकार की प्राथमिकता (1 सबसे ऊपर) → views → likes"""
+    """v23 — हर जगह एक ही नियम: ⭐ विक्रम जी की पसंद सबसे ऊपर, फिर जो सबसे ज़्यादा बार सुना गया (views), फिर likes"""
     k = KAL[b["कलाकार"]]
-    return (0 if (b.get("⭐") or k.get("⭐")) else 1, 1 if b.get("शायद") else 0, k.get("प्राथमिकता", 9), -int(b.get("views") or 0), -int(b.get("likes") or 0))
+    return (0 if (b.get("⭐") or k.get("⭐")) else 1, -int(b.get("views") or 0), -int(b.get("likes") or 0))
 YV, ALLB = {}, []
 for _b in sorted(BHJ["भजन"], key=_rank):
     _v = _ytid(_b["यूट्यूब"]); _k = _b["कलाकार"]
@@ -95,7 +95,10 @@ def _extra(c):
     return x
 (OUT / "data.json").write_text(json.dumps([dict(c, **_extra(c)) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 KCNT = {k: sum(1 for b, _ in ALLB if b["कलाकार"] == k) for k in KAL}
-KORDER = sorted([k for k in KAL if KCNT[k]], key=lambda k: (0 if KAL[k].get("⭐") else 1, KAL[k].get("प्राथमिकता", 9), -sum(r[5] for b, r in ALLB if b["कलाकार"] == k)))
+KVIEWS = collections.Counter()
+for _b2, _r2 in ALLB:
+    KVIEWS[_b2["कलाकार"]] += _r2[5]
+KORDER = sorted([k for k in KAL if KCNT[k]], key=lambda k: (0 if KAL[k].get("⭐") else 1, -KVIEWS[k]))  # कलाकार भी: कुल सुने जाने के क्रम से
 KPH = {}
 for b_, r_ in ALLB:
     if not b_.get("शायद") and (b_["कलाकार"] not in KPH or r_[5] > KPH[b_["कलाकार"]][1]):
