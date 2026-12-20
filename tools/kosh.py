@@ -121,7 +121,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         f'<p class="intro">करणी माँ, आवड़ माँ, हिंगलाज माँ और सभी शक्तियों की <b>{len(maa)}</b> चिरजाएँ, गीत, छंद, दोहे और लेख — '
         f'देवी के अनुसार, फिर विधा के क्रम में। हमारी <a href="/chirja/">मुख्य 65 चिरजाएँ</a> अलग हैं, वे वैसी ही रहेंगी।</p>'
         + NOTE + f'<div class="chips">{"".join(chips)}</div>' + "".join(parts)
-        + (f'<h2 class="sec">🎵 माँ के भजन-वीडियो <small class="cnt">{len(maa_vids)}</small></h2><div class="ytg">{"".join(ytbtn(v["v"]) for v in maa_vids)}</div>' if maa_vids else ""),
+        + (f'<h2 class="sec">🎵 माँ के चिरजा-वीडियो <small class="cnt">{len(maa_vids)}</small></h2><div class="ytg">{"".join(ytbtn(v["v"]) for v in maa_vids)}</div>' if maa_vids else ""),
         sub=f"{len(maa)} रचनाएँ · charans.org सूची")
 
     # ---------- कवि ----------
@@ -184,14 +184,14 @@ def build(ROOT, OUT, page, JAI, FOOT):
         byp[v["on"] or "अन्य"].append(v)
     vh = "".join(f'<details class="box kg" open><summary><b>▶ {e(k)}</b> <small class="cnt">{len(x)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in x)}</div></details>'
                  for i, (k, x) in enumerate(sorted(byp.items(), key=lambda kv: -len(kv[1]))))
-    put("/kosh/video/", "वीडियो — भजन, चिरजाएँ, कार्यक्रम", "वीडियो",
+    put("/kosh/video/", "वीडियो — चिरजाएँ, स्तुतियाँ, कार्यक्रम", "वीडियो",
         f'<p class="intro">{len(V)} YouTube वीडियो, विषय के अनुसार। फ़ोटो पर टैप करें, तभी वीडियो चलेगा — फ़ोन धीमा नहीं होगा।</p>' + vh,
         sub=f"{len(V)} वीडियो")
 
     # ---------- मुख्य /kosh/ ----------
     def tile(href, ic, t, s):
         return f'<a class="kt" href="{href}"><span class="ki">{ic}</span><b>{t}</b><small>{s}</small></a>'
-    tiles = (tile("/kosh/maa/", "🙏", "माँ का गुणगान", f"{len(maa)} चिरजाएँ, स्तुतियाँ") + tile("/kosh/video/", "🎵", "वीडियो", f"{len(V)} भजन व कार्यक्रम")
+    tiles = (tile("/kosh/maa/", "🙏", "माँ का गुणगान", f"{len(maa)} चिरजाएँ, स्तुतियाँ") + tile("/kosh/video/", "🎵", "वीडियो", f"{len(V)} चिरजाएँ व कार्यक्रम")
              + tile(f"/kosh/bhag/{BHAG.index('साहित्य')}/", "📜", "साहित्य व ग्रंथ", f"{bc.get('साहित्य', 0)} ग्रंथ-भाग · {len(G)} ग्रंथ")
              + tile(f"/kosh/bhag/{BHAG.index('काव्य जगत')}/", "🌼", "काव्य जगत", f"{bc.get('काव्य जगत', 0)} कविताएँ, गीत, दोहे")
              + tile("/kosh/kavi/", "✍️", "कवि", f"{len(pc)} कवि-लेखक") + tile("/kosh/granth/", "📚", "ग्रंथ-सूची", f"{len(G)} ग्रंथ, अध्याय-वार")
@@ -208,7 +208,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         f'<h2 class="sec">charans.org के भाग</h2><div class="box"><ul class="list">{bl}</ul></div>'
         f'<p class="intro" style="margin-top:14px">कुल {len(R)} रचनाएँ/पेज, {len(pc)} कवि, {len(V)} वीडियो — सूची {e(D.get("तारीख़", ""))} की।</p>' + NOTE,
         back="/", sub=f"{len(R)} रचनाएँ · {len(pc)} कवि · {len(V)} वीडियो",
-        desc="चारण साहित्य का ज्ञान-कोश: माँ करणी, आवड़ की चिरजाएँ-स्तुतियाँ, कवि, ग्रंथ, विधा और भजन-वीडियो — व्यवस्थित सूची।")
+        desc="चारण साहित्य का ज्ञान-कोश: माँ करणी, आवड़ की चिरजाएँ-स्तुतियाँ, कवि, ग्रंथ, विधा और चिरजा-वीडियो — व्यवस्थित सूची।")
 
     # दूसरे हिस्सों से जोड़ने के लिए: किसी विषय की रचनाएँ + वीडियो
     def related(rx, title):
