@@ -47,13 +47,26 @@ def ytcard(v, k, name, up, title, n, label=None, start=0):
     return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}"' + (f' data-s="{start}"' if start else "") + f' aria-label="{e(name)} की आवाज़ में सुनें">'
             f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
             f'<b>{e(label or name)}</b><small>{e(up)}</small></button>')
+def vfmt(n):
+    """6,00,088 → "6 लाख", 45,300 → "45 हज़ार" """
+    if n >= 100000: return f"{n / 100000:.1f}".rstrip("0").rstrip(".") + " लाख"
+    if n >= 1000: return f"{n // 1000} हज़ार"
+    return str(n)
 def hot_html():
-    """🔥 जिस चिरजा के भजन सबसे ज़्यादा सुने गए — मुख्य पेज पर पहले"""
-    tot = sorted(((sum(r[5] for r in l), n, l[0]) for n, l in YV.items()), reverse=True)
-    tot = [t for t in tot if t[0] > 0][:8]
-    if not tot:
+    """🔥 सच में सबसे ज़्यादा सुनी गई: हर चिरजा का सबसे ज़्यादा देखा गया वीडियो (शायद वाले नहीं), फिर उन्हीं में ऊपर से 8"""
+    best = []
+    for n, l in YV.items():
+        ok = [r for r in l if r[5] and r[6] != "अन्य"]  # "शायद"/अन्य वाले कभी नहीं
+        if ok:
+            r = max(ok, key=lambda r: r[5]); best.append((r[5], n, r))
+    seen_v, b2 = set(), []
+    for x in sorted(best, reverse=True):
+        if x[2][0] not in seen_v:  # एक ही संग्रह-वीडियो कई चिरजाओं में न दोहराए
+            seen_v.add(x[2][0]); b2.append(x)
+    best = b2[:8]
+    if not best:
         return ""
-    cards = "".join(f'<div class="kc">{ytcard(r[0], r[1], r[2], r[3], r[4], n, f"चिरजा {n}")}<a class="kread" href="/c/{n}/">{e(next(c["t"] for c in D if c["n"] == n))} ›</a></div>' for v_, n, r in tot)
+    cards = "".join(f'<div class="kc">{ytcard(r[0], r[1], r[2], f"▶ {vfmt(r[5])} बार सुना गया", r[4], n, f"चिरजा {n} · {r[2]}", r[7])}<a class="kread" href="/c/{n}/">{e(next(c["t"] for c in D if c["n"] == n))} ›</a></div>' for v_, n, r in best)
     return f'<div class="sech"><h2>🔥 सबसे ज़्यादा सुनी गई चिरजाएँ</h2><a href="/kalakar/">कलाकार ›</a></div><div class="bjr hot">{cards}</div>'
 # 🎵 भजन: data/bhajan.json — हर चिरजा के साथ कलाकारों के YouTube भजन
 import re as _re
