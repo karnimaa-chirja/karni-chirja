@@ -58,6 +58,8 @@ for f in sys.argv[1:]:
                 byname["चैनल:" + ch] = key
         else:
             key = byname.get(hi.replace(" जी", "").strip())
+            if not key and " व " in hi:  # जुगलबंदी: पहले कलाकार के खाते में (वह पहले से हो तो)
+                key = byname.get(hi.split(" व ")[0].replace(" जी", "").strip())
         if not key:
             key = slug(r.get("artist_english"), hi)
             ch_ = bool(CHARAN.search(hi))

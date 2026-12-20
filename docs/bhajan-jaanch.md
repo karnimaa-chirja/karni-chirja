@@ -1,19 +1,16 @@
 # जाँच के लिए — 'शायद' मिलान
 
-- चिरजा 1: Karni Mata Superhit Chirja || Narayan Dan Ratnu || ShyamRatnu || Audio Jukebox - VOL-I — नारायणदान रतनू जी — https://youtu.be/PbakgGSTNQA
-- चिरजा 2: लाखीणी लोवड़ी चिरजा||Karni Mata Chirja Lovdi||Ramavtar marwadi||Prahlad Kavia pranjal — रामावतार मारवाड़ी जी — https://youtu.be/xPjQMDoC5_k
-- चिरजा 2: Lakhini Lovadi | Karni Mata Ki Chiraj — सुरेश विरम जी — https://youtu.be/1HAtJ_pwC8o
-- चिरजा 2: Chirja - Lakhini Lovdi  (  लाखीणी लोवड़ी  ) Lyrics: Udai Dan Ji Sarwari Singer: Om ji  Bhawanipura — ओम जी भवानीपुरा जी — https://youtu.be/3A7CHhihp80
-- चिरजा 5: बार बार करूं विनती | Baar Baar Karu Vinati | Ratan Charan Karnisar — रतनदान बारहठ जी — https://youtu.be/xNYwZQ024cY
-- चिरजा 5: बार बार करूँ विनती | Aakruti Mishra | कई थारा पग में कांटो भागियो | Kai Thare Pagme Kanto Bhagiyo — आकृति मिश्रा जी — https://youtu.be/HNs8GxmP3M4
-- चिरजा 5: हाथ जोड़ करू विनती मारी कुलदेवी ये माय,कई थारा पग में कांटो भागियो Utsav Vaishnav Kai Thare Pagme — उत्सव वैष्णव जी — https://youtu.be/7roYGgh4u6Q
-- चिरजा 5: Bar Bar Karu Binti Maa | New Chirja Karni Maa | Kalyan Singh Palawat | करणी माता जी का कीर्तन — कल्याण सिंह पलावत जी — https://youtu.be/APGRKxDbChk
-- चिरजा 8: Karni Mata Superhit Chirja || Narayan Dan Ratnu || ShyamRatnu || Audio Jukebox - VOL-I — नारायणदान रतनू जी — https://youtu.be/PbakgGSTNQA
-- चिरजा 8: आवड़ माता चिरजा स्तुति | भाखरियों मन भावनों | Bhakhariyo man bhavno |Ratan charan karnisar — रतनदान बारहठ जी — https://youtu.be/ik99EXpos8s
-- चिरजा 8: Aawad ma chirja // singer ranveer singh rathore // भाखरीयो मन भावणों म्हारी आवड़ मां रो थान — रणवीर सिंह राठौड़ जी — https://youtu.be/QG7PfcmIoe0
-- चिरजा 8: Chirja:Bhakrio man bhavno:S S Ratnu — सुरेन्द्र सिंह रतनू जी — https://youtu.be/IeXWNX21G-8
-- चिरजा 9: Karni ma chirja | Kar vishwas ma karni ro | kalyan singh palawat | कर विश्वास मां करणी रो | चिरजा — कल्याण सिंह पलावत जी — https://youtu.be/dx5sun3J8wQ
-- चिरजा 9: कर विश्वास मां करणी रो ।। करणी माता भजन ।। kr vishvass maa karni ro ।। karni mata  ।। jay indresh ।। — Jay Indresh — https://youtu.be/saWF1TATx5E
-- चिरजा 9: Kar Vishvas Mat Karni Ro | Karni Mata Popular Bhajan | Kishan Pujari | Tulsi Jaipal — किशन पुजारी जी — https://youtu.be/L6kIFeIAk5I
-- चिरजा 9: Karni Ma Chirja | Kar Vishwas Maa Karni Ro|  Kalyan Singh Palawat | कर विश्वास मां करणी रो | चिरजा — कल्याण सिंह पलावत जी — https://youtu.be/IGuf4MVRn0A
-- चिरजा 15: अमृत राजस्थानी ने क्यूँ कहा करणी माता का ये भजन अमर है Thane Vinti Karu me Barambar Maa Karni Chirja — अमृत राजस्थानी जी — https://youtu.be/r3QS7qlZft4
+- चिरजा 23: karni mata chirja || Narayandanji || नवरात्रि सुपरहिट चिरजा || चिरजा संग्रह #chirja #karnimata — नारायणदान रतनू जी — https://youtu.be/gC_3IOkuXQc
+- चिरजा 23: चीरजा,अम्बा जूनी जोगणी-स्वर;गोविंद दान जी देपावत देशनोक, — गोविंददान देपावत जी — https://youtu.be/RQrF4VEYmo8
+- चिरजा 23: KARNI MATA CHIRJA - थारे सेवकों री रक्षा कीजे जूनी जोगणी — नारायणदान रतनू जी — https://youtu.be/OlTOU8ckUqs
+- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | Khamma Khamma Inder Bai |Amrit Rajasthani — अमृत राजस्थानी जी — https://youtu.be/wGPJnBNM1bc
+- चिरजा 24: माँ करणी इन्द्र थारो नाम प्यारों प्यारों लागे... इन्द्रबाईसा भजन। — Jay Indresh — https://youtu.be/9NKetMmQhp0
+- चिरजा 24: करणी इन्द्र थारो नाम प्यारो प्यारो लागे || Karni Mata Chirjaan || करणी माता भजन || YOGI || #karni — मुकेश उपाध्याय जी — https://youtu.be/qOfvy8MX6Lc
+- चिरजा 24: थारो नाम प्यारो लागे माँ | कौशिल्या रामावत | Tharo Naam Pyaaro Lage | एक शाम माँ करणी इंद्र के नाम — कौशिल्या रामावत जी — https://youtu.be/ZPYtwIEvoLk
+- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | विशाल सिंह कविया Khamma Khamma Inder Bai | — विशाल सिंह कविया जी — https://youtu.be/lNvrK_EAhbM
+- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | Khamma Khamma Inder Bai |विशाल सिंह कविया — विशाल सिंह कविया जी — https://youtu.be/E19kHU7EBpM
+- चिरजा 24: चिरजा_करणी इंद्र थारो नाम प्यारो प्यारो लागे_खम्मा खम्मा इंद्रबाई KHAMMA KHAMMA INDER BAI_VISHAL JI — विशाल सिंह कविया जी — https://youtu.be/mt0Iqo2IqYs
+- चिरजा 24: Karni Indra tharo naam pyaro pyaro laage || Indra  baisa bhajan || Singer - Om Rathi (8619672005) — ओम राठी जी — https://youtu.be/iLHIL4Kyp7o
+- चिरजा 3: हे नमो नमो माँ मेहाई || Karni Mata || He Namo Namo Maa Mehaai || Kanchanvarsha bithu — कंचनवर्षा बीठू जी — https://youtu.be/HASpKjwytII
+- चिरजा 5: बार बार करू विनती ► Jagdamba Maa Bhajan 2022 | Bar Bar Karu Vinti | Twinkle Vaishnav | PRG — ट्विंकल वैष्णव जी — https://youtu.be/XZICFWAVG2g
+- चिरजा 5: Twinkle Vaishnav | बार बार करू विनती | Bar Bar Karu Vinti | Rajasthani Hit Song 2024 | Jagdumbe Maa — ट्विंकल वैष्णव जी — https://youtu.be/kWuD2f4Ixck
