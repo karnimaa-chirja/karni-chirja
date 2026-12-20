@@ -66,3 +66,7 @@ data/bhajan.json में:
 - तस्वीरें: `python3 tools/add_img.py <फ़ाइल> devi/<slug>` (Gemini ✦ हटाता है) — नाम docs/chhote-photo-prompts.md में।
 - बिल्ड: `python3 tools/build.py`; push → GitHub Action → Firebase (karni-chirja.web.app)। पाठ verbatim जाँच हर बिल्ड में।
 - अगला काम: नए Perplexity खाते से CSV (docs/bhajan-khoj-prompt-v2.md), बाकी माँ की तस्वीरें, बची 25 चिरजाओं के वीडियो।
+
+### v24 (20-12-2026) — साथ चलता प्लेयर + चिरजा-माला
+- प्लेयर (#mini) खुला हो तो साइट के अंदर के लिंक soft-navigation से (fetch → #app बदलो → app.js नई पीढ़ी; `window.__kcGen`, `docOn/winOn` पुरानी पीढ़ी के listener चुप करते हैं)। iframe नहीं टूटता।
+- ⤡ छोटा/बड़ा (localStorage "minis"), 🔁 चिरजा-माला ("mala") — YouTube postMessage ENDED पर अगली चिरजा का पहला वीडियो, चिरजा-पेज पर हों तो पाठ भी अगला। Wake Lock प्लेयर खुला रहने तक।
