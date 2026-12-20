@@ -591,7 +591,7 @@ for _base, _pu in SAH_PDF.items():
         if 'id="fvs"' in _h:
             _h = _h.replace('♡ पसंद</button></div>', f'♡ पसंद</button><a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>', 1)
         if _tv and _f.parent == OUT / _base.strip("/") and '<nav class="rtoc' in _h:  # ग्रंथ-पेज: सबसे ऊपर चिरजा
-            _row = (f'<div class="bhj" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tv[0])} चिरजा <small>टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
+            _row = (f'<div class="bhj" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tv[0])} वीडियो <small>टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
                     + "".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tv[0] if r_[6] != "अन्य") + "</div>"
                     + (lambda o: f'<details class="bjo"><summary>🎤 अन्य ({len(o)})</summary><div class="bjr">{"".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", r_[2], r_[7]) for b_, r_ in o)}</div></details>' if o else "")([x for x in _tv[0] if x[1][6] == "अन्य"]) + "</div>")
             _h = _h.replace('<nav class="rtoc', _row + '<nav class="rtoc', 1)
