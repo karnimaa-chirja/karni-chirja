@@ -45,11 +45,21 @@ def chhand_label(c):
     return f'{c["प्रकार"]} {c["संख्या"]}'
 
 
+GVIDS = []  # build.py भरता है: हर भजन का "ग्रंथ" नाम (बिना स्पेस) — कार्ड पर वीडियो-गिनती के लिए
+
+
+def vcount(b):
+    t = b.d["शीर्षक"].replace(" ", "")
+    return sum(1 for g in GVIDS if g and (t.startswith(g) or g.startswith(t)))
+
+
 def book_line(b):
-    """कार्ड की छोटी पंक्ति: "32 सवैया · 16 सोरठा · 5 खंड" या अलग रचना के लिए किताब का नाम."""
+    """कार्ड की छोटी पंक्ति: "32 सवैया · 16 सोरठा · 5 खंड" या अलग रचना के लिए किताब का नाम; भजन हों तो "▶ N वीडियो"."""
+    v = vcount(b)
+    vt = f" · ▶ {v} वीडियो" if v else ""
     if b.parent:
-        return f'“{b.parent.d["शीर्षक"]}” पुस्तक से'
-    return f'{type_count(b)} · {len(b.d["खंड"])} खंड'
+        return f'“{b.parent.d["शीर्षक"]}” पुस्तक से{vt}'
+    return f'{type_count(b)} · {len(b.d["खंड"])} खंड{vt}'
 
 
 def type_count_n(nums):

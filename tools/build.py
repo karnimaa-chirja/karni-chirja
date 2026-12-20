@@ -158,6 +158,7 @@ sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
 # मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya
+sahitya.GVIDS = [b_["ग्रंथ"].replace(" ", "") for b_, _ in ALLB if b_.get("ग्रंथ")]
 HOME_SAH = ""
 for st_ in sahitya.load(ROOT):
     simg = img(f"sant/{st_.id}")
@@ -192,7 +193,7 @@ page("/", f"{NAME} — {len(D)} चिरजा और चारण साहि
      HOME, f'<script type="application/ld+json">{home_ld}</script>')
 
 # चिरजा सूची /chirja/ (app.js इसे खोज के साथ दोबारा बनाता है)
-rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(DN.get(t, t) for t in c["tags"])}</span></span></a></li>' for c in D)
+rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(DN.get(t, t) for t in c["tags"])}</span></span>' + (f'<i class="vc">▶ {len(YV[c["n"]])}</i>' if c["n"] in YV else "") + '</a></li>' for c in D)
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — पहले अक्षर या English से खोजें।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
 
@@ -410,7 +411,7 @@ def sah_items(items):
         elif "सामग्री" in x:
             h += (f'<h3>{e(x.get("शीर्षक", ""))}</h3>' if x.get("शीर्षक") else "") + sah_items(x["सामग्री"])
     return h
-SAH_PDF = {}
+SAH_PDF, SAH_TOP = {}, {}
 for _s in sahitya.load(ROOT):
     for _b in _s.books:
         d_ = _b.d
@@ -419,21 +420,29 @@ for _s in sahitya.load(ROOT):
         body += "".join(f'<div class="ks"><h2>{e(k["शीर्षक"])}</h2>{sah_items(k.get("सामग्री", []))}</div>' for k in d_["खंड"])
         pdf(body, OUT / "pdf" / f"{_b.id}.pdf", f'{d_["शीर्षक"]} · {_s.name}')
         SAH_PDF[_b.base] = f"/pdf/{_b.id}.pdf"
-        # 🎵 इस ग्रंथ के भजन (data/bhajan.json में "ग्रंथ") — ग्रंथ-पेज पर
+        # 🎵 इस ग्रंथ के भजन (data/bhajan.json में "ग्रंथ") — ग्रंथ-पेज पर सबसे ऊपर, हर छंद-पेज पर "🎵 सुनें" बटन
         _gn = d_["शीर्षक"].replace(" ", "")
         _gv = [(b_, r_) for b_, r_ in ALLB if b_.get("ग्रंथ") and (_gn.startswith(b_["ग्रंथ"].replace(" ", "")) or b_["ग्रंथ"].replace(" ", "").startswith(_gn))]
-        _gf = OUT / _b.base.strip("/") / "index.html"
-        if _gv and _gf.exists():
-            _x = (f'<h2 class="sec">🎵 {e(d_["शीर्षक"])} — सुनें <small class="cnt">{len(_gv)} भजन</small></h2><div class="bjr">'
-                  + "".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", (r_[4] or r_[2])[:50]) for b_, r_ in _gv) + "</div>")
-            _h = _gf.read_text(encoding="utf-8"); _i = _h.rfind('<div class="foot">')
-            _gf.write_text(_h[:_i] + _x + _h[_i:], encoding="utf-8")
+        if _gv:
+            SAH_TOP[_b.base] = (_gv, d_["शीर्षक"])
 # ग्रंथ के हर पेज के बटनों में उसी ग्रंथ का PDF लिंक
 for _base, _pu in SAH_PDF.items():
+    _tv = SAH_TOP.get(_base)
+    _btn = ""
+    if _tv:
+        _r = _tv[0][0][1]
+        _btn = (f'<button class="yt bj bjs" type="button" data-v="{_r[0]}" data-n="" data-k="{_r[1]}" data-a="{e(_r[2])}" data-t="{e(_r[4])}"' + (f' data-s="{_r[7]}"' if _r[7] else "")
+                + f' aria-label="भजन सुनें">🎵 सुनें</button><a class="bjall" href="{_base}#bhj">▶ {len(_tv[0])}</a>')
     for _f in (OUT / _base.strip("/")).rglob("index.html"):
         _h = _f.read_text(encoding="utf-8")
         if 'id="fvs"' in _h:
-            _f.write_text(_h.replace('♡ पसंद</button></div>', f'♡ पसंद</button><a class="pdfb" href="{_pu}" download>📕 PDF</a></div>', 1), encoding="utf-8")
+            _h = _h.replace('♡ पसंद</button></div>', f'♡ पसंद</button><a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>', 1)
+        if _tv and _f.parent == OUT / _base.strip("/") and '<div class="tabs">' in _h:  # ग्रंथ-पेज: सबसे ऊपर भजन
+            _row = (f'<div class="bhj" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tv[0])} भजन <small>टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
+                    + "".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tv[0] if r_[6] != "अन्य") + "</div>"
+                    + (lambda o: f'<details class="bjo"><summary>🎤 अन्य ({len(o)})</summary><div class="bjr">{"".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", r_[2], r_[7]) for b_, r_ in o)}</div></details>' if o else "")([x for x in _tv[0] if x[1][6] == "अन्य"]) + "</div>")
+            _h = _h.replace('<div class="tabs">', _row + '<div class="tabs">', 1)
+        _f.write_text(_h, encoding="utf-8")
 
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 (OUT / "version.json").write_text(json.dumps({"v": ASSET_V}), encoding="utf-8")

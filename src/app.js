@@ -406,7 +406,7 @@
   }
   function row(c, hit, href) {
     return '<li><a href="' + href + '" data-go><span class="n">' + c.n + '</span><span><span class="t">' + esc(c.t) + '</span>' +
-      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.map(dn).join(" · ") + '</span>') + '</span><i class="cv">›</i></a></li>';
+      (hit ? '<span class="hit">' + esc(hit) + '</span>' : '<span class="tags">' + c.tags.map(dn).join(" · ") + '</span>') + '</span>' + (c.yv && c.yv.length ? '<i class="vc">▶ ' + c.yv.length + '</i>' : '<i class="cv">›</i>') + '</a></li>';
   }
 
   /* ---------- reader ---------- */
