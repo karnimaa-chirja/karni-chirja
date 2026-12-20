@@ -56,3 +56,13 @@ data/bhajan.json में:
 - नया कलाकार: "कलाकार" में `"id": {"नाम": "…जी", "उपाधि": "…"}` (id अंग्रेज़ी छोटे अक्षर, जैसे narayandan)।
 - नया भजन: "भजन" में `{"चिरजा": N, "यूट्यूब": "<पूरा लिंक या ID>", "कलाकार": "id", "शीर्षक": "…"}`।
 फिर build — चिरजा पेज पर "🎵 सुनें", /kalakar/<id>/ पेज और खोज अपने-आप बन जाते हैं। गलत id/लिंक पर build रुक जाएगा।
+
+## ताज़ा स्थिति (20-12-2026, v23)
+- पूरी योजना/इतिहास: PLAN.md (v12–v23)। हर बदलाव से पहले PLAN.md में लिखो, फिर काम।
+- चिरजा-वीडियो: data/bhajan.json (2,525) ← CSV data/bhajan-csv/*.csv, जोड़ो: `python3 tools/bhajan_import.py data/bhajan-csv/<file>.csv`
+- क्रम: ⭐ (नारायणदान जी, रतनदान जी, गोविंददान जी) → चारण → चैनल → अन्य; "शायद" हमेशा बाद में; बराबरी में views।
+- माँ की पहचान: build.py PRIM/prim_of/bprim — एक भजन = एक मुख्य माँ, टेर में सबसे पहले आई माँ; अंदाज़े से नहीं।
+- UI में "भजन" नहीं, "चिरजा" लिखो।
+- तस्वीरें: `python3 tools/add_img.py <फ़ाइल> devi/<slug>` (Gemini ✦ हटाता है) — नाम docs/chhote-photo-prompts.md में।
+- बिल्ड: `python3 tools/build.py`; push → GitHub Action → Firebase (karni-chirja.web.app)। पाठ verbatim जाँच हर बिल्ड में।
+- अगला काम: नए Perplexity खाते से CSV (docs/bhajan-khoj-prompt-v2.md), बाकी माँ की तस्वीरें, बची 25 चिरजाओं के वीडियो।
