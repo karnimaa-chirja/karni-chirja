@@ -418,3 +418,5 @@ html.mpopen .wrap,html.mpopen #app{padding-bottom:calc(32vh + 60px)}
 .kc{display:flex;flex-direction:column;gap:6px}.kc button.yt{width:100%}
 .kread{font-size:13.5px;font-weight:700;color:var(--mar);text-decoration:none;line-height:1.35}
 .bjr.hot .kc{flex:none;width:168px}
+details.bjo{margin-top:6px}details.bjo>summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:14px;padding:4px 2px;list-style:none}
+details.bjo>summary::-webkit-details-marker{display:none}details.bjo>summary::after{content:" ▾"}details.bjo[open]>summary::after{content:" ▴"}

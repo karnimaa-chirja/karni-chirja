@@ -523,21 +523,23 @@
   }
   /* ---------- 🎵 चिरजा-भजन: कलाकारों की आवाज़ में, पाठ साथ-साथ ---------- */
   function bjCard(v, n) {
-    return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '" aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
+    return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
       '<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span><b>' + esc(v[2]) + '</b><small>' + esc(v[3]) + '</small></button>';
   }
   function bhajanRow(c, n) {
     if (!c.yv || !c.yv.length) return "";
-    return '<div class="bhj noprint"><div class="bhh">🎵 सुनें — ' + c.yv.length + ' कलाकार की आवाज़ में <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
-      c.yv.map(function (v) { return bjCard(v, n); }).join("") + '</div></div>';
+    var main = c.yv.filter(function (v) { return v[6] !== "अन्य"; }), oth = c.yv.filter(function (v) { return v[6] === "अन्य"; });
+    return '<div class="bhj noprint"><div class="bhh">🎵 सुनें — ' + c.yv.length + ' भजन <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
+      main.map(function (v) { return bjCard(v, n); }).join("") + '</div>' +
+      (oth.length ? '<details class="bjo"><summary>🎤 अन्य कलाकार (' + oth.length + ')</summary><div class="bjr">' + oth.map(function (v) { return bjCard(v, n); }).join("") + '</div></details>' : "") + '</div>';
   }
   function openMini(b) {
-    var v = b.getAttribute("data-v"), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
+    var v = b.getAttribute("data-v"), st0 = +(b.getAttribute("data-s") || 0), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
     var m = document.getElementById("mini");
     if (!m) { m = document.createElement("div"); m.id = "mini"; m.className = "mini noprint"; document.body.appendChild(m); }
     m.innerHTML = '<div class="mh"><span class="mt">🎵 <a href="/kalakar/' + esc(k) + '/">' + esc(a) + '</a>' + (n ? ' · चिरजा ' + esc(n) : "") + '</span>' +
-      '<a class="mb" href="https://www.youtube.com/watch?v=' + v + '" target="_blank" rel="noopener" aria-label="YouTube पर खोलें">↗</a><button class="mb" type="button" id="minix" aria-label="बंद करें">✕</button></div>' +
-      '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&playsinline=1" title="' + esc(t || a) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      '<a class="mb" href="https://www.youtube.com/watch?v=' + v + (st0 ? '&t=' + st0 + 's' : "") + '" target="_blank" rel="noopener" aria-label="YouTube पर खोलें">↗</a><button class="mb" type="button" id="minix" aria-label="बंद करें">✕</button></div>' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&playsinline=1' + (st0 ? '&start=' + st0 : "") + '" title="' + esc(t || a) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     document.documentElement.classList.add("mpopen");
     document.getElementById("minix").onclick = function () { m.remove(); document.documentElement.classList.remove("mpopen"); };
   }

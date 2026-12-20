@@ -28,8 +28,16 @@ def slug(en, hi):
     while s in K and K[s]["नाम"] != hi:
         s = f"{base}{i}"; i += 1
     return s
+CHARAN = re.compile(r"दान|चारण|रतनू|रत्नू|कविया|देथा|बारहठ|बीठू|सांदू|देपावत|आसिया|गढ़वी|गढवी|मीसण|मिसण|लालस|सिंढायच|रोहडिया|महेडु|खडिया|सुरु|वैतालिक")
+ALIAS = {"रतनदान बारहठ": "ratandan", "गोविंददान देपावत": "govinddan", "नारायणदान": "narayandan", "नारायणदान रतनू": "narayandan"}
+def tsec(note):
+    m = re.search(r"(\d{1,2}(?::\d{2}){1,2})\s*(?:पर|~)", note or "")
+    if not m: return 0
+    p_ = [int(x) for x in m.group(1).split(":")]
+    return p_[0] * 3600 + p_[1] * 60 + p_[2] if len(p_) == 3 else p_[0] * 60 + p_[1]
 byname = {v["नाम"].replace(" जी", "").strip(): k for k, v in K.items()}
-seen = {ytid(x["यूट्यूब"]): x for x in L}
+byname.update(ALIAS)
+seen = {(ytid(x["यूट्यूब"]), x.get("चिरजा") or x.get("शायद_चिरजा") or x.get("ग्रंथ") or ""): x for x in L}
 new = upd = skip = 0; maybe = []
 for f in sys.argv[1:]:
     for r in csv.DictReader(open(f, encoding="utf-8-sig")):
@@ -37,27 +45,38 @@ for f in sys.argv[1:]:
         dur = r.get("अवधि", "")
         if not v or re.fullmatch(r"0?:?[0-5]?\d", dur.strip() or "9:99"):
             skip += 1; continue
-        hi = (r.get("कलाकार") or "अज्ञात").strip()
-        key = byname.get(hi.replace(" जी", "").strip())
+        hi = (r.get("कलाकार") or "").strip()
+        if not hi:  # गायक का नाम नहीं — चैनल के नाम से
+            ch = (r.get("चैनल") or "अज्ञात चैनल").strip()
+            key = byname.get("चैनल:" + ch)
+            if not key:
+                key = slug(ch, "चैनल:" + ch)
+                K[key] = {"नाम": ch, "उपाधि": "चैनल (गायक का नाम नहीं लिखा)", "प्राथमिकता": 5, "समूह": "चैनल"}
+                byname["चैनल:" + ch] = key
+        else:
+            key = byname.get(hi.replace(" जी", "").strip())
         if not key:
             key = slug(r.get("artist_english"), hi)
-            K[key] = {"नाम": hi if hi.endswith("जी") else hi + " जी", "उपाधि": "", "प्राथमिकता": 9}
+            ch_ = bool(CHARAN.search(hi))
+            K[key] = {"नाम": hi if hi.endswith("जी") else hi + " जी", "उपाधि": "", "प्राथमिकता": 3 if ch_ else 9, "समूह": "चारण" if ch_ else "अन्य"}
             byname[hi.replace(" जी", "").strip()] = key
         row = {"यूट्यूब": f"https://youtu.be/{v}", "कलाकार": key, "शीर्षक": r.get("वीडियो_शीर्षक", "").strip(),
                "प्रकार": r.get("प्रकार", "").strip(), "चैनल": r.get("चैनल", "").strip(), "views": num(r.get("views")), "likes": num(r.get("likes")),
                "तारीख": r.get("अपलोड_तारीख", "").strip(), "अवधि": dur.strip()}
+        if tsec(r.get("नोट")): row["शुरू"] = tsec(r.get("नोट"))
         cn = re.sub(r"\D", "", r.get("चिरजा_नंबर", "") or "")
         if r.get("ग्रंथ", "").strip(): row["ग्रंथ"] = r["ग्रंथ"].strip()
         if cn:
             if (r.get("मिलान") or "").strip() == "पक्का": row["चिरजा"] = int(cn)
             else: row["शायद_चिरजा"] = int(cn); maybe.append((cn, row))
-        if v in seen:
-            old = seen[v]
+        sk = (v, row.get("चिरजा") or row.get("शायद_चिरजा") or row.get("ग्रंथ") or "")
+        if sk in seen:
+            old = seen[sk]
             for k2 in ("views", "likes"):
                 if row.get(k2): old[k2] = row[k2]
             upd += 1
         else:
-            L.append(row); seen[v] = row; new += 1
+            L.append(row); seen[sk] = row; new += 1
 json.dump(B, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if maybe:
     (ROOT / "docs/bhajan-jaanch.md").write_text("# जाँच के लिए — 'शायद' मिलान\n\n" + "\n".join(f"- चिरजा {c}: {r['शीर्षक']} — {K[r['कलाकार']]['नाम']} — {r['यूट्यूब']}" for c, r in maybe) + "\n", encoding="utf-8")

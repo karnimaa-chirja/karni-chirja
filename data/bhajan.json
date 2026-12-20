@@ -1,28 +1,1174 @@
 {
-  "सूचना": "नया भजन: 'भजन' में पंक्ति जोड़ें (या tools/bhajan_import.py से CSV)। क्रम: ⭐ (विक्रम जी की पसंद) → कलाकार की 'प्राथमिकता' (1 सबसे ऊपर) → views → likes।",
-  "कलाकार": {
-    "narayandan": {
-      "नाम": "नारायणदान जी",
-      "उपाधि": "भजन सम्राट",
-      "प्राथमिकता": 1
-    },
-    "govinddan": {
-      "नाम": "गोविंददान जी",
-      "उपाधि": "भजन गायक",
-      "प्राथमिकता": 1
-    },
-    "ratandan": {
-      "नाम": "रतनदान जी",
-      "उपाधि": "भजन गायक",
-      "प्राथमिकता": 1
-    }
+ "सूचना": "नया भजन: 'भजन' में पंक्ति जोड़ें (या tools/bhajan_import.py से CSV)। क्रम: ⭐ (विक्रम जी की पसंद) → कलाकार की 'प्राथमिकता' (1 सबसे ऊपर) → views → likes।",
+ "कलाकार": {
+  "narayandan": {
+   "नाम": "नारायणदान रतनू जी",
+   "उपाधि": "भजन सम्राट",
+   "प्राथमिकता": 1,
+   "समूह": "चारण"
   },
-  "भजन": [
-    {
-      "चिरजा": 6,
-      "यूट्यूब": "https://youtu.be/fK8oiLV7fBI",
-      "कलाकार": "narayandan",
-      "शीर्षक": "जगदम्बा मोरी बेर क्यों देर हो रही"
-    }
-  ]
+  "govinddan": {
+   "नाम": "गोविंददान देपावत जी",
+   "उपाधि": "चिरजा गायक",
+   "प्राथमिकता": 1,
+   "समूह": "चारण"
+  },
+  "ratandan": {
+   "नाम": "रतनदान बारहठ जी",
+   "उपाधि": "चिरजा गायक, करणीसर",
+   "प्राथमिकता": 1,
+   "समूह": "चारण"
+  },
+  "jagdambastudio": {
+   "नाम": "JAGDAMBA STUDIO",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "jayindresh": {
+   "नाम": "Jay Indresh",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "nainaraminana": {
+   "नाम": "नेनाराम इनाणा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "karnijiparivar": {
+   "नाम": "Karni Ji Parivar",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "ramavtarmarwadi": {
+   "नाम": "रामावतार मारवाड़ी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "udaydan": {
+   "नाम": "उदयदान जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "sureshviram": {
+   "नाम": "सुरेश विरम जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "jagdishcharan": {
+   "नाम": "जगदीश चारण जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "omjibhawanipura": {
+   "नाम": "ओम जी भवानीपुरा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "rajendrakaviya": {
+   "नाम": "राजेन्द्र कविया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "shankardanbithu": {
+   "नाम": "शंकरदान जी बीठू जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "kalyansinghpalawat": {
+   "नाम": "कल्याण सिंह पलावत जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "kalujidarji": {
+   "नाम": "कालू जी दर्जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "shankardansandu": {
+   "नाम": "शंकरदान जी सांदू जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "hamid": {
+   "नाम": "हमीद जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "aakrutimishra": {
+   "नाम": "आकृति मिश्रा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "shreeindreshanndata": {
+   "नाम": "Shree Indresh Anndata",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "harshkaviya": {
+   "नाम": "harsh kaviya",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "utsavvaishnav": {
+   "नाम": "उत्सव वैष्णव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "lajpatdandetha": {
+   "नाम": "लाजपतदान देथा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "khamandanshrenidandetha": {
+   "नाम": "खमाणदान जी व श्रेणीदान देथा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "ranveersinghrathore": {
+   "नाम": "रणवीर सिंह राठौड़ जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "ssratnu": {
+   "नाम": "सुरेन्द्र सिंह रतनू जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "kishanpujari": {
+   "नाम": "किशन पुजारी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "rajkumarswami": {
+   "नाम": "राजकुमार स्वामी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "sunitaswamirajuswami": {
+   "नाम": "सुनीता स्वामी जी व राजू स्वामी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "ashavaishnavchotusinghrawna": {
+   "नाम": "आशा वैष्णव जी व छोटू सिंह रावणा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "twinklevaishnav": {
+   "नाम": "ट्विंकल वैष्णव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "novarajasthani": {
+   "नाम": "Nova Rajasthani",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "chotusinghrawna": {
+   "नाम": "छोटू सिंह रावणा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "champamethi": {
+   "नाम": "चंपा-मेथी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "manojmishra": {
+   "नाम": "मनोज मिश्रा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "kalurambhikharaniya": {
+   "नाम": "कालूराम भिखारनिया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "bhanwarlalkathoti": {
+   "नाम": "भंवरलाल कठौती जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "gulamrasool": {
+   "नाम": "गुलाम रसूल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "amritrajasthani": {
+   "नाम": "अमृत राजस्थानी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "rajdeepcharan": {
+   "नाम": "राजदीप चारण जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "shankarlalsafed": {
+   "नाम": "शंकर लाल सफेड़ जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "naindas": {
+   "नाम": "नैन दास जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "vishalsinghkaviya": {
+   "नाम": "विशाल सिंह कविया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  }
+ },
+ "भजन": [
+  {
+   "चिरजा": 6,
+   "यूट्यूब": "https://youtu.be/fK8oiLV7fBI",
+   "कलाकार": "narayandan",
+   "शीर्षक": "जगदम्बा मोरी बेर क्यों देर हो रही"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/PbakgGSTNQA",
+   "कलाकार": "narayandan",
+   "शीर्षक": "Karni Mata Superhit Chirja || Narayan Dan Ratnu || ShyamRatnu || Audio Jukebox - VOL-I",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shyam Ratnu Records",
+   "views": 87637,
+   "likes": 920,
+   "तारीख": "2021-11-07",
+   "अवधि": "47:27",
+   "शुरू": 3309,
+   "शायद_चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MUN303DKs7M",
+   "कलाकार": "narayandan",
+   "शीर्षक": "जोधाणे पधारो करणी मात।।JODHANE PADHARO KARNI MAAT||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 29554,
+   "likes": 343,
+   "तारीख": "2018-01-01",
+   "अवधि": "6:20",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qCwU9WjJKcE",
+   "कलाकार": "narayandan",
+   "शीर्षक": "maa karni chirja the to jodhane padharo karni maa narayan dan ratnu chirja  🙏🙏🚩🚩",
+   "प्रकार": "चिरजा",
+   "चैनल": "rajbanna sa",
+   "views": 145,
+   "likes": 12,
+   "तारीख": "2022-07-28",
+   "अवधि": "6:16",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/RK8zxdl2OUs",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "थे तो जोधाणे पधारो करणी माँ।।THE TO JODHANE PADHARO KARNI MAA।।CHIRJA।।",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 4990,
+   "likes": 98,
+   "तारीख": "2020-09-27",
+   "अवधि": "5:45",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/nha0RoEEQT0",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "जोधाणे पधारो करणी माँ ।। करणी माता भजन ।। jodhane padharo karni maa ।। karni mata  ।। jay indresh ।।",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 783,
+   "likes": 26,
+   "तारीख": "2021-06-05",
+   "अवधि": "5:40",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Efe0up0zUjI",
+   "कलाकार": "nainaraminana",
+   "शीर्षक": "करणी माता अरज करु ! जोधाणे पधारो म्हारी मां ! नेनाराम इनाणा,Karni Mata Deshnok Bhajan Nainaram Inana",
+   "प्रकार": "चिरजा",
+   "चैनल": "Inaniya Music Rajasthani",
+   "views": 191,
+   "likes": 10,
+   "तारीख": "2023-10-20",
+   "अवधि": "9:08",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vI2Qgf58y-w",
+   "कलाकार": "karnijiparivar",
+   "शीर्षक": "जोधाणे पधारो करणी माँ ।। करणी माता भजन ।। jodhane padharo karni maa ।। karni ji parivar",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Ji Parivar",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2021-06-05",
+   "अवधि": "5:40",
+   "चिरजा": 1
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xPjQMDoC5_k",
+   "कलाकार": "ramavtarmarwadi",
+   "शीर्षक": "लाखीणी लोवड़ी चिरजा||Karni Mata Chirja Lovdi||Ramavtar marwadi||Prahlad Kavia pranjal",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Kripa Kevalam",
+   "views": 34811,
+   "likes": 745,
+   "तारीख": "2021-05-09",
+   "अवधि": "4:28",
+   "शायद_चिरजा": 2
+  },
+  {
+   "यूट्यूब": "https://youtu.be/-yIjK-_a2_E",
+   "कलाकार": "udaydan",
+   "शीर्षक": "लाखिणी लोवड़ी।।LAKHINI LOVDI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 28490,
+   "likes": 191,
+   "तारीख": "2018-02-02",
+   "अवधि": "5:35",
+   "चिरजा": 2
+  },
+  {
+   "यूट्यूब": "https://youtu.be/1HAtJ_pwC8o",
+   "कलाकार": "sureshviram",
+   "शीर्षक": "Lakhini Lovadi | Karni Mata Ki Chiraj",
+   "प्रकार": "चिरजा",
+   "चैनल": "Rajasthani Lok Sangeet",
+   "views": 12025,
+   "likes": 360,
+   "तारीख": "2022-08-01",
+   "अवधि": "5:21",
+   "शायद_चिरजा": 2
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sGo5m0HKJCM",
+   "कलाकार": "jagdishcharan",
+   "शीर्षक": "लाखिणी लोवडी।।LAKHINI LOVDI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 6738,
+   "likes": 139,
+   "तारीख": "2020-04-05",
+   "अवधि": "8:20",
+   "चिरजा": 2
+  },
+  {
+   "यूट्यूब": "https://youtu.be/3A7CHhihp80",
+   "कलाकार": "omjibhawanipura",
+   "शीर्षक": "Chirja - Lakhini Lovdi  (  लाखीणी लोवड़ी  ) Lyrics: Udai Dan Ji Sarwari Singer: Om ji  Bhawanipura",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Kripa Kevalam",
+   "views": 4764,
+   "likes": 101,
+   "तारीख": "2020-04-27",
+   "अवधि": "6:26",
+   "शायद_चिरजा": 2
+  },
+  {
+   "यूट्यूब": "https://youtu.be/x_s67hTPFsI",
+   "कलाकार": "rajendrakaviya",
+   "शीर्षक": "श्री नमो जी नमो मेहाई।।SHREE NAMO JI NAMO MEHAI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 10565,
+   "likes": 159,
+   "तारीख": "2018-02-06",
+   "अवधि": "8:20",
+   "चिरजा": 3
+  },
+  {
+   "यूट्यूब": "https://youtu.be/gC_3IOkuXQc",
+   "कलाकार": "narayandan",
+   "शीर्षक": "karni mata chirja || Narayandanji || नवरात्रि सुपरहिट चिरजा || चिरजा संग्रह #chirja #karnimata",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio {chopasani}",
+   "views": 600088,
+   "likes": 4513,
+   "तारीख": "2023-10-19",
+   "अवधि": "79:23",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/5k1OBr6Vfys",
+   "कलाकार": "narayandan",
+   "शीर्षक": "Jay Karni Harni Dukh Jan Ke|जय करणी हरनी दुःख जन के||Narayan Dan Ratnu||Bhanwar Dan Ratnu||MP3(128K)",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shyam Ratnu Records",
+   "views": 32340,
+   "likes": 331,
+   "तारीख": "2021-04-19",
+   "अवधि": "10:04",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sPkJBHXUMwE",
+   "कलाकार": "ratandan",
+   "शीर्षक": "करणी माता चिरजा | जय करणी हरणी दुःख जन के",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio Karnisar",
+   "views": 14,
+   "likes": 12,
+   "तारीख": "2022-11-03",
+   "अवधि": "10:54",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/1AF8i25WZRc",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "जय जय आवड़ रूप जयो।।JAI KARNI HARNI DUKH JAN KE||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 117342,
+   "likes": 900,
+   "तारीख": "2018-01-21",
+   "अवधि": "9:15",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/G9X-tZ2XOlk",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "जय जय रुप आवड़ जयो।।SHREE KARNI HARNI DUKH JAN KE||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 4798,
+   "likes": 85,
+   "तारीख": "2018-01-03",
+   "अवधि": "9:55",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/HcHNrkk8OBo",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "जय जय आवड़ रूप जयो।।SHREE KARNI HARNI DUKH JAN KE||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 3886,
+   "likes": 63,
+   "तारीख": "2018-02-04",
+   "अवधि": "12:20",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LLdPAEdO9gg",
+   "कलाकार": "shankardanbithu",
+   "शीर्षक": "जय करणी हरणी दुःख जन के ।। श्री करणी माता की चिरजा",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio {chopasani}",
+   "views": 2141,
+   "likes": 65,
+   "तारीख": "2018-07-29",
+   "अवधि": "8:57",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BWDBaa7zufo",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Jai Karni Harni Dukh Jan Ke || जय करणी हरणी दुख जन के || Kalyan Singh Palawat || Anmol Chirja",
+   "प्रकार": "चिरजा",
+   "चैनल": "Anmol Chirja",
+   "views": 715,
+   "likes": 14,
+   "तारीख": "2025-02-22",
+   "अवधि": "9:22",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/y8Au3yySMqc",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "जय जय आवड़ रूप जयो।।SHREE KARNI HARNI DUKH JAN KE||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 475,
+   "likes": 17,
+   "तारीख": "2018-03-31",
+   "अवधि": "4:40",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pa_c84uM0DI",
+   "कलाकार": "kalujidarji",
+   "शीर्षक": "श्री करणी हरणी दुख जन के ॥करणी माता जी चिरजा॥shree karni harni dukh janke",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shree Indresh Anndata",
+   "views": 465,
+   "likes": 21,
+   "तारीख": "2020-07-11",
+   "अवधि": "4:32",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/UP5rwkIJL0o",
+   "कलाकार": "shankardansandu",
+   "शीर्षक": "श्री करणी हरणी दुख जन के  जय जय आवड़ रूप जयो करणी माता जी भजन",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2019-03-13",
+   "अवधि": "7:07",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/nIsr0ZLqeyM",
+   "कलाकार": "hamid",
+   "शीर्षक": "चिरजा-श्री करणी हरणी दुख जनके जय जय आवड़ रूप जयो-श्री करणी माता जी चिरजा-shree karni mata ji chirja",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shree Indresh Anndata",
+   "views": 0,
+   "likes": 0,
+   "तारीख": "2021-06-07",
+   "अवधि": "7:30",
+   "चिरजा": 4
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xNYwZQ024cY",
+   "कलाकार": "ratandan",
+   "शीर्षक": "बार बार करूं विनती | Baar Baar Karu Vinati | Ratan Charan Karnisar",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio Karnisar",
+   "views": 21290,
+   "likes": 416,
+   "तारीख": "2024-02-04",
+   "अवधि": "11:08",
+   "शायद_चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/HNs8GxmP3M4",
+   "कलाकार": "aakrutimishra",
+   "शीर्षक": "बार बार करूँ विनती | Aakruti Mishra | कई थारा पग में कांटो भागियो | Kai Thare Pagme Kanto Bhagiyo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aashapura Digital Studio",
+   "views": 5301657,
+   "likes": 79762,
+   "तारीख": "2021-06-12",
+   "अवधि": "17:52",
+   "शायद_चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/84Mlssh5jQs",
+   "कलाकार": "shreeindreshanndata",
+   "शीर्षक": "बारमबार करूँ विनती कठोडे लगाई अतरी देर||श्री करणी माता जी चिरजा|| barambar kru vinti|vishal singh ji",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shree Indresh Anndata",
+   "views": 271018,
+   "likes": 2211,
+   "तारीख": "2021-06-15",
+   "अवधि": "9:44",
+   "चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yjrIuYL8La8",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "बार बार करू विनती।।BAAR BAAR KARU VINTI|| CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 72863,
+   "likes": 671,
+   "तारीख": "2017-10-11",
+   "अवधि": "5:35",
+   "चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/uXgdAhm1BTc",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "बार बार करूँ विनती।।BAAR BAAR KARU VINTI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 13046,
+   "likes": 102,
+   "तारीख": "2018-02-02",
+   "अवधि": "5:35",
+   "चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/adIAtzAf0qE",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "बार बार करू विनती।।BAAR BAAR KARU VINTI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 6059,
+   "likes": 84,
+   "तारीख": "2018-07-05",
+   "अवधि": "9:25",
+   "चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/d3j9AcVBluM",
+   "कलाकार": "harshkaviya",
+   "शीर्षक": "Bar bar karu vinti sur raya ye, mahmaya ye/ बार - बार करुं विनती सुरराया ये, महामाया ये।",
+   "प्रकार": "चिरजा",
+   "चैनल": "harsh kaviya",
+   "views": 4222,
+   "likes": 68,
+   "तारीख": "2021-05-30",
+   "अवधि": "9:27",
+   "चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7roYGgh4u6Q",
+   "कलाकार": "utsavvaishnav",
+   "शीर्षक": "हाथ जोड़ करू विनती मारी कुलदेवी ये माय,कई थारा पग में कांटो भागियो Utsav Vaishnav Kai Thare Pagme",
+   "प्रकार": "चिरजा",
+   "चैनल": "SBF LIVE RAJSAMAND (SBF LIVE RAJSAMAND)",
+   "views": 193,
+   "likes": 7,
+   "तारीख": "2023-07-25",
+   "अवधि": "13:32",
+   "शायद_चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/APGRKxDbChk",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Bar Bar Karu Binti Maa | New Chirja Karni Maa | Kalyan Singh Palawat | करणी माता जी का कीर्तन",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sakshi Cassettes",
+   "views": 56,
+   "likes": 3,
+   "तारीख": "2022-10-02",
+   "अवधि": "9:23",
+   "शायद_चिरजा": 5
+  },
+  {
+   "यूट्यूब": "https://youtu.be/gC_3IOkuXQc",
+   "कलाकार": "narayandan",
+   "शीर्षक": "karni mata chirja || Narayandanji || नवरात्रि सुपरहिट चिरजा || चिरजा संग्रह #chirja #karnimata",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio {chopasani}",
+   "views": 600088,
+   "likes": 4513,
+   "तारीख": "2023-10-19",
+   "अवधि": "79:23",
+   "शुरू": 3782,
+   "चिरजा": 6
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pOnkNiLodW4",
+   "कलाकार": "lajpatdandetha",
+   "शीर्षक": "जगदम्बा मोरी बेर क्यों।।JAGDAMBA MHARI BER ETI DER KYU KARI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 32522,
+   "likes": 391,
+   "तारीख": "2019-11-17",
+   "अवधि": "5:50",
+   "चिरजा": 6
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LvMR5EUefLw",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "जगदम्बा म्हारी बेर क्यों।।ABER HO RAHI MAIYA||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 12456,
+   "likes": 98,
+   "तारीख": "2018-02-02",
+   "अवधि": "6:25",
+   "चिरजा": 6
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MSX5-k6LsfU",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "अबेर हो रही।।ABER HO RAHI||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 2467,
+   "likes": 62,
+   "तारीख": "2019-12-23",
+   "अवधि": "5:25",
+   "चिरजा": 6
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4Bha12hx0Oc",
+   "कलाकार": "narayandan",
+   "शीर्षक": "आवड़ माता चिरजा || Narayandanji || नवरात्रि सुपरहिट चिरजा || करणी चिरजा संग्रह #chirja #karnimata",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio {chopasani}",
+   "views": 152863,
+   "likes": 1191,
+   "तारीख": "2023-10-20",
+   "अवधि": "100:14",
+   "चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/PbakgGSTNQA",
+   "कलाकार": "narayandan",
+   "शीर्षक": "Karni Mata Superhit Chirja || Narayan Dan Ratnu || ShyamRatnu || Audio Jukebox - VOL-I",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shyam Ratnu Records",
+   "views": 87637,
+   "likes": 920,
+   "तारीख": "2021-11-07",
+   "अवधि": "47:27",
+   "शुरू": 979,
+   "शायद_चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ik99EXpos8s",
+   "कलाकार": "ratandan",
+   "शीर्षक": "आवड़ माता चिरजा स्तुति | भाखरियों मन भावनों | Bhakhariyo man bhavno |Ratan charan karnisar",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni Studio Karnisar",
+   "views": 57073,
+   "likes": 765,
+   "तारीख": "2024-09-18",
+   "अवधि": "14:42",
+   "शायद_चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7jHLyap1HRM",
+   "कलाकार": "khamandanshrenidandetha",
+   "शीर्षक": "भाखरियों मन भावणो , जठे आवड़ माँ रो थोन //bhakhriyo mn bhavno गायक - खमाण दान जी व श्रेणी दान देथा🙏🚩",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shreni Charan Jaisalmer",
+   "views": 344610,
+   "likes": 4700,
+   "तारीख": "2023-10-27",
+   "अवधि": "18:01",
+   "चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LwH9-LCg6gI",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "भाकरियो मन भावणो।।DUNGARIYO RALIYAMNO||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 283448,
+   "likes": 1820,
+   "तारीख": "2017-12-29",
+   "अवधि": "13:00",
+   "चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/QG7PfcmIoe0",
+   "कलाकार": "ranveersinghrathore",
+   "शीर्षक": "Aawad ma chirja // singer ranveer singh rathore // भाखरीयो मन भावणों म्हारी आवड़ मां रो थान",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ranveer Singh Rathore official",
+   "views": 164144,
+   "likes": 2076,
+   "तारीख": "2025-07-09",
+   "अवधि": "11:59",
+   "शायद_चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/RuUTxa0Gbuo",
+   "कलाकार": "khamandanshrenidandetha",
+   "शीर्षक": "💥bhakhriyo man bhavnao💘//बहुत ही लोकप्रिय माता जी की चिरजा//khamandan & shrenidan//jay maa Bhawani",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shreni Charan Jaisalmer",
+   "views": 35923,
+   "likes": 637,
+   "तारीख": "2024-08-11",
+   "अवधि": "9:16",
+   "चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IeXWNX21G-8",
+   "कलाकार": "ssratnu",
+   "शीर्षक": "Chirja:Bhakrio man bhavno:S S Ratnu",
+   "प्रकार": "चिरजा",
+   "चैनल": "Surendra Singh Ratnu's Bhajan channel",
+   "views": 7160,
+   "likes": 59,
+   "तारीख": "2012-01-12",
+   "अवधि": "6:56",
+   "शायद_चिरजा": 8
+  },
+  {
+   "यूट्यूब": "https://youtu.be/dx5sun3J8wQ",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Karni ma chirja | Kar vishwas ma karni ro | kalyan singh palawat | कर विश्वास मां करणी रो | चिरजा",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kalyan Singh Palawat Official",
+   "views": 1217340,
+   "likes": 5753,
+   "तारीख": "2019-04-26",
+   "अवधि": "9:22",
+   "शायद_चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/saWF1TATx5E",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "कर विश्वास मां करणी रो ।। करणी माता भजन ।। kr vishvass maa karni ro ।। karni mata  ।। jay indresh ।।",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 20857,
+   "likes": 218,
+   "तारीख": "2021-06-01",
+   "अवधि": "9:23",
+   "शायद_चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ZSCo08CoJ2M",
+   "कलाकार": "jagdambastudio",
+   "शीर्षक": "कर विश्वास मात करणी को।।KAR VISHWAS MAAT KARNI KO||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 18774,
+   "likes": 171,
+   "तारीख": "2017-10-12",
+   "अवधि": "5:05",
+   "चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/NZx9IiRjceQ",
+   "कलाकार": "ssratnu",
+   "शीर्षक": "Chirja:Kar vishvash mat karni ko: S S Ratnu",
+   "प्रकार": "चिरजा",
+   "चैनल": "Surendra Singh Ratnu's Bhajan channel",
+   "views": 17922,
+   "likes": 101,
+   "तारीख": "2012-01-13",
+   "अवधि": "3:46",
+   "चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/S8DR6iFiYDk",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "कर विश्वास मात करणी को।।KAR VISHWAS MAAT KARNI KO||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 10140,
+   "likes": 119,
+   "तारीख": "2018-01-31",
+   "अवधि": "9:25",
+   "चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/L6kIFeIAk5I",
+   "कलाकार": "kishanpujari",
+   "शीर्षक": "Kar Vishvas Mat Karni Ro | Karni Mata Popular Bhajan | Kishan Pujari | Tulsi Jaipal",
+   "प्रकार": "चिरजा",
+   "चैनल": "Tulsi Jaipal",
+   "views": 4538,
+   "likes": 80,
+   "तारीख": "2020-12-05",
+   "अवधि": "5:55",
+   "शायद_चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IGuf4MVRn0A",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "Karni Ma Chirja | Kar Vishwas Maa Karni Ro|  Kalyan Singh Palawat | कर विश्वास मां करणी रो | चिरजा",
+   "प्रकार": "चिरजा",
+   "चैनल": "Karni music",
+   "views": 417,
+   "likes": 18,
+   "तारीख": "2025-09-07",
+   "अवधि": "9:24",
+   "शायद_चिरजा": 9
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ZIKQlZTN7IE",
+   "कलाकार": "kalyansinghpalawat",
+   "शीर्षक": "करणी मैया नैया लगा दे किनारे।।KARNI MAIYA NAIYA LAGA DO KINAARE||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 20012,
+   "likes": 190,
+   "तारीख": "2018-01-31",
+   "अवधि": "6:15",
+   "चिरजा": 10
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ePUOXAs0MZQ",
+   "कलाकार": "jayindresh",
+   "शीर्षक": "करणी मैया नैया लगा दो किनारे । करणी माता भजन ।। KARNI MAIYA NAIYA LGA DO KINARE ।। KARNI MATA ।।",
+   "प्रकार": "चिरजा",
+   "चैनल": "Jay Indresh",
+   "views": 1279,
+   "likes": 32,
+   "तारीख": "2021-05-30",
+   "अवधि": "6:08",
+   "चिरजा": 10
+  },
+  {
+   "यूट्यूब": "https://youtu.be/VPQMZQ1ur6w",
+   "कलाकार": "rajkumarswami",
+   "शीर्षक": "Karni Maiya Neya Lagade Kinare",
+   "प्रकार": "चिरजा",
+   "चैनल": "Rajkumar Swami - Topic",
+   "views": 371,
+   "likes": 19,
+   "तारीख": "2022-03-14",
+   "अवधि": "8:11",
+   "चिरजा": 10
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wcdjLcMV0_c",
+   "कलाकार": "govinddan",
+   "शीर्षक": "|| चिरजा || थाने विनती करुँ में बारम्बार || गायक :- गोविंद दान जी देपावत SUPRHIT CHIRJA !!",
+   "प्रकार": "चिरजा",
+   "चैनल": "KD Charan",
+   "views": 2947,
+   "likes": 102,
+   "तारीख": "2020-12-01",
+   "अवधि": "25:42",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qYNDeRwp02o",
+   "कलाकार": "sunitaswamirajuswami",
+   "शीर्षक": "Sunita Swami || थाने विनती करा में बारम्बार || Navratri special || Raju Swami || Thane Vinti Kran",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sunita Swami",
+   "views": 4868972,
+   "likes": 45453,
+   "तारीख": "2020-09-18",
+   "अवधि": "8:07",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/EsxIvC8T6RE",
+   "कलाकार": "ashavaishnavchotusinghrawna",
+   "शीर्षक": "jugalbandi थाने विनती करु में बारम्बार THANE VINTI KARU ME BARAM BAR Asha Vaishanav Chotusingh Rawna",
+   "प्रकार": "चिरजा",
+   "चैनल": "P3 Production",
+   "views": 2019078,
+   "likes": 14878,
+   "तारीख": "2023-11-01",
+   "अवधि": "16:32",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BLm_zC-Vdlc",
+   "कलाकार": "twinklevaishnav",
+   "शीर्षक": "थाने विनती करू बारम्बार जगदम्बा म्हारी अर्ज सुणो - Jagdamba Mhari Araj Suno Twinkle Vaishnav। PRG",
+   "प्रकार": "चिरजा",
+   "चैनल": "PRG Music And Film Studio",
+   "views": 253747,
+   "likes": 3333,
+   "तारीख": "2021-04-16",
+   "अवधि": "7:29",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YeYCTBbsRao",
+   "कलाकार": "novarajasthani",
+   "शीर्षक": "थाने विनती करु में बारम्बार Thane Vinti Karu Me Barambar - Karni Mata Bhajan | Araj Suno Karni Mata",
+   "प्रकार": "चिरजा",
+   "चैनल": "Nova Rajasthani",
+   "views": 227794,
+   "likes": 1433,
+   "तारीख": "2025-05-24",
+   "अवधि": "8:07",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_Zl3o83vZ3A",
+   "कलाकार": "chotusinghrawna",
+   "शीर्षक": "Thane Nivan Karu Me Barambar Chotu Singh Rawna || थाने विनती करु में बारम्बार || Karni Mata Bhajan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aashapura Digital Studio",
+   "views": 67634,
+   "likes": 1328,
+   "तारीख": "2022-09-25",
+   "अवधि": "21:25",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/nJ5x9PPH3os",
+   "कलाकार": "twinklevaishnav",
+   "शीर्षक": "थाने विनती करु में बारम्बार जगदम्बा म्हारी अर्ज सुनो | Thane Nivan Karu Me Barambar Jagdamba PRG",
+   "प्रकार": "चिरजा",
+   "चैनल": "Twinkle Vaishnav Official",
+   "views": 50100,
+   "likes": 763,
+   "तारीख": "2021-04-29",
+   "अवधि": "11:58",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wkUvDbigkas",
+   "कलाकार": "champamethi",
+   "शीर्षक": "थाणे बिनती करू बारम्बार जगदम्बा म्हारी अर्ज सुणो। । स्वर -चम्पा मेती।राजस्थानी भजन। Audio",
+   "प्रकार": "चिरजा",
+   "चैनल": "YUKI Rajasthani Hits",
+   "views": 42273,
+   "likes": 658,
+   "तारीख": "2019-09-27",
+   "अवधि": "10:16",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LNknpxtNCZk",
+   "कलाकार": "chotusinghrawna",
+   "शीर्षक": "थाने निवण करा मे बारंबार जगदंबा मारी अरजी सुनो || Chotu Singh Rawna || कानपुर लाईव || Shivam Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "Shivam Studio Gudli Udaipur",
+   "views": 25460,
+   "likes": 706,
+   "तारीख": "2021-12-20",
+   "अवधि": "13:25",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/QQT7Msiebf0",
+   "कलाकार": "manojmishra",
+   "शीर्षक": "Thane Vinti Kara Mein Barambar - Karni Mata Bhajan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Manoj Mishra - Topic",
+   "views": 12281,
+   "likes": 158,
+   "तारीख": "2025-03-28",
+   "अवधि": "8:09",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IC921P3itn8",
+   "कलाकार": "kalurambhikharaniya",
+   "शीर्षक": "थाने विनती करूं में बारंबार।।THANE VINTI KARU ME BARAMBAR",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 8692,
+   "likes": 119,
+   "तारीख": "2022-10-16",
+   "अवधि": "8:45",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/N2RRH3l5jnU",
+   "कलाकार": "bhanwarlalkathoti",
+   "शीर्षक": "Jagdamba Mhari Araj Suno || थाने विनती करुं में बारम्बार || भंवर कठौती करणी माता देशनोक का मधुर भजन",
+   "प्रकार": "चिरजा",
+   "चैनल": "Inaniya Music Rajasthani",
+   "views": 2614,
+   "likes": 34,
+   "तारीख": "2020-09-20",
+   "अवधि": "5:28",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WX5iJE1RjYA",
+   "कलाकार": "chotusinghrawna",
+   "शीर्षक": "थाने विनती करुँ में बारम्बार।।THANE VINTI KARU ME BAARAMBAR।।CHIRJA।।",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 2150,
+   "likes": 51,
+   "तारीख": "2020-10-09",
+   "अवधि": "7:30",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/lnfAIP2DRDs",
+   "कलाकार": "gulamrasool",
+   "शीर्षक": "थाने विनती करू में बारंम्बर।।THANE VINTI KARU ME BAARAM BAAR||CHIRJA||",
+   "प्रकार": "चिरजा",
+   "चैनल": "JAGDAMBA STUDIO",
+   "views": 1675,
+   "likes": 33,
+   "तारीख": "2019-12-14",
+   "अवधि": "9:15",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/r3QS7qlZft4",
+   "कलाकार": "amritrajasthani",
+   "शीर्षक": "अमृत राजस्थानी ने क्यूँ कहा करणी माता का ये भजन अमर है Thane Vinti Karu me Barambar Maa Karni Chirja",
+   "प्रकार": "चिरजा",
+   "चैनल": "KDH Rajasthan",
+   "views": 1084,
+   "likes": 45,
+   "तारीख": "2021-10-21",
+   "अवधि": "13:12",
+   "शायद_चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zTKDdq6roZw",
+   "कलाकार": "rajdeepcharan",
+   "शीर्षक": "Thane Nivan Karu Me Barambar RajdeepCharan || थाने विनती करु में बारम्बार || Karni Mata Bhajan 2023",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kalash studio and films",
+   "views": 799,
+   "likes": 27,
+   "तारीख": "2023-03-18",
+   "अवधि": "16:03",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Xk4mJI0o_M0",
+   "कलाकार": "shankarlalsafed",
+   "शीर्षक": "thane vinti karu me barambar,थान निवण करू बारम्बार !! शंकर लाल सफेड़ के भजन !! CRB !! ठाकरियावास",
+   "प्रकार": "चिरजा",
+   "चैनल": "CRB VIDEO",
+   "views": 681,
+   "likes": 19,
+   "तारीख": "2025-04-19",
+   "अवधि": "5:33",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/eYPae7KQAOg",
+   "कलाकार": "naindas",
+   "शीर्षक": "थाने विनती करूं बारंबार जगदंबा म्हारी अरज सुनो | Karni Mata Bhajan | Singer Nain Das Ji Maharaj",
+   "प्रकार": "चिरजा",
+   "चैनल": "Anil Music Center Jaisalmer",
+   "views": 399,
+   "likes": 10,
+   "तारीख": "2023-10-18",
+   "अवधि": "8:28",
+   "चिरजा": 15
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MpHT2MASLLA",
+   "कलाकार": "vishalsinghkaviya",
+   "शीर्षक": "जगदम्बा महारी अर्ज सुनो थाने विनती करू मे बारम्बार || नवरात्री स्पेशल !! करणी माता भजन",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ds Music Rawatsar",
+   "views": 12,
+   "likes": 4,
+   "तारीख": "2025-09-21",
+   "अवधि": "16:39",
+   "चिरजा": 15
+  }
+ ]
 }

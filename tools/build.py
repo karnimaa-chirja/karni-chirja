@@ -20,8 +20,8 @@ shutil.copy(ROOT / "src/app.js", OUT / "app.js")
 ASSET_V = hashlib.sha1((ROOT / "src/app.css").read_bytes() + (ROOT / "src/app.js").read_bytes() + (ROOT / "data/chirja.json").read_bytes()).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
 LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
-def ytcard(v, k, name, up, title, n, label=None):
-    return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}" aria-label="{e(name)} की आवाज़ में सुनें">'
+def ytcard(v, k, name, up, title, n, label=None, start=0):
+    return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}"' + (f' data-s="{start}"' if start else "") + f' aria-label="{e(name)} की आवाज़ में सुनें">'
             f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
             f'<b>{e(label or name)}</b><small>{e(up)}</small></button>')
 def hot_html():
@@ -47,7 +47,8 @@ YV, ALLB = {}, []
 for _b in sorted(BHJ["भजन"], key=_rank):
     _v = _ytid(_b["यूट्यूब"]); _k = _b["कलाकार"]
     assert _v and _k in KAL, f"भजन में गलती: {_b}"
-    _row = [_v, _k, KAL[_k]["नाम"], KAL[_k].get("उपाधि", ""), _b.get("शीर्षक", ""), int(_b.get("views") or 0)]
+    _row = [_v, _k, KAL[_k]["नाम"], KAL[_k].get("उपाधि", ""), _b.get("शीर्षक", ""), int(_b.get("views") or 0),
+            "अन्य" if KAL[_k].get("समूह") == "अन्य" else "", int(_b.get("शुरू") or 0)]
     ALLB.append((_b, _row))
     if _b.get("चिरजा"):
         YV.setdefault(_b["चिरजा"], []).append(_row)
@@ -200,8 +201,10 @@ def bhajan_block(n):
     l = YV.get(n)
     if not l:
         return ""
-    return (f'<div class="bhj"><div class="bhh">🎵 सुनें — {len(l)} कलाकार की आवाज़ में <small>टैप करें, वीडियो ऊपर-नीचे चलता रहेगा, पाठ साथ पढ़ें</small></div>'
-            f'<div class="bjr">{"".join(ytcard(v, k, nm, up, t, n) for v, k, nm, up, t, _vw in l)}</div></div>')
+    main = [x for x in l if x[6] != "अन्य"]; oth = [x for x in l if x[6] == "अन्य"]
+    cards = lambda xs: "".join(ytcard(x[0], x[1], x[2], x[3], x[4], n, None, x[7]) for x in xs)
+    return (f'<div class="bhj"><div class="bhh">🎵 सुनें — {len(l)} भजन <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
+            f'<div class="bjr">{cards(main)}</div>' + (f'<details class="bjo"><summary>🎤 अन्य कलाकार ({len(oth)})</summary><div class="bjr">{cards(oth)}</div></details>' if oth else "") + '</div>')
 def kosh_more(c):
     """चिरजा पेज के नीचे: ज्ञान-कोश में इसी देवी की और रचनाएँ (65 वाली सूची अलग ही रहती है)"""
     if not (ROOT / "data/kosh/charans-org.json").exists():
@@ -219,10 +222,13 @@ for c in D:
 
 # 🎵 कलाकार पेज — क्रम: ⭐ → प्राथमिकता → सबसे ज़्यादा सुने गए
 KURLS = []
-_klist = "".join(f'<li><a href="/kalakar/{k}/"><span class="n">{"⭐" if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else "🎤"}</span><span><span class="t">{e(KAL[k]["नाम"])}</span><span class="tags">{e(KAL[k].get("उपाधि", ""))} · {KCNT[k]} भजन</span></span><i class="cv">›</i></a></li>' for k in KORDER)
+def _kli(k):
+    return f'<li><a href="/kalakar/{k}/"><span class="n">{"⭐" if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ("📺" if KAL[k].get("समूह") == "चैनल" else "🎤")}</span><span><span class="t">{e(KAL[k]["नाम"])}</span><span class="tags">{e(KAL[k].get("उपाधि", ""))} · {KCNT[k]} भजन</span></span><i class="cv">›</i></a></li>'
+_kg = [("🙏 चारण कलाकार", [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]), ("📺 चैनल", [k for k in KORDER if KAL[k].get("समूह") == "चैनल"]), ("🎤 अन्य कलाकार", [k for k in KORDER if KAL[k].get("समूह") == "अन्य"])]
+_klist = "".join(f'<h2 class="sec">{g} <small class="cnt">{len(ks)}</small></h2><div class="box"><ul class="list">{"".join(_kli(k) for k in ks)}</ul></div>' for g, ks in _kg if ks)
 page("/kalakar/", f"भजन कलाकार — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ और चारण साहित्य गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🎵 भजन कलाकार</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya><p class="intro">चिरजाएँ और चारण साहित्य गाने वाले कलाकार। नाम दबाइए — उनका पूरा संग्रह फ़ोटो के साथ, वहीं सुनें।</p><div class="box"><ul class="list">{_klist}</ul></div>{FOOT}</div>')
+     f'<div class="wrap" data-sahitya><p class="intro">चिरजाएँ और चारण साहित्य गाने वाले कलाकार। नाम दबाइए — उनका पूरा संग्रह फ़ोटो के साथ, वहीं सुनें।</p>{_klist}{FOOT}</div>')
 KURLS.append("/kalakar/")
 CT = {c["n"]: c["t"] for c in D}
 for k in KORDER:
@@ -234,7 +240,7 @@ for k in KORDER:
         groups.setdefault(g, []).append((b_, r_))
     html_ = ""
     for g in sorted(groups, key=lambda x: (not x.startswith("🪔"), not x.startswith("📜"), x)):
-        cards = "".join(f'<div class="kc">{ytcard(r_[0], k, v["नाम"], "", r_[4], b_.get("चिरजा", ""), (("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (r_[4] or v["नाम"]))[:60])}'
+        cards = "".join(f'<div class="kc">{ytcard(r_[0], k, v["नाम"], "", r_[4], b_.get("चिरजा", ""), (("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (r_[4] or v["नाम"]))[:60], r_[7])}'
                         + (f'<a class="kread" href="/c/{b_["चिरजा"]}/">📖 चिरजा {b_["चिरजा"]}: {e(CT.get(b_["चिरजा"], ""))} — पाठ के साथ सुनें ›</a>' if b_.get("चिरजा") else f'<span class="kread">{e(r_[4])}</span>') + '</div>'
                         for b_, r_ in groups[g])
         html_ += f'<h2 class="sec">{g} <small class="cnt">{len(groups[g])}</small></h2><div class="kgal">{cards}</div>'
