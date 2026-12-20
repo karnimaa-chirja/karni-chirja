@@ -425,3 +425,6 @@ details.bjo>summary::-webkit-details-marker{display:none}details.bjo>summary::af
 .ctl .bjall{display:inline-flex;align-items:center;height:40px;padding:0 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:#c0262d;font-weight:800}
 .kmeta{display:block;font-size:.82em;opacity:.85;margin:4px 2px 0}.kmeta a{color:inherit}
 button.more{display:block;width:100%;margin:10px 0 18px;padding:12px;border-radius:14px;border:1px solid var(--line,#e5d6c4);background:var(--card,#fff);font:inherit;font-weight:600;color:var(--accent,#8a1c1c)}
+.mmore{display:block;margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#e5d6c4);font-weight:600;text-decoration:none;color:var(--accent,#8a1c1c)}
+button.bjl{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}button.bjl .n{flex:none}button.bjl .t{display:block;font-weight:600}button.bjl .tags{display:block;font-size:.85em;opacity:.8}
+.mch{margin:6px 0 4px}

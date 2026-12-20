@@ -171,8 +171,12 @@
     else if (!IDX.length) buildIndex();
     if (!SX) ps.push(Promise.all([fetch("/search-sahitya.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("/kosh.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("/kalakar.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (a) {
-        SX = { kal: a[2].map(function (x) { return { x: x, k: sk2(x[1] + " " + x[2] + " भजन कलाकार") }; }), sah: a[0].map(function (x) { return { x: x, k: sk2(x[1] + " " + x[2] + " " + x[3]) }; }), kosh: a[1].map(function (x) { return { x: x, k: sk2(x[0] + " " + x[1] + " " + x[2]) }; }) };
+      fetch("/kalakar.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("/search-bhajan.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("/mata.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) {
+        var KN = {}; a[2].forEach(function (x) { KN[x[0]] = x[1]; }); var MS = {}; Object.keys(a[4]).forEach(function (k) { MS[a[4][k][0]] = a[4][k][2]; });
+        SX = { kn: KN, ms: MS, mata: Object.keys(a[4]).map(function (k) { var m = a[4][k]; return { x: [m[0], m[2], m[1]], k: sk2(k + " " + m[2] + " माँ माता मां भजन") }; }),
+          bh: a[3].map(function (x) { return { x: x, k: sk2(x[1] + " " + (KN[x[2]] || "") + " " + (MS[x[5]] || "")) }; }), kal: a[2].map(function (x) { return { x: x, k: sk2(x[1] + " " + x[2] + " भजन कलाकार") }; }), sah: a[0].map(function (x) { return { x: x, k: sk2(x[1] + " " + x[2] + " " + x[3]) }; }), kosh: a[1].map(function (x) { return { x: x, k: sk2(x[0] + " " + x[1] + " " + x[2]) }; }) };
       }));
     return Promise.all(ps);
   }
@@ -180,7 +184,7 @@
     if (document.querySelector(".usx")) return;
     var o = document.createElement("div"); o.className = "usx";
     o.innerHTML = '<div class="ush"><button class="usc" type="button" aria-label="बंद करें">‹</button><input id="uq" type="search" enterkeyhint="search" autocomplete="off" aria-label="सब में खोजें"></div>' +
-      ringHTML("rs") + '<div class="usr" id="usr"><p class="ush2">🪔 चिरजाएँ · 📜 साहित्य · 📚 ज्ञान-कोश — सब एक जगह। ऊपर घूमते नाम दबाएँ या कुछ भी लिखें।</p></div>';
+      ringHTML("rs") + '<div class="usr" id="usr"><p class="ush2">🪔 चिरजाएँ · 🎵 भजन · 🙏 माँ · 🎤 कलाकार · 📜 साहित्य · 📚 ज्ञान-कोश — सब एक जगह। ऊपर घूमते नाम दबाएँ या कुछ भी लिखें।</p></div>';
     document.body.appendChild(o); document.documentElement.classList.add("usopen");
     var inp = o.querySelector("#uq"), out = o.querySelector("#usr"), t = null;
     typeAnim(inp); runRing(o.querySelector(".ring"));
@@ -188,7 +192,7 @@
     o.querySelector(".usc").onclick = close;
     o.addEventListener("click", function (e) {
       var r = e.target.closest(".rn"); if (r) { inp.value = r.getAttribute("data-q"); run(); }
-      if (e.target.closest("a")) setTimeout(close, 0);
+      if (e.target.closest("a") || e.target.closest("button.bj")) setTimeout(close, 0);
     });
     function run() {
       var q = inp.value.trim();
@@ -205,6 +209,10 @@
         var sh = SX.sah.filter(function (e) { return hit(e.k); }).slice(0, 40), kh = SX.kosh.filter(function (e) { return hit(e.k); }).slice(0, 60);
         var h = "";
         SX.kal.filter(function (e) { return hit(e.k); }).forEach(function (e) { var x = e.x; h += '<a class="card srow" href="/kalakar/' + esc(x[0]) + '/"><span class="n">🎤</span><span class="ax"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + ' · ' + x[3] + ' चिरजा-भजन — सुनें</small></span><i class="cv">›</i></a>'; });
+        SX.mata.filter(function (e) { return hit(e.k); }).forEach(function (e) { var x = e.x; h += '<a class="card srow" href="/mata/' + x[0] + '/"><span class="n">🙏</span><span class="ax"><b>' + esc(x[1]) + ' — सभी ' + x[2] + ' भजन</b><small>चिरजाएँ व स्तुतियाँ · सभी कलाकार</small></span><i class="cv">›</i></a>'; });
+        var bh = SX.bh.filter(function (e) { return hit(e.k); });
+        if (bh.length) h += '<h3 class="ugh">🎵 भजन <small>' + bh.length + '</small></h3><ul class="list card">' + bh.slice(0, 30).map(function (e) { var x = e.x, a = SX.kn[x[2]] || "";
+          return '<li><button class="bj bjl" type="button" data-v="' + x[0] + '" data-k="' + esc(x[2]) + '" data-a="' + esc(a) + '" data-n="' + (x[4] || "") + '" data-t="' + esc(x[1]) + '"' + (x[3] ? ' data-s="' + x[3] + '"' : "") + '><span class="n">▶</span><span><span class="t">' + esc(x[1]) + '</span><span class="tags">🎤 ' + esc(a) + (x[5] ? " · " + esc(SX.ms[x[5]] || "") : "") + '</span></span></button></li>'; }).join("") + '</ul>';
         if (dev) h += '<a class="card srow" href="/chirja/?d=' + encodeURIComponent(dev) + '"><span class="n">🙏</span><span class="ax"><b>' + dn(dev) + ' — पूरा पेज</b><small>चिरजाएँ + ज्ञान-कोश की सारी रचनाएँ, वीडियो</small></span><i class="cv">›</i></a>';
         h += '<h3 class="ugh">🪔 चिरजाएँ <small>' + chs.length + '</small></h3>' + (chs.length ? '<ul class="list card">' + chs.slice(0, 25).map(function (r) { return row(r.e.c, r.e.t, "/c/" + r.e.c.n + "/?l=" + r.e.si + "-" + r.e.li); }).join("") + "</ul>" : '<p class="ush2">चिरजाओं में नहीं मिला।</p>');
         h += '<h3 class="ugh">📜 साहित्य <small>' + sh.length + '</small></h3>' + (sh.length ? '<ul class="list card">' + sh.map(function (e) { var x = e.x; return '<li><a href="' + esc(x[0]) + '"><span class="n">📜</span><span><span class="t">' + esc(x[2]) + ' — ' + esc(x[1]) + '</span><span class="hit">' + esc(x[3].slice(0, 90)) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + "</ul>" : '<p class="ush2">साहित्य में नहीं मिला।</p>');
@@ -531,12 +539,14 @@
     return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
       '<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span><b>' + esc(v[2]) + '</b><small>' + esc(v[3]) + '</small></button>';
   }
+  var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "माताजी": "mataji" };
   function bhajanRow(c, n) {
-    if (!c.yv || !c.yv.length) return "";
+    var t0 = (c.tags || []).filter(function (t) { return MSL[t]; })[0], mm = t0 ? '<a class="mmore noprint" href="/mata/' + MSL[t0] + '/">🙏 ' + dn(t0) + ' के सभी भजन सुनें ›</a>' : "";
+    if (!c.yv || !c.yv.length) return mm;
     var main = c.yv.filter(function (v) { return v[6] !== "अन्य"; }), oth = c.yv.filter(function (v) { return v[6] === "अन्य"; });
     return '<div class="bhj noprint"><div class="bhh">🎵 सुनें — ' + c.yv.length + ' भजन <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
       main.map(function (v) { return bjCard(v, n); }).join("") + '</div>' +
-      (oth.length ? '<details class="bjo"><summary>🎤 अन्य कलाकार (' + oth.length + ')</summary><div class="bjr">' + oth.map(function (v) { return bjCard(v, n); }).join("") + '</div></details>' : "") + '</div>';
+      (oth.length ? '<details class="bjo"><summary>🎤 अन्य कलाकार (' + oth.length + ')</summary><div class="bjr">' + oth.map(function (v) { return bjCard(v, n); }).join("") + '</div></details>' : "") + '</div>' + mm;
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button.more[data-more]"); if (!b) return;
@@ -560,6 +570,7 @@
     var b = e.target.closest && e.target.closest("button.bj");
     if (!b) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    var ux = document.querySelector(".usx"); if (ux && ux.contains(b)) { ux.remove(); document.documentElement.classList.remove("usopen"); }
     openMini(b);
   }, true);
   function chirjaArticle(n) {
