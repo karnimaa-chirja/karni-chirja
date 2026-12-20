@@ -20,7 +20,25 @@ shutil.copy(ROOT / "src/app.js", OUT / "app.js")
 ASSET_V = hashlib.sha1((ROOT / "src/app.css").read_bytes() + (ROOT / "src/app.js").read_bytes() + (ROOT / "data/chirja.json").read_bytes()).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
 LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
-(OUT / "data.json").write_text(json.dumps([dict(c, **({"in": LAYOUT[str(c["n"])]} if str(c["n"]) in LAYOUT else {})) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+# 🎵 भजन: data/bhajan.json — हर चिरजा के साथ कलाकारों के YouTube भजन
+import re as _re
+BHJ = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8")) if (ROOT / "data/bhajan.json").exists() else {"कलाकार": {}, "भजन": []}
+KAL = BHJ["कलाकार"]
+def _ytid(x):
+    m = _re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})", x) or _re.fullmatch(r"[\w-]{11}", x.strip())
+    return m.group(1) if m and m.groups() else (m.group(0) if m else None)
+YV = {}
+for _b in BHJ["भजन"]:
+    _v = _ytid(_b["यूट्यूब"]); _k = _b["कलाकार"]
+    assert _v and _k in KAL, f"भजन में गलती: {_b}"
+    YV.setdefault(_b["चिरजा"], []).append([_v, _k, KAL[_k]["नाम"], KAL[_k].get("उपाधि", ""), _b.get("शीर्षक", "")])
+def _extra(c):
+    x = {}
+    if str(c["n"]) in LAYOUT: x["in"] = LAYOUT[str(c["n"])]
+    if c["n"] in YV: x["yv"] = YV[c["n"]]
+    return x
+(OUT / "data.json").write_text(json.dumps([dict(c, **_extra(c)) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+(OUT / "kalakar.json").write_text(json.dumps([[k, v["नाम"], v.get("उपाधि", ""), sum(1 for l in YV.values() for x in l if x[1] == k)] for k, v in KAL.items()], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 e = html.escape
 
 # तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
@@ -143,6 +161,7 @@ HOME = (
     f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
     '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
     + HOME_SAH +
+    '<a class="card srow" href="/kalakar/"><span class="n">🎵</span><span class="ax"><b>चिरजा-भजन सुनें</b><small>कलाकारों की आवाज़ में — पाठ साथ पढ़ते हुए</small></span><i class="cv">›</i></a>'
     '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>जो चिरजा, छंद, रचना पसंद आए — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
     f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
@@ -156,6 +175,16 @@ page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अ
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
 
 # chirja pages
+def ytcard(v, k, name, up, title, n):
+    return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}" aria-label="{e(name)} की आवाज़ में सुनें">'
+            f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
+            f'<b>{e(name)}</b><small>{e(up)}</small></button>')
+def bhajan_block(n):
+    l = YV.get(n)
+    if not l:
+        return ""
+    return (f'<div class="bhj"><div class="bhh">🎵 सुनें — {len(l)} कलाकार की आवाज़ में <small>टैप करें, वीडियो ऊपर-नीचे चलता रहेगा, पाठ साथ पढ़ें</small></div>'
+            f'<div class="bjr">{"".join(ytcard(v, k, nm, up, t, n) for v, k, nm, up, t in l)}</div></div>')
 def kosh_more(c):
     """चिरजा पेज के नीचे: ज्ञान-कोश में इसी देवी की और रचनाएँ (65 वाली सूची अलग ही रहती है)"""
     if not (ROOT / "data/kosh/charans-org.json").exists():
@@ -168,8 +197,26 @@ for c in D:
     nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
     body = (f'<header class="top"><a class="back" href="/chirja/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>चिरजा {n}</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
             f'<div class="wrap"><h2 class="ctitle">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{DN.get(t, t)}</a>' for t in c["tags"])}</div>'
-            f'<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
+            f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
+
+# 🎵 कलाकार पेज
+KURLS = []
+def _kcount(k):
+    return sum(1 for l in YV.values() for x in l if x[1] == k)
+_klist = "".join(f'<li><a href="/kalakar/{k}/"><span class="n">🎤</span><span><span class="t">{e(v["नाम"])}</span><span class="tags">{e(v.get("उपाधि", ""))} · {_kcount(k)} चिरजा-भजन</span></span><i class="cv">›</i></a></li>' for k, v in KAL.items())
+page("/kalakar/", f"भजन कलाकार — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🎵 भजन कलाकार</h1></div>{HZ}</header>'
+     f'<div class="wrap" data-sahitya><p class="intro">चिरजाएँ गाने वाले कलाकार। नाम दबाइए — उनकी गाई हर चिरजा फ़ोटो के साथ, वहीं सुनें।</p><div class="box"><ul class="list">{_klist}</ul></div>{FOOT}</div>')
+KURLS.append("/kalakar/")
+for k, v in KAL.items():
+    items = [(n, x) for n, l in sorted(YV.items()) for x in l if x[1] == k]
+    cards = "".join(f'<div class="kc">{ytcard(x[0], k, f"चिरजा {n}", "", x[4], n)}<a class="kread" href="/c/{n}/">📖 चिरजा {n}: {e(next(c["t"] for c in D if c["n"] == n))} — पाठ के साथ सुनें ›</a></div>' for n, x in items)
+    others = "".join(f'<a class="chip" href="/kalakar/{k2}/">🎤 {e(v2["नाम"])}</a>' for k2, v2 in KAL.items() if k2 != k)
+    page(f"/kalakar/{k}/", f"{v['नाम']} — {v.get('उपाधि', '')} | चिरजा भजन | {NAME}", f"{v['नाम']} ({v.get('उपाधि', '')}) की आवाज़ में करणी माँ की चिरजाएँ — सुनें और पाठ पढ़ें।",
+         f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<h1>🎤 {e(v["नाम"])}</h1><div class="hsub">{e(v.get("उपाधि", ""))} · {len(items)} चिरजा-भजन</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya><div class="kgal">{cards}</div>' + (f'<h2 class="sec">और कलाकार</h2><div class="chips wrapc">{others}</div>' if others else "") + f'{FOOT}</div>')
+    KURLS.append(f"/kalakar/{k}/")
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
 page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसंद की चिरजाएँ, छंद और रचनाएँ — एक जगह।",
@@ -255,7 +302,7 @@ d.text((70, 520), SITE.replace("https://", ""), font=fj, fill="#FFF8E7")
 og.save(OUT / "og.jpg", quality=86)
 
 # sitemap, robots, llms.txt
-urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH + ["/pasand/"]
+urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH + ["/pasand/"] + KURLS
 import subprocess, datetime
 def gdate(path):
     try:

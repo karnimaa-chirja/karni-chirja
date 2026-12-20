@@ -50,3 +50,9 @@
 - 🔍 हर header में (app.js addSearchBtn) — चिरजाएँ (data.json) → साहित्य (public/search-sahitya.json) → ज्ञान-कोश (public/kosh.json)।
 - WhatsApp/कॉपी: app.js chirjaText / sahText — पूरा पाठ + लिंक + संकलनकर्ता-संपर्क।
 - PDF: build.py — assets/pdf/frame.svg किनारा; public/karni-chirja.pdf, public/pdf/c/N.pdf, public/pdf/<ग्रंथ>.pdf।
+
+## 🎵 चिरजा-भजन जोड़ना (v16)
+data/bhajan.json में:
+- नया कलाकार: "कलाकार" में `"id": {"नाम": "…जी", "उपाधि": "…"}` (id अंग्रेज़ी छोटे अक्षर, जैसे narayandan)।
+- नया भजन: "भजन" में `{"चिरजा": N, "यूट्यूब": "<पूरा लिंक या ID>", "कलाकार": "id", "शीर्षक": "…"}`।
+फिर build — चिरजा पेज पर "🎵 सुनें", /kalakar/<id>/ पेज और खोज अपने-आप बन जाते हैं। गलत id/लिंक पर build रुक जाएगा।
