@@ -251,7 +251,7 @@ def bprim(b_):
     """चिरजा की एक ही मुख्य माँ: चिरजा नंबर → उसकी माँ; वरना रचना/शीर्षक में सबसे पहले आई माँ; वरना Perplexity का पहला देवी-नाम"""
     if b_.get("चिरजा") in CPRIM:
         t = CPRIM[b_["चिरजा"]]; return (t, SLUG.get(t, "mataji"))
-    if _re0.search(WARTA, b_.get("शीर्षक", "") + " " + b_.get("रचना", ""), _re0.I):
+    if b_.get("प्रकार") == "वार्ता" or _re0.search(WARTA, b_.get("शीर्षक", "") + " " + b_.get("रचना", ""), _re0.I):
         return None  # भाषण/कथा/वक्तव्य — माँ के चिरजाओं में नहीं
     return prim_of(b_.get("रचना", "")) or prim_of(b_.get("शीर्षक", ""))  # नाम साफ़ लिखा हो तभी; अंदाज़े से नहीं
 MATA = {}
