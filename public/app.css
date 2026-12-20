@@ -417,3 +417,4 @@ html.mpopen .wrap,html.mpopen #app{padding-bottom:calc(32vh + 60px)}
 .kgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:10px 0}
 .kc{display:flex;flex-direction:column;gap:6px}.kc button.yt{width:100%}
 .kread{font-size:13.5px;font-weight:700;color:var(--mar);text-decoration:none;line-height:1.35}
+.bjr.hot .kc{flex:none;width:168px}
