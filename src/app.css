@@ -428,3 +428,25 @@ button.more{display:block;width:100%;margin:10px 0 18px;padding:12px;border-radi
 .mmore{display:block;margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#e5d6c4);font-weight:600;text-decoration:none;color:var(--accent,#8a1c1c)}
 button.bjl{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}button.bjl .n{flex:none}button.bjl .t{display:block;font-weight:600}button.bjl .tags{display:block;font-size:.85em;opacity:.8}
 .mch{margin:6px 0 4px}
+.hz button.hmd{font-size:16px}
+
+/* v21: कलाकार तस्वीरें, घूमती पट्टियाँ, मुख्य पेज */
+.kav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#3a2418;box-shadow:0 0 0 2px var(--gold,#d9a441)}
+.kav.xs{width:24px;height:24px;box-shadow:0 0 0 1.5px var(--gold,#d9a441);margin-right:6px}
+.kav.sm{width:40px;height:40px;margin-right:10px}
+.kav.lg{width:96px;height:96px;box-shadow:0 0 0 3px var(--gold,#d9a441),0 6px 18px rgba(0,0,0,.25)}
+.kav.pf{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+ul.list li a .kav.sm{align-self:center}
+.ring.rk{margin-top:6px}.ring.rk .rn.rka{display:inline-flex;align-items:center;background:var(--card);color:var(--ink,inherit);border:1px solid var(--gold,#d9a441);text-decoration:none}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}.hs::-webkit-scrollbar{display:none}
+.kst .ka{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;scroll-snap-align:start}
+.kst .ka .kav{width:76px;height:76px;margin-bottom:6px}.kst .ka b{font-size:13px;line-height:1.25}.kst .ka small{font-size:11px;opacity:.75}
+.mts .mt{flex:none;width:168px;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:inherit;scroll-snap-align:start}
+.mts .mt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#3a2418}.mts .mt span{display:block;padding:8px 10px}.mts .mt b{display:block;font-size:14px}.mts .mt small{font-size:12px;opacity:.75}
+.khero{display:flex;gap:16px;align-items:center;margin:6px 0 10px;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}
+.khero b{display:block;font-size:18px}.khero small{display:block;opacity:.8;margin:2px 0 8px}
+.khero .kplay{display:inline-block;width:auto;padding:8px 12px;border-radius:12px;border:0;background:var(--mar,#8a1c1c);color:#fff;font:inherit;font-size:13px;font-weight:700}
+.khero .kplay img,.khero .kplay .pl{display:none}
+img.bjt{width:72px;height:41px;border-radius:8px;object-fit:cover;flex:none;background:#3a2418}
+.kyts{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}.kyts::-webkit-scrollbar{display:none}.kyts button.yt{flex:none;width:180px}
+.pban{margin:4px 0 12px;border-radius:18px;overflow:hidden;box-shadow:var(--sh)}.pban img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pban.sq img{aspect-ratio:16/9;object-position:center 25%}

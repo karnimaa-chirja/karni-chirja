@@ -35,7 +35,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     R, V = D["rows"], D["videos"]
     VT = {v["v"]: v for v in V}
     urls = []
-    HZ = '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div>'
+    HZ = '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div>'
     NOTE = (f'<p class="knote">📌 यह सूची <a href="{SRC}" target="_blank" rel="noopener">charans.org</a> की है। रचनाएँ उनके कवियों की हैं — '
             'पूरा पाठ वहीं पढ़ें। अनुमति मिलने पर चुनी हुई रचनाएँ यहाँ "साहित्य" में पूरे पाठ के साथ जुड़ेंगी।</p>')
 
@@ -58,7 +58,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
 
     def row(r, show_poet=True):
         meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + (["पोस्ट: " + r["d"][:4]] if r.get("d") else [])
-        yt = (f'<details class="kyt"><summary>▶ {len(r["yt"])} वीडियो</summary><div class="ytg">{"".join(ytbtn(v) for v in r["yt"])}</div></details>'
+        yt = (f'<div class="ytg kyts">{"".join(ytbtn(v) for v in r["yt"])}</div>'
               if r["yt"] else "")
         return (f'<li class="kr"><a href="{e(r["u"])}" target="_blank" rel="noopener"><span class="n">{VICON.get(r["v"], "📄")}</span>'
                 f'<span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span></span><i class="ext">↗</i></a><button class="fv" type="button" aria-label="पसंद" data-t="{e(r["t"])}" data-u="{e(r["u"])}" data-s="{e(r["v"] + (" · " + r["p"] if r["p"] else ""))}">♡</button>{yt}</li>')
@@ -182,7 +182,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     byp = defaultdict(list)
     for v in V:
         byp[v["on"] or "अन्य"].append(v)
-    vh = "".join(f'<details class="box kg"{" open" if i < 2 else ""}><summary><b>▶ {e(k)}</b> <small class="cnt">{len(x)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in x)}</div></details>'
+    vh = "".join(f'<details class="box kg" open><summary><b>▶ {e(k)}</b> <small class="cnt">{len(x)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in x)}</div></details>'
                  for i, (k, x) in enumerate(sorted(byp.items(), key=lambda kv: -len(kv[1]))))
     put("/kosh/video/", "वीडियो — भजन, चिरजाएँ, कार्यक्रम", "वीडियो",
         f'<p class="intro">{len(V)} YouTube वीडियो, विषय के अनुसार। फ़ोटो पर टैप करें, तभी वीडियो चलेगा — फ़ोन धीमा नहीं होगा।</p>' + vh,
@@ -218,7 +218,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
             return ""
         return (f'<h2 class="sec">📚 {e(title)} <small class="cnt">ज्ञान-कोश से</small></h2>'
                 + (f'<div class="box">{rlist(rs)}</div>' if rs else "")
-                + (f'<details class="box kg"><summary><b>▶ वीडियो</b> <small class="cnt">{len(vs)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in vs)}</div></details>' if vs else ""))
+                + (f'<details class="box kg" open><summary><b>▶ वीडियो</b> <small class="cnt">{len(vs)}</small></summary><div class="ytg">{"".join(ytbtn(v["v"]) for v in vs)}</div></details>' if vs else ""))
     global RELATED
     RELATED = related
 

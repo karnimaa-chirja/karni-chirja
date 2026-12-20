@@ -4,7 +4,7 @@
   "use strict";
   var D = null, IDX = [], app = document.getElementById("app");
   var TAGS = ["करणी", "आवड़", "हिंगलाज", "राजल", "देवल", "बायण", "माताजी"];
-  var DN = { "करणी": "श्री करणी माँ", "आवड़": "श्री आवड़ माँ", "हिंगलाज": "श्री हिंगलाज माँ", "राजल": "श्री राजल माँ", "देवल": "श्री देवल माँ", "बायण": "श्री बायण माँ", "माताजी": "श्री माताजी" };
+  var DN = { "करणी": "श्री करणी माँ", "आवड़": "श्री आवड़ माँ", "हिंगलाज": "श्री हिंगलाज माँ", "राजल": "श्री राजल माँ", "देवल": "श्री देवल माँ", "बायण": "श्री बायण माँ", "इंद्र बाईसा": "श्री इंद्र बाईसा", "माताजी": "श्री माताजी" };
   function dn(t) { return DN[t] || t; }
   var st = { tag: "", q: "" };
   var store = {
@@ -42,10 +42,10 @@
   var fs = +store.get("fs", 21);
   var MODE_LAB = { "0": ["🌙", "रात"], "1": ["◐", "काला-सफ़ेद"], "2": ["☀", "सामान्य"] };
   function nextMode() { var m = store.get("dark", "0"); store.set("dark", m === "0" ? "1" : m === "1" ? "2" : "0"); applyPrefs(); }
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tabbar .md")) { e.preventDefault(); nextMode(); } });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".md")) { e.preventDefault(); nextMode(); } });
   function hdr(a, t) {
     return '<header class="top"><a class="back" ' + a + '>‹</a><div class="tt">' + JAI + '<h1>' + esc(t) + '</h1></div>' +
-      '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>';
+      '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>';
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".fsm,.fsp"); if (!b) return;
@@ -56,7 +56,7 @@
     var md = store.get("dark", "0");
     document.documentElement.classList.toggle("dark", md === "1");
     document.documentElement.classList.toggle("bw", md === "2");
-    [].forEach.call(document.querySelectorAll("#dk,.tabbar .md"), function (b) { var t = MODE_LAB[md] || MODE_LAB["0"]; if (b.id === "dk") b.textContent = t[0]; else b.innerHTML = t[0] + "<span>" + t[1] + "</span>"; });
+    [].forEach.call(document.querySelectorAll("#dk,.hmd,.tabbar .md"), function (b) { var t = MODE_LAB[md] || MODE_LAB["0"]; if (b.id === "dk" || b.classList.contains("hmd")) { b.textContent = t[0]; b.title = t[1]; } else b.innerHTML = t[0] + "<span>" + t[1] + "</span>"; });
   }
   applyPrefs();
 
@@ -139,15 +139,16 @@
     var one = RING.map(function (r) { return '<button type="button" class="rn" data-q="' + r[1] + '">' + r[0] + '</button>'; }).join("");
     return '<div class="ring ' + (cls || "") + '" aria-label="माँ के नाम"><div class="rt">' + one + one + '</div></div>';
   }
-  function runRing(el) { // अपने-आप तेज़ घूमे, छूने पर रुके, हाथ से भी सरके
-    if (!el || el._r) return; el._r = 1;
+  function runRing(el, dir) { // अपने-आप तेज़ घूमे, छूने पर रुके, हाथ से भी सरके; dir = -1 → उल्टी दिशा
+    if (!el || el._r) return; el._r = 1; dir = dir || 1;
+    if (dir < 0) setTimeout(function () { el.scrollLeft = el.scrollWidth / 2; }, 0);
     var hold = 0, last = 0;
     function stop() { hold = Date.now() + 2500; }
     el.addEventListener("touchstart", stop, { passive: true }); el.addEventListener("mousedown", stop); el.addEventListener("wheel", stop, { passive: true });
     (function step(t) {
       if (!document.body.contains(el)) return;
       var dt = last ? Math.min(50, t - last) : 16; last = t;
-      if (Date.now() > hold) { el.scrollLeft += dt * 0.09; var half = el.scrollWidth / 2; if (el.scrollLeft >= half) el.scrollLeft -= half; }
+      if (Date.now() > hold) { var half = el.scrollWidth / 2; el.scrollLeft += dir * dt * 0.07; if (el.scrollLeft >= half) el.scrollLeft -= half; else if (el.scrollLeft <= 1) el.scrollLeft += half; }
       requestAnimationFrame(step);
     })(0);
   }
@@ -208,11 +209,11 @@
         function hit(k) { return toks.length && toks.every(function (w) { return k.indexOf(w) >= 0; }); }
         var sh = SX.sah.filter(function (e) { return hit(e.k); }).slice(0, 40), kh = SX.kosh.filter(function (e) { return hit(e.k); }).slice(0, 60);
         var h = "";
-        SX.kal.filter(function (e) { return hit(e.k); }).forEach(function (e) { var x = e.x; h += '<a class="card srow" href="/kalakar/' + esc(x[0]) + '/"><span class="n">🎤</span><span class="ax"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + ' · ' + x[3] + ' चिरजा-भजन — सुनें</small></span><i class="cv">›</i></a>'; });
+        SX.kal.filter(function (e) { return hit(e.k); }).forEach(function (e) { var x = e.x; h += '<a class="card srow" href="/kalakar/' + esc(x[0]) + '/">' + (x[4] ? '<img class="kav sm" src="https://i.ytimg.com/vi/' + x[4] + '/mqdefault.jpg" alt="" loading="lazy">' : '<span class="n">🎤</span>') + '<span class="ax"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + ' · ' + x[3] + ' चिरजा-भजन — सुनें</small></span><i class="cv">›</i></a>'; });
         SX.mata.filter(function (e) { return hit(e.k); }).forEach(function (e) { var x = e.x; h += '<a class="card srow" href="/mata/' + x[0] + '/"><span class="n">🙏</span><span class="ax"><b>' + esc(x[1]) + ' — सभी ' + x[2] + ' भजन</b><small>चिरजाएँ व स्तुतियाँ · सभी कलाकार</small></span><i class="cv">›</i></a>'; });
         var bh = SX.bh.filter(function (e) { return hit(e.k); });
         if (bh.length) h += '<h3 class="ugh">🎵 भजन <small>' + bh.length + '</small></h3><ul class="list card">' + bh.slice(0, 30).map(function (e) { var x = e.x, a = SX.kn[x[2]] || "";
-          return '<li><button class="bj bjl" type="button" data-v="' + x[0] + '" data-k="' + esc(x[2]) + '" data-a="' + esc(a) + '" data-n="' + (x[4] || "") + '" data-t="' + esc(x[1]) + '"' + (x[3] ? ' data-s="' + x[3] + '"' : "") + '><span class="n">▶</span><span><span class="t">' + esc(x[1]) + '</span><span class="tags">🎤 ' + esc(a) + (x[5] ? " · " + esc(SX.ms[x[5]] || "") : "") + '</span></span></button></li>'; }).join("") + '</ul>';
+          return '<li><button class="bj bjl" type="button" data-v="' + x[0] + '" data-k="' + esc(x[2]) + '" data-a="' + esc(a) + '" data-n="' + (x[4] || "") + '" data-t="' + esc(x[1]) + '"' + (x[3] ? ' data-s="' + x[3] + '"' : "") + '><img class="bjt" src="https://i.ytimg.com/vi/' + x[0] + '/mqdefault.jpg" alt="" loading="lazy"><span><span class="t">' + esc(x[1]) + '</span><span class="tags">🎤 ' + esc(a) + (x[5] ? " · " + esc(SX.ms[x[5]] || "") : "") + '</span></span></button></li>'; }).join("") + '</ul>';
         if (dev) h += '<a class="card srow" href="/chirja/?d=' + encodeURIComponent(dev) + '"><span class="n">🙏</span><span class="ax"><b>' + dn(dev) + ' — पूरा पेज</b><small>चिरजाएँ + ज्ञान-कोश की सारी रचनाएँ, वीडियो</small></span><i class="cv">›</i></a>';
         h += '<h3 class="ugh">🪔 चिरजाएँ <small>' + chs.length + '</small></h3>' + (chs.length ? '<ul class="list card">' + chs.slice(0, 25).map(function (r) { return row(r.e.c, r.e.t, "/c/" + r.e.c.n + "/?l=" + r.e.si + "-" + r.e.li); }).join("") + "</ul>" : '<p class="ush2">चिरजाओं में नहीं मिला।</p>');
         h += '<h3 class="ugh">📜 साहित्य <small>' + sh.length + '</small></h3>' + (sh.length ? '<ul class="list card">' + sh.map(function (e) { var x = e.x; return '<li><a href="' + esc(x[0]) + '"><span class="n">📜</span><span><span class="t">' + esc(x[2]) + ' — ' + esc(x[1]) + '</span><span class="hit">' + esc(x[3].slice(0, 90)) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + "</ul>" : '<p class="ush2">साहित्य में नहीं मिला।</p>');
@@ -233,6 +234,10 @@
     var tw = document.getElementById("tw");
     if (tw && !tw._t) { tw._t = 1; var m = 0, i = 0, dir = 1; (function tk() { if (!document.body.contains(tw)) return; var w = TYPE_MSG[m]; i += dir; tw.textContent = w.slice(0, Math.max(1, i)); if (i >= w.length) { dir = -1; setTimeout(tk, 1300); return; } if (i <= 0) { dir = 1; m = (m + 1) % TYPE_MSG.length; } setTimeout(tk, dir > 0 ? 70 : 28); })(); }
     var rh = document.getElementById("ringh"); if (rh && !rh.firstChild) { rh.innerHTML = ringHTML(); runRing(rh.querySelector(".ring")); }
+    var rk = document.querySelector("#ringk .ring"); if (rk) runRing(rk, -1);
+    var hf = document.getElementById("hfav"); if (hf && !hf._d) { hf._d = 1; var fl = favs();
+      if (fl.length) hf.innerHTML = '<div class="sech"><h2>❤️ मेरी पसंद</h2><a href="/pasand/">सभी ' + fl.length + ' ›</a></div><ul class="list card klist">' + fl.slice(0, 5).map(function (f) { var ext = /^https?:/.test(f.u);
+        return '<li><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="n">' + (/^\/c\//.test(f.u) ? "🪔" : /^\/sahitya\//.test(f.u) ? "📜" : "📚") + '</span><span><span class="t">' + esc(f.t || f.u) + '</span><span class="tags">' + esc(f.s || "") + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>'; }
   }
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".usb,.usbig")) { e.preventDefault(); openSearch(); return; }
@@ -356,7 +361,7 @@
   }
   function markTab() {
     setTimeout(addSearchBtn, 0);
-    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/kosh\//.test(p) ? "/kosh/" : "";
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/kosh\//.test(p) ? "/kosh/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
 
@@ -539,7 +544,7 @@
     return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
       '<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span><b>' + esc(v[2]) + '</b><small>' + esc(v[3]) + '</small></button>';
   }
-  var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "माताजी": "mataji" };
+  var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji" };
   function bhajanRow(c, n) {
     var t0 = (c.tags || []).filter(function (t) { return MSL[t]; })[0], mm = t0 ? '<a class="mmore noprint" href="/mata/' + MSL[t0] + '/">🙏 ' + dn(t0) + ' के सभी भजन सुनें ›</a>' : "";
     if (!c.yv || !c.yv.length) return mm;

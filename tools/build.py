@@ -6,6 +6,29 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://karni-chirja.web.app").rstrip("/")
 OUT = ROOT / "public"
 D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
+# v21: हर चिरजा/भजन की एक ही "मुख्य माँ" — टेर में जो माँ सबसे पहले आए (करणी माँ की चिरजा में "देवल" = माँ की माता, तो करणी)
+import re as _re0
+PRIM = [("करणी", "karni", r"करणी|करनी|करनल|करन्नल|करनला|करणला|किनियाण|मेहाई|देशनोक|देशाण|आईनाथ|डाढाळी|डाढाली|કરણી|કરની|\bkarni|deshnok"),
+        ("आवड़", "aavad", r"आवड़|आवड|तेमड|तनोट|स्वांगिया|આવડ|\baa?wa?d\b|aavad|aawad|temde|tanot"), ("हिंगलाज", "hinglaj", r"हिंगलाज|हिंगळाज|હિંગળાજ|હિંગલાજ|hinglaj"),
+        ("राजल", "rajal", r"राजल(?![^\s।,|\-])|રાજલ|\brajal"), ("देवल", "deval", r"देवल(?![^\s।,|\-])|દેવલ(?![^\s।,|\-])|\bdeval\b|\bdewal\b"),
+        ("बायण", "bayan", r"बायण|બાયણ|\bbayan|biyan"), ("इंद्र बाईसा", "indra-baisa", r"इंद्र|इन्द्र|ઈન્દ્ર|\bindra|\binder\b"),
+        ("चंदू", "chandu", r"चंदू|चन्दू|ચંદુ|chandu"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने|chalkan"),
+        ("सोनल", "sonal", r"सोनल|સોનલ|\bsonal"), ("मोगल", "mogal", r"मोगल|મોગલ|\bmogal"), ("खोडियार", "khodiyar", r"खोडियार|खोडल|ખોડિયાર|ખોડલ|khodiyar"),
+        ("सैणी", "saini", r"सैणी|सेणी|\bsaini")]
+WARTA = r"वक्तव्य|વક્તવ્ય|आशीर्वचन|આર્શિવચન|આશીર્વચન|ashirvachan|प्रवचन|પ્રવચન|ફરજો|कथा|કથા|speech|interview|इंटरव्यू|समाचार|news"
+def prim_of(t):
+    best = None
+    for nm, sl, rx in PRIM:
+        m = _re0.search(rx, t or "", _re0.I)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), nm, sl)
+    if best and best[1] == "देवल" and _re0.search(PRIM[0][2], t, _re0.I):
+        return ("करणी", "karni")
+    return best and (best[1], best[2])
+for c in D:
+    c["tags_all"] = c["tags"]
+    p_ = prim_of(c["t"])
+    c["tags"] = [p_[0] if p_ else c["tags"][0]]
 NAME = "करणी माँ की चिरजाएँ"
 CREDIT = "संकलन एवं सेवा: विक्रम चारण, बाड़मेर (राजस्थान)"
 
@@ -31,7 +54,7 @@ def hot_html():
     if not tot:
         return ""
     cards = "".join(f'<div class="kc">{ytcard(r[0], r[1], r[2], r[3], r[4], n, f"चिरजा {n}")}<a class="kread" href="/c/{n}/">{e(next(c["t"] for c in D if c["n"] == n))} ›</a></div>' for v_, n, r in tot)
-    return f'<h2 class="sec">🔥 सबसे ज़्यादा सुनी गई चिरजाएँ</h2><div class="bjr hot">{cards}</div>'
+    return f'<div class="sech"><h2>🔥 सबसे ज़्यादा सुनी गई चिरजाएँ</h2><a href="/kalakar/">कलाकार ›</a></div><div class="bjr hot">{cards}</div>'
 # 🎵 भजन: data/bhajan.json — हर चिरजा के साथ कलाकारों के YouTube भजन
 import re as _re
 BHJ = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8")) if (ROOT / "data/bhajan.json").exists() else {"कलाकार": {}, "भजन": []}
@@ -60,7 +83,13 @@ def _extra(c):
 (OUT / "data.json").write_text(json.dumps([dict(c, **_extra(c)) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 KCNT = {k: sum(1 for b, _ in ALLB if b["कलाकार"] == k) for k in KAL}
 KORDER = sorted([k for k in KAL if KCNT[k]], key=lambda k: (0 if KAL[k].get("⭐") else 1, KAL[k].get("प्राथमिकता", 9), -sum(r[5] for b, r in ALLB if b["कलाकार"] == k)))
-(OUT / "kalakar.json").write_text(json.dumps([[k, KAL[k]["नाम"], KAL[k].get("उपाधि", ""), KCNT[k]] for k in KORDER], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+KPH = {}
+for b_, r_ in ALLB:
+    if not b_.get("शायद") and (b_["कलाकार"] not in KPH or r_[5] > KPH[b_["कलाकार"]][1]):
+        KPH[b_["कलाकार"]] = (r_[0], r_[5])
+for b_, r_ in ALLB:
+    KPH.setdefault(b_["कलाकार"], (r_[0], r_[5]))
+(OUT / "kalakar.json").write_text(json.dumps([[k, KAL[k]["नाम"], KAL[k].get("उपाधि", ""), KCNT[k], (KPH.get(k, ("",))[0])] for k in KORDER], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 e = html.escape
 
 # तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
@@ -91,10 +120,12 @@ def img(stem):
 
 # देवी के नाम: हमेशा आदर से — आगे "श्री", पीछे "माँ" (data.json के tag वैसे ही, सिर्फ़ दिखाने में)
 DEVI = [("करणी", "karni", "श्री करणी माँ"), ("आवड़", "aavad", "श्री आवड़ माँ"), ("हिंगलाज", "hinglaj", "श्री हिंगलाज माँ"), ("राजल", "rajal", "श्री राजल माँ"),
-        ("देवल", "deval", "श्री देवल माँ"), ("बायण", "bayan", "श्री बायण माँ"), ("माताजी", "mataji", "श्री माताजी")]
+        ("देवल", "deval", "श्री देवल माँ"), ("बायण", "bayan", "श्री बायण माँ"), ("इंद्र बाईसा", "indra-baisa", "श्री इंद्र बाईसा"), ("माताजी", "mataji", "श्री माताजी")]
 DN = {t: n for t, _, n in DEVI}
 def dcirc(t):
     """गोल बटन के अंदर पूरा नाम: श्री / नाम / माँ"""
+    if t == "इंद्र बाईसा":
+        return '<span class="dn"><i>श्री</i><b>इंद्र</b><i>बाईसा</i></span>'
     mid = t if t != "माताजी" else "माताजी"
     return f'<span class="dn"><i>श्री</i><b>{e(mid)}</b>' + ('<i>माँ</i>' if t != "माताजी" else "") + '</span>'
 
@@ -104,7 +135,7 @@ FOOT = (f'<div class="foot">संकलन एवं सेवा: <b>विक
 
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
-        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kosh/" data-tab="/kosh/">📚<span>ज्ञान-कोश</span></a><a href="#" class="md" role="button" aria-label="रंग-मोड बदलें">🌙<span>रात</span></a></nav>')
+        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kosh/" data-tab="/kosh/">📚<span>ज्ञान-कोश</span></a><a href="/kalakar/" data-tab="/kalakar/">🎤<span>कलाकार</span></a></nav>')
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -139,6 +170,10 @@ def stanzas(c):
 
 
 # मुख पेज (static; app.js सिर्फ़ नंबर-डिब्बा और "आज की चिरजा" चलाता है)
+def pban(stem):
+    """पेज के ऊपर की बड़ी तस्वीर (assets/img/page/<stem>.jpg) — हो तो दिखे, न हो तो कुछ नहीं"""
+    u = img("page/" + stem)
+    return f'<div class="pban"><img src="{u}" alt="" fetchpriority="high"></div>' if u else ""
 def pic(stem, cls, alt=""):
     u = img(stem)
     return f'<img class="{cls}" src="{u}" alt="{e(alt)}" loading="lazy">' if u else ""
@@ -150,7 +185,7 @@ devi_tiles = "".join(
     f'<b>{e(name)}</b><small>{cnt[t]} चिरजाएँ</small></a>' for t, slug, name in DEVI if cnt.get(t))
 aaj = json.dumps([[c["n"], c["t"], c["tags"]] for c in D], ensure_ascii=False, separators=(",", ":"))
 home_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "hi", "creator": {"@type": "Person", "name": "विक्रम चारण"}}, ensure_ascii=False)
-HZ = '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div>'
+HZ = '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div>'
 devi_stories = "".join(
     f'<a class="dv" href="/chirja/?d={t}"><span class="dc dc-{slug}">{pic("devi/" + slug, "dimg", name) or dcirc(t)}</span>'
     f'<b>{e(name)}</b><small>{cnt[t]} चिरजाएँ</small></a>' for t, slug, name in DEVI if cnt.get(t))
@@ -168,35 +203,11 @@ for st_ in sahitya.load(ROOT):
         bimg = img(f"granth/{b_.id}")
         HOME_SAH += (f'<a class="card srow" href="{b_.base}">' + (f'<img class="cov xs" src="{bimg}" alt="">' if bimg else '<span class="cov xs cf"></span>') +
                      f'<span class="ax"><b>{e(b_.d["शीर्षक"])}</b><small>{e(sahitya.book_line(b_))}</small></span><i class="cv">›</i></a>')
-HOME = (
-    f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
-    '<div class="wrap" data-home>'
-    '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">🔍</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><div id="ringh"></div>'
-    f'<a class="banner" href="/chirja/">' + (f'<img src="{hero_img}" alt="" fetchpriority="high">' if hero_img else "") +
-    f'<span class="bx"><small>जय माँ करणी · जय माँ आवड़</small><b>{len(D)} चिरजाएँ, एक जगह</b><i>नंबर बोलिए, सब साथ गाइए</i></span></a>'
-    f'<form class="numbar" id="nf" action="/chirja/"><label for="ni">चिरजा नंबर</label><input id="ni" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
-    '<div class="segs">'
-    f'<a class="seg" href="/chirja/">{pic("seg-chirja", "simg")}<span class="sx"><b>🪔 चिरजाएँ</b><small>{len(D)} चिरजाएँ · {len([1 for v in cnt.values() if v])} देवियाँ</small></span></a>'
-    f'<a class="seg s2" href="/sahitya/">{pic("seg-sahitya", "simg")}<span class="sx"><b>📜 साहित्य</b><small>महात्मा ईसरदास जी</small></span></a>'
-    '</div>'
-    '<a class="card srow kosh-cta" href="/kosh/"><span class="n">📚</span><span class="ax"><b>ज्ञान-कोश</b><small>माँ का गुणगान · कवि · ग्रंथ · भजन-वीडियो — चारण साहित्य की पूरी सूची</small></span><i class="cv">›</i></a>'
-    '<div class="card aaj" id="cont"></div><div class="card aaj" id="aaj"></div>'
-    f'<div class="sech"><h2>देवी अनुसार</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
-    '<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
-    + HOME_SAH + hot_html() +
-    '<a class="card srow" href="/kalakar/"><span class="n">🎵</span><span class="ax"><b>चिरजा-भजन सुनें</b><small>कलाकारों की आवाज़ में — पाठ साथ पढ़ते हुए</small></span><i class="cv">›</i></a>'
-    '<a class="card srow" href="/mata/"><span class="n">🙏</span><span class="ax"><b>माँ अनुसार भजन</b><small>करणी, आवड़, हिंगलाज, देवल, राजल माँ — हर माँ की चिरजाएँ व स्तुतियाँ</small></span><i class="cv">›</i></a>'
-    '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>जो चिरजा, छंद, रचना पसंद आए — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
-    f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
-    '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
-    f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
-page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
-     HOME, f'<script type="application/ld+json">{home_ld}</script>')
 
 # चिरजा सूची /chirja/ (app.js इसे खोज के साथ दोबारा बनाता है)
 rows = "".join(f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span><span class="tags">{" · ".join(DN.get(t, t) for t in c["tags"])}</span></span>' + (f'<i class="vc">▶ {len(YV[c["n"]])}</i>' if c["n"] in YV else "") + '</a></li>' for c in D)
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — पहले अक्षर या English से खोजें।",
-     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header><div class="wrap"><div class="box"><ul class="list">{rows}</ul></div><p><a href="/karni-chirja.pdf">पूरी पुस्तक PDF</a></p>{FOOT}</div>')
 
 def gal(cards, key, first=36):
     """बड़ी सूची: पहले 36 कार्ड पेज में, बाकी /more/<key>.json से "और दिखाएँ" दबाने पर (पेज हल्का रहे)"""
@@ -217,18 +228,20 @@ def mata_of(x):
 MDN = lambda nm: DN.get(nm) or ("श्री " + nm if "बाईसा" in nm else f"श्री {nm} माँ")
 CT = {c["n"]: c["t"] for c in D}
 CTAGS = {c["n"]: c["tags"] for c in D}
+CPRIM = {c["n"]: c["tags"][0] for c in D}
+SLUG = {nm: sl for nm, sl, _ in PRIM}; SLUG["माताजी"] = "mataji"
+def bprim(b_):
+    """भजन की एक ही मुख्य माँ: चिरजा नंबर → उसकी माँ; वरना रचना/शीर्षक में सबसे पहले आई माँ; वरना Perplexity का पहला देवी-नाम"""
+    if b_.get("चिरजा") in CPRIM:
+        t = CPRIM[b_["चिरजा"]]; return (t, SLUG.get(t, "mataji"))
+    if _re0.search(WARTA, b_.get("शीर्षक", "") + " " + b_.get("रचना", ""), _re0.I):
+        return None  # भाषण/कथा/वक्तव्य — माँ के भजनों में नहीं
+    return prim_of(b_.get("रचना", "")) or prim_of(b_.get("शीर्षक", ""))  # नाम साफ़ लिखा हो तभी; अंदाज़े से नहीं
 MATA = {}
 for b_, r_ in ALLB:
-    ds = list(b_.get("देवी") or (CTAGS.get(b_.get("चिरजा"), []) if b_.get("चिरजा") else []))
-    _tt = (b_.get("रचना", "") + " " + b_.get("शीर्षक", ""))
-    for nm_, sl_, rx_ in MATA_RX[:-1]:  # शीर्षक/रचना में माँ का नाम साफ़ लिखा हो तो वह माँ भी (जैसे "हिंगलाजा महाराजा")
-        if _re.search(rx_, _tt) and nm_ not in ds: ds.insert(0, nm_) if not b_.get("चिरजा") else ds.append(nm_)
-    seen_ = set()
-    for d_ in ds:
-        m_ = mata_of(d_)
-        if m_ and m_[1] not in seen_:
-            seen_.add(m_[1]); MATA.setdefault(m_, []).append((b_, r_))
-MORDER = sorted(MATA, key=lambda m: ([x[1] for x in MATA_RX].index(m[1]),))
+    m_ = bprim(b_)
+    if m_: MATA.setdefault(m_, []).append((b_, r_))
+MORDER = sorted(MATA, key=lambda m: ([x[1] for x in PRIM] + ["mataji"]).index(m[1]) if m[1] in [x[1] for x in PRIM] + ["mataji"] else 99)
 def mcard(b_, r_, show_artist=True):
     lab = ("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (b_.get("रचना") or r_[4] or r_[2])[:60]
     links = []
@@ -239,11 +252,7 @@ def mcard(b_, r_, show_artist=True):
     meta = " · ".join(x for x in ([f'<a href="/kalakar/{r_[1]}/">🎤 {e(r_[2])}</a>'] if show_artist else []) + ([f"✍️ {e(b_['रचनाकार'])}"] if b_.get("रचनाकार") else []))
     return f'<div class="kc">{ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], b_.get("चिरजा", ""), lab, r_[7])}' + (f'<span class="kmeta">{meta}</span>' if meta else "") + "".join(links) + '</div>'
 def _mchips(mine):
-    c_ = collections.Counter()
-    for b_, _ in mine:
-        for d_ in (b_.get("देवी") or (CTAGS.get(b_.get("चिरजा"), []) if b_.get("चिरजा") else [])):
-            m_ = mata_of(d_)
-            if m_: c_[m_] += 1
+    c_ = collections.Counter(m_ for m_ in (bprim(b_) for b_, _ in mine) if m_)
     return ('<div class="chips wrapc mch">' + "".join(f'<a class="chip" href="/mata/{sl}/">🙏 {MDN(nm)} <small>{n}</small></a>' for (nm, sl), n in c_.most_common()) + '</div>') if c_ else ""
 # chirja pages
 def bhajan_block(n):
@@ -256,8 +265,8 @@ def bhajan_block(n):
             f'<div class="bjr">{cards(main)}</div>' + (f'<details class="bjo"><summary>🎤 अन्य कलाकार ({len(oth)})</summary><div class="bjr">{cards(oth)}</div></details>' if oth else "") + '</div>')
 def mata_more(c):
     for t in c["tags"]:
-        m_ = mata_of(t)
-        if m_ and m_ in MATA:
+        m_ = (t, SLUG.get(t, "mataji"))
+        if m_ in MATA:
             return f'<a class="mmore noprint" href="/mata/{m_[1]}/">🙏 {MDN(m_[0])} के सभी {len(MATA[m_])} भजन सुनें ›</a>'
     return ""
 def kosh_more(c):
@@ -270,20 +279,28 @@ for c in D:
     n = c["n"]
     ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": f"Karni Mata Chirja {n}", "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
     nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
-    body = (f'<header class="top"><a class="back" href="/chirja/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>चिरजा {n}</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
+    body = (f'<header class="top"><a class="back" href="/chirja/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>चिरजा {n}</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>'
             f'<div class="wrap"><h2 class="ctitle">{e(c["t"])}</h2><div class="dtags">{"".join(f'<a href="/chirja/?d={t}">{DN.get(t, t)}</a>' for t in c["tags"])}</div>'
             f'{bhajan_block(n)}{mata_more(c)}<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
 
 # 🎵 कलाकार पेज — क्रम: ⭐ → प्राथमिकता → सबसे ज़्यादा सुने गए
 KURLS = []
+# कलाकार की पहचान-तस्वीर: उनके सबसे ज़्यादा सुने गए वीडियो का YouTube थंबनेल (YouTube से ही, कॉपी नहीं)
+def kav(k, cls="kav"):
+    v_ = KPH.get(k, ("", 0))[0]
+    return f'<img class="{cls}" src="https://i.ytimg.com/vi/{v_}/mqdefault.jpg" alt="" loading="lazy" decoding="async">' if v_ else f'<span class="{cls} pf">{e(KAL[k]["नाम"][:1])}</span>'
+KTOP = [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]
 def _kli(k):
+    if KAL[k].get("समूह", "चारण") == "चारण":
+        return f'<li><a href="/kalakar/{k}/">{kav(k, "kav sm")}<span><span class="t">{"⭐ " if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ""}{e(KAL[k]["नाम"])}</span><span class="tags">{e(KAL[k].get("उपाधि", ""))} · {KCNT[k]} भजन</span></span><i class="cv">›</i></a></li>'
     return f'<li><a href="/kalakar/{k}/"><span class="n">{"⭐" if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ("📺" if KAL[k].get("समूह") == "चैनल" else "🎤")}</span><span><span class="t">{e(KAL[k]["नाम"])}</span><span class="tags">{e(KAL[k].get("उपाधि", ""))} · {KCNT[k]} भजन</span></span><i class="cv">›</i></a></li>'
 _kg = [("🙏 चारण कलाकार", [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]), ("📺 चैनल", [k for k in KORDER if KAL[k].get("समूह") == "चैनल"]), ("🎤 अन्य कलाकार", [k for k in KORDER if KAL[k].get("समूह") == "अन्य"])]
-_klist = "".join(f'<h2 class="sec">{g} <small class="cnt">{len(ks)}</small></h2><div class="box"><ul class="list">{"".join(_kli(k) for k in ks)}</ul></div>' for g, ks in _kg if ks)
+KSTRIP = lambda ks: '<div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{KCNT[k]} भजन</small></a>' for k in ks) + '</div>'
+_klist = KSTRIP(KTOP[:16]) + "".join(f'<h2 class="sec">{g} <small class="cnt">{len(ks)}</small></h2><div class="box"><ul class="list">{"".join(_kli(k) for k in ks)}</ul></div>' for g, ks in _kg if ks)
 page("/kalakar/", f"भजन कलाकार — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ और चारण साहित्य गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🎵 भजन कलाकार</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya><p class="intro">चिरजाएँ और चारण साहित्य गाने वाले कलाकार। नाम दबाइए — उनका पूरा संग्रह फ़ोटो के साथ, वहीं सुनें।</p>{_klist}{FOOT}</div>')
+     f'<div class="wrap" data-sahitya>{pban("kalakar")}<p class="intro">चिरजाएँ और चारण साहित्य गाने वाले कलाकार। नाम दबाइए — उनका पूरा संग्रह फ़ोटो के साथ, वहीं सुनें।</p>{_klist}{FOOT}</div>')
 KURLS.append("/kalakar/")
 CT = {c["n"]: c["t"] for c in D}
 for k in KORDER:
@@ -291,7 +308,7 @@ for k in KORDER:
     mine = [(b_, r_) for b_, r_ in ALLB if b_["कलाकार"] == k]
     groups = {}
     for b_, r_ in mine:
-        _m = next((mata_of(d_) for d_ in (b_.get("देवी") or []) if mata_of(d_)), None)
+        _m = None if b_.get("चिरजा") else bprim(b_)
         g = "🪔 चिरजाएँ" if b_.get("चिरजा") else ("📜 " + b_["ग्रंथ"] if b_.get("ग्रंथ") else (f"🙏 {MDN(_m[0])}" if _m else "🎶 और भजन व साहित्य"))
         groups.setdefault(g, []).append((b_, r_))
     html_ = ""
@@ -301,6 +318,7 @@ for k in KORDER:
     others = "".join(f'<a class="chip" href="/kalakar/{k2}/">🎤 {e(KAL[k2]["नाम"])}</a>' for k2 in [x for x in KORDER if x != k and KAL[x].get("समूह", "चारण") == "चारण"][:24]) + '<a class="chip" href="/kalakar/">सभी कलाकार ›</a>'
     page(f"/kalakar/{k}/", f"{v['नाम']} — {v.get('उपाधि', '')} | चिरजा भजन | {NAME}", f"{v['नाम']} ({v.get('उपाधि', '')}) की आवाज़ में करणी माँ की चिरजाएँ और चारण साहित्य — सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<h1>🎤 {e(v["नाम"])}</h1><div class="hsub">{e(v.get("उपाधि", ""))} · {len(mine)} भजन</div></div>{HZ}</header>'
+         f'<div class="khero">{kav(k, "kav lg")}<span><b>{e(v["नाम"])}</b><small>{e(v.get("उपाधि", ""))} · {len(mine)} भजन</small><button class="yt bj kplay" type="button" data-v="{KPH.get(k, ("",))[0]}" data-k="{k}" data-a="{e(v["नाम"])}" data-t="">▶ सबसे लोकप्रिय भजन सुनें</button></span></div>'
          f'<div class="wrap" data-sahitya>{_mchips(mine)}{html_}' + (f'<h2 class="sec">और कलाकार</h2><div class="chips wrapc">{others}</div>' if others else "") + f'{FOOT}</div>')
     KURLS.append(f"/kalakar/{k}/")
 
@@ -315,20 +333,54 @@ for (nm, sl), l in MATA.items():
     top += ('<h2 class="sec">🎤 इस माँ के कलाकार</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="/kalakar/{k}/">{e(KAL[k]["नाम"])} <small>{_ka[k]}</small></a>' for k in _kk) + '</div>') if _kk else ""
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा, स्तुति, भजन | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>🙏 {MDN(nm)}</h1><div class="hsub">{len(l)} भजन · {len({r_[1] for _, r_ in l})} कलाकार</div></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{top}{sec("🪔 हमारी चिरजाएँ — कलाकारों की आवाज़ में", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{FOOT}</div>')
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{top}{sec("🪔 हमारी चिरजाएँ — कलाकारों की आवाज़ में", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{FOOT}</div>')
     KURLS.append(f"/mata/{sl}/")
 _mt = "".join(f'<li><a href="/mata/{sl}/"><span class="n">🙏</span><span><span class="t">{MDN(nm)}</span><span class="tags">{len(MATA[(nm, sl)])} भजन · {len({r_[1] for _, r_ in MATA[(nm, sl)]})} कलाकार</span></span><i class="cv">›</i></a></li>' for nm, sl in MORDER)
 page("/mata/", f"माँ अनुसार भजन | {NAME}", "करणी, आवड़, हिंगलाज, देवल, राजल, इंद्र बाईसा, चंदू माँ — हर माँ की चिरजाएँ और स्तुतियाँ एक जगह।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🙏 माँ अनुसार भजन</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya><p class="intro">जिस माँ के भजन सुनने हैं, उन्हें चुनिए — सभी कलाकारों की चिरजाएँ और स्तुतियाँ एक जगह।</p><div class="box"><ul class="list">{_mt}</ul></div>{FOOT}</div>')
+     f'<div class="wrap" data-sahitya>{pban("mata")}<p class="intro">जिस माँ के भजन सुनने हैं, उन्हें चुनिए — सभी कलाकारों की चिरजाएँ और स्तुतियाँ एक जगह।</p><div class="box"><ul class="list">{_mt}</ul></div>{FOOT}</div>')
 KURLS.append("/mata/")
 _sb = []
 for b_, r_ in ALLB:
-    _m = next(((nm_, sl_) for nm_, sl_, rx_ in MATA_RX[:-1] if _re.search(rx_, b_.get("रचना", "") + " " + b_.get("शीर्षक", ""))), None) or next((mata_of(d_) for d_ in (b_.get("देवी") or (CTAGS.get(b_.get("चिरजा"), []) if b_.get("चिरजा") else [])) if mata_of(d_)), None)
+    _m = bprim(b_)
     _lab = ("चिरजा " + str(b_["चिरजा"]) + ": " + CT.get(b_["चिरजा"], "")) if b_.get("चिरजा") else (b_.get("रचना") or r_[4])
     _sb.append([r_[0], _lab[:80], r_[1], r_[7], b_.get("चिरजा", ""), _m[1] if _m else ""])
 (OUT / "search-bhajan.json").write_text(json.dumps(_sb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (OUT / "mata.json").write_text(json.dumps({nm: [sl, len(MATA[(nm, sl)]), MDN(nm)] for nm, sl in MORDER}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+# 🏠 मुख्य पेज (v21): खोज → माँ के नाम ⟷ कलाकारों के नाम (उल्टी दिशा) → पसंद → सुनें → माँ → कलाकार → पढ़ें
+def _topv(l):
+    return max(l, key=lambda x: x[1][5])[1][0]
+_ar = "".join(f'<a class="rn rka" href="/kalakar/{k}/">{kav(k, "kav xs")}{e(KAL[k]["नाम"].replace(" जी", ""))}</a>' for k in KTOP[:30])
+ARING = f'<div id="ringk"><div class="ring rk" aria-label="कलाकार"><div class="rt">{_ar}{_ar}</div></div></div>'
+MTILES = '<div class="hs mts">' + "".join(f'<a class="mt" href="/mata/{sl}/"><img src="{img("devi/" + sl) or f"https://i.ytimg.com/vi/{_topv(MATA[(nm, sl)])}/mqdefault.jpg"}" alt="" loading="lazy" decoding="async"><span><b>{MDN(nm)}</b><small>{len(MATA[(nm, sl)])} भजन</small></span></a>' for nm, sl in MORDER if len(MATA[(nm, sl)]) >= 5) + '</div>'
+HOME = (
+    f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
+    '<div class="wrap" data-home>'
+    '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">🔍</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><div id="ringh"></div>' + ARING +
+    f'<a class="banner" href="/chirja/">' + (f'<img src="{hero_img}" alt="" fetchpriority="high">' if hero_img else "") +
+    f'<span class="bx"><small>जय माँ करणी · जय माँ आवड़</small><b>{len(D)} चिरजाएँ, एक जगह</b><i>नंबर बोलिए, सब साथ गाइए</i></span></a>'
+    f'<form class="numbar" id="nf" action="/chirja/"><label for="ni">चिरजा नंबर</label><input id="ni" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
+    '<div id="hfav"></div><div class="card aaj" id="cont"></div>'
+    + hot_html() +
+    f'<div class="sech"><h2>🙏 माँ अनुसार भजन</h2><a href="/mata/">सब ›</a></div>{MTILES}'
+    f'<div class="sech"><h2>🎤 प्रमुख कलाकार</h2><a href="/kalakar/">सभी {len(KORDER)} ›</a></div>{KSTRIP(KTOP[:16])}'
+    '<div class="segs">'
+    f'<a class="seg" href="/chirja/">{pic("seg-chirja", "simg")}<span class="sx"><b>🪔 चिरजाएँ</b><small>{len(D)} चिरजाएँ · {len([1 for v in cnt.values() if v])} देवियाँ</small></span></a>'
+    f'<a class="seg s2" href="/sahitya/">{pic("seg-sahitya", "simg")}<span class="sx"><b>📜 साहित्य</b><small>महात्मा ईसरदास जी</small></span></a>'
+    '</div>'
+    '<div class="card aaj" id="aaj"></div>'
+    f'<div class="sech"><h2>देवी अनुसार चिरजाएँ</h2><a href="/chirja/">सभी {len(D)} ›</a></div><div class="stories">{devi_stories}</div>'
+    '<div class="sech"><h2>📜 साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
+    + HOME_SAH +
+    '<a class="card srow kosh-cta" href="/kosh/"><span class="n">📚</span><span class="ax"><b>ज्ञान-कोश</b><small>माँ का गुणगान · कवि · ग्रंथ · भजन-वीडियो — चारण साहित्य की पूरी सूची</small></span><i class="cv">›</i></a>'
+    '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>जो चिरजा, भजन, छंद पसंद आए — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
+    f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
+    '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
+    f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
+page("/", f"{NAME} — {len(D)} चिरजा और चारण साहित्य", f"करणी माता, आवड़ माता की {len(D)} चिरजाएँ (चरजा) और महात्मा ईसरदास जी का साहित्य — नंबर से खोलें, खोजें, बड़े अक्षर, ऑफलाइन। Karni Mata chirja lyrics.",
+     HOME, f'<script type="application/ld+json">{home_ld}</script>')
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
 page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसंद की चिरजाएँ, छंद और रचनाएँ — एक जगह।",
@@ -337,7 +389,7 @@ page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसं�
 
 # about
 page("/about/", f"इस साइट के बारे में | {NAME}", "करणी माँ की चिरजाएँ — उद्देश्य और संकलन।",
-     f'<header class="top"><a class="back" href="/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>साइट के बारे में</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button></div></header>'
+     f'<header class="top"><a class="back" href="/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>साइट के बारे में</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>'
      f'<div class="wrap" id="about-tpl"><div class="box"><p>यह साइट करणी माँ, आवड़ माँ और चारण परंपरा की देवियों की चिरजाओं को एक जगह, सरल रूप में सबके लिए उपलब्ध कराने का प्रयास है, ताकि मंदिर में, घर में या सामूहिक पाठ में कोई भी फोन पर आसानी से पढ़कर गा सके।</p>'
      f'<p>हर चिरजा का एक स्थायी नंबर है। सामूहिक पाठ में बस नंबर बोलिए, सब वही चिरजा खोल लेंगे।</p>'
      f'<p>हमारी सांस्कृतिक धरोहर आगे बढ़े, यही उद्देश्य है। यहाँ महात्मा ईसरदास जी का साहित्य (हरिरस, देवियांण, करण बत्तीसी आदि) और ज्ञान-कोश में चारण साहित्य की पूरी सूची भी है — आगे और ग्रंथ जुड़ते रहेंगे।</p>'
