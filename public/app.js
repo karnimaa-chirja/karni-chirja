@@ -538,6 +538,14 @@
       main.map(function (v) { return bjCard(v, n); }).join("") + '</div>' +
       (oth.length ? '<details class="bjo"><summary>🎤 अन्य कलाकार (' + oth.length + ')</summary><div class="bjr">' + oth.map(function (v) { return bjCard(v, n); }).join("") + '</div></details>' : "") + '</div>';
   }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.more[data-more]"); if (!b) return;
+    var put = function (L) { var g = b.previousElementSibling, i = +(b.getAttribute("data-i") || 0), n = Math.min(i + 36, L.length);
+      g.insertAdjacentHTML("beforeend", L.slice(i, n).join("")); b.setAttribute("data-i", n);
+      if (n >= L.length) b.remove(); else b.textContent = "▼ और " + (L.length - n) + " भजन दिखाएँ"; };
+    if (b._L) return put(b._L);
+    b.textContent = "…"; fetch(b.getAttribute("data-more") + "?v=" + VER).then(function (r) { return r.json(); }).then(function (L) { b._L = L; put(L); });
+  });
   function openMini(b) {
     var v = b.getAttribute("data-v"), st0 = +(b.getAttribute("data-s") || 0), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
     var m = document.getElementById("mini");

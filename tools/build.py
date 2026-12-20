@@ -222,6 +222,13 @@ for c in D:
             f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div><div class="nav">{nav}</div>{kosh_more(c)}{FOOT}</div>')
     page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' , '.join(c['tags'])} माता की चिरजा। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body, f'<script type="application/ld+json">{ld}</script>')
 
+def gal(cards, key, first=36):
+    """बड़ी सूची: पहले 36 कार्ड पेज में, बाकी /more/<key>.json से "और दिखाएँ" दबाने पर (पेज हल्का रहे)"""
+    if len(cards) <= first + 8:
+        return f'<div class="kgal">{"".join(cards)}</div>'
+    (OUT / "more").mkdir(exist_ok=True)
+    (OUT / "more" / f"{key}.json").write_text(json.dumps(cards[first:], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return f'<div class="kgal">{"".join(cards[:first])}</div><button class="more" type="button" data-more="/more/{key}.json">▼ और {len(cards) - first} भजन दिखाएँ</button>'
 MATA_RX = [("करणी", "karni", r"करणी|करनी|करनल|करन्नल|किनियाण|मेहाई|आईनाथ|डाढाळी|डाढाली|देशनोक|देशाण"), ("आवड़", "aavad", r"आवड|आवड़|तेमड|तनोट|स्वांगिया|सांगिया"),
            ("हिंगलाज", "hinglaj", r"हिंगलाज|हिंगळाज|हिंगऴाज"), ("राजल", "rajal", r"राजल"), ("देवल", "deval", r"देवल"), ("बायण", "bayan", r"बायण"),
            ("इंद्र बाईसा", "indra-baisa", r"इंद्र|इन्द्र"), ("चंदू", "chandu", r"चंदू|चन्दू"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने"), ("सोनल", "sonal", r"सोनल"),
@@ -273,9 +280,9 @@ for k in KORDER:
         groups.setdefault(g, []).append((b_, r_))
     html_ = ""
     for g in sorted(groups, key=lambda x: (not x.startswith("🪔"), not x.startswith("📜"), x)):
-        cards = "".join(mcard(b_, r_, False) for b_, r_ in groups[g])
-        html_ += f'<h2 class="sec">{g} <small class="cnt">{len(groups[g])}</small></h2><div class="kgal">{cards}</div>'
-    others = "".join(f'<a class="chip" href="/kalakar/{k2}/">🎤 {e(KAL[k2]["नाम"])}</a>' for k2 in KORDER if k2 != k)
+        _gi = list(groups).index(g)
+        html_ += f'<h2 class="sec">{g} <small class="cnt">{len(groups[g])}</small></h2>' + gal([mcard(b_, r_, False) for b_, r_ in groups[g]], f"k-{k}-{_gi}")
+    others = "".join(f'<a class="chip" href="/kalakar/{k2}/">🎤 {e(KAL[k2]["नाम"])}</a>' for k2 in [x for x in KORDER if x != k and KAL[x].get("समूह", "चारण") == "चारण"][:24]) + '<a class="chip" href="/kalakar/">सभी कलाकार ›</a>'
     page(f"/kalakar/{k}/", f"{v['नाम']} — {v.get('उपाधि', '')} | चिरजा भजन | {NAME}", f"{v['नाम']} ({v.get('उपाधि', '')}) की आवाज़ में करणी माँ की चिरजाएँ और चारण साहित्य — सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<h1>🎤 {e(v["नाम"])}</h1><div class="hsub">{e(v.get("उपाधि", ""))} · {len(mine)} भजन</div></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>{html_}' + (f'<h2 class="sec">और कलाकार</h2><div class="chips wrapc">{others}</div>' if others else "") + f'{FOOT}</div>')
@@ -286,10 +293,10 @@ TAGSET = {t for c in D for t in c["tags"]}
 for (nm, sl), l in MATA.items():
     ours = [x for x in l if x[0].get("चिरजा")]; more = [x for x in l if not x[0].get("चिरजा")]
     top = (f'<a class="card srow" href="/chirja/?d={nm}"><span class="n">🪔</span><span class="ax"><b>{MDN(nm)} की चिरजाएँ पढ़ें</b><small>पूरा पाठ · ज्ञान-कोश की रचनाएँ</small></span><i class="cv">›</i></a>' if nm in TAGSET else "")
-    sec = lambda t, xs: f'<h2 class="sec">{t} <small class="cnt">{len(xs)}</small></h2><div class="kgal">{"".join(mcard(b_, r_) for b_, r_ in xs)}</div>' if xs else ""
+    sec = lambda t, xs, j: (f'<h2 class="sec">{t} <small class="cnt">{len(xs)}</small></h2>' + gal([mcard(b_, r_) for b_, r_ in xs], f"m-{sl}-{j}")) if xs else ""
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा, स्तुति, भजन | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>🙏 {MDN(nm)}</h1><div class="hsub">{len(l)} भजन · {len({r_[1] for _, r_ in l})} कलाकार</div></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{top}{sec("🪔 हमारी चिरजाएँ — कलाकारों की आवाज़ में", ours)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more)}{FOOT}</div>')
+         f'<div class="wrap" data-sahitya>{top}{sec("🪔 हमारी चिरजाएँ — कलाकारों की आवाज़ में", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{FOOT}</div>')
     KURLS.append(f"/mata/{sl}/")
 _mt = "".join(f'<li><a href="/mata/{sl}/"><span class="n">🙏</span><span><span class="t">{MDN(nm)}</span><span class="tags">{len(MATA[(nm, sl)])} भजन · {len({r_[1] for _, r_ in MATA[(nm, sl)]})} कलाकार</span></span><i class="cv">›</i></a></li>' for nm, sl in MORDER)
 page("/mata/", f"माँ अनुसार भजन | {NAME}", "करणी, आवड़, हिंगलाज, देवल, राजल, इंद्र बाईसा, चंदू माँ — हर माँ की चिरजाएँ और स्तुतियाँ एक जगह।",

@@ -3,7 +3,7 @@
 - गलत/टूटे लिंक, Shorts, डुप्लिकेट अपने-आप हटते हैं।
 - "शायद" मिलान वाले अलग फ़ाइल docs/bhajan-jaanch.md में — विक्रम जी देखकर हाँ कहें तो चिरजा से जुड़ें।
 - पुरानी पंक्तियाँ कभी नहीं हटतीं; सिर्फ़ नई जुड़ती हैं, views/likes ताज़ा होते हैं।"""
-import csv, json, re, sys
+import csv, json, re, sys, unicodedata
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "data/bhajan.json"
@@ -29,6 +29,7 @@ def slug(en, hi):
         s = f"{base}{i}"; i += 1
     return s
 CHARAN = re.compile(r"दान|चारण|रतनू|रत्नू|कविया|देथा|बारहठ|बीठू|सांदू|देपावत|आसिया|गढ़वी|गढवी|मीसण|मिसण|लालस|सिंढायच|रोहडिया|महेडु|खडिया|सुरु|वैतालिक")
+CHARAN_EN = re.compile(r"\b(\w+dan|charan|kaviya|kavia|ratnu|ratanu|barhath|barahat|gadhvi|gadhavi|bithu|sandu|depawat|asiya|rohadiya|mishan|lalas)\b", re.I)
 ALIAS = {"रतनदान बारहठ": "ratandan", "गोविंददान देपावत": "govinddan", "नारायणदान": "narayandan", "नारायणदान रतनू": "narayandan"}
 def tsec(note):
     m = re.search(r"(\d{1,2}(?::\d{2}){1,2})\s*(?:पर|~)", note or "")
@@ -49,6 +50,8 @@ for f in sys.argv[1:]:
         if not v or re.fullmatch(r"0?:?[0-5]?\d", dur.strip() or "9:99"):
             skip += 1; continue
         hi = (r.get("कलाकार") or "").strip()
+        # कचरा नाम (विवरण का टुकड़ा, मात्रा से शुरू, बहुत लंबा) → खाली, चैनल से पहचान
+        if hi and (unicodedata.category(hi[0]).startswith("M") or len(hi) > 45 or re.search(r"चिरजाओं|पहुंचा|subscribe", hi, re.I)): hi = ""
         if not hi:  # गायक का नाम नहीं — चैनल के नाम से
             ch = (r.get("चैनल") or "अज्ञात चैनल").strip()
             key = byname.get("चैनल:" + ch)
@@ -62,7 +65,7 @@ for f in sys.argv[1:]:
                 key = byname.get(hi.split(" व ")[0].replace(" जी", "").strip())
         if not key:
             key = slug(r.get("artist_english"), hi)
-            ch_ = bool(CHARAN.search(hi))
+            ch_ = bool(CHARAN.search(hi) or CHARAN_EN.search(r.get("artist_english") or hi))
             K[key] = {"नाम": hi if hi.endswith("जी") else hi + " जी", "उपाधि": "", "प्राथमिकता": 3 if ch_ else 9, "समूह": "चारण" if ch_ else "अन्य"}
             byname[hi.replace(" जी", "").strip()] = key
         row = {"यूट्यूब": f"https://youtu.be/{v}", "कलाकार": key, "शीर्षक": r.get("वीडियो_शीर्षक", "").strip(),
@@ -74,12 +77,21 @@ for f in sys.argv[1:]:
         if dv: row["देवी"] = dv
         for c_, k_ in (("रचना", "रचना"), ("रचनाकार", "रचनाकार"), ("बोल_लिंक", "बोल")):
             if (r.get(c_) or "").strip(): row[k_] = r[c_].strip()
+        if "youtube.com" in row.get("बोल", "") or "youtu.be" in row.get("बोल", ""): row.pop("बोल")  # बोल विवरण में हैं, अलग पेज नहीं
+        if (r.get("मिलान") or "").strip().startswith("शायद"): row["शायद"] = True
         cn = re.sub(r"\D", "", r.get("चिरजा_नंबर", "") or "")
         if r.get("ग्रंथ", "").strip(): row["ग्रंथ"] = r["ग्रंथ"].strip()
         if cn:
             if (r.get("मिलान") or "").strip() == "पक्का": row["चिरजा"] = int(cn)
             else: row["चिरजा"] = int(cn); row["शायद"] = True; maybe.append((cn, row))  # साइट पर "अन्य/शायद" में सबसे नीचे
         sk = (v, row.get("चिरजा") or row.get("ग्रंथ") or "")
+        if sk not in seen and not (row.get("चिरजा") or row.get("ग्रंथ")):
+            same = [x for (vv, _), x in seen.items() if vv == v]
+            if same:  # यही वीडियो पहले से किसी चिरजा/ग्रंथ के साथ है — उसी में देवी/रचना जोड़ें, दोबारा कार्ड नहीं
+                for x in same:
+                    for k2 in ("देवी", "रचना", "रचनाकार", "बोल"):
+                        if row.get(k2) and not x.get(k2): x[k2] = row[k2]
+                upd += 1; continue
         if sk in seen:
             old = seen[sk]
             for k2 in ("views", "likes", "शुरू", "देवी", "रचना", "रचनाकार", "बोल"):
