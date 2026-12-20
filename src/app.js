@@ -383,7 +383,7 @@
       '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी <small>' + D.length + '</small></button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + dn(t) + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div></div>' +
       '<div class="wrap">' +
       '<ul class="list card" id="res"></ul><div id="kdevi"></div>' +
-      '<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>📄 पूरी पुस्तक PDF</a><button class="act" id="off" type="button">📥 ऑफलाइन सेव</button></div>' +
+      '<div class="acts noprint"><a class="act" href="/karni-chirja.pdf?v=' + VER + '" download>📄 पूरी पुस्तक PDF</a><button class="act" id="off" type="button">📥 ऑफलाइन सेव</button></div>' +
       FOOT + '</div>';
     var q = document.getElementById("q");
     q.onkeydown = function (e) { if (e.key === "Enter") { var n = parseInt(q.value, 10); if (/^\s*\d+\s*$/.test(q.value) && n >= 1 && n <= D.length) go("/c/" + n + "/"); else q.blur(); } };
@@ -603,7 +603,7 @@
     a.setAttribute("data-n", n);
     a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
       c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + dn(t) + '</a>'; }).join("") + '</div></div>' +
-      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-a="cp" aria-label="पाठ कॉपी करें">📋</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
+      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-a="cp" aria-label="पाठ कॉपी करें">📋</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf?v=' + VER + '" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
       bhajanRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
           s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';

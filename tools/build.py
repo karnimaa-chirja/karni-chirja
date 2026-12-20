@@ -580,6 +580,13 @@ for _base, _pu in SAH_PDF.items():
             _h = _h.replace('<nav class="rtoc', _row + '<nav class="rtoc', 1)
         _f.write_text(_h, encoding="utf-8")
 
+# PDF लिंक पर संस्करण (?v=) — पुराना PDF फ़ोन/ब्राउज़र की याद से न खुले
+_pv = hashlib.sha1(b"".join(p_.read_bytes()[:4096] + str(p_.stat().st_size).encode() for p_ in sorted(OUT.rglob("*.pdf")))).hexdigest()[:8]
+for _f in OUT.rglob("*.html"):
+    _h = _f.read_text(encoding="utf-8")
+    _h2 = _re.sub(r'(href="[^"?]+\.pdf)"', rf'\1?v={_pv}"', _h)
+    if _h2 != _h:
+        _f.write_text(_h2, encoding="utf-8")
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 (OUT / "version.json").write_text(json.dumps({"v": ASSET_V}), encoding="utf-8")
 
