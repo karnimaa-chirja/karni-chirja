@@ -37,7 +37,10 @@ def tsec(note):
     return p_[0] * 3600 + p_[1] * 60 + p_[2] if len(p_) == 3 else p_[0] * 60 + p_[1]
 byname = {v["नाम"].replace(" जी", "").strip(): k for k, v in K.items()}
 byname.update(ALIAS)
-seen = {(ytid(x["यूट्यूब"]), x.get("चिरजा") or x.get("शायद_चिरजा") or x.get("ग्रंथ") or ""): x for x in L}
+byname.update({"चैनल:" + v["नाम"]: k for k, v in K.items() if v.get("समूह") == "चैनल"})
+for x in L:  # पुराना रूप बदलें
+    if x.get("शायद_चिरजा"): x["चिरजा"] = x.pop("शायद_चिरजा"); x["शायद"] = True
+seen = {(ytid(x["यूट्यूब"]), x.get("चिरजा") or x.get("ग्रंथ") or ""): x for x in L}
 new = upd = skip = 0; maybe = []
 for f in sys.argv[1:]:
     for r in csv.DictReader(open(f, encoding="utf-8-sig")):
@@ -68,11 +71,11 @@ for f in sys.argv[1:]:
         if r.get("ग्रंथ", "").strip(): row["ग्रंथ"] = r["ग्रंथ"].strip()
         if cn:
             if (r.get("मिलान") or "").strip() == "पक्का": row["चिरजा"] = int(cn)
-            else: row["शायद_चिरजा"] = int(cn); maybe.append((cn, row))
-        sk = (v, row.get("चिरजा") or row.get("शायद_चिरजा") or row.get("ग्रंथ") or "")
+            else: row["चिरजा"] = int(cn); row["शायद"] = True; maybe.append((cn, row))  # साइट पर "अन्य/शायद" में सबसे नीचे
+        sk = (v, row.get("चिरजा") or row.get("ग्रंथ") or "")
         if sk in seen:
             old = seen[sk]
-            for k2 in ("views", "likes"):
+            for k2 in ("views", "likes", "शुरू"):
                 if row.get(k2): old[k2] = row[k2]
             upd += 1
         else:

@@ -42,13 +42,13 @@ def _ytid(x):
 def _rank(b):
     """दिखाने का क्रम: ⭐ विक्रम जी की पसंद → कलाकार की प्राथमिकता (1 सबसे ऊपर) → views → likes"""
     k = KAL[b["कलाकार"]]
-    return (0 if (b.get("⭐") or k.get("⭐")) else 1, k.get("प्राथमिकता", 9), -int(b.get("views") or 0), -int(b.get("likes") or 0))
+    return (0 if (b.get("⭐") or k.get("⭐")) else 1, 1 if b.get("शायद") else 0, k.get("प्राथमिकता", 9), -int(b.get("views") or 0), -int(b.get("likes") or 0))
 YV, ALLB = {}, []
 for _b in sorted(BHJ["भजन"], key=_rank):
     _v = _ytid(_b["यूट्यूब"]); _k = _b["कलाकार"]
     assert _v and _k in KAL, f"भजन में गलती: {_b}"
     _row = [_v, _k, KAL[_k]["नाम"], KAL[_k].get("उपाधि", ""), _b.get("शीर्षक", ""), int(_b.get("views") or 0),
-            "अन्य" if KAL[_k].get("समूह") == "अन्य" else "", int(_b.get("शुरू") or 0)]
+            "अन्य" if (KAL[_k].get("समूह") == "अन्य" or _b.get("शायद")) else "", int(_b.get("शुरू") or 0)]
     ALLB.append((_b, _row))
     if _b.get("चिरजा"):
         YV.setdefault(_b["चिरजा"], []).append(_row)
