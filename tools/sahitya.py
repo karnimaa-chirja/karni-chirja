@@ -175,16 +175,16 @@ CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दि
 
 
 def toc_block(book, open_=False, here=None):
-    """छंद-पेज के ऊपर छोटी विषय-सूची: पहले मूल रचना (नंबर), फिर परिचय."""
+    """छंद-पेज के ऊपर छोटी विषय-सूची: खंडों के नाम (ग्रंथ-पेज पर उसी जगह), बिना नंबर-ग्रिड."""
     mool, rest = [], []
     for ki, k in enumerate(book.d["खंड"], 1):
-        nums = [(n, c) for n, c, kk in book.chh if kk == ki]
-        row = f'<li><a href="{book.k_url(ki)}">{e(k["शीर्षक"])}</a>'
-        if nums:
-            row += '<div class="grid">' + "".join(f'<a href="{book.chh_url(n)}"{" class=on" if n == here else ""}>{c["संख्या"]}</a>' for n, c in nums) + "</div>"
-        (mool if is_mool(k) else rest).append(row + "</li>")
-    body = f'<ol class="kl">{"".join(mool)}</ol>' + (f'<div class="tocp">📖 परिचय व भूमिका</div><ol class="kl">{"".join(rest)}</ol>' if rest else "")
-    return f'<details class="toc box"{" open" if open_ else ""}><summary>📜 विषय-सूची</summary>{body}</details>'
+        nums = [n for n, c, kk in book.chh if kk == ki]
+        if is_mool(k):
+            mool.append(f'<a class="chip" href="{book.base}#k{ki}">{e(k["शीर्षक"])}' + (f' <small>{len(nums)}</small>' if nums else "") + '</a>')
+        else:
+            rest.append(f'<a class="chip" href="{book.k_url(ki)}">📖 {e(k["शीर्षक"])}</a>')
+    here_a = f'<a class="btn go sm" href="{book.base}#c{here}">📜 पूरे ग्रंथ में यहीं से लगातार पढ़ें ›</a>' if here else ""
+    return f'<details class="toc box"{" open" if open_ else ""}><summary>📜 विषय-सूची</summary>{here_a}<div class="chips wrapc">{"".join(mool + rest)}</div></details>'
 
 
 class Sant:
@@ -311,21 +311,35 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             start = f'<a class="btn go" href="{first_u}">📜 पढ़ना शुरू करें →</a>'
             if b.parent:
                 info.append(f'<div class="fromb">“{e(b.parent.d["शीर्षक"])}” पुस्तक से · <a href="{b.parent.base}">पूरी पुस्तक ›</a></div>')
-            tm, tp = [], []
+            # v22: नंबर-ग्रिड नहीं — मूल रचना सीधे, लगातार
+            chips, read, tp = [], [], []
+            b.img_i = 0
             for ki, k in enumerate(K, 1):
                 nums = [(n, c) for n, c, kk in b.chh if kk == ki]
-                if is_mool(k):
-                    tm.append(f'<div class="tk"><a class="tkh" href="{b.k_url(ki) if not nums else b.chh_url(nums[0][0])}"><b>{e(k["शीर्षक"])}</b>'
-                              f'<small>{e(type_count_n(nums)) if nums else "पूरा पाठ"}</small><i class="cv">›</i></a>' +
-                              ('<div class="grid g2">' + "".join(f'<a href="{b.chh_url(n)}">{c["संख्या"]}</a>' for n, c in nums) + "</div>" if nums else "") + "</div>")
-                else:
+                if not is_mool(k):
                     tp.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span></span><i class="cv">›</i></a>')
-            tabs = ('<div class="tabs"><input type="radio" name="bt" id="bt1" checked><label for="bt1">📜 मूल रचना</label>' +
-                    (f'<input type="radio" name="bt" id="bt2"><label for="bt2">📖 परिचय व भूमिका <small>{len(tp)}</small></label>' if tp else "") +
-                    f'<div class="tp tp1">{"".join(tm)}</div>' + (f'<div class="tp tp2 box">{"".join(tp)}</div>' if tp else "") + "</div>")
+                    continue
+                chips.append(f'<a class="chip" href="#k{ki}">{e(k["शीर्षक"])}</a>')
+                sec_ = [f'<section class="rk" id="k{ki}"><h3 class="rkh"><span>{pg.txt(k["शीर्षक"])}</span>' + (f'<small>{e(type_count_n(nums))}</small>' if nums else "") + '</h3>']
+                if has_prose(k):
+                    sec_.append(f'<div class="rkp">{render_items(pg, b, k.get("सामग्री", []))}</div>')
+                last_pr = None
+                for n, c in nums:
+                    pr_ = b.prasang.get(id(c))
+                    if pr_ and pr_ != last_pr:
+                        sec_.append(f'<div class="prs">{pg.txt(pr_)}</div>')
+                    last_pr = pr_
+                    mp = c["मूल_पाठ"]
+                    lines = "".join(f'<div class="ln">{runs(pg, l)}</div>' for l in mp) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
+                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>अर्थ ›</i></a></div>')
+                read.append("".join(sec_) + "</section>")
+            b.img_i = 0
+            tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
+                   f'<div class="rread lyr">{"".join(read)}</div>' + \
+                   (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
-                     f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}</div></div>' +
-                     '<div class="meta">' + "".join(info) + "</div>" + start + "</div>" + tabs)
+                     f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details></div>" + tabs)
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},

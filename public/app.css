@@ -450,3 +450,18 @@ ul.list li a .kav.sm{align-self:center}
 img.bjt{width:72px;height:41px;border-radius:8px;object-fit:cover;flex:none;background:#3a2418}
 .kyts{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}.kyts::-webkit-scrollbar{display:none}.kyts button.yt{flex:none;width:180px}
 .pban{margin:4px 0 12px;border-radius:18px;overflow:hidden;box-shadow:var(--sh)}.pban img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.pban.sq img{aspect-ratio:16/9;object-position:center 25%}
+
+/* v22: ग्रंथ पेज पर लगातार पाठ */
+.rtoc{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:56px;z-index:5;background:var(--bg)}.rtoc::-webkit-scrollbar{display:none}.rtoc .chip{flex:none;white-space:nowrap}
+.rread{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:6px 14px 10px}
+.rk{scroll-margin-top:110px}.rkh{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--mar);font-size:1.15em}.rkh small{font-size:.62em;font-weight:500;color:var(--mute)}
+.rk:first-child .rkh{margin-top:8px}
+.rc{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);scroll-margin-top:110px}.rc:last-child{border-bottom:0}
+.rcl{flex:1;min-width:0}.rcl .ln{line-height:1.75}
+.rcn{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;text-align:right;min-width:52px;padding-top:4px}
+.rcn b{font-size:11px;font-weight:600;color:var(--mute);white-space:nowrap}.rcn i{font-style:normal;font-size:11px;color:var(--mar);margin-top:2px;opacity:.85}
+.rc:target{background:var(--tek);border-radius:10px;padding-left:8px;padding-right:8px}
+.rkp{margin:4px 0 8px}.rread .prs{margin:12px 0 2px;font-weight:700;color:var(--mar);font-size:.92em}
+.bmeta{margin-top:8px}.bmeta summary{cursor:pointer;color:var(--mar);font-weight:600;font-size:14px}.bcount{display:block;color:var(--mute);margin-top:4px}
+.rintro{margin-top:12px}.rintro summary{cursor:pointer;font-weight:700;color:var(--mar)}
+.btn.go.sm{display:block;margin:6px 0 10px;padding:10px;font-size:14px}
