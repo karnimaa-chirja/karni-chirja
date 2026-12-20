@@ -331,7 +331,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                     last_pr = pr_
                     mp = c["मूल_पाठ"]
                     lines = "".join(f'<div class="ln">{runs(pg, l)}</div>' for l in mp) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
-                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>अर्थ ›</i></a></div>')
+                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>अर्थ ▾</i></a></div>')
                 read.append("".join(sec_) + "</section>")
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \

@@ -561,6 +561,26 @@
     if (b._L) return put(b._L);
     b.textContent = "…"; fetch(b.getAttribute("data-more") + "?v=" + VER).then(function (r) { return r.json(); }).then(function (L) { b._L = L; put(L); });
   });
+  /* ग्रंथ-पेज (लगातार पाठ): "अर्थ ›" दबाने पर वहीं नीचे अर्थ खुले, दूसरे पेज पर न जाए */
+  var ARTH = {};
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.rcn"); if (!a) return;
+    e.preventDefault();
+    var rc = a.closest(".rc"), nx = rc.nextElementSibling;
+    if (nx && nx.classList.contains("rca")) { nx.remove(); a.classList.remove("on"); return; }
+    var box = document.createElement("div"); box.className = "rca"; box.innerHTML = '<p class="ush2">अर्थ आ रहा है…</p>';
+    rc.parentNode.insertBefore(box, rc.nextSibling); a.classList.add("on");
+    var u = a.getAttribute("href");
+    (ARTH[u] || (ARTH[u] = fetch(u).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, "text/html"), ar = d.querySelector("article details.arth");
+      if (!ar) return "";
+      var sm = ar.querySelector("summary"); if (sm) sm.remove();
+      [].forEach.call(ar.querySelectorAll("sup a"), function (x) { x.removeAttribute("href"); });
+      return ar.innerHTML;
+    }))).then(function (h) {
+      box.innerHTML = (h || '<p class="ush2">इस छंद का अर्थ अभी उपलब्ध नहीं है।</p>') + '<a class="rcfull" href="' + u + '">पूरा छंद-पेज (भेजें · पसंद · PDF) ›</a>';
+    }).catch(function () { location.href = u; });
+  });
   function openMini(b) {
     var v = b.getAttribute("data-v"), st0 = +(b.getAttribute("data-s") || 0), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
     var m = document.getElementById("mini");
