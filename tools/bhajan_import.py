@@ -30,7 +30,7 @@ def slug(en, hi):
     return s
 CHARAN = re.compile(r"दान|चारण|रतनू|रत्नू|कविया|देथा|बारहठ|बीठू|सांदू|देपावत|आसिया|गढ़वी|गढवी|मीसण|मिसण|लालस|सिंढायच|रोहडिया|महेडु|खडिया|सुरु|वैतालिक")
 CHARAN_EN = re.compile(r"\b(\w+dan|charan|kaviya|kavia|ratnu|ratanu|barhath|barahat|gadhvi|gadhavi|bithu|sandu|depawat|asiya|rohadiya|mishan|lalas)\b", re.I)
-ALIAS = {"रतनदान बारहठ": "ratandan", "गोविंददान देपावत": "govinddan", "नारायणदान": "narayandan", "नारायणदान रतनू": "narayandan"}
+ALIAS = {"रतनदान बारहठ": "ratandan", "रतन दान बारहठ": "ratandan", "रतनदान बारहठ (धारवी)": "ratandan", "गोविंद दान देपावत": "govinddan", "नारायण दान हरलाया": "narayandan", "गोविंददान देपावत": "govinddan", "नारायणदान": "narayandan", "नारायणदान रतनू": "narayandan"}
 def tsec(note):
     m = re.search(r"(\d{1,2}(?::\d{2}){1,2})\s*(?:पर|~)", note or "")
     if not m: return 0
