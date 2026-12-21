@@ -163,6 +163,13 @@ TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/"
         '<button class="tsh" type="button" data-sh="sheet" aria-label="यह पेज शेयर करें — WhatsApp, लिंक, QR">📤<span>शेयर</span></button></nav>')
 
 
+# 📊 Google Analytics (v32): data/site.json → "ga4"; ख़ाली हो तो कुछ नहीं जुड़ता
+GA_ID = (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("ga4") or "").strip() if (ROOT / "data/site.json").exists() else ""
+GA_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+           f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());'
+           f'gtag("config","{GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>') if _re0.match(r"^G-[A-Z0-9]{4,}$", GA_ID) else ""
+
+
 def page(path, title, desc, body, extra_head=""):
     canon = SITE + path
     doc = f"""<!DOCTYPE html>
@@ -173,7 +180,7 @@ def page(path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.jpg?v={ASSET_V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
-<link rel="stylesheet" href="/app.css?v={ASSET_V}">{extra_head}
+<link rel="stylesheet" href="/app.css?v={ASSET_V}">{GA_HEAD}{extra_head}
 <script>try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px")}}catch(e){{}}</script>
 </head><body><div id="app">{body}</div>{TABS}<script src="/app.js?v={ASSET_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
@@ -422,7 +429,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<h2 class="sec">संकलनकर्ता</h2><p><b>विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़<br>गाँव- धारोई, बाड़मेर (राजस्थान)</p>'
      f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
      f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
-     f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
+     + (f'<p style="font-size:14px;color:var(--mute)">📊 साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)

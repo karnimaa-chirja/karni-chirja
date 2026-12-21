@@ -347,6 +347,7 @@
       if (e.target === w || e.target.closest(".shx")) { closeShs(); return; }
       var o = e.target.closest("[data-o]"); if (!o) return;
       var c = cur(), t = msg(c), url = location.origin + c.u, k = o.getAttribute("data-o");
+      ga("share", { method: { wa: "whatsapp", ns: "apps", cl: "link", ct: "text", qp: "qr_photo" }[k] || k, item_id: c.u });
       if (k === "wa") shareText(t, "wa");
       else if (k === "ns") navigator.share({ text: t }).catch(function () {});
       else if (k === "cl") copyText(url).then(function () { toast("🔗 लिंक कॉपी हो गया"); }, function () { toast("कॉपी नहीं हो पाया"); });
@@ -390,7 +391,7 @@
     var b = e.target.closest && e.target.closest("[data-sh]"); if (!b) return;
     e.preventDefault();
     var it = itemOf(b);
-    if (b.getAttribute("data-sh") === "wa") shareText(msg(it), "wa"); else openShs(it);
+    if (b.getAttribute("data-sh") === "wa") { ga("share", { method: "whatsapp", item_id: it.u }); shareText(msg(it), "wa"); } else { ga("share", { method: "sheet", item_id: it.u }); openShs(it); }
   });
   function decorateSah(root) {
     [].forEach.call((root || document).querySelectorAll("[data-flow] article, .sflow article"), function (a) {
@@ -406,6 +407,8 @@
     shareText(sahText(b.closest("article")), b.getAttribute("data-sa"));
   });
 
+  /* 📊 v32: Google Analytics घटनाएँ (gtag हो तभी) */
+  function ga(name, p) { try { if (window.gtag) window.gtag("event", name, p || {}); } catch (e) {} }
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
@@ -781,6 +784,7 @@
   function openAud(b) {
     var mi = document.getElementById("mini"); if (mi) { mi.remove(); document.documentElement.classList.remove("mpopen"); }
     var src = b.getAttribute("data-src"), A = window.__kcAU;
+    ga("audio_play", { item_id: b.getAttribute("data-u"), title: b.getAttribute("data-ti") });
     if (!A || A.__src !== src) {
       if (A) A.pause();
       A = new Audio(src); A.preload = "auto"; A.__src = src; window.__kcAU = A;
@@ -875,6 +879,7 @@
   docOn("visibilitychange", miniWake);
   function openMini(b) {
     closeAud();
+    ga("video_play", { video_id: b.getAttribute("data-v"), chirja: b.getAttribute("data-n") || "", artist: b.getAttribute("data-a") || "" });
     var v = b.getAttribute("data-v"), st0 = +(b.getAttribute("data-s") || 0), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
     var m = document.getElementById("mini");
     if (!m) { m = document.createElement("div"); m.id = "mini"; m.className = "mini noprint"; document.body.appendChild(m); }
@@ -927,6 +932,7 @@
       if (!na || !oa) throw 0;
       if (push) history.pushState({ soft: 1 }, "", url);
       document.title = d.title;
+      ga("page_view", { page_location: location.href, page_path: location.pathname, page_title: d.title });
       [].forEach.call(document.querySelectorAll(".usx,.sheet,.pm"), function (x) { x.remove(); });
       document.documentElement.classList.remove("usopen");
       oa.innerHTML = na.innerHTML;
