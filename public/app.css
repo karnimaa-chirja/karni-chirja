@@ -611,3 +611,4 @@ button.bj{position:relative}
 .kwhy b{display:block;color:var(--mar);font-size:18px;margin:4px 0}.kwhy p{font-size:14.5px;color:var(--mute);line-height:1.6}
 .tabbar a span,.tabbar .tsh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px}
 @media (max-width:380px){.tabbar a,.tabbar .tsh{font-size:17px}.tabbar a span,.tabbar .tsh span{font-size:10.5px}}
+.sklink{color:inherit;text-decoration:none;cursor:default}

@@ -466,6 +466,21 @@
   }
   var ERR = { "auth/email-already-in-use": "यह नंबर पहले से जुड़ा है — \"खाता खोलें\" में अपना PIN डालिए।", "auth/invalid-credential": "मोबाइल नंबर या PIN सही नहीं है।", "auth/wrong-password": "PIN सही नहीं है।", "auth/user-not-found": "इस नंबर से कोई खाता नहीं — \"नया खाता\" बनाइए।", "auth/too-many-requests": "बहुत बार कोशिश हुई — थोड़ी देर बाद फिर कीजिए।", "auth/network-request-failed": "नेट नहीं चल रहा — जाँचकर फिर कीजिए।", "auth/operation-not-allowed": "खाते अभी चालू नहीं हुए — विक्रम जी को बताइए।", "auth/requires-recent-login": "सुरक्षा के लिए एक बार बाहर निकलकर फिर खाता खोलें, फिर मिटाएँ।", "permission-denied": "अनुमति नहीं मिली — विक्रम जी को बताइए।" };
   function errMsg(e) { return ERR[e && e.code] || ("कुछ गड़बड़ हुई (" + ((e && e.code) || "?") + ")"); }
+  /* v37: चारण सरदारों के गाँव — सुझाव और चलते उदाहरण */
+  var GAON = ["झनकली", "बालेवा", "हरसानी", "सुरा", "दूदाबेरी", "भादरेश", "जाफली कल्ला", "जाफली खुर्द", "देवका", "राजडाल", "खोड़ाल", "धारवी", "मेहरेरी", "आरंग", "चौचरा", "रातकोडीया", "भियाड़", "शेखेका गांव", "सांगड", "कोड़ा", "रामा", "सुमलियाई", "सिरवा", "जैसलमेर शहर", "बाड़मेर शहर", "बिजासर", "ओगला", "पनोरिया", "साता", "तड़ला", "सुवागी", "रोड़िया", "गडरारोड", "भोजारिया"];
+  function typePh(inp) { // placeholder में "टक-टक" टाइप होता उदाहरण; लिखना शुरू करते ही रुके
+    var kind = inp.getAttribute("data-tp"), words, wi = 0, ci = 0, del = false;
+    if (kind === "gaon") { words = GAON.slice(); for (var j = words.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), x = words[j]; words[j] = words[r]; words[r] = x; } words.push("…या अपना गाँव लिखिए"); }
+    else if (kind === "phone") words = ["9 8 7 6 5 4 3 2 1 0", "अपना 10 अंकों का नंबर"];
+    else words = ["● ● ● ● ● ●", "अपनी पसंद के 6 अंक"];
+    (function tick() {
+      if (!document.body.contains(inp)) return;
+      if (inp.value) { inp.placeholder = ""; return setTimeout(tick, 800); }
+      var w = words[wi % words.length], ch = Array.from(w);
+      if (!del) { ci++; inp.placeholder = ch.slice(0, ci).join("") + "│"; if (ci >= ch.length) { del = true; inp.placeholder = w; return setTimeout(tick, 1400); } return setTimeout(tick, kind === "gaon" ? 110 : 160); }
+      ci--; inp.placeholder = ch.slice(0, Math.max(0, ci)).join(""); if (ci <= 0) { del = false; wi++; return setTimeout(tick, 300); } setTimeout(tick, 40);
+    })();
+  }
   function closeAcc() { var w = document.getElementById("acc"); if (w) w.remove(); document.documentElement.classList.remove("shsopen"); }
   function welcome(box, u, cb) {
     box.innerHTML = '<div class="wlc"><div class="wjai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div><div class="wpad">पधारो सा 🙏</div><div class="wname"></div><div class="wvil"></div><div class="wph"></div></div>';
@@ -482,13 +497,14 @@
     function form(tab) {
       B.innerHTML = '<div class="shh">👤 अपना खाता</div><p class="acwhy">आपकी पसंद, प्लेलिस्ट और रुचि हमेशा सुरक्षित — फ़ोन बदलें तब भी।</p>' +
         '<div class="ptabs"><button type="button" data-at="new" class="' + (tab === "new" ? "on" : "") + '">✨ नया खाता</button><button type="button" data-at="in" class="' + (tab === "in" ? "on" : "") + '">🔑 खाता खोलें</button></div>' +
-        '<form class="acf" autocomplete="on">' + (tab === "new" ? '<label>शुभ नाम<input name="name" required maxlength="60" autocomplete="name" placeholder="जैसे: रामसिंह चारण"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" placeholder="जैसे: धारोई, बाड़मेर"></label>' : "") +
-        '<label>मोबाइल नंबर<input name="phone" required inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="10 अंकों का नंबर"></label>' +
-        '<label>' + (tab === "new" ? "अपना 6 अंकों का PIN बनाइए" : "6 अंकों का PIN") + '<input name="pin" required inputmode="numeric" type="password" maxlength="6" autocomplete="' + (tab === "new" ? "new-password" : "current-password") + '" placeholder="••••••"></label>' +
+        '<form class="acf" autocomplete="on">' + (tab === "new" ? '<label>शुभ नाम<input name="name" required maxlength="60" autocomplete="name" placeholder="आपका शुभ नाम लिखिए"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" list="gaonlist" data-tp="gaon" placeholder="अपना गाँव"></label><datalist id="gaonlist">' + GAON.map(function (g) { return '<option value="' + g + '">'; }).join("") + '</datalist>' : "") +
+        '<label>मोबाइल नंबर<input name="phone" required data-tp="phone" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="10 अंकों का नंबर"></label>' +
+        '<label>' + (tab === "new" ? "अपना 6 अंकों का PIN बनाइए" : "6 अंकों का PIN") + '<input name="pin" required data-tp="pin" inputmode="numeric" type="password" maxlength="6" autocomplete="' + (tab === "new" ? "new-password" : "current-password") + '" placeholder="••••••"></label>' +
         (tab === "new" ? '<label>PIN दोबारा<input name="pin2" required inputmode="numeric" type="password" maxlength="6" autocomplete="new-password" placeholder="••••••"></label>' : "") +
         '<button class="acgo" type="submit">' + (tab === "new" ? "✨ खाता बनाएँ" : "🔑 खाता खोलें") + '</button><div class="acerr"></div>' +
         '<p class="acnote">' + (tab === "new" ? "PIN आपका ताला है — याद रखिए। खाता बनाने पर आपका नाम, गाँव और मोबाइल नंबर संकलनकर्ता विक्रम चारण जी के पास रहेगा; वे समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं। यह जानकारी किसी और को नहीं दी जाती।" : "PIN भूल गए? <a href=\"https://wa.me/919509553600?text=" + encodeURIComponent("जय माँ करणी, चिरजा साइट पर मेरा PIN भूल गया, नंबर: ") + "\">WhatsApp कीजिए</a> — पुरानी पसंद नए PIN के साथ वापस मिल जाएगी।") + '</p></form>';
       B.querySelectorAll("[data-at]").forEach(function (b) { b.onclick = function () { form(b.getAttribute("data-at")); }; });
+      B.querySelectorAll("[data-tp]").forEach(typePh);
       B.querySelector("form").onsubmit = function (e) {
         e.preventDefault();
         var f = e.target, er = B.querySelector(".acerr"), go = B.querySelector(".acgo");
@@ -550,7 +566,7 @@
     if (!info) { info = document.createElement("div"); info.className = "kinfo"; k.appendChild(info); }
     info.innerHTML = (u ? '<div class="kgrid"><button type="button" class="kb" data-acc="">✏️ नाम / गाँव बदलें</button><a class="kb" href="#pasand">🎵 मेरी प्लेलिस्ट</a></div>'
       : '<div class="pempty kwhy"><div style="font-size:42px">👤</div><b>अपना खाता क्यों बनाएँ?</b><p>आपकी पसंद की चिरजाएँ, वीडियो-प्लेलिस्ट और साहित्य हमेशा सुरक्षित रहें — फ़ोन बदलें तब भी, नए फ़ोन में खाता खोलते ही सब वापस। बस नाम, गाँव, मोबाइल नंबर और अपना 6 अंकों का PIN।</p><div class="kgrid"><button type="button" class="kb on" data-acc="new">✨ नया खाता बनाएँ</button><button type="button" class="kb" data-acc="in">🔑 खाता खोलें</button></div></div>') +
-      (store.get("kcowner", "") === "1" ? '<a class="acrow" href="/malik/">🔐 मालिक का पेज <small>कितने लोग जुड़े, उनकी पसंद</small><i>›</i></a>' : "");
+      "";
   }
   function accNudge(why) { // ज़बरदस्ती नहीं — कभी-कभी विनम्र याद
     if (!window.KC_FB || me()) return;
@@ -587,9 +603,9 @@
   function malik() {
     var box = document.getElementById("malik"); if (!box) return;
     if (!window.KC_FB) { box.innerHTML = '<p class="intro">खाते अभी चालू नहीं (Firebase config बाकी)।</p>'; return; }
-    box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p>यह पेज सिर्फ़ साइट के मालिक के लिए है।</p><button class="acgo" type="button" id="mlog">Google से लॉगिन</button><div class="acerr"></div></div>';
+    box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p><b>संकलनकर्ता लॉगिन</b><br>Google खाते के ईमेल और पासवर्ड से।</p><button class="acgo" type="button" id="mlog">🔐 Google खाते से लॉगिन</button><div class="acerr"></div></div>';
     document.getElementById("mlog").onclick = function () {
-      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(function (L) { store.set("kcowner", "1"); render(L); }, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ मालिक के ईमेल से खुलता है।"; }); });
+      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(function (L) { store.set("kcowner", "1"); render(L); }, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ संकलनकर्ता के ईमेल से खुलता है।"; }); });
     };
     function render(L) {
       var now = Date.now(), d1 = L.filter(function (u) { return now - u.created < 864e5; }).length, d7 = L.filter(function (u) { return now - u.created < 7 * 864e5; }).length, act = L.filter(function (u) { return now - u.seen < 7 * 864e5; }).length;

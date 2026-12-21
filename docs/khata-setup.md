@@ -14,4 +14,4 @@
 5. Claude: `data/site.json` में `"firebase": {...}` और `"ga4": "G-..."` डालकर build + push।
 
 **PIN भूलने पर:** https://console.firebase.google.com/project/karni-chirja/authentication/users → उस नंबर (`<मोबाइल>@u.karni-chirja.web.app`) की पंक्ति → ⋮ → Delete account। व्यक्ति उसी नंबर से "नया खाता" बनाए — पुरानी पसंद वापस मिल जाती है।
-**मालिक का पेज:** https://karni-chirja.web.app/malik/ (किसी को न बताएँ; फिर भी असली ताला नियमों में है — सिर्फ़ आपका Google खाता खोल सकता है)।
+**मालिक का पेज:** https://karni-chirja.web.app/sankalankarta/ (किसी को न बताएँ; फिर भी असली ताला नियमों में है — सिर्फ़ आपका Google खाता खोल सकता है)।
