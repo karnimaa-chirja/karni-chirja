@@ -26,6 +26,31 @@ for n, L in lines.items():
     got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" id="l\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
     if got != L: bad.append(f"चिरजा {n}: पाठ अलग या पेज नहीं")
 print(f"लिंक: {len(pages)} पेज, {len(seen)} अलग पते; 65 चिरजा-पाठ जाँचे; गड़बड़ {len(bad)}")
+# v41: जुड़ाव-नाप — मुख्य पेज से हर पेज तक रास्ता, और किस प्रकार के पेज से किस तक
+import collections
+KIND = {"c": "चिरजा", "chirja": "चिरजा", "mata": "माँ", "kalakar": "कलाकार", "sahitya": "साहित्य", "kosh": "कोश"}
+kind = lambda u: KIND.get(u.strip("/").split("/")[0], "अन्य")
+G = {}
+for f in pages:
+    t = f.read_text(encoding="utf-8")
+    if '<nav class="tabbar' not in t: continue
+    b = t[t.index('<div id="app">'):t.index('<nav class="tabbar')]
+    for m in re.findall(r'data-more="([^"?]+)', b): b += (OUT / m.strip("/")).read_text(encoding="utf-8").replace('\\"', '"')
+    for m in re.findall(r'data-flow="([^"?]+)', b): b += "".join(f'href="{x["u"]}"' for x in json.load(open(OUT / m.strip("/"), encoding="utf-8"))["items"])
+    u = "/" if f.parent == OUT else "/" + f.parent.relative_to(OUT).as_posix() + "/"
+    G[u] = {unquote(re.split("[?#]", html.unescape(x))[0]) for x in re.findall(r'href="(/[^"]*)"', b)}
+dist = {"/": 0}; q = ["/"]
+for u in q:
+    for v in G.get(u, ()):
+        if v in G and v not in dist: dist[v] = dist[u] + 1; q.append(v)
+OKL = {"/khata/", "/sankalankarta/"}  # नीचे की पट्टी से / जान-बूझकर छिपा
+for u in G:
+    if u not in dist and u not in OKL: bad.append(f"अकेला पेज (कोई रास्ता नहीं): {u}")
+print(f"जुड़ाव: {len(dist)} पेज, सबसे दूर {max(dist.values())} टैप")
+K5 = ["चिरजा", "माँ", "कलाकार", "साहित्य", "कोश"]
+for a in K5:
+    us = [u for u in G if kind(u) == a]
+    print(f"  {a} ({len(us)}): " + " · ".join(f"{b} {sum(any(kind(v) == b and v != u for v in G[u]) for u in us)}" for b in K5))
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):

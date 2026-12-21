@@ -386,6 +386,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
                    f'<div class="rread lyr">{"".join(read)}</div>' + \
+                   ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
@@ -421,6 +422,10 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             for ki, k in enumerate(K, 1):
                 pg = Page()
                 body = f'<h2 class="kh">{pg.txt(k["शीर्षक"])}</h2>' + render_items(pg, b, k.get("सामग्री", []))
+                kids_ = [(n_, c_) for n_, c_, kk in b.chh if kk == ki]
+                if kids_:  # v41: सिर्फ़ शीर्षक वाला पेज खाली न लगे
+                    body += f'<a class="btn go sm" href="{b.base}#k{ki}">📜 पूरे ग्रंथ में यहीं से पढ़ें ›</a><ul class="list card">' + "".join(
+                        f'<li><a href="{b.chh_url(n_)}"><span class="n">{e(str(c_["संख्या"]))}</span><span><span class="t">{e(plain(c_["मूल_पाठ"][0] if is_lines(c_["मूल_पाठ"]) else c_["मूल_पाठ"]))}</span><span class="tags">{e(chhand_label(c_))}</span></span><i class="cv">›</i></a></li>' for n_, c_ in kids_) + '</ul>'
                 nav = ((f'<a href="{b.k_url(ki-1)}">← पिछला</a>' if ki > 1 else "") + f'<a href="{b.base}">सूची</a>' +
                        (f'<a href="{b.k_url(ki+1)}">अगला →</a>' if ki < len(K) else ""))
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (None, k["शीर्षक"])) + toc_block(b) + CTL +
