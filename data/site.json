@@ -1,1 +1,11 @@
-{"ga4": ""}
+{
+ "ga4": "",
+ "firebase": {
+  "apiKey": "AIzaSyAIsfUzgvb585lRccAFgM9fCgbcN8vI8PU",
+  "authDomain": "karni-chirja.firebaseapp.com",
+  "projectId": "karni-chirja",
+  "storageBucket": "karni-chirja.firebasestorage.app",
+  "messagingSenderId": "526403161274",
+  "appId": "1:526403161274:web:3ae56cb10c69102b044683"
+ }
+}
