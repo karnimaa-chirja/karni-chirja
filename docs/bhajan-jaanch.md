@@ -1,50 +1,56 @@
 # जाँच के लिए — 'शायद' मिलान
 
-- चिरजा 11: Karni mata chirja stuti | पातां री पुकार सुणों मां | Ratan Charan Karnisar | Kavi Ratan Dan Suvaap — रतन दान जी — https://youtu.be/cEmHCkbkbCI
-- चिरजा 13: Chirja - Bees Hathi Mari Maat Bhavani || चिरजा - बीसहथी म्हारी मात भवानी — लोक भजन कीर्तन — https://youtu.be/RwxnlwBNmdY
-- चिरजा 20: KARNIMATA CHIRJA था बिन किन सु विनती करूं मां करणी चिरजा — Royalty_of_charan — https://youtu.be/jYtqOSBId-8
-- चिरजा 21: Kachel aav bel maa chirja by Bhanwar charan (jai sainal maa) — भंवर चारण जी — https://youtu.be/_7HOUv5qT1c
-- चिरजा 23: KARNI MATA CHIRJA - थारे सेवकों री रक्षा कीजे जूनी जोगणी — नारायणदान हरलाया जी, शंकरदान शान्दू जी — https://youtu.be/OlTOU8ckUqs
-- चिरजा 23: KARNI MATA CHIRJA - थारे सेवकों री रक्षा कीजे जूनी जोगणी — chirja karni indar — https://youtu.be/AdnkjYttCSk
-- चिरजा 24: Karni Inder tharo nam pyaro pyaro lage — Jitendra Singh Charan — https://youtu.be/ywZRWV4hBzA
-- चिरजा 24: चिरजा_करणी इंद्र थारो नाम प्यारो प्यारो लागे_खम्मा खम्मा इंद्रबाई KHAMMA KHAMMA INDER BAI_VISHAL JI — विशाल कविया जी — https://youtu.be/mt0Iqo2IqYs
-- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | विशाल सिंह कविया Khamma Khamma Inder Bai | — विशाल सिंह कविया जी — https://youtu.be/lNvrK_EAhbM
-- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | Khamma Khamma Inder Bai |विशाल सिंह कविया — विशाल सिंह कविया जी — https://youtu.be/E19kHU7EBpM
-- चिरजा 24: Khamma Khamma Inder Bai Thari Sachi Sakalai - Chirja — विशाल सिंह कविया जी — https://youtu.be/weAf7fzlBjQ
-- चिरजा 24: करणी इंद्र थारो नाम प्यारो प्यारो लागे ! विशाल जी कविया जालोर लाइव Karni Mata Chirja Vshal Ji Kaviya — विशाल कविया जी — https://youtu.be/6SPNDv5Rq-k
-- चिरजा 24: Karni Indra tharo naam pyaro pyaro laage || Indra  baisa bhajan || Singer - Om Rathi (8619672005) — ओम राठी जी — https://youtu.be/iLHIL4Kyp7o
-- चिरजा 24: Chirja - Karni Inder tharo naam pyaro pyaro laage || करनी इंदर थारो नाम प्यारो प्यारो लागे — लोक भजन कीर्तन — https://youtu.be/N8b0Lfdnr1I
-- चिरजा 24: माँ करणी इन्द्र थारो नाम प्यारों प्यारों लागे... इन्द्रबाईसा भजन। — Jay Indresh — https://youtu.be/9NKetMmQhp0
-- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | Khamma Khamma Inder Bai |Amrit Rajasthani — अमृत राजस्थानी हरसर जी — https://youtu.be/wGPJnBNM1bc
-- चिरजा 26: चिरजा - म्हारी नाव पड़ी मझधार अम्बे मां आप उतारो पार // by- Ganpat Dan ji Sangad #chirja #karnimata — गणपत दान संगाड जी — https://youtu.be/yiV9r4FTTV0
-- चिरजा 26: karani mata ki chirja//  meri nav pdi mjhdhar ambe maa aap utaro par — राजेन्द्र दान जी — https://youtu.be/qr8WVuuwVCg
-- चिरजा 26: चिरजा - म्हारी नाव पड़ी मझधार // 🚩 by- Ganpat Dan ji Sangad — गणपत दान जी — https://youtu.be/nx8EcEk34lg
-- चिरजा 26: म्हारी नाव पड़ी मझधार करणी मा आप उतारो पार चिरजा गणपतदान  सागड — गणपत दान जी — https://youtu.be/eD7X40DGhas
-- चिरजा 26: गायक बीजूदान जी बिठू, करणी माता चिरजा मेरी नाव  पड़ी मझदार अम्बे आप उतारो पार — बीजूदान बिठू जी — https://youtu.be/_R32ypk2Syg
-- चिरजा 26: चिरजा - करणी माताजी की - म्हारी नाव पड़ी मझधार अम्बे माँ.. — जयसिंह किनियाँ जी — https://youtu.be/ZlFMIB1gI18
-- चिरजा 26: म्हारी नाव पड़ी मझधार।।MHARI NAAV PADI MAJDHAR||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/pCJ1SZ-H4_8
-- चिरजा 26: म्हारी नाव पड़ी मझधार।।MHARI NAAV PADI MAJDHAR||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/zCIBy3LWBP4
-- चिरजा 26: म्हारी नाव पड़ी मझधार।।MHARI NAAV PADI MAJDHAR||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/uxVCTL6w-9c
-- चिरजा 26: म्हारी नाव पड़ी मझधार।।MHARI NAAV PADI MAJHDHAR||CHIRJA|| — गुलाम रसूल जी — https://youtu.be/09fq1ocVFUo
-- चिरजा 26: Mhari nav pdi mjhdar Ambe maa aap utaro par..karni mata ki.sandar chirja — Shivraj Kavia — https://youtu.be/Zgeq_gCWuYk
-- चिरजा 26: म्हारी नाव पड़ी मझधार अम्बे आप उतारो पार mahari naav padi majhdar ambay aap utari paar — Karni Kripa Studio, Deshnoke Deshnoke Darbar — https://youtu.be/YqDsLEPnV3s
-- चिरजा 26: ।।अंबे आप उतारो पार।।सिंगर सुरजीत कुमार।।करणी माता चिरजा।।निर्माता निर्देशक विरेन्द्र सिंह सलाथिया।। — सुरजीत कुमार जी — https://youtu.be/E8-AObAEKuY
-- चिरजा 34: करो नित याद करणी ने मिटावे सोच मेंहाई करणी माता चिरजा गायक दीपदान — दीपदान जी — https://youtu.be/oghYfQAbwOw
-- चिरजा 34: चिरजा || करो नित याद करणी ने" मिटासी सोच मेहाई || प्रेम दान जी | KRO NIT YAD KARNI NE #PREMDAN — प्रेमदान जी — https://youtu.be/nbWLiZamUJg
-- चिरजा 41: करूं मैं किण रेआगे 🙏जाए पुकार# हमें है मां आप 💯 तनो ❤आधार श्री करणी #चिरजा# सावली# भजन 🦚 #bhajan — श्री करणी कृपया मेहर🙏🙏 — https://youtu.be/zf4TRDk15rU
-- चिरजा 41: "कुणने मैं जाय पुकार करुं मां :करणी माता चिरजा: सिंगर सुरजीत कुमार: निर्माता वीरेन्द्र सिंह सलाथिया" — सुरजीत कुमार जी — https://youtu.be/2atrXlmeZ2Q
-- चिरजा 43: आवड़ म्हारे आयों काज सरे | Aavad Mhare Aayo | Ratan Charan Karnisar — रतनदान बारहठ जी — https://youtu.be/CKEUxXXPIYU
-- चिरजा 43: Karni Mata Superhit Chirja || Narayan Dan Ratnu || ShyamRatnu || Audio Jukebox - VOL-I — नारायणदान रतनू जी — https://youtu.be/PbakgGSTNQA
-- चिरजा 43: आवड़ म्हारे आयाें काज सरे | आवड़ माता जी री चिरजा/भजन — रतन दान बारहठ जी — https://youtu.be/ikiKISkfVv4
-- चिरजा 43: Govind Dan Depawat Chirja ll आवड़ म्हारे आया काज सरे ll Aawed Mahare Aaya Kaj Sare ll Karni Music — गोविंद दान देपावत जी — https://youtu.be/zho8loqXiIg
-- चिरजा 43: चिरजा-आवड़ म्हारे आयो काज सरे, रतन दान बारहठ धारवी Ratan Dan  #karanimata #deshnok #karani #छंद — रतन दान बारहठ जी — https://youtu.be/yJ-Kisb0oq0
-- चिरजा 43: aawad mhare aayo kaj sre ।। आवड़ म्हारे आयौ काज सरे। स्वर ~शंकर दान जी/रतन दान जी। आवड़ माता चिरजा 🙏 — शंकर दान जी, रतन दान जी — https://youtu.be/wnBfNMqAqSY
-- चिरजा 43: आवड़ म्हारे माँ आया ही काज सरे!!गायक,नारायण दान जी रतनु हरलाया!!रिकॉर्डिंग-दैया साउंड नोखा 9782431662 — नारायण दान जी — https://youtu.be/uZGih8650Q0
-- चिरजा 43: Karni mata chirja || आवड़ म्हारे आया काज सरे || Narayan dan ji chirja || KARNI PUTRA DESHNOK — नारायण दान जी — https://youtu.be/u9xAouIICzM
-- चिरजा 43: आवड़ मारे आया काज सरे||आवड़ माता चिरजा|{Jyoti Mataji Ki}स्वर:नारायण दान जी हरलाया|करणी माता चिरजा — नारायण दान हरलाया जी — https://youtu.be/ntuumFVC7aw
-- चिरजा 43: आवड़ मारे आया काज सरे।नारायण दान जी रत्नू  मां करणी चिरजा — नारायणदान रतनू जी — https://youtu.be/oHsQY9I9rCs
-- चिरजा 43: करणी माता चिरजा | आवड़ माता चिरजा :- आवड़ म्हारे आया काज सरे  | स्वर:- शंकर दानजी बिठू बासनी जोधपुर — शंकर दान बिठू जी — https://youtu.be/H2Q5q0W5Tr0
-- चिरजा 43: आवड़ म्हारे आयो काज सरे || गायक - शंकर दान बिठू || Live चिरजा KDCharan || Aavar Mhare Aayo Kaj Sare | — शंकर दान बिठू जी — https://youtu.be/vyxjg1vF5aA
-- चिरजा 43: #karni mata chirja #Ganpat_dan_ji_sangad #Parveen_dan_nandiya आवड़ म्हारे आया काज सरे — गणपत दान जी, परवीन दान जी — https://youtu.be/nUomam2Xg48
-- चिरजा 50: जगती   नव लाख संग छाई भगत मेरी आओ हे मेहाई ||Jagati Nav Lakh Sang Chaai || Rajendra Kaviya — राजेन्द्र कविया जी — https://youtu.be/q-rMDlDafsk
-- चिरजा 56: म्हारी अरज सुणो गिरीराय माय में।।MHARI ARAJ SUNO GIRIRAY MAY ME SHARAN AAP RI AAYA||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/ng1SnlnF2Fg
+- चिरजा 3: Namo Namo Mehai Karni — नारायणदान रतनू जी — https://youtu.be/F6IJo1aWscY
+- चिरजा 3: श्री नमो नमो मेहाई ... चिरजा( हिमांशी ,मुग्धा चारण)। — हिमांशी चारण जी व मुग्धा चारण जी — https://youtu.be/F46aG92zNtU
+- चिरजा 18: जय अम्बे भगवती दुर्गे महारानी ! Karni Mata New Bhajan ! नवरात्रि स्पेशल ! गायक रेंवताराम जोशी थिराना — रेंवताराम जोशी थिराना जी — https://youtu.be/LpnBUHYqqYc
+- चिरजा 18: karni mata bhajan !! जय अंबे भगवती दुर्गे महारानी !! jai ambe bhagwati // गायक रेंवताराम जोशी थिराना — रेंवताराम जोशी थिराना जी — https://youtu.be/JumR9hwSV78
+- चिरजा 22: हिंगलाज माँ की चिरजा:- म्हारी माँ हिंगलाज , राजा महाराजा तीनों लोक री । केशवराज देपावत देशनोक — केशवराज देपावत जी — https://youtu.be/qylJcKGz_SM
+- चिरजा 22: हिंगलाज माता चिरजा, म्हारी मैया हिंगलजा 🙏🙇 स्वर - रतन दान बारहट , @karni_samrath_charan_official — रतनदान बारहठ (धारवी) जी — https://youtu.be/cu2unFXuhuY
+- चिरजा 22: हिंगलाज माँ की चिरजा :- म्हारी माँ हिगलाज , राजा महाराजा तीनों लोक री | आवड़ दान जुडिया | करणी माता — आवड़ दान जुडिया जी — https://youtu.be/zlDm4RDhiis
+- चिरजा 22: म्हारी माते हिग्लाजा राज महाराजा तीनो लोक रा करणी माता चिरजा शंकर दान साँन्दू बीकानेर गाडना जागरण — शंकर दान सांदू जी — https://youtu.be/zI0s9CshPkE
+- चिरजा 22: हिंगलाज माँ की चिरजा :- म्हारी माँ हिंगलाजा राजा महाराजा तीनों लोक रा । श्री करणी नवयुवक मण्डल सुवाप — श्री करणी नवयुवक मण्डल सुवाप जी — https://youtu.be/jhK51Pp4J-E
+- चिरजा 22: चिरजा - म्हारी मां हिंगलाजा, राजा महाराजा तीनों लोक रा // स्वर - Ganpat dan ji sangad — गणपतदान सांगड़ जी — https://youtu.be/Ko1HK47jP6g
+- चिरजा 22: हिंगलाज माता की स्तुति | चिरज़ा - म्हारी मां हिंगलाजा थें हो राजा महाराजा तीन लोक रा |मां का गुणगान| — karnimata family — https://youtu.be/qfxTMqFNZDk
+- चिरजा 22: म्हारी माँ हिंगलाजा राजा महाराजा तीनों लोक री | गायक करणी नवयुवक मंडल सुवाप | Hinglaj Mata Chirja — श्री करणी नवयुवक मण्डल सुवाप जी — https://youtu.be/YAlweVMtJck
+- चिरजा 22: म्हारी मात हिंगलाज राजा महाराजा तीनों लोक रा — FORT KERIYA KHURD — https://youtu.be/DPKscWnzrDo
+- चिरजा 22: Mhari Mat Hinglaja Raja Maharaja Tino Lok Ra | Raghuveer Singh Kelava — रघुवीर सिंह केलेवा जी — https://youtu.be/98882iS1LlQ
+- चिरजा 22: म्हारी मां हिंगलाजा ! राजा महाराजा तीन लोक में...!!🚩HINGLAJ MATA CHIRJA !! स्वर: सुरजीत कुमार !!🚩 — सुरजीत कुमार जी — https://youtu.be/1_yqceAsT5s
+- चिरजा 22: सगत लूंग मां चिरजा । मारी मां हिंगलाजा , आप ही हो राजा , महाराजा तीन लोक रा । — Sagat lung maa seva sansthan valdara — https://youtu.be/-AcMG-J41xg
+- चिरजा 25: Chirja :Ambe maa aati sun aawaaz: S.S. Ratnu — सुरेन्द्र सिंह रतनू जी — https://youtu.be/fgCeDxMb_uY
+- चिरजा 32: TERA AADHAR LE KARNI MAA || तेरा आधार ले करणी माँ || KARNI MATA NEW SONG 2022 || करणी माता के भजन — k4 krishna music — https://youtu.be/zFeyTlIvieg
+- चिरजा 32: Suvap Program l तेरा आधार ले करणी l Tera Aadhar Le Karni l Manish Sharma Khora l Karni music _Chirja — मनीष शर्मा जी — https://youtu.be/pjlhWpsMT9c
+- चिरजा 33: नवलाख मिली गिरजा संग मे ( सैणलाराय की चिरजा ) — Bhupendra Charan — https://youtu.be/zwgFptfbbTQ
+- चिरजा 33: chirja Nav lakh mili Girija sing me judiye चिरजा नवलाख मिली गिरजा संग में — CHIRJA  KARNI MAA KI SAGAR SINGH CHAARAN balau — https://youtu.be/InPjN2qN59A
+- चिरजा 33: नवलाख मिली गिरिजा संग मे l Nawlakh Mili Girija Sang Me l Suva Baisa Chirja l Kalyan Singh Palawat — कल्याण सिंह पलावत जी — https://youtu.be/5E5DvPpZmFA
+- चिरजा 33: नवलाख मिली गिरिजा संग मे | Nawlakh Mili Girija Sang Me| Suva Baisa #chirja #aavadmaa #mandir #suwap — लोक भजन कीर्तन — https://youtu.be/-VWNjReRJrM
+- चिरजा 37: म्हाने मढ़ री ओल्यू घणी आवे म्हारी माँ।।MHANE MADH RI OLU GHANI AAVE MHARI MAA||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/yUZztWeWPOo
+- चिरजा 37: म्हाने मढ़ री ओल्यू घणी आवे म्हारी माँ।।MHANE MADH RI OLU GHANI AAVE MHARI MAA||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/_AwzAgh4AFc
+- चिरजा 37: म्हाने मढ़ री ओल्यू घणी आवे म्हारी मॉ।।MHANE MADH RI OLU GHANI AAVE MHARI MAA||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/ExSkuDYDuG8
+- चिरजा 38: Karni Mata Chirja || Dhin Deshan Jangal Dharni || धिन देशाण जंगल धरणी || Ramavtar Marwadi — रामावतार मारवाड़ी जी — https://youtu.be/uBg_mL-TllE
+- चिरजा 38: मातृ वन्दना ll मां की सुवासणियों की मनलुभावनी प्रस्तुति l धिन धिन देशाण जगंल धरणी l Dhin Dhin Deshan — कल्याण सिंह पलावत जी — https://youtu.be/PcG7g_1xW64
+- चिरजा 39: ।।कृपा करज्यो जी महाराज देवी देशनोक वाली।।चिरजा ।।#Singer Surjeet Kumar — सुरजीत कुमार जी — https://youtu.be/hji38qXJfRQ
+- चिरजा 39: कृपा करज्यो जी महाराज देवी।।KRIPA KARIYO JI MAHARAJ DEVI DESHNOK WALI||CHIRJA|| — JAGDAMBA STUDIO — https://youtu.be/KsDzOPrdJ50
+- चिरजा 40: अंबे जी म्हें तो आपरे दर्शन हित || मां करणी New Chirja ||Singer by_Rampartap Singh Gadan ,9983022438 — रामप्रताप सिंह गाडन जी — https://youtu.be/m6hfk6DvoX0
+- चिरजा 40: अम्बे जी म्हे तो आपरा दर्शन रे हित//गायक:-राजेंद्र सिंह चारण पिपराली सीकर सहयोग.दिलीप सिंह कविया नोख — राजेंद्र सिंह चारण जी — https://youtu.be/Uu9V-6R3CsQ
+- चिरजा 40: अम्बे जी सागत्या में सगत बड़ा किनियाणी जी चिरजा| #स्वर विशाल सिंह जी कविया# #DURGESH CHARAN JHORDA# — विशाल सिंह कविया जी — https://youtu.be/SuRmCy4YAsk
+- चिरजा 40: अम्बे जी म्हे तो दर्शन रे हित । चिरजा विशाल कविया — विशाल कविया जी — https://youtu.be/73hqzmR4Ktk
+- चिरजा 40: लाइव ज्योत दर्शन (श्री मढ़ खुड़द धाम) — Shree Indresh Anndata — https://youtu.be/v8FTzrjj13U
+- चिरजा 44: Mhari Araj Suno Giriray | आवड़ माता जी की चिरजा — रतनदान बारहठ (धारवी) जी — https://youtu.be/pDshAOifuoo
+- चिरजा 44: Karni Mata New Chirja | म्हारी अरज सुनो गिरिराय मात | स्वर- गोविंद दान जी देशनोक |#chirja #karnimata — गोविंददान देपावत जी — https://youtu.be/y9_ST9yUmbc
+- चिरजा 44: आवड़ माता चिरजा | अरज सुणो गिरीराय मात मेरी | araj suno giriray | शंकरदान जी बिठू — शंकरदान बीठू जी — https://youtu.be/UGkpLufPQBU
+- चिरजा 47: अति आनंद तात रे आँगन।।ATI AANAND TAAT RE AANGAN||CHIRJA|| — नारायणदान रतनू जी — https://youtu.be/fU08d6UOZrU
+- चिरजा 47: अतिआनन्द तात रेे आंगण मात रमे नित मेहाई — रतनदान बारहठ (धारवी) जी — https://youtu.be/xwsxBhYi8CY
+- चिरजा 47: चिरजा - अति आनंद तात रे आंगण , स्वर - शंकरदानजी बिठू व रोहित रतनू — रोहित रतनू जी — https://youtu.be/l7sWiJ1SHbg
+- चिरजा 47: Karni Mata Ji Chirja - Ati Aanand Taat Re Aangan — गिरवर रतनू जी — https://youtu.be/tj13YJOYOwk
+- चिरजा 49: नवरात्रि स्पेशल माताजी चिरजा भजन - थारो अद्भुत रूप अनूप THARO ADBHUT RUP ANOKHO_CHIRJA_GOVIND DAN JI — गोविंददान देपावत जी — https://youtu.be/xcig5jRstqo
+- चिरजा 49: थारो अद्भुत रूप अनूप मां म्हारे - स्वर गोविंद दान जी — गोविंददान देपावत जी — https://youtu.be/ikE8unPpBD8
+- चिरजा 49: Karni mata chirja थारो अद्भुत रूप अनूप मां म्हारे - स्वर गोविंद दान जी देपावत — गोविंददान देपावत जी — https://youtu.be/7zweV2BH35Q
+- चिरजा 49: Chirja karni mata ki:Tharo adbhut roop:SS Ratnu — सुरेन्द्र सिंह रतनू जी — https://youtu.be/lwSNokQ9gb8
+- चिरजा 49: || New Chirja|| थारो अद्भुत रूप अनूप || चिरजा || karni mata || सोहन दान जी|| || Kanchan varsha || — कंचनवर्षा बीठू जी — https://youtu.be/NquwALs14_w
+- चिरजा 49: चिरजा-- थारो अद्भुत रूप अनूप अम्बेजी (श्री कालेडुंगर राय की जय) — Shri kaledungar rai ki jai — https://youtu.be/IjA-naY-R5s
+- चिरजा 51: करणी माता न्यू भजन | Mam kaj aaj mha bheed aati bhai| Govind dan ji deshnok |#chirja #karnimata — गोविंददान देपावत जी — https://youtu.be/mvw19edJC-Q
+- चिरजा 53: माता मढ़ देशाणे सू आवो ।। करणी माता भजन ।।mata mad deshane su aavo ।। karni ji parivar ।। — Karni Ji Parivar — https://youtu.be/YiOTLqUJkC0
+- चिरजा 53: माता मढ़ देशाणे सु आवो ।। करणी माता भजन ।।MATA MAD DESHANE SU AAVO ।। JAY INDRESH ।। KARNI MATA ।। — Jay Indresh — https://youtu.be/3FM1B-0-6J8
+- चिरजा 53: अम्बे माँ देशाणे से आवो || श्री करणी सुखधाम || — करां हथाई — https://youtu.be/ktWdI2RgUfo
+- चिरजा 65: karni mata chirja || जन्मोत्सव स्पेशल || नवरात्रि सुपरहिट चिरजा || चिरजा संग्रह || Sharkardanji — नारायणदान रतनू जी — https://youtu.be/bSJb7NtImEM
+- चिरजा 65: मन में हरदम मात के गुण में गाऊ करणी जी की चिरजा मधुर आवाज संकर दान जी व पर्वत दान की जुगलबंदी में — शंकर दान जी व पर्वत दान जी — https://youtu.be/n4IbtrCwIWE
