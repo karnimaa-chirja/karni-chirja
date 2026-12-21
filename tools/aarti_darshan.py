@@ -1,4 +1,4 @@
-"""v39.2: "देशनोक से लाइव आरती दर्शन" — रोज़ की लाइव आरती/सत्संग वाले वीडियो चिरजाओं से अलग (विक्रम जी, 21-12-2026).
+"""v39.2/v39.4: "लाइव आरती दर्शन" (देशनोक सबसे ऊपर, फिर दूसरे धाम) — रोज़ की लाइव आरती/सत्संग वाले वीडियो चिरजाओं से अलग (विक्रम जी, 21-12-2026).
 उपयोग (गली की CSV आने पर, chirja_milan से पहले):
   python3 tools/aarti_darshan.py आई.csv बाकी.csv
 - लाइव आरती/दर्शन/सत्संग वाली पंक्तियाँ → data/aarti-darshan.json (दोहराव नहीं, तारीख़ के क्रम से)
@@ -13,10 +13,21 @@ CHIRJA = re.compile(r"चिरजा|chirja|चिरंजा|भजन|bhajan
 def vid(u):
     m = re.search(r"(?:v=|youtu\.be/|live/|shorts/)([\w-]{11})", u or ""); return m.group(1) if m else None
 DESH = re.compile(r"deshno|देशनो|देशाण|karni\s*kripa\s*studio", re.I)
+TEMPLE = re.compile(r"live|लाइव|दर्शन|darsh?an|मंदिर|मन्दिर|mandir|धाम|dham|शोभा|यात्रा|पूजन|दरबार", re.I)
+MANASI = re.compile(r"मानासी|manasi", re.I)
+def dham(r):
+    t = (r.get("वीडियो_शीर्षक") or "") + " " + (r.get("नोट") or "") + " " + (r.get("चैनल") or "")
+    if DESH.search(t): return "देशनोक"
+    if MANASI.search(t): return "मानासी धाम"
+    d = re.split(r"[,;(]", r.get("देवी") or "")[0].strip()
+    return d or "दूसरे धाम"
 def is_live(r):
+    """मंदिर की लाइव आरती/दर्शन/शोभा-यात्रा — गाई हुई आरती-रचना (गायक के नाम वाली) नहीं; शीर्षक में चिरजा/भजन हो तो चिरजा ही.
+    देशनोक (करणी कृपा स्टूडियो) वाली में गायक हो तब भी मंदिर की आरती मानी (गली 1 का नियम)."""
     t = (r.get("वीडियो_शीर्षक") or "") + " " + (r.get("नोट") or "")
-    # सिर्फ़ देशनोक मंदिर की आरती/दर्शन/पूजन — "लाइव रिकॉर्डिंग" वाली चिरजा यहाँ नहीं
-    return bool(LIVE.search(t)) and bool(DESH.search(t + " " + (r.get("चैनल") or ""))) and not CHIRJA.search(r.get("वीडियो_शीर्षक") or "")  # शीर्षक में चिरजा/भजन हो तो चिरजा ही
+    if CHIRJA.search(r.get("वीडियो_शीर्षक") or "") or not LIVE.search(t + " शोभा" * bool(re.search(r"शोभा|यात्रा", t))): return False
+    if DESH.search(t + " " + (r.get("चैनल") or "")): return True
+    return bool(TEMPLE.search(t)) and not (r.get("कलाकार") or "").strip()
 if __name__ == "__main__":
     src, rest = sys.argv[1], sys.argv[2]
     old = json.load(open(F, encoding="utf-8")) if F.exists() else []
@@ -26,7 +37,7 @@ if __name__ == "__main__":
         v = vid(r.get("youtube_link"))
         if v and is_live(r):
             if v not in have:
-                old.append({"v": v, "t": re.sub(r"\s+", " ", r.get("वीडियो_शीर्षक", "")).strip(), "ch": (r.get("चैनल") or "").strip(),
+                old.append({"v": v, "dham": dham(r), "t": re.sub(r"\s+", " ", r.get("वीडियो_शीर्षक", "")).strip(), "ch": (r.get("चैनल") or "").strip(),
                             "d": (r.get("अपलोड_तारीख") or "").strip(), "views": int(re.sub(r"\D", "", r.get("views") or "") or 0), "len": (r.get("अवधि") or "").strip()})
                 have.add(v); add += 1
         else:

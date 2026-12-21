@@ -501,7 +501,7 @@ for (nm, sl), l in MATA.items():
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>देशनोक से लाइव आरती दर्शन</b><small>' + str(len(AD)) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if sl == "karni" and AD else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small>देशनोक व दूसरे धाम · ' + str(len(AD)) + ' वीडियो</small></span><i class="cv">›</i></a>') if AD and (sl == "karni" or any(nm[:3] in x.get("dham", "") for x in AD)) else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -515,10 +515,17 @@ page("/mata/", f"माँ का गुणगान — {len(MORDER)} देव
 KURLS.append("/mata/")
 # v39.2: देशनोक से लाइव आरती दर्शन — चिरजाओं से अलग (data/aarti-darshan.json, tools/aarti_darshan.py)
 if AD:
-    _adc = [f'<div class="kc">{ytcard(x["v"], "", x.get("ch", ""), " · ".join(y for y in (x.get("d", ""), (vfmt(x["views"]) + " बार देखा गया") if x.get("views") else "") if y), x["t"], "", x["t"][:70])}</div>' for x in AD]
-    page("/aarti-darshan/", f"देशनोक से लाइव आरती दर्शन | {NAME}", "श्री करणी माँ, देशनोक मंदिर की लाइव आरती और दर्शन के वीडियो — नए पहले।",
-         f'<header class="top"><a class="back" href="/mata/karni/" aria-label="करणी माँ">‹</a><div class="tt">{JAI}<h1>🪔 देशनोक से लाइव आरती दर्शन</h1><div class="hsub">{len(AD)} वीडियो · नए पहले</div></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya><p class="intro">मंदिर की रोज़ की आरती, श्रृंगार और सत्संग के लाइव वीडियो। चिरजाएँ अलग हैं — <a href="/mata/karni/">श्री करणी माँ की चिरजाएँ ›</a></p>{gal(_adc, "aarti-darshan", 24)}{FOOT}</div>')
+    _dh = collections.OrderedDict()
+    for x in sorted(AD, key=lambda x: (x.get("dham", "देशनोक") != "देशनोक", x.get("dham") != "मानासी धाम")):
+        _dh.setdefault(x.get("dham", "देशनोक"), []).append(x)
+    _ads, _toc = [], []
+    for i_, (dn_, L_) in enumerate(_dh.items()):
+        cards_ = [f'<div class="kc">{ytcard(x["v"], "", x.get("ch", ""), " · ".join(y for y in (x.get("d", ""), (vfmt(x["views"]) + " बार देखा गया") if x.get("views") else "") if y), x["t"], "", x["t"][:70])}</div>' for x in L_]
+        _toc.append(f'<a class="chip" href="#dh{i_}">{e(dn_)} <small>{len(L_)}</small></a>')
+        _ads.append(f'<h2 class="sec" id="dh{i_}">🪔 {e(dn_)} <small class="cnt">{len(L_)}</small></h2>{gal(cards_, f"aarti-{i_}", 12 if i_ else 24)}')
+    page("/aarti-darshan/", f"लाइव आरती दर्शन — देशनोक व दूसरे धाम | {NAME}", "श्री करणी माँ देशनोक, मानासी धाम, गीगाई माता और दूसरे धामों की लाइव आरती व दर्शन — नए पहले।",
+         f'<header class="top"><a class="back" href="/mata/karni/" aria-label="करणी माँ">‹</a><div class="tt">{JAI}<h1>🪔 लाइव आरती दर्शन</h1><div class="hsub">देशनोक व दूसरे धाम · {len(AD)} वीडियो</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya><p class="intro">मंदिरों की रोज़ की आरती, जोत, श्रृंगार और मेले-परिक्रमा के लाइव वीडियो — हर धाम में नए पहले। चिरजाएँ अलग हैं।</p><div class="chips wrapc">{"".join(_toc)}</div>{"".join(_ads)}{FOOT}</div>')
     KURLS.append("/aarti-darshan/")
 _yn, _yb = NAK.page_body(MORDER, MDN) if NAK.ok else (0, "")
 if _yn:
