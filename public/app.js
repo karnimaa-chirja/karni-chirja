@@ -768,7 +768,31 @@
       if (n >= 1 && n <= max) location.href = "/c/" + n + "/"; else toast("1 से " + max + " तक नंबर डालें");
     };
   }
+  /* v42: मुख्य पेज की चलती फ़ोटो + नंबर-डिब्बे का उदाहरण */
+  function homeShow() {
+    var sh = document.getElementById("show"); if (!sh || sh._d) return; sh._d = 1;
+    var w = sh.querySelector(".shw"), S = [].slice.call(w.children), dt = [].slice.call(sh.querySelectorAll(".dots i")), cur = 0, hold = 0;
+    var still = false; try { still = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    function load(i) { var im = S[(i + S.length) % S.length].querySelector("img"), u = im.getAttribute("data-src"); if (u) { im.src = u; im.removeAttribute("data-src"); } }
+    function mark() { var i = Math.round(w.scrollLeft / (w.clientWidth || 1)); if (i === cur || !S[i]) return; load(i); load(i + 1); S[cur].classList.remove("on"); dt[cur].classList.remove("on"); cur = i; S[cur].classList.add("on"); dt[cur].classList.add("on"); }
+    var raf = 0; w.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; mark(); }); }, { passive: true });
+    ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (t) { w.addEventListener(t, function () { hold = Date.now() + 9000; load(cur + 1); load(cur - 1); }, { passive: true }); });
+    if (still || S.length < 2) { load(1); return; }
+    setTimeout(function () { load(1); }, 1500);
+    var iv = setInterval(function () {
+      if (!live() || !document.body.contains(sh)) { clearInterval(iv); return; }
+      if (document.hidden || Date.now() < hold || window.scrollY > 260 || document.documentElement.classList.contains("bw")) return;
+      var n = (cur + 1) % S.length; load(n);
+      w.scrollTo({ left: n * w.clientWidth, behavior: n ? "smooth" : "auto" });
+    }, 4500);
+    var ni = document.getElementById("ni"), ex = ["1–65", "1–65", "जैसे 2", "जैसे 23", "जैसे 23", "जैसे 23"], k = 0;
+    var iv2 = setInterval(function () {
+      if (!live() || !document.body.contains(ni)) { clearInterval(iv2); return; }
+      if (document.hidden) return; k = (k + 1) % ex.length; ni.placeholder = document.activeElement === ni ? "1–65" : ex[k];
+    }, 1000);
+  }
   function markTab() {
+    setTimeout(homeShow, 0);
     navTrack();
     setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0); setTimeout(accBoot, 0); setTimeout(malik, 0);
     var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c|mata)\//.test(p) ? "/chirja/" : /^\/(khata|pasand)\//.test(p) ? "/khata/" : /^\/(sahitya|kosh)\//.test(p) ? "/sahitya/" : /^\/kalakar\//.test(p) ? "/kalakar/" : "";

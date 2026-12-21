@@ -476,11 +476,34 @@ DOORS = "".join(f'<a class="door" href="{u}">{ic}<b>{t}</b><small>{x}</small></a
     ("/chirja/", ti("diya"), "चिरजाएँ", f"{len(D)} पाठ"), ("/mata/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V2.500h4M12 7c-.8 2.800-4 4-4 7h8c0-3-3.200-4.200-4-7zM5 14h14M6.500 14v7M17.500 14v7M4 21h16M10 21v-2.500a2 2 0 0 1 4 0V21"/></svg>', "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ"),
     ("/kalakar/", ti("mic"), "कलाकार", f"{len(ALLB):,} वीडियो"), ("/sahitya/", ti("book"), "साहित्य", f"{len(_books)} ग्रंथ"),
     ("/kosh/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l3.800-1 3.700 15-3.800 1z"/></svg>', "ज्ञान-कोश", "कवि · छंद"), ("/pasand/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg>', "मेरी पसंद", "प्लेलिस्ट")))
+# v42: चलती फ़ोटो-पट्टी — [चित्र, नाम, छोटी पंक्ति, पता]; नई फ़ोटो devi/ या slide/ में डालते ही अपने-आप
+def _sl():
+    L = [("hero", "जागरण में सब साथ गाएँ", f"{len(D)} चिरजाएँ, एक जगह", "/chirja/")]
+    L += [("devi/" + sl, MDN(nm), (f"{_npath[nm]} चिरजाएँ · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो", f"/mata/{sl}/") for nm, sl in MORDER]
+    L += [("seg-chirja", "अपने कलाकारों की आवाज़ में", f"{len(KORDER)} कलाकार और चैनल", "/kalakar/"), ("seg-sahitya", "हरिरस और देवियांण", "मूल पाठ, अर्थ सहित", "/sahitya/"), ("sant/isardas-ji", "महात्मा ईसरदास जी", "ग्रंथ, आरती और वाणी", "/sahitya/isardas-ji/")]
+    L += [("slide/" + x, "", "", "/chirja/") for x in sorted({r_[6:].rsplit(".", 1)[0] for r_ in IMG if r_.startswith("slide/")})]
+    out = []
+    for stem, t, x, u in L:
+        src = img(stem)
+        if not src: continue
+        im = Image.open(OUT / src.lstrip("/")).convert("RGB"); im.thumbnail((760, 760))  # फ़ोन जितनी — कम डेटा
+        f_ = OUT / "img/s" / (stem.replace("/", "-") + ".webp"); f_.parent.mkdir(exist_ok=True); im.save(f_, "WEBP", quality=72, method=4)
+        out.append((f"/img/s/{f_.name}", t, x, u, im.width < im.height * 1.2))
+    return out
+from PIL import Image
+SLIDES = _sl()
+_si_ = lambda i, u: f'src="{u}" fetchpriority="high"' if i == 0 else f'data-src="{u}"'
+SHOW = ('<div class="show" id="show" role="region" aria-label="चित्र"><div class="shw">' + "".join(
+    f'<a class="sld{" on" if i == 0 else ""}{" tall" if tall else ""}" href="{u}"><img {_si_(i, src)} alt="{e(t)}" decoding="async">' + (f'<span class="cap"><b>{e(t)}</b><small>{e(x)} ›</small></span>' if t else "") + '</a>' for i, (src, t, x, u, tall) in enumerate(SLIDES))
+    + '</div><i class="ptl" aria-hidden="true">' + "<i></i>" * 6 + '</i><div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(SLIDES))) + '</div></div>') if SLIDES else ""
+_stp = lambda d, t: f'<li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true">{d}</svg><span>{t}</span></li>'
+STEPS = ('<ol class="steps">' + _stp('<path d="M4 10v4h3l7 4.500v-13L7 10zM17.500 9a4 4 0 0 1 0 6M20 6.500a8 8 0 0 1 0 11"/>', "एक जन नंबर बोले") + _stp('<rect x="7" y="2.500" width="10" height="19" rx="2.200"/><path d="M10 8h4M10 11h4M10 14h2.500"/>', "सब फ़ोन में लिखें")
+         + _stp('<circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.200"/><circle cx="19" cy="10" r="2.200"/><path d="M6.500 20c.3-4 2.500-6 5.500-6s5.200 2 5.500 6M1.800 18c.2-2.600 1.500-4 3.700-4M22.200 18c-.2-2.600-1.500-4-3.700-4"/>', "सब साथ गाएँ") + '</ol>')
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
-    '<section class="hero">' + (f'<img src="{hero_img}" alt="" fetchpriority="high">' if hero_img else "") +
-    f'<div class="hx"><label class="hl" for="ni"><b>नंबर बोलिए, सब साथ गाइए</b><small>चिरजा का नंबर लिखें, सीधे बोल खुलेंगे</small></label>'
+    '<section class="hero">' + SHOW +
+    f'<div class="hx"><label class="hl" for="ni"><b>नंबर बोलिए, सब साथ गाइए</b><small>जागरण में सबके फ़ोन पर एक ही चिरजा के बोल, कोई पीछे न छूटे</small></label>{STEPS}'
     f'<form class="numbar" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form></div></section>'
     '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">🔍</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button>'
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'

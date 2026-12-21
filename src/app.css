@@ -793,3 +793,41 @@ html.bw .hub button{border:2px solid #000;box-shadow:none}
 .nav{margin-bottom:10px}
 .btn.go.sm{text-align:center;height:auto;font-size:15px}
 .door b{font-size:16px;letter-spacing:-.1px}.door small{white-space:nowrap}
+/* ===== v42: चलती फ़ोटो-पट्टी और "नंबर क्यों" ===== */
+.show{position:relative;overflow:hidden;border-bottom:2px solid var(--gold);background:#4a1410}
+.shw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.shw::-webkit-scrollbar{display:none}
+.sld{position:relative;flex:0 0 100%;aspect-ratio:2/1;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;text-decoration:none;background:linear-gradient(135deg,#7B1E1E,#3d0f0c)}
+.hero .sld img{position:static;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 42%;border:0;transform:scale(1);transform-origin:60% 45%}
+.sld img:not([src]){visibility:hidden}
+.sld.on img{animation:kb 6s ease-out both}
+.hero .sld.tall img{object-fit:contain;animation:none;padding:8px 0 8px 46%;object-position:center}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 20px;color:#fff;background:linear-gradient(180deg,rgba(35,8,3,0),rgba(35,8,3,.78))}
+.sld.tall .cap{right:46%;top:0;display:flex;flex-direction:column;justify-content:center;padding:10px 4px 14px 16px;background:none}
+.cap b{display:block;font:700 19px/1.3 Mukta,"Noto Sans Devanagari",sans-serif}
+.cap small{display:block;font-size:13px;line-height:1.35;color:#FFE2B8}
+.sld.on .cap b,.sld.on .cap small{animation:capin .6s .15s ease-out both}
+.sld.on .cap small{animation-delay:.3s}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);transition:width .3s,background .3s}
+.dots i.on{width:18px;background:#F6CE78}
+.ptl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ptl i{position:absolute;top:-14px;width:10px;height:8px;border-radius:80% 10% 70% 20%;background:#f0719a;opacity:0;animation:ptl 9s linear infinite}
+.ptl i:nth-child(1){left:8%}.ptl i:nth-child(2){left:26%;animation-delay:1.7s;background:#f7a24b}.ptl i:nth-child(3){left:44%;animation-delay:4.1s}
+.ptl i:nth-child(4){left:61%;animation-delay:2.9s;background:#f7a24b}.ptl i:nth-child(5){left:78%;animation-delay:5.6s}.ptl i:nth-child(6){left:91%;animation-delay:7.2s;background:#e94f7c}
+@keyframes ptl{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.9}80%{opacity:.8}100%{transform:translate(34px,230px) rotate(320deg);opacity:0}}
+.hl{margin-bottom:6px}.hl small{max-width:300px;margin:0 auto}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 10px;padding:0}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;color:var(--mute);font-size:13px;font-weight:600;line-height:1.3;animation:stc 6s infinite}
+.steps li .ti{width:38px;height:38px;padding:7px;border-radius:50%;background:var(--tek);color:var(--mar);animation:stp 6s infinite}
+.steps li:nth-child(2),.steps li:nth-child(2) .ti{animation-delay:2s}.steps li:nth-child(3),.steps li:nth-child(3) .ti{animation-delay:4s}
+.steps li+li::before{content:"›";position:absolute;left:-14px;top:3px;font-size:22px;color:var(--gold)}
+@keyframes stp{0%,30%{background:#8B1E1E;color:#fff;transform:scale(1.1)}38%,100%{background:var(--tek);color:var(--mar);transform:none}}
+@keyframes stc{0%,30%{color:var(--mar)}38%,100%{color:var(--mute)}}
+.hero .numbar input::placeholder{font-size:20px}
+html.bw .show{display:none}html.bw .steps li,html.bw .steps li .ti{animation:none;color:#000;background:#fff}html.bw .steps li .ti{border:2px solid #000}
+@media (min-width:640px){.sld{aspect-ratio:3/1}}
+@media (prefers-reduced-motion:reduce){.ptl{display:none}.sld.on img,.sld.on .cap b,.sld.on .cap small,.steps li,.steps li .ti{animation:none}}
+@media print{.show,.steps{display:none}}
