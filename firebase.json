@@ -85,6 +85,96 @@
         "regex": "^/sahitya/isardas-ji/hariras-kh/(.*)$",
         "destination": "/sahitya/isardas-ji/hariras/:1",
         "type": 301
+      },
+      {
+        "source": "/kalakar/aawaddanjudiya{,/**}",
+        "destination": "/kalakar/aavaddanjudiya/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/vishalsinghjikaviya{,/**}",
+        "destination": "/kalakar/vishalsinghkaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/shankardanjibithu{,/**}",
+        "destination": "/kalakar/shankardanbithu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k35590{,/**}",
+        "destination": "/kalakar/ganpatdansangad/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/udaydan{,/**}",
+        "destination": "/kalakar/udaydan2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/champamethi{,/**}",
+        "destination": "/kalakar/champamethi2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/amritrajasthani2{,/**}",
+        "destination": "/kalakar/amritrajasthani/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/manishsharmakhora2{,/**}",
+        "destination": "/kalakar/manishsharmakhora/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k75870{,/**}",
+        "destination": "/kalakar/avaddan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k13467{,/**}",
+        "destination": "/kalakar/deepdan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/nishabhura2{,/**}",
+        "destination": "/kalakar/nishabhura/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/madhubalarao2{,/**}",
+        "destination": "/kalakar/madhubalarao/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bhagwatsuthar2{,/**}",
+        "destination": "/kalakar/bhagwatsuthar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/tejbhartigoswami{,/**}",
+        "destination": "/kalakar/k51171/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k13309{,/**}",
+        "destination": "/kalakar/k18030/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k29364{,/**}",
+        "destination": "/kalakar/k99074/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k61915{,/**}",
+        "destination": "/kalakar/shankardan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ratandan2{,/**}",
+        "destination": "/kalakar/ratandan/",
+        "type": 301
       }
     ]
   }
