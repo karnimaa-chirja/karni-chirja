@@ -445,8 +445,8 @@ HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
     '<section class="hero">' + (f'<img src="{hero_img}" alt="" fetchpriority="high">' if hero_img else "") +
-    f'<div class="hx"><b>नंबर बोलिए, सब साथ गाइए</b>'
-    f'<form class="numbar" id="nf" action="/chirja/"><label for="ni">चिरजा नंबर</label><input id="ni" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form></div></section>'
+    f'<div class="hx"><label class="hl" for="ni"><b>नंबर बोलिए, सब साथ गाइए</b><small>चिरजा का नंबर लिखें, सीधे बोल खुलेंगे</small></label>'
+    f'<form class="numbar" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form></div></section>'
     '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">🔍</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button>'
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'
     '<div class="card aaj" id="cont"></div><div class="card aaj" id="aaj"></div>'

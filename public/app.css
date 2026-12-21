@@ -762,3 +762,17 @@ html.bw .top .hz button{color:#000}
 /* छोटे प्लेयर का ✕ 360 px पर कटे नहीं; खोज में ♡ नाम को न ढके */
 .mini.sm .mb{width:34px;height:38px;border-radius:12px}.mini.sm .mg{width:20px}
 button.bjl{padding-right:44px}
+/* v40.1: मुख्य चित्र साफ़ — मंदिर पूरा दिखे, नंबर-डिब्बा उसके नीचे अलग */
+.hero{display:block;min-height:0;background:var(--card)}
+.hero img{position:static;display:block;height:auto;aspect-ratio:2.35/1;object-position:center 45%;border-bottom:2px solid var(--gold)}
+.hx{padding:10px 12px 12px;background:none}
+.hl{display:block;text-align:center;margin-bottom:8px}
+.hl b{display:block;color:var(--mar);font:700 20px/1.35 Mukta,"Noto Sans Devanagari",sans-serif}
+.hl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.hero .numbar{padding:0;background:none;gap:8px}
+.hero .numbar input{height:50px;border-radius:14px}
+.hero .numbar button{height:50px;border-radius:14px;padding:0 26px;font-size:17px}
+html.bw .hl b,html.bw .hl small{color:#000}
+html.bw .hero .numbar{border:0}
+@media (min-width:640px){.hero img{aspect-ratio:3.2/1}}
+html.bw .ring .rt{background:none;border:0}
