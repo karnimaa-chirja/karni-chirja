@@ -614,3 +614,151 @@ button.bj{position:relative}
 .sklink{color:inherit;text-decoration:none;cursor:default}
 .mbar{display:flex;gap:6px;align-items:flex-end;height:110px;margin:6px 0 14px;padding:8px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.mbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.mbar i{display:block;width:70%;background:linear-gradient(var(--gold,#d4a017),var(--mar));border-radius:6px 6px 2px 2px}.mbar b{font-size:13px;color:var(--mar)}.mbar small{font-size:11px;color:var(--mute)}
 #ownrep{margin-top:18px;border-top:2px dashed var(--mute);padding-top:6px}
+
+/* ===== v40: नया रूप — मैरून पट्टी, छह द्वार, पाठ पहले, एक माँ = एक केंद्र ===== */
+:root{--hd:56px;--on:#8B1E1E}
+html.dark{--on:#7a2a1c}html.bw{--on:#000}
+.ti{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.top{height:calc(var(--hd) + env(safe-area-inset-top));padding-bottom:0;padding-right:10px}
+.top .jai{font-size:10.5px;overflow:visible}
+.top.hs2 .jai{display:none}
+.top h1{font-size:20px}
+.hz{gap:6px}
+.hz button,.usb{width:40px;height:40px;border-radius:12px;margin:0;font-size:16px}
+html:not(.bw) .top{background:#7B1E1E;border-bottom:2px solid #C99A2E;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.dark:not(.bw) .top{background:#2b100b;border-bottom-color:#7d5f1f}
+html:not(.bw) .top h1{color:#FFF8E7}
+html:not(.bw) .top .jai{color:#F6CE78}
+html:not(.bw) .top .hsub{color:#FFE2B8}
+html:not(.bw) .top a.back,html:not(.bw) .top .hz button{background:rgba(255,255,255,.14);color:#FFF8E7;box-shadow:none}
+html:not(.bw) .top .logo{background:#FFF3DD;color:#7B1E1E;box-shadow:none}
+.top a.back{width:40px;height:40px}
+.sbar{top:calc(var(--hd) + env(safe-area-inset-top))}
+.rtoc{top:var(--hd)}
+/* Aa पट्टी */
+.aap{position:fixed;right:8px;top:calc(var(--hd) + 8px + env(safe-area-inset-top));z-index:30;width:min(320px,calc(100vw - 16px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(40,15,5,.28);padding:12px;display:grid;gap:10px}
+.aar{display:flex;align-items:center;gap:8px}
+.aar span{flex:1;font-weight:700}
+.aar b{min-width:28px;text-align:center}
+.aar button{height:46px;min-width:58px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;font-size:16px;color:var(--ink);cursor:pointer}
+.aam button{flex:1;font-size:14px;padding:0 4px;white-space:nowrap}
+.aar button.on{background:var(--on);color:#fff}
+/* नीचे की पट्टी */
+.tabbar{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabbar a,.tabbar .tsh{filter:none;opacity:1;color:var(--mute);height:56px;position:relative}
+.tabbar a span,.tabbar .tsh span{font-size:11.5px;line-height:1.35;margin-top:2px;font-weight:600}
+.tabbar a.on{color:var(--mar)}
+.tabbar a.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--saf)}
+/* मुख्य पेज */
+.hero{position:relative;border-radius:20px;overflow:hidden;background:#7B1E1E;min-height:188px;display:flex;align-items:flex-end;box-shadow:var(--sh)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hx{position:relative;width:100%;padding:58px 10px 10px;background:linear-gradient(180deg,rgba(30,6,2,0),rgba(30,6,2,.82) 62%)}
+.hx>b{display:block;color:#fff;font:700 21px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;margin:0 4px 8px}
+.hero .numbar{margin:0;padding:6px 6px 6px 12px;box-shadow:none}
+.numbar button{background:var(--on)}
+.usbig{height:50px;margin:10px 0;border-width:1.5px;border-radius:16px;padding:0 14px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.door{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px;padding:8px 4px;border-radius:16px;background:var(--card);box-shadow:var(--sh);text-decoration:none;text-align:center;color:var(--mar)}
+.door .ti{width:29px;height:29px;stroke-width:1.5}
+.door b{font:700 16.5px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--ink);margin-top:4px}
+.door small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.duo:empty{display:none}
+.duo>:only-child{grid-column:1/-1}
+.dcard{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--card);box-shadow:var(--sh);text-decoration:none}
+.dcard b{font-size:16px;color:var(--mar)}.dcard small{font-size:13px;color:var(--mute);line-height:1.35}
+.duo .inst,.duo .accbar{margin:0;min-height:76px;padding:9px 10px;border-radius:16px;gap:8px;position:relative;width:auto;max-width:none}
+.duo .inst .ii,.duo .accbar .ai,.duo .accbar i{display:none}
+.duo .inst .it small{display:none}
+.duo .inst{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px}
+.duo .inst .it{padding-right:26px}
+.duo .inst .it b{font-size:14.5px}
+.duo .inst .go1{width:100%;height:36px}
+.duo .inst .ix{position:absolute;right:6px;top:6px}
+.duo .accbar b{font-size:15px}.duo .accbar small{font-size:12.5px;line-height:1.35}
+.inst{margin:12px 0 0;max-width:none}
+.ring{margin:0 -12px 6px;padding:3px 12px;background:none}
+.ring .rn{height:38px}
+/* पुरानी .rt (वापस जाएँ) और .rk (खंड) के नियम पट्टी पर न लगें */
+.ring .rt{background:none;box-shadow:none;border-radius:0;padding:0;max-width:none;animation:none}
+.sech{margin:20px 2px 8px}.sech h2,.sec{font-size:20px}
+.sech a{font-size:15px;padding:6px 0 6px 12px;color:var(--mar)}
+.hbk{padding-bottom:12px}
+.hb{flex:none;width:92px;text-decoration:none;scroll-snap-align:start}
+.hb .cov{width:92px;height:126px;padding:8px;font-size:15px}
+.hb .cov small{display:none}
+.hb>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.35;margin-top:7px}
+/* गिनती: लाल की जगह शांत */
+.list .vc{background:var(--tek);color:var(--mar);font-size:13px;padding:4px 9px}
+button.yt .pl{background:rgba(60,12,8,.78)}
+/* चिरजा पेज */
+.ahead{margin:2px 2px 6px}
+.ahead .abar{justify-content:flex-end;gap:10px;margin-top:0}
+.ahead .ib,.shr .ib{width:40px;height:40px}.ahead .abar{align-items:center;gap:5px}.ahead .abar .dtags{margin:0 auto 0 0}
+.binfo{position:relative}.binfo .shr{position:absolute;right:12px;bottom:10px;margin:0}.bmeta{min-height:36px;padding-right:96px}.bmeta[open]{padding-bottom:4px}.bmeta summary{padding:7px 0}
+.cov.cf{overflow:hidden}.cov.sm.cf{font-size:11.5px;line-height:1.25;padding:4px}.cov.sm.cf small{display:none}
+.dtags a{font-size:13px;padding:3px 11px;border-radius:13px}
+.lsn{display:flex;gap:8px;margin:0 0 10px}
+.lsn button.lp{flex:1;min-width:0;flex-direction:row;align-items:center;gap:9px;height:46px;padding:0 12px 0 6px;border-radius:14px;background:var(--on);color:#fff}
+.lsn .lp i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.lsn .lp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:15px}
+.lall{flex:none;display:flex;align-items:center;padding:0 14px;border-radius:14px;background:var(--card);box-shadow:var(--sh);color:var(--mar);text-decoration:none;font-weight:700;font-size:15px}
+.bhj{margin-top:16px;scroll-margin-top:70px}
+.mmore{font-weight:700;color:var(--mar)}
+.terbar{display:none;position:fixed;left:0;right:0;top:var(--hd)}
+.terbar.on{display:flex}
+/* माँ का पेज */
+.hub{position:sticky;top:var(--hd);z-index:8;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:8px 12px;background:var(--bg)}
+.hub::-webkit-scrollbar{display:none}
+.hub a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 11px;border-radius:13px;background:var(--card);box-shadow:var(--sh);text-decoration:none;font-weight:700;font-size:14.5px;color:var(--mar);white-space:nowrap}
+.hub small{color:var(--mute);font-weight:500;font-size:12.5px}
+#padhen,#kalakar,#sunen,#sahitya,#kg0{scroll-margin-top:118px}
+.pban img,.pban.sq img{aspect-ratio:2/1}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.mgrid .mt{width:auto}
+.mts .mt b{font-size:15px}.mts .mt small{opacity:1;color:var(--mute);font-size:12.5px}
+/* खुलने वाली सूचियाँ */
+.kbx{padding:0;overflow:hidden}.kbx ul.list{margin:0}
+.kdx>summary,.kdg>summary{list-style:none;cursor:pointer;font-weight:700;color:var(--mar);padding:14px;text-align:center}
+.kdx>summary{border-top:1px solid var(--line);background:var(--tek)}
+.kdg>summary{text-align:left;font-size:18px}
+.kdx>summary::-webkit-details-marker,.kdg>summary::-webkit-details-marker{display:none}
+.kdx>summary::after,.kdg>summary::after{content:" ▾";color:var(--mute)}
+.kdx[open]>summary::after,.kdg[open]>summary::after{content:" ▴"}
+.kbx li{content-visibility:auto;contain-intrinsic-size:auto 62px}
+.kbx li[hidden]{display:none}
+ul.list li a .kav.sm{margin-right:0;width:44px;height:44px}
+.kfs{position:sticky;top:var(--hd);z-index:8;background:var(--bg);margin:0 -12px;padding:8px 12px 4px}
+.kf{height:48px;margin:0}
+/* कलाकार */
+.khero{margin:4px 0 8px}
+.khero .kav.lg{width:88px;height:88px}
+.khero .kplay{height:42px;padding:0 14px;font-size:14px;border-radius:12px;background:var(--on);color:#fff}
+.mch.wrapc{flex-wrap:nowrap;overflow-x:auto}
+.mch .chip,a.chip{height:38px;border-radius:19px}
+/* साहित्य: दो अमर ग्रंथ साथ-साथ */
+.feat{grid-template-columns:1fr 1fr;gap:10px}
+.fcard{padding:10px;border-width:1.5px;border-radius:18px;display:flex;flex-direction:column}
+.fcard>a{flex-direction:column;align-items:center;text-align:center;gap:8px;flex:1}
+.fcard .cov{width:84px;height:116px;font-size:16px}
+.fcard .shr{position:static;justify-content:center;margin-top:8px}
+.fcard .fx b{font-size:20px}
+.kt{min-height:0;display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:8px;padding:11px 10px}
+.kt .ki{grid-row:1/3;font-size:24px}.kt b{margin:0;font-size:16px;line-height:1.3}.kt small{line-height:1.3;font-size:12.5px}
+.ktiles{gap:8px}
+.rc{content-visibility:auto;contain-intrinsic-size:auto 170px}
+.rcn i{font-size:13px;padding:4px 0}.rcn b{font-size:12px}
+.shc{width:36px;height:36px}
+.foot .fj{color:var(--mar);font-weight:600}
+.foot a{display:inline-block;padding:6px 2px}
+/* काला-सफ़ेद */
+html.bw .door,html.bw .dcard,html.bw .hub a,html.bw .lall,html.bw .aap,html.bw .aar button,html.bw .mt,html.bw .kbx,html.bw .hero,html.bw .fcard,html.bw .kt,html.bw .duo>*,html.bw .mmore,html.bw .khero{border:2px solid #000;box-shadow:none}
+html.bw .hero{background:#fff;min-height:0}html.bw .hero img{display:none}html.bw .hx{background:none;padding-top:10px}html.bw .hx>b{color:#000}
+html.bw .list .vc{background:#fff;border:2px solid #000}html.bw .fcard,html.bw .accbar{background:#fff}
+html.bw .aar button.on{color:#fff}html.bw .kdx>summary{border-top:2px solid #000}
+html.bw .top .hz button{color:#000}
+@media (min-width:640px){.hero{min-height:260px}.doors{grid-template-columns:repeat(6,1fr)}.mgrid{grid-template-columns:repeat(3,1fr)}}
+@media print{.lsn,.hub,.hbk,.kfs{display:none!important}}
+/* छोटे प्लेयर का ✕ 360 px पर कटे नहीं; खोज में ♡ नाम को न ढके */
+.mini.sm .mb{width:34px;height:38px;border-radius:12px}.mini.sm .mg{width:20px}
+button.bjl{padding-right:44px}

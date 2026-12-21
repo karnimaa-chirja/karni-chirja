@@ -341,6 +341,11 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         for b in s.books:
             d = b.d
             # ग्रंथ पेज
+            def next_books(b0):
+                """v40: ग्रंथ पूरा होने पर रास्ता बंद न हो — दूसरे ग्रंथ"""
+                L = [x for x in sants for x in x.books if x is not b0]
+                L.sort(key=lambda x: (x.sant is not b0.sant, {"hariras": 0, "deviyaan": 1}.get(x.id, 9)))
+                return '<h2 class="sec">आगे पढ़ें</h2><div class="hs hbk">' + "".join(f'<a class="hb" href="{x.base}">{cover(x)}<b>{e(x.d["शीर्षक"])}</b></a>' for x in L) + '</div>'
             pg = Page()
             head = f'<h2>{pg.txt(d["शीर्षक"])}</h2>' + (f'<p class="sub">{pg.txt(d["उपशीर्षक"])}</p>' if d.get("उपशीर्षक") else "")
             info = []
@@ -384,7 +389,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
-                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + tabs)
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + tabs + next_books(b))
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},

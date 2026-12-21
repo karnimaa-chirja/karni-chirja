@@ -33,7 +33,7 @@
   }
   function paintVfav() {
     var l = vfavs(), set = {}; l.forEach(function (f) { set[f.v] = 1; });
-    [].forEach.call(document.querySelectorAll("button.bj"), function (b) {
+    [].forEach.call(document.querySelectorAll("button.bj:not(.kplay):not(.lp)"), function (b) {
       var h = b.querySelector(".vfh");
       if (!h) { h = document.createElement("span"); h.className = "vfh"; h.setAttribute("role", "button"); h.setAttribute("aria-label", "पसंद के वीडियो में जोड़ें"); b.appendChild(h); }
       var on = !!set[b.getAttribute("data-v")]; h.textContent = on ? "❤️" : "♡"; h.classList.toggle("on", on);
@@ -81,15 +81,29 @@
   docOn("click", function (e) { if (e.target.closest && e.target.closest(".md")) { e.preventDefault(); nextMode(); } });
   function hdr(a, t) {
     return '<header class="top"><a class="back" ' + a + '>‹</a><div class="tt">' + JAI + '<h1>' + esc(t) + '</h1></div>' +
-      '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>';
+      '<div class="hz"><button class="usb" type="button" aria-label="सब में खोजें">🔍</button><button class="aab" type="button" aria-label="अक्षर और रंग">Aa</button></div></header>';
   }
+  /* v40: "Aa" — अक्षर और रंग एक जगह */
+  docOn("click", function (e) {
+    if (!e.target.closest) return;
+    var p = document.getElementById("aap"), m = e.target.closest("[data-md]");
+    if (m) { store.set("dark", m.getAttribute("data-md")); applyPrefs(); return; }
+    if (e.target.closest(".aab")) {
+      if (p) { p.remove(); return; }
+      p = document.createElement("div"); p.id = "aap"; p.className = "aap noprint"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "अक्षर और रंग");
+      p.innerHTML = '<div class="aar"><span>अक्षर</span><button type="button" class="fsm" aria-label="अक्षर छोटे">A−</button><b id="aan"></b><button type="button" class="fsp" aria-label="अक्षर बड़े">A+</button></div><div class="aar aam"><button type="button" data-md="0">☀ दिन</button><button type="button" data-md="1">🌙 रात</button><button type="button" data-md="2">◐ काला-सफ़ेद</button></div>';
+      document.body.appendChild(p); applyPrefs(); return;
+    }
+    if (p && !p.contains(e.target)) p.remove();
+  });
   docOn("click", function (e) {
     var b = e.target.closest && e.target.closest(".fsm,.fsp"); if (!b) return;
     fs = b.classList.contains("fsp") ? Math.min(34, fs + 2) : Math.max(15, fs - 2); store.set("fs", fs); applyPrefs();
   });
   function applyPrefs() {
     document.documentElement.style.setProperty("--fs", fs + "px");
-    var md = store.get("dark", "0");
+    var md = store.get("dark", "0"), an = document.getElementById("aan"); if (an) an.textContent = fs;
+    [].forEach.call(document.querySelectorAll("[data-md]"), function (b) { b.classList.toggle("on", b.getAttribute("data-md") === md); });
     document.documentElement.classList.toggle("dark", md === "1");
     document.documentElement.classList.toggle("bw", md === "2");
     [].forEach.call(document.querySelectorAll("#dk,.hmd,.tabbar .md"), function (b) { var t = MODE_LAB[md] || MODE_LAB["0"]; if (b.id === "dk" || b.classList.contains("hmd")) { b.textContent = t[0]; b.title = t[1]; } else b.innerHTML = t[0] + "<span>" + t[1] + "</span>"; });
@@ -552,13 +566,14 @@
     var host = document.getElementById("khata") || (document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode);
     if (!host || !window.KC_FB) return;
     var bar = document.getElementById("accbar");
-    if (!bar) { bar = document.createElement("button"); bar.id = "accbar"; bar.type = "button"; bar.className = "accbar noprint"; host.insertBefore(bar, host.firstChild); bar.onclick = function () { openAcc(); }; }
+    if (!bar) { bar = document.createElement("button"); bar.id = "accbar"; bar.type = "button"; bar.className = "accbar noprint"; if (document.getElementById("duo")) document.getElementById("duo").appendChild(bar); else host.insertBefore(bar, host.firstChild); bar.onclick = function () { openAcc(); }; }
     var u = me();
     bar.innerHTML = u ? '<span class="ai">🙏</span><span><b>पधारो सा, ' + esc(u.name) + ' हुकुम</b><small>मेरा खाता · पसंद सुरक्षित ✓</small></span><i>›</i>' : '<span class="ai">👤</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i>';
   }
+  var TIU = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6"/></svg>';
   function paintTabAcc() {
     var t = document.getElementById("tabacc"); if (!t) return; var u = me();
-    t.innerHTML = u ? '🙏<span>' + esc((u.name || "खाता").split(" ")[0].slice(0, 7)) + '</span>' : '👤<span>खाता</span>';
+    t.innerHTML = u ? TIU + '<span>' + esc((u.name || "खाता").split(" ")[0].slice(0, 7)) + '</span>' : TIU + '<span>खाता</span>';
   }
   function khataPage() {
     var k = document.getElementById("khata"); if (!k) return;
@@ -695,10 +710,11 @@
   function showInstall() {
     [].forEach.call(document.querySelectorAll(".instbtn"), function (b) { b.hidden = standalone(); });
     if (standalone() || store.get("inst", "") === "done" || Date.now() < +store.get("instx", "0") || document.querySelector(".inst")) return;
-    var top = document.querySelector(".top"); if (!top) return;
+    var duo = document.getElementById("duo"), art = document.querySelector("#flow article"), foot = document.querySelector(".foot");
+    if (!duo && !art && (!foot || document.querySelector("[data-flow]"))) return; // छंद पढ़ते समय बीच में नहीं
     var b = document.createElement("div"); b.className = "inst noprint";
     b.innerHTML = '<span class="ii">माँ</span><span class="it"><b>इसे ऐप की तरह सेव करें</b><small>फ़ोन में रहेगा · बिना लिंक ढूँढे खुलेगा · बिना नेट भी</small></span><button class="go1" data-inst>सेव करें</button><button class="ix" aria-label="बंद करें">✕</button>';
-    top.parentNode.insertBefore(b, top.nextSibling);
+    if (duo) duo.appendChild(b); else if (art) art.appendChild(b); else foot.parentNode.insertBefore(b, foot); // v40: पढ़ने के बीच नहीं — पाठ के बाद
   }
   function doInstall() {
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(function (r) { if (r.outcome === "accepted") store.set("inst", "done"); deferredPrompt = null; }); return; }
@@ -736,7 +752,7 @@
   }
   function markTab() {
     setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0); setTimeout(accBoot, 0); setTimeout(malik, 0);
-    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(khata|pasand)\//.test(p) ? "/khata/" : /^\/(sahitya|kosh)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c|mata)\//.test(p) ? "/chirja/" : /^\/(khata|pasand)\//.test(p) ? "/khata/" : /^\/(sahitya|kosh)\//.test(p) ? "/sahitya/" : /^\/kalakar\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
 
@@ -757,7 +773,7 @@
       '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>' +
       '<div class="chips" id="chips">' + ['<button class="chip' + (st.tag ? "" : " on") + '" data-t="">सभी <small>' + D.length + '</small></button>'].concat(TAGS.map(function (t) { return '<button class="chip' + (st.tag === t ? " on" : "") + '" data-t="' + t + '">' + dn(t) + ' <small>' + cnt[t] + '</small></button>'; })).join("") + '</div></div>' +
       '<div class="wrap">' +
-      '<ul class="list card" id="res"></ul><div id="kdevi"></div>' +
+      '<div id="mtop"></div><ul class="list card" id="res"></ul><div id="kdevi"></div>' +
       '<div class="acts noprint"><a class="act" href="/karni-chirja.pdf?v=' + VER + '" download>📄 पूरी पुस्तक PDF</a><button class="act" id="off" type="button">📥 ऑफलाइन सेव</button></div>' +
       FOOT + '</div>';
     var q = document.getElementById("q");
@@ -896,17 +912,17 @@
   var MATAP = null;
   function mataLink(t) {
     MATAP = MATAP || fetch("/mata.json?v=" + VER).then(function (r) { return r.json(); }).catch(function () { return {}; });
-    return MATAP.then(function (M) { var m = M && M[t]; return m ? '<a class="card srow" href="/mata/' + m[0] + '/"><span class="n">🎵</span><span class="ax"><b>' + dn(t) + ' के सभी ' + m[1] + ' चिरजा सुनें</b><small>चिरजाएँ व स्तुतियाँ — सभी कलाकारों की आवाज़ में</small></span><i class="cv">›</i></a>' : ""; });
+    return MATAP.then(function (M) { var m = M && M[t]; return m ? '<a class="card srow" href="/mata/' + m[0] + '/"><span class="n">🎵</span><span class="ax"><b>' + dn(t) + ' का पूरा पेज</b><small>' + m[1] + ' वीडियो · कलाकार · साहित्य</small></span><i class="cv">›</i></a>' : ""; });
   }
   function kdevi() {
     var box = document.getElementById("kdevi"); if (!box) return;
-    var t = st.tag; box.innerHTML = "";
+    var t = st.tag, mt = document.getElementById("mtop"); box.innerHTML = ""; if (mt) mt.innerHTML = "";
     if (!t) return;
     Promise.all([rel(), mataLink(t)]).then(function (X) { var R = X[0], ml = X[1];
-      var g = R && R[t]; if (st.tag !== t) return; if (!g || !g.c) { box.innerHTML = ml; return; }
+      var g = R && R[t]; if (st.tag !== t) return; if (mt) mt.innerHTML = ml; if (!g || !g.c) return;
       var by = {}, order = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"];
       g.r.forEach(function (r) { (by[r[2]] = by[r[2]] || []).push(r); });
-      box.innerHTML = ml + '<h2 class="sec kdh">📚 ' + dn(t) + ' — ज्ञान-कोश से <small class="cnt">' + g.c + ' रचनाएँ</small></h2>' +
+      box.innerHTML = '<h2 class="sec kdh">📚 ' + dn(t) + ' — ज्ञान-कोश से <small class="cnt">' + g.c + ' रचनाएँ</small></h2>' +
         '<p class="knote">ये रचनाएँ charans.org की हैं, कवियों की अपनी। टैप करते ही पूरा पाठ वहाँ खुलेगा। ♡ दबाकर "मेरी पसंद" में रखें।</p>' +
         (g.v.length ? '<div class="box"><b>▶ वीडियो</b><div class="ytg">' + g.v.map(ytB).join("") + '</div></div>' : "") +
         order.filter(function (v) { return by[v]; }).map(function (v) { return '<div class="box kgrp"><b>' + (VIC[v] || "📄") + " " + v + ' <small class="cnt">' + by[v].length + '</small></b><ul class="list klist">' + by[v].map(kRow).join("") + '</ul></div>'; }).join("");
@@ -921,10 +937,10 @@
   }
   var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji" };
   function bhajanRow(c, n) {
-    var t0 = (c.tags || []).filter(function (t) { return MSL[t]; })[0], mm = t0 ? '<a class="mmore noprint" href="/mata/' + MSL[t0] + '/">🙏 ' + dn(t0) + ' के सभी चिरजा सुनें ›</a>' : "";
+    var t0 = (c.tags || []).filter(function (t) { return MSL[t]; })[0], mm = t0 ? '<a class="mmore noprint" href="/mata/' + MSL[t0] + '/">🙏 ' + dn(t0) + ' — सभी चिरजाएँ, कलाकार और वीडियो ›</a>' : "";
     if (!c.yv || !c.yv.length) return mm;
     var main = c.yv.filter(function (v) { return v[6] !== "अन्य"; }), oth = c.yv.filter(function (v) { return v[6] === "अन्य"; });
-    return '<div class="bhj noprint"><div class="bhh">🎵 सुनें — ' + c.yv.length + ' चिरजा <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
+    return '<div class="bhj noprint" id="bhj' + n + '"><div class="bhh">🎵 सुनें — ' + c.yv.length + ' वीडियो <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
       main.map(function (v) { return bjCard(v, n); }).join("") + '</div>' +
       (oth.length ? '<details class="bjo"><summary>🎤 अन्य कलाकार (' + oth.length + ')</summary><div class="bjr">' + oth.map(function (v) { return bjCard(v, n); }).join("") + '</div></details>' : "") + '</div>' + mm;
   }
@@ -1221,16 +1237,20 @@
     var ux = document.querySelector(".usx"); if (ux && ux.contains(b)) { ux.remove(); document.documentElement.classList.remove("usopen"); }
     openMini(b);
   }, true);
+  function lsnRow(c, n) { // v40: पाठ के ऊपर एक पंक्ति — सबसे ऊपर वाले कलाकार की आवाज़ + "सभी ↓"
+    var l = c.yv || []; if (!l.length) return "";
+    var v = l.filter(function (x) { return x[6] !== "अन्य"; })[0] || l[0];
+    return '<div class="lsn noprint"><button class="yt bj lp" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + '><i>▶</i><span>सुनें · ' + esc(v[2]) + '</span></button><a class="lall" href="#bhj' + n + '">सभी ' + l.length + ' ↓</a></div>';
+  }
   function chirjaArticle(n) {
     var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
     a.setAttribute("data-n", n);
-    a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
-      c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + dn(t) + '</a>'; }).join("") + '</div></div>' +
-      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">📤</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf?v=' + VER + '" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
-      bhajanRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
+    a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2></div>' +
+      '<span class="abar"><span class="dtags">' + c.tags.map(function (t) { return '<a href="/mata/' + (MSL[t] || "mataji") + '/">' + dn(t) + ' ›</a>'; }).join("") + '</span><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">📤</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf?v=' + VER + '" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
+      lsnRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
           s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
-      }).join("") + '</div></div>' + koshMore(c);
+      }).join("") + '</div></div>' + bhajanRow(c, n) + koshMore(c);
     fillRel(a); paintFav(a);
     return a;
   }
@@ -1256,7 +1276,17 @@
         if (hl) { var el = flow.querySelector('[data-l="' + hl + '"]'); if (el) { el.classList.add("hl"); setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 60); } }
       }
     });
+    var tRaf = 0;
+    function terShow() { // टेर ऊपर निकल जाए तभी पट्टी — एक ही टेर दो बार न दिखे, पर हमेशा सामने रहे
+      tRaf = 0; if (!tb || !document.body.contains(tb)) return;
+      var hh = hd.offsetHeight, a = null;
+      [].forEach.call(flow.children, function (x) { var r = x.getBoundingClientRect(); if (r.top <= hh + 60 && r.bottom > hh + 60) a = x; });
+      var tk = a && (a.querySelector(".st.tek") || a.querySelector(".st")), ly = a && a.querySelector(".lyr");
+      tb.classList.toggle("on", !!(tk && tk.getBoundingClientRect().bottom < hh + 4 && ly.getBoundingClientRect().bottom > hh + 90));
+    }
+    winOn("scroll", function () { if (!tRaf) tRaf = requestAnimationFrame(terShow); }, { passive: true });
     flow.onclick = function (e) {
+      var la = e.target.closest("a.lall"); if (la) { e.preventDefault(); var bt = document.getElementById(la.getAttribute("href").slice(1)); if (bt) window.scrollTo(0, bt.getBoundingClientRect().top + window.scrollY - 70); return; }
       var b = e.target.closest("[data-a]"); if (!b) return;
       var m = +b.closest("article").getAttribute("data-n"), c = D[m - 1];
       var act = b.getAttribute("data-a");
@@ -1497,7 +1527,17 @@
       }, 180);
     });
   }
-  markTab(); setTimeout(showInstall, 0);
+  function kalFind() { // v40: कलाकार-सूची में नाम से खोज
+    var q = document.getElementById("kfind"); if (!q) return;
+    var L = [].map.call(document.querySelectorAll(".kbx li"), function (li) { var n = li.querySelector(".t").textContent; return { li: li, t: n.toLowerCase(), s: skel(n) }; });
+    q.oninput = function () {
+      var v = q.value.trim().toLowerCase(), s = v && skel(v), c = 0;
+      L.forEach(function (x) { var ok = !v || x.t.indexOf(v) >= 0 || (s && x.s.indexOf(s) >= 0); x.li.hidden = !ok; if (ok) c++; });
+      [].forEach.call(document.querySelectorAll(".kbx details, details.kbx"), function (d) { d.open = !!v; d.hidden = !!v && !d.querySelector("li:not([hidden])"); });
+      var k = document.getElementById("kfc"); k.hidden = !v; k.textContent = c ? c + " मिले" : "कोई नहीं मिला — नाम का कम हिस्सा लिखकर देखें";
+    };
+  }
+  markTab(); setTimeout(showInstall, 0); kalFind();
   kosh(); paintFav();
   if (document.getElementById("pasand")) pasand();
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
