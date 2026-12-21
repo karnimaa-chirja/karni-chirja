@@ -334,6 +334,7 @@ for b_, r_ in ALLB:
     if m_: MATA.setdefault(m_, []).append((b_, r_))
 MORDER = sorted(MATA, key=lambda m: ([x[1] for x in PRIM] + ["mataji"]).index(m[1]) if m[1] in [x[1] for x in PRIM] + ["mataji"] else 99)
 import naksha as _nk; NAK = _nk.Naksha(ROOT, MATA_RX)  # v39: YouTube नक्शा
+AD = json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if (ROOT / "data" / "aarti-darshan.json").exists() else []
 def mcard(b_, r_, show_artist=True):
     lab = ("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (b_.get("रचना") or r_[4] or r_[2])[:60]
     links = []
@@ -500,7 +501,7 @@ for (nm, sl), l in MATA.items():
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>देशनोक से लाइव आरती दर्शन</b><small>' + str(len(AD)) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if sl == "karni" and AD else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -512,6 +513,13 @@ page("/mata/", f"माँ का गुणगान — {len(MORDER)} देव
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>माँ का गुणगान</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya>{pban("mata")}<div class="mgrid mts">{_mt}</div>' + ('<a class="card srow" href="/youtube/"><span class="n">📺</span><span class="ax"><b>YouTube पर चिरजा चैनल</b><small>माँ के हिसाब से सैकड़ों चैनल</small></span><i class="cv">›</i></a>' if NAK.ok else "") + f'{FOOT}</div>')
 KURLS.append("/mata/")
+# v39.2: देशनोक से लाइव आरती दर्शन — चिरजाओं से अलग (data/aarti-darshan.json, tools/aarti_darshan.py)
+if AD:
+    _adc = [f'<div class="kc">{ytcard(x["v"], "", x.get("ch", ""), " · ".join(y for y in (x.get("d", ""), (vfmt(x["views"]) + " बार देखा गया") if x.get("views") else "") if y), x["t"], "", x["t"][:70])}</div>' for x in AD]
+    page("/aarti-darshan/", f"देशनोक से लाइव आरती दर्शन | {NAME}", "श्री करणी माँ, देशनोक मंदिर की लाइव आरती और दर्शन के वीडियो — नए पहले।",
+         f'<header class="top"><a class="back" href="/mata/karni/" aria-label="करणी माँ">‹</a><div class="tt">{JAI}<h1>🪔 देशनोक से लाइव आरती दर्शन</h1><div class="hsub">{len(AD)} वीडियो · नए पहले</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya><p class="intro">मंदिर की रोज़ की आरती, श्रृंगार और सत्संग के लाइव वीडियो। चिरजाएँ अलग हैं — <a href="/mata/karni/">श्री करणी माँ की चिरजाएँ ›</a></p>{gal(_adc, "aarti-darshan", 24)}{FOOT}</div>')
+    KURLS.append("/aarti-darshan/")
 _yn, _yb = NAK.page_body(MORDER, MDN) if NAK.ok else (0, "")
 if _yn:
     page("/youtube/", f"YouTube पर चिरजा चैनल — {_yn} चैनल | {NAME}", "करणी, आवड़, इंद्र बाईसा, देवल, सोनल और दूसरी माताजी की चिरजा डालने वाले YouTube चैनल — माँ के हिसाब से।",
