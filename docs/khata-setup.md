@@ -1,5 +1,5 @@
 # 👤 खाते चालू करने के कदम (एक बार) — विक्रम जी के लिए
-फ़ोन के Chrome में, उसी Google खाते (vikramcharan3600@gmail.com) से:
+फ़ोन के Chrome में, उसी Google खाते (karnimaachirja@gmail.com) से:
 
 1. **लॉगिन के तरीके चालू:** https://console.firebase.google.com/project/karni-chirja/authentication/providers
    - "Get started" (पहली बार) → **Email/Password** → Enable → Save।
