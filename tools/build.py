@@ -442,16 +442,16 @@ for (nm, sl), l in MATA.items():
     top += '<h2 class="sec" id="kalakar">🎤 इस माँ के कलाकार</h2><div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{_ka[k]} वीडियो</small></a>' for k in _kk) + '</div><span id="sunen"></span>'
     sah_ = ('<h2 class="sec" id="sahitya">📚 साहित्य व ज्ञान-कोश</h2><div class="duo">'
             '<a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>📜 देवियांण</b><small>महात्मा ईसरदास जी</small></a>'
-            + (f'<a class="dcard" href="/chirja/?d={nm}#kdevi"><b>📚 और रचनाएँ</b><small>{MDN(nm)} — गीत, छंद, लेख</small></a><a class="dcard" href="/kosh/maa/"><b>🙏 माँ का गुणगान</b><small>ज्ञान-कोश</small></a><a class="dcard" href="/chirja/"><b>🪔 सभी {len(D)} चिरजाएँ</b><small>नंबर से खोलें</small></a>' if nm in TAGSET else '<a class="dcard" href="/kosh/"><b>📚 ज्ञान-कोश</b><small>कवि, ग्रंथ, गीत, छंद</small></a>') + '</div>')
+            + (f'<a class="dcard" href="/chirja/?d={nm}#kdevi"><b>📚 और रचनाएँ</b><small>{MDN(nm)} — गीत, छंद, लेख</small></a><a class="dcard" href="/kosh/maa/"><b>📚 ज्ञान-कोश</b><small>कवियों की स्तुतियाँ</small></a><a class="dcard" href="/chirja/"><b>🪔 सभी {len(D)} चिरजाएँ</b><small>नंबर से खोलें</small></a>' if nm in TAGSET else '<a class="dcard" href="/kosh/"><b>📚 ज्ञान-कोश</b><small>कवि, ग्रंथ, गीत, छंद</small></a>') + '</div>')
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{sah_}<h2 class="sec">और देवियाँ</h2>{mstrip(sl)}{FOOT}</div>')
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>')
     KURLS.append(f"/mata/{sl}/")
 _mimg = lambda nm, sl: img("devi/" + sl) or f"https://i.ytimg.com/vi/{max(MATA[(nm, sl)], key=lambda x: x[1][5])[1][0]}/mqdefault.jpg"
 _npath = collections.Counter(c["tags"][0] for c in D)
 _mt = "".join(f'<a class="mt" href="/mata/{sl}/"><img src="{_mimg(nm, sl)}" alt="" loading="lazy" decoding="async"><span><b>{MDN(nm)}</b><small>' + (f'{_npath[nm]} चिरजाएँ · ' if _npath.get(nm) else "") + f'{len(MATA[(nm, sl)])} वीडियो</small></span></a>' for nm, sl in MORDER)
-page("/mata/", f"माँ अनुसार चिरजा | {NAME}", "करणी, आवड़, हिंगलाज, देवल, राजल, इंद्र बाईसा, चंदू माँ — हर माँ की चिरजाएँ और स्तुतियाँ एक जगह।",
-     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🙏 माँ अनुसार चिरजा</h1></div>{HZ}</header>'
+page("/mata/", f"माँ का गुणगान — {len(MORDER)} देवी शक्तियाँ | {NAME}", "करणी, आवड़, हिंगलाज, देवल, राजल, इंद्र बाईसा, चंदू माँ — हर माँ की चिरजाएँ और स्तुतियाँ एक जगह।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>माँ का गुणगान</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya>{pban("mata")}<div class="mgrid mts">{_mt}</div>{FOOT}</div>')
 KURLS.append("/mata/")
 _sb = []
@@ -473,7 +473,7 @@ _books = [b_ for st_ in sahitya.load(ROOT) for b_ in st_.books]
 _books.sort(key=lambda b_: {"hariras": 0, "deviyaan": 1}.get(b_.id, 9))
 HBOOKS = '<div class="hs hbk">' + "".join(f'<a class="hb" href="{b_.base}">' + (f'<img class="cov" src="{img("granth/" + b_.id)}" alt="" loading="lazy">' if img("granth/" + b_.id) else f'<span class="cov cf"><span>{e(b_.d["शीर्षक"])}</span></span>') + f'<b>{e(b_.d["शीर्षक"])}</b></a>' for b_ in _books) + '</div>'
 DOORS = "".join(f'<a class="door" href="{u}">{ic}<b>{t}</b><small>{x}</small></a>' for u, ic, t, x in (
-    ("/chirja/", ti("diya"), "चिरजाएँ", f"{len(D)} पाठ"), ("/mata/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 5 6 11v10h12V11zM4 21h16M10 21v-5a2 2 0 0 1 4 0v5M12 2l3 1.200-3 1.300"/></svg>', "माँ अनुसार", f"{len(MORDER)} देवियाँ"),
+    ("/chirja/", ti("diya"), "चिरजाएँ", f"{len(D)} पाठ"), ("/mata/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V2.500h4M12 7c-.8 2.800-4 4-4 7h8c0-3-3.200-4.200-4-7zM5 14h14M6.500 14v7M17.500 14v7M4 21h16M10 21v-2.500a2 2 0 0 1 4 0V21"/></svg>', "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ"),
     ("/kalakar/", ti("mic"), "कलाकार", f"{len(ALLB):,} वीडियो"), ("/sahitya/", ti("book"), "साहित्य", f"{len(_books)} ग्रंथ"),
     ("/kosh/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l3.800-1 3.700 15-3.800 1z"/></svg>', "ज्ञान-कोश", "कवि · छंद"), ("/pasand/", '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg>', "मेरी पसंद", "प्लेलिस्ट")))
 HOME = (
@@ -488,7 +488,7 @@ HOME = (
     '<div class="duo" id="duo"></div>'
     '<div id="ringh"></div>' + ARING +
     '<div id="hfav"></div>' + hot_html() +
-    f'<div class="sech"><h2>माँ अनुसार</h2><a href="/mata/">सभी {len(MORDER)} ›</a></div>{MTILES}'
+    f'<div class="sech"><h2>माँ का गुणगान</h2><a href="/mata/">सभी {len(MORDER)} ›</a></div>{MTILES}'
     f'<div class="sech"><h2>प्रमुख कलाकार</h2><a href="/kalakar/">सभी {len(KORDER)} ›</a></div>{KSTRIP(KTOP[:16])}'
     f'<div class="sech"><h2>साहित्य</h2><a href="/sahitya/">सब ›</a></div>{HBOOKS}'
     f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
@@ -550,7 +550,7 @@ for _sid, _rx in {"isardas-ji": "ईसरदास|इसरदास|ईशर
 def _before_foot(f, x):
     h_ = f.read_text(encoding="utf-8"); i_ = h_.rfind('<div class="foot">')
     f.write_text(h_[:i_] + x + h_[i_:], encoding="utf-8")
-_mx = '<h2 class="sec">माँ अनुसार सुनें और पढ़ें</h2>' + mstrip()
+_mx = '<h2 class="sec">माँ का गुणगान — सुनें और पढ़ें</h2>' + mstrip()
 _cards = lambda *c: '<div class="duo">' + "".join(f'<a class="dcard" href="{u}"><b>{t}</b><small>{x}</small></a>' for u, t, x in c) + '</div>'
 _cz = ("/chirja/", f"🪔 {len(D)} चिरजाएँ", "पाठ और वीडियो साथ"); _sz = ("/sahitya/", "📜 हरिरस · देवियांण", "मूल पाठ और अर्थ"); _kz = ("/kalakar/", "🎤 कलाकार", f"{len(ALLB):,} वीडियो"); _oz = ("/kosh/", "📚 ज्ञान-कोश", "कवि, गीत, छंद")
 for _f in (OUT / "kosh").rglob("index.html"):
@@ -564,7 +564,7 @@ for _f in (OUT / "sahitya").rglob("index.html"):
     if _d <= 3:  # सूची, संत, ग्रंथ
         _before_foot(_f, (_mx if _dv or _d == 1 else "") + _cards(_cz, _kz if _d == 1 or _dv else _oz))
     else:  # छंद/खंड: छोटा
-        _before_foot(_f, _cards(("/mata/", "🙏 माँ अनुसार", "देवियों के पेज") if _dv else _cz, _oz))
+        _before_foot(_f, _cards(("/mata/", "🙏 माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ") if _dv else _cz, _oz))
 if _poster:
     (OUT / "poster.pdf").write_bytes(_poster)
 

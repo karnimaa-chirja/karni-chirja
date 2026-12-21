@@ -792,3 +792,4 @@ html.bw .ring .rt{background:none;border:0}
 html.bw .hub button{border:2px solid #000;box-shadow:none}
 .nav{margin-bottom:10px}
 .btn.go.sm{text-align:center;height:auto;font-size:15px}
+.door b{font-size:16px;letter-spacing:-.1px}.door small{white-space:nowrap}
