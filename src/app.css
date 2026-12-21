@@ -1,12 +1,12 @@
 /* करणी माँ की चिरजाएँ — डिज़ाइन v4 (साफ़, घना, iPhone जैसा) */
 @font-face{font-family:Mukta;src:url(/fonts/mb.woff2) format("woff2");font-weight:700;font-display:optional}
 :root{
-  --bg:#F6F1E9;--card:#fff;--ink:#1d1510;--mute:#857463;--line:rgba(70,40,15,.12);--tek:#FCEBD6;
-  --mar:#8B1E1E;--saf:#E2711D;--gold:#C99A2E;--glass:rgba(246,241,233,.82);
-  --fs:21px;--t:calc(var(--fs) - 4px);--r:18px;
+  --bg:#F6F1E9;--card:#fff;--ink:#1d1510;--mute:#6B5A49;--line:rgba(70,40,15,.12);--tek:#FCEBD6;
+  --mar:#8B1E1E;--saf:#BE5410;--gold:#C99A2E;--glass:rgba(246,241,233,.82);
+  --fs:21px;--t:clamp(15px,calc(var(--fs) - 4px),21px);--tr:calc(var(--fs) - 4px);--r:18px;
   --sh:0 1px 2px rgba(60,30,10,.05),0 6px 20px rgba(90,40,10,.07)
 }
-html.dark{--bg:#14100c;--card:#1f1913;--ink:#f3e9d9;--mute:#a8957f;--line:rgba(255,230,200,.12);--tek:#2c1d10;--mar:#f2a35f;--glass:rgba(20,16,12,.8);--sh:none}
+html.dark{--bg:#14100c;--card:#1f1913;--ink:#f3e9d9;--mute:#b7a58f;--saf:#f0934a;--line:rgba(255,230,200,.12);--tek:#2c1d10;--mar:#f2a35f;--glass:rgba(20,16,12,.8);--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif;font-size:var(--t);line-height:1.55;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
@@ -175,7 +175,7 @@ html.dark .ln.hl{background:#4a3410}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px;margin:6px 0 4px -20px}
 .grid a{height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--tek);color:var(--mar);text-decoration:none;font-weight:700;font-size:14px}
 .grid a.on{background:var(--mar);color:#fff}
-.sbody .tx,.vy .tx{font-size:var(--t)}
+.sbody .tx,.vy .tx{font-size:var(--tr)}
 .tx{white-space:pre-wrap;tab-size:2;margin:0 0 9px;line-height:1.7}
 .s-title{font-size:calc(var(--fs) + 4px);font-weight:700;color:var(--mar);text-align:center}
 .s-cn{font-weight:700;text-align:center;color:var(--mar)}
@@ -379,8 +379,9 @@ details.kdet[open]>summary{margin-bottom:6px}
 /* 🔍 सर्व-खोज */
 .usb{width:40px;height:40px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--sh);font-size:17px;cursor:pointer;margin-right:6px}
 .usbig{display:flex;align-items:center;gap:10px;width:100%;height:52px;border-radius:26px;border:2px solid var(--gold);background:var(--card);box-shadow:var(--sh);padding:0 18px;margin:10px 0 6px;font:inherit;font-size:17px;color:var(--mute);cursor:pointer;text-align:left}
-.usbig .ui{font-size:20px}.usbig .tw{border-right:2px solid var(--mar);padding-right:2px;white-space:nowrap;overflow:hidden;animation:blink 1s step-end infinite}
-@keyframes blink{50%{border-color:transparent}}
+.usbig .ui{font-size:20px}.usbig .tw{white-space:nowrap;overflow:hidden}
+.usbig .tw::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--mar);animation:blink 1s step-end infinite}.usbig .tw.fin::after{display:none}
+@keyframes blink{50%{opacity:0}}
 .ring{overflow-x:auto;scrollbar-width:none;margin:4px -14px 8px;padding:4px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ring::-webkit-scrollbar{display:none}
 .ring .rt{display:flex;gap:8px;width:max-content}
@@ -678,7 +679,7 @@ html:not(.bw) .top .logo{background:#FFF3DD;color:#7B1E1E;box-shadow:none}
 .duo .accbar b{font-size:15px}.duo .accbar small{font-size:12.5px;line-height:1.35}
 .inst{margin:12px 0 0;max-width:none}
 .ring{margin:0 -12px 6px;padding:3px 12px;background:none}
-.ring .rn{height:38px}
+.ring .rn{height:40px;display:inline-flex;align-items:center;text-decoration:none;border-radius:20px}
 /* पुरानी .rt (वापस जाएँ) और .rk (खंड) के नियम पट्टी पर न लगें */
 .ring .rt{background:none;box-shadow:none;border-radius:0;padding:0;max-width:none;animation:none}
 .sech{margin:20px 2px 8px}.sech h2,.sec{font-size:20px}
@@ -725,7 +726,7 @@ button.yt .pl{background:rgba(60,12,8,.78)}
 .kdx>summary::-webkit-details-marker,.kdg>summary::-webkit-details-marker{display:none}
 .kdx>summary::after,.kdg>summary::after{content:" ▾";color:var(--mute)}
 .kdx[open]>summary::after,.kdg[open]>summary::after{content:" ▴"}
-.kbx li{content-visibility:auto;contain-intrinsic-size:auto 62px}
+.kdg li,.kdx li{content-visibility:auto;contain-intrinsic-size:auto 62px}
 .kbx li[hidden]{display:none}
 ul.list li a .kav.sm{margin-right:0;width:44px;height:44px}
 .kfs{position:sticky;top:var(--hd);z-index:8;background:var(--bg);margin:0 -12px;padding:8px 12px 4px}
@@ -784,8 +785,8 @@ html.bw .ring .rt{background:none;border:0}
 .judk,.mstr{padding:2px 2px 10px;margin:0}
 .judk .chip,.mstr .chip{height:40px;border-radius:20px;color:var(--mar)}
 .dcard{min-height:64px;justify-content:center}
-.mini .mrow{display:none}
-.mini.sm .mrow{display:flex;align-items:center;min-height:38px;padding:4px 12px;color:#ffd27a;font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)}
+.mini .mrow{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;color:#ffd27a;font-weight:700;font-size:14px;overflow:hidden}.mini .mrow a,.mini .mrow .mra{color:inherit;text-decoration:none;white-space:nowrap;line-height:40px}.mini .mrow a{flex:none}.mini .mrow .mra{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#fde7c4;font-weight:600}.mini .mrow.no .mra{color:#ffd27a;font-weight:700}
+.mini.sm .mrow:not(.no) .mra{display:none}
 .hub button{flex:1 0 auto;height:42px;padding:0 11px;border:0;border-radius:13px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:14.5px;color:var(--mar);white-space:nowrap;cursor:pointer}
 .hub.usj{top:68px;margin:0 0 8px;padding:6px 0;z-index:1}
 .ugh{scroll-margin-top:128px}
@@ -831,3 +832,188 @@ html.bw .show{display:none}html.bw .steps li,html.bw .steps li .ti{animation:non
 @media (min-width:640px){.sld{aspect-ratio:3/1}}
 @media (prefers-reduced-motion:reduce){.ptl{display:none}.sld.on img,.sld.on .cap b,.sld.on .cap small,.steps li,.steps li .ti{animation:none}}
 @media print{.show,.steps{display:none}}
+
+/* ===== v43: कड़ी जाँच के बाद के सुधार ===== */
+/* --- एक जैसे चिह्न --- */
+.ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em}
+.ti use,.ic use{pointer-events:none}
+.shb .shx,.sheet .sx{width:40px;height:40px;border:0;border-radius:50%;background:var(--tek);color:var(--mar);font-size:15px;line-height:1;padding:0;cursor:pointer}
+.mb .ic{width:20px;height:20px}.mg .ic{width:22px;height:22px;vertical-align:middle}.amini .apb{display:inline-flex;align-items:center;justify-content:center}.apb .ic{width:26px;height:26px}.sha .o:not(.wa)>.ic{width:24px;height:24px;color:var(--mar)}.shp .ic{width:18px;height:18px;vertical-align:middle}.aam button{display:inline-flex;align-items:center;justify-content:center;gap:5px}.ext .ic{width:15px;height:15px}.acbtns .ic,.kb .ic{margin-right:4px}.tags .ic{width:.9em;height:.9em}
+.ib .ic{width:21px;height:21px;vertical-align:middle}
+.ib{display:inline-flex;align-items:center;justify-content:center;color:var(--mar)}
+.ib.wa{color:#fff}.ib.wa .ic{width:23px;height:23px;stroke:none}
+.usb .ic{width:21px;height:21px;stroke-width:2.1;vertical-align:middle}
+.usb,.aab{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.usbig .ui{display:flex;color:var(--mar)}.usbig .ic{width:23px;height:23px;stroke-width:2}
+.srch .si{display:flex;color:var(--mute)}.srch .si .ic{width:19px;height:19px;stroke-width:2.1}
+.sec .ic,.ugh .ic,.bhh .ic{color:var(--mar);width:1.15em;height:1.15em;margin-right:2px}
+.n .ic{width:18px;height:18px}
+.vc .ic{width:.95em;height:.95em;vertical-align:-.12em}
+button.yt .pl .ic{width:22px;height:22px;vertical-align:middle}
+button.yt .pl{padding-left:0}
+.ki .ic{width:27px;height:27px;color:var(--mar);stroke-width:1.6}.kt:nth-child(1) .ki .ic{color:#fff}
+.kt .ki{display:flex}
+.lsn .lp i .ic,.pp .as .ic{width:17px;height:17px}
+.accbar .ai .ic,.kwhy .ic{color:var(--mar)}
+.act .ic{margin-right:6px}
+.sha .o.wa .ic{width:27px;height:27px;stroke:none}
+.kmeta .ic,.kread .ic,.chip .ic{width:1.1em;height:1.1em}
+.pempty>div:not(.kgrid) .ic{width:44px;height:44px;color:var(--mar);stroke-width:1.4}.kwhy .kb .ic{color:inherit}
+/* ♡ */
+.on>.ic use[href="#i-heart"]{fill:#c0262d}
+.fvb.on,.fv.on,.vfh.on,.mb.on#minif{color:#c0262d}
+.fvb.on .ic,.fv.on .ic,.vfh.on .ic,#minif.on .ic{fill:#c0262d;stroke:#c0262d}
+.vfh{display:flex;align-items:center;justify-content:center;width:38px;height:38px;line-height:1;top:4px;right:4px}
+.vfh .ic{width:20px;height:20px}
+#minif.on{background:#fff}
+ul.list li.kr>a{padding-right:50px}button.fv{right:4px;top:8px;transform:none;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}.kr .kyts{padding:0 12px 10px 53px}.klist .ext{align-self:flex-start;margin-top:4px}.klist .cv{display:none}
+button.fv .ic{width:21px;height:21px}
+.bjl .vfh{width:38px;height:38px}
+/* --- रंग: हर मोड में पढ़ने लायक --- */
+.jai{letter-spacing:0}
+.top .jai{font-size:min(11.5px,calc((100vw - 156px)/18.4))}
+html:not(.bw) .numbar button,.btn{color:#fff}
+.chip.on,.ptabs button.on,.ctl button.pri,.tabs>input:checked+label,details.arth[open]>summary,.pvb button[data-pv=play],.grid a.on{background:var(--on);color:#fff}
+.chip.on small,.ptabs button.on small{color:#fff;opacity:1}.kt:nth-child(1) small{color:#fff!important;opacity:1}
+button.more{color:var(--mar)}
+.btn{background:var(--on)}
+.kst .ka small,.mts .mt small,.khero small{opacity:1;color:var(--mute)}
+.kst .ka small{font-size:12.5px}
+.foot,.fend{color:var(--mute)}.foot .fwa{color:#0B6E39}html.dark .foot .fwa{color:#6fd39a}
+.inst .it small,.aplay small,.santhero small{color:#fff;opacity:1}.inst .it small{font-size:12px}
+.santhero small{font-size:14px}
+.kt:nth-child(8){background:var(--card)}
+.tabbar a span,.tabbar .tsh span{font-size:12px;letter-spacing:-.1px}
+.pp .pl small{font-size:12px;opacity:.85}
+.cov.cf small{font-size:10.5px}.cov.cf.lng{font-size:11.5px;line-height:1.3;padding:4px}.cov.cf.lng small{display:none}.cov.sm.cf.lng{font-size:10.5px}.hb .cov.lng{font-size:13px}.fcard .cov.lng{font-size:13px}
+.kmeta{opacity:1;color:var(--mute);font-size:13.5px}.kmeta a{display:block;padding:7px 0;text-decoration:none;font-weight:600;color:var(--mar)}
+.kread{padding:7px 0}
+input::placeholder{color:var(--mute);opacity:1}
+.hero .numbar input::placeholder{color:#7d6c5b}
+html.dark .hero .numbar input::placeholder{color:#a08e79}
+/* --- फ़ोकस (कीबोर्ड/TV रिमोट) --- */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+.usx input:focus-visible,.srch input:focus-visible,.numbar input:focus-visible,.kf:focus-visible{outline:none;border-color:var(--saf);box-shadow:0 0 0 3px rgba(233,162,59,.35)}
+/* --- बड़े अक्षर / छोटी स्क्रीन पर लेआउट न टूटे --- */
+.ctitle{font-size:clamp(18px,calc(var(--fs) - 1px),27px)}
+.ahead .dtags a,.act{white-space:nowrap}.ahead .dtags a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:17px}
+.khero b{font-size:19px;line-height:1.3}.khero small{font-size:14px}
+.khero .kplay{height:auto;min-height:42px;padding:7px 14px;line-height:1.3;text-align:left}
+.khero>span:last-child{min-width:0}
+.fcard .fx i{font-size:15px}
+.rkh{flex-wrap:wrap;gap:2px 10px;font-size:clamp(19px,var(--fs),27px)}.rkh small{font-size:13.5px}
+.ctl{align-items:center}.ctl>*{flex:none;white-space:nowrap}
+.ctl button,.ctl .fvb,.ctl .pdfb,.ctl .bjs,.ctl .bjall{height:40px;border-radius:20px;font-size:14.5px;gap:5px;display:inline-flex;align-items:center}
+.sant small,.book small{overflow-wrap:anywhere}
+.mts .mt span{padding:8px 10px 10px;line-height:1.35}
+.wrap{overflow-wrap:break-word}
+/* --- माँ की तस्वीर न हो तो मंदिर-खाना --- */
+.mts .mph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;padding:0;background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#8B1E1E,#4a1210);color:#F6CE78}
+.mts .mph .ic{width:44px;height:44px;stroke-width:1.3;margin:0}
+.mph-rajal,.mph-sonal{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#2f6b4f,#143527)!important}
+.mph-deval,.mph-mogal{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#4a55a0,#23275c)!important}
+.mph-bayan,.mph-khodiyar{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#8a3d79,#451a42)!important}
+.mph-indra-baisa,.mph-saini{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#a5621c,#5b3010)!important}
+.mts .mt img{height:auto}
+/* --- वीडियो हट गया हो तो छिपे --- */
+.kc.gone,button.yt.gone,li.gone{display:none}li.pv.gone{display:flex;opacity:.5}
+/* --- चिरजा पेज: जुड़ी चीज़ें एक खाने में --- */
+details.xtra{margin-top:14px;scroll-margin-top:70px}
+details.xtra>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:15px;color:var(--mar)}
+details.xtra>summary::-webkit-details-marker{display:none}
+details.xtra>summary::after{content:"▾";color:var(--mute)}
+details.xtra[open]>summary::after{content:"▴"}
+.xb>.bhj{margin-top:12px}
+.jud{margin:14px 0 10px}
+.xb .kdet{margin-top:10px}.xb .kdet>summary{min-height:40px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xb .inst{margin-top:12px}
+summary.lk,.lk{border:0;background:none;color:var(--mar);font:inherit;font-weight:700;text-decoration:underline;padding:8px 0;cursor:pointer}
+/* --- "आप यहाँ हैं" पट्टी: रुकते ही सिमटे, बोल न ढके --- */
+.pos{align-items:flex-end;right:10px;left:10px}
+.pp{height:44px;padding:0 4px 0 14px;border-radius:22px;transition:padding .25s,gap .25s}
+.pp .pl,.pp .bar{transition:opacity .2s,max-width .25s;max-width:170px;overflow:hidden}
+.pp .as{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.pos.idle .pp{padding:0 4px;gap:0;background:rgba(30,18,10,.72)}
+.pos.idle .pp .pl,.pos.idle .pp .bar{max-width:0;opacity:0}
+.rt{padding:11px 16px}
+.ring .rt{padding:0}
+/* --- चित्र-पट्टी --- */
+.show.off .ptl i,.show.off .sld.on img{animation-play-state:paused}
+.shp{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(30,8,4,.45);color:#fff;font-size:11px;line-height:1;padding:0;cursor:pointer}
+.shp::after{content:"";position:absolute;inset:-6px}
+.steps li,.steps li .ti{animation:none}
+.steps li .ti{transition:background .3s,color .3s,transform .3s}
+.steps li.on{color:var(--mar)}.steps li.on .ti{background:#8B1E1E;color:#fff;transform:scale(1.1)}
+.usbig,.steps,.show{contain:content}
+.duo .inst,.duo .accbar{min-height:84px}
+.noinst .inst{display:none}
+.duo .inst .ix{width:30px;height:30px}
+.aaj{min-height:58px}.aaj:empty{min-height:0}
+/* --- खोज --- */
+.ush{padding:calc(10px + env(safe-area-inset-top)) 0 8px}
+.usx{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.usx .chips.wrapc{margin-bottom:6px}.usx .chip{height:42px;border-radius:21px;color:var(--mar)}
+.usn{border:2px solid var(--gold)}.usn .n{width:44px;height:44px;font-size:19px}.usn b{font-size:18px}
+.usk{margin:-2px 0 10px}.usk>summary{border-radius:14px;border:0;padding:11px}
+.usx .srow{margin-bottom:8px}
+.hub.usj{top:calc(66px + env(safe-area-inset-top))}
+.pempty b{display:block;font-size:18px;color:var(--mar);margin-bottom:4px}.pempty .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* --- बिना नेट --- */
+.offb{text-align:center;padding:18px 14px}.offb .ti{width:44px;height:44px;margin:0 auto 6px;color:var(--mar)}.offb b{display:block;font-size:19px;color:var(--mar)}.offb p{margin:4px 0 12px}.offb .numbar{box-shadow:none;padding:0;margin:0}
+.offb .numbar input{height:50px}.offb .numbar button{height:50px;background:var(--on)}
+/* --- पाठ-मोड --- */
+.pm .pt{flex-wrap:nowrap;gap:5px}.pm .pt b{font-size:14px;min-width:0}.pm .pt button{height:44px;min-width:44px;padding:0 9px;white-space:nowrap}
+.pmg{display:flex;gap:8px;padding:0 12px 8px;position:relative;z-index:2}.pmg input{flex:1;min-width:0;height:50px;border-radius:12px;border:2px solid #C99A2E;background:rgba(255,255,255,.95);color:#2a0c06;font-size:24px;font-weight:700;text-align:center}.pmg button{height:50px;padding:0 22px;border:0;border-radius:12px;background:#C99A2E;color:#2a0c06;font-size:18px;font-weight:700}
+/* --- लंबी सूचियाँ: जो दिखे वही बने --- */
+.klist.lng>li,.kfl.lng>li{content-visibility:auto;contain-intrinsic-size:auto 64px}
+.kfl>li[hidden]{display:none}
+/* --- पसंद की सूची: पूरी पंक्ति दबाने पर चले --- */
+.pv{padding:6px}.pvp{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pvi{position:relative;flex:none}.pvi .ic{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.pvb{flex-direction:row;gap:4px}.pvb button{width:40px;height:44px}
+.same{align-items:center;margin:10px 0 0}.same>span{font-size:14px;color:var(--mute)}
+.kmeta .kv{display:flex;gap:4px;align-items:baseline;padding-bottom:4px}.kmeta .kv .ic{align-self:flex-start;margin-top:.2em;opacity:.8}.btn .ic{margin-right:6px}
+.toast{z-index:120;max-width:calc(100vw - 32px);width:max-content;text-align:center;line-height:1.4}
+.toast.ta{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px}.toast.ta button{border:0;background:rgba(255,220,160,.16);color:#FFD98A;font:inherit;font-weight:700;height:40px;padding:0 14px;border-radius:11px;white-space:nowrap;cursor:pointer}
+/* --- छोटे बटन बड़े --- */
+.chips .chip{height:40px;border-radius:20px}.sbar .chips{padding-top:8px}
+#kpb{height:36px;min-width:46px}
+.sech a{min-height:40px;display:inline-flex;align-items:center}
+.crumb a{display:inline-block;padding:8px 0}
+.bjo>summary,.kdet>summary,.kmore,.box.kg>summary,.bmeta summary{min-height:40px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kmore{margin-top:4px}
+details.arth>summary{height:40px;border-radius:20px}
+.knote a,.intro a,.box p>a:not(.btn):not(.dcard){display:inline-block;padding:8px 0}
+.foot a{padding:9px 4px}
+.inst .ix,.inst .go1{height:38px}.inst .ix{width:38px}
+/* --- काला-सफ़ेद: सचमुच काला-सफ़ेद --- */
+html.bw{--saf:#000}
+html.bw .hl b{color:#000}
+html.bw .cov.cf small,html.bw .santhero small,html.bw .inst .it small,html.bw .aplay small{color:#000}
+html.bw .books.stuti .book,html.bw .accbar,html.bw .pempty,html.bw .kb,html.bw .act,html.bw details.xtra>summary,html.bw .shc,html.bw button.more,html.bw .usbig,html.bw .kf,html.bw .kgrp,html.bw details.kdet,html.bw .pv,html.bw .lsn button.lp,html.bw .aplay,html.bw .offb,html.bw .chips .chip,html.bw .ctl .pdfb,html.bw .ctl .fvb{border:2px solid #000;box-shadow:none}
+html.bw .aplay,html.bw .accbar,html.bw .kt,html.bw .kt:nth-child(1){background:#fff;color:#000}
+html.bw .aplay .ai{background:#000;color:#fff}
+html.bw .kb.on,html.bw .acgo,html.bw .pplay button:first-child,html.bw .ptabs button.on,html.bw .steps li.on .ti{background:#000!important;color:#fff!important}
+html.bw .ib.wa{background:#fff!important;color:#000}
+html.bw .ic,html.bw .sec .ic,html.bw .kt:nth-child(1) .ki .ic{color:inherit}html.bw .n .ic{color:#000}
+html.bw .mts .mph{background:#fff!important;color:#000;border-bottom:2px solid #000}
+html.bw img{filter:grayscale(1) contrast(1.15)}
+html.bw .fvb.on .ic,html.bw .fv.on .ic,html.bw .vfh.on .ic{fill:#000;stroke:#000}html.bw .on>.ic use[href="#i-heart"]{fill:#000}html.bw .mini .mt{border:0}html.bw .pvi .ic{color:#fff}html.bw .sha .o.wa{background:#fff!important;color:#000;border:2px solid #000}
+html.bw .foot .fwa,html.bw .foot .fj{color:#000}html.bw .kst .ka .kav,html.bw .kav{box-shadow:0 0 0 2px #000}
+html.bw .rn{background:#fff!important}html.bw .khero .kplay,html.bw .btn{color:#fff!important}
+/* --- कंप्यूटर: पट्टियाँ भी सामग्री की सीध में --- */
+@media (min-width:760px){
+.top{padding-left:calc((100vw - 720px)/2 + 6px);padding-right:calc((100vw - 720px)/2 + 6px)}
+.tabbar{padding-left:calc((100vw - 720px)/2);padding-right:calc((100vw - 720px)/2)}
+.aap{right:calc((100vw - 720px)/2 + 8px)}.pos{right:calc((100vw - 720px)/2 + 10px);left:calc((100vw - 720px)/2 + 10px)}
+.usx{padding-left:calc((100vw - 700px)/2);padding-right:calc((100vw - 700px)/2)}
+.terbar{padding-left:calc((100vw - 720px)/2 + 12px);padding-right:calc((100vw - 720px)/2 + 12px)}
+}
+/* --- फ़ोन आड़ा: पढ़ने की जगह ज़्यादा --- */
+@media (orientation:landscape) and (max-height:500px){
+:root{--hd:46px}.top .jai,.top .hsub{display:none}.top a.back,.hz button,.usb{width:36px;height:36px}
+.tabbar a,.tabbar .tsh{height:40px;flex-direction:row;gap:6px}.tabbar .ti{width:19px;height:19px}
+.pos{bottom:calc(46px + env(safe-area-inset-bottom))}
+.sld{aspect-ratio:4/1}.pm .pb{padding:1vh 6vw}.pm .nx{min-height:0;padding:6px 6vw}
+}
+@media print{.xtra,.lsn,.pos{display:none!important}}

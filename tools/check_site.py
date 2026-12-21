@@ -1,5 +1,6 @@
 """टूट-जाँच (v40): python3 tools/check_site.py [--quick]
-public/ के हर पेज के अंदरूनी लिंक, 65 /c/N/ पते, चिरजा-पाठ, और हर तरह के पेज पर 360/390 px में JS error व बाहर निकलता हिस्सा."""
+public/ के हर पेज के अंदरूनी लिंक, 65 /c/N/ पते, चिरजा-पाठ, और हर तरह के पेज पर 360/390 px में JS error व बाहर निकलता हिस्सा.
+v43: build का बना चिरजा-पेज = app.js का बनाया पेज; नेट बंद करके मुख्य पेज, चिरजाएँ, हरिरस; /c/6 (बिना "/"); फ़ोन का "वापस" बटन."""
 import functools, html, http.server, json, re, sys, threading
 from pathlib import Path
 from urllib.parse import unquote
@@ -23,7 +24,7 @@ lines = {c["n"]: [l for s in c["s"] for l in s["l"]] for c in D}
 if sorted(lines) != list(range(1, 66)): bad.append("65 चिरजाओं के नंबर ठीक नहीं")
 for n, L in lines.items():
     p = OUT / f"c/{n}/index.html"
-    got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" id="l\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
+    got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" data-l="\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
     if got != L: bad.append(f"चिरजा {n}: पाठ अलग या पेज नहीं")
 print(f"लिंक: {len(pages)} पेज, {len(seen)} अलग पते; 65 चिरजा-पाठ जाँचे; गड़बड़ {len(bad)}")
 # v41: जुड़ाव-नाप — मुख्य पेज से हर पेज तक रास्ता, और किस प्रकार के पेज से किस तक
@@ -43,7 +44,7 @@ dist = {"/": 0}; q = ["/"]
 for u in q:
     for v in G.get(u, ()):
         if v in G and v not in dist: dist[v] = dist[u] + 1; q.append(v)
-OKL = {"/khata/", "/sankalankarta/"}  # नीचे की पट्टी से / जान-बूझकर छिपा
+OKL = {"/khata/", "/sankalankarta/", "/offline/"}  # नीचे की पट्टी से / जान-बूझकर छिपा
 for u in G:
     if u not in dist and u not in OKL: bad.append(f"अकेला पेज (कोई रास्ता नहीं): {u}")
 print(f"जुड़ाव: {len(dist)} पेज, सबसे दूर {max(dist.values())} टैप")
@@ -53,7 +54,7 @@ for a in K5:
     print(f"  {a} ({len(us)}): " + " · ".join(f"{b} {sum(any(kind(v) == b and v != u for v in G[u]) for u in us)}" for b in K5))
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
-    class H(http.server.SimpleHTTPRequestHandler):
+    class H(http.server.SimpleHTTPRequestHandler):  # फ़ोल्डर के पते पर "/" न हो तो 301 — Firebase जैसा
         def log_message(self, *a): pass
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
@@ -80,6 +81,42 @@ if "--quick" not in sys.argv:
                 if er: bad.append(f"{u} {w}px: JS {er}")
                 g.close()
             c.close()
+        # build वाला चिरजा-पेज और app.js वाला एक जैसे (65 के 65)
+        c = b.new_context(viewport={"width": 360, "height": 780}, service_workers="block"); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        g = c.new_page(); g.goto(base + "/chirja/", wait_until="load")
+        NZ = """async n=>{const P=(h,s)=>new DOMParser().parseFromString(h,'text/html').querySelector(s);
+          const f=x=>{x=x.cloneNode(true);['data-i','style'].forEach(k=>x.removeAttribute(k));x.classList.remove('fl','lnow');if(!x.className)x.removeAttribute('class');x.querySelectorAll('.vfh,.inst').forEach(e=>e.remove());x.querySelectorAll('img').forEach(e=>e.removeAttribute('src'));x.querySelectorAll('.gone').forEach(e=>e.classList.remove('gone'));x.querySelectorAll('[aria-pressed]').forEach(e=>e.removeAttribute('aria-pressed'));x.querySelectorAll('[href*=".pdf"]').forEach(e=>e.setAttribute('href',e.getAttribute('href').split('?')[0]));x.querySelectorAll('[class]').forEach(e=>e.setAttribute('class',e.getAttribute('class').trim()));return x.outerHTML};
+          const s=f(P(await (await fetch('/c/'+n+'/')).text(),'#flow article'));
+          document.querySelector('#res a[href="/c/'+n+'/"]').click();let j=null;for(let i=0;i<40&&!j;i++){await new Promise(r=>setTimeout(r,50));j=document.querySelector('#flow article[data-n="'+n+'"]')}
+          if(!j)return 'नहीं खुला';j=f(P(j.outerHTML,'article'));if(s===j)return '';let i=0;while(s[i]===j[i])i++;return s.slice(Math.max(0,i-40),i+60)+' ≠ '+j.slice(Math.max(0,i-40),i+60)}"""
+        for n in range(1, 66):
+            d = g.evaluate(NZ, n)
+            if d: bad.append(f"चिरजा {n}: build और app.js का पेज अलग: {d}")
+            g.goto(base + "/chirja/", wait_until="load"); g.wait_for_timeout(60)
+        c.close()
+        # बिना नेट: पहली बार सिर्फ़ मुख्य पेज खुला, फिर नेट बंद
+        c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page(); g.goto(base + "/")
+        g.wait_for_function("(async()=>{if(!('caches' in window))return false;const k=await caches.open('kc-pages');return (await k.keys()).length>=4})()", timeout=20000)
+        g.goto(base + "/c/6"); g.wait_for_timeout(500)
+        if not g.url.endswith("/c/6/") or not g.query_selector(".ln"): bad.append(f"/c/6 (बिना /) नहीं खुला: {g.url}")
+        c.set_offline(True)
+        for u, js, need in (("/", "document.querySelectorAll('.doors a, .hub a, a').length", 20), ("/c/12/", "document.querySelectorAll('#flow article[data-n=\"12\"] .ln').length", len(lines[12])), ("/c/65/", "document.querySelectorAll('#flow article[data-n=\"65\"] .ln').length", len(lines[65])),
+                            ("/chirja/", "document.querySelectorAll('#res li').length", 65), ("/sahitya/isardas-ji/hariras/", "document.querySelectorAll('.rread .ln, .rread p, .rd .ln, .ln').length", 100), ("/kalakar/", "document.querySelectorAll('[data-offline]').length", 1)):
+            g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
+            try: g.goto(base + u, timeout=9000); g.wait_for_timeout(900); k = g.evaluate(js)
+            except Exception as x: k = -1; er.append(str(x)[:80])
+            if k < need or er: bad.append(f"बिना नेट {u}: {k} (चाहिए {need}) {er}")
+            g.close()
+        c.close()
+        # फ़ोन का "वापस" बटन: खुली खिड़की बंद हो, पेज वही रहे
+        c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True, service_workers="block"); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
+            g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)
+            for bt, sel in ((".usb", ".usx"), (".tabbar .tsh", "#shs"), (".aab", "#aap")):
+                g.click(bt); g.wait_for_selector(sel, timeout=3000); g.wait_for_timeout(120); g.go_back(); g.wait_for_timeout(250)
+                if g.query_selector(sel) or not g.url.endswith(u): bad.append(f"वापस बटन {u} {bt}: खिड़की खुली या पेज बदला {g.url}")
+            g.close()
+        c.close()
         b.close()
     print(f"स्क्रीन: {len(P)} पेज × 360/390 px जाँचे")
 print("\n".join(bad[:40]) or "✓ सब ठीक"); sys.exit(1 if bad else 0)

@@ -283,7 +283,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         u = img(f"granth/{b.id}")
         if u:
             return f'<img class="{cls}" src="{u}" alt="{e(b.d["शीर्षक"])}" loading="lazy">'
-        return f'<span class="{cls} cf"><span>{e(b.d["शीर्षक"])}</span><small>{e(b.sant.name)}</small></span>'
+        return f'<span class="{cls} cf{" lng" if len(b.d["शीर्षक"]) > 18 else ""}"><span>{e(b.d["शीर्षक"])}</span><small>{e(b.sant.name)}</small></span>'
 
     cards = []
     for s in sants:
