@@ -86,6 +86,19 @@ def tek(book, rr):
     return " tek" if any(t.startswith(p) for p in book.d.get("टेक", [])) else ""
 
 
+def al(book, n, li):
+    return f' data-al="{n}-{li}"' if book.d.get("ऑडियो") else ""
+
+
+def abtn(book, start=0):
+    """🎙 कवि की आवाज़ — बटन; app.js इसे साथ चलने वाले ऑडियो-प्लेयर में बजाता है"""
+    a = book.d.get("ऑडियो")
+    if not a:
+        return ""
+    return (f'<button class="aplay noprint" type="button" data-src="{e(a["src"])}" data-u="{book.base}" data-ti="{e(book.d["शीर्षक"])}" data-ar="{e(a.get("नाम", ""))}"'
+            f' data-st="{start}" data-t="{e(json.dumps(a.get("समय", [])))}"><span class="ai">▶</span><span><b>सुनें</b><small>{e(a.get("नाम", ""))}</small></span></button>')
+
+
 def is_chhand(x):
     return isinstance(x, dict) and "मूल_पाठ" in x
 
@@ -355,7 +368,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                         sec_.append(f'<div class="prs">{pg.txt(pr_)}</div>')
                     last_pr = pr_
                     mp = c["मूल_पाठ"]
-                    lines = "".join(f'<div class="ln{tek(b, l)}">{runs(pg, l)}</div>' for l in mp) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
+                    lines = "".join(f'<div class="ln{tek(b, l)}"{al(b, n, li)}>{runs(pg, l)}</div>' for li, l in enumerate(mp, 1)) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
                     has_a = bool(c.get("व्याख्या") or c.get("शब्दार्थ"))
                     sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn{"" if has_a else " na"}" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>{"अर्थ ▾" if has_a else "›"}</i></a></div>')
                 read.append("".join(sec_) + "</section>")
@@ -365,7 +378,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
-                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details></div>" + tabs)
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details></div>" + abtn(b) + tabs)
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},
@@ -418,7 +431,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                     k_ = ids.get(t.strip())
                     return f"#{k_}" if k_ else None
                 mp = c["मूल_पाठ"]
-                mool = "".join(f'<div class="ln{tek(b, l)}"><span>{runs(pg, l, sup_href)}</span></div>' for l in mp) if is_lines(mp) else f'<div class="ln"><span>{runs(pg, mp, sup_href)}</span></div>'
+                mool = "".join(f'<div class="ln{tek(b, l)}"{al(b, n, li)}><span>{runs(pg, l, sup_href)}</span></div>' for li, l in enumerate(mp, 1)) if is_lines(mp) else f'<div class="ln"><span>{runs(pg, mp, sup_href)}</span></div>'
                 vy = c.get("व्याख्या") or []
                 vyh = f'<div class="h">{pg.txt(c["व्याख्या_शीर्षक"])}</div>' if c.get("व्याख्या_शीर्षक") else ""
                 vyb = "".join(f'<p class="tx">{runs(pg, p if isinstance(p, list) else [p])}</p>' for p in vy)
@@ -428,7 +441,8 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 nxt = f'<a href="{b.chh_url(n+1)}">{e(chhand_label(b.chh[n][1]))} →</a>' if n < len(b.chh) else f'<a href="{b.base}">सूची →</a>'
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (b.k_url(ki), K[ki-1]["शीर्षक"]), (None, lab)) +
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
-                         f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>'
+                         f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>' +
+                         abtn(b, next((t_ for t_, p_, l_ in (b.d.get("ऑडियो") or {}).get("समय", []) if p_ == n), 0)) +
                          f'<div class="st mool lyr">{mool}</div>' +
                          ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
@@ -442,7 +456,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     return urls
 
 
-def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल", "विषय_संत", "टेक", "रचना_प्रकार", "शैली")):
+def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल", "विषय_संत", "टेक", "रचना_प्रकार", "शैली", "ऑडियो")):
     if isinstance(o, str):
         yield o
     elif isinstance(o, list):

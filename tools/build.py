@@ -109,6 +109,12 @@ for b_, r_ in ALLB:
 (OUT / "kalakar.json").write_text(json.dumps([[k, KAL[k]["नाम"], KAL[k].get("उपाधि", ""), KCNT[k], (KPH.get(k, ("",))[0])] for k in KORDER], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 e = html.escape
 
+# 🎙 ऑडियो: assets/audio/ → /audio/ (मूल रिकॉर्डिंग data/audio-orig/ में, साइट पर नहीं)
+if (ROOT / "assets/audio").is_dir():
+    (OUT / "audio").mkdir(parents=True, exist_ok=True)
+    for f in (ROOT / "assets/audio").glob("*"):
+        if f.suffix.lower() in (".m4a", ".mp3", ".ogg"):
+            shutil.copy(f, OUT / "audio" / f.name)
 # तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
 IMG = set()
 if (ROOT / "assets/img").is_dir():
@@ -616,7 +622,7 @@ ver = h.hexdigest()[:10]
 (OUT / "sw.js").write_text(f"""const V="kc-{ver}",CORE=["/","/manifest.webmanifest","/icon-192.png"];
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=="kc-pages").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
-self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
+self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin||new URL(r.url).pathname.startsWith("/audio/"))return;
 if(r.mode==="navigate"){{e.respondWith(fetch(r.url,{{cache:"no-cache",credentials:"same-origin"}}).then(res=>{{const c=res.clone();caches.open("kc-pages").then(x=>x.put(r,c));return res}}).catch(()=>caches.match(r,{{ignoreSearch:true}}).then(m=>m||caches.match("/"))));return}}
 e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{{if(res.ok){{const c=res.clone();caches.open(V).then(x=>x.put(r,c))}}return res}})))}});
 """, encoding="utf-8")

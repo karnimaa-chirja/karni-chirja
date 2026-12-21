@@ -311,7 +311,7 @@
     var a = ev.target.closest && ev.target.closest("a[data-go]");
     if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preventDefault(); go(a.getAttribute("href")); }
   });
-  winOn("popstate", function () { if (document.getElementById("mini")) return; route(); });
+  winOn("popstate", function () { if (keepP()) return; route(); });
 
   var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
   var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600">💬 सुझाव / संपर्क: 9509553600</a> · <a href="/about/" data-go>परिचय</a></div>';
@@ -585,6 +585,109 @@
       box.innerHTML = (h || '<p class="ush2">इस छंद का अर्थ अभी उपलब्ध नहीं है।</p>') + '<a class="rcfull" href="' + u + '">पूरा छंद-पेज (भेजें · पसंद · PDF) ›</a>';
     }).catch(function () { location.href = u; });
   });
+  function keepP() { return document.getElementById("mini") || document.getElementById("amini"); }
+  /* ---------- 🎙 कवि की अपनी आवाज़ (v27): अपना ऑडियो — फ़ोन लॉक हो तब भी बजे, बोली जा रही पंक्ति चमके ---------- */
+  function fmtT(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function closeAud() {
+    var A = window.__kcAU, m = document.getElementById("amini");
+    if (A) { try { A.pause(); } catch (e) {} }
+    if (m) m.remove();
+    document.documentElement.classList.remove("apopen");
+    [].forEach.call(document.querySelectorAll("[data-al].now"), function (x) { x.classList.remove("now"); });
+    if (window.__kcAU) window.__kcAU.__key = "";
+  }
+  function audKey(A) {
+    var T = A.__T || [], c = A.currentTime, k = "";
+    for (var i = 0; i < T.length && T[i][0] <= c + 0.15; i++) k = T[i][1] + "-" + T[i][2];
+    return k;
+  }
+  function audPaint(A) {
+    var m = document.getElementById("amini"); if (!m) return;
+    var k = audKey(A), here = location.pathname.indexOf(A.__u) === 0;
+    if (k !== A.__key) { [].forEach.call(document.querySelectorAll("[data-al].now"), function (x) { x.classList.remove("now"); }); A.__key = k; A.__scrolled = 0; }
+    if (here && k) {
+      var els = document.querySelectorAll('[data-al="' + k + '"]');
+      [].forEach.call(els, function (x) { x.classList.add("now"); });
+      if (els[0] && !A.paused && !A.__scrolled && store.get("afollow", "1") === "1") {
+        var r = els[0].getBoundingClientRect();
+        if (r.top < 80 || r.bottom > innerHeight - 190) els[0].scrollIntoView({ block: "center", behavior: "smooth" });
+        A.__scrolled = 1;
+      }
+    }
+    var pr = m.querySelector(".apr"), tm = m.querySelector(".atm"), pb = m.querySelector(".apb");
+    if (pr && !pr.__drag) pr.value = A.duration ? Math.round(A.currentTime / A.duration * 1000) : 0;
+    if (tm) tm.textContent = fmtT(A.currentTime) + " / " + fmtT(A.duration);
+    if (pb) pb.textContent = A.paused ? "▶" : "⏸";
+    var p = k.split("-")[0], lb = m.querySelector(".apd"); if (lb) lb.textContent = p ? " · पद " + p : "";
+  }
+  function audJump(A, dir) { // पिछला/अगला पद
+    var T = A.__T || [], cur = +(audKey(A).split("-")[0] || 0), tgt = null;
+    for (var i = 0; i < T.length; i++) {
+      if (dir > 0 && T[i][1] > cur) { tgt = T[i][0]; break; }
+      if (dir < 0 && T[i][1] === cur - 1 && T[i][2] === 1) tgt = T[i][0];
+    }
+    if (dir < 0 && tgt === null) tgt = 0;
+    if (tgt !== null) { A.currentTime = tgt; A.play(); }
+  }
+  function openAud(b) {
+    var mi = document.getElementById("mini"); if (mi) { mi.remove(); document.documentElement.classList.remove("mpopen"); }
+    var src = b.getAttribute("data-src"), A = window.__kcAU;
+    if (!A || A.__src !== src) {
+      if (A) A.pause();
+      A = new Audio(src); A.preload = "auto"; A.__src = src; window.__kcAU = A;
+      ["timeupdate", "play", "pause", "loadedmetadata", "seeked"].forEach(function (ev) { A.addEventListener(ev, function () { audPaint(A); }); });
+      A.addEventListener("ended", function () { audPaint(A); toast("🙏 वांणी पूरी हुई"); });
+      A.addEventListener("error", function () { toast("ऑडियो नहीं चला — नेट जाँचें"); });
+    }
+    A.__T = JSON.parse(b.getAttribute("data-t") || "[]"); A.__u = b.getAttribute("data-u"); A.__key = "";
+    var ti = b.getAttribute("data-ti"), ar = b.getAttribute("data-ar");
+    var m = document.getElementById("amini");
+    if (!m) { m = document.createElement("div"); m.id = "amini"; m.className = "amini noprint"; document.body.appendChild(m); }
+    m.innerHTML = '<div class="ah"><a class="att" href="' + esc(A.__u) + '">🎙 ' + esc(ti) + '<span class="apd"></span></a><button class="mb" type="button" id="ax" aria-label="बंद करें">✕</button></div>' +
+      '<div class="ac"><button class="mb" type="button" id="aprev" aria-label="पिछला पद">⏮</button><button class="mb" type="button" id="ab10" aria-label="10 सेकंड पीछे">↺</button>' +
+      '<button class="apb" type="button" aria-label="चलाएँ या रोकें">▶</button><button class="mb" type="button" id="af10" aria-label="10 सेकंड आगे">↻</button><button class="mb" type="button" id="anext" aria-label="अगला पद">⏭</button>' +
+      '<button class="mb afl' + (store.get("afollow", "1") === "1" ? " on" : "") + '" type="button" id="afl" aria-label="पंक्ति के साथ पेज चले">↕</button></div>' +
+      '<input class="apr" type="range" min="0" max="1000" value="0" aria-label="ऑडियो में आगे-पीछे"><div class="atm">0:00</div>';
+    document.documentElement.classList.add("apopen");
+    m.querySelector(".apb").onclick = function () { if (A.paused) A.play(); else A.pause(); };
+    document.getElementById("ax").onclick = closeAud;
+    document.getElementById("ab10").onclick = function () { A.currentTime = Math.max(0, A.currentTime - 10); };
+    document.getElementById("af10").onclick = function () { A.currentTime = Math.min(A.duration || 0, A.currentTime + 10); };
+    document.getElementById("aprev").onclick = function () { audJump(A, -1); };
+    document.getElementById("anext").onclick = function () { audJump(A, 1); };
+    document.getElementById("afl").onclick = function () { var on = store.get("afollow", "1") !== "1"; store.set("afollow", on ? "1" : "0"); this.classList.toggle("on", on); toast(on ? "↕ पेज बोली जा रही पंक्ति के साथ चलेगा" : "पेज अपनी जगह रहेगा"); };
+    var pr = m.querySelector(".apr");
+    pr.oninput = function () { pr.__drag = 1; if (A.duration) m.querySelector(".atm").textContent = fmtT(pr.value / 1000 * A.duration) + " / " + fmtT(A.duration); };
+    pr.onchange = function () { pr.__drag = 0; if (A.duration) A.currentTime = pr.value / 1000 * A.duration; };
+    var st = +(b.getAttribute("data-st") || 0);
+    if (st || A.ended || A.paused && !A.currentTime) A.currentTime = st;
+    A.play().catch(function () {});
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: ti, artist: ar, album: "करणी माँ की चिरजाएँ · साहित्य", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icon-192.png", sizes: "192x192", type: "image/png" }] });
+        var ms = navigator.mediaSession;
+        ms.setActionHandler("play", function () { A.play(); });
+        ms.setActionHandler("pause", function () { A.pause(); });
+        ms.setActionHandler("seekbackward", function () { A.currentTime = Math.max(0, A.currentTime - 10); });
+        ms.setActionHandler("seekforward", function () { A.currentTime = A.currentTime + 10; });
+        ms.setActionHandler("previoustrack", function () { audJump(A, -1); });
+        ms.setActionHandler("nexttrack", function () { audJump(A, 1); });
+        try { ms.setActionHandler("seekto", function (d) { A.currentTime = d.seekTime; }); } catch (e) {}
+      } catch (e) {}
+    }
+    audPaint(A);
+  }
+  docOn("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.aplay");
+    if (b) { e.preventDefault(); openAud(b); return; }
+    var A = window.__kcAU, l = e.target.closest && e.target.closest("[data-al]");
+    if (l && A && document.getElementById("amini") && location.pathname.indexOf(A.__u) === 0 && !e.target.closest("a")) {
+      var k = l.getAttribute("data-al").split("-"), T = A.__T || [];
+      for (var i = 0; i < T.length; i++) if (T[i][1] === +k[0] && T[i][2] === +k[1]) { A.currentTime = T[i][0]; A.play(); A.__scrolled = 1; break; }
+    }
+  }, true);
+  if (window.__kcAU && document.getElementById("amini")) audPaint(window.__kcAU);
+
   /* ---------- 🎵 साथ चलता प्लेयर (v24): पेज बदलो, चिरजा बजती रहे ---------- */
   function ytEmbed(v, st0) {
     return "https://www.youtube-nocookie.com/embed/" + v + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin) + (st0 ? "&start=" + st0 : "");
@@ -593,6 +696,7 @@
   function miniWake() { try { if (navigator.wakeLock && document.getElementById("mini") && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (w) { wlM = w; }).catch(function () {}); } catch (e) {} }
   docOn("visibilitychange", miniWake);
   function openMini(b) {
+    closeAud();
     var v = b.getAttribute("data-v"), st0 = +(b.getAttribute("data-s") || 0), k = b.getAttribute("data-k"), a = b.getAttribute("data-a"), n = b.getAttribute("data-n"), t = b.getAttribute("data-t");
     var m = document.getElementById("mini");
     if (!m) { m = document.createElement("div"); m.id = "mini"; m.className = "mini noprint"; document.body.appendChild(m); }
@@ -653,7 +757,7 @@
     }).catch(function () { location.href = url; });
   }
   document.addEventListener("click", function (e) {
-    if (!live() || !document.getElementById("mini")) return;
+    if (!live() || !keepP()) return;
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     if (a.closest("#mini") && !/^\/(kalakar|c)\//.test(a.getAttribute("href"))) return;
@@ -665,7 +769,7 @@
     e.preventDefault(); e.stopImmediatePropagation();
     softGo(u.pathname + u.search + u.hash, true);
   }, true);
-  winOn("popstate", function () { if (document.getElementById("mini")) softGo(location.pathname + location.search + location.hash, false); });
+  winOn("popstate", function () { if (keepP()) softGo(location.pathname + location.search + location.hash, false); });
   docOn("click", function (e) {
     var b = e.target.closest && e.target.closest("button.bj");
     if (!b) return;
@@ -915,7 +1019,7 @@
   kosh(); paintFav();
   if (document.getElementById("pasand")) pasand();
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
-  else if (document.querySelector("[data-home]")) { landing(); winOn("popstate", function () { if (document.getElementById("mini")) return; if (location.pathname !== "/") location.reload(); }); }
+  else if (document.querySelector("[data-home]")) { landing(); winOn("popstate", function () { if (keepP()) return; if (location.pathname !== "/") location.reload(); }); }
   else fetch("/data.json?v=" + VER).then(function (r) { return r.json(); }).then(function (d) { D = d; buildIndex(); route(); })
     .catch(function () { /* keep the pre-rendered page */ });
 
