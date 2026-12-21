@@ -578,3 +578,29 @@ button.bj{position:relative}
 .pvb{display:flex;flex-direction:column;gap:4px}.pvb button{width:34px;height:30px;border:0;border-radius:10px;background:rgba(122,31,18,.1);color:var(--mar);font-size:14px;cursor:pointer}
 .pvb button[data-pv=play]{background:var(--mar);color:#fff}
 .pempty{text-align:center;padding:24px 14px;background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+/* v35: 👤 खाता */
+.accbar{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,rgba(217,164,65,.22),var(--card));box-shadow:var(--sh);text-align:left;cursor:pointer;font-family:inherit;color:inherit;border:1.5px solid rgba(217,164,65,.5)}
+.accbar .ai{font-size:26px}.accbar span:nth-child(2){flex:1;display:flex;flex-direction:column}.accbar b{color:var(--mar);font-size:16px}.accbar small{color:var(--mute);font-size:12.5px}.accbar i{font-style:normal;color:var(--mar);font-size:20px}
+.acb .acwhy{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.acf{display:flex;flex-direction:column;gap:10px}
+.acf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--mar)}
+.acf input:not([type=checkbox]){font-family:inherit;font-size:18px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.acf .acc2{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;color:inherit;font-size:13.5px;line-height:1.45}.acc2 input{margin-top:3px;width:20px;height:20px;flex:none}
+.acgo{padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#7a1f12,#b4561b);color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.acgo:disabled{opacity:.6}
+.acerr{color:#c0392b;font-size:14px;min-height:1em}
+.acnote{font-size:12.5px;color:var(--mute);margin:0}
+.wlc{text-align:center;padding:22px 12px;border-radius:20px;background:linear-gradient(160deg,#5a1408,#a8441a);color:#fff;margin:6px 0 12px;box-shadow:0 10px 26px rgba(90,20,8,.35)}
+.wlc .wjai{color:#ffd27a;font-size:12px}.wlc .wpad{font-size:20px;margin-top:6px;color:#fde7c4}
+.wlc .wname{font-size:30px;font-weight:800;min-height:1.3em;margin:4px 0;color:#ffd27a}
+.wlc .wvil{font-size:16px}.wlc .wph{font-size:15px;opacity:.9;margin-top:4px;letter-spacing:.5px}
+.wlc.sm{padding:16px 10px}.wlc.sm .wname{font-size:24px}
+.acrow{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:var(--mar);font-weight:800;margin-bottom:12px}.acrow small{flex:1;color:var(--mute);font-weight:400}.acrow i{font-style:normal}
+.acbtns{display:flex;gap:8px;margin-top:12px}.acbtns button{flex:1;padding:12px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-family:inherit;font-size:15px;cursor:pointer;color:inherit}.acbtns .danger{color:#c0392b}
+.nudge{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;background:var(--card);border:2px solid rgba(217,164,65,.6);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px}
+.nudge b{color:var(--mar);font-size:16px}.nudge span{font-size:14px;color:var(--mute)}.nudge div{display:flex;gap:8px;margin-top:4px}
+.nudge button{flex:1;padding:11px;border:0;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.nudge .ny{background:var(--mar);color:#fff}.nudge .nn{background:rgba(0,0,0,.06);color:inherit}
+.mst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}.mst div{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:10px;text-align:center}.mst b{display:block;font-size:26px;color:var(--mar)}.mst small{font-size:12px;color:var(--mute)}
+.mtop{padding-left:22px}.mtop li{margin:4px 0;font-size:14px}
+.mus{list-style:none;padding:0}.mus li{padding:10px 12px;margin:6px 0;background:var(--card);border-radius:12px;box-shadow:var(--sh)}
+.acb{padding-top:54px}

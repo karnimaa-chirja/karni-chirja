@@ -1,0 +1,34 @@
+rules_version = '2';
+// करणी माँ की चिरजाएँ — खाते (v35). हर व्यक्ति सिर्फ़ अपना डेटा; सबका डेटा सिर्फ़ मालिक (Google से, verified ईमेल)।
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'vikramcharan3600@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isMe(phone) {
+      return request.auth != null && request.auth.token.email == phone + '@u.karni-chirja.web.app';
+    }
+    function valid(phone) {
+      let d = request.resource.data;
+      return phone.matches('^[6-9][0-9]{9}$')
+        && d.keys().hasOnly(['name', 'village', 'phone', 'consent', 'created', 'seen', 'fav', 'vfav', 'visits'])
+        && d.phone == phone
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.village is string && d.village.size() <= 80
+        && d.consent is bool
+        && (!('fav' in d) || (d.fav is list && d.fav.size() <= 500))
+        && (!('vfav' in d) || (d.vfav is list && d.vfav.size() <= 300));
+    }
+    match /users/{phone} {
+      allow read: if isMe(phone) || isOwner();
+      allow create, update: if isMe(phone) && valid(phone);
+      allow delete: if isMe(phone) || isOwner();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

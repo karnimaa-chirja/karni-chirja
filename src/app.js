@@ -20,7 +20,7 @@
   function favs() { try { return JSON.parse(store.get("fav", "[]")) || []; } catch (e) { return []; } }
   /* v34: ❤️ पसंद के वीडियो (प्लेलिस्ट) — फ़ोन में "vfav" */
   function vfavs() { try { return JSON.parse(store.get("vfav", "[]")) || []; } catch (e) { return []; } }
-  function vsave(l) { store.set("vfav", JSON.stringify(l.slice(0, 300))); }
+  function vsave(l) { store.set("vfav", JSON.stringify(l.slice(0, 300))); accSync(); }
   function isVfav(v) { return vfavs().some(function (f) { return f.v === v; }); }
   function vitOf(b) { return { v: b.getAttribute("data-v"), k: b.getAttribute("data-k") || "", a: b.getAttribute("data-a") || "", n: b.getAttribute("data-n") || "", t: b.getAttribute("data-t") || "", s: b.getAttribute("data-s") || "" }; }
   function toggleVfav(it) {
@@ -28,7 +28,7 @@
     l.forEach(function (f, j) { if (f.v === it.v) i = j; });
     if (i >= 0) l.splice(i, 1); else l.unshift(it);
     vsave(l); paintVfav();
-    if (i >= 0) toast("पसंद के वीडियो से हटाया"); else toast("❤️ पसंद के वीडियो में जुड़ गया — मेरी पसंद में चलाएँ");
+    if (i >= 0) toast("पसंद के वीडियो से हटाया"); else { toast("❤️ पसंद के वीडियो में जुड़ गया — मेरी पसंद में चलाएँ"); accNudge("fav"); }
     return i < 0;
   }
   function paintVfav() {
@@ -55,7 +55,7 @@
     var l = favs(), i = -1;
     l.forEach(function (f, j) { if (f.u === it.u) i = j; });
     if (i >= 0) l.splice(i, 1); else l.unshift(it);
-    store.set("fav", JSON.stringify(l.slice(0, 500)));
+    store.set("fav", JSON.stringify(l.slice(0, 500))); accSync(); accNudge("fav");
     toast(i >= 0 ? "पसंद से हटाया" : "❤️ मेरी पसंद में जुड़ गया");
     return i < 0;
   }
@@ -441,6 +441,163 @@
 
   /* 📊 v32: Google Analytics घटनाएँ (gtag हो तभी) */
   function ga(name, p) { try { if (window.gtag) window.gtag("event", name, p || {}); } catch (e) {} }
+  /* ---------- 👤 v35 अपना खाता (मोबाइल + PIN) — Firebase, ज़रूरत पर ही लोड ---------- */
+  function fbReady(cb) {
+    if (!window.KC_FB) { toast("खाते की सुविधा जल्दी शुरू होगी 🙏"); return; }
+    if (window.KCFB) return cb(window.KCFB);
+    window.addEventListener("kcfb", function () { cb(window.KCFB); }, { once: true });
+    if (!document.getElementById("fbjs")) { var sc = document.createElement("script"); sc.id = "fbjs"; sc.src = "/fb.js?v=" + VER; sc.onerror = function () { toast("नेट जाँचें"); sc.remove(); }; document.head.appendChild(sc); }
+  }
+  function me() { try { return JSON.parse(store.get("kcuser", "null")); } catch (e) { return null; } }
+  function setMe(u) { store.set("kcuser", u ? JSON.stringify(u) : "null"); paintAccBar(); }
+  function mask(p) { return p ? p.slice(0, 2) + "••••" + p.slice(6) : ""; }
+  function union(a, b, k) { var seen = {}, out = []; (a || []).concat(b || []).forEach(function (x) { if (x && x[k] && !seen[x[k]]) { seen[x[k]] = 1; out.push(x); } }); return out; }
+  var syncT = null;
+  function accSync() {
+    var u = me(); if (!u || !window.KC_FB) return;
+    clearTimeout(syncT); syncT = setTimeout(function () { fbReady(function (F) { F.save(u.phone, { fav: favs().slice(0, 500), vfav: vfavs().slice(0, 300) }).catch(function () {}); }); }, 1500);
+  }
+  function accMerge(F, phone, d) { // फ़ोन की और खाते की पसंद मिलाओ — कुछ नहीं मिटता
+    var f = union(favs(), d.fav, "u").slice(0, 500), v = union(vfavs(), d.vfav, "v").slice(0, 300);
+    store.set("fav", JSON.stringify(f)); store.set("vfav", JSON.stringify(v));
+    setMe({ phone: phone, name: d.name, village: d.village || "", consent: !!d.consent });
+    F.save(phone, { fav: f, vfav: v }).catch(function () {});
+    paintFav(); paintVfav(); var pb = document.getElementById("pasand"); if (pb && pb.__draw) pb.__draw();
+  }
+  var ERR = { "auth/email-already-in-use": "यह नंबर पहले से जुड़ा है — \"खाता खोलें\" में अपना PIN डालिए।", "auth/invalid-credential": "मोबाइल नंबर या PIN सही नहीं है।", "auth/wrong-password": "PIN सही नहीं है।", "auth/user-not-found": "इस नंबर से कोई खाता नहीं — \"नया खाता\" बनाइए।", "auth/too-many-requests": "बहुत बार कोशिश हुई — थोड़ी देर बाद फिर कीजिए।", "auth/network-request-failed": "नेट नहीं चल रहा — जाँचकर फिर कीजिए।", "auth/operation-not-allowed": "खाते अभी चालू नहीं हुए — विक्रम जी को बताइए।", "auth/requires-recent-login": "सुरक्षा के लिए एक बार बाहर निकलकर फिर खाता खोलें, फिर मिटाएँ।", "permission-denied": "अनुमति नहीं मिली — विक्रम जी को बताइए।" };
+  function errMsg(e) { return ERR[e && e.code] || ("कुछ गड़बड़ हुई (" + ((e && e.code) || "?") + ")"); }
+  function closeAcc() { var w = document.getElementById("acc"); if (w) w.remove(); document.documentElement.classList.remove("shsopen"); }
+  function welcome(box, u, cb) {
+    box.innerHTML = '<div class="wlc"><div class="wjai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div><div class="wpad">पधारो सा 🙏</div><div class="wname"></div><div class="wvil"></div><div class="wph"></div></div>';
+    var t = (u.name || "") + " हुकुम", i = 0, el = box.querySelector(".wname");
+    (function ty() { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(ty, 70); else { box.querySelector(".wvil").textContent = u.village ? "🏡 " + u.village : ""; box.querySelector(".wph").textContent = "📱 " + mask(u.phone); if (cb) setTimeout(cb, 900); } })();
+  }
+  function openAcc(mode) {
+    closeShs(); closeAcc();
+    var u = me(), w = document.createElement("div"); w.id = "acc"; w.className = "shs noprint"; w.setAttribute("role", "dialog");
+    w.innerHTML = '<div class="shb acb"><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="acbody"></div></div>';
+    document.body.appendChild(w); document.documentElement.classList.add("shsopen");
+    var B = w.querySelector(".acbody");
+    w.addEventListener("click", function (e) { if (e.target === w || e.target.closest(".shx")) closeAcc(); });
+    function form(tab) {
+      B.innerHTML = '<div class="shh">👤 अपना खाता</div><p class="acwhy">आपकी पसंद, प्लेलिस्ट और रुचि हमेशा सुरक्षित — फ़ोन बदलें तब भी।</p>' +
+        '<div class="ptabs"><button type="button" data-at="new" class="' + (tab === "new" ? "on" : "") + '">✨ नया खाता</button><button type="button" data-at="in" class="' + (tab === "in" ? "on" : "") + '">🔑 खाता खोलें</button></div>' +
+        '<form class="acf" autocomplete="on">' + (tab === "new" ? '<label>शुभ नाम<input name="name" required maxlength="60" autocomplete="name" placeholder="जैसे: रामसिंह चारण"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" placeholder="जैसे: धारोई, बाड़मेर"></label>' : "") +
+        '<label>मोबाइल नंबर<input name="phone" required inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="10 अंकों का नंबर"></label>' +
+        '<label>' + (tab === "new" ? "अपना 6 अंकों का PIN बनाइए" : "6 अंकों का PIN") + '<input name="pin" required inputmode="numeric" type="password" maxlength="6" autocomplete="' + (tab === "new" ? "new-password" : "current-password") + '" placeholder="••••••"></label>' +
+        (tab === "new" ? '<label>PIN दोबारा<input name="pin2" required inputmode="numeric" type="password" maxlength="6" autocomplete="new-password" placeholder="••••••"></label><label class="acc2"><input type="checkbox" name="consent"> समाज, जागरण व नई रचनाओं की सूचना के लिए विक्रम चारण जी मुझसे संपर्क कर सकते हैं</label>' : "") +
+        '<button class="acgo" type="submit">' + (tab === "new" ? "✨ खाता बनाएँ" : "🔑 खाता खोलें") + '</button><div class="acerr"></div>' +
+        '<p class="acnote">' + (tab === "new" ? "PIN आपका ताला है — याद रखिए। आपकी जानकारी सिर्फ़ विक्रम चारण जी देख सकते हैं, किसी को दी नहीं जाती।" : "PIN भूल गए? <a href=\"https://wa.me/919509553600?text=" + encodeURIComponent("जय माँ करणी, चिरजा साइट पर मेरा PIN भूल गया, नंबर: ") + "\">WhatsApp कीजिए</a> — पुरानी पसंद नए PIN के साथ वापस मिल जाएगी।") + '</p></form>';
+      B.querySelectorAll("[data-at]").forEach(function (b) { b.onclick = function () { form(b.getAttribute("data-at")); }; });
+      B.querySelector("form").onsubmit = function (e) {
+        e.preventDefault();
+        var f = e.target, er = B.querySelector(".acerr"), go = B.querySelector(".acgo");
+        var ph = (f.phone.value || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), pin = (f.pin.value || "").trim();
+        if (!/^[6-9]\d{9}$/.test(ph)) { er.textContent = "सही 10 अंकों का मोबाइल नंबर लिखिए।"; return; }
+        if (!/^\d{6}$/.test(pin)) { er.textContent = "PIN ठीक 6 अंकों का हो।"; return; }
+        if (tab === "new") {
+          if (!f.name.value.trim()) { er.textContent = "शुभ नाम लिखिए।"; return; }
+          if (f.pin2.value.trim() !== pin) { er.textContent = "दोनों PIN एक जैसे नहीं।"; return; }
+        }
+        go.disabled = true; go.textContent = "⏳ कृपया रुकिए…"; er.textContent = "";
+        fbReady(function (F) {
+          var p = tab === "new" ? F.signup(ph, pin, { name: f.name.value.trim().slice(0, 60), village: f.village.value.trim().slice(0, 80), consent: !!f.consent.checked }) : F.login(ph, pin);
+          p.then(function () { return F.load(ph); }).then(function (d) {
+            d = d || { name: "", village: "" }; accMerge(F, ph, d); ga(tab === "new" ? "sign_up" : "login", { method: "phone_pin" });
+            welcome(B, { name: d.name, village: d.village, phone: ph }, function () { showMe(); });
+          }).catch(function (x) { go.disabled = false; go.textContent = tab === "new" ? "✨ खाता बनाएँ" : "🔑 खाता खोलें"; er.textContent = errMsg(x); });
+        });
+      };
+    }
+    function showMe() {
+      var u = me(); if (!u) return form("in");
+      var nf = favs().length, nv = vfavs().length;
+      B.innerHTML = '<div class="wlc sm"><div class="wpad">पधारो सा 🙏</div><div class="wname">' + esc(u.name) + ' हुकुम</div><div class="wvil">' + (u.village ? "🏡 " + esc(u.village) : "") + '</div><div class="wph">📱 ' + mask(u.phone) + '</div></div>' +
+        '<a class="acrow" href="/pasand/">❤️ मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
+        '<form class="acf ace"><label>शुभ नाम<input name="name" maxlength="60" value="' + esc(u.name || "") + '"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" value="' + esc(u.village || "") + '"></label><label class="acc2"><input type="checkbox" name="consent"' + (u.consent ? " checked" : "") + '> समाज, जागरण व नई रचनाओं की सूचना के लिए विक्रम चारण जी मुझसे संपर्क कर सकते हैं</label><button class="acgo" type="submit">💾 बदलाव सेव करें</button><div class="acerr"></div></form>' +
+        '<div class="acbtns"><button type="button" data-ac="out">🚪 बाहर निकलें</button><button type="button" data-ac="del" class="danger">🗑️ खाता मिटाएँ</button></div>';
+      B.querySelector(".ace").onsubmit = function (e) {
+        e.preventDefault(); var f = e.target, er = B.querySelector(".acerr");
+        if (!f.name.value.trim()) { er.textContent = "शुभ नाम लिखिए।"; return; }
+        var d = { name: f.name.value.trim().slice(0, 60), village: f.village.value.trim().slice(0, 80), consent: !!f.consent.checked };
+        fbReady(function (F) { F.save(u.phone, d).then(function () { setMe(Object.assign({}, u, d)); toast("💾 सेव हो गया"); showMe(); }, function (x) { er.textContent = errMsg(x); }); });
+      };
+      B.querySelector("[data-ac=out]").onclick = function () { fbReady(function (F) { F.logout().then(function () { setMe(null); toast("बाहर निकल गए — पसंद इस फ़ोन में भी रहेगी"); form("in"); }); }); };
+      B.querySelector("[data-ac=del]").onclick = function () {
+        if (!confirm("क्या सच में खाता हमेशा के लिए मिटाना है? नाम, गाँव, नंबर और खाते की पसंद मिट जाएगी।")) return;
+        fbReady(function (F) { F.remove(u.phone).then(function () { setMe(null); toast("खाता मिटा दिया गया 🙏"); closeAcc(); }, function (x) { alert(errMsg(x)); }); });
+      };
+    }
+    if (u) showMe(); else form(mode || "new");
+  }
+  function paintAccBar() {
+    var wrap = document.querySelector("[data-home], #pasand"); if (!wrap) return;
+    var host = document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode;
+    if (!host || !window.KC_FB) return;
+    var bar = document.getElementById("accbar");
+    if (!bar) { bar = document.createElement("button"); bar.id = "accbar"; bar.type = "button"; bar.className = "accbar noprint"; host.insertBefore(bar, host.firstChild); bar.onclick = function () { openAcc(); }; }
+    var u = me();
+    bar.innerHTML = u ? '<span class="ai">🙏</span><span><b>पधारो सा, ' + esc(u.name) + ' हुकुम</b><small>मेरा खाता · पसंद सुरक्षित ✓</small></span><i>›</i>' : '<span class="ai">👤</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i>';
+  }
+  function accNudge(why) { // ज़बरदस्ती नहीं — कभी-कभी विनम्र याद
+    if (!window.KC_FB || me()) return;
+    var until = +store.get("nudge", "0"); if (Date.now() < until) return;
+    var n = favs().length + vfavs().length;
+    if (why === "fav" && n < 2) return;
+    store.set("nudge", String(Date.now() + 7 * 864e5));
+    setTimeout(function () {
+      if (document.getElementById("acc") || document.getElementById("shs")) return;
+      var w = document.createElement("div"); w.className = "nudge noprint";
+      w.innerHTML = '<b>🙏 हुकुम, अपना खाता बना लीजिए</b><span>आपकी पसंद, प्लेलिस्ट और रुचि हमेशा सुरक्षित रहेगी — फ़ोन बदलें तब भी।</span><div><button type="button" class="ny">✨ खाता बनाएँ</button><button type="button" class="nn">अभी नहीं</button></div>';
+      document.body.appendChild(w);
+      w.querySelector(".ny").onclick = function () { w.remove(); openAcc("new"); };
+      w.querySelector(".nn").onclick = function () { w.remove(); };
+    }, why === "fav" ? 1200 : 15000);
+  }
+  docOn("click", function (e) { var a = e.target.closest && e.target.closest("[data-acc]"); if (a) { e.preventDefault(); openAcc(a.getAttribute("data-acc") || ""); } });
+  function accBoot() {
+    if (!window.KC_FB) return;
+    paintAccBar();
+    var vc = +store.get("visits", "0"), last = store.get("vday", ""), today = new Date().toDateString();
+    if (last !== today) { store.set("vday", today); store.set("visits", String(++vc)); if (vc >= 3) accNudge("visit"); }
+    var u = me();
+    if (u && !window.__kcAccChecked) { // लॉगिन बचा है तो चुपचाप मिलान
+      window.__kcAccChecked = 1;
+      setTimeout(function () { fbReady(function (F) { F.onUser(function (fu) {
+        if (!fu) { setMe(null); return; }
+        var ph = F.phoneOf(fu); if (!ph) return;
+        F.load(ph).then(function (d) { if (d) accMerge(F, ph, d); if (last !== today) F.visit(ph).catch(function () {}); }).catch(function () {});
+      }); }); }, 2500);
+    }
+  }
+  /* ---------- 🔐 मालिक का पेज ---------- */
+  function malik() {
+    var box = document.getElementById("malik"); if (!box) return;
+    if (!window.KC_FB) { box.innerHTML = '<p class="intro">खाते अभी चालू नहीं (Firebase config बाकी)।</p>'; return; }
+    box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p>यह पेज सिर्फ़ साइट के मालिक के लिए है।</p><button class="acgo" type="button" id="mlog">Google से लॉगिन</button><div class="acerr"></div></div>';
+    document.getElementById("mlog").onclick = function () {
+      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(render, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ मालिक के ईमेल से खुलता है।"; }); });
+    };
+    function render(L) {
+      var now = Date.now(), d1 = L.filter(function (u) { return now - u.created < 864e5; }).length, d7 = L.filter(function (u) { return now - u.created < 7 * 864e5; }).length, act = L.filter(function (u) { return now - u.seen < 7 * 864e5; }).length;
+      var vil = {}, fv = {}, vv = {}, vt = {};
+      L.forEach(function (u) {
+        var g = (u.village || "—").split(",")[0].trim(); vil[g] = (vil[g] || 0) + 1;
+        (u.fav || []).forEach(function (f) { fv[f.t || f.u] = (fv[f.t || f.u] || 0) + 1; });
+        (u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); });
+      });
+      function top(o, n) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n); }
+      L.sort(function (a, b) { return b.created - a.created; });
+      var csv = "नाम,गाँव,मोबाइल,सहमति,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return ['"' + (u.name || "").replace(/"/g, "'") + '"', '"' + (u.village || "").replace(/"/g, "'") + '"', u.consent ? u.id : "", u.consent ? "हाँ" : "नहीं", new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
+      box.innerHTML = '<div class="mst"><div><b>' + L.length + '</b><small>कुल खाते</small></div><div><b>' + d1 + '</b><small>आज जुड़े</small></div><div><b>' + d7 + '</b><small>7 दिन में</small></div><div><b>' + act + '</b><small>7 दिन में आए</small></div><div><b>' + L.filter(function (u) { return u.consent; }).length + '</b><small>संपर्क-सहमति</small></div></div>' +
+        '<p><a class="btn go" download="khate.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent("\ufeff" + csv) + '">⬇ पूरी सूची (CSV)</a></p>' +
+        '<h3 class="sec">🏡 गाँव-वार</h3><div class="chips wrapc">' + top(vil, 40).map(function (k) { return '<span class="chip">' + esc(k) + ' <small>' + vil[k] + '</small></span>'; }).join("") + '</div>' +
+        '<h3 class="sec">❤️ सबसे ज़्यादा पसंद के वीडियो</h3><ol class="mtop">' + top(vv, 15).map(function (k) { return '<li>' + esc(vt[k]) + ' <small>(' + vv[k] + ')</small></li>'; }).join("") + '</ol>' +
+        '<h3 class="sec">📜 सबसे ज़्यादा पसंद के पाठ</h3><ol class="mtop">' + top(fv, 15).map(function (k) { return '<li>' + esc(k) + ' <small>(' + fv[k] + ')</small></li>'; }).join("") + '</ol>' +
+        '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.village || "") + '</small><br><small>' + (u.consent ? '📱 <a href="https://wa.me/91' + u.id + '">' + u.id + '</a>' : "📱 (सहमति नहीं)") + ' · जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>';
+    }
+  }
+
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
@@ -516,7 +673,7 @@
     };
   }
   function markTab() {
-    setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0);
+    setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0); setTimeout(accBoot, 0); setTimeout(malik, 0);
     var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(sahitya|kosh|pasand)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
@@ -1227,7 +1384,7 @@
       }
       box.innerHTML = h;
     }
-    draw();
+    draw(); box.__draw = draw;
     box.addEventListener("click", function (e) {
       var t = e.target.closest("[data-pt]"); if (t) { tab = t.getAttribute("data-pt"); store.set("ptab", tab); draw(); return; }
       var b = e.target.closest("[data-pv]"); if (!b) return;

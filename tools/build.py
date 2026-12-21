@@ -40,7 +40,8 @@ for f in ("mb.woff2",):
     shutil.copy(ROOT / "fonts" / f, OUT / "fonts" / f)
 shutil.copy(ROOT / "src/app.css", OUT / "app.css")
 shutil.copy(ROOT / "src/app.js", OUT / "app.js")
-shutil.copy(ROOT / "src/vendor/qr.js", OUT / "qr.js")  # QR बनाने के लिए (शेयर-पत्र खुलने पर ही लोड)
+shutil.copy(ROOT / "src/vendor/qr.js", OUT / "qr.js")
+shutil.copy(ROOT / "src/vendor/fb.js", OUT / "fb.js")  # v35 खाते: Firebase auth+firestore (ज़रूरत पर ही लोड)  # QR बनाने के लिए (शेयर-पत्र खुलने पर ही लोड)
 ASSET_V = hashlib.sha1((ROOT / "src/app.css").read_bytes() + (ROOT / "src/app.js").read_bytes() + (ROOT / "data/chirja.json").read_bytes()).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
 LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
@@ -168,6 +169,12 @@ GA_ID = (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("ga4") o
 GA_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());'
            f'gtag("config","{GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>') if _re0.match(r"^G-[A-Z0-9]{4,}$", GA_ID) else ""
+
+
+# 👤 v35 खाते: data/site.json → "firebase": {apiKey, authDomain, projectId, appId, …} हो तभी चालू
+FB_CONF = json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("firebase") if (ROOT / "data/site.json").exists() else None
+FB_HEAD = f'<script>window.KC_FB={json.dumps(FB_CONF)};</script>' if FB_CONF and FB_CONF.get("apiKey") else ""
+GA_HEAD = GA_HEAD + FB_HEAD
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -419,6 +426,11 @@ page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसं�
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>❤️ मेरी पसंद</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya><p class="intro">जो वीडियो, चिरजा, छंद या रचना पसंद आए, उस पर ♡ दबाइए — सब यहाँ एक जगह, और पसंद के वीडियो आपकी अपनी प्लेलिस्ट बन जाते हैं। (यह सूची आपके फ़ोन में ही रहती है)</p><div id="pasand"></div>{FOOT}</div>')
 
+# 🔐 v35 मालिक का पेज — मेन्यू/sitemap में नहीं; असली ताला firestore.rules में
+page("/malik/", f"मालिक | {NAME}", "—",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🔐 मालिक</h1></div>{HZ}</header>'
+     f'<div class="wrap"><div id="malik"><p class="intro">लोड हो रहा है…</p></div>{FOOT}</div>', '<meta name="robots" content="noindex,nofollow">')
+
 # about
 page("/about/", f"इस साइट के बारे में | {NAME}", "करणी माँ की चिरजाएँ — उद्देश्य और संकलन।",
      f'<header class="top"><a class="back" href="/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>साइट के बारे में</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>'
@@ -426,6 +438,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<p>यह साइट करणी माँ, आवड़ माँ और चारण परंपरा की देवियों की चिरजाओं, तथा महात्मा ईसरदास जी जैसे संत-कवियों के साहित्य को एक जगह, सरल रूप में हर किसी तक पहुँचाने का एक छोटा-सा प्रयास है। उद्देश्य इतना ही है कि यह ज्ञान बिना किसी रुकावट के बहता रहे — मंदिर हो, घर हो या रात का जागरण, कोई भी फ़ोन पर बोल खोलकर सबके साथ गा सके, सुन सके और पढ़ सके।</p>'
      f'<p>हर चिरजा का एक स्थायी नंबर है; सामूहिक पाठ में बस नंबर बोलिए, सब वही चिरजा खोल लेंगे। हरिरस, देवियांण जैसे अमर ग्रंथ मूल पाठ और अर्थ के साथ यहाँ हैं, और कवियों की अपनी आवाज़ में रचनाएँ भी सुनी जा सकती हैं। पाठ जैसा स्रोत में मिला, वैसा ही रखा गया है — उसका एक अक्षर भी बिना जाँचे नहीं बदला जाता।</p>'
      f'<p>जो रचना मन को छू जाए, उसे एक बटन से आगे भेजिए, ताकि यह धरोहर अगली पीढ़ी तक पहुँचे। यह सेवा निःशुल्क है, और आगे और रचनाएँ व ग्रंथ जुड़ते रहेंगे।</p>'
+     f'<h2 class="sec">👤 अपना खाता और आपकी जानकारी</h2><p style="font-size:15px">खाता बनाना आपकी मर्ज़ी है। खाते में आपका शुभ नाम, गाँव और मोबाइल नंबर रहता है, ताकि फ़ोन बदलने पर भी आपकी पसंद और प्लेलिस्ट सुरक्षित रहे। मोबाइल नंबर आपकी पहचान है और PIN आपका ताला — कोई दूसरा आपका नंबर डालकर आपकी जानकारी नहीं देख सकता। यह जानकारी केवल संकलनकर्ता विक्रम चारण देख सकते हैं; किसी को बेची या दी नहीं जाती। आपसे संपर्क तभी होगा जब आप उसकी सहमति देंगे। "मेरा खाता" में जाकर आप कभी भी अपना खाता और सारी जानकारी हमेशा के लिए मिटा सकते हैं।</p>'
      f'<h2 class="sec">संकलनकर्ता</h2><p><b>विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़<br>गाँव- धारोई, बाड़मेर (राजस्थान)</p>'
      f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
      f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
