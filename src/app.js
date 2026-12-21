@@ -18,6 +18,38 @@
 
   /* ---------- ❤️ मेरी पसंद (फ़ोन में ही सेव) ---------- */
   function favs() { try { return JSON.parse(store.get("fav", "[]")) || []; } catch (e) { return []; } }
+  /* v34: ❤️ पसंद के वीडियो (प्लेलिस्ट) — फ़ोन में "vfav" */
+  function vfavs() { try { return JSON.parse(store.get("vfav", "[]")) || []; } catch (e) { return []; } }
+  function vsave(l) { store.set("vfav", JSON.stringify(l.slice(0, 300))); }
+  function isVfav(v) { return vfavs().some(function (f) { return f.v === v; }); }
+  function vitOf(b) { return { v: b.getAttribute("data-v"), k: b.getAttribute("data-k") || "", a: b.getAttribute("data-a") || "", n: b.getAttribute("data-n") || "", t: b.getAttribute("data-t") || "", s: b.getAttribute("data-s") || "" }; }
+  function toggleVfav(it) {
+    var l = vfavs(), i = -1;
+    l.forEach(function (f, j) { if (f.v === it.v) i = j; });
+    if (i >= 0) l.splice(i, 1); else l.unshift(it);
+    vsave(l); paintVfav();
+    if (i >= 0) toast("पसंद के वीडियो से हटाया"); else toast("❤️ पसंद के वीडियो में जुड़ गया — मेरी पसंद में चलाएँ");
+    return i < 0;
+  }
+  function paintVfav() {
+    var l = vfavs(), set = {}; l.forEach(function (f) { set[f.v] = 1; });
+    [].forEach.call(document.querySelectorAll("button.bj"), function (b) {
+      var h = b.querySelector(".vfh");
+      if (!h) { h = document.createElement("span"); h.className = "vfh"; h.setAttribute("role", "button"); h.setAttribute("aria-label", "पसंद के वीडियो में जोड़ें"); b.appendChild(h); }
+      var on = !!set[b.getAttribute("data-v")]; h.textContent = on ? "❤️" : "♡"; h.classList.toggle("on", on);
+    });
+    var mf = document.getElementById("minif"), m = document.getElementById("mini");
+    if (mf && m && m._it) mf.textContent = set[m._it.v] ? "❤️" : "♡";
+  }
+  window.addEventListener("click", function (e) { // कार्ड का ♡ — वीडियो चलाए बिना सिर्फ़ जोड़े (window-capture: बाकी सब से पहले)
+    if (!live()) return;
+    var h = e.target.closest && e.target.closest(".vfh"); if (!h) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    toggleVfav(vitOf(h.closest("button.bj")));
+  }, true);
+  var vfObs = new MutationObserver(function () { clearTimeout(vfObs.t); vfObs.t = setTimeout(function () { if (live()) paintVfav(); }, 120); });
+  vfObs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(paintVfav, 0);
   function isFav(u) { return favs().some(function (f) { return f.u === u; }); }
   function toggleFav(it) {
     var l = favs(), i = -1;
@@ -886,8 +918,12 @@
     var sm0 = store.get("minis2", "1") === "1"; m.classList.toggle("sm", sm0);
     var mala = store.get("mala", "0") === "1";
     m.setAttribute("data-n", n || "");
+    if (!b.__pl) window.__kcPL = null; // हाथ से दूसरा वीडियो → प्लेलिस्ट रुकी
+    m._it = vitOf(b); var PL = window.__kcPL;
     m.innerHTML = '<div class="mh"><span class="mg" aria-label="पकड़कर खिसकाएँ">⠿</span><span class="mt">🎵 <a href="/kalakar/' + esc(k) + '/">' + esc(a) + '</a>' + (n ? ' · <a href="/c/' + esc(n) + '/">चिरजा ' + esc(n) + '</a>' : "") + '</span>' +
       (n ? '<button class="mb ml' + (mala ? " on" : "") + '" type="button" id="minim" aria-label="चिरजा-माला: एक खत्म होते ही अगली" title="चिरजा-माला">🔁</button>' : "") +
+      '<button class="mb" type="button" id="minif" aria-label="पसंद के वीडियो में जोड़ें">' + (isVfav(v) ? "❤️" : "♡") + '</button>' +
+      (PL ? '<button class="mb" type="button" id="minin" aria-label="प्लेलिस्ट का अगला">⏭</button>' : "") +
       '<button class="mb" type="button" id="minis" aria-label="छोटा या बड़ा करें">' + (sm0 ? "⤢" : "⤡") + '</button>' +
       '<a class="mb" href="https://www.youtube.com/watch?v=' + v + (st0 ? '&t=' + st0 + 's' : "") + '" target="_blank" rel="noopener" aria-label="YouTube पर खोलें">↗</a><button class="mb" type="button" id="minix" aria-label="बंद करें">✕</button></div>' +
       '<iframe id="miniif" src="' + ytEmbed(v, st0) + '" title="' + esc(t || a) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
@@ -897,6 +933,8 @@
     document.getElementById("minix").onclick = function () { m.remove(); document.documentElement.classList.remove("mpopen"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } };
     document.getElementById("minis").onclick = function () { var sm = !m.classList.contains("sm"); m.classList.toggle("sm", sm); store.set("minis2", sm ? "1" : "0"); this.textContent = sm ? "⤢" : "⤡"; placeP(m, "minipos"); };
     dragP(m, m.querySelector(".mh"), "minipos");
+    document.getElementById("minif").onclick = function () { toggleVfav(m._it); };
+    if (PL) { document.getElementById("minin").onclick = function () { plNext(); }; var mt = m.querySelector(".mt"); if (mt) mt.insertAdjacentHTML("afterbegin", '<b class="plc">🎶 ' + (PL.i + 1) + "/" + PL.l.length + "</b> "); }
     var mb = document.getElementById("minim");
     if (mb) mb.onclick = function () { var on = store.get("mala", "0") !== "1"; store.set("mala", on ? "1" : "0"); mb.classList.toggle("on", on); toast(on ? "🔁 चिरजा-माला चालू — यह खत्म होते ही अगली चिरजा" : "चिरजा-माला बंद"); };
     miniWake();
@@ -907,6 +945,8 @@
     var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     var ended = d && ((d.event === "onStateChange" && d.info === 0) || (d.event === "infoDelivery" && d.info && d.info.playerState === 0));
     if (!ended) return;
+    var m0 = document.getElementById("mini");
+    if (m0 && window.__kcPL && !m0._ending) { m0._ending = 1; plNext(); return; }
     var m = document.getElementById("mini"); if (!m || store.get("mala", "0") !== "1" || m._ending) return;
     var n = +(m.getAttribute("data-n") || 0); if (!n) return;
     m._ending = 1;
@@ -1150,16 +1190,54 @@
       else location.href = "https://wa.me/?text=" + encodeURIComponent(txt);
     };
   }
+  function plPlay(list, i) {
+    if (!list.length) return;
+    window.__kcPL = { l: list, i: i };
+    var it = list[i], fb = document.createElement("button");
+    ["v", "k", "a", "n", "t", "s"].forEach(function (k) { if (it[k]) fb.setAttribute("data-" + k, it[k]); });
+    fb.__pl = 1; openMini(fb);
+  }
+  function plNext() {
+    var P = window.__kcPL; if (!P) return;
+    if (P.i + 1 >= P.l.length) { window.__kcPL = null; toast("🙏 पसंद की प्लेलिस्ट पूरी हुई"); return; }
+    plPlay(P.l, P.i + 1);
+  }
   function pasand() {
     var box = document.getElementById("pasand");
+    var tab = store.get("ptab", vfavs().length ? "v" : "p");
+    function vrow(f, i) {
+      return '<li class="pv"><img src="https://i.ytimg.com/vi/' + esc(f.v) + '/mqdefault.jpg" alt="" loading="lazy"><span class="pvx"><b>' + esc(f.t || "चिरजा") + '</b><small>🎤 ' + esc(f.a) + (f.n ? " · चिरजा " + esc(f.n) : "") + '</small></span>' +
+        '<span class="pvb"><button type="button" data-pv="play" data-i="' + i + '" aria-label="यहीं से चलाएँ">▶</button>' + (i ? '<button type="button" data-pv="up" data-i="' + i + '" aria-label="ऊपर करें">↑</button>' : "") + '<button type="button" data-pv="del" data-i="' + i + '" aria-label="हटाएँ">✕</button></span></li>';
+    }
+    function prow(f) {
+      var ext = /^https?:/.test(f.u);
+      return '<li class="kr"><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="n">' + (/^\/c\//.test(f.u) ? "🪔" : /^\/sahitya\//.test(f.u) ? "📜" : "📚") + '</span><span><span class="t">' + esc(f.t || f.u) + '</span><span class="tags">' + esc(f.s || "") + '</span></span>' + (ext ? '<i class="ext">↗</i>' : '<i class="cv">›</i>') + '</a><button class="fv on" type="button" data-u="' + esc(f.u) + '" aria-label="हटाएँ">❤️</button></li>';
+    }
     function draw() {
-      var l = favs();
-      box.innerHTML = l.length ? '<ul class="list klist">' + l.map(function (f) {
-        var ext = /^https?:/.test(f.u);
-        return '<li class="kr"><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="n">' + (/^\/c\//.test(f.u) ? "🪔" : /^\/sahitya\//.test(f.u) ? "📜" : "📚") + '</span><span><span class="t">' + esc(f.t || f.u) + '</span><span class="tags">' + esc(f.s || "") + '</span></span>' + (ext ? '<i class="ext">↗</i>' : '<i class="cv">›</i>') + '</a><button class="fv on" type="button" data-u="' + esc(f.u) + '" aria-label="हटाएँ">❤️</button></li>';
-      }).join("") + "</ul>" : '<div class="box" style="text-align:center;padding:24px 14px"><div style="font-size:40px">♡</div><p>अभी कुछ नहीं जुड़ा।<br>चिरजा, छंद या ज्ञान-कोश की किसी भी रचना पर ♡ दबाइए — वह यहाँ आ जाएगी।</p></div>';
+      var V = vfavs(), P = favs();
+      var g = { c: [], s: [], k: [] };
+      P.forEach(function (f) { (/^\/c\//.test(f.u) ? g.c : /^\/sahitya\//.test(f.u) ? g.s : g.k).push(f); });
+      var h = '<div class="ptabs"><button type="button" data-pt="v" class="' + (tab === "v" ? "on" : "") + '">🎵 पसंद के वीडियो <small>' + V.length + '</small></button><button type="button" data-pt="p" class="' + (tab === "p" ? "on" : "") + '">📜 पाठ व साहित्य <small>' + P.length + '</small></button></div>';
+      if (tab === "v") {
+        h += V.length ? '<div class="pplay"><button type="button" data-pv="all">▶ सब चलाएँ</button><button type="button" data-pv="mix">🔀 मिलाकर चलाएँ</button></div><ul class="pvl">' + V.map(vrow).join("") + "</ul><p class=\"intro\" style=\"font-size:13px\">एक वीडियो खत्म होते ही अगला अपने-आप चलेगा। सूची आपके फ़ोन में ही रहती है।</p>"
+          : '<div class="pempty"><div style="font-size:40px">♡</div><p>अभी कोई वीडियो नहीं जुड़ा।<br>किसी भी चिरजा-वीडियो के कोने में ♡ दबाइए, या चलते वीडियो की पट्टी पर ♡ — वह यहाँ आ जाएगा और आपकी अपनी प्लेलिस्ट बन जाएगी।</p></div>';
+      } else {
+        h += P.length ? [["c", "🪔 चिरजा-पाठ"], ["s", "📜 साहित्य"], ["k", "📚 ज्ञान-कोश"]].filter(function (x) { return g[x[0]].length; }).map(function (x) { return '<h3 class="sec">' + x[1] + ' <small>' + g[x[0]].length + '</small></h3><ul class="list klist">' + g[x[0]].map(prow).join("") + "</ul>"; }).join("")
+          : '<div class="pempty"><div style="font-size:40px">♡</div><p>अभी कुछ नहीं जुड़ा।<br>चिरजा, छंद या ज्ञान-कोश की किसी भी रचना पर ♡ दबाइए — वह यहाँ आ जाएगी।</p></div>';
+      }
+      box.innerHTML = h;
     }
     draw();
+    box.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-pt]"); if (t) { tab = t.getAttribute("data-pt"); store.set("ptab", tab); draw(); return; }
+      var b = e.target.closest("[data-pv]"); if (!b) return;
+      var k = b.getAttribute("data-pv"), i = +(b.getAttribute("data-i") || 0), V = vfavs();
+      if (k === "all") plPlay(V, 0);
+      else if (k === "mix") { var M = V.slice(); for (var j = M.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), x = M[j]; M[j] = M[r]; M[r] = x; } plPlay(M, 0); }
+      else if (k === "play") plPlay(V, i);
+      else if (k === "up" && i) { var y = V[i]; V[i] = V[i - 1]; V[i - 1] = y; vsave(V); draw(); }
+      else if (k === "del") { V.splice(i, 1); vsave(V); draw(); paintVfav(); toast("हटाया"); }
+    });
     docOn("click", function (e) { if (e.target.closest && e.target.closest("button.fv")) setTimeout(draw, 0); });
   }
   /* ---------- 📚 ज्ञान-कोश: वीडियो टैप पर ही लोड, खोज, कवि-छँटाई ---------- */

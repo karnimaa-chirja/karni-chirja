@@ -559,3 +559,22 @@ html.taalon .top{margin-top:190px}
 html.dark [data-al].near{background:rgba(76,175,80,.22)}
 [data-al].now{background:rgba(255,190,60,.55);box-shadow:-5px 0 0 #d9a441;color:#5a1408;font-weight:700}
 html.dark [data-al].now{background:rgba(255,190,60,.3);color:#ffe3a3}
+/* v34: ❤️ पसंद के वीडियो + प्लेलिस्ट */
+button.bj{position:relative}
+.vfh{position:absolute;top:6px;right:6px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(18,10,6,.62);color:#fff;font-size:17px;line-height:34px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vfh.on{background:rgba(255,255,255,.92)}
+.bjl .vfh{top:50%;transform:translateY(-50%);right:4px;width:30px;height:30px;line-height:30px;font-size:15px}
+.mini .plc{color:#ffd27a;font-size:12px;margin-right:4px}
+.ptabs{display:flex;gap:8px;margin:4px 0 12px}
+.ptabs button{flex:1;padding:12px 6px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-family:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}
+.ptabs button.on{background:var(--mar);color:#fff}.ptabs small{opacity:.8;font-weight:400}
+.pplay{display:flex;gap:8px;margin-bottom:10px}
+.pplay button{flex:1;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7a1f12,#b4561b);color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.pplay button+button{background:var(--card);color:var(--mar);box-shadow:var(--sh)}
+.pvl{list-style:none;margin:0;padding:0}
+.pv{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:8px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}
+.pv img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:#2a1a12}
+.pvx{flex:1;min-width:0;display:flex;flex-direction:column}.pvx b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pvx small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvb{display:flex;flex-direction:column;gap:4px}.pvb button{width:34px;height:30px;border:0;border-radius:10px;background:rgba(122,31,18,.1);color:var(--mar);font-size:14px;cursor:pointer}
+.pvb button[data-pv=play]{background:var(--mar);color:#fff}
+.pempty{text-align:center;padding:24px 14px;background:var(--card);border-radius:18px;box-shadow:var(--sh)}

@@ -407,7 +407,7 @@ HOME = (
     '<div class="sech"><h2>📜 साहित्य</h2><a href="/sahitya/">सब ›</a></div>'
     + HOME_SAH +
     '<a class="card srow kosh-cta" href="/kosh/"><span class="n">📚</span><span class="ax"><b>ज्ञान-कोश</b><small>माँ का गुणगान · कवि · ग्रंथ · चिरजा-वीडियो — चारण साहित्य की पूरी सूची</small></span><i class="cv">›</i></a>'
-    '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>जो चिरजा, छंद पसंद आए — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
+    '<a class="card srow" href="/pasand/"><span class="n">❤️</span><span class="ax"><b>मेरी पसंद</b><small>पसंद के वीडियो (प्लेलिस्ट), चिरजा, छंद — ♡ दबाएँ, सब यहाँ</small></span><i class="cv">›</i></a>'
     f'<a class="card srow" href="/karni-chirja.pdf"><span class="n">📕</span><span class="ax"><b>पूरी पुस्तक PDF</b><small>सभी {len(D)} चिरजाएँ — छापें या फ़ोन में रखें</small></span><i class="cv">›</i></a>'
     '<button class="card srow instbtn" type="button"><span class="n">📲</span><span class="ax"><b>फ़ोन में ऐप की तरह सेव करें</b><small>एक बार सेव करें — फिर बिना लिंक, बिना नेट खुलेगा</small></span><i class="cv">›</i></button>'
     f'<script id="aajd" type="application/json">{aaj}</script>{FOOT}</div>')
@@ -417,7 +417,7 @@ page("/", f"{NAME} — जागरण में सब साथ गाएँ �
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
 page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसंद की चिरजाएँ, छंद और रचनाएँ — एक जगह।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>❤️ मेरी पसंद</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya><p class="intro">जो चिरजा, छंद या रचना पसंद आए, उस पर ♡ दबाइए — सब यहाँ एक जगह। (यह सूची आपके फ़ोन में ही रहती है)</p><div class="box" id="pasand"></div>{FOOT}</div>')
+     f'<div class="wrap" data-sahitya><p class="intro">जो वीडियो, चिरजा, छंद या रचना पसंद आए, उस पर ♡ दबाइए — सब यहाँ एक जगह, और पसंद के वीडियो आपकी अपनी प्लेलिस्ट बन जाते हैं। (यह सूची आपके फ़ोन में ही रहती है)</p><div id="pasand"></div>{FOOT}</div>')
 
 # about
 page("/about/", f"इस साइट के बारे में | {NAME}", "करणी माँ की चिरजाएँ — उद्देश्य और संकलन।",
