@@ -481,7 +481,7 @@
     };
   }
   function markTab() {
-    setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0);
+    setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0);
     var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(sahitya|kosh|pasand)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
@@ -793,6 +793,7 @@
       '<button class="mb afl' + (store.get("afollow", "1") === "1" ? " on" : "") + '" type="button" id="afl" aria-label="पंक्ति के साथ पेज चले">↕</button></div>' +
       '<input class="apr" type="range" min="0" max="1000" value="0" aria-label="ऑडियो में आगे-पीछे"><div class="atm">0:00</div>';
     document.documentElement.classList.add("apopen");
+    m.classList.toggle("notime", !A.__T.length);
     dragP(m, m.querySelector(".ah"), "aminipos");
     m.querySelector(".apb").onclick = function () { if (A.paused) A.play(); else A.pause(); };
     document.getElementById("ax").onclick = closeAud;
@@ -832,6 +833,33 @@
     }
   }, true);
   if (window.__kcAU && document.getElementById("amini")) audPaint(window.__kcAU);
+  /* v30: 🎯 समय मिलाएँ — कान से सुनकर हर पंक्ति की शुरुआत पर टैप (?taal=1) */
+  function taalMode() {
+    var ab = document.querySelector("button.aplay"); if (!ab || !/[?&]taal=1/.test(location.search)) return;
+    var L = [].slice.call(document.querySelectorAll(".rread [data-al]")); if (!L.length) return;
+    var rec = [], i = 0, DELAY = 0.25, A = null;
+    var p = document.createElement("div"); p.className = "taal noprint";
+    p.innerHTML = '<div class="tth">🎯 समय मिलाएँ <small>हर पंक्ति गाना शुरू होते ही बड़ा बटन दबाएँ</small></div>' +
+      '<button class="tgo" type="button">▶ ऑडियो शुरू करें</button><button class="ttap" type="button" disabled>👆 यह पंक्ति शुरू</button>' +
+      '<div class="trow"><button type="button" class="trep">↺ यही दोबारा</button><button type="button" class="tun">⌫ हटाओ</button><button type="button" class="tdone">✅ भेजें</button></div><div class="tst"></div>';
+    document.body.appendChild(p); document.documentElement.classList.add("taalon");
+    function mark() {
+      L.forEach(function (x, k) { x.classList.toggle("tnext", k === i); x.classList.toggle("tdone2", k < i); });
+      if (L[i]) { var r = L[i].getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 260) L[i].scrollIntoView({ block: "center", behavior: "smooth" }); }
+      p.querySelector(".tst").textContent = rec.length + " टैप · अगली: " + (L[i] ? L[i].textContent.trim().slice(0, 34) : "सब पूरी ✅");
+    }
+    function now() { return Math.max(0, Math.round((A.currentTime - DELAY) * 100) / 100); }
+    p.querySelector(".tgo").onclick = function () { openAud(ab); A = window.__kcAU; A.currentTime = 0; A.play(); p.querySelector(".ttap").disabled = false; this.style.display = "none"; mark(); };
+    p.querySelector(".ttap").onclick = function () { if (!A || !L[i]) return; var k = L[i].getAttribute("data-al").split("-"); rec.push([now(), +k[0], +k[1]]); i++; mark(); };
+    p.querySelector(".trep").onclick = function () { if (!A || !i) return; var k = L[i - 1].getAttribute("data-al").split("-"); rec.push([now(), +k[0], +k[1]]); toast("↺ पंक्ति दोबारा दर्ज"); mark(); };
+    p.querySelector(".tun").onclick = function () { var r = rec.pop(); if (!r) return; var last = rec.length ? rec[rec.length - 1] : null; var same = last && last[1] === r[1] && last[2] === r[2]; if (!same && i > 0) i--; mark(); };
+    p.querySelector(".tdone").onclick = function () {
+      var t = "🎯 समय-तालिका: " + (document.querySelector(".binfo h2") || {}).textContent + "\n" + JSON.stringify(rec);
+      copyText(t).then(function () { toast("📋 कॉपी हो गया — Claude को भेज दें"); });
+      if (confirm("सूची कॉपी हो गई। WhatsApp खोलें?")) location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+    };
+    mark();
+  }
 
   /* ---------- 🎵 साथ चलता प्लेयर (v24): पेज बदलो, चिरजा बजती रहे ---------- */
   function ytEmbed(v, st0) {

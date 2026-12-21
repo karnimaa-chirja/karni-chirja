@@ -541,3 +541,15 @@ html.mpopen .wrap,html.mpopen #app{padding-bottom:calc(26vh + 60px)}
 .qsite{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:14px;color:var(--mute)}
 html.shsopen{overflow:hidden}
 html.dark .qrw{background:#fff}
+/* v30: समय के बिना ऑडियो — पद-छलांग छिपी; 🎯 समय मिलाएँ */
+.amini.notime #aprev,.amini.notime #anext,.amini.notime #afl{display:none}
+.taal{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:70;background:#120a06;color:#fde7c4;border-radius:16px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:560px;margin:0 auto}
+.tth{font-weight:800;color:#ffd27a}.tth small{display:block;font-weight:400;color:#fde7c4;font-size:12px}
+.taal button{font-family:inherit;border:0;border-radius:12px;cursor:pointer}
+.tgo,.ttap{display:block;width:100%;margin:8px 0;padding:16px;font-size:20px;font-weight:800;background:#ffd27a;color:#5a1408}
+.ttap:disabled{opacity:.4}
+.trow{display:flex;gap:6px}.trow button{flex:1;padding:10px 4px;background:rgba(255,255,255,.14);color:#fff;font-size:14px}
+.tst{font-size:12px;margin-top:6px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.taalon .top{margin-top:190px}
+.tnext{background:rgba(255,210,122,.45)!important;box-shadow:-4px 0 0 #d9a441}
+.tdone2{opacity:.55}
