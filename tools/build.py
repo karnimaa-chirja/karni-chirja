@@ -303,8 +303,10 @@ def gal(cards, key, first=36):
     if len(cards) <= first + 8:
         return f'<div class="kgal">{"".join(cards)}</div>'
     (OUT / "more").mkdir(exist_ok=True)
-    (OUT / "more" / f"{key}.json").write_text(json.dumps([ui.emo(c_) for c_ in cards[first:]], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return f'<div class="kgal">{"".join(cards[:first])}</div><button class="more" type="button" data-more="/more/{key}.json">▼ और {len(cards) - first} वीडियो दिखाएँ</button>'
+    rest = [ui.emo(c_) for c_ in cards[first:]]; P = 48  # v39: बाकी कार्ड 48-48 के टुकड़ों में — 17,000+ वीडियो पर भी सस्ता फ़ोन एक बार में थोड़ा ही ले
+    for i_ in range(0, len(rest), P):
+        (OUT / "more" / f"{key}-p{i_ // P}.json").write_text(json.dumps(rest[i_:i_ + P], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return f'<div class="kgal">{"".join(cards[:first])}</div><button class="more" type="button" data-more="/more/{key}-p" data-np="{(len(rest) + P - 1) // P}" data-left="{len(rest)}">▼ और {len(rest)} वीडियो दिखाएँ</button>'
 MATA_RX = [("करणी", "karni", r"करणी|करनी|करनल|करन्नल|किनियाण|मेहाई|आईनाथ|डाढाळी|डाढाली|देशनोक|देशाण"), ("आवड़", "aavad", r"आवड|आवड़|तेमड|तनोट|स्वांगिया|सांगिया"),
            ("हिंगलाज", "hinglaj", r"हिंगलाज|हिंगळाज|हिंगऴाज"), ("राजल", "rajal", r"राजल"), ("देवल", "deval", r"देवल"), ("बायण", "bayan", r"बायण"),
            ("इंद्र बाईसा", "indra-baisa", r"इंद्र|इन्द्र"), ("चंदू", "chandu", r"चंदू|चन्दू"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने"), ("सोनल", "sonal", r"सोनल"),
@@ -331,6 +333,7 @@ for b_, r_ in ALLB:
     m_ = bprim(b_)
     if m_: MATA.setdefault(m_, []).append((b_, r_))
 MORDER = sorted(MATA, key=lambda m: ([x[1] for x in PRIM] + ["mataji"]).index(m[1]) if m[1] in [x[1] for x in PRIM] + ["mataji"] else 99)
+import naksha as _nk; NAK = _nk.Naksha(ROOT, MATA_RX)  # v39: YouTube नक्शा
 def mcard(b_, r_, show_artist=True):
     lab = ("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (b_.get("रचना") or r_[4] or r_[2])[:60]
     links = []
@@ -470,7 +473,7 @@ for k in KORDER:
     page(f"/kalakar/{k}/", " — ".join(x_ for x_ in (v["नाम"], v.get("उपाधि", "")) if x_) + f" | चिरजा | {NAME}", v["नाम"] + (f" ({v['उपाधि']})" if v.get("उपाधि") else "") + f" की आवाज़ में करणी माँ की चिरजाएँ और चारण साहित्य — सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<h1>🎤 {e(v["नाम"])}</h1><div class="hsub">{e(" · ".join(x_ for x_ in (v.get("उपाधि", ""), f"{len(mine)} वीडियो") if x_))}</div></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>' f'<div class="khero">{kav(k, "kav lg")}<span><b>{e(v["नाम"])}</b><small>{e(" · ".join(x_ for x_ in (v.get("उपाधि", ""), f"{len(mine)} वीडियो") if x_))}</small><button class="yt bj kplay" type="button" data-v="{KPH.get(k, ("",))[0]}" data-k="{k}" data-a="{e(v["नाम"])}" data-t="">▶ सबसे लोकप्रिय चिरजा सुनें</button></span></div>'
-         f'{same_}{_mchips(mine)}{read_}{html_}' + others + f'{FOOT}</div>',
+         f'{NAK.kalakar(v)}{same_}{_mchips(mine)}{read_}{html_}' + others + f'{FOOT}</div>',
          crumb_ld(("कलाकार", "/kalakar/"), (v["नाम"], f"/kalakar/{k}/")))
     KURLS.append(f"/kalakar/{k}/")
 
@@ -497,7 +500,7 @@ for (nm, sl), l in MATA.items():
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -507,8 +510,14 @@ _npath = collections.Counter(c["tags"][0] for c in D)
 _mt = "".join(f'<a class="mt" href="/mata/{sl}/">{mimg(sl)}<span><b>{MDN(nm)}</b><small>' + (f'{gin(_npath[nm])} · ' if _npath.get(nm) else "") + f'{len(MATA[(nm, sl)])} वीडियो</small></span></a>' for nm, sl in MORDER)
 page("/mata/", f"माँ का गुणगान — {len(MORDER)} देवी शक्तियाँ | {NAME}", "करणी, आवड़, हिंगलाज, देवल, राजल, इंद्र बाईसा, चंदू माँ — हर माँ की चिरजाएँ और स्तुतियाँ एक जगह।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>माँ का गुणगान</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya>{pban("mata")}<div class="mgrid mts">{_mt}</div>{FOOT}</div>')
+     f'<div class="wrap" data-sahitya>{pban("mata")}<div class="mgrid mts">{_mt}</div>' + ('<a class="card srow" href="/youtube/"><span class="n">📺</span><span class="ax"><b>YouTube पर चिरजा चैनल</b><small>माँ के हिसाब से सैकड़ों चैनल</small></span><i class="cv">›</i></a>' if NAK.ok else "") + f'{FOOT}</div>')
 KURLS.append("/mata/")
+_yn, _yb = NAK.page_body(MORDER, MDN) if NAK.ok else (0, "")
+if _yn:
+    page("/youtube/", f"YouTube पर चिरजा चैनल — {_yn} चैनल | {NAME}", "करणी, आवड़, इंद्र बाईसा, देवल, सोनल और दूसरी माताजी की चिरजा डालने वाले YouTube चैनल — माँ के हिसाब से।",
+         f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>📺 YouTube पर चिरजा चैनल</h1></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya>{_yb}{FOOT}</div>')
+    KURLS.append("/youtube/")
 _sb = []
 for b_, r_ in ALLB:
     _m = bprim(b_)

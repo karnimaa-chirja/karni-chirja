@@ -12,6 +12,7 @@ seen = {}; pages = list(OUT.rglob("index.html")); more = list((OUT / "more").glo
 for f in pages + more:
     t = f.read_text(encoding="utf-8").replace('\\"', '"')
     ids = set(re.findall(r'\bid="([^"]+)"', t))
+    t = re.sub(r'data-more="([^"]+-p)" data-np="(\d+)"', lambda m: " ".join(f'data-more="{m.group(1)}{i}.json"' for i in range(int(m.group(2)))), t)  # v39: टुकड़े
     for u in set(re.findall(r'(?:href|src|data-more|data-flow)="([^"]+)"', t)):
         u = html.unescape(u)
         if u.startswith("#"):
@@ -36,7 +37,8 @@ for f in pages:
     t = f.read_text(encoding="utf-8")
     if '<nav class="tabbar' not in t: continue
     b = t[t.index('<div id="app">'):t.index('<nav class="tabbar')]
-    for m in re.findall(r'data-more="([^"?]+)', b): b += (OUT / m.strip("/")).read_text(encoding="utf-8").replace('\\"', '"')
+    for m, np_ in re.findall(r'data-more="([^"?]+)"(?: data-np="(\d+)")?', b):
+        for f_ in ([f"{m}{i}.json" for i in range(int(np_))] if np_ else [m]): b += (OUT / f_.strip("/")).read_text(encoding="utf-8").replace('\\"', '"')
     for m in re.findall(r'data-flow="([^"?]+)', b): b += "".join(f'href="{x["u"]}"' for x in json.load(open(OUT / m.strip("/"), encoding="utf-8"))["items"])
     u = "/" if f.parent == OUT else "/" + f.parent.relative_to(OUT).as_posix() + "/"
     G[u] = {unquote(re.split("[?#]", html.unescape(x))[0]) for x in re.findall(r'href="(/[^"]*)"', b)}

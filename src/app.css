@@ -1017,3 +1017,8 @@ html.bw .rn{background:#fff!important}html.bw .khero .kplay,html.bw .btn{color:#
 .sld{aspect-ratio:4/1}.pm .pb{padding:1vh 6vw}.pm .nx{min-height:0;padding:6px 6vw}
 }
 @media print{.xtra,.lsn,.pos{display:none!important}}
+/* v39 नक्शा */
+.nkx{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.nkr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-radius:14px;box-shadow:var(--sh);color:inherit;text-decoration:none}
+.nkr>span:first-child{font-size:22px}.nkr>span:nth-child(2){flex:1;display:flex;flex-direction:column}.nkr small{color:var(--mute)}.nkr i{font-style:normal;color:var(--mute)}
+.more2{display:block;text-align:center;padding:10px;font-weight:600;color:var(--mar);text-decoration:none}

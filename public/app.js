@@ -1037,6 +1037,17 @@ main.map(function (v) { return bjCard(v, n); }).join("") + '</div>' +
 }
 docOn("click", function (e) {
 var b = e.target.closest && e.target.closest("button.more[data-more]"); if (!b) return;
+var np = +(b.getAttribute("data-np") || 0);
+if (np) { // v39: टुकड़ों वाली सूची — हर दबाने पर अगला टुकड़ा (48 वीडियो)
+if (b.disabled) return;
+var pi = +(b.getAttribute("data-i") || 0), left = +b.getAttribute("data-left");
+b.disabled = true; b.textContent = "…";
+return getJ(b.getAttribute("data-more") + pi + ".json").then(function (L) {
+b.previousElementSibling.insertAdjacentHTML("beforeend", L.join("")); left -= L.length; b.disabled = false;
+b.setAttribute("data-i", pi + 1); b.setAttribute("data-left", left);
+if (pi + 1 >= np || left <= 0) b.remove(); else b.textContent = "▼ और " + left + " वीडियो दिखाएँ";
+}, function () { b.disabled = false; b.textContent = "नेट जाँचकर फिर दबाएँ"; });
+}
 var put = function (L) { var g = b.previousElementSibling, i = +(b.getAttribute("data-i") || 0), n = Math.min(i + 36, L.length);
 g.insertAdjacentHTML("beforeend", L.slice(i, n).join("")); b.setAttribute("data-i", n);
 if (n >= L.length) b.remove(); else b.textContent = "और " + (L.length - n) + " वीडियो दिखाएँ"; };
