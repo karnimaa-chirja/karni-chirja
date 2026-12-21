@@ -36,13 +36,14 @@ if __name__ == "__main__":
     for r in csv.DictReader(open(src, encoding="utf-8-sig")):
         if not (r.get("youtube_link") or "").strip(): continue
         text = (r.get("वीडियो_शीर्षक") or "") + " " + (r.get("पहली_पंक्ति") or "")
-        n, sc, sc2 = best(text, True)
+        g = (r.get("ग्रंथ") or "").strip()  # हरिरस/देवियांण पाठ — चिरजा से नहीं मिलाते
+        n, sc, sc2 = best(text, True) if not g else (0, 0, 0)
         m = "पक्का" if sc >= .75 and sc - sc2 > .1 else (f"शायद — शीर्षक-मिलान {int(sc*100)}%" + (" (दूसरी चिरजा से भी मिलता)" if sc - sc2 <= .1 else "") if sc >= .5 else "")
         stat["पक्का" if m == "पक्का" else "शायद" if m else "बिना-नंबर"] += 1
         dv = []
         for k, v in DEVI:
             if k in (r.get("देवी") or "") + text and v not in dv: dv.append(v)
-        rows.append({"प्रकार": "चिरजा", "चिरजा_नंबर": n if m else "", "ग्रंथ": "", "वीडियो_शीर्षक": re.sub(r"\s+", " ", r.get("वीडियो_शीर्षक", "")).strip(),
+        rows.append({"प्रकार": "ग्रंथ" if g else "चिरजा", "चिरजा_नंबर": n if m else "", "ग्रंथ": g, "वीडियो_शीर्षक": re.sub(r"\s+", " ", r.get("वीडियो_शीर्षक", "")).strip(),
             "youtube_link": r["youtube_link"].strip(), "चैनल": (r.get("चैनल") or "").strip(), "कलाकार": (r.get("कलाकार") or "").strip(),
             "artist_english": r.get("artist_english", ""), "views": r.get("views", ""), "likes": r.get("likes", ""), "अपलोड_तारीख": r.get("अपलोड_तारीख", ""),
             "अवधि": r.get("अवधि", ""), "मिलान": m, "नोट": r.get("नोट", ""), "देवी": ",".join(dv[:2]), "रचना": "", "रचनाकार": r.get("रचनाकार", ""), "बोल_लिंक": ""})

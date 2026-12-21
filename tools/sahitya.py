@@ -331,6 +331,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             crumbs((None, s.name)) +
             f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
             f'<small>{len(s.books) + len(other_own)} ग्रंथ</small></div></div>' +
+            (f'<a class="card srow" href="/kalakar/{e(s.meta["कलाकार"])}/"><span class="n">🎤</span><span class="ax"><b>इनकी आवाज़ में सुनें</b><small>कलाकार पेज — इनके गाए सारे वीडियो</small></span><i class="cv">›</i></a>' if s.meta.get("कलाकार") else "") +
             (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
             (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own])}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
             (f'<h2 class="sec">इनके बारे में ग्रंथ</h2><div class="books">{"".join(about)}</div>' if about else "") +

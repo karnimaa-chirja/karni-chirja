@@ -471,7 +471,7 @@ for k in KORDER:
     page(f"/kalakar/{k}/", " — ".join(x_ for x_ in (v["नाम"], v.get("उपाधि", "")) if x_) + f" | चिरजा | {NAME}", v["नाम"] + (f" ({v['उपाधि']})" if v.get("उपाधि") else "") + f" की आवाज़ में करणी माँ की चिरजाएँ और चारण साहित्य — सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<h1>🎤 {e(v["नाम"])}</h1><div class="hsub">{e(" · ".join(x_ for x_ in (v.get("उपाधि", ""), f"{len(mine)} वीडियो") if x_))}</div></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>' f'<div class="khero">{kav(k, "kav lg")}<span><b>{e(v["नाम"])}</b><small>{e(" · ".join(x_ for x_ in (v.get("उपाधि", ""), f"{len(mine)} वीडियो") if x_))}</small><button class="yt bj kplay" type="button" data-v="{KPH.get(k, ("",))[0]}" data-k="{k}" data-a="{e(v["नाम"])}" data-t="">▶ सबसे लोकप्रिय चिरजा सुनें</button></span></div>'
-         f'{NAK.kalakar(v)}{same_}{_mchips(mine)}{read_}{html_}' + others + f'{FOOT}</div>',
+         + (f'<a class="card srow" href="{v["साहित्य"]}"><span class="n">📖</span><span class="ax"><b>इनकी रचनाएँ पढ़ें — साहित्य</b><small>आरती, वांणी और दूसरी रचनाएँ</small></span><i class="cv">›</i></a>' if v.get("साहित्य") else "") + f'{NAK.kalakar(v)}{same_}{_mchips(mine)}{read_}{html_}' + others + f'{FOOT}</div>',
          crumb_ld(("कलाकार", "/kalakar/"), (v["नाम"], f"/kalakar/{k}/")))
     KURLS.append(f"/kalakar/{k}/")
 
@@ -893,9 +893,9 @@ for _base, _pu in SAH_PDF.items():
             assert _h.count(_ps) == 1, f"{_f}: PDF/सुनें बटन की जगह नहीं मिली"
             _h = _h.replace(_ps, _ps[:-6] + ui.emo(f'<a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>'), 1)
         if _tv and _f.parent == OUT / _base.strip("/") and '<nav class="rtoc' in _h:  # ग्रंथ-पेज: सबसे ऊपर चिरजा
-            _row = (f'<div class="bhj" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tv[0])} वीडियो <small>टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
-                    + "".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tv[0] if r_[6] != "अन्य") + "</div>"
-                    + (lambda o: f'<details class="bjo"><summary>🎤 अन्य ({len(o)})</summary><div class="bjr">{"".join(ytcard(r_[0], r_[1], r_[2], r_[3], r_[4], "", r_[2], r_[7]) for b_, r_ in o)}</div></details>' if o else "")([x for x in _tv[0] if x[1][6] == "अन्य"]) + "</div>")
+            _tl = sorted(_tv[0], key=lambda br: (bool(br[0].get("शायद")), -br[1][5], -_AV[br[1][1]]))  # v40.2: खुला, ज़्यादा सुने पहले
+            _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tl)} वीडियो <small>सबसे ज़्यादा सुने पहले · टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
+                    + "".join(ytcard(r_[0], r_[1], r_[2], (f"{vfmt(r_[5])} बार सुना गया" if r_[5] else r_[3]), r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tl) + "</div></div>")
             _h = _h.replace('<nav class="rtoc', ui.emo(_row) + '<nav class="rtoc', 1)
         _f.write_text(_h, encoding="utf-8")
 
