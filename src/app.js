@@ -513,7 +513,7 @@
       var u = me(); if (!u) return form("in");
       var nf = favs().length, nv = vfavs().length;
       B.innerHTML = '<div class="wlc sm"><div class="wpad">पधारो सा 🙏</div><div class="wname">' + esc(u.name) + ' हुकुम</div><div class="wvil">' + (u.village ? "🏡 " + esc(u.village) : "") + '</div><div class="wph">📱 ' + mask(u.phone) + '</div></div>' +
-        '<a class="acrow" href="/pasand/">❤️ मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
+        '<a class="acrow" href="/khata/">❤️ मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
         '<form class="acf ace"><label>शुभ नाम<input name="name" maxlength="60" value="' + esc(u.name || "") + '"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" value="' + esc(u.village || "") + '"></label><button class="acgo" type="submit">💾 बदलाव सेव करें</button><div class="acerr"></div></form>' +
         '<div class="acbtns"><button type="button" data-ac="out">🚪 बाहर निकलें</button><button type="button" data-ac="del" class="danger">🗑️ खाता मिटाएँ</button></div>';
       B.querySelector(".ace").onsubmit = function (e) {
@@ -531,13 +531,26 @@
     if (u) showMe(); else form(mode || "new");
   }
   function paintAccBar() {
-    var wrap = document.querySelector("[data-home], #pasand"); if (!wrap) return;
-    var host = document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode;
+    paintTabAcc(); khataPage();
+    var wrap = document.querySelector("[data-home], #pasand, #khata"); if (!wrap) return;
+    var host = document.getElementById("khata") || (document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode);
     if (!host || !window.KC_FB) return;
     var bar = document.getElementById("accbar");
     if (!bar) { bar = document.createElement("button"); bar.id = "accbar"; bar.type = "button"; bar.className = "accbar noprint"; host.insertBefore(bar, host.firstChild); bar.onclick = function () { openAcc(); }; }
     var u = me();
     bar.innerHTML = u ? '<span class="ai">🙏</span><span><b>पधारो सा, ' + esc(u.name) + ' हुकुम</b><small>मेरा खाता · पसंद सुरक्षित ✓</small></span><i>›</i>' : '<span class="ai">👤</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i>';
+  }
+  function paintTabAcc() {
+    var t = document.getElementById("tabacc"); if (!t) return; var u = me();
+    t.innerHTML = u ? '🙏<span>' + esc((u.name || "खाता").split(" ")[0].slice(0, 7)) + '</span>' : '👤<span>खाता</span>';
+  }
+  function khataPage() {
+    var k = document.getElementById("khata"); if (!k) return;
+    var u = me(), info = k.querySelector(".kinfo");
+    if (!info) { info = document.createElement("div"); info.className = "kinfo"; k.appendChild(info); }
+    info.innerHTML = (u ? '<div class="kgrid"><button type="button" class="kb" data-acc="">✏️ नाम / गाँव बदलें</button><a class="kb" href="#pasand">🎵 मेरी प्लेलिस्ट</a></div>'
+      : '<div class="pempty kwhy"><div style="font-size:42px">👤</div><b>अपना खाता क्यों बनाएँ?</b><p>आपकी पसंद की चिरजाएँ, वीडियो-प्लेलिस्ट और साहित्य हमेशा सुरक्षित रहें — फ़ोन बदलें तब भी, नए फ़ोन में खाता खोलते ही सब वापस। बस नाम, गाँव, मोबाइल नंबर और अपना 6 अंकों का PIN।</p><div class="kgrid"><button type="button" class="kb on" data-acc="new">✨ नया खाता बनाएँ</button><button type="button" class="kb" data-acc="in">🔑 खाता खोलें</button></div></div>') +
+      (store.get("kcowner", "") === "1" ? '<a class="acrow" href="/malik/">🔐 मालिक का पेज <small>कितने लोग जुड़े, उनकी पसंद</small><i>›</i></a>' : "");
   }
   function accNudge(why) { // ज़बरदस्ती नहीं — कभी-कभी विनम्र याद
     if (!window.KC_FB || me()) return;
@@ -576,7 +589,7 @@
     if (!window.KC_FB) { box.innerHTML = '<p class="intro">खाते अभी चालू नहीं (Firebase config बाकी)।</p>'; return; }
     box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p>यह पेज सिर्फ़ साइट के मालिक के लिए है।</p><button class="acgo" type="button" id="mlog">Google से लॉगिन</button><div class="acerr"></div></div>';
     document.getElementById("mlog").onclick = function () {
-      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(render, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ मालिक के ईमेल से खुलता है।"; }); });
+      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(function (L) { store.set("kcowner", "1"); render(L); }, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ मालिक के ईमेल से खुलता है।"; }); });
     };
     function render(L) {
       var now = Date.now(), d1 = L.filter(function (u) { return now - u.created < 864e5; }).length, d7 = L.filter(function (u) { return now - u.created < 7 * 864e5; }).length, act = L.filter(function (u) { return now - u.seen < 7 * 864e5; }).length;
@@ -674,7 +687,7 @@
   }
   function markTab() {
     setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0); setTimeout(accBoot, 0); setTimeout(malik, 0);
-    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(sahitya|kosh|pasand)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(khata|pasand)\//.test(p) ? "/khata/" : /^\/(sahitya|kosh)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
 

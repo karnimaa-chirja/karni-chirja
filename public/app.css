@@ -604,3 +604,10 @@ button.bj{position:relative}
 .mtop{padding-left:22px}.mtop li{margin:4px 0;font-size:14px}
 .mus{list-style:none;padding:0}.mus li{padding:10px 12px;margin:6px 0;background:var(--card);border-radius:12px;box-shadow:var(--sh)}
 .acb{padding-top:54px}
+/* v36: मेरा खाता पेज */
+.kgrid{display:flex;gap:8px;margin:10px 0}
+.kb{flex:1;display:flex;align-items:center;justify-content:center;padding:13px 8px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-family:inherit;font-size:15px;font-weight:800;color:var(--mar);text-decoration:none;cursor:pointer;text-align:center}
+.kb.on{background:linear-gradient(135deg,#7a1f12,#b4561b);color:#fff}
+.kwhy b{display:block;color:var(--mar);font-size:18px;margin:4px 0}.kwhy p{font-size:14.5px;color:var(--mute);line-height:1.6}
+.tabbar a span,.tabbar .tsh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px}
+@media (max-width:380px){.tabbar a,.tabbar .tsh{font-size:17px}.tabbar a span,.tabbar .tsh span{font-size:10.5px}}

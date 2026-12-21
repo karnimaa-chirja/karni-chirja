@@ -161,6 +161,7 @@ FOOT = (f'<div class="foot">संकलन एवं सेवा: <b>विक
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
         '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kalakar/" data-tab="/kalakar/">🎤<span>कलाकार</span></a>'
+        '<a href="/khata/" data-tab="/khata/" id="tabacc">👤<span>खाता</span></a>'
         '<button class="tsh" type="button" data-sh="sheet" aria-label="यह पेज शेयर करें — WhatsApp, लिंक, QR">📤<span>शेयर</span></button></nav>')
 
 
@@ -422,6 +423,9 @@ page("/", f"{NAME} — जागरण में सब साथ गाएँ �
      HOME, f'<script type="application/ld+json">{home_ld}</script>')
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
+page("/khata/", f"मेरा खाता | {NAME}", "अपना खाता — पसंद के वीडियो, प्लेलिस्ट और रचनाएँ हमेशा सुरक्षित।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>👤 मेरा खाता</h1></div>{HZ}</header>'
+     f'<div class="wrap" data-sahitya><div id="khata"></div><h2 class="sec">❤️ मेरी पसंद</h2><div id="pasand"></div>{FOOT}</div>')
 page("/pasand/", f"मेरी पसंद | {NAME}", "आपकी पसंद की चिरजाएँ, छंद और रचनाएँ — एक जगह।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>❤️ मेरी पसंद</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya><p class="intro">जो वीडियो, चिरजा, छंद या रचना पसंद आए, उस पर ♡ दबाइए — सब यहाँ एक जगह, और पसंद के वीडियो आपकी अपनी प्लेलिस्ट बन जाते हैं। (यह सूची आपके फ़ोन में ही रहती है)</p><div id="pasand"></div>{FOOT}</div>')
