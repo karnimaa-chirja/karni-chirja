@@ -909,7 +909,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .wrap{overflow-wrap:break-word}
 /* --- माँ की तस्वीर न हो तो मंदिर-खाना --- */
 .mts .mph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;padding:0;background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#8B1E1E,#4a1210);color:#F6CE78}
-.mts .mph .ic{width:44px;height:44px;stroke-width:1.3;margin:0}
+.mts .mt span.mph{display:flex;align-items:center;justify-content:center;padding:0}.mts .mph .ic{width:52px;height:52px;stroke-width:1.2;margin:0}
 .mph-rajal,.mph-sonal{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#2f6b4f,#143527)!important}
 .mph-deval,.mph-mogal{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#4a55a0,#23275c)!important}
 .mph-bayan,.mph-khodiyar{background:url(/img/orn.svg) center/150px no-repeat,linear-gradient(140deg,#8a3d79,#451a42)!important}

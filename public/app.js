@@ -1238,6 +1238,7 @@ if (!m) { m = document.createElement("div"); m.id = "mini"; m.className = "mini 
 var sm0 = store.get("minis2", "1") === "1"; m.classList.toggle("sm", sm0);
 var mala = store.get("mala", "0") === "1";
 m.setAttribute("data-n", n || "");
+if (!b.__pl && !b.__auto) window.__kcBad = 0;
 if (!b.__pl) window.__kcPL = null; // हाथ से दूसरा वीडियो → प्लेलिस्ट रुकी
 m._it = vitOf(b); m._ending = 0; var PL = window.__kcPL; // v43: हर नए वीडियो पर गिनती नए सिरे से — पहले प्लेलिस्ट/माला दूसरे वीडियो के बाद रुक जाती थी
 m.innerHTML = '<div class="mh"><span class="mg" aria-label="पकड़कर खिसकाएँ">' + ic("grip") + '</span><span class="mt"></span>' +
@@ -1261,23 +1262,26 @@ if (mb) mb.onclick = function () { var on = store.get("mala", "0") !== "1"; stor
 miniWake();
 }
 function playRow(r, n) { // [वीडियो, कलाकार-पता, नाम, उपाधि, शीर्षक, सुने, समूह, शुरू]
-var f = document.createElement("button"); f.setAttribute("data-v", r[0]); f.setAttribute("data-k", r[1]); f.setAttribute("data-a", r[2]); f.setAttribute("data-t", r[4] || ""); f.setAttribute("data-n", n); if (r[7]) f.setAttribute("data-s", r[7]); openMini(f);
+var f = document.createElement("button"); f.setAttribute("data-v", r[0]); f.setAttribute("data-k", r[1]); f.setAttribute("data-a", r[2]); f.setAttribute("data-t", r[4] || ""); f.setAttribute("data-n", n); if (r[7]) f.setAttribute("data-s", r[7]); f.__auto = 1; openMini(f);
 }
-function miniBad() { // YouTube से हटा या रोका हुआ वीडियो: प्लेलिस्ट में अगला; चिरजा में अगले कलाकार की आवाज़
-var m = document.getElementById("mini"); if (!m || m._ending) return; m._ending = 1;
-var v = m._it.v, n = +(m.getAttribute("data-n") || 0), no = "यह वीडियो YouTube पर अब नहीं मिल रहा";
-if (window.__kcPL) { toast(no + " — अगला चला रहे हैं"); plNext(); return; }
-if (!n) { toast(no); return; }
+function miniBad() { // YouTube से हटा या यहाँ रोका हुआ वीडियो: प्लेलिस्ट में अगला; चिरजा में अगले कलाकार की आवाज़
+var m = document.getElementById("mini"); if (!m || m._ending) return; m._ending = 1; window.__kcBad = (window.__kcBad || 0) + 1;
+var v = m._it.v, n = +(m.getAttribute("data-n") || 0), no = "यह वीडियो यहाँ नहीं चल पाया", P = window.__kcPL;
+function yt() { toast(no, "YouTube पर खोलें", function () { window.open("https://www.youtube.com/watch?v=" + v, "_blank", "noopener"); }); }
+if (window.__kcBad > 3) return yt(); // लगातार तीन नहीं चले तो दिक्कत वीडियो की नहीं — पूरी सूची न दौड़े
+if (P && P.i + 1 < P.l.length) { plNext(); toast(no + " — अगला चला रहे हैं"); return; }
+if (P || !n) return yt();
 DP().then(function (DD) {
 var L = DD[n - 1].yv || [], i = -1; L.forEach(function (r, j) { if (r[0] === v) i = j; });
-if (i >= 0 && L[i + 1]) { playRow(L[i + 1], n); toast(no + " — अब " + L[i + 1][2] + " की आवाज़ में"); } else toast(no);
-}).catch(function () {});
+if (i >= 0 && L[i + 1]) { playRow(L[i + 1], n); toast(no + " — अब " + L[i + 1][2] + " की आवाज़ में"); } else yt();
+}).catch(yt);
 }
 winOn("message", function (e) {
 if (!/youtube(-nocookie)?\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
 var d, fr = document.getElementById("miniif"); if (!fr || e.source !== fr.contentWindow) return; // सिर्फ़ अभी चल रहा वीडियो, हटाया हुआ नहीं
 try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
 if (d && d.event === "onError") { miniBad(); return; }
+if (d && (d.info === 1 && d.event === "onStateChange" || d.info && d.info.playerState === 1)) window.__kcBad = 0;
 var ended = d && ((d.event === "onStateChange" && d.info === 0) || (d.event === "infoDelivery" && d.info && d.info.playerState === 0));
 if (!ended) return;
 var m0 = document.getElementById("mini");
@@ -1347,7 +1351,7 @@ return '<section class="jud noprint"><h3>इससे जुड़ा</h3>' +
 function lsnRow(c, n) { // v40: पाठ के ऊपर एक पंक्ति — सबसे ऊपर वाले कलाकार की आवाज़ + "सभी ↓"
 var l = c.yv || []; if (!l.length) return "";
 var v = l.filter(function (x) { return x[6] !== "अन्य"; })[0] || l[0];
-return '<div class="lsn noprint"><button class="yt bj lp" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + '><i>' + ic("play") + '</i><span>सुनें · ' + esc(v[2]) + '</span></button><a class="lall" href="#bhj' + n + '">सभी ' + l.length + ' ↓</a></div>';
+return '<div class="lsn noprint"><button class="yt bj lp" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + '><i>' + ic("play") + '</i><span>सुनें · ' + esc(v[2]) + '</span></button>' + (l.length > 1 ? '<a class="lall" href="#bhj' + n + '">सभी ' + l.length + ' ↓</a>' : "") + '</div>';
 }
 function xsum(c) { var k = (c.yv || []).length; return (k ? k + " वीडियो · " : "") + "कलाकार और जुड़ी चिरजाएँ"; }
 function xtraHTML(c, n) { return bhajanRow(c, n) + related(c) + koshMore(c); }
