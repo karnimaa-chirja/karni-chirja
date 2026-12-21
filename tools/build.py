@@ -583,11 +583,10 @@ AAJ = f'<a class="aajl" href="/c/{_ajc["n"]}/"><span class="n">{_ajc["n"]}</span
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
     '<div class="wrap" data-home>'
-    '<section class="hero">' + SHOW +
-    f'<div class="hx"><label class="hl" for="ni"><b>नंबर बोलिए, सब साथ गाइए</b><small>जागरण में सबके फ़ोन पर एक ही चिरजा के बोल, कोई पीछे न छूटे</small></label>{STEPS}'
-    f'<form class="numbar" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form></div></section>'
     '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button>'
+    '<section class="hero">' + SHOW + '</section>'
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'
+    f'<form class="numbar nb2" id="nf" action="/chirja/"><label class="nbl" for="ni"><b>🔢 चिरजा नंबर</b><small>जागरण में सब साथ गाएँ</small></label><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
     '<div class="card aaj" id="cont"></div>' + f'<div class="card aaj" id="aaj">{AAJ}</div>'
     f'<div class="duo" id="duo">{ACCB}{INSTB}</div>'
     + MRING + ARING +
