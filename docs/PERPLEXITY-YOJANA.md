@@ -26,6 +26,8 @@
 
 **गली की CSV का आयात (क्रम से):** ① `python3 tools/aarti_darshan.py आई.csv /tmp/baki.csv` — लाइव आरती/दर्शन/सत्संग अलग (`data/aarti-darshan.json` → पेज `/aarti-darshan/`, चिरजाओं में नहीं; विक्रम जी का फ़ैसला 21-12-2026) ② `python3 tools/chirja_milan.py /tmp/baki.csv data/bhajan-csv/gherav-<नाम>.csv` ③ `python3 tools/bhajan_import.py data/bhajan-csv/gherav-<नाम>.csv` ④ build + check_site + push।
 
+**गली 1 से सीखा (आयात करते समय):** अधूरे नाम ("नारायण दान जी", "गोविन्द दान जी", "शंकर दान जी") चैनल/शीर्षक देखकर पूरे नाम पर; जयकारा/तारीख़ वाले बिना-गीत क्लिप और आमंत्रण छोड़ना; जिस नाम पर शक हो (जैसे रिड़मलदांन चैनल के "रतनदांन बारहठ") उसे रोककर विक्रम जी से पूछना।
+
 **ढीले से कड़े की ओर:** चरण 1-2 में कोई कड़ी शर्त नहीं — Perplexity सब लिखे, शक हो तो "पक्का नहीं"। छाँटने और मिलाने का काम हमारा टूल करता है (`tools/chirja_milan.py`, टेर के शब्द ≥75% और दूसरी चिरजा से साफ़ आगे → पक्का; 50-75% → शायद; कम → सिर्फ़ कलाकार/माँ के पेज पर)।
 
 **छोड़ी गई (बार-बार नहीं मिलीं, अभी पीछा नहीं):** 12, 14, 28, 29, 30, 48, 52, 54, 58 — घेराव में कहीं अपने-आप आ गईं तो टूल पकड़ लेगा।
@@ -62,8 +64,9 @@
 | # | काम | स्थिति |
 |---|-----|--------|
 | घ1 | चरण 1 गाँव — चैनल + गायक नक्शा (`docs/gherav-1-gaon.md`) | ✅ 21-12-2026: 599 चैनल, 1,046 गायक → `data/gherav/channels.csv`, `singers.csv`। चारण-देवी वाले, कमी ≥15 वाले 320 चैनल क्रम से `data/gherav/gali-kram.json` (p0 = चारण गायक/राजस्थानी, p1 = बाकी राजस्थानी, p2 = गुजराती); कुल कमी ~17,000 वीडियो |
-| घ2-1 | गली 1: chirja karni indar, रिड़मलदांन (Ridmal dan charan), Karni Kripa Studio Deshnoke, shree karni indar maa kirpa (~740) → `docs/gherav-2-gali-1.md` | ⏳ 21-12-2026 को दिया |
-| घ2-2… | अगली गलियाँ: `gali-kram.json` के क्रम से 4-4 चैनल (~600-800 वीडियो) — अगला: RJ Bhakti, T-Series Chirja, RGC MUSIC SARDARSHAHAR, Harish dan Charan | कतार में |
+| घ2-1 | गली 1: chirja karni indar, रिड़मलदांन (Ridmal dan charan), Karni Kripa Studio Deshnoke, shree karni indar maa kirpa → `docs/gherav-2-gali-1.md` | ✅ 21-12-2026: 1,278 पंक्तियाँ → 645 लाइव आरती (/aarti-darshan/), 587 नए वीडियो, 33 छोड़े; कच्ची फ़ाइलें `data/gherav/gali1/` |
+| घ2-2 | गली 2: RJ Bhakti, T-Series Chirja, RGC MUSIC SARDARSHAHAR, Harish dan Charan, Gigal Sena → `docs/gherav-2-gali-2.md` | ⏳ 21-12-2026 को दिया |
+| घ2-3… | अगली गलियाँ: `gali-kram.json` के क्रम से 4-5 चैनल — अगला: Sanwal dan depawat Pappu dan charan, FORT KERIYA KHURD, Richhpal Rajwadi official, श्री देवल माता सेवा संस्थान, Shree Gigal Darshan | कतार में |
 | घ3… | चरण 3 मोहल्ला — गायक-दर-गायक (पहले चारण गायक) | कतार में |
 | घ4… | चरण 4 घर — बिना गायक-नाम के ~752 वीडियो, 60-60 करके | कतार में |
 | अलग | ग्रंथ-वीडियो (हरिरस, देवियांण, करण बत्तीसी, ईसरदास बत्तीसी, अष्ट पदी); बोल के लिंक (सिर्फ़ लिंक); गुजराती चारण कवियों की स्तुतियाँ | चरण 2-3 में अपने-आप आएँगे; बचे तो अलग |
