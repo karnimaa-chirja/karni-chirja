@@ -59,7 +59,10 @@ def book_line(b):
     vt = f" · ▶ {v} वीडियो" if v else ""
     if b.parent:
         return f'“{b.parent.d["शीर्षक"]}” पुस्तक से{vt}'
-    return f'{type_count(b)} · {len(b.d["खंड"])} खंड{vt}'
+    if not b.chh:
+        return b.d.get("रचना_प्रकार", "रचना") + vt
+    nk = len(b.d["खंड"])
+    return f'{type_count(b)}' + (f' · {nk} खंड' if nk > 1 else "") + vt
 
 
 def type_count_n(nums):
@@ -75,6 +78,12 @@ def type_count(b):
     for _, x, _ in b.chh:
         c[x["प्रकार"]] = c.get(x["प्रकार"], 0) + 1
     return " · ".join(f"{v} {k}" for k, v in c.items()) or "छंद"
+
+
+def tek(book, rr):
+    """टेक (बार-बार आने वाली पंक्ति) — अलग रंग के लिए class; पाठ नहीं बदलता."""
+    t = plain(rr).strip().lstrip("'")
+    return " tek" if any(t.startswith(p) for p in book.d.get("टेक", [])) else ""
 
 
 def is_chhand(x):
@@ -153,7 +162,10 @@ def render_items(pg, book, items, depth=0):
             book.img_i += 1
             continue
         p = x.get("पाठ", [])
-        body = "<br>".join(runs(pg, l) for l in p) if is_lines(p) else runs(pg, p)
+        if is_lines(p) and t == "पद्य" and book.d.get("टेक"):
+            body = "".join(f'<span class="pl{tek(book, l)}">{runs(pg, l)}</span>' for l in p)
+        else:
+            body = "<br>".join(runs(pg, l) for l in p) if is_lines(p) else runs(pg, p)
         cls = {"शीर्षक": "s-title", "छंद-नाम": "s-cn", "पद्य": "s-pd"}.get(t, "s-gd")
         h.append(f'<p class="tx {cls}">{body}</p>')
     return "".join(h)
@@ -219,6 +231,7 @@ class Sant:
             self.books.sort(key=lambda b: order.index(b.id) if b.id in order else 999)
         self.name = meta.get("नाम") or (self.books[0].d.get("विषय_संत", [None])[0] if self.books else None) or self.id
         self.intro = meta.get("परिचय", "")
+        self.meta = meta
 
 
 def load(ROOT):
@@ -272,7 +285,17 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     for s in sants:
         own, about = [], []
         intros = []
-        stem = s.name.replace("महात्मा ", "").replace(" जी", "").strip()
+        stem = s.name.replace("महात्मा ", "").replace(" जी", "").strip().split()[0]
+        def bcard(b, by_=True):
+            d = b.d
+            by = d.get("रचयिता", "")
+            return (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
+                    + (f'<small class="by">रचयिता: {e(by)}</small>' if by_ and by else "") +
+                    f'<small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>')
+        BYID = {x.id: x for x in sants}
+        stuti = [bcard(bb) for si_, bi_ in s.meta.get("स्तुति", []) if si_ in BYID for bb in BYID[si_].books if bb.id == bi_]
+        other_own = [bb for x in sants if x is not s for bb in x.books if not bb.parent and stem in bb.d.get("रचयिता", "")]
+        sampadit = [bcard(bb) for x in sants if x is not s for bb in x.books if not bb.parent and stem in bb.d.get("संपादक", "") and bb not in other_own]
         for b in s.books:
             d = b.d
             by = d.get("रचयिता", "")
@@ -288,9 +311,11 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
             f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
-            f'<small>{len(s.books)} ग्रंथ</small></div></div>' +
-            (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own)}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
+            f'<small>{len(s.books) + len(other_own)} ग्रंथ</small></div></div>' +
+            (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
+            (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own])}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
             (f'<h2 class="sec">इनके बारे में ग्रंथ</h2><div class="books">{"".join(about)}</div>' if about else "") +
+            (f'<h2 class="sec">इनके द्वारा संपादित ग्रंथ</h2><div class="books">{"".join(sampadit)}</div>' if sampadit else "") +
             (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else ""),
             h1=s.name)
 
@@ -322,7 +347,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 chips.append(f'<a class="chip" href="#k{ki}">{e(k["शीर्षक"])}</a>')
                 sec_ = [f'<section class="rk" id="k{ki}"><h3 class="rkh"><span>{pg.txt(k["शीर्षक"])}</span>' + (f'<small>{e(type_count_n(nums))}</small>' if nums else "") + '</h3>']
                 if has_prose(k):
-                    sec_.append(f'<div class="rkp">{render_items(pg, b, k.get("सामग्री", []))}</div>')
+                    sec_.append(f'<div class="rkp{" aarti" if k.get("शैली") == "आरती" else ""}">{render_items(pg, b, k.get("सामग्री", []))}</div>')
                 last_pr = None
                 for n, c in nums:
                     pr_ = b.prasang.get(id(c))
@@ -330,8 +355,9 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                         sec_.append(f'<div class="prs">{pg.txt(pr_)}</div>')
                     last_pr = pr_
                     mp = c["मूल_पाठ"]
-                    lines = "".join(f'<div class="ln">{runs(pg, l)}</div>' for l in mp) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
-                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>अर्थ ▾</i></a></div>')
+                    lines = "".join(f'<div class="ln{tek(b, l)}">{runs(pg, l)}</div>' for l in mp) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
+                    has_a = bool(c.get("व्याख्या") or c.get("शब्दार्थ"))
+                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn{"" if has_a else " na"}" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>{"अर्थ ▾" if has_a else "›"}</i></a></div>')
                 read.append("".join(sec_) + "</section>")
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
@@ -392,7 +418,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                     k_ = ids.get(t.strip())
                     return f"#{k_}" if k_ else None
                 mp = c["मूल_पाठ"]
-                mool = "".join(f'<div class="ln"><span>{runs(pg, l, sup_href)}</span></div>' for l in mp) if is_lines(mp) else f'<div class="ln"><span>{runs(pg, mp, sup_href)}</span></div>'
+                mool = "".join(f'<div class="ln{tek(b, l)}"><span>{runs(pg, l, sup_href)}</span></div>' for l in mp) if is_lines(mp) else f'<div class="ln"><span>{runs(pg, mp, sup_href)}</span></div>'
                 vy = c.get("व्याख्या") or []
                 vyh = f'<div class="h">{pg.txt(c["व्याख्या_शीर्षक"])}</div>' if c.get("व्याख्या_शीर्षक") else ""
                 vyb = "".join(f'<p class="tx">{runs(pg, p if isinstance(p, list) else [p])}</p>' for p in vy)
@@ -416,7 +442,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     return urls
 
 
-def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल")):
+def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल", "विषय_संत", "टेक", "रचना_प्रकार", "शैली")):
     if isinstance(o, str):
         yield o
     elif isinstance(o, list):

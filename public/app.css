@@ -475,3 +475,14 @@ a.rcn.on i{color:var(--gold,#d9a441)}
 .mini.sm .mh{padding:4px 4px 4px 8px;font-size:12px;gap:3px}.mini.sm .mb{width:28px;height:28px;font-size:13px}
 .mini.sm iframe{max-height:none;height:128px}
 html.mpopen.minisml .wrap{padding-bottom:200px}
+/* v25: आरती व वांणी — टेक अलग रंग */
+.lyr .ln.tek,.ln.tek{color:var(--mar);font-weight:700}
+.rkp.aarti{text-align:center;background:linear-gradient(180deg,rgba(217,164,65,.14),transparent);border-radius:16px;padding:14px 8px}
+.rkp.aarti:before{content:"🪔";display:block;font-size:40px;line-height:1.2}
+.rkp.aarti .tx{margin:0 0 18px}
+.rkp.aarti .s-cn{font-weight:800;color:var(--mar)}
+.rkp.aarti .s-pd .pl,.rkp .s-pd .pl{display:block}
+.rkp.aarti .s-pd .pl.tek{color:#b4561b;font-weight:800}
+html.dark .rkp.aarti .s-pd .pl.tek,html.dark .ln.tek{color:#ffc76a}
+.rkp.aarti .s-gd{font-size:.9em;opacity:.85}
+.books.stuti .book{border:2px solid rgba(217,164,65,.55)}

@@ -568,7 +568,7 @@
   /* ग्रंथ-पेज (लगातार पाठ): "अर्थ ›" दबाने पर वहीं नीचे अर्थ खुले, दूसरे पेज पर न जाए */
   var ARTH = {};
   docOn("click", function (e) {
-    var a = e.target.closest && e.target.closest("a.rcn"); if (!a) return;
+    var a = e.target.closest && e.target.closest("a.rcn"); if (!a || a.classList.contains("na")) return;
     e.preventDefault();
     var rc = a.closest(".rc"), nx = rc.nextElementSibling;
     if (nx && nx.classList.contains("rca")) { nx.remove(); a.classList.remove("on"); return; }
