@@ -612,3 +612,5 @@ button.bj{position:relative}
 .tabbar a span,.tabbar .tsh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px}
 @media (max-width:380px){.tabbar a,.tabbar .tsh{font-size:17px}.tabbar a span,.tabbar .tsh span{font-size:10.5px}}
 .sklink{color:inherit;text-decoration:none;cursor:default}
+.mbar{display:flex;gap:6px;align-items:flex-end;height:110px;margin:6px 0 14px;padding:8px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.mbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.mbar i{display:block;width:70%;background:linear-gradient(var(--gold,#d4a017),var(--mar));border-radius:6px 6px 2px 2px}.mbar b{font-size:13px;color:var(--mar)}.mbar small{font-size:11px;color:var(--mute)}
+#ownrep{margin-top:18px;border-top:2px dashed var(--mute);padding-top:6px}

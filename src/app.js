@@ -599,32 +599,65 @@
       }); }); }, 2500);
     }
   }
-  /* ---------- 🔐 मालिक का पेज ---------- */
+  /* ---------- 🔐 संकलनकर्ता रिपोर्ट (v38) — अलग Firebase instance, सिर्फ़ असली Google लॉगिन पर ---------- */
+  function ownerReport(box, L) {
+    var now = Date.now(), D = 864e5;
+    function cnt(f) { return L.filter(f).length; }
+    var vil = {}, fv = {}, vv = {}, vt = {}, ar = {}, day = [0, 0, 0, 0, 0, 0, 0], visits = 0;
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0); t0 = t0.getTime();
+    L.forEach(function (u) {
+      visits += u.visits || 0;
+      var g = (u.village || "—").split(",")[0].trim() || "—"; vil[g] = (vil[g] || 0) + 1;
+      var di = Math.floor((t0 + D - u.created) / D); if (u.created && di >= 0 && di < 7) day[6 - di]++;
+      (u.fav || []).forEach(function (f) { var k = f.t || f.u; fv[k] = (fv[k] || 0) + 1; });
+      (u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); if (f.a) ar[f.a] = (ar[f.a] || 0) + 1; });
+    });
+    function top(o, n) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n); }
+    function li(o, n, lab) { var k = top(o, n); return k.length ? '<ol class="mtop">' + k.map(function (x) { return '<li>' + esc(lab ? lab[x] : x) + ' <small>(' + o[x] + ')</small></li>'; }).join("") + '</ol>' : '<p class="intro">अभी कुछ नहीं।</p>'; }
+    L.sort(function (a, b) { return b.created - a.created; });
+    var csv = "नाम,गाँव,मोबाइल,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return ['"' + (u.name || "").replace(/"/g, "'") + '"', '"' + (u.village || "").replace(/"/g, "'") + '"', u.id, new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
+    var mx = Math.max.apply(null, day.concat([1])), dn = ["र", "सो", "मं", "बु", "गु", "शु", "श"];
+    var bars = day.map(function (n, i) { var d = new Date(t0 - (6 - i) * D); return '<div><i style="height:' + Math.round(n / mx * 60 + 2) + 'px"></i><b>' + n + '</b><small>' + (i === 6 ? "आज" : dn[d.getDay()]) + '</small></div>'; }).join("");
+    box.innerHTML = '<div class="mst">' +
+      [[L.length, "कुल खाते"], [cnt(function (u) { return u.created >= t0; }), "आज जुड़े"], [cnt(function (u) { return now - u.created < 7 * D; }), "7 दिन में जुड़े"], [cnt(function (u) { return now - u.created < 30 * D; }), "30 दिन में जुड़े"], [cnt(function (u) { return now - u.seen < 7 * D; }), "7 दिन में आए"], [cnt(function (u) { return u.seen >= t0; }), "आज आए"], [visits, "कुल विज़िट (खाते वालों की)"], [cnt(function (u) { return (u.vfav || []).length + (u.fav || []).length; }), "पसंद जोड़ने वाले"], [Object.keys(vil).length, "गाँव"]].map(function (x) { return '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
+      '<h3 class="sec">📈 पिछले 7 दिन — रोज़ नए खाते</h3><div class="mbar">' + bars + '</div>' +
+      '<div class="kgrid"><a class="kb" download="khate.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent("\ufeff" + csv) + '">⬇ पूरी सूची (CSV)</a><a class="kb" target="_blank" rel="noopener" href="https://analytics.google.com/">📊 पेज विज़िट (Analytics)</a><button type="button" class="kb" data-own="r">🔄 ताज़ा करें</button><button type="button" class="kb" data-own="x">🚪 संकलनकर्ता लॉगआउट</button></div>' +
+      '<h3 class="sec">🏡 गाँव-वार</h3><div class="chips wrapc">' + top(vil, 60).map(function (k) { return '<span class="chip">' + esc(k) + ' <small>' + vil[k] + '</small></span>'; }).join("") + '</div>' +
+      '<h3 class="sec">🎤 सबसे पसंद के कलाकार</h3>' + li(ar, 10) +
+      '<h3 class="sec">❤️ सबसे पसंद के वीडियो</h3>' + li(vv, 15, vt) +
+      '<h3 class="sec">📜 सबसे पसंद के पाठ</h3>' + li(fv, 15) +
+      '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.village || "") + '</small><br><small>📱 <a href="https://wa.me/91' + u.id + '">' + u.id + '</a> · जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · आख़िरी बार ' + new Date(u.seen).toLocaleDateString("hi-IN") + ' · ' + (u.visits || 0) + ' बार · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>' +
+      '<p class="intro"><small>ताज़ा: ' + new Date().toLocaleString("hi-IN") + '</small></p>';
+    box.querySelectorAll("[data-own]").forEach(function (b) { b.onclick = function () {
+      if (b.getAttribute("data-own") === "r") { box.innerHTML = '<p class="intro">ताज़ा हो रहा है…</p>'; fbReady(function (F) { F.allUsers().then(function (L2) { ownerReport(box, L2); }, function (x) { box.innerHTML = '<p class="acerr">' + errMsg(x) + '</p>'; }); }); }
+      else fbReady(function (F) { F.ownerLogout().then(function () { store.set("kcowner", ""); var w = document.getElementById("ownrep"); if (w) w.remove(); else location.href = "/about/"; }); });
+    }; });
+  }
+  function ownerLoad(box, onNo) { // असली लॉगिन है तो रिपोर्ट, वरना onNo
+    fbReady(function (F) { F.ownerUser(function (u) {
+      if (!u) { store.set("kcowner", ""); return onNo && onNo(); }
+      box.innerHTML = '<p class="intro">रिपोर्ट आ रही है…</p>';
+      F.allUsers().then(function (L) { store.set("kcowner", "1"); ownerReport(box, L); }, function (x) { box.innerHTML = '<p class="acerr">' + errMsg(x) + '</p>'; });
+    }); });
+  }
+  function khataOwner() { // सिर्फ़ उसी फ़ोन पर जहाँ संकलनकर्ता लॉगिन हुआ है
+    var k = document.getElementById("khata"); if (!k || !window.KC_FB || store.get("kcowner", "") !== "1" || document.getElementById("ownrep")) return;
+    var w = document.createElement("section"); w.id = "ownrep"; w.innerHTML = '<h2 class="sec">🔐 संकलनकर्ता रिपोर्ट</h2><div class="orb"></div>';
+    var pas = document.getElementById("pasand"); (pas && pas.parentNode ? pas.parentNode.insertBefore(w, pas.nextSibling) : k.appendChild(w));
+    ownerLoad(w.querySelector(".orb"), function () { w.remove(); });
+  }
   function malik() {
+    khataOwner();
     var box = document.getElementById("malik"); if (!box) return;
     if (!window.KC_FB) { box.innerHTML = '<p class="intro">खाते अभी चालू नहीं (Firebase config बाकी)।</p>'; return; }
-    box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p><b>संकलनकर्ता लॉगिन</b><br>Google खाते के ईमेल और पासवर्ड से।</p><button class="acgo" type="button" id="mlog">🔐 Google खाते से लॉगिन</button><div class="acerr"></div></div>';
-    document.getElementById("mlog").onclick = function () {
-      fbReady(function (F) { F.ownerLogin().then(function () { return F.allUsers(); }).then(function (L) { store.set("kcowner", "1"); render(L); }, function (x) { box.querySelector(".acerr").textContent = errMsg(x) + " — यह पेज सिर्फ़ संकलनकर्ता के ईमेल से खुलता है।"; }); });
-    };
-    function render(L) {
-      var now = Date.now(), d1 = L.filter(function (u) { return now - u.created < 864e5; }).length, d7 = L.filter(function (u) { return now - u.created < 7 * 864e5; }).length, act = L.filter(function (u) { return now - u.seen < 7 * 864e5; }).length;
-      var vil = {}, fv = {}, vv = {}, vt = {};
-      L.forEach(function (u) {
-        var g = (u.village || "—").split(",")[0].trim(); vil[g] = (vil[g] || 0) + 1;
-        (u.fav || []).forEach(function (f) { fv[f.t || f.u] = (fv[f.t || f.u] || 0) + 1; });
-        (u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); });
-      });
-      function top(o, n) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n); }
-      L.sort(function (a, b) { return b.created - a.created; });
-      var csv = "नाम,गाँव,मोबाइल,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return ['"' + (u.name || "").replace(/"/g, "'") + '"', '"' + (u.village || "").replace(/"/g, "'") + '"', u.id, new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
-      box.innerHTML = '<div class="mst"><div><b>' + L.length + '</b><small>कुल खाते</small></div><div><b>' + d1 + '</b><small>आज जुड़े</small></div><div><b>' + d7 + '</b><small>7 दिन में</small></div><div><b>' + act + '</b><small>7 दिन में आए</small></div><div><b>' + L.filter(function (u) { return (u.vfav || []).length + (u.fav || []).length; }).length + '</b><small>पसंद जोड़ने वाले</small></div></div>' +
-        '<p><a class="btn go" download="khate.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent("\ufeff" + csv) + '">⬇ पूरी सूची (CSV)</a></p>' +
-        '<h3 class="sec">🏡 गाँव-वार</h3><div class="chips wrapc">' + top(vil, 40).map(function (k) { return '<span class="chip">' + esc(k) + ' <small>' + vil[k] + '</small></span>'; }).join("") + '</div>' +
-        '<h3 class="sec">❤️ सबसे ज़्यादा पसंद के वीडियो</h3><ol class="mtop">' + top(vv, 15).map(function (k) { return '<li>' + esc(vt[k]) + ' <small>(' + vv[k] + ')</small></li>'; }).join("") + '</ol>' +
-        '<h3 class="sec">📜 सबसे ज़्यादा पसंद के पाठ</h3><ol class="mtop">' + top(fv, 15).map(function (k) { return '<li>' + esc(k) + ' <small>(' + fv[k] + ')</small></li>'; }).join("") + '</ol>' +
-        '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.village || "") + '</small><br><small>' + '📱 <a href="https://wa.me/91' + u.id + '">' + u.id + '</a>' + ' · जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>';
+    function loginBox() {
+      box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p><b>संकलनकर्ता लॉगिन</b><br>Google खाते के ईमेल और पासवर्ड से।</p><button class="acgo" type="button" id="mlog">🔐 Google खाते से लॉगिन</button><div class="acerr"></div></div>';
+      document.getElementById("mlog").onclick = function () {
+        fbReady(function (F) { F.ownerLogin().then(function () { ownerLoad(box, loginBox); }, function (x) { box.querySelector(".acerr").textContent = (x && x.code === "owner/wrong" ? "यह ईमेल संकलनकर्ता का नहीं है।" : errMsg(x)) + " — यह पेज सिर्फ़ संकलनकर्ता के ईमेल से खुलता है।"; }); });
+      };
     }
+    box.innerHTML = '<p class="intro">जाँच हो रही है…</p>';
+    ownerLoad(box, loginBox);
   }
 
   /* ---------- helpers ---------- */

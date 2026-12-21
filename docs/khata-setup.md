@@ -15,3 +15,7 @@
 
 **PIN भूलने पर:** https://console.firebase.google.com/project/karni-chirja/authentication/users → उस नंबर (`<मोबाइल>@u.karni-chirja.web.app`) की पंक्ति → ⋮ → Delete account। व्यक्ति उसी नंबर से "नया खाता" बनाए — पुरानी पसंद वापस मिल जाती है।
 **मालिक का पेज:** https://karni-chirja.web.app/sankalankarta/ (किसी को न बताएँ; फिर भी असली ताला नियमों में है — सिर्फ़ आपका Google खाता खोल सकता है)।
+
+## v38 — संकलनकर्ता रिपोर्ट
+- लॉगिन: परिचय पेज → "संकलनकर्ता" शीर्षक → Google (karnimaachirja@gmail.com)। यह अलग Firebase instance ("owner") में होता है, इसलिए अपना मोबाइल-खाता भी साथ चालू रहता है।
+- उसके बाद उसी फ़ोन पर 👤 खाता पेज के नीचे "🔐 संकलनकर्ता रिपोर्ट" दिखती है (गिनती, 7 दिन का ग्राफ़, गाँव-वार, पसंद, सभी खाते, CSV, Analytics लिंक, ताज़ा, लॉगआउट)। डेटा Firestore नियम (isOwner) से ही आता है।
