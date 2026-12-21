@@ -96,7 +96,7 @@ def abtn(book, start=0):
     if not a:
         return ""
     return (f'<button class="aplay noprint" type="button" data-src="{e(a["src"])}" data-u="{book.base}" data-ti="{e(book.d["शीर्षक"])}" data-ar="{e(a.get("नाम", ""))}"'
-            f' data-st="{start}" data-t="{e(json.dumps(a.get("समय", [])))}"><span class="ai">▶</span><span><b>सुनें</b><small>{e(a.get("नाम", ""))}</small></span></button>')
+            f' data-st="{start}"{' data-w="1"' if a.get("मिलान") == "खिड़की" else ""} data-t="{e(json.dumps(a.get("समय", [])))}"><span class="ai">▶</span><span><b>सुनें</b><small>{e(a.get("नाम", ""))}</small></span></button>')
 
 
 def is_chhand(x):

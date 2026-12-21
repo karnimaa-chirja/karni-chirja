@@ -748,10 +748,15 @@
   function audPaint(A) {
     var m = document.getElementById("amini"); if (!m) return;
     var k = audKey(A), here = location.pathname.indexOf(A.__u) === 0;
-    if (k !== A.__key) { [].forEach.call(document.querySelectorAll("[data-al].now"), function (x) { x.classList.remove("now"); }); A.__key = k; A.__scrolled = 0; }
-    if (here && k) {
+    if (k !== A.__key) { [].forEach.call(document.querySelectorAll("[data-al].now,[data-al].near,[data-al].inpad"), function (x) { x.classList.remove("now", "near", "inpad"); }); A.__key = k; A.__scrolled = 0; }
+    if (here && k && k !== "0-0") {
       var els = document.querySelectorAll('[data-al="' + k + '"]');
       [].forEach.call(els, function (x) { x.classList.add("now"); });
+      if (A.__w) { // v31 खिड़की: पूरा पद हल्का, आस-पास की पंक्तियाँ हरी — गायन के दोहराव में भी पाठ आँखों के सामने
+        var pl = k.split("-"), pp = pl[0], li = +pl[1];
+        [].forEach.call(document.querySelectorAll('[data-al^="' + pp + '-"]'), function (x) { if (x.getAttribute("data-al").split("-")[0] === pp) x.classList.add("inpad"); });
+        [li - 1, li + 1].forEach(function (j) { [].forEach.call(document.querySelectorAll('[data-al="' + pp + "-" + j + '"]'), function (x) { x.classList.add("near"); }); });
+      }
       if (els[0] && !A.paused && !A.__scrolled && store.get("afollow", "1") === "1") {
         var r = els[0].getBoundingClientRect();
         if (r.top < 80 || r.bottom > innerHeight - 190) els[0].scrollIntoView({ block: "center", behavior: "smooth" });
@@ -783,7 +788,7 @@
       A.addEventListener("ended", function () { audPaint(A); toast("🙏 वांणी पूरी हुई"); });
       A.addEventListener("error", function () { toast("ऑडियो नहीं चला — नेट जाँचें"); });
     }
-    A.__T = JSON.parse(b.getAttribute("data-t") || "[]"); A.__u = b.getAttribute("data-u"); A.__key = "";
+    A.__T = JSON.parse(b.getAttribute("data-t") || "[]"); A.__u = b.getAttribute("data-u"); A.__key = ""; A.__w = b.getAttribute("data-w") === "1";
     var ti = b.getAttribute("data-ti"), ar = b.getAttribute("data-ar");
     var m = document.getElementById("amini");
     if (!m) { m = document.createElement("div"); m.id = "amini"; m.className = "amini noprint"; document.body.appendChild(m); }

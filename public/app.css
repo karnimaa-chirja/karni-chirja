@@ -553,3 +553,9 @@ html.dark .qrw{background:#fff}
 html.taalon .top{margin-top:190px}
 .tnext{background:rgba(255,210,122,.45)!important;box-shadow:-4px 0 0 #d9a441}
 .tdone2{opacity:.55}
+/* v31: खिड़की-चमक — पद हल्का, मुख्य पंक्ति पीली, आस-पास हरी */
+[data-al].inpad{background:rgba(217,164,65,.08)}
+[data-al].near{background:rgba(76,175,80,.16);box-shadow:-4px 0 0 rgba(76,175,80,.55)}
+html.dark [data-al].near{background:rgba(76,175,80,.22)}
+[data-al].now{background:rgba(255,190,60,.55);box-shadow:-5px 0 0 #d9a441;color:#5a1408;font-weight:700}
+html.dark [data-al].now{background:rgba(255,190,60,.3);color:#ffe3a3}
