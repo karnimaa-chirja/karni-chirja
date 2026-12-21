@@ -27,6 +27,9 @@ def slug(i):
     return str(i)
 
 
+TILES = ""
+
+
 def build(ROOT, OUT, page, JAI, FOOT):
     p = ROOT / "data/kosh/charans-org.json"
     if not p.exists():
@@ -200,6 +203,8 @@ def build(ROOT, OUT, page, JAI, FOOT):
                      for v, c in sorted(vc.items(), key=lambda x: VORDER.index(x[0]) if x[0] in VORDER else 99))
     bl = "".join(f'<li><a href="/kosh/bhag/{BHAG.index(b) if b in BHAG else 99}/"><span class="n">{c}</span><span><span class="t">{e(b)}</span></span><i class="cv">›</i></a></li>'
                  for b, c in sorted(bc.items(), key=lambda x: BHAG.index(x[0]) if x[0] in BHAG else 99))
+    global TILES
+    TILES = f'<div class="ktiles">{tiles}</div>'
     put("/kosh/", "ज्ञान-कोश — चारण साहित्य की सम्पूर्ण सूची", "ज्ञान-कोश",
         '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
         '<div id="kres"></div>'

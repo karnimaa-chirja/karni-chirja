@@ -40,6 +40,7 @@ for f in ("mb.woff2",):
     shutil.copy(ROOT / "fonts" / f, OUT / "fonts" / f)
 shutil.copy(ROOT / "src/app.css", OUT / "app.css")
 shutil.copy(ROOT / "src/app.js", OUT / "app.js")
+shutil.copy(ROOT / "src/vendor/qr.js", OUT / "qr.js")  # QR बनाने के लिए (शेयर-पत्र खुलने पर ही लोड)
 ASSET_V = hashlib.sha1((ROOT / "src/app.css").read_bytes() + (ROOT / "src/app.js").read_bytes() + (ROOT / "data/chirja.json").read_bytes()).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
 LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
@@ -158,7 +159,8 @@ FOOT = (f'<div class="foot">संकलन एवं सेवा: <b>विक
 
 
 TABS = ('<nav class="tabbar noprint" aria-label="मेन्यू"><a href="/" data-tab="/">🏠<span>मुख्य</span></a><a href="/chirja/" data-tab="/chirja/" data-go>🪔<span>चिरजाएँ</span></a>'
-        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kosh/" data-tab="/kosh/">📚<span>ज्ञान-कोश</span></a><a href="/kalakar/" data-tab="/kalakar/">🎤<span>कलाकार</span></a></nav>')
+        '<a href="/sahitya/" data-tab="/sahitya/">📜<span>साहित्य</span></a><a href="/kalakar/" data-tab="/kalakar/">🎤<span>कलाकार</span></a>'
+        '<button class="tsh" type="button" data-sh="sheet" aria-label="यह पेज शेयर करें — WhatsApp, लिंक, QR">📤<span>शेयर</span></button></nav>')
 
 
 def page(path, title, desc, body, extra_head=""):
@@ -432,7 +434,12 @@ for _s in sahitya.load(ROOT):
         for _n, _c, _kk in _b.chh:
             _si.append([_b.chh_url(_n), _b.d["शीर्षक"], sahitya.chhand_label(_c), " / ".join(sahitya.plain(l) for l in _c.get("मूल_पाठ", []))])
 (OUT / "search-sahitya.json").write_text(json.dumps(_si, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
+KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)
+# v29: ज्ञान-कोश अब साहित्य के अंदर — /sahitya/ में संतों के नीचे कोश की टाइलें अपने-आप
+_sp = OUT / "sahitya/index.html"
+if _sp.exists() and kosh.TILES:
+    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", '<h2 class="sec">📚 ज्ञान-कोश</h2><p class="intro">चारण साहित्य की सम्पूर्ण सूची — कवि, ग्रंथ, विधा, चिरजा-वीडियो।</p>'
+        + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>', 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव
 for _sid, _rx in {"isardas-ji": "ईसरदास|इसरदास|ईशरदास|इशरदास"}.items():
     _f = OUT / "sahitya" / _sid / "index.html"

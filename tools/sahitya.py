@@ -196,7 +196,7 @@ def crumbs(*parts):
 
 
 SRCNOTE = '<small class="srcn">गुजराती स्रोत (पाठ ख) से · महादान जी का पाठ मिलने पर बदलेगा</small>'
-CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button id="sh" aria-label="भेजें">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
+CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button data-sh="sheet" type="button" aria-label="भेजें — WhatsApp, लिंक, QR">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
 
 
 def toc_block(book, open_=False, here=None):
@@ -290,10 +290,16 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
                      f'<small>{len(s.books)} ग्रंथ · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
     total_ch = sum(len(b.chh) for s in sants for b in s.books)
+    # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
+    FEAT = ("hariras", "deviyaan")
+    fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
+    feat = ('<h2 class="sec">🌟 महात्मा ईसरदास जी के अमर ग्रंथ</h2><div class="feat">' + "".join(
+        f'<div class="fcard"><a href="{b.base}">{cover(b)}<span class="fx"><b>{e(b.d["शीर्षक"])}</b><small>{e(b.d.get("उपशीर्षक", ""))}</small><small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>'
+        f'<div class="shr noprint" data-su="{b.base}" data-st="{e(b.d["शीर्षक"])} — {e(b.sant.name)}"></div></div>' for b in fb) + '</div>') if fb else ""
     put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
         f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
-        f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>'
-        f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div>', back="/")
+        f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>' +
+        feat + f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div><!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
 
     for s in sants:
         own, about = [], []
@@ -370,7 +376,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                     mp = c["मूल_पाठ"]
                     lines = "".join(f'<div class="ln{tek(b, l)}"{al(b, n, li)}>{runs(pg, l)}</div>' for li, l in enumerate(mp, 1)) if is_lines(mp) else f'<div class="ln">{runs(pg, mp)}</div>'
                     has_a = bool(c.get("व्याख्या") or c.get("शब्दार्थ"))
-                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn{"" if has_a else " na"}" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>{"अर्थ ▾" if has_a else "›"}</i></a></div>')
+                    sec_.append(f'<div class="rc" id="c{n}"><div class="rcl">{lines}</div><a class="rcn{"" if has_a else " na"}" href="{b.chh_url(n)}"><b>{e(c["प्रकार"])} {e(str(c["संख्या"]))}</b><i>{"अर्थ ▾" if has_a else "›"}</i></a><button class="shc noprint" type="button" data-sh="sheet" aria-label="यह छंद भेजें">📤</button></div>')
                 read.append("".join(sec_) + "</section>")
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
@@ -378,7 +384,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
-                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details></div>" + abtn(b) + tabs)
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + tabs)
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},

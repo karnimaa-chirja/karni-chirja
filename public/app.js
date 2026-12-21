@@ -252,10 +252,19 @@
   /* ---------- 📲 WhatsApp पर भेजें / कॉपी: पूरा पाठ + साइट का लिंक ---------- */
   var WASVG = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
   var SIG = "\n\n— 🙏 करणी माँ की चिरजाएँ व चारण साहित्य\n" + location.origin + "\nसंकलन: विक्रम चारण · सुझाव: 9509553600";
-  function chirjaText(c, n) {
-    return "🙏 *चिरजा " + n + " — " + c.t + "*\n(" + c.tags.map(dn).join(", ") + ")\n\n" +
-      c.s.map(function (s) { return s.l.join("\n"); }).join("\n\n") + "\n\n📖 पढ़ें: " + location.origin + "/c/" + n + "/" + SIG;
+  /* v29: हर संदेश में लिंक सबसे ऊपर — लंबे ग्रंथ में भी लिंक नीचे न दबे */
+  var INV = "🌺 हरिरस · देवियांण · करणी माँ की चिरजाएँ — महात्मा ईसरदास जी व चारण साहित्य, सब एक जगह, निःशुल्क। पढ़ें, सुनें, आगे भेजें:\n";
+  function capT(x, n) { x = (x || "").trim(); if (x.length <= n) return x; var c = x.slice(0, n), i = c.lastIndexOf("\n"); return (i > n * 0.5 ? c.slice(0, i) : c) + "\n…"; }
+  function msg(it) {
+    var u = location.origin + it.u;
+    return "🙏 *" + it.t.trim() + "*\n👉 " + u + "\n\n" + (it.x ? capT(it.x, it.cap || 900) + "\n\n" : "") +
+      "📖 पूरा पढ़ें" + (it.au ? " व सुनें" : "") + ": " + u + "\n\n" + INV + location.origin + "/\nसंकलन: विक्रम चारण · सुझाव: 9509553600";
   }
+  function chirjaItem(n) {
+    var c = D[n - 1];
+    return { u: "/c/" + n + "/", t: "चिरजा " + n + " — " + c.t + " (" + c.tags.map(dn).join(", ") + ")", x: c.s.map(function (s) { return s.l.join("\n"); }).join("\n\n"), cap: 1600 };
+  }
+  function chirjaText(c, n) { return msg(chirjaItem(n)); }
   function copyText(t) {
     try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t); } catch (e) {}
     return new Promise(function (ok) { var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); ok(); });
@@ -272,15 +281,123 @@
     var st = a.querySelector(".st.mool") || a.querySelector(".st");
     var body = "";
     if (st) { var cl = st.cloneNode(true); [].forEach.call(cl.querySelectorAll("sup"), function (x) { x.remove(); }); body = [].map.call(cl.querySelectorAll(".ln"), function (x) { return x.textContent.trim(); }).filter(Boolean).join("\n") || cl.textContent.trim(); }
-    var u = location.origin + (a.getAttribute("data-u") || location.pathname);
-    return "🙏 *" + lab.trim() + (book ? " — " + book.trim() : "") + "*\n\n" + body + "\n\n📖 अर्थ सहित पढ़ें: " + u + SIG;
+    return msg({ u: a.getAttribute("data-u") || location.pathname, t: lab.trim() + (book ? " — " + book.trim() : ""), x: body, au: !!document.querySelector(".aplay") });
   }
+  function lns(el, sel) {
+    return [].map.call(el.querySelectorAll(sel), function (x) { var c = x.cloneNode(true); [].forEach.call(c.querySelectorAll("sup"), function (y) { y.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
+  }
+  function pageX() { var r = document.querySelector(".rread"); return r ? lns(r, ".ln, .pl").split("\n").slice(0, 16).join("\n") : ""; }
+  function itemOf(b) {
+    var rc = b && b.closest && b.closest(".rc");
+    if (rc) { var a = rc.querySelector(".rcn"), bt = (document.querySelector(".binfo h2") || {}).textContent || ""; return { u: a.getAttribute("href"), t: a.querySelector("b").textContent + " — " + bt, x: lns(rc, ".ln"), au: !!document.querySelector(".aplay") }; }
+    var sh = b && b.closest && b.closest("[data-su]");
+    if (sh) { var u = sh.getAttribute("data-su"); return { u: u, t: sh.getAttribute("data-st") || "", x: location.pathname === u ? pageX() : "", au: location.pathname === u && !!document.querySelector(".aplay") }; }
+    var art = b && b.closest && b.closest("article");
+    if (art) return artItem(art);
+    return pageItem();
+  }
+  function artItem(art) {
+    var n = +art.getAttribute("data-n");
+    if (n && D) return chirjaItem(n);
+    var lab = (art.querySelector(".ctitle") || {}).textContent || "", book = (document.querySelector(".top .hsub") || {}).textContent || "";
+    return { u: art.getAttribute("data-u") || location.pathname, t: lab + (book ? " — " + book : ""), x: lns(art, ".st.mool .ln"), au: !!document.querySelector(".aplay") };
+  }
+  function pageItem() {
+    var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/);
+    if (m && D && D[+m[1] - 1]) return chirjaItem(+m[1]);
+    var ar = document.querySelector("article .st.mool"); if (ar) return artItem(ar.closest("article"));
+    var sh = document.querySelector(".binfo [data-su]"); if (sh) return itemOf(sh);
+    var h = (document.querySelector(".top h1") || {}).textContent || document.title.split(" | ")[0], sub = (document.querySelector(".top .hsub") || {}).textContent || "";
+    if (p === "/") h = "करणी माँ की चिरजाएँ — जागरण में सब साथ गाएँ";
+    return { u: p, t: h + (sub ? " — " + sub : ""), x: (document.querySelector('meta[name="description"]') || {}).content || "" };
+  }
+  /* ---------- 📤 शेयर-पत्र: WhatsApp · दूसरे ऐप · लिंक · पाठ · QR ---------- */
+  var QRQ = null;
+  function loadQR(cb) {
+    if (window.qrcode) return cb();
+    if (QRQ) { QRQ.push(cb); return; }
+    QRQ = [cb]; var sc = document.createElement("script"); sc.src = "/qr.js?v=" + VER;
+    sc.onload = function () { var q = QRQ; QRQ = null; q.forEach(function (f) { f(); }); };
+    sc.onerror = function () { QRQ = null; toast("QR नहीं बना — नेट जाँचें"); };
+    document.head.appendChild(sc);
+  }
+  function qrOf(url) { var q = qrcode(0, "M"); q.addData(url); q.make(); return q; }
+  function closeShs() { var w = document.getElementById("shs"); if (w) w.remove(); document.documentElement.classList.remove("shsopen"); }
+  function openShs(it) {
+    closeShs();
+    var site = false, w = document.createElement("div"); w.id = "shs"; w.className = "shs noprint"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "शेयर करें");
+    w.innerHTML = '<div class="shb"><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="shh">📤 ज्ञान आगे बढ़ाइए</div>' +
+      '<div class="sht"></div><div class="qrw"><div class="qrb"></div><small>📱 स्कैन करें — पढ़ें, सुनें, आगे भेजें</small></div><div class="shu"></div>' +
+      '<div class="sha"><button type="button" data-o="wa" class="o wa">' + WASVG + '<span>WhatsApp</span></button>' +
+      (navigator.share ? '<button type="button" data-o="ns" class="o">📲<span>दूसरे ऐप</span></button>' : "") +
+      '<button type="button" data-o="cl" class="o">🔗<span>लिंक कॉपी</span></button><button type="button" data-o="ct" class="o">📋<span>पाठ कॉपी</span></button>' +
+      '<button type="button" data-o="qp" class="o">🖼️<span>QR फ़ोटो</span></button></div>' +
+      '<label class="qsite"><input type="checkbox" id="qsite"> पूरी साइट का QR (मुख्य पेज)</label></div>';
+    document.body.appendChild(w); document.documentElement.classList.add("shsopen");
+    function cur() { return site ? { u: "/", t: "करणी माँ की चिरजाएँ — हरिरस, देवियांण व चारण साहित्य", x: "" } : it; }
+    function paint() {
+      var c = cur(), url = location.origin + c.u;
+      w.querySelector(".sht").textContent = c.t; w.querySelector(".shu").textContent = url.replace(/^https?:\/\//, "");
+      var qb = w.querySelector(".qrb"); qb.innerHTML = '<span class="qwait">QR बन रहा है…</span>';
+      loadQR(function () { try { qb.innerHTML = qrOf(url).createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { qb.textContent = "QR नहीं बना"; } });
+    }
+    paint();
+    w.querySelector("#qsite").onchange = function () { site = this.checked; paint(); };
+    w.addEventListener("click", function (e) {
+      if (e.target === w || e.target.closest(".shx")) { closeShs(); return; }
+      var o = e.target.closest("[data-o]"); if (!o) return;
+      var c = cur(), t = msg(c), url = location.origin + c.u, k = o.getAttribute("data-o");
+      if (k === "wa") shareText(t, "wa");
+      else if (k === "ns") navigator.share({ text: t }).catch(function () {});
+      else if (k === "cl") copyText(url).then(function () { toast("🔗 लिंक कॉपी हो गया"); }, function () { toast("कॉपी नहीं हो पाया"); });
+      else if (k === "ct") shareText(t, "cp");
+      else if (k === "qp") loadQR(function () { qrPhoto(c, url, t); });
+    });
+  }
+  function qrPhoto(c, url, t) {
+    var q = qrOf(url), n = q.getModuleCount(), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+    x.fillStyle = "#fbf3e4"; x.fillRect(0, 0, W, H);
+    var g = x.createLinearGradient(0, 0, W, 300); g.addColorStop(0, "#5a1408"); g.addColorStop(1, "#a8441a"); x.fillStyle = g; x.fillRect(0, 0, W, 300);
+    x.textAlign = "center"; x.fillStyle = "#ffd27a"; x.font = "600 34px " + F; x.fillText("जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", W / 2, 70);
+    x.fillStyle = "#fff"; x.font = "800 66px " + F; x.fillText("करणी माँ की चिरजाएँ", W / 2, 165);
+    x.fillStyle = "#fde7c4"; x.font = "500 36px " + F; x.fillText("हरिरस · देवियांण · चारण साहित्य", W / 2, 230);
+    x.fillStyle = "#5a1408"; x.font = "800 50px " + F;
+    var words = c.t.split(" "), lines = [], ln = "";
+    words.forEach(function (wd) { var tt = ln ? ln + " " + wd : wd; if (x.measureText(tt).width > W - 120 && ln) { lines.push(ln); ln = wd; } else ln = tt; });
+    if (ln) lines.push(ln); lines = lines.slice(0, 2);
+    lines.forEach(function (l, i) { x.fillText(l, W / 2, 380 + i * 62); });
+    var top = 380 + lines.length * 62 - 10, box = 620, bx = (W - box) / 2;
+    x.fillStyle = "#fff"; x.shadowColor = "rgba(90,20,8,.25)"; x.shadowBlur = 30; x.fillRect(bx, top, box, box); x.shadowBlur = 0;
+    var cell = Math.floor((box - 60) / n), off = bx + (box - cell * n) / 2, offy = top + (box - cell * n) / 2;
+    x.fillStyle = "#2a0f08";
+    for (var r = 0; r < n; r++) for (var cc = 0; cc < n; cc++) if (q.isDark(r, cc)) x.fillRect(off + cc * cell, offy + r * cell, cell, cell);
+    x.fillStyle = "#5a1408"; x.font = "700 40px " + F; x.fillText("📱 स्कैन करें — पढ़ें, सुनें, आगे भेजें 🙏", W / 2, top + box + 70);
+    x.fillStyle = "#7a5a4a"; x.font = "500 30px " + F; x.fillText(url.replace(/^https?:\/\//, ""), W / 2, top + box + 120);
+    x.fillText("संकलन: विक्रम चारण · 9509553600", W / 2, H - 40);
+    cv.toBlob(function (bl) {
+      var f = null; try { f = new File([bl], "karni-chirja-qr.png", { type: "image/png" }); } catch (e) {}
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: t }).catch(function () {}); return; }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "karni-chirja-qr.png"; document.body.appendChild(a); a.click(); a.remove(); toast("🖼️ QR फ़ोटो सेव हो गई");
+    }, "image/png");
+  }
+  function decorShr(root) {
+    [].forEach.call((root || document).querySelectorAll(".shr:empty"), function (d) {
+      d.innerHTML = '<button class="ib wa" type="button" data-sh="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">📤</button>';
+    });
+  }
+  docOn("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sh]"); if (!b) return;
+    e.preventDefault();
+    var it = itemOf(b);
+    if (b.getAttribute("data-sh") === "wa") shareText(msg(it), "wa"); else openShs(it);
+  });
   function decorateSah(root) {
     [].forEach.call((root || document).querySelectorAll("[data-flow] article, .sflow article"), function (a) {
       var h = a.querySelector(".ahead"); if (!h || h.querySelector(".wa")) return;
       if (!a.getAttribute("data-u")) a.setAttribute("data-u", location.pathname);
       var w = document.createElement("span"); w.className = "abt";
-      w.innerHTML = '<button class="ib wa" data-sa="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sa="cp" aria-label="पाठ कॉपी करें">📋</button>';
+      w.innerHTML = '<button class="ib wa" data-sa="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">📤</button>';
       h.appendChild(w);
     });
   }
@@ -364,8 +481,8 @@
     };
   }
   function markTab() {
-    setTimeout(addSearchBtn, 0);
-    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/sahitya\//.test(p) ? "/sahitya/" : /^\/kosh\//.test(p) ? "/kosh/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
+    setTimeout(addSearchBtn, 0); setTimeout(decorShr, 0);
+    var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c)\//.test(p) ? "/chirja/" : /^\/(sahitya|kosh|pasand)\//.test(p) ? "/sahitya/" : /^\/(kalakar|mata)\//.test(p) ? "/kalakar/" : "";
     [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === k); });
   }
 
@@ -811,7 +928,7 @@
     a.setAttribute("data-n", n);
     a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2><div class="dtags">' +
       c.tags.map(function (t) { return '<a href="/chirja/?d=' + encodeURIComponent(t) + '" data-go>' + dn(t) + '</a>'; }).join("") + '</div></div>' +
-      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-a="cp" aria-label="पाठ कॉपी करें">📋</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf?v=' + VER + '" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
+      '<span class="abar"><button class="ib" data-a="pm" aria-label="पाठ-मोड">📺</button><button class="ib wa" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button><button class="ib" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">📤</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf?v=' + VER + '" download aria-label="PDF डाउनलोड">📕</a><button class="ib fvb" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">♡</button></span></div>' +
       bhajanRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
           s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
