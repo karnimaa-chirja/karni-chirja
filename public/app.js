@@ -1023,9 +1023,10 @@ paintFav(box);
 if (location.hash === "#kdevi") setTimeout(function () { box.scrollIntoView(); }, 50);
 });
 }
+function vfmt(x) { return x >= 100000 ? (+(x / 100000).toFixed(1)) + " लाख" : x >= 1000 ? Math.floor(x / 1000) + " हज़ार" : String(x); }
 function bjCard(v, n) {
 return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
-'<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span><b>' + esc(v[2]) + '</b><small>' + esc(v[3]) + '</small></button>';
+'<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span><b>' + esc(v[2]) + '</b><small>' + (v[5] ? vfmt(v[5]) + " बार सुना गया" : esc(v[3])) + '</small></button>';
 }
 var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji" };
 function bhajanRow(c, n) {
@@ -1359,13 +1360,13 @@ return '<section class="jud noprint"><h3>इससे जुड़ा</h3>' +
 (sm.length ? '<ul class="list card">' + sm.map(function (x) { return '<li><a href="/c/' + x.n + '/" data-go><span class="n">' + x.n + '</span><span><span class="t">' + esc(x.t) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>' : "") +
 '<div class="duo"><a class="dcard" href="/mata/' + (MSL[t] || "mataji") + '/"><b>' + dn(t) + '</b><small>सभी चिरजाएँ, कलाकार, वीडियो</small></a><a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>देवियांण</b><small>महात्मा ईसरदास जी</small></a></div></section>';
 }
-function lsnRow(c, n) { // v40: पाठ के ऊपर एक पंक्ति — सबसे ऊपर वाले कलाकार की आवाज़ + "सभी ↓"
+function lsnRow(c, n) { // v40.1: पाठ के ऊपर खुली वीडियो-पट्टी — ज़्यादा सुने पहले (क्रम बिल्ड में)
 var l = c.yv || []; if (!l.length) return "";
-var v = l.filter(function (x) { return x[6] !== "अन्य"; })[0] || l[0];
-return '<div class="lsn noprint"><button class="yt bj lp" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + '><i>' + ic("play") + '</i><span>सुनें · ' + esc(v[2]) + '</span></button>' + (l.length > 1 ? '<a class="lall" href="#bhj' + n + '">सभी ' + l.length + ' ↓</a>' : "") + '</div>';
+return '<div class="bhj vtop noprint" id="bhj' + n + '"><div class="bhh"><svg class=ic aria-hidden=true><use href=#i-note /></svg> सुनें — ' + l.length + ' वीडियो <small>सबसे ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
+l.map(function (v) { return bjCard(v, n); }).join("") + '</div></div>';
 }
-function xsum(c) { var k = (c.yv || []).length; return (k ? k + " वीडियो · " : "") + "कलाकार और जुड़ी चिरजाएँ"; }
-function xtraHTML(c, n) { return bhajanRow(c, n) + related(c) + koshMore(c); }
+function xtraHTML(c, n) { return related(c) + koshMore(c); }
+function xsum(c) { return "कलाकार और जुड़ी चिरजाएँ"; }
 function chirjaArticle(n, first) { // build.py के article() से अक्षरशः एक जैसा; बाद में जुड़ी चिरजाओं की जुड़ी चीज़ें बंद खाने में
 var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
 a.setAttribute("data-n", n);

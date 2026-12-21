@@ -108,6 +108,12 @@ for _b in sorted(BHJ["भजन"], key=_rank):
     ALLB.append((_b, _row))
     if _b.get("चिरजा"):
         YV.setdefault(_b["चिरजा"], []).append(_row)
+# v40.1: चिरजा-पट्टी का क्रम — ज़्यादा व्यू पहले; व्यू 0 हों तो कलाकार की कुल लोकप्रियता; "शायद" सबसे बाद
+_AV = collections.Counter()
+for _b, _r in ALLB: _AV[_b["कलाकार"]] += _r[5]
+_SH = {(_ytid(_b["यूट्यूब"]), _b.get("चिरजा")) for _b, _ in ALLB if _b.get("शायद")}
+for _n, _L in YV.items():
+    _L.sort(key=lambda r: ((r[0], _n) in _SH, -r[5], -_AV[r[1]]))
 def _extra(c):
     x = {}
     if str(c["n"]) in LAYOUT: x["in"] = LAYOUT[str(c["n"])]
@@ -351,21 +357,13 @@ def _mchips(mine):
     return ('<div class="chips wrapc mch">' + "".join(f'<a class="chip" href="/mata/{sl}/">{ui.ic("temple")} {MDN(nm)} <small>{n}</small></a>' for (nm, sl), n in c_.most_common()) + '</div>') if c_ else ""
 # chirja pages
 def bhajan_block(n):
+    """v40.1: पाठ के ऊपर खुली वीडियो-पट्टी — सब वीडियो, ज़्यादा सुने पहले (YV का क्रम), "शायद" बाद में"""
     l = YV.get(n)
     if not l:
         return ""
-    main = [x for x in l if x[6] != "अन्य"]; oth = [x for x in l if x[6] == "अन्य"]
-    cards = lambda xs: "".join(ytcard(x[0], x[1], x[2], x[3], x[4], n, None, x[7]) for x in xs)
-    return (f'<div class="bhj noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>टैप करें, वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
-            f'<div class="bjr">{cards(main)}</div>' + (f'<details class="bjo"><summary>🎤 अन्य कलाकार ({len(oth)})</summary><div class="bjr">{cards(oth)}</div></details>' if oth else "") + '</div>')
-def listen_pill(n):
-    """पाठ के ऊपर एक पंक्ति: सबसे ऊपर वाले कलाकार की आवाज़ में सुनें + सारे वीडियो नीचे"""
-    l = [x for x in YV.get(n, []) if x[6] != "अन्य"] or YV.get(n, [])
-    if not l:
-        return ""
-    x = l[0]
-    return (f'<div class="lsn noprint"><button class="yt bj lp" type="button" data-v="{x[0]}" data-n="{n}" data-k="{x[1]}" data-a="{e(x[2])}" data-t="{e(x[4])}"' + (f' data-s="{x[7]}"' if x[7] else "")
-            + f'><i>{ui.ic("play")}</i><span>सुनें · {e(x[2])}</span></button>' + (f'<a class="lall" href="#bhj{n}">सभी {len(YV[n])} ↓</a>' if len(YV[n]) > 1 else "") + '</div>')
+    cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7]) for x in l)
+    return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>सबसे ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
+            f'<div class="bjr">{cards}</div></div>')
 def same_mata(c, k=3):
     """उसी माँ की अगली चिरजाएँ (घूमकर)"""
     l = [x for x in D if x["tags"][0] == c["tags"][0]]; i = l.index(c)
@@ -399,10 +397,9 @@ def article(c, first=True):
             f'<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">{ui.ic("full")}</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">{WA_B}</button>'
             f'<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">{ui.ic("share")}</button><a class="ib pdfi" href="/pdf/c/{n}.pdf" download aria-label="PDF डाउनलोड">{ui.ic("pdf")}</a>'
             f'<button class="ib fvb" type="button" data-fu="/c/{n}/" data-t="चिरजा {n}: {e(c["t"])}" data-s="चिरजा · {e(", ".join(c["tags"]))}" aria-label="पसंद">{ui.ic("heart")}</button></span></div>'
-            f'{listen_pill(n)}<div class="lyr">{stanzas(c)}</div><details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{bhajan_block(n)}{related(c)}{kosh_more(c)}</div></details></article>')
+            f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div><details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
 def xsum(c):
-    k = len(YV.get(c["n"], []))
-    return (f'{k} वीडियो · ' if k else "") + "कलाकार और जुड़ी चिरजाएँ"
+    return "कलाकार और जुड़ी चिरजाएँ"
 for c in D:
     n = c["n"]
     ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": f"Karni Mata Chirja {n}", "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
