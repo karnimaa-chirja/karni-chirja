@@ -83,3 +83,5 @@ data/bhajan.json में:
 3. firestore.rules का पाठ Rules में चिपकाकर Publish।
 4. वेब-ऐप का `firebaseConfig` (इसी में Google Analytics का G- नंबर) भेजना → Claude `data/site.json` में `"firebase": {...}` और `"ga4": "G-..."` डालकर build + push। फिर खाता बनाकर, /malik/ खोलकर और Analytics Realtime में जाँच।
 इनके बिना खाते (v35) और गिनती (v32) बंद हैं — कोड तैयार है।
+
+### ✅ 21-12-2026: खाते (Firebase Auth+Firestore, मालिक = karnimaachirja@gmail.com) और Google Analytics (G-7ZK04YT0EZ) चालू।
