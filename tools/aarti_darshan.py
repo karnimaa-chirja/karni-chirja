@@ -8,13 +8,15 @@ import csv, json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 F = ROOT / "data" / "aarti-darshan.json"
-LIVE = re.compile(r"\blive\b|लाइव|आरती\s*दर्शन|मंगला\s*आरती|संध्या\s*आरती|सांय\s*आरती|सायं\s*आरती|शयन\s*आरती|श्रृंगार\s*दर्शन|श्रृंगार\s*आरती|सत्संग|दर्शन\s*live|darshan|aarti", re.I)
+LIVE = re.compile(r"aarti|arti\b|darsh?an|आरती|दर्शन|पूजन|मंगला\s*आरती|संध्या\s*आरती|सांय\s*आरती|सायं\s*आरती|शयन\s*आरती|श्रृंगार\s*दर्शन|श्रृंगार\s*आरती|सत्संग|दर्शन\s*live|darshan|aarti", re.I)
 CHIRJA = re.compile(r"चिरजा|chirja|चिरंजा|भजन|bhajan", re.I)
 def vid(u):
     m = re.search(r"(?:v=|youtu\.be/|live/|shorts/)([\w-]{11})", u or ""); return m.group(1) if m else None
+DESH = re.compile(r"deshno|देशनो|देशाण|karni\s*kripa\s*studio", re.I)
 def is_live(r):
     t = (r.get("वीडियो_शीर्षक") or "") + " " + (r.get("नोट") or "")
-    return bool(LIVE.search(t)) and not CHIRJA.search(r.get("वीडियो_शीर्षक") or "")  # शीर्षक में चिरजा/भजन हो तो चिरजा ही
+    # सिर्फ़ देशनोक मंदिर की आरती/दर्शन/पूजन — "लाइव रिकॉर्डिंग" वाली चिरजा यहाँ नहीं
+    return bool(LIVE.search(t)) and bool(DESH.search(t + " " + (r.get("चैनल") or ""))) and not CHIRJA.search(r.get("वीडियो_शीर्षक") or "")  # शीर्षक में चिरजा/भजन हो तो चिरजा ही
 if __name__ == "__main__":
     src, rest = sys.argv[1], sys.argv[2]
     old = json.load(open(F, encoding="utf-8")) if F.exists() else []
