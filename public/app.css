@@ -486,3 +486,4 @@ html.mpopen.minisml .wrap{padding-bottom:200px}
 html.dark .rkp.aarti .s-pd .pl.tek,html.dark .ln.tek{color:#ffc76a}
 .rkp.aarti .s-gd{font-size:.9em;opacity:.85}
 .books.stuti .book{border:2px solid rgba(217,164,65,.55)}
+.soch{list-style:none;padding:0;margin:6px 0 14px}.soch li{position:relative;padding:10px 12px 10px 38px;margin:8px 0;background:rgba(217,164,65,.12);border-radius:12px;line-height:1.6}.soch li:before{content:"🪔";position:absolute;left:10px;top:9px}
