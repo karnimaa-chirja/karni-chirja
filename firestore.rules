@@ -18,7 +18,7 @@ service cloud.firestore {
         && d.phone == phone
         && d.name is string && d.name.size() > 0 && d.name.size() <= 60
         && d.village is string && d.village.size() <= 80
-        && d.consent is bool
+        && (!('consent' in d) || d.consent is bool)
         && (!('fav' in d) || (d.fav is list && d.fav.size() <= 500))
         && (!('vfav' in d) || (d.vfav is list && d.vfav.size() <= 300));
     }
