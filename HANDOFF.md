@@ -75,3 +75,11 @@ data/bhajan.json में:
 - नया कवि `data/sahitya/mahadan-ji/` (महादान सिंह बारहठ 'मधुकवि'): `isardas-aarti` (आरती, 0 छंद, "शैली": "आरती"), `isardas-vani` (7 पद)। JSON में "टेक" = टेक-पंक्तियों के शुरुआती शब्द (अलग रंग)।
 - isardas-ji/sant.json "स्तुति" → ईसरदास जी के पेज पर सबसे ऊपर "🪔 आरती व स्तुति"। कवि-पेज पर दूसरे फ़ोल्डर की उनकी रचनाएँ (रचयिता से) और "संपादित ग्रंथ" अपने-आप।
 - शक वाली जगहें: data/sahitya/mahadan-ji/galtiyan.md (विक्रम जी से पूछना बाकी)।
+
+### ⏳ बाकी — विक्रम जी के फ़्री होने पर (21-12-2026)
+विक्रम जी कहेंगे "अब मैं फ़्री हूँ", तब उन्हें ये करवाना है (सारे लिंक docs/khata-setup.md में):
+1. Firebase Authentication: Email/Password + Google चालू।
+2. Firestore बनाना (asia-south1 Mumbai, Production mode)।
+3. firestore.rules का पाठ Rules में चिपकाकर Publish।
+4. वेब-ऐप का `firebaseConfig` (इसी में Google Analytics का G- नंबर) भेजना → Claude `data/site.json` में `"firebase": {...}` और `"ga4": "G-..."` डालकर build + push। फिर खाता बनाकर, /malik/ खोलकर और Analytics Realtime में जाँच।
+इनके बिना खाते (v35) और गिनती (v32) बंद हैं — कोड तैयार है।
