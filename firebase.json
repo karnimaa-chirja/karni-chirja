@@ -175,6 +175,11 @@
         "source": "/kalakar/ratandan2{,/**}",
         "destination": "/kalakar/ratandan/",
         "type": 301
+      },
+      {
+        "source": "/kalakar/ratandanbarhath{,/**}",
+        "destination": "/kalakar/ratandan/",
+        "type": 301
       }
     ]
   }
