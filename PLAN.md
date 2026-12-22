@@ -512,3 +512,9 @@ PDF डाउनलोड — चारों तरफ़ ऐतिहासि
 - 10 चैनल, 887 वीडियो: 43 गीत-नहीं (कथा/पदयात्रा/खबर/नृत्य/AI) छोड़े → `data/gherav/gali5/chhoda.csv`; 53 लाइव आरती-दर्शन अलग; 655 नए + 136 पुराने ताज़ा; 18 पक्के + 17 शायद 65 चिरजाओं से मिले; 3 देवियांण-पाठ ग्रंथ-पेज पर।
 - नया टूल `tools/gali_prep.py` (छँटाई + नाम एक करना + ग्रंथ) — आगे हर गली में पहला कदम।
 - गली 6 का प्रॉम्प्ट `docs/gherav-2-gali-6.md`।
+
+## v41.2 — YouTube आधिकारिक API से सूची (22-12-2026)
+- Perplexity/Gemini पूरा चैनल नहीं खोल पाते। अब GitHub Action "YouTube सूची" (`.github/workflows/youtube-suchi.yml`) → `tools/yt_api.py` → `data/gherav/api/gali<N>.csv`।
+- key सिर्फ़ GitHub Secret `YT_API_KEY` में। रोज़ की मुफ़्त सीमा 10,000 इकाई (एक चैनल ≈ 2-30 इकाई)।
+- गली-क्रम `data/gherav/api-kram.json` (289 चैनल, गली 6-34, समाचार चैनल आख़िर में)।
+- आगे: Claude CSV में माताजी वाले वीडियो छाँटे, विवरण से गायक/टेर/देवी भरे → gali_prep → aarti_darshan → chirja_milan → bhajan_import।

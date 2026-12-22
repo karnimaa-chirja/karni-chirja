@@ -1,0 +1,26 @@
+name: YouTube सूची (गली-वार, आधिकारिक API)
+on:
+  workflow_dispatch:
+    inputs:
+      gali:
+        description: "गली नंबर (जैसे 6) या दायरा (जैसे 7-12)"
+        required: true
+        default: "6"
+permissions:
+  contents: write
+jobs:
+  suchi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: चैनलों के वीडियो निकालें
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python3 tools/yt_api.py "${{ github.event.inputs.gali }}"
+      - name: सूची रिपो में सहेजें
+        run: |
+          git config user.name "YouTube सूची बॉट"
+          git config user.email "noreply@github.com"
+          git add data/gherav/api
+          git diff --cached --quiet || git commit -m "YouTube API: गली ${{ github.event.inputs.gali }} की सूची [skip ci]"
+          git push
