@@ -20,7 +20,7 @@ DEVI = [(r"करणी|करनी|करनल|करणला|करना�
 STRONG = re.compile("|".join(r for r, _ in DEVI) + r"|चिरजा|चीरजा|चिरंजा|chirja|chirza|chirjha|देवियांण|हरिरस|deviyan|hariras", re.I)
 WEAK = re.compile(r"माताजी|माता जी|mataji|mata ji|माँ|मां|मात|\bmaa\b|बाईसा|baisa|आई श्री|जगदम्ब|जगदंब|अम्बे|अंबे|ambe|amba|भगवती|bhagwati|सगत|सक्ति|मावड़ी|मढ", re.I)
 SPEC = re.compile("|".join(r for r, _ in DEVI), re.I)
-OTHER = re.compile(r"शिव|shiv|siv ji|गणेश|ganesh|गणपति|ganpati|गजानंद|गणराज|भैरव|भैरू|भेरू|bhairav|bheru|रामदेव|ramdev|बाबा|baba|हनुमान|hanuman|बालाजी|balaji|श्याम|shyam|कृष्ण|krishn|krishan|कान्हा|मीरा|mira bai|सत्संग|satsang|चेतावनी|chetavani|ग़ज़ल|गज़ल|gazal|ghazal|gajl|कथा|ktha|katha|कॉमेडी|comedy|funny|बन्ना|banna|विवाह|शादी|wedding|travels|safety|tabla|तबला|dance|डांस|जीण|jeen|गंगा|सुदामा|गुरु|guru|सांवरिया|पाबू|तेजाजी|गोगा|देवनारायण|यशोमती|lok ?geet|लोक ?गीत|हरजस|नाथ जी|गुरुदेव|vivah|status|स्टेटस|travels|bus\b|गाँधी|गांधी|प्रताप|jagdish|gosala|गौशाला|gomata|गौमाता|किसान|kisan|desh ?bhakti|देशभक्ति|भोमिया|दादोसा|बंजारा|रु?ू?क्मणी|काली|\\bkali\\b|कालका|kalka|kalika|कालिका|गो ?माता|गौ ?माता|गऊ|ब्रह्मचारिणी|वैष्णो|शेरावाली|दुर्गा|durga|तारा देवी|शीतला|shitala|सरस्वती|लक्ष्मी|गायत्री|संतोषी|पल्लू|सूचना|स्टंट|गाड़ि|परिचय|मंत्र|mantra|गरबा|garba|नवरात्रि गरबा|कावड़|सिकोतर|स्टील", re.I)
+OTHER = re.compile(r"शिव|shiv|siv ji|गणेश|ganesh|गणपति|ganpati|गजानंद|गणराज|भैरव|भैरू|भेरू|bhairav|bheru|रामदेव|ramdev|बाबा|baba|हनुमान|hanuman|बालाजी|balaji|श्याम|shyam|कृष्ण|krishn|krishan|कान्हा|मीरा|mira bai|सत्संग|satsang|चेतावनी|chetavani|ग़ज़ल|गज़ल|gazal|ghazal|gajl|कथा|ktha|katha|कॉमेडी|comedy|funny|बन्ना|banna|विवाह|शादी|wedding|travels|safety|tabla|तबला|dance|डांस|जीण|jeen|गंगा|सुदामा|गुरु|guru|सांवरिया|पाबू|तेजाजी|गोगा|देवनारायण|यशोमती|lok ?geet|लोक ?गीत|हरजस|नाथ जी|गुरुदेव|vivah|status|स्टेटस|travels|bus\b|गाँधी|गांधी|प्रताप|jagdish|gosala|गौशाला|gomata|गौमाता|किसान|kisan|desh ?bhakti|देशभक्ति|भोमिया|दादोसा|बंजारा|रु?ू?क्मणी|काली|\\bkali\\b|कालका|kalka|kalika|कालिका|गो ?माता|गौ ?माता|गऊ|ब्रह्मचारिणी|वैष्णो|शेरावाली|दुर्गा|durga|तारा देवी|शीतला|shitala|सरस्वती|लक्ष्मी|गायत्री|संतोषी|पल्लू|सूचना|स्टंट|गाड़ि|परिचय|मंत्र|mantra|गरबा|garba|नवरात्रि गरबा|कावड़|सिकोतर|स्टील|दशा ?मा|dasha|चेहर|chehar|विहत|vihat|बायण|ब्राहणी|ब्रह्माणी|brahmani|जैकल|आमज|मेलडी|meldi|बहुचर|bahuchar|वेराई|verai|गवरी|जलाराम|jalaram|बायोसा|मोमाई|momai|love|bewafa|v/s|मुकाबला|birthday|vlog|प्रवचन|varta|वार्ता|film|फिल्म|शटिंग|sad song|लग्नगीत|wedding|dance|डांस|नृत्य", re.I)
 JUNK = re.compile(r"#shorts?\b|#reel|\bshorts?\b|शॉर्ट्स|रील|dj\b|remix|रीमिक्स|status|स्टेटस|stetas|whatsh?app|travels|\bbus\b|volvo", re.I)
 SING = re.compile(r"(?:गायक|गायिका|गायन|स्वर|singer|singar|singr|vocal|voice|by)\s*(?:व रचना|एवं रचना)?\s*[:\-–—_~=.]*\s*([^|/#(\[,।\n:;\-–—]{3,60})", re.I)
 STOPW = re.compile(r"(\b(live|tabla|dholak|dholk|organ|kdcharan|official|channel|chenal|video|bhajan|chirja|new|latest|super ?hit|presents?)\b|सुपरहिट|लाइव|तबला|ढोलक|चिरजा|भजन| ने | से | में | मे |\d).*", re.I)
@@ -36,6 +36,9 @@ LATIN = [(r"prem ?dan|parem ?dan", "प्रेमदान राणेरी 
          (r"govind ?dan", "गोविंद दान देपावत जी"), (r"ganpat ?dan", "गणपतदान सांगड़ जी"), (r"shantanu|santanu", "शांतनु सिंह किशनावत (केरिया खुर्द) जी")]
 HI_FIX = [(r"हिमांशी", "हिमांशी चारण (ढाणी चारण, झुंझुनूं) जी"), (r"कर्ण ?(जी )?राही|करण ?(जी )?राही", "कवि करण राही जी"), (r"श्रै?े?णी ?दान", "श्रेणी दान देथा जी"), (r"कालू दर्जी", "कालू दर्जी जी"), (r"प्रे?म ?दान", "प्रेमदान राणेरी जी"), (r"कैलाश ?दान(?! (रतनू|झी|झा))", "कैलाश दान चारण जी"), (r"श्रेणी ?दान", "श्रेणी दान देथा जी"),
           (r"उर्मिला", "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी"), (r"घनश्याम सिंह (बिठू |बीठू |चारण )?(खातोलाई)?", "घनश्याम सिंह खातोलाई जी")]
+
+GEM = {}
+def gm_none(v): return v not in GEM
 
 def sec(d):
     s = 0
@@ -89,7 +92,9 @@ if __name__ == "__main__":
     out = ROOT / f"data/gherav/gali{g}"; out.mkdir(parents=True, exist_ok=True)
     have = {re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1) for x in json.load(open(ROOT / "data/bhajan.json"))["भजन"]}
     gp = ROOT / f"data/gherav/gemini/gali{g}.json"
-    GEM = json.load(open(gp, encoding="utf-8")) if gp.exists() else {}
+    GEM.update(json.load(open(gp, encoding="utf-8")) if gp.exists() else {})
+    gjp = ROOT / "data/gherav/gujarati-chainal.json"
+    GUJ = {l for l, v in (json.load(open(gjp, encoding="utf-8")) if gjp.exists() else {}).items() if v["guj"] >= 0.5}
     keep, drop = [], []
     for r in R:
         t = r["वीडियो_शीर्षक"]; v = r["youtube_link"][-11:]
@@ -97,13 +102,18 @@ if __name__ == "__main__":
         why = ("1 मिनट से छोटा" if sec(r["अवधि"]) < 60 else "Shorts/रील/DJ/स्टेटस" if JUNK.search(t) else
                "पहले से साइट पर" if v in have else None)
         strong, weak, other = STRONG.search(t), WEAK.search(t), OTHER.search(t)
-        t2 = re.sub(r"(गायक|गायिका|स्वर|singer|tabla|तबला|ढोलक)[^|/#]*|भैरवी|भैरव ?दान|भेरू राणा|कालू दर्जी देशनोक", " ", t, flags=re.I)
+        t2 = re.sub(r"#\S+", " ", t)
+        t2 = re.sub(r"(गायक|गायिका|स्वर|singer|tabla|तबला|ढोलक)[^|/#]*|भैरवी|भैरव ?दान|भेरू राणा|कालू दर्जी देशनोक", " ", t2, flags=re.I)
         strong, weak, other = STRONG.search(t2), WEAK.search(t2), OTHER.search(t2)
         spec = SPEC.search(t2)
-        if not why and not spec and not ((strong or weak) and not other): why = "माताजी का नहीं"
+        if not why and not (strong or weak): why = "माताजी का नहीं"
+        # v41.8: पक्का तभी जब माँ का नाम/चिरजा हो और दूसरे देव/गीत का शब्द न हो; बाकी शक वाले Gemini के लिए रुकें
+        if not why and gm_none(v) and (other or not (spec or re.search(r"चिरजा|चीरजा|chirja", t2, re.I))): why = "शक — Gemini जाँच बाकी"
         if not why and not strong and re.search(r"live streaming of|लाइव स्ट्रीम", t, re.I): why = "बिना नाम का लाइव"
         if why: r["कारण"] = why; drop.append(r); continue
         gm = GEM.get(v)
+        if gm is None and r["चैनल_लिंक"] in GUJ:  # गुजराती चैनल: नियम भरोसे लायक नहीं — Gemini पढ़ेगा तब
+            r["कारण"] = "गुजराती चैनल — Gemini जाँच बाकी"; drop.append(r); continue
         if gm is not None:  # Gemini ने पढ़ा है — उसी का फ़ैसला (नियम सिर्फ़ जहाँ Gemini नहीं चला)
             if not gm.get("rakho"): r["कारण"] = "Gemini: " + (gm.get("karan") or "माताजी का नहीं"); drop.append(r); continue
             r["कलाकार"] = (gm.get("kalakar") or "").strip() or singer(t, r["विवरण"], r["चैनल_लिंक"])

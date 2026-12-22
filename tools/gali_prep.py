@@ -237,6 +237,9 @@ if __name__ == "__main__":
             r["artist_english"] = EN_FIX.get(r["कलाकार"].split(" व ")[0] + ("" if " व " not in r["कलाकार"] else " जी"), "") or EN_FIX.get(r["कलाकार"], r["artist_english"] if r["artist_english"].isascii() else "")
     for r in keep:  # ग्रंथ: देवियांण सिर्फ़ ईसरदास जी की रचना (गली 4 की सीख)
         r["ग्रंथ"] = "देवियांण" if ("देवियांण" in r["नोट"] or "Deviyan" in r["वीडियो_शीर्षक"]) and re.search(r"ईसर|ईशर|Ishar", r["रचनाकार"] + r["वीडियो_शीर्षक"]) else ""
+    if not keep:  # कुछ नहीं बचा — खाली फ़ाइल, ताकि पुरानी import-ready गलती से न चले
+        open(f"{out}/import-ready.csv", "w", encoding="utf-8").write("वीडियो_शीर्षक,youtube_link,चैनल,कलाकार,artist_english,views,likes,अपलोड_तारीख,अवधि,पहली_पंक्ति,देवी,नोट,रचनाकार,ग्रंथ\n")
+        print("रखे 0"); sys.exit(0)
     f = list(keep[0].keys())
     w = csv.DictWriter(open(f"{out}/import-ready.csv", "w", encoding="utf-8", newline=""), fieldnames=f); w.writeheader(); w.writerows(keep)
     w = csv.DictWriter(open(f"{out}/chhoda.csv", "w", encoding="utf-8", newline=""), fieldnames=list(R[0].keys()) + ["छोड़ने_का_कारण"], extrasaction="ignore"); w.writeheader(); w.writerows(drop)
