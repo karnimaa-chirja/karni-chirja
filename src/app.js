@@ -1416,7 +1416,7 @@
   }
   function lsnRow(c, n) { // v40.1: पाठ के ऊपर खुली वीडियो-पट्टी — ज़्यादा सुने पहले (क्रम बिल्ड में)
     var l = c.yv || []; if (!l.length) return "";
-    return '<div class="bhj vtop noprint" id="bhj' + n + '"><div class="bhh">🎵 सुनें — ' + l.length + ' वीडियो <small>सबसे ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
+    return '<div class="bhj vtop noprint" id="bhj' + n + '"><div class="bhh">🎵 सुनें — ' + l.length + ' वीडियो <small>⭐ भजन-सम्राट व चारण कलाकार पहले, फिर ज़्यादा सुने · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
       l.map(function (v) { return bjCard(v, n); }).join("") + '</div></div>';
   }
   function xtraHTML(c, n) { return related(c) + koshMore(c); }

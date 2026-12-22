@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: चैनलों के वीडियो निकालें
-        if: github.event.inputs.sirf_gemini != 'haan'
+        if: github.event.inputs.sirf_gemini != 'haan' && github.event.inputs.gali != 'shayad'
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
@@ -39,7 +39,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MAX: ${{ github.event.inputs.gemini_max }}
-        run: python3 -u tools/gemini_bharo.py "${{ github.event.inputs.gali }}" || true
+        run: |
+          if [ "${{ github.event.inputs.gali }}" = "shayad" ]; then python3 -u tools/gemini_shayad.py || true; else python3 -u tools/gemini_bharo.py "${{ github.event.inputs.gali }}" || true; fi
       - name: सूची रिपो में सहेजें
         if: always()
         run: |

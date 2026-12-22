@@ -1,0 +1,55 @@
+"""'शायद' वाले मिलान Gemini से जाँचना: वीडियो का शीर्षक 65 चिरजाओं में से किसकी टेर है?
+GitHub Action "YouTube सूची" में gali=shayad देने पर चलता है (Secret GEMINI_API_KEY).
+लिखता: data/gherav/gemini/shayad.json  {video_id: {"n": चिरजा नंबर या 0, "pakka": true/false, "karan": "..."}}
+फिर Claude: tools/gemini_shayad.py lagao  → bhajan.json में लगाना (पक्का मिला → "शायद" हटे; ग़लत नंबर → सही नंबर)."""
+import json, os, re, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data/gherav/gemini/shayad.json"
+
+def teks():
+    D = json.load(open(ROOT / "public/data.json", encoding="utf-8")) if (ROOT / "public/data.json").exists() else []
+    out = []
+    for c in D:
+        s = c["s"] if isinstance(c["s"], list) else []
+        first = " / ".join(s[0]["l"][:2]) if s and s[0].get("l") else c["t"]
+        out.append(f'{c["n"]}: {first}')
+    return "\n".join(out)
+
+def rows():
+    B = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))
+    for x in B["भजन"]:
+        if x.get("शायद") and x.get("चिरजा"):
+            yield re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1), x
+
+if __name__ == "__main__" and sys.argv[1:] == ["lagao"]:
+    R = json.load(open(OUT, encoding="utf-8")); B = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))
+    ok = mv = 0
+    for x in B["भजन"]:
+        if not (x.get("शायद") and x.get("चिरजा")): continue
+        v = re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1); r = R.get(v)
+        if not r or not r.get("pakka") or not r.get("n"): continue
+        if int(r["n"]) != x["चिरजा"]: x["चिरजा"] = int(r["n"]); mv += 1
+        x.pop("शायद", None); ok += 1
+    json.dump(B, open(ROOT / "data/bhajan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"पक्के हुए {ok} (इनमें नंबर बदला {mv})"); sys.exit()
+
+if __name__ == "__main__":
+    import gemini_bharo as GB
+    if not GB.KEY: sys.exit("GEMINI_API_KEY नहीं मिली")
+    R = json.load(open(OUT, encoding="utf-8")) if OUT.exists() else {}
+    todo = [(v, x) for v, x in rows() if v not in R]
+    T = teks(); print("शायद:", len(todo), flush=True)
+    P = ("नीचे 65 चिरजाओं की टेर (पहली पंक्तियाँ) हैं, फिर YouTube वीडियो के शीर्षक। हर वीडियो के लिए बताओ उसका शीर्षक किस चिरजा की टेर है। "
+         "सिर्फ़ तब pakka=true जब शीर्षक में उसी चिरजा की टेर के शब्द साफ़ हों (वर्तनी/भाषा का फ़र्क़ चलेगा: ण/न, री/की, Roman)। मिलती-जुलती दूसरी चिरजा से भ्रम हो या शीर्षक में टेर ही न हो तो n=0, pakka=false। "
+         'सिर्फ़ JSON array: [{"id":"...","n":12,"pakka":true,"karan":"छोटा कारण"}]\n\nचिरजाएँ:\n' + T + "\n\nवीडियो:\n")
+    for i in range(0, len(todo), 50):
+        part = todo[i:i + 50]
+        items = "\n".join(json.dumps({"id": v, "t": x.get("शीर्षक", ""), "abhi": x["चिरजा"]}, ensure_ascii=False) for v, x in part)
+        ans, m = GB.call(P + items)
+        for a in ans if isinstance(ans, list) else []:
+            if isinstance(a, dict) and a.get("id"): R[a["id"]] = a
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        json.dump(R, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        print(f"  {i + len(part)}/{len(todo)} ({m})", flush=True); time.sleep(4)

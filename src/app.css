@@ -1062,3 +1062,6 @@ html.bw [data-home] .door .ti{background:#000}
 .adchips .chip{flex:none;white-space:nowrap}
 .adchips .chip.on{background:var(--mar);color:#fff;border-color:var(--mar)}
 .adchips .chip.on small{color:#FFE2B8}
+.adhome{margin:0 0 12px;border:1px solid rgba(201,149,43,.35);background:linear-gradient(90deg,#FFF3DD,var(--card))}
+.adhome .n{font-size:22px}
+html.dark .adhome{background:var(--card)}

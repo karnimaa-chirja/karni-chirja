@@ -112,8 +112,11 @@ for _b in sorted(BHJ["भजन"], key=_rank):
 _AV = collections.Counter()
 for _b, _r in ALLB: _AV[_b["कलाकार"]] += _r[5]
 _SH = {(_ytid(_b["यूट्यूब"]), _b.get("चिरजा")) for _b, _ in ALLB if _b.get("शायद")}
+# v42.2 (विक्रम जी, 22-12-2026): पट्टी का क्रम — ⭐ तीन भजन-सम्राट → चारण कलाकार → चैनल → दूसरे; हर समूह में ज़्यादा व्यू पहले; "शायद" सबसे बाद
+def _grp(k): return 0 if KAL[k].get("⭐") else {"चारण": 1, "चैनल": 2}.get(KAL[k].get("समूह", "चारण"), 3)
+def _vord(n): return lambda r: ((r[0], n) in _SH, _grp(r[1]), -r[5], -_AV[r[1]])
 for _n, _L in YV.items():
-    _L.sort(key=lambda r: ((r[0], _n) in _SH, -r[5], -_AV[r[1]]))
+    _L.sort(key=_vord(_n))
 def _extra(c):
     x = {}
     if str(c["n"]) in LAYOUT: x["in"] = LAYOUT[str(c["n"])]
@@ -382,7 +385,7 @@ def bhajan_block(n):
     if not l:
         return ""
     cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7]) for x in l)
-    return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>सबसे ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
+    return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>⭐ भजन-सम्राट व चारण कलाकार पहले, फिर ज़्यादा सुने · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
             f'<div class="bjr">{cards}</div></div>')
 def same_mata(c, k=3):
     """उसी माँ की अगली चिरजाएँ (घूमकर)"""
@@ -611,6 +614,7 @@ HOME = (
     '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button>'
     '<section class="hero">' + SHOW + '</section>'
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'
+    + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small>देशनोक व दूसरे धाम · माँ चुनें · {len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") +
     f'<form class="numbar nb2" id="nf" action="/chirja/"><label class="nbl" for="ni"><b>🔢 चिरजा नंबर</b><small>जागरण में सब साथ गाएँ</small></label><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
     '<div class="card aaj" id="cont"></div>' + f'<div class="card aaj" id="aaj">{AAJ}</div>'
     f'<div class="duo" id="duo">{ACCB}{INSTB}</div>'
@@ -917,7 +921,7 @@ for _base, _pu in SAH_PDF.items():
             assert _h.count(_ps) == 1, f"{_f}: PDF/सुनें बटन की जगह नहीं मिली"
             _h = _h.replace(_ps, _ps[:-6] + ui.emo(f'<a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>'), 1)
         if _tv and _f.parent == OUT / _base.strip("/") and '<nav class="rtoc' in _h:  # ग्रंथ-पेज: सबसे ऊपर चिरजा
-            _tl = sorted(_tv[0], key=lambda br: (bool(br[0].get("शायद")), -br[1][5], -_AV[br[1][1]]))  # v40.2: खुला, ज़्यादा सुने पहले
+            _tl = sorted(_tv[0], key=lambda br: (bool(br[0].get("शायद")), _grp(br[1][1]), -br[1][5], -_AV[br[1][1]]))  # v42.2: ⭐ → चारण → बाकी, हर में ज़्यादा सुने पहले
             _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tl)} वीडियो <small>सबसे ज़्यादा सुने पहले · टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
                     + "".join(ytcard(r_[0], r_[1], r_[2], (f"{vfmt(r_[5])} बार सुना गया" if r_[5] else r_[3]), r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tl) + "</div></div>")
             _h = _h.replace('<nav class="rtoc', ui.emo(_row) + '<nav class="rtoc', 1)
