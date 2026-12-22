@@ -1,8 +1,12 @@
 # जाँच के लिए — 'शायद' मिलान
 
-- चिरजा 5: BAR BAR KARU VINTI MHARI KARNI MA बार बार करू विनती करणी माता चिरजा CHANDAN DAN BALEWA #chirja — Chandan Charan Official — https://youtu.be/AB7Qw8tVC1E
-- चिरजा 8: भाखरियो मन भावनों Bhakhriyo Man Bhavano आवड मां रो थान रे कल्लू माता री जयंती बालेवा #भाखरियो#chirja — Chandan Charan Official — https://youtu.be/Q1UWYo3rRto
-- चिरजा 39: करनी माता देशनोक वाली देवी करनी माता चिरजा भजन संध्या #deshnok #karnimata #bhajan #chirja #karni — Chandan Charan Official — https://youtu.be/ZIu2h-St7Q0
-- चिरजा 8: भाखरियो मनभावनो जटै आवड मा रो थान चिरजा करणी माता मंदिर सुवाप #Mathaniya #सुवाप Karni Mata chiraja — Namo karni 1444 — https://youtu.be/ulwYVYyuivk
-- चिरजा 5: बार बार करुं विनती- करणी माता भजन ।। गायक मदन राणा — मदन राणा (ऊंदट) जी — https://youtu.be/QihQv-gk6Kk
-- चिरजा 24: नवरात्रि स्पेशल चिरजा अन्नदाता थारो नगर देशाणो प्यारो लागे सा करणी जी की अद्भुत वंदना — कल्याण सिंह पलावत जी — https://youtu.be/x8dHpUIBmQA
+- चिरजा 1: थे तो जोधाणे|| पधारो श्री करणी|| माता जी का भजन|| चिरजा shree karni maa ka bhajan 🙏 — श्री करणी कृपया मेहर🙏🙏 — https://youtu.be/c-wGDNQNotI
+- चिरजा 24: देशनोक म्हाने प्यारो लागे मेहाई थारो नामप्यारो लागेस्वर्गसु देशाणो धाम प्यारोलागे मेहाई मांरी चिरजा — श्री करणी कृपया मेहर🙏🙏 — https://youtu.be/gqKZ0maUWxo
+- चिरजा 48: करणी करणी किया करो दुख न 💯किसी को दियाकरो करणी नाम है अमृत का|| प्याला इसको पिया करो|| — श्री करणी कृपया मेहर🙏🙏 — https://youtu.be/jEKOKqdpIdg
+- चिरजा 4: जय जय आवड रूप जयो|| श्री करणी माता जी री चिरजा ||🙏 shree karni mata ji ki chirja ll get — श्री करणी कृपया मेहर🙏🙏 — https://youtu.be/8oZ1bQV218o
+- चिरजा 1: कदे तो पधारो माँ किनियाणी | Kade to padharo maa kiniyani 🙏 #karnimata #newbhajan #matarani — Bhakti ShivShakti ( Nandani Kanwar) — https://youtu.be/YxGxTsjPzRM
+- चिरजा 24: म्हाने नाम लागे इतनो प्यारो | Bhajan | Karni Mata | Mata Rani | Rajasthani Bhajan | Stuti | Jai maa — Bhakti ShivShakti ( Nandani Kanwar) — https://youtu.be/lZ5UdgmO05E
+- चिरजा 24: करणा दे किणयानी थारो नाम प्यारो लागे | New Bhajan | Rajasthani New Bhajan | Karni Mata | Mata Rani — Bhakti ShivShakti ( Nandani Kanwar) — https://youtu.be/UB6PdXnZqFI
+- चिरजा 13: मात भवानी आज अर्ज सुन हिंगलाज माता, Mat Bhavani Aaj Araj Sun Hinglaj Mata — Bhakti ShivShakti ( Nandani Kanwar) — https://youtu.be/FrvqkbKncHs
+- चिरजा 19: पूर्ण होते काम जिनके करनाला जो मनावता, Purn Hote Kam Jinke Karnala Jo Manavta (Karni Mata Bhajan) — Bhakti ShivShakti ( Nandani Kanwar) — https://youtu.be/9adcrwJY5z0
+- चिरजा 15: Thane Vinti Karu Me Barambar | थाने विनती करूँ में बारंबार | करणी मात भजन | जगदम्बा म्हारी अरज सुणो — Bhajanee Sanatan Prakash — https://youtu.be/JhfYczAhEKg

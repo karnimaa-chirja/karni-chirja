@@ -79,6 +79,7 @@
 | घ2-5 | गली 5 (10 चैनल): girdhar palawat official, Karni music, Maa Karni Yuwa Mandal, SKBM, tv99rajasthan, Sri Karni Yuva Sangh, Ridmal Dan, Ganpat Dan ji sangad, www.charans.org, श्री करणी धाम घोङारण → `docs/gherav-2-gali-5.md` | ✅ 22-12-2026 आयात (887 मिले → 43 छोड़े, 53 आरती-दर्शन, 655 नए वीडियो, 141 नए कलाकार) |
 | घ2-6 | गली 6 (10 चैनल): KD Charan, Singer Rajdeep Singh Charan, SHREE AWAR KARNI CHIRJA, झणकली रा झाड़, SD charan, Shree Mandh Gopali (Urmila Ratnu), shree karni mahar, Maa Chalrai Mehar, Ghanshyam Singh charan, Bhajan chirja bhakti sangrah → `docs/gherav-2-gali-6.md` (समाचार चैनल Marudhara/SBD NEWS सबसे आख़िर) | ✅ 22-12-2026 YouTube API से (3,283 → 491 नए वीडियो, 26 नए कलाकार) — आगे की गलियाँ API से: `docs/api-galiyan-prompt.md` |
 | घ2-7..10 | गली 7-10 YouTube API से | ✅ 22-12-2026 (≈18,000 → 2,136 नए वीडियो) |
+| घ2-11..16 | गली 11-16 YouTube API से | ✅ 22-12-2026 (≈17,250 → 2,915 नए वीडियो) |
 | घ2-6… | अगली गलियाँ: `gali-kram.json` के क्रम से 10-10 छोटे चैनल (बाकी ~290 चैनल, ~14,000 वीडियो का अंदाज़ा) — समाचार चैनल (THE SBD NEWS, Marudhara Online Media) सबसे बाद | कतार में |
 | घ3… | चरण 3 मोहल्ला — गायक-दर-गायक (पहले चारण गायक) | कतार में |
 | घ4… | चरण 4 घर — बिना गायक-नाम के ~752 वीडियो, 60-60 करके | कतार में |
