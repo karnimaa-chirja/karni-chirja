@@ -34,6 +34,8 @@
 
 **गली 4 से सीखा:** कलाकार-नाम कोष्ठक वाले कॉमा पर मत तोड़ो ("मूलदान चारण (गुमाने का तला, बाड़मेर)"); शंकरदान **बिठू** = बासनी (जोधपुर), शंकरदान **सांदू** = बीकानेर — अलग गायक; देवियांण-पाठ सिर्फ़ तब ग्रंथ "देवियांण" जब रचनाकार ईसरदास जी हों।
 
+**गली 5 से सीखा:** अब पहला कदम `python3 tools/gali_prep.py data/gherav/galiN/all.csv data/gherav/galiN` — गीत-नहीं वाले (कथा, पदयात्रा, नृत्य, खबर, AI, लोकार्पण, कवि-सम्मेलन) `chhoda.csv` में कारण सहित; नाम-नियम उसी फ़ाइल की `NAME` सूची में (हर गली में नए जोड़ो); अकेला "सीकर जी"/"जयपुर जी" जैसा गाँव-टुकड़ा गायक नहीं; "अंतर्कथा के साथ" वाले डिंगल गीत रखो (कथा नहीं); शीर्षक में चिरजा/भजन हो तो पदयात्रा वाला भी रखो; आयात से पहले `cp data/bhajan.json /tmp/bak` और बाद में 0-वीडियो वाले नए कलाकार हटाओ। फिर क्रम: aarti_darshan → chirja_milan → bhajan_import।
+
 **ढीले से कड़े की ओर:** चरण 1-2 में कोई कड़ी शर्त नहीं — Perplexity सब लिखे, शक हो तो "पक्का नहीं"। छाँटने और मिलाने का काम हमारा टूल करता है (`tools/chirja_milan.py`, टेर के शब्द ≥75% और दूसरी चिरजा से साफ़ आगे → पक्का; 50-75% → शायद; कम → सिर्फ़ कलाकार/माँ के पेज पर)।
 
 **छोड़ी गई (बार-बार नहीं मिलीं, अभी पीछा नहीं):** 12, 14, 28, 29, 30, 48, 52, 54, 58 — घेराव में कहीं अपने-आप आ गईं तो टूल पकड़ लेगा।
@@ -74,7 +76,8 @@
 | घ2-2 | गली 2: RJ Bhakti, T-Series Chirja, RGC MUSIC SARDARSHAHAR, Harish dan Charan, Gigal Sena → `docs/gherav-2-gali-2.md` | ✅ 21-12-2026: 676 → 101 आरती-दर्शन (अब देशनोक + मानासी धाम + गीगाई आदि धाम-वार), 553 नए वीडियो (कुल 3,833), 16 छोड़े; कच्ची फ़ाइलें `data/gherav/gali2/` |
 | घ2-3 | गली 3: Sanwal dan depawat Pappu dan charan, FORT KERIYA KHURD, Richhpal Rajwadi official, श्री देवल माता सेवा संस्थान, Shree Gigal Darshan → `docs/gherav-2-gali-3.md` | ✅ 21-12-2026: 1,447 → 72 आरती-दर्शन, 1,328 नए (कुल 5,165), 7 हरिरस-पाठ ग्रंथ-पेज पर, 3 छोड़े; 35 दोहरे कलाकार मिलाए |
 | घ2-4 | गली 4 (7 छोटे चैनल): कवि मूलदान चारण, राव दर्शन, Royalty_of_charan, श्री करणी माता चिरजा संग्रह, Lalu Dan Jheeba, Giriraj Charan, Shantanu Singh Charan → `docs/gherav-2-gali-4.md` | ✅ 21-12-2026: 431 → 16 आरती-दर्शन, 407 नए (कुल 5,572), 6 देवियांण-पाठ |
-| घ2-5 | गली 5 (10 चैनल): girdhar palawat official, Karni music, Maa Karni Yuwa Mandal, SKBM, tv99rajasthan, Sri Karni Yuva Sangh, Ridmal Dan, Ganpat Dan ji sangad, www.charans.org, श्री करणी धाम घोङारण → `docs/gherav-2-gali-5.md` | ⏳ 21-12-2026 को दिया |
+| घ2-5 | गली 5 (10 चैनल): girdhar palawat official, Karni music, Maa Karni Yuwa Mandal, SKBM, tv99rajasthan, Sri Karni Yuva Sangh, Ridmal Dan, Ganpat Dan ji sangad, www.charans.org, श्री करणी धाम घोङारण → `docs/gherav-2-gali-5.md` | ✅ 22-12-2026 आयात (887 मिले → 43 छोड़े, 53 आरती-दर्शन, 655 नए वीडियो, 141 नए कलाकार) |
+| घ2-6 | गली 6 (10 चैनल): KD Charan, Singer Rajdeep Singh Charan, SHREE AWAR KARNI CHIRJA, झणकली रा झाड़, SD charan, Shree Mandh Gopali (Urmila Ratnu), shree karni mahar, Maa Chalrai Mehar, Ghanshyam Singh charan, Bhajan chirja bhakti sangrah → `docs/gherav-2-gali-6.md` (समाचार चैनल Marudhara/SBD NEWS सबसे आख़िर) | ⏳ 22-12-2026 को दिया |
 | घ2-6… | अगली गलियाँ: `gali-kram.json` के क्रम से 10-10 छोटे चैनल (बाकी ~290 चैनल, ~14,000 वीडियो का अंदाज़ा) — समाचार चैनल (THE SBD NEWS, Marudhara Online Media) सबसे बाद | कतार में |
 | घ3… | चरण 3 मोहल्ला — गायक-दर-गायक (पहले चारण गायक) | कतार में |
 | घ4… | चरण 4 घर — बिना गायक-नाम के ~752 वीडियो, 60-60 करके | कतार में |
