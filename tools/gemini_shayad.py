@@ -25,15 +25,22 @@ def rows():
 
 if __name__ == "__main__" and sys.argv[1:] == ["lagao"]:
     R = json.load(open(OUT, encoding="utf-8")); B = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))
-    ok = mv = 0
+    ok = mv = dup = 0
+    sure = {(x["यूट्यूब"][-11:], x["चिरजा"]) for x in B["भजन"] if x.get("चिरजा") and not x.get("शायद")}
+    out = []
     for x in B["भजन"]:
-        if not (x.get("शायद") and x.get("चिरजा")): continue
-        v = re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1); r = R.get(v)
-        if not r or not r.get("pakka") or not r.get("n"): continue
-        if int(r["n"]) != x["चिरजा"]: x["चिरजा"] = int(r["n"]); mv += 1
-        x.pop("शायद", None); ok += 1
+        r = R.get(x["यूट्यूब"][-11:]) if x.get("शायद") and x.get("चिरजा") else None
+        if not r or not r.get("pakka") or not r.get("n") or not 1 <= int(r["n"]) <= 65: out.append(x); continue
+        n = int(r["n"])
+        # चिरजा 24 "करनादे किनीयाणी…" है; "करणी इंद्र थारो नाम प्यारो" अलग रूप — शायद ही रहे
+        if n == 24 and re.search(r"इंद्र|इन्द्र|indra", x.get("शीर्षक", ""), re.I): out.append(x); continue
+        k = (x["यूट्यूब"][-11:], n)
+        if k in sure: dup += 1; continue  # यही वीडियो सही चिरजा पर पहले से पक्का है
+        if n != x["चिरजा"]: x["चिरजा"] = n; mv += 1
+        x.pop("शायद", None); sure.add(k); ok += 1; out.append(x)
+    B["भजन"] = out
     json.dump(B, open(ROOT / "data/bhajan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"पक्के हुए {ok} (इनमें नंबर बदला {mv})"); sys.exit()
+    print(f"पक्के हुए {ok} (इनमें नंबर बदला {mv}), दोहराव हटे {dup}"); sys.exit()
 
 if __name__ == "__main__":
     import gemini_bharo as GB

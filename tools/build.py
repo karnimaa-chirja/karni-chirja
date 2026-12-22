@@ -115,6 +115,16 @@ _SH = {(_ytid(_b["यूट्यूब"]), _b.get("चिरजा")) for _b, _
 # v42.2 (विक्रम जी, 22-12-2026): पट्टी का क्रम — ⭐ तीन भजन-सम्राट → चारण कलाकार → चैनल → दूसरे; हर समूह में ज़्यादा व्यू पहले; "शायद" सबसे बाद
 def _grp(k): return 0 if KAL[k].get("⭐") else {"चारण": 1, "चैनल": 2}.get(KAL[k].get("समूह", "चारण"), 3)
 def _vord(n): return lambda r: ((r[0], n) in _SH, _grp(r[1]), -r[5], -_AV[r[1]])
+# v42.3: 65 में तीन जोड़ियाँ एक ही रचना के दो पाठ-रूप हैं — पाठ/नंबर जैसे हैं वैसे, पर वीडियो दोनों पेजों पर
+for _a, _z in ((12, 51), (20, 41), (44, 56)):
+    _m = {}
+    for _n in (_a, _z):
+        for r in YV.get(_n, []):
+            _sh = (r[0], _n) in _SH
+            if r[0] not in _m or (_m[r[0]][1] and not _sh): _m[r[0]] = (r, _sh)
+    for _n in (_a, _z):
+        YV[_n] = [r for r, _ in _m.values()]
+        for r, _sh in _m.values(): (_SH.add if _sh else _SH.discard)((r[0], _n))
 for _n, _L in YV.items():
     _L.sort(key=_vord(_n))
 def _extra(c):
@@ -385,7 +395,7 @@ def bhajan_block(n):
     if not l:
         return ""
     cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7]) for x in l)
-    return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>⭐ भजन-सम्राट व चारण कलाकार पहले, फिर ज़्यादा सुने · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
+    return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>⭐ चिरजा-सम्राट, फिर चारण कलाकार — ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
             f'<div class="bjr">{cards}</div></div>')
 def same_mata(c, k=3):
     """उसी माँ की अगली चिरजाएँ (घूमकर)"""
