@@ -268,10 +268,22 @@ def stanzas(c):
 
 
 # मुख पेज (static; app.js सिर्फ़ नंबर-डिब्बा और "आज की चिरजा" चलाता है)
-def pban(stem):
+# v50: सजावट की खुली फ़ोटो का श्रेय (tools/sajavat.py) और धाम-मेला (data/dham.json, हर बात के साथ स्रोत)
+SAJ = json.loads((ROOT / "data/photo/sajavat.json").read_text(encoding="utf-8")) if (ROOT / "data/photo/sajavat.json").exists() else {}
+DHAM = json.loads((ROOT / "data/dham.json").read_text(encoding="utf-8")) if (ROOT / "data/dham.json").exists() else {}
+def dham_box(nm):
+    L = DHAM.get(nm)
+    if not L: return ""
+    return ('<h2 class="sec" id="dham">🛕 धाम और मेला</h2><div class="box dhb">' + "".join(
+        f'<div class="dh"><b>{e(x["नाम"])}</b><span>📍 {e(x["कहाँ"])}</span>' + (f'<span>🗓 {e(x["मेला"])}</span>' if x["मेला"] else "") + f'<a href="{e(x["स्रोत"])}" target="_blank" rel="noopener">जानकारी का स्रोत ›</a></div>' for x in L) + '</div>')
+def pban(stem, cap=""):
     """पेज के ऊपर की बड़ी तस्वीर (assets/img/page/<stem>.jpg) — हो तो दिखे, न हो तो कुछ नहीं"""
     u = img("page/" + stem)
-    return f'<div class="pban"><img src="{u}" alt="" fetchpriority="high"></div>' if u else ""
+    if not u: return ""
+    x = SAJ.get(stem)
+    if not x: return f'<div class="pban"><img src="{u}" alt="" fetchpriority="high"></div>'
+    return (f'<a class="pban saj" href="/about/#photo"><img src="{u}" alt="{e(x["jagah"])}" fetchpriority="high"><span class="cap">' + (f'<b>{cap}</b>' if cap else "")
+            + f'<small>{e(x["jagah"])} · फ़ोटो: {e(_by(x))}</small></span></a>')
 # v43.1: माँ की असली फ़ोटो (assets/img/asli/, श्रेय data/photo/asli.json) — न हो तो devi/ वाला चित्र
 ASLI = json.loads((ROOT / "data/photo/asli.json").read_text(encoding="utf-8")) if (ROOT / "data/photo/asli.json").exists() else {}
 def dimg(sl):
@@ -285,7 +297,8 @@ def mshow(sl, nm):
         f'<a class="sld{" on" if i == 0 else ""}" href="/about/#photo"><img ' + (f'src="{u}" fetchpriority="high"' if i == 0 else f'data-src="{u}"') + f' alt="{e(x["jagah"])}" decoding="async"><span class="cap"><b>{e(x["jagah"])}</b><small>फ़ोटो: {e(" · ".join(dict.fromkeys(_by(z) for z in x["src"])))}</small></span></a>' for i, (u, x) in enumerate(L))
         + '</div><button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button><div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div></section>')
 PHOTOC = ('<h2 class="sec" id="photo">📷 माँ की फ़ोटो किसने खींची</h2><p style="font-size:15px">ये फ़ोटो Wikimedia Commons से, इनके खींचने वालों की खुली अनुमति से हैं। साइट के नाप में काटी या जोड़ी गई हैं।</p><ul style="font-size:14px;padding-left:20px;line-height:1.7">'
-    + "".join(f'<li>{e(x["jagah"])} — ' + ", ".join(f'<a href="{e(z["page"])}" rel="noopener" target="_blank">{e(_by(z))}</a> ({e(z["lic"])})' for z in x["src"]) + '</li>' for l_ in ASLI.values() for x in l_) + '</ul>') if ASLI else ""
+    + "".join(f'<li>{e(x["jagah"])} — ' + ", ".join(f'<a href="{e(z["page"])}" rel="noopener" target="_blank">{e(_by(z))}</a> ({e(z["lic"])})' for z in x["src"]) + '</li>' for l_ in ASLI.values() for x in l_) + '</ul>'
+    + '<p style="font-size:15px">सजावट की फ़ोटो (दीया, घंटी, पोथी वगैरह):</p><ul style="font-size:14px;padding-left:20px;line-height:1.7">' + "".join(f'<li>{e(x["jagah"])} — <a href="{e(x["page"])}" rel="noopener" target="_blank">{e(_by(x))}</a> ({e(x["lic"])})</li>' for x in SAJ.values()) + '</ul>') if ASLI else ""
 def pic(stem, cls, alt=""):
     u = img(stem)
     return f'<img class="{cls}" src="{u}" alt="{e(alt)}" loading="lazy">' if u else ""
@@ -304,6 +317,7 @@ sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
 # मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya
+sahitya.BAN = pban("sahitya")
 sahitya.GVIDS = [b_["ग्रंथ"].replace(" ", "") for b_, _ in ALLB if b_.get("ग्रंथ")]
 HOME_SAH = ""
 for st_ in sahitya.load(ROOT):
@@ -536,7 +550,7 @@ for (nm, sl), l in MATA.items():
     _row = lambda c: f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span></span>' + (f'<i class="vc">▶ {len(YV[c["n"]])}</i>' if c["n"] in YV else '<i class="cv">›</i>') + '</a></li>'
     _ka = collections.Counter(r_[1] for _, r_ in l)
     _kk = sorted(_ka, key=lambda k: (KAL[k].get("समूह", "चारण") != "चारण", KAL[k].get("प्राथमिकता", 9), -_ka[k]))[:20]
-    hub = '<nav class="hub" aria-label="इस पेज पर">' + (f'<a href="#padhen">पढ़ें <small>{len(path_)}</small></a>' if path_ else "") + f'<a href="#kalakar">कलाकार <small>{len(_ka)}</small></a><a href="#sunen">सुनें <small>{len(l)}</small></a><a href="#sahitya">साहित्य</a></nav>'
+    hub = '<nav class="hub" aria-label="इस पेज पर">' + (f'<a href="#padhen">पढ़ें <small>{len(path_)}</small></a>' if path_ else "") + f'<a href="#kalakar">कलाकार <small>{len(_ka)}</small></a><a href="#sunen">सुनें <small>{len(l)}</small></a><a href="#sahitya">साहित्य</a>' + ('<a href="#dham">धाम</a>' if DHAM.get(nm) else "") + '</nav>'
     top = ""
     if path_:
         top += f'<h2 class="sec" id="padhen">📖 पढ़ें और साथ गाएँ <small class="cnt">{len(path_)} चिरजाएँ</small></h2><div class="box kbx"><ul class="list">{"".join(_row(c) for c in path_[:6])}</ul>' + (f'<details class="kdx"><summary>बाकी {len(path_) - 6} चिरजाएँ</summary><ul class="list">{"".join(_row(c) for c in path_[6:])}</ul></details>' if len(path_) > 6 else "") + '</div>'
@@ -551,11 +565,11 @@ for (nm, sl), l in MATA.items():
             f'<div><button class="msw" type="button" data-sh="wa">{ui.ic("wa")}<span>WhatsApp पर भेजें</span></button><button class="msq" type="button" data-sh="sheet">{ui.ic("share")}<span>QR व लिंक</span></button></div></section>')
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{msh_}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl, "जय " + MDN(nm)) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{msh_}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
-    u = dimg(sl)
+    u = dimg(sl) or img("page/mata-" + sl)
     return f'<img src="{u}" alt="" loading="lazy" decoding="async" width="320" height="160">' if u else f'<span class="mph mph-{sl}">{ui.ic("temple")}</span>'
 _npath = collections.Counter(c["tags"][0] for c in D)
 _mt = "".join(f'<a class="mt" href="/mata/{sl}/">{mimg(sl)}<span><b>{MDN(nm)}</b><small>' + (f'{gin(_npath[nm])} · ' if _npath.get(nm) else "") + f'{len(MATA[(nm, sl)])} वीडियो</small></span></a>' for nm, sl in MORDER)
@@ -571,7 +585,7 @@ if AD:
     _latest = sorted(AD, key=lambda x: x.get("d", ""), reverse=True)
     page("/aarti-darshan/", f"लाइव आरती दर्शन — माँ के हिसाब से | {NAME}", "श्री करणी माँ देशनोक, राजल बाईसा मानासी धाम, गीगाई माता, आवड़ माँ, हिंगलाज और दूसरी शक्तियों की लाइव आरती व दर्शन — माँ चुनिए।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>🪔 लाइव आरती दर्शन</h1><div class="hsub">{len(ADG)} माँ · {len(AD)} वीडियो</div></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya><p class="intro">माँ चुनिए — मंदिरों की रोज़ की आरती, जोत, श्रृंगार और मेले के लाइव वीडियो, नए पहले। चिरजाएँ अलग हैं।</p><h2 class="sec">माँ चुनें</h2><div class="mgrid mts adg">{_btn}</div>'
+         f'<div class="wrap" data-sahitya>{pban("aarti-darshan")}<p class="intro">माँ चुनिए — मंदिरों की रोज़ की आरती, जोत, श्रृंगार और मेले के लाइव वीडियो, नए पहले। चिरजाएँ अलग हैं।</p><h2 class="sec">माँ चुनें</h2><div class="mgrid mts adg">{_btn}</div>'
          f'<h2 class="sec">🆕 सबसे नए लाइव दर्शन</h2>{gal(_adcards(_latest), "aarti-new", 12)}{FOOT}</div>')
     KURLS.append("/aarti-darshan/")
     _chip = lambda cur: "".join(f'<a class="chip{" on" if sl == cur else ""}" href="/aarti-darshan/{sl}/">{_adname(nm, sl)} <small>{len(L_)}</small></a>' for (nm, sl), L_ in ADG.items())
@@ -696,6 +710,7 @@ for _b in _books:
     OGMAP[_b.base] = f"/og/g-{_b.id}.jpg"
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
+kosh.BAN = pban("kosh")
 # सर्व-खोज के लिए साहित्य का हल्का सूचकांक: [पता, ग्रंथ, छंद-नाम, मूल पाठ]
 _si = []
 for _s in sahitya.load(ROOT):

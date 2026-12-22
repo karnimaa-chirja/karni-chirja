@@ -20,6 +20,7 @@ BHAG = ["चारण परिचय", "चारण कीर्ति स्�
 RELATED = lambda rx, title: ""
 
 
+BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
 def maa_vids_all(V):
     return [v for v in V if re.search(r"चिरजा|माता|माँ|मां|भवानी|रातीजगा|देवी", v["t"] + v["on"])]
 
@@ -212,7 +213,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     global TILES
     TILES = f'<div class="ktiles">{tiles}</div>'
     put("/kosh/", "ज्ञान-कोश — चारण साहित्य की सम्पूर्ण सूची", "ज्ञान-कोश",
-        '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
+        BAN + '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
         '<div id="kres"></div>'
         f'<div class="ktiles">{tiles}</div>'
         f'<h2 class="sec">विधा के अनुसार</h2><div class="chips wrapc">{vchips}</div>'

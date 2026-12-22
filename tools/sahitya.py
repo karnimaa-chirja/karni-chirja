@@ -25,6 +25,7 @@ class Page:
         return e(s)
 
 
+BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
 def runs(pg, rr, sup_href=None):
     out = []
     for r in rr:
@@ -297,7 +298,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         f'<div class="fcard"><a href="{b.base}">{cover(b)}<span class="fx"><b>{e(b.d["शीर्षक"])}</b><small>{e(b.d.get("उपशीर्षक", ""))}</small><small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>'
         f'<div class="shr noprint" data-su="{b.base}" data-st="{e(b.d["शीर्षक"])} — {e(b.sant.name)}"></div></div>' for b in fb) + '</div>') if fb else ""
     put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
-        f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
+        BAN + f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
         f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>' +
         feat + f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div><!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
 
