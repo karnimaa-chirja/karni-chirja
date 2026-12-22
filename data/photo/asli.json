@@ -54,6 +54,36 @@
      "page": "https://commons.wikimedia.org/wiki/File:Karani_Mandir,Deshnok.jpg"
     }
    ]
+  },
+  {
+   "jagah": "करणी माता मंदिर का द्वार, देशनोक",
+   "src": [
+    {
+     "by": "Ambrish mishra",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Outer_view_of_deshnok_temple.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "मंदिर की दीवार पर संगमरमर की नक़्क़ाशी, देशनोक",
+   "src": [
+    {
+     "by": "Sharvarism",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Beautiful_marble_carvings_on_the_outer_wall_of_Karni_Mata_Temple.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "मंदिर के चाँदी के किवाड़, देशनोक",
+   "src": [
+    {
+     "by": "dalbera from Paris, France",
+     "lic": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Volets_en_argent_(Temple_de_Karni_Mata)_(8424448520).jpg"
+    }
+   ]
   }
  ],
  "aavad": [
@@ -91,6 +121,16 @@
      "page": "https://commons.wikimedia.org/wiki/File:Tanot_Mata,_Jaisalmer,_Rajasthan.jpg"
     }
    ]
+  },
+  {
+   "jagah": "भादरिया राय का प्रवेश-द्वार, जैसलमेर",
+   "src": [
+    {
+     "by": "Raju Jangid",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bhadriya_Rai_Jaisalmer_gate.jpg"
+    }
+   ]
   }
  ],
  "hinglaj": [
@@ -123,9 +163,34 @@
      "page": "https://commons.wikimedia.org/wiki/File:Nani_ki_Mandir.jpg"
     }
    ]
+  },
+  {
+   "jagah": "हिंगलाज मंदिर का त्रिशूल और गुफ़ा का रास्ता, बलूचिस्तान",
+   "src": [
+    {
+     "by": "Muhammedadeel",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Slogan_of_hinglag_Kali_mata_mandir.jpg"
+    },
+    {
+     "by": "Muhammedadeel",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:HInglaj_Nani_Mandir.jpg"
+    }
+   ]
   }
  ],
  "khodiyar": [
+  {
+   "jagah": "खोडियार माँ की मूर्ति",
+   "src": [
+    {
+     "by": "Thevijaysinh",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Khodiyarma.jpg"
+    }
+   ]
+  },
   {
    "jagah": "खोडलधाम मंदिर, कागवड़",
    "src": [
@@ -153,6 +218,28 @@
      "by": "Ilikeni3",
      "lic": "CC BY-SA 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:Indian_temple_stone_work,_Khodaldham_,_kagvad_,_Rajkot_,_Gujarat,_India.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "खोडलधाम मंदिर, कागवड़",
+   "src": [
+    {
+     "by": "Karankj",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Khodaldham.jpg"
+    }
+   ]
+  }
+ ],
+ "mataji": [
+  {
+   "jagah": "सप्त मातृका का पुराना फलक, अल्बर्ट हॉल संग्रहालय, जयपुर",
+   "src": [
+    {
+     "by": "Neek-Theri",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Sapta-Matrika_Panel.jpg"
     }
    ]
   }
