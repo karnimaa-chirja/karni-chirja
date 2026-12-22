@@ -340,6 +340,26 @@ for b_, r_ in ALLB:
     if m_: MATA.setdefault(m_, []).append((b_, r_))
 MORDER = sorted(MATA, key=lambda m: ([x[1] for x in PRIM] + ["mataji"]).index(m[1]) if m[1] in [x[1] for x in PRIM] + ["mataji"] else 99)
 import naksha as _nk; NAK = _nk.Naksha(ROOT, MATA_RX)  # v39: YouTube नक्शा
+# v42.1: लाइव आरती दर्शन — माँ के हिसाब से (विक्रम जी: "माता के अनुसार एक अच्छा बटन")
+import unicodedata as _ud
+AD = json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if (ROOT / "data" / "aarti-darshan.json").exists() else []
+def _adm(x):
+    t = _ud.normalize("NFC", (x.get("t") or "") + " " + (x.get("dham") or ""))
+    if x.get("dham") == "मानासी धाम" or "मानासी" in t: return ("राजल", SLUG.get("राजल", "rajal"))
+    if x.get("dham") == "देशनोक": return ("करणी", SLUG.get("करणी", "karni"))
+    m = prim_of(_ud.normalize("NFC", x.get("dham") or "")) or prim_of(t)
+    if m: return m
+    for rx, nm, sl in ((r"गीगाई|गीगल|gigai", "गीगाई", "gigai"), (r"तखत", "तखत बाईसा", "takhat"), (r"मालण|मालन", "मालण", "malan"),
+                       (r"शीलां|शिला|शीला|सीलां", "शीलां", "sheela"), (r"सायर", "सायर बाईसा", "sayar"), (r"खुरद|खुड़द|खुडद|इंद्र", "इंद्र बाईसा", "indra-baisa")):
+        if _re0.search(rx, t, _re0.I): return (nm, sl)
+    return ("दूसरी शक्तियाँ", "anya")
+ADG = collections.OrderedDict()
+for x in sorted(AD, key=lambda x: x.get("d", ""), reverse=True):
+    ADG.setdefault(_adm(x), []).append(x)
+_ord = [m[1] for m in MORDER]
+ADG = collections.OrderedDict(sorted(ADG.items(), key=lambda kv: (kv[0][1] == "anya", _ord.index(kv[0][1]) if kv[0][1] in _ord else 50, -len(kv[1]))))
+ADSL = {sl for (_, sl) in ADG}
+
 AD = json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if (ROOT / "data" / "aarti-darshan.json").exists() else []
 def mcard(b_, r_, show_artist=True):
     lab = ("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (b_.get("रचना") or r_[4] or r_[2])[:60]
@@ -498,7 +518,7 @@ for (nm, sl), l in MATA.items():
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small>देशनोक व दूसरे धाम · ' + str(len(AD)) + ' वीडियो</small></span><i class="cv">›</i></a>') if AD and (sl == "karni" or any(nm[:3] in x.get("dham", "") for x in AD)) else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -510,20 +530,25 @@ page("/mata/", f"माँ का गुणगान — {len(MORDER)} देव
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>माँ का गुणगान</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya>{pban("mata")}<div class="mgrid mts">{_mt}</div>' + ('<a class="card srow" href="/youtube/"><span class="n">📺</span><span class="ax"><b>YouTube पर चिरजा चैनल</b><small>माँ के हिसाब से सैकड़ों चैनल</small></span><i class="cv">›</i></a>' if NAK.ok else "") + f'{FOOT}</div>')
 KURLS.append("/mata/")
-# v39.2: देशनोक से लाइव आरती दर्शन — चिरजाओं से अलग (data/aarti-darshan.json, tools/aarti_darshan.py)
+# v42.1: लाइव आरती दर्शन — मुख्य पेज पर माँ के बटन (चित्र + गिनती), हर माँ का अपना पेज /aarti-darshan/<माँ>/
 if AD:
-    _dh = collections.OrderedDict()
-    for x in sorted(AD, key=lambda x: (x.get("dham", "देशनोक") != "देशनोक", x.get("dham") != "मानासी धाम")):
-        _dh.setdefault(x.get("dham", "देशनोक"), []).append(x)
-    _ads, _toc = [], []
-    for i_, (dn_, L_) in enumerate(_dh.items()):
-        cards_ = [f'<div class="kc">{ytcard(x["v"], "", x.get("ch", ""), " · ".join(y for y in (x.get("d", ""), (vfmt(x["views"]) + " बार देखा गया") if x.get("views") else "") if y), x["t"], "", x["t"][:70])}</div>' for x in L_]
-        _toc.append(f'<a class="chip" href="#dh{i_}">{e(dn_)} <small>{len(L_)}</small></a>')
-        _ads.append(f'<h2 class="sec" id="dh{i_}">🪔 {e(dn_)} <small class="cnt">{len(L_)}</small></h2>{gal(cards_, f"aarti-{i_}", 12 if i_ else 24)}')
-    page("/aarti-darshan/", f"लाइव आरती दर्शन — देशनोक व दूसरे धाम | {NAME}", "श्री करणी माँ देशनोक, मानासी धाम, गीगाई माता और दूसरे धामों की लाइव आरती व दर्शन — नए पहले।",
-         f'<header class="top"><a class="back" href="/mata/karni/" aria-label="करणी माँ">‹</a><div class="tt">{JAI}<h1>🪔 लाइव आरती दर्शन</h1><div class="hsub">देशनोक व दूसरे धाम · {len(AD)} वीडियो</div></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya><p class="intro">मंदिरों की रोज़ की आरती, जोत, श्रृंगार और मेले-परिक्रमा के लाइव वीडियो — हर धाम में नए पहले। चिरजाएँ अलग हैं।</p><div class="chips wrapc">{"".join(_toc)}</div>{"".join(_ads)}{FOOT}</div>')
+    def _adname(nm, sl): return "दूसरी शक्तियाँ" if sl == "anya" else MDN(nm)
+    def _adcards(L_): return [f'<div class="kc">{ytcard(x["v"], "", x.get("ch", ""), " · ".join(y for y in (x.get("d", ""), (vfmt(x["views"]) + " बार देखा गया") if x.get("views") else "") if y), x["t"], "", x["t"][:70])}</div>' for x in L_]
+    _btn = "".join(f'<a class="mt adb" href="/aarti-darshan/{sl}/">{mimg(sl)}<span><b>{_adname(nm, sl)}</b><small>🪔 {len(L_)} लाइव दर्शन</small></span></a>' for (nm, sl), L_ in ADG.items())
+    _latest = sorted(AD, key=lambda x: x.get("d", ""), reverse=True)
+    page("/aarti-darshan/", f"लाइव आरती दर्शन — माँ के हिसाब से | {NAME}", "श्री करणी माँ देशनोक, राजल बाईसा मानासी धाम, गीगाई माता, आवड़ माँ, हिंगलाज और दूसरी शक्तियों की लाइव आरती व दर्शन — माँ चुनिए।",
+         f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>🪔 लाइव आरती दर्शन</h1><div class="hsub">{len(ADG)} माँ · {len(AD)} वीडियो</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya><p class="intro">माँ चुनिए — मंदिरों की रोज़ की आरती, जोत, श्रृंगार और मेले के लाइव वीडियो, नए पहले। चिरजाएँ अलग हैं।</p><h2 class="sec">माँ चुनें</h2><div class="mgrid mts adg">{_btn}</div>'
+         f'<h2 class="sec">🆕 सबसे नए लाइव दर्शन</h2>{gal(_adcards(_latest), "aarti-new", 12)}{FOOT}</div>')
     KURLS.append("/aarti-darshan/")
+    _chip = lambda cur: "".join(f'<a class="chip{" on" if sl == cur else ""}" href="/aarti-darshan/{sl}/">{_adname(nm, sl)} <small>{len(L_)}</small></a>' for (nm, sl), L_ in ADG.items())
+    for (nm, sl), L_ in ADG.items():
+        dn_ = _adname(nm, sl)
+        page(f"/aarti-darshan/{sl}/", f"{dn_} — लाइव आरती दर्शन | {NAME}", f"{dn_} की लाइव आरती, जोत और दर्शन के {len(L_)} वीडियो — नए पहले।",
+             f'<header class="top"><a class="back" href="/aarti-darshan/" aria-label="सब माँ">‹</a><div class="tt">{JAI}<h1>🪔 {dn_}</h1><div class="hsub">लाइव आरती दर्शन · {len(L_)} वीडियो</div></div>{HZ}</header>'
+             f'<div class="wrap" data-sahitya><div class="chips adchips">{_chip(sl)}</div>' + (f'<a class="card srow" href="/mata/{sl}/"><span class="n">📖</span><span class="ax"><b>{dn_} की चिरजाएँ</b><small>पाठ और वीडियो</small></span><i class="cv">›</i></a>' if sl in _ord else "") +
+             f'{gal(_adcards(L_), "aarti-" + sl, 24)}{FOOT}</div>')
+        KURLS.append(f"/aarti-darshan/{sl}/")
 _yn, _yb = NAK.page_body(MORDER, MDN) if NAK.ok else (0, "")
 if _yn:
     page("/youtube/", f"YouTube पर चिरजा चैनल — {_yn} चैनल | {NAME}", "करणी, आवड़, इंद्र बाईसा, देवल, सोनल और दूसरी माताजी की चिरजा डालने वाले YouTube चैनल — माँ के हिसाब से।",

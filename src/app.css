@@ -1054,3 +1054,11 @@ html.dark [data-home] .door{background:var(--card);border-color:rgba(201,149,43,
 html.bw .nb2,html.bw [data-home] .door{border:2px solid #000;background:#fff}
 html.bw [data-home] .door .ti{background:#000}
 @media (min-width:640px){[data-home] .sld{aspect-ratio:3/1}}
+/* v42.1 आरती-दर्शन: माँ के बटन */
+.adg .mt{position:relative}
+.adg .mt small{color:var(--saf);font-weight:600}
+.adchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:4px}
+.adchips::-webkit-scrollbar{display:none}
+.adchips .chip{flex:none;white-space:nowrap}
+.adchips .chip.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.adchips .chip.on small{color:#FFE2B8}

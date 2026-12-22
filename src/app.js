@@ -1741,6 +1741,8 @@
   kosh(); paintFav();
   if (document.getElementById("pasand")) pasand();
   var P0 = location.pathname, m0 = P0.match(/^\/c\/(\d+)\/?$/);
+  /* v42.1: आरती-दर्शन की माँ-पट्टी में चुनी हुई माँ दिखे */
+  try { var adOn = document.querySelector(".adchips .on"); if (adOn) adOn.parentNode.scrollLeft = adOn.offsetLeft - 16; } catch (e) {}
   if (document.querySelector("[data-sahitya]")) { sahitya(); }
   else if (document.querySelector("[data-home]")) { landing(); winOn("popstate", function () { if (keepP()) return; if (location.pathname !== "/") location.reload(); }); }
   else if (m0 && document.querySelector('#flow > article[data-n="' + m0[1] + '"]')) { reader(+m0[1], new URLSearchParams(location.search).get("l")); DP().catch(function () {}); } // build वाला पेज वैसा ही रहे
