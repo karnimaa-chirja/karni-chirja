@@ -19,12 +19,15 @@ for g, v, gl, vid, t, d, ch in J.shak():
     C.append((-sc, v, vid, t2, ch, gl))
 C.sort(); print("चुने जा सकते:", len(C))
 if __name__ == "__main__":
-    TOP = open(ROOT / "docs/pplx-jaanch/prompt.txt", encoding="utf-8").read(); M = {}
-    for b in range(1, N + 1):
-        P = C[(b - 1) * PER:b * PER]
+    TOP = open(ROOT / "docs/pplx-jaanch/prompt.txt", encoding="utf-8").read(); mp = ROOT / "data/gherav/pplx-jaanch.json"
+    M = json.load(open(mp, encoding="utf-8")) if mp.exists() else {}  # बने हुए भाग कभी नहीं बदलते; सिर्फ़ नए जुड़ते हैं
+    de = {x[0] for b in M.values() for x in b.values()}; C = [x for x in C if x[2] not in de]
+    b0 = max(map(int, M), default=0)
+    for b in range(b0 + 1, N + 1):
+        P = C[(b - b0 - 1) * PER:(b - b0) * PER]
         if not P: break
-        M[b] = {i: [x[2], x[5]] for i, x in enumerate(P, 1)}
+        M[str(b)] = {str(i): [x[2], x[5]] for i, x in enumerate(P, 1)}
         L = "\n".join(f"{i}. {re.sub(r'\s+', ' ', x[3]).strip()[:85]} — {x[4][:22].strip()} — youtu.be/{x[2]}" for i, x in enumerate(P, 1))
         (ROOT / f"docs/pplx-jaanch/bhag-{b:02d}.txt").write_text(TOP.replace("{N}", str(b)).replace("{K}", str(len(P))) + L + "\n", encoding="utf-8")
-    json.dump(M, open(ROOT / "data/gherav/pplx-jaanch.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(M, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
     for x in C[:N * PER]: print(-x[0], x[3][:100], "<", x[4][:15])
