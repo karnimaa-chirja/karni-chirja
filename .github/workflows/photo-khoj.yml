@@ -1,0 +1,18 @@
+name: असली फ़ोटो खोज (Wikimedia, खुला लाइसेंस)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  khoj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/photo_khoj.py
+      - run: |
+          git config user.name "फ़ोटो खोज बॉट"
+          git config user.email "noreply@github.com"
+          mv photo-khoj /tmp/pk
+          git checkout --orphan photo-khoj && git rm -rfq . && mv /tmp/pk photo-khoj
+          git add -f photo-khoj && git commit -qm "असली फ़ोटो खोज" && git push -f origin photo-khoj
