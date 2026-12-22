@@ -88,6 +88,8 @@ if __name__ == "__main__":
     R = list(csv.DictReader(open(ROOT / f"data/gherav/api/gali{g}.csv", encoding="utf-8")))
     out = ROOT / f"data/gherav/gali{g}"; out.mkdir(parents=True, exist_ok=True)
     have = {re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1) for x in json.load(open(ROOT / "data/bhajan.json"))["भजन"]}
+    gp = ROOT / f"data/gherav/gemini/gali{g}.json"
+    GEM = json.load(open(gp, encoding="utf-8")) if gp.exists() else {}
     keep, drop = [], []
     for r in R:
         t = r["वीडियो_शीर्षक"]; v = r["youtube_link"][-11:]
@@ -101,6 +103,17 @@ if __name__ == "__main__":
         if not why and not spec and not ((strong or weak) and not other): why = "माताजी का नहीं"
         if not why and not strong and re.search(r"live streaming of|लाइव स्ट्रीम", t, re.I): why = "बिना नाम का लाइव"
         if why: r["कारण"] = why; drop.append(r); continue
+        gm = GEM.get(v)
+        if gm is not None:  # Gemini ने पढ़ा है — उसी का फ़ैसला (नियम सिर्फ़ जहाँ Gemini नहीं चला)
+            if not gm.get("rakho"): r["कारण"] = "Gemini: " + (gm.get("karan") or "माताजी का नहीं"); drop.append(r); continue
+            r["कलाकार"] = (gm.get("kalakar") or "").strip() or singer(t, r["विवरण"], r["चैनल_लिंक"])
+            r["artist_english"] = gm.get("artist_english") or ""
+            r["पहली_पंक्ति"] = (gm.get("tek") or "").strip() or tek(t)
+            r["देवी"] = gm.get("devi") or "माताजी"
+            if gm.get("granth") in ("देवियांण", "हरिरस"): r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "ग्रंथ: " + gm["granth"]
+            if gm.get("prakar") == "दर्शन": r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "दर्शन"
+            r["नोट"] += "; Gemini"
+            keep.append(r); continue
         if strong and other and not re.search(r"चिरजा|chirja", t, re.I): r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "पक्का नहीं (दूसरे देव का भी नाम)"
         r["कलाकार"] = singer(t, r["विवरण"], r["चैनल_लिंक"])
         r["पहली_पंक्ति"] = tek(t)

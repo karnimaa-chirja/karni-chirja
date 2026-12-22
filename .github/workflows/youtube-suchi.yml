@@ -11,6 +11,7 @@ permissions:
 jobs:
   suchi:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: चैनलों के वीडियो निकालें
@@ -18,10 +19,15 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
+      - name: Gemini से पढ़वाना (गायक, टेर, माँ)
+        if: github.event.inputs.gali != 'khoj'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini_bharo.py "${{ github.event.inputs.gali }}" || true
       - name: सूची रिपो में सहेजें
         run: |
           git config user.name "YouTube सूची बॉट"
           git config user.email "noreply@github.com"
-          git add data/gherav/api data/gherav/api-naye-chainal.json 2>/dev/null || git add data/gherav/api
+          git add -A data/gherav
           git diff --cached --quiet || git commit -m "YouTube API: गली ${{ github.event.inputs.gali }} की सूची [skip ci]"
           git push
