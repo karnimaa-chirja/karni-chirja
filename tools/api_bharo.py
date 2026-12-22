@@ -20,7 +20,7 @@ DEVI = [(r"करणी|करनी|करनल|करणला|करना�
 STRONG = re.compile("|".join(r for r, _ in DEVI) + r"|चिरजा|चीरजा|चिरंजा|chirja|chirza|chirjha|देवियांण|हरिरस|deviyan|hariras", re.I)
 WEAK = re.compile(r"माताजी|माता जी|mataji|mata ji|माँ|मां|मात|\bmaa\b|बाईसा|baisa|आई श्री|जगदम्ब|जगदंब|अम्बे|अंबे|ambe|amba|भगवती|bhagwati|सगत|सक्ति|मावड़ी|मढ", re.I)
 SPEC = re.compile("|".join(r for r, _ in DEVI), re.I)
-OTHER = re.compile(r"शिव|shiv|siv ji|गणेश|ganesh|गणपति|ganpati|गजानंद|गणराज|भैरव|भैरू|भेरू|bhairav|bheru|रामदेव|ramdev|बाबा|baba|हनुमान|hanuman|बालाजी|balaji|श्याम|shyam|कृष्ण|krishn|krishan|कान्हा|मीरा|mira bai|सत्संग|satsang|चेतावनी|chetavani|ग़ज़ल|गज़ल|gazal|ghazal|gajl|कथा|ktha|katha|कॉमेडी|comedy|funny|बन्ना|banna|विवाह|शादी|wedding|travels|safety|tabla|तबला|dance|डांस|जीण|jeen|गंगा|सुदामा|गुरु|guru|सांवरिया|पाबू|तेजाजी|गोगा|देवनारायण|यशोमती|lok ?geet|लोक ?गीत|हरजस|नाथ जी|गुरुदेव|vivah|status|स्टेटस|travels|bus\b|गाँधी|गांधी|प्रताप|jagdish|gosala|गौशाला|gomata|गौमाता|किसान|kisan|desh ?bhakti|देशभक्ति|भोमिया|दादोसा|बंजारा|रु?ू?क्मणी|काली|\\bkali\\b|कालका|kalka|kalika|कालिका|गो ?माता|गौ ?माता|गऊ|ब्रह्मचारिणी|वैष्णो|शेरावाली|दुर्गा|durga|तारा देवी|शीतला|shitala|सरस्वती|लक्ष्मी|गायत्री|संतोषी|पल्लू|सूचना|स्टंट|गाड़ि|परिचय|मंत्र|mantra|गरबा|garba|नवरात्रि गरबा|कावड़|सिकोतर|स्टील|दशा ?मा|dasha|चेहर|chehar|विहत|vihat|बायण|ब्राहणी|ब्रह्माणी|brahmani|जैकल|आमज|मेलडी|meldi|बहुचर|bahuchar|वेराई|verai|गवरी|जलाराम|jalaram|बायोसा|मोमाई|momai|love|bewafa|v/s|मुकाबला|birthday|vlog|प्रवचन|varta|वार्ता|film|फिल्म|शटिंग|sad song|लग्नगीत|wedding|dance|डांस|नृत्य", re.I)
+OTHER = re.compile(r"शिव|shiv|siv ji|गणेश|ganesh|गणपति|ganpati|गजानंद|गणराज|भैरव|भैरू|भेरू|bhairav|bheru|रामदेव|ramdev|बाबा|baba|हनुमान|hanuman|बालाजी|balaji|श्याम|shyam|कृष्ण|krishn|krishan|कान्हा|मीरा|mira bai|सत्संग|satsang|चेतावनी|chetavani|ग़ज़ल|गज़ल|gazal|ghazal|gajl|कथा|ktha|katha|कॉमेडी|comedy|funny|बन्ना|banna|विवाह|शादी|wedding|travels|safety|tabla|तबला|dance|डांस|जीण|jeen|गंगा|सुदामा|गुरु|guru|सांवरिया|पाबू|तेजाजी|गोगा|देवनारायण|यशोमती|lok ?geet|लोक ?गीत|हरजस|नाथ जी|गुरुदेव|vivah|status|स्टेटस|travels|bus\b|गाँधी|गांधी|प्रताप|jagdish|gosala|गौशाला|gomata|गौमाता|किसान|kisan|desh ?bhakti|देशभक्ति|भोमिया|दादोसा|बंजारा|रु?ू?क्मणी|काली|\\bkali\\b|कालका|kalka|kalika|कालिका|गो ?माता|गौ ?माता|गऊ|ब्रह्मचारिणी|वैष्णो|शेरावाली|दुर्गा|durga|तारा देवी|शीतला|shitala|सरस्वती|लक्ष्मी|गायत्री|संतोषी|पल्लू|सूचना|स्टंट|गाड़ि|परिचय|मंत्र|mantra|गरबा|garba|नवरात्रि गरबा|कावड़|सिकोतर|स्टील|दशा ?मा|dasha|चेहर|chehar|विहत|vihat|बायण|ब्राहणी|ब्रह्माणी|brahmani|जैकल|आमज|मेलडी|meldi|बहुचर|bahuchar|वेराई|verai|गवरी|जलाराम|jalaram|बायोसा|मोमाई|momai|love|bewafa|v/s|मुकाबला|कीर्तन|kirtan|marathi|असेल|birthday|vlog|प्रवचन|varta|वार्ता|film|फिल्म|शटिंग|sad song|लग्नगीत|wedding|dance|डांस|नृत्य", re.I)
 JUNK = re.compile(r"#shorts?\b|#reel|\bshorts?\b|शॉर्ट्स|रील|dj\b|remix|रीमिक्स|status|स्टेटस|stetas|whatsh?app|travels|\bbus\b|volvo", re.I)
 SING = re.compile(r"(?:गायक|गायिका|गायन|स्वर|singer|singar|singr|vocal|voice|by)\s*(?:व रचना|एवं रचना)?\s*[:\-–—_~=.]*\s*([^|/#(\[,।\n:;\-–—]{3,60})", re.I)
 STOPW = re.compile(r"(\b(live|tabla|dholak|dholk|organ|kdcharan|official|channel|chenal|video|bhajan|chirja|new|latest|super ?hit|presents?)\b|सुपरहिट|लाइव|तबला|ढोलक|चिरजा|भजन| ने | से | में | मे |\d).*", re.I)
@@ -110,6 +110,7 @@ if __name__ == "__main__":
         # v41.8: पक्का तभी जब माँ का नाम/चिरजा हो और दूसरे देव/गीत का शब्द न हो; बाकी शक वाले Gemini के लिए रुकें
         if not why and gm_none(v) and (other or not (spec or re.search(r"चिरजा|चीरजा|chirja", t2, re.I))): why = "शक — Gemini जाँच बाकी"
         if not why and not strong and re.search(r"live streaming of|लाइव स्ट्रीम", t, re.I): why = "बिना नाम का लाइव"
+        if not why and re.search(r"news|न्यूज़|न्यूज|media", r["चैनल"], re.I) and not re.search(r"चिरजा|chirja|भजन|bhajan|आरती|aarti|छंद|दर्शन|darshan", t, re.I): why = "ख़बर-चैनल (गीत नहीं)"
         if why: r["कारण"] = why; drop.append(r); continue
         gm = GEM.get(v)
         if gm is None and r["चैनल_लिंक"] in GUJ:  # गुजराती चैनल: नियम भरोसे लायक नहीं — Gemini पढ़ेगा तब
@@ -122,8 +123,10 @@ if __name__ == "__main__":
             r["देवी"] = gm.get("devi") or "माताजी"
             if gm.get("granth") in ("देवियांण", "हरिरस"): r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "ग्रंथ: " + gm["granth"]
             if gm.get("prakar") == "दर्शन": r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "दर्शन"
+            if re.search(r"\bis live\b|लाइव है", r["वीडियो_शीर्षक"], re.I) and not gm.get("kalakar"): r["नोट"] += "; लाइव दर्शन"
             r["नोट"] += "; Gemini"
             keep.append(r); continue
+        if re.search(r"\bis live\b|लाइव है|live stream", r["वीडियो_शीर्षक"], re.I): r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "लाइव दर्शन"
         if strong and other and not re.search(r"चिरजा|chirja", t, re.I): r["नोट"] = (r["नोट"] + "; " if r["नोट"] else "") + "पक्का नहीं (दूसरे देव का भी नाम)"
         r["कलाकार"] = singer(t, r["विवरण"], r["चैनल_लिंक"])
         r["पहली_पंक्ति"] = tek(t)
