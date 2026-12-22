@@ -38,6 +38,12 @@ if __name__ == "__main__" and sys.argv[1:] == ["lagao"]:
         n = int(r["n"])
         # चिरजा 24 "करनादे किनीयाणी…" है; "करणी इंद्र थारो नाम प्यारो" अलग रूप — शायद ही रहे
         if n == 24 and re.search(r"इंद्र|इन्द्र|indra", x.get("शीर्षक", ""), re.I): out.append(x); continue
+        # v44: मिलते-जुलते दूसरे गीत अलग रहें — टेर का ख़ास शब्द शीर्षक में हो तभी पक्का
+        tt = x.get("शीर्षक", "")
+        if n == 5 and re.search(r"थान[ेै]? विन|than?e vin", tt, re.I) and not re.search(r"कठ[ोेै]|सुरराय", tt): n = 15
+        KH = {24: r"(कर[नण]ा? ?दे|किन|किण|karnade).*(नाम|naam)", 8: r"(डूं?ु?ं?गरिय|भाख?क?रि?ी?यो|भादरियो|bhakh?a?r|dungr)(?!.*वांकल)", 39: r"क[िृ]?र?पा|kripa|kirpa",
+              64: r"चवदस|चौदस|चौदश|चवदश|chav?w?da|chau?da", 5: r"बार|bar ", 1: r"जोधाण|jodhan", 16: r"(दर[सश]|दर्[सश]|dar[as]*h).*(ओ|ol|av)", 43: r"आवड़|आवड|aawad"}
+        if n in KH and not re.search(KH[n], tt, re.I): out.append(x); continue
         k = (x["यूट्यूब"][-11:], n)
         if k in sure: dup += 1; continue  # यही वीडियो सही चिरजा पर पहले से पक्का है
         if n != x["चिरजा"]: x["चिरजा"] = n; mv += 1

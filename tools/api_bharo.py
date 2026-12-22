@@ -97,7 +97,7 @@ if __name__ == "__main__":
     out = ROOT / f"data/gherav/gali{g}"; out.mkdir(parents=True, exist_ok=True)
     have = set() if os.environ.get("JANCH") else {re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1) for x in json.load(open(ROOT / "data/bhajan.json"))["भजन"]}
     gp = ROOT / f"data/gherav/gemini/gali{g}.json"
-    GEM.update(json.load(open(gp, encoding="utf-8")) if gp.exists() else {})
+    GEM.update({v: x for v, x in (json.load(open(gp, encoding="utf-8")) if gp.exists() else {}).items() if not (x.get("rakho") and "lite" in x.get("m", ""))})
     gjp = ROOT / "data/gherav/gujarati-chainal.json"
     GUJ = {l for l, v in (json.load(open(gjp, encoding="utf-8")) if gjp.exists() else {}).items() if v["guj"] >= 0.5}
     GUJ |= {r["चैनल_लिंक"] for r in R if r["चैनल"].strip() == "SADGURU VIDEO"}
