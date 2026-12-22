@@ -1,0 +1,82 @@
+तुम राजस्थानी और चारणी भक्ति-साहित्य के जानकार हो। मेरी भक्ति वेबसाइट karni-chirja.web.app पर चारण देवियों की स्तुतियाँ हैं, जिन्हें "चिरजा" कहते हैं। नीचे 60 YouTube वीडियो हैं (भाग 6, नंबर 301 से 360)। हर एक के लिए तय करो कि वेबसाइट पर रखें या नहीं। जल्दी नहीं है, सही काम चाहिए।
+
+फ़ैसला (इन तीन में से एक)
+रखो: चारण देवी का गीत, चिरजा, छंद, स्तुति, गरबा या आरती। देवियाँ: करणी (मेहाई, किनियाणी), आवड़ (तेमड़ाराय, तनोट, भादरिया, आईनाथ), हिंगलाज, इंद्र बाईसा (खुड़द), राजल, देवल, गीगाई, सैणल, चाळकनेची, चंदू, सायर, सुवा, शीलां, लूंग, बिरवड़ी, मालण, सोनल, मोगल, खोडियार/खोडल, रवेची और दूसरी चारण शक्तियाँ। देवियांण और हरिरस का पाठ भी।
+हटाओ: भैरूजी, काली, दुर्गा, चामुंडा, जीण, माजीसा, मेलडी, शिव, राम, कृष्ण, गणेश, हनुमान, गुरु के भजन; देशभक्ति गीत; कथा, प्रवचन, भाषण, ख़बर, व्लॉग; शादी, फागण, होली, प्रेम के गीत; गीत के बिना मेला, हवन या यात्रा।
+शक: वीडियो का पेज देखने पर भी पता न चले।
+
+ध्यान रखो
+- गीत किसका है, वह देखो। चैनल या जगह के नाम में "करणी" या "सोनल बीज" होने से गीत देवी का नहीं हो जाता।
+- सिर्फ़ "माताजी", "अंबे" या "भवानी" लिखा हो और चारण देवी की बात साफ़ न हो, तो शक।
+- शीर्षक से साफ़ न हो तो लिंक खोलो या शीर्षक खोजो। अंदाज़ा मत लगाओ।
+- माँ: एक मुख्य माँ का नाम; किसी एक की न हो तो "माताजी"।
+- गायक: देवनागरी में, तभी जब गाने वाले के रूप में नाम लिखा हो; नहीं तो "-"। लेखक, स्टूडियो और चैनल गायक नहीं हैं।
+
+जवाब सिर्फ़ CSV में दो, हर वीडियो की एक पंक्ति, क्रम वही:
+नंबर,id,फ़ैसला,माँ,गायक,कारण
+- id = लिंक में youtu.be/ के बाद के 11 अक्षर, हूबहू।
+- कारण 3 से 6 शब्द। किसी खाने के अंदर कॉमा मत लगाओ।
+- सभी 60 पंक्तियाँ दो। जगह कम पड़े तो "यहाँ से आगे: नंबर __" लिखकर रुको; मैं "आगे" लिखूँ तो वहीं से शुरू करो।
+- अंत में गिनती लिखो: रखो, हटाओ, शक।
+
+वीडियो:
+301. માંગલ મહોત્સવ - Krishna Ahir || Rass Garba || Mogal Ma Song || Bhaguda Live | Bhumi Dayro-Official | youtu.be/nSiBB_JyCDQ
+302. माँ करणी जी भजन सेम सीताराम जी पंचारिया की अवाज में भगवान पंचारिया जागरण बच्छासर धोरा धाम नंखत | sk studio Bikaner | youtu.be/iR_K-zr0-VM
+303. बाल कृष्ण भजन :- माता ऐ यशोदा थारो छोटोंसो कानुडो | By आवड़ दान जुडिया और कैलाश जी | Awar Dan J | IKK [ Icha Karni Kripa ] | youtu.be/kdJZkTafMgc
+304. શ્રેષ્ઠ ગુજરાતી ભક્તિ ગીતો | Kinjal Rabari Songs | Ramdev Nejavala | Mogal Maa Ni Aarti | Gujarati Bhakti Songs | youtu.be/OmMajJDt9KI
+305. मां गुरु राजल करनी माता जी का दरबार | Marutidhamoffical-1 | youtu.be/9APyzN0AMfU
+306. || મોગલ દેવસૂર ની આવે રે ||જયદીપ ગઢવી ||Shiv Ne Bhjo Din Ne Rat || ||Mogal Devsur Ni Aave || | ShreeRam Studio Bhogat | youtu.be/RepEs_lbaz0
+307. मां गुरु राजल करनी माता जी | Marutidhamoffical-1 | youtu.be/N11TRmBVjLE
+308. Ketan Devaliya Khodiyar Maa Garba Khodal Na Khamkare | Payal Audio | youtu.be/tL-wi77QykE
+309. Mukhe Sonal Nu Nam ~ Vare Ave Mataji Vare Ave ~ Devin Odedra ~ Rasgarba 2024 | BS Digital Studio | youtu.be/ZRW5Zps3LnY
+310. ज्वाला जीण माँ जागी भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/_og6JQc4Ljs
+311. मां गुरु राजल करनी को एक भगत ने भजन सुनाया | Marutidhamoffical-1 | youtu.be/22W1-VbH7pw
+312. આમંત્રણ - રાજ ગઢવી | Raj Gadhvi | Aamantran | Sonalbij | Sonal Ma | Varsada | VP Digital Studio | VP DIGITAL STUDIO | youtu.be/rS-ujB8hZEo
+313. સોનલબીજ મહોત્સવ 2022 | Ras Garba 2022 | Babu Ahir | Live|ભવ્ય સંતવાણી શ્રી સોનલધામ મઢડા | 𝐒𝐨𝐧𝐚𝐥𝐝𝐡𝐚𝐦 𝐌𝐚𝐝𝐡𝐝𝐚 𝐨𝐟𝐟𝐢𝐜𝐢𝐚𝐥 | youtu.be/awBa4tTFTN0
+314. ક્રિષ્ના આહિરે પહેલીવાર ભગુડામાં ગાયું મોગલ માં નું નવુ ગીત | Krishna Ahir | Junu Loksahitya | જુનું - Loksahitya | youtu.be/x2QcPaNWhaU
+315. भादरिया माता की छावली कलाकार जगदीश राणा श्री बालाजी दैया साउंड नोखा 9782431662 | Daiya sound Nokha | youtu.be/q9p4yDibnQg
+316. श्री आवड आईनाथ कीर्तन ( भादरिया राय, बायाँ जी,तनोट राय, देगराय, तेमडा राय कीर्तन ) शुभ हेतु गाय | AAWAD MATA(आवड़ माता ) | youtu.be/z_qXmumZ_Zo
+317. Day - fag utshav2024 झोटवाड़ा, जयपुर । डॉ करणी प्रताप । किन्नू बन्ना | Karni Kripa Kevalam | youtu.be/HcRrsyQUR4E
+318. माँ राजल करणी शिव मन्दिर मानासी धाम | Ramswaroop Joya | youtu.be/vsYqkX0pFBg
+319. 🔴LIVE|| SANTVANI || SONALDHAM-KESHOD ||HARSHUKH BAPU, VIJAY GADHVI || MAHER FILM'S | MAHER SANDIP | youtu.be/narVYnbP_Wc
+320. ભવ્ય રાસગરબા - શ્રી આવડ ચોક કાઠડા કચ્છ - કે. ડી ગઢવી / KD Gadhavi / Rasgarba 2025 | BS Digital Studio | youtu.be/vPQbZNrZFGY
+321. जब जब मां को पुकारा II करणी माता भजन II शिवराज सिंह शेखावत II | Shri Karni Indresh Music | youtu.be/vJFoz52ecIA
+322. आईनाथ जी की आरती दर्शन||जय स्वांगिया जी||जय आवड़ माँ | Thar music | youtu.be/zmh7vq4G_uY
+323. Khodal Maa Na Garba | Chaitri Navratri | Khodal Ma Rajpara Dhame Padharya | Mataji Na Garba | Studio Sangeeta Official | youtu.be/JLOjTAyM4NQ
+324. Maa Na Norata & Sonal Garbo Mashup | Maa Na Norata | Sonal Garbo | Gujarati Garba Geet | Gujarati Bhakti Songs | youtu.be/jYY45Fd6Cg0
+325. કોટાયા સોનલબીજ મહોત્સવ 2025 | Karshan Masura, Jetha Gadhvi | Nonstop Garba | Aarav Studio | Aarav Studio Gujarati | youtu.be/-pPkSMmaCTg
+326. ખમ્મા ખમ્મા ખોડિયાર માં જોગમાયા || uday dhandhal || khamma khamma khodiyar ma jogmaya || Lirbai | Lirbai Films | youtu.be/8JvQVIEY-Vs
+327. जीण माता दर्शन देसी जी भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/EtX45Ps1QMA
+328. एक शाम दादोसा के नामश्रीसीतादानजी भोमिया जी महाराज का विशाल राती जोगास्थानः श्रीकरणी मढ़शरह सण् | KD Charan | youtu.be/7zeKjs9H4oA
+329. Ravechi Ma Na Garba 2023 | Hu To Aviyo Ravechi Mat Na Darshan Karva | Ramesh Parmar | Studio Sangeeta Official | youtu.be/Z5RnjG0lSgE
+330. Dhnya Dhnya Mogal Tara Nam Ne.. Hariom Gadhavi - Rasgarba - #kathdanavratri | BS Digital Studio | youtu.be/kb2Zh7hV0kQ
+331. करणी माँ अवाड़ माता सातो बहनो का कीर्तन | Kirtan | Stuti |Bhajan | Jai Maa Karni | New Bhajan | Bhakti ShivShakti ( Nanda | youtu.be/_BDkk0sqWIg
+332. GANSHYAM ZULA / મોટી ખાખર સોનલ બીજ નિમિત્તે રાસ ગરબા ૧૫-૧-૨૧ / #ganshyamzula #sonalbij#moti_kha | SADGURU VIDEO | youtu.be/ZvaHPkpxmHw
+333. ધાર્યું ધણીનું થાય - શ્યામ ગઢવી | Shyam Gadhvi | Sonalbij Nani Bhujpur Kutch | VP Digital Studi | VP DIGITAL STUDIO | youtu.be/pYnlR9v7NzY
+334. Khoti Khusamat Kare e Bija Charan Nahi!!ખોટી ખુશામત કરે ઈ બીજા ચારણ નઈ|Kavi Shyam Gadhvi SONAL | Sonal Video Official | youtu.be/cDrPRBaf5wc
+335. Karni Mata bhajan 2024 |आगे करणी अम्बा सागे दुर्गा दाता |श्री दुर्गा दाता भजन 2024@RDCRajasthan | Karni Mata bhajan 5.5M | youtu.be/8xx8Nj05lEo
+336. Shivubha Manek mogaldham Bhimrana 2016 | ShreeRam Studio Bhogat | youtu.be/E_RXA453dKc
+337. સોનલ તારું સપનું પૂરું કરશે | Hareshdan Gadhvi | Sonal Maa Song | Nonstop Garba | Aarav Studio | Aarav Studio Gujarati | youtu.be/I4UU8w9P8-g
+338. LIVE 2022|| करणी माता न्यू भजन || छोटी बालिका का सुन्दर मारवाड़ी, नृत्य इस भजन पर || देवियो की म | B.N. STUDIO PADASALI | youtu.be/AHUMViVVtpY
+339. Jaji Re Khamayu Sonal - Shyam Gadhvi | Sonalbij Nani Bhujpur Kutch | VP Digital Studio | VP DIGITAL STUDIO | youtu.be/CNGdP6o7Ja4
+340. LiVE🛑 एक शाम देवल मां के नाम विशाल भजन संध्या - देवल मां मंदिर पाल बालाजी मंदिर जोधपुर | Shreni Charan Jaisalmer | youtu.be/ydjyxL4BTA4
+341. भादरिया मां की छावली काली नाडी मैले में उमड़ी भीड़ गायक लाल चन्द राणा | sk studio Bikaner | youtu.be/X3VlHiA85zE
+342. म्हे तो बुलावां म्हारी मात मेहाई,jai maa karni, naratrhi special, new dance video, urmi baisa | Urmi Baisa | youtu.be/Cd8Vuqxs4JQ
+343. પરંપરાગત રાસ ગરબા | Khetshi Gadhvi | Arjan Gadhvi | Non Stop RasGarba | Shree Sonal Dham Kathda | BS Digital Studio | youtu.be/Je8OsEy2bnc
+344. સિતારાઓ નો સિતારો - Mayabhai Ahir || Shree Maniraj Barot || Rajal Barot home Garba Program | Bhumi Dayro-Official | youtu.be/zq6RdVj9Q_Y
+345. SAD KARU TYA AAVJE SONAL || LAKHANSHI ANTROLIYA || DANDIYA NI FULL MOJ || @LirbaiFilmsofficial | Lirbai Films | youtu.be/F55IFV1VC5g
+346. मिलन समारोह व विशाल भजन संध्या | किन्नू बन्नासा | डॉ. करणी प्रताप सिंह जी | भारली (सांजू ) नागौ | Karni Bhakti Sagar | youtu.be/e7DymBFIZoI
+347. Shiv Tandav by Ugam Dan & party at Sainal Dham Judiya | Karni Kailash Bhawan | youtu.be/oPH4_E1NNh8
+348. क्षत्रिय करणी सेना स्थापना दिवस , राष्ट्रीय अधिवेशन ,ओरण परिक्रमा & भजन संध्या & जागरण देशनोक | clickbykf | youtu.be/KhCpnCwltv0
+349. Live 2022 लुणकरनसर धाम\\नखत बन्ना का जागरण करणी माता भजन\\गायक सम्पत उपाध्याय MO.9829172655 | SINGER SAMPAT OFFICIAL | youtu.be/0K3HjSzzfWE
+350. श्री भादरिया राय जी का सोलवा ||परवाड़ा|| देवी के भोपो द्वारा|| आईनाथ जी मंदिर सगरां|| #bhadariy | Thar music | youtu.be/-K2V9aKERCs
+351. मां गुरु राजल करनी माता जी ने बहुत ही अच्छा भजन सुनाया | Marutidhamoffical-1 | youtu.be/1iSNCjpl_Lo
+352. nakhat bana bhajan || धोरां धरती रो धाकड़ देवता || नंखत बन्ना का सुपरहिट भजन || करणीदान जीआशीया | Vishwkarma sounds Pugal | youtu.be/ZHRBd4SiZ4Y
+353. सतगुरु आया बिणजारा भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/0w1p_XylK0g
+354. Inder baisa darsan dewe !! karni mata deshnok main !! karni mata bhajan !! kirtan kolkata!! sha | KOLKATA EVENTS | youtu.be/VpznCHhLces
+355. भादरिया माता जी छावली रामनिवास भियासर लाईव दयाकोर नंखत बन्ना धाम पुजारी रामचन्द्र जी पालीवाल | sk studio Bikaner | youtu.be/HA2clyJ36d4
+356. Ma guru Rajal karni mata ji 🙏 | Marutidhamoffical-1 | youtu.be/qlQsArlB7QU
+357. ભક્તિ સંગ્રહ | જુગલબંધી | Nitin Goswami Songs | Mari Chehar Ram Ban | Aai Rajal Mano Avsar | Gujarati Bhakti Songs | youtu.be/r9FK8yhFkKc
+358. Sat sat Benadiyuma khodal pujay/સાત સાત બેનડીયુમાં ખોડલ પુજાય/Garba | Sur Shabd | youtu.be/qHaehaoUMe0
+359. ક્રિષ્નાબેન ગઢવી_ કાન હઠીલો II Krishnaben Gadhvi શ્રી સોનલ બીજ 2024 નાની ઉનડોઠ KANAIYA STUDIO K | KANAIYA STUDIO | youtu.be/jM4q_56XDZY
+360. શ્રી સોનલ ધામ કાઠડા - ૧૩મો પાટઉત્સવ મહોત્સવ - Shyam Gadhavi | BS Digital Studio | youtu.be/xCmDziFmOas

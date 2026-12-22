@@ -1,0 +1,82 @@
+तुम राजस्थानी और चारणी भक्ति-साहित्य के जानकार हो। मेरी भक्ति वेबसाइट karni-chirja.web.app पर चारण देवियों की स्तुतियाँ हैं, जिन्हें "चिरजा" कहते हैं। नीचे 60 YouTube वीडियो हैं (भाग 10, नंबर 541 से 600)। हर एक के लिए तय करो कि वेबसाइट पर रखें या नहीं। जल्दी नहीं है, सही काम चाहिए।
+
+फ़ैसला (इन तीन में से एक)
+रखो: चारण देवी का गीत, चिरजा, छंद, स्तुति, गरबा या आरती। देवियाँ: करणी (मेहाई, किनियाणी), आवड़ (तेमड़ाराय, तनोट, भादरिया, आईनाथ), हिंगलाज, इंद्र बाईसा (खुड़द), राजल, देवल, गीगाई, सैणल, चाळकनेची, चंदू, सायर, सुवा, शीलां, लूंग, बिरवड़ी, मालण, सोनल, मोगल, खोडियार/खोडल, रवेची और दूसरी चारण शक्तियाँ। देवियांण और हरिरस का पाठ भी।
+हटाओ: भैरूजी, काली, दुर्गा, चामुंडा, जीण, माजीसा, मेलडी, शिव, राम, कृष्ण, गणेश, हनुमान, गुरु के भजन; देशभक्ति गीत; कथा, प्रवचन, भाषण, ख़बर, व्लॉग; शादी, फागण, होली, प्रेम के गीत; गीत के बिना मेला, हवन या यात्रा।
+शक: वीडियो का पेज देखने पर भी पता न चले।
+
+ध्यान रखो
+- गीत किसका है, वह देखो। चैनल या जगह के नाम में "करणी" या "सोनल बीज" होने से गीत देवी का नहीं हो जाता।
+- सिर्फ़ "माताजी", "अंबे" या "भवानी" लिखा हो और चारण देवी की बात साफ़ न हो, तो शक।
+- शीर्षक से साफ़ न हो तो लिंक खोलो या शीर्षक खोजो। अंदाज़ा मत लगाओ।
+- माँ: एक मुख्य माँ का नाम; किसी एक की न हो तो "माताजी"।
+- गायक: देवनागरी में, तभी जब गाने वाले के रूप में नाम लिखा हो; नहीं तो "-"। लेखक, स्टूडियो और चैनल गायक नहीं हैं।
+
+जवाब सिर्फ़ CSV में दो, हर वीडियो की एक पंक्ति, क्रम वही:
+नंबर,id,फ़ैसला,माँ,गायक,कारण
+- id = लिंक में youtu.be/ के बाद के 11 अक्षर, हूबहू।
+- कारण 3 से 6 शब्द। किसी खाने के अंदर कॉमा मत लगाओ।
+- सभी 60 पंक्तियाँ दो। जगह कम पड़े तो "यहाँ से आगे: नंबर __" लिखकर रुको; मैं "आगे" लिखूँ तो वहीं से शुरू करो।
+- अंत में गिनती लिखो: रखो, हटाओ, शक।
+
+वीडियो:
+541. अपने पिया की मीराँ बनी रे जोगनिया भजन श्री करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/0ksmhd86A4E
+542. प्रातःकालीन पञ्चम नवरात्रा दिव्य आरती दर्शन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/beTw2B6iu6g
+543. नागिन नाग न नचाय कहवे सांवरिया भजन श्री करणी माता मन्दिर मानासी धाम | Ramswaroop Joya | youtu.be/Z4_YO_uYwtU
+544. प्रातःकालीन दिव्य आरती दर्शन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/cTC0SQgNypo
+545. भवन में जागो महाकाली भजन श्री राजल करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/3UqRJyW-OTw
+546. मां करणी माता का नाम लेके जाना चाहिए #newमारवाड़ीcomedy | मारवाड़ री बातो | youtu.be/l6QqPSShegk
+547. सतगुरु देवदाता अरज हमारी भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/t4_BdBrR5cE
+548. Shree Inder Baisa Saj Daj Aaya, Aaj Hmare Kirtan me ♥️ #matajichirjae #karnimataofficial #inder | Mataji Chirjae | youtu.be/XhfsTdmvLoo
+549. देखिये माँ करणी क़े सवली रूप मे दर्शन साथ मे हनुमान परिवार की अठखेलिया गोविन्द | SUGAN DEVI PRODUCTION | youtu.be/lQA2VlidPtY
+550. करनी इन्द्र साप्तिहक कीर्तन | KOLKATA EVENTS | youtu.be/qzeMoRDSkMc
+551. बालाजी भजन श्री राजल करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/AVlYp5LvQvU
+552. હિંગળાજ માતાજીના ગરબા | નવરાત્રી garba | Hinglaj shaktipeeth offic | youtu.be/KNZHo5_QxLI
+553. प्रातःकालीन दिव्य आरती दर्शन तृतीय नवरात्रा जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/z700agRiUoA
+554. श्री बालाजी भजन श्री राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/U7S2WytAp7w
+555. किण किण की नजरा लागी श्री कृष्ण जी भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/0wwgokk3b50
+556. Maa Karni darbar deshnokh me Wedding live program fakira khan bhadresh group | SD charan | youtu.be/mUCHsemhsuE
+557. आवड लक्ष्मी आज्यो जी | Ghanshyam Singh charan | youtu.be/r9kMVso3FUM
+558. प्रातःकालीन दिव्य जोत एवम आरती दर्शन श्री राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/vugyTSMCqB0
+559. Pugal jagran live / jai maa karni / pukhraj sevag । पुगल जागरण। पुखराज सेवग । गणपति वंदना | Gorband Tv | youtu.be/ZVQr69bxmT0
+560. अन्नदाता की कृपा सें श्रीडूंगरगढ़ मे माँ करणी जी की चर्चा करते हुवे - लक्ष्मीनारायण सोनी | Shree Karni Mata | youtu.be/u2FIi3P9saY
+561. म्हारे आवड मां पधारया आज शुभ री घडीया।।🎤 घनश्याम सिंह चारण।। | Ghanshyam Singh charan | youtu.be/_1kKXzoTg9E
+562. LIVE 🔴विशाल भजन संध्या DURGA JASRAJ लक्की ढाका प्रदीप ढाका कोमल राजस्थानी प्रेम ढाका KARNI LIVE | Karni studio Laidi | youtu.be/krNw7jgIdGw
+563. झालर शंख नगाड़ा बाजे जी सालासर के मंदिर में हनुमान बिराजे जी भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/3uivVcdDCf0
+564. बृज का मोरिया रे म्हाने श्याम से मिला दे रे भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/-_u7FswDjPg
+565. माँ चंदू जमर (आत्मौत्सर्ग) द्वि-शताब्दी समारौह-दासौडी़ ,मिगसर कृष्ण चौथ -12 नवम्बर/22 | लूणौजी धरा सिंहस्थल | youtu.be/97kyIV7DDIc
+566. श्याम रे सुन्दर म्हारे बस तन मन में भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/NOMpRIXD4nI
+567. प्रातःकालीन नवमी दिव्य जोत एवम आरती दर्शन श्री राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/DNcnAky--t8
+568. "करणी माता नवदुर्गा विशेष आरती - लाइव प्रसारण मेहाई स्टूडियो सुवाप पर" | Mehai Studio Suwap | youtu.be/TwXwCkkmFl0
+569. बन्ना बन्नी गीत श्री राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/fYZJovEAYyI
+570. श्री महाशक्ति लक्ष्मीबाई सा श्री करणी माता मन्दिर झणकली पधारने स्वागत-सत्कार किया गया | झणकली रा झाड़ | youtu.be/BKP-cLLgIlo
+571. Shivubha Manek ||ગુરૂ તારો પાર ના પાયો||Guru taro par na payo||Mogaldham bhimrana | ShreeRam Studio Bhogat | youtu.be/xAqFeDumP2Q
+572. जगजननी करणी माता से भक्तों ने कि पुकार , राधेश्याम कत्थक बिदासर कि शानदार आवाज में छावली | DADHICH SONIYASAR | youtu.be/cXiIULkFlvk
+573. live satsang - daya Bhagat | લાઈવ સત્સંગ સોનલ ધામ મોટી ખાખર - કચ્છ | ૨૭-૫-૨૧ | ડાહ્યાભાઈ ગઢવી | SADGURU VIDEO | youtu.be/AxunQlsCX1o
+574. करणी माता भजन, ओरण वाली परिक्रमा। सुरेन्द्र भानीसर, डांसर- नरेश मालिया | ‌RMG MEDIA LIVE | youtu.be/mtIwI2XFXhU
+575. Shiv ji Suthar Badri ji Sudhar jugalbandi live deshnok superhit jugalbandi | Lakhdatar Music group Rah | youtu.be/V2QOgXxH-1c
+576. भोर भई मैया, खोलो द्वार | दर्शन दे दो करणी सरकार | करणी माता प्रभाती कीर्तन | karni mata Bhajan | Bhajanee Sanatan Prakash | youtu.be/kAESRGmXUR0
+577. प्रातःकालीन जोत दर्शन श्री राजल करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/lkMV9sAq9mA
+578. माताजी लाइव जागरण || भक्ति भजन संध्या || करणी माता का भजन || शेरावाली माता || राजस्थानी भजन | Shree Karani Kalka Dham | youtu.be/odg3iVclNeQ
+579. दुर्गा रूप दिखा म्हारी माँ भजन श्री राजल करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/P8Mg-mbvj_w
+580. दौड़ी दौड़ी आती है मेरी इंद्र माँ,।। लक्ष्मी नारायण जी।। kara hathai | करां हथाई | youtu.be/eR5wtwScvIE
+581. कोनी भूलूंगा गुण थारो रे सतगुरु सा भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/Bc9Tw3QlmkY
+582. Mata Na Madhe Darshane. Ashapura Mataji Ni Yatra. Mata Na Madhe. Kachchh Ni Devi. HINGLAJ CHHOR | HINGLAJ CHHORU | youtu.be/m5ipUpumF5k
+583. दुर्गा रूप दिखा मेरी मैया भजन श्री राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/dwdPDVcqQm0
+584. श्री करणीदान जी भोमिया जी की सांवली 2024 सिंगर नसीर खांन चोचरा | KM Chouhan film studio | youtu.be/jzEP79DDjSA
+585. Kirtan Ki Hai Raat | Karni Mata Bhajan | New karni mata Bhajan 2026 | kuldeep Rajasthani | youtu.be/FQERH9MJhCk
+586. कृष्ण जन्माष्टमी करणी मंदिर देशनोक | Daiya sound Nokha | youtu.be/XqauMiGBdYE
+587. भव सागर तिरबो चावे तो नर करणी करणी बोल।। घनश्याम सिंह चारण।। | Ghanshyam Singh charan | youtu.be/4KobDyNvPLQ
+588. डरूं भजन वह जागरण काली माता वह करनी माता बहुत प्रसिद्ध वह प्राचीन संस्कृति जागरण राजस्थान में ह | अद्भुत दर्शन बीकानेर 🙏🏻 | youtu.be/YTk2T0j46MM
+589. लोकगीत 4 श्री करणी माता मन्दिर मानासी धाम | Ramswaroop Joya | youtu.be/buH2Nufh3jc
+590. श्याम राणा लाइव दियातरा माँ करणी मढ़ दियातरा | shree karni studio | youtu.be/C1R4-vc2Am0
+591. आज्या रे म्हारा सेठ सांवरिया भजन श्री करणी माता मन्दिर मानासी धाम सीकर | Ramswaroop Joya | youtu.be/Ci3tXHFXOaI
+592. KRISHNA CHARITRA | DAYA BHAGAT | SONAL DHAM -2020 | #ramkatha #daya_bhagat | SADGURU VIDEO | youtu.be/FBmkCKxZefA
+593. जगदेव कंकाली जागरण श्री करणी इन्द्र बाईसा मन्दिर पीलीबंगा | Suraj soni official pilib | youtu.be/zHSMxzl2sRA
+594. माँ करणी औरणीया वाली ने भूलू ना एक घड़ी घनश्याम दान बिठू मेगासर सिंगर असकर खान भाणेराM.99284225 | S.K Music Studio Prajent | youtu.be/jeqmiuiihOg
+595. करणी माता नवदुर्गा विशेष आरती - लाइव प्रसारण मेहाई स्टूडियो सुवाप पर | Mehai Studio Suwap | youtu.be/eD1d8FXfU5k
+596. मन की इच्छा पूरी करदे दुर्गे माँ काली भजन जय माँ राजल बाईसा मानासी धाम | Ramswaroop Joya | youtu.be/xLZtK-HfG6c
+597. लोकगीत 5 श्री करणी माता मन्दिर मानासी धाम | Ramswaroop Joya | youtu.be/X4ctJnxS2wo
+598. Karni Mata Navratri Special||New Song || Maa Karni Tharo Naam||BHAKTI SONG 2023|| Navratri Garb | Aastha hi Vishwas (karni | youtu.be/kSjw2iKUOyw
+599. श्री मढ देशनोक मंदिर में पूजन || पूज्य गुरुदेव आचार्य नरेंद्र कुमार जी द्वारा || | Shree Karni Mata | youtu.be/P-qUEbFcPaM
+600. म्हे तो अरज करूं गुरु थाने चरणों में राखो म्हाने भजन श्री राजल बाईसा श्री करणी माता मंदिर मानास | Ramswaroop Joya | youtu.be/zsups9AUsDQ

@@ -1,0 +1,82 @@
+तुम राजस्थानी और चारणी भक्ति-साहित्य के जानकार हो। मेरी भक्ति वेबसाइट karni-chirja.web.app पर चारण देवियों की स्तुतियाँ हैं, जिन्हें "चिरजा" कहते हैं। नीचे 60 YouTube वीडियो हैं (भाग 2, नंबर 61 से 120)। हर एक के लिए तय करो कि वेबसाइट पर रखें या नहीं। जल्दी नहीं है, सही काम चाहिए।
+
+फ़ैसला (इन तीन में से एक)
+रखो: चारण देवी का गीत, चिरजा, छंद, स्तुति, गरबा या आरती। देवियाँ: करणी (मेहाई, किनियाणी), आवड़ (तेमड़ाराय, तनोट, भादरिया, आईनाथ), हिंगलाज, इंद्र बाईसा (खुड़द), राजल, देवल, गीगाई, सैणल, चाळकनेची, चंदू, सायर, सुवा, शीलां, लूंग, बिरवड़ी, मालण, सोनल, मोगल, खोडियार/खोडल, रवेची और दूसरी चारण शक्तियाँ। देवियांण और हरिरस का पाठ भी।
+हटाओ: भैरूजी, काली, दुर्गा, चामुंडा, जीण, माजीसा, मेलडी, शिव, राम, कृष्ण, गणेश, हनुमान, गुरु के भजन; देशभक्ति गीत; कथा, प्रवचन, भाषण, ख़बर, व्लॉग; शादी, फागण, होली, प्रेम के गीत; गीत के बिना मेला, हवन या यात्रा।
+शक: वीडियो का पेज देखने पर भी पता न चले।
+
+ध्यान रखो
+- गीत किसका है, वह देखो। चैनल या जगह के नाम में "करणी" या "सोनल बीज" होने से गीत देवी का नहीं हो जाता।
+- सिर्फ़ "माताजी", "अंबे" या "भवानी" लिखा हो और चारण देवी की बात साफ़ न हो, तो शक।
+- शीर्षक से साफ़ न हो तो लिंक खोलो या शीर्षक खोजो। अंदाज़ा मत लगाओ।
+- माँ: एक मुख्य माँ का नाम; किसी एक की न हो तो "माताजी"।
+- गायक: देवनागरी में, तभी जब गाने वाले के रूप में नाम लिखा हो; नहीं तो "-"। लेखक, स्टूडियो और चैनल गायक नहीं हैं।
+
+जवाब सिर्फ़ CSV में दो, हर वीडियो की एक पंक्ति, क्रम वही:
+नंबर,id,फ़ैसला,माँ,गायक,कारण
+- id = लिंक में youtu.be/ के बाद के 11 अक्षर, हूबहू।
+- कारण 3 से 6 शब्द। किसी खाने के अंदर कॉमा मत लगाओ।
+- सभी 60 पंक्तियाँ दो। जगह कम पड़े तो "यहाँ से आगे: नंबर __" लिखकर रुको; मैं "आगे" लिखूँ तो वहीं से शुरू करो।
+- अंत में गिनती लिखो: रखो, हटाओ, शक।
+
+वीडियो:
+61. करणी माता जी की आरती LIVE folk song rajasthani lok geet | Rajasthani Lok Sangeet | youtu.be/_MxPw5dvOoI
+62. आवश्यक सूचना जन्मोत्सव/झांकी सूचना करणी माता मंदिर देशनोक जन्मदिन माँ करणी जी रो ॥ | Apna Deshnok | youtu.be/OmhlligSf6E
+63. Dhal Talvar Raas I Morari Bapu ભાતીગળ લોકસાંસ્કૃતિક કાર્યક્રમ 2022 Gurukrupa Farm Aavad raas Ma | Payal Audio | youtu.be/J1pHRK4sTx4
+64. Mogal Dham Bhimrana Live Dandiya rash 2026 || Ghanshyam zula Abhay Dan Gadvi || | ShreeRam Studio Bhogat | youtu.be/cke_SlqneoE
+65. Sonal Ramti Gadhda Ne Gokh Jo | Pravinaben Rajput | Popular Gujarati Lokgeet | Folk Gujarati So | Ashok Sound Official Chan | youtu.be/fyn4GhxFaQQ
+66. Rajal Maa Na Garba 2021 | Navratri | Rajal Maa Garbe Ghume Chhe | Rajbai Maa | Nonstop | Studio Sangeeta Official | youtu.be/3rt3FbcsrHI
+67. खेतल खेडो आयल मां रोअगिवान गायक लाल चन्द राणा भादरिया माता का भजन Full HD | sk studio Bikaner | youtu.be/RZ4wTk5lZRs
+68. 🔴LIVE - PUJYA PUTIAAI MAA 90MO JANMOTSAV | SONALDHAM NERANA | SANTVANI | MAHER FILM'S | MAHER SANDIP | youtu.be/wa6TRzAfAU0
+69. LIVE - આઈશ્રી સોનલ માં નો102 મોં જન્મોત્સવ સોનલ બીજ | SONALDHAM NERANA | DANDIYA RAAS | MAHER F | MAHER SANDIP | youtu.be/Op7na7P4vX0
+70. Aawad Ji Ki Aarti II Shivraj Singh Shekhawat II New Aarti II | Shri Karni Indresh Music | youtu.be/hHZ4mvPuFjo
+71. Sonal Ma Ni Arti (આઈ શ્રી સોનલ માં ની આરતી) | Ganshyam Zula | Mota Karodiya | 2018 | Sonal Audio Mandvi-Kutch | youtu.be/YDGG3HevIhY
+72. બસમા વાગે મોગલ માંના ગીત - Dharmesh Barot, Sagardan Gadhvi | Ras Garba | Bhaguda Live | Bhumi Dayro-Official | youtu.be/ur-9PLHRJ4E
+73. Khamma Khodal Madi Hichke Zule - Gujarati Garba - 2021 - Khodiyar Ma Na Garba - Chaitri Navratr | Studio Sangeeta Official | youtu.be/0yhXXiDmlsA
+74. Bhale Betha Maa Khodiyar | Jay Khodiyar Maa | Gujarati Movie 2020 | Khodiyar Maa Garba | Ashok | Ashok Sound | youtu.be/tBySyiwvwiY
+75. Maateliye Dhare Thi Halyo Maa No Garbo - FULL ALBUM - KHODAL MAA GARBA | Studio Sangeeta | youtu.be/H7orTdzEIzA
+76. Karni Mata Navratri Bhajan 2025 | Kinnu Banna | Mein Aayo Maiya thare dwar | Karni Bhakti Sagar | youtu.be/MHU2_prT-tc
+77. Khodiyar Maa Ni Aarti | Sandhya Tane Avo Khodal | Navratri Song Garba 2023 | Mataji Na Garba | Studio Sangeeta Official | youtu.be/AdQggqXvJas
+78. LIVE - સોનલધામ નેરાણા પુતીઆઈમાં જન્મોત્સવ | SONALDHAM NERANA | DANDIYA RAAS | MAHER FILM'S | MAHER SANDIP | youtu.be/ziMwHVwLlqk
+79. ગળધરે થી ખોડિયારમાં નિસર્યા | Navratri Garba 2026 | Khodiyar Maa Garba | Studio Siddharth | STUDIO SIDDHARTH | youtu.be/e6Twcl-q0W0
+80. Khodiyar Naam Motu.. Chaale Na Kaai Khotu - KHODAL MAA NONSTOP GARBA | Studio Sangeeta | youtu.be/IxkGqkhHt1M
+81. LIVE: શરદ પુનમ - Bhavya Raas Garba | Mogaldham Bhayla | Mogal Films | youtu.be/UlnUwN4lVbA
+82. garba rame mogal madi - mogal maa song by digubha zala - bansidhar studio | Bansidhar Studio - Offici | youtu.be/tk4pa2itchA
+83. मां गुरु राजल करनी माता जी को रिझाते हुए भगत | Marutidhamoffical-1 | youtu.be/HoA0AqTR-14
+84. 🔴LIVE - SONALDHAM NERANA | DANDIYA RAAS | PUTIAAI MAA BHELIYA PUJAN | MAHER FILM'S | MAHER SANDIP | youtu.be/gnTWgQdHwVs
+85. Karni Mata Gayatri Mantra, करणी माता गायत्री मंत्र | Bhakti ShivShakti ( Nanda | youtu.be/livCH2KzgWI
+86. Baalakiya Thane Bulave ji ||kinnu Banna karni mata bhajan|| बालक़िया बुलावे दर्श री ओल्यू आवे । | Karni Bhakti Sagar | youtu.be/to-3S22JJBU
+87. Live : Ganshyam Zula | મોગલધામ - ગઢશીશા | Gadhsisa-Kutch | Mv Studio | Mv Studio Bidada | youtu.be/nJetJI6ut3U
+88. गुजराती भक्तों द्वारा गरबा रास॥करणी माता जी को प्रश्न करने के लिए॥ | Apna Deshnok | youtu.be/ITDnTfWYPZU
+89. મામડ ના મેણલાં ભાંગ્યા Mamad Na Menla Bhangya- Khodiyar Maa Garba Bhajan Songs Aarti - | studio shiv | youtu.be/mgGGoVauVXU
+90. PANKH MNE DIDHI HOT TO SONAL Il પાંખ મને દીધી હોત તો સોનલ.../ krishna gadhvi /ક્રિષ્ના ગઢવી.. | Sonal Video Official | youtu.be/0remwWTtBNY
+91. મા માંગલ તારો આશરો - Rashmita Rabari & Trupti Gadhvi | Mogal Taro Aashro | Rass Garba Bhaguda | Bhumi Dayro LIVE | youtu.be/4VYE8k2b3b8
+92. ગરબો ગવરાવું ખોડલ આઈ નો | Navratri Garba 2026 | Khodiyar Maa Garba | Studio Siddharth | STUDIO SIDDHARTH | youtu.be/b7qYSXhFH5c
+93. 🔴LIVE - PUJYA PUTIAAI MAA 92MO JANMOTSAV | SONALDHAM NERANA | SANTVANI | MAHER FILM'S | MAHER SANDIP | youtu.be/XXrwj7ib2Fk
+94. Maiya Ji Meri laaj rakhna || मैया जी मेरी लाज रखना || kinnu Banna karni mata bhajan Navratri 20 | Karni Bhakti Sagar | youtu.be/XC3KnQlUAnY
+95. LIVE: Bhavya Ras Garba | Maheshsinh Solanki | Alpa Parmar | Mogaldham Targhara | Mogal Films Live | youtu.be/BKr6NB7258s
+96. Khodiyar Mavtar Mara | Jigar Bhatiya | Khodiyar Maa Non Stop Garba | Gujarati Bhakti Song 2026 | Ylo Digital | youtu.be/fQQEQFhWlYM
+97. LIVE - SONALDHAM NERANA || NAVRATRI UTSAV-2022 || SARAD PUNAM || MAHER FILM'S | MAHER SANDIP | youtu.be/BGBaQVUo9ug
+98. Khodiyar Maa Na Garba | Navratri 2021 | Ramo Ramo Khodal Maa Garbe | Studio Sangeeta Official | youtu.be/d3XAIlW0a80
+99. 🔴LIVE - PUJYA PUTIAAI MAA 90MO JANMOTSAV | SONALDHAM NERANA | DANDIYA RAAS | MAHER FILM'S | MAHER SANDIP | youtu.be/AMdMS1VUL6I
+100. हिंगलाज माता मंदिर जसाई में अमृत वाणी गुरु महिमा स्वर अनिल नागौरी | BHARAT MATA SOUND BARMER | youtu.be/8wPQQDcqBn4
+101. LIVE: ગુરુ પુર્ણિમા - Bhavya Lok Dayro | Mogaldham Bhayla | Guru Purnima 2025 | Mogal Films Live | youtu.be/WZqjVOdjYlw
+102. भादरिया राय की छावली सादिक़ खान मिरासी नथमल राजस्थानी लोकगीत Sadik Kha Mirasi || Milan Cassettes | Milan Cassettes | youtu.be/jVZJD5gRPBA
+103. LIVE - PUJYA SONAL MA NO 101 MO JANMOTSAV | SONALDHAM NERANA | SONAL BIJ DANDIYA RAAS | MAHER F | MAHER SANDIP | youtu.be/c_UvRQyavbc
+104. Sonal Garbo | Navratri Non Stop Garba | Navratri Special | Dandiya Raas | Gujarati Garba|Ashok | Ashok Sound Official Chan | youtu.be/Ht9R8Y04UxU
+105. 🔴LIVE - PUJYA PUTIAAI MAA 92MO JANMOTSAV | SONALDHAM NERANA | DANDIYA RAAS | MAHER FILM'S | MAHER SANDIP | youtu.be/IqpT6FFFA18
+106. Khodiyar Maa Ni Dhun | Gujarati Garba Song Of Khodiyar Maa | studio shiv | youtu.be/eCOFgqAabGo
+107. म्हारे आंँगण आज पधारो,new trending bajan, Urmi Baisa, rajputi dance,Jai ma karni | Urmi Baisa | youtu.be/q5DV2jAXc0A
+108. Kamlesh Barot - Mogal Maa Birthday Song - Mogal Maa New Song 2021 | Kamlesh Barot | youtu.be/koWkEuk_erE
+109. तेमडराय जावे झांकी सज धज के ।Taimad rai Jave jhanki | kinnu banna || karni mata jhanki birthday | Karni Bhakti Sagar | youtu.be/J16eRW8nVeM
+110. હાલોને ખોડલમાં ગરબે રમાડું | Halo Ne Khodalmaa Garbe Ramadu | Navratri Garba 2026 | Studio Sidd | STUDIO SIDDHARTH | youtu.be/DA90Dgk8t5E
+111. ભજુ તુને ભવાની સોનલ ~ આઈ આરાધના || Shyam Gadhvi || Bhaju Tune Bhavani Sonal || Sonal Bij | Sona | Sonal Audio Mandvi-Kutch | youtu.be/SLQVbx9Vgvc
+112. Shihori Khodiyar Na Diva Bale | Kiran Prajapati | Shihori Maa Nonstop Garba | Hd Video | Ashok | Ashok Sound Official Chan | youtu.be/1PIGssvxRoU
+113. LIVE - SONALDHAM NERANA | BHAVYA SANTVANI | PUTIAAI MAA PUJAN VIDHI & 52 GAJ DWAJA | MAHER FILM | MAHER SANDIP | youtu.be/Gzj-TFRHbkk
+114. LIVE - SONALDHAM MADHADA || શ્રી બનુંમાંની ત્રીજી વાર્ષીક પુણ્યતિથી || MAHER FILM'S | 𝐒𝐨𝐧𝐚𝐥𝐝𝐡𝐚𝐦 𝐌𝐚𝐝𝐡𝐝𝐚 𝐨𝐟𝐟𝐢𝐜𝐢𝐚𝐥 | youtu.be/jPFLE-xGVCI
+115. 02 | Rasgarba | Deepali Ben Gadhvi | Vishal Gadhvi | શ્રી સોનલ ધામ કાઠડા દ્વારા આયોજિત સોનલ બીજ | BS Digital Studio | youtu.be/s7458hhCicQ
+116. LIVE: Santvani - Shailesh Maharaj | Khas - Botad | Mogal Films | Mogal Films Live | youtu.be/zhtPLMeKshQ
+117. शिव भजन | जाग रे जागेश्वर भोले भगत जगावन आया रे | प्रकाश कंवर | आवड़ दान जुडिया | मारवाड़ी भजन | IKK [ Icha Karni Kripa ] | youtu.be/qPnKHDfIme8
+118. 🛑 Mogaldham Bhimrana Live 🛑. Abhaydan Gadhvi & Shivubha Mogal Chhoru Dadiyaras Date.18/10/2021 | ShreeRam Studio Bhogat | youtu.be/iJlQHcXns30
+119. Mein To Darshan Re Mish Aayo Ji | Karni Mata Bhajan | Kinnu Banna | Fagan Special Bhajan 2025 | Karni Bhakti Sagar | youtu.be/16-BY2iw800
+120. मां गुरु राजल बाईसा जी | Marutidhamoffical-1 | youtu.be/mHUniGwKhLk

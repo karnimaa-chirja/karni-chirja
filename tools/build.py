@@ -271,6 +271,7 @@ def stanzas(c):
 # v50: सजावट की खुली फ़ोटो का श्रेय (tools/sajavat.py) और धाम-मेला (data/dham.json, हर बात के साथ स्रोत)
 SAJ = json.loads((ROOT / "data/photo/sajavat.json").read_text(encoding="utf-8")) if (ROOT / "data/photo/sajavat.json").exists() else {}
 DHAM = json.loads((ROOT / "data/dham.json").read_text(encoding="utf-8")) if (ROOT / "data/dham.json").exists() else {}
+DHAM = {k: [x for x in l_ if x.get("पुष्टि")] for k, l_ in DHAM.items()}  # v51: सिर्फ़ विक्रम जी की पुष्टि वाली बात दिखे
 def dham_box(nm):
     L = DHAM.get(nm)
     if not L: return ""
