@@ -8,7 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = [m for m in os.environ.get("GEMINI_MODEL", "").split(",") if m] + ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"]
-BATCH = 40
+BATCH = 60
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import api_bharo as AB  # वही छलनी — Gemini को सिर्फ़ माताजी-संभावित वीडियो
 
 def sec(d):
     s = 0
@@ -53,11 +55,11 @@ def call(prompt):
             except urllib.error.HTTPError as e:
                 last = f"{m} {e.code} {e.read().decode()[:200]}"
                 if e.code == 404: break           # यह मॉडल नहीं — अगला
-                if e.code == 429: time.sleep(30 * (t + 1)); continue
+                if e.code == 429: print("  429 रुको", m, flush=True); time.sleep(20 * (t + 1)); continue
                 time.sleep(5)
             except Exception as e:
                 last = f"{m} {e}"; time.sleep(5)
-    print("  विफल:", last); return None, None
+    print("  विफल:", last, flush=True); return None, None
 
 if __name__ == "__main__":
     if not KEY: sys.exit("GEMINI_API_KEY नहीं मिली (GitHub Secret में डालें)")
@@ -72,8 +74,11 @@ if __name__ == "__main__":
         res = json.load(open(outp, encoding="utf-8")) if outp.exists() else {}
         rows = [r for r in csv.DictReader(open(src, encoding="utf-8"))
                 if sec(r["अवधि"]) >= 60 and r["youtube_link"][-11:] not in have and r["youtube_link"][-11:] not in res
-                and not re.search(r"#shorts?\b|#reel", r["वीडियो_शीर्षक"], re.I)]
-        print(f"गली {g}: Gemini को {len(rows)} वीडियो")
+                and not AB.JUNK.search(r["वीडियो_शीर्षक"])
+                and (AB.STRONG.search(r["वीडियो_शीर्षक"]) or AB.WEAK.search(r["वीडियो_शीर्षक"]))]
+        lim = int(os.environ.get("GEMINI_MAX", "0") or 0)
+        if lim: rows = rows[:lim]
+        print(f"गली {g}: Gemini को {len(rows)} वीडियो", flush=True)
         for i in range(0, len(rows), BATCH):
             part = rows[i:i + BATCH]
             items = "\n".join(json.dumps({"id": r["youtube_link"][-11:], "t": r["वीडियो_शीर्षक"], "d": r["विवरण"][:350], "ch": r["चैनल"]},
@@ -83,6 +88,6 @@ if __name__ == "__main__":
             for x in ans if isinstance(ans, list) else []:
                 if isinstance(x, dict) and x.get("id"): res[x["id"]] = x
             json.dump(res, open(outp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-            print(f"  {i + len(part)}/{len(rows)} ({model})")
+            print(f"  {i + len(part)}/{len(rows)} ({model})", flush=True)
             time.sleep(4)
         print(f"गली {g}: रखे {sum(1 for v in res.values() if v.get('rakho'))} / {len(res)}")

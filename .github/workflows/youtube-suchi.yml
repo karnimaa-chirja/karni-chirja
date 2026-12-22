@@ -6,6 +6,10 @@ on:
         description: "गली नंबर (जैसे 6), दायरा (जैसे 7-12), या khoj (नए चैनल खोजें)"
         required: true
         default: "6"
+      gemini_max:
+        description: "जाँच के लिए Gemini को कितने वीडियो (0 = सब)"
+        required: false
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -21,10 +25,14 @@ jobs:
           if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
       - name: Gemini से पढ़वाना (गायक, टेर, माँ)
         if: github.event.inputs.gali != 'khoj'
+        timeout-minutes: 150
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/gemini_bharo.py "${{ github.event.inputs.gali }}" || true
+          GEMINI_MAX: ${{ github.event.inputs.gemini_max }}
+        run: python3 -u tools/gemini_bharo.py "${{ github.event.inputs.gali }}" || true
       - name: सूची रिपो में सहेजें
+        if: always()
         run: |
           git config user.name "YouTube सूची बॉट"
           git config user.email "noreply@github.com"
