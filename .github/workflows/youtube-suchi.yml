@@ -10,6 +10,10 @@ on:
         description: "Gemini से पढ़वाना? (haan / nahi)"
         required: false
         default: "haan"
+      sirf_gemini:
+        description: "सिर्फ़ Gemini (सूची पहले से है)? (haan / nahi)"
+        required: false
+        default: "nahi"
       gemini_max:
         description: "जाँच के लिए Gemini को कितने वीडियो (0 = सब)"
         required: false
@@ -23,12 +27,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: चैनलों के वीडियो निकालें
+        if: github.event.inputs.sirf_gemini != 'haan'
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
       - name: Gemini से पढ़वाना (गायक, टेर, माँ)
-        if: github.event.inputs.gali != 'khoj' && github.event.inputs.gemini != 'nahi'
+        if: always() && github.event.inputs.gali != 'khoj' && github.event.inputs.gemini != 'nahi'
         timeout-minutes: 150
         continue-on-error: true
         env:

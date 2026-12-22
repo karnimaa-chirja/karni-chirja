@@ -2,7 +2,7 @@
 उपयोग: python3 tools/api_bharo.py N   → data/gherav/galiN/all.csv (+ galiN/api-chhoda.csv, कारण सहित)
 फिर गली 5 वाला क्रम: gali_prep → aarti_darshan → chirja_milan → bhajan_import.
 नियम सिर्फ़ शीर्षक पर (विवरण के #hashtag भरोसे लायक नहीं); गायक शीर्षक/विवरण के "गायक/स्वर/singer" से."""
-import csv, json, re, sys, collections
+import csv, json, os, re, sys, collections, unicodedata
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -61,7 +61,8 @@ def singer(t, desc, ch_link):
             if len(n) < 3 or re.fullmatch(r"(जी|ji|maa|माँ|मां|शानदार|मधुर|सुरीली?)", n, re.I): continue
             n = re.sub(r"^(कवि ?राज|कविराज|कवि|सुप्रसिद्ध|प्रसिद्ध|कलाकार|श्री)\s+", "", n)
             n = re.sub(r"^(कवि ?राज|कविराज|कवि|सुप्रसिद्ध|प्रसिद्ध|कलाकार|श्री)\s+", "", n)
-            if re.search(r"मात |आवड|विनती|वीनती|रचना|^चारण|^और|गांव$", n): continue
+            n = re.sub(r"(बाल कलाकार|लोक कलाकार|अंतरराष्ट्रीय कलाकार|गायक कलाकार)\s*", "", n).strip()
+            if re.search(r"मात |आवड|विनती|वीनती|रचना|^चारण|^और|गांव$|lyric|composition|title|डिजा?ई|डिज़ाई|आयोजक|प्रस्तुत|सहयोग|band|बैंड|बैण्ड|स्टूडियो|studio|संगीत|गीतकार|सबसे|आपको|जहाँ|पूजन|डिंगल के|प्रख्यात|माताजी|करणी माता|karni mata|उपासक|^श्री$|^कुं|^जी |^म |^व |^बद्ध|^थाने|^किया|^शेष$|^न्यू|^बोलो|^आवज्यो|^टाबरिया|मधुर आवाज", n, re.I): continue
             for rx, c in LATIN:
                 if re.search(rx, n, re.I): return c
             if re.search(r"[\u0900-\u097F]", n):
@@ -88,9 +89,10 @@ def tek(t):
 
 if __name__ == "__main__":
     g = sys.argv[1]
-    R = list(csv.DictReader(open(ROOT / f"data/gherav/api/gali{g}.csv", encoding="utf-8")))
+    # v42: ड़/ढ़/क़ जैसे अक्षर दो रूपों में आते हैं (एक-अक्षर U+095C बनाम ड+़) — एक रूप (NFC) में, वरना नियम चूकते थे
+    R = [{k: unicodedata.normalize("NFC", v or "") for k, v in r.items()} for r in csv.DictReader(open(ROOT / f"data/gherav/api/gali{g}.csv", encoding="utf-8"))]
     out = ROOT / f"data/gherav/gali{g}"; out.mkdir(parents=True, exist_ok=True)
-    have = {re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1) for x in json.load(open(ROOT / "data/bhajan.json"))["भजन"]}
+    have = set() if os.environ.get("JANCH") else {re.search(r"([\w-]{11})$", x["यूट्यूब"]).group(1) for x in json.load(open(ROOT / "data/bhajan.json"))["भजन"]}
     gp = ROOT / f"data/gherav/gemini/gali{g}.json"
     GEM.update(json.load(open(gp, encoding="utf-8")) if gp.exists() else {})
     gjp = ROOT / "data/gherav/gujarati-chainal.json"
@@ -108,7 +110,10 @@ if __name__ == "__main__":
         spec = SPEC.search(t2)
         if not why and not (strong or weak): why = "माताजी का नहीं"
         # v41.8: पक्का तभी जब माँ का नाम/चिरजा हो और दूसरे देव/गीत का शब्द न हो; बाकी शक वाले Gemini के लिए रुकें
-        if not why and gm_none(v) and (other or not (spec or re.search(r"चिरजा|चीरजा|chirja", t2, re.I))): why = "शक — Gemini जाँच बाकी"
+        chir = re.search(r"चिरजा|चीरजा|चिराज|chirja|chiraj|chirza", t2, re.I)
+        hard = re.search(r"news|न्यूज|vlog|dance|डांस|नृत्य|katha|कथा|प्रवचन|birthday|wedding|लग्न|jokes|comedy|कॉमेडी|v/s|मुकाबला|भागवत|सुंदरकांड|sunderkand|गो ?माता|गौ ?माता|भोमिया|भैरव|भेरू|bheru|bhairav|माजीसा|भटियाणी|रामदेव|बालाजी|हनुमान|सांवरिया|कृष्ण|krishn|गुरु महिमा|चेतावनी|chetawani|kirtan|कीर्तन", t2, re.I)
+        ok = (spec and chir and not hard) or (spec and not other) or (chir and not other)
+        if not why and gm_none(v) and not ok: why = "शक — Gemini जाँच बाकी"
         if not why and not strong and re.search(r"live streaming of|लाइव स्ट्रीम", t, re.I): why = "बिना नाम का लाइव"
         if not why and re.search(r"news|न्यूज़|न्यूज|media", r["चैनल"], re.I) and not re.search(r"चिरजा|chirja|भजन|bhajan|आरती|aarti|छंद|दर्शन|darshan", t, re.I): why = "ख़बर-चैनल (गीत नहीं)"
         if why: r["कारण"] = why; drop.append(r); continue

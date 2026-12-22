@@ -355,6 +355,31 @@
         "source": "/kalakar/mahadanbhadresh{,/**}",
         "destination": "/kalakar/k85582/",
         "type": 301
+      },
+      {
+        "source": "/kalakar/kalusinghgangsara/",
+        "destination": "/kalakar/kalusinghgangasara/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k13116/",
+        "destination": "/kalakar/k87972/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ratanpurigunga/",
+        "destination": "/kalakar/swarratanpurigunga/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rajabhagadhavi/",
+        "destination": "/kalakar/rajbhagadhvi2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kanchanvarshabithusinthal/",
+        "destination": "/kalakar/kanchanvarshabithusinthal2/",
+        "type": 301
       }
     ]
   }
