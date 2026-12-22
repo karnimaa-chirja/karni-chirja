@@ -1377,7 +1377,7 @@ a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at
 lsnRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
 return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
 s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
-}).join("") + '</div></div><details class="xtra noprint"' + (first ? ' open=""' : "") + '><summary>' + xsum(c) + '</summary><div class="xb">' + (first ? xtraHTML(c, n) : "") + '</div></details>';
+}).join("") + '</div></div>' + (c.rh || "") + '<details class="xtra noprint"' + (first ? ' open=""' : "") + '><summary>' + xsum(c) + '</summary><div class="xb">' + (first ? xtraHTML(c, n) : "") + '</div></details>';
 paintFav(a);
 return a;
 }

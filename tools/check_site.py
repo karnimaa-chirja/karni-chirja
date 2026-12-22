@@ -23,6 +23,14 @@ for f in pages + more:
 D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 lines = {c["n"]: [l for s in c["s"] for l in s["l"]] for c in D}
 if sorted(lines) != list(range(1, 66)): bad.append("65 चिरजाओं के नंबर ठीक नहीं")
+# v52: पुस्तक का पाठ ऊपर, पहले वाला पाठ (chirja.json) नीचे — दोनों अक्षरशः मिलाओ
+_rp = ROOT / "data/pustak/roop.json"
+RP = {int(k): [l for s in v["s"] for l in s["l"]] for k, v in json.load(open(_rp, encoding="utf-8"))["पाठ"].items()} if _rp.exists() else {}
+purana = {n: lines[n] for n in RP}
+lines.update(RP)
+for n, L in purana.items():
+    _h = (OUT / f"c/{n}/index.html").read_text(encoding="utf-8").split('<details class="roop">')[1].split("</details>")[0]
+    if [html.unescape(x) for x in re.findall(r'<div class="ln"><span>(.*?)</span></div>', _h, re.S)] != L: bad.append(f"चिरजा {n}: पहले वाला पाठ अलग")
 for n, L in lines.items():
     p = OUT / f"c/{n}/index.html"
     got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" data-l="\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
@@ -61,7 +69,7 @@ if "--quick" not in sys.argv:
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
     P = ["/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
-         "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in range(1, 66)]
+         "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in range(1, 66)]
     JS = """()=>{const W=innerWidth,o=[];for(const x of document.querySelectorAll('#app *,.tabbar *')){const r=x.getBoundingClientRect();if(!r.width||r.right<=W+1)continue;let c=0;for(let q=x.parentElement;q;q=q.parentElement)if(getComputedStyle(q).overflowX!='visible'){c=1;break}if(!c)o.push(x.className||x.tagName)}return [document.documentElement.scrollWidth-W,o.slice(0,3)]}"""
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -76,7 +84,7 @@ if "--quick" not in sys.argv:
                     try:
                         g.wait_for_selector("#flow article", timeout=4000)
                         L = g.evaluate("n=>[...document.querySelectorAll('#flow article[data-n=\"'+n+'\"] .ln span')].map(x=>x.textContent)", m.group(1))
-                        if L != lines[int(m.group(1))]: bad.append(f"{u} {w}px: स्क्रीन पर पाठ अलग")
+                        if L != lines[int(m.group(1))] + purana.get(int(m.group(1)), []): bad.append(f"{u} {w}px: स्क्रीन पर पाठ अलग")
                     except Exception as x: bad.append(f"{u} {w}px: पाठ नहीं खुला {str(x)[:60]}")
                 sw, off = g.evaluate(JS)
                 if sw > 0 or off: bad.append(f"{u} {w}px: बाहर निकला {sw}px {off}")

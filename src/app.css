@@ -1083,3 +1083,14 @@ html.dark .adhome{background:var(--card)}
 .dhb{padding:2px 16px}.dh{display:block;padding:13px 0;border-bottom:1px solid var(--line,rgba(120,60,20,.14))}.dh:last-child{border:0}
 .dh b{display:block;font-size:17px;line-height:1.4}.dh span{display:block;font-size:15px;line-height:1.5;margin-top:2px}.dh a{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;color:var(--mute);text-decoration:none}
 #dham{scroll-margin-top:132px}
+/* v52: पुस्तक का पाठ, दूसरा रूप, परचे */
+.psrc{margin:12px 4px 0;font-size:14px;line-height:1.55;color:var(--mute)}.psrc a{color:var(--mar);font-weight:600}
+details.roop{margin-top:12px;border-radius:14px;background:var(--card);box-shadow:var(--sh);overflow:hidden}details.roop>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+details.roop>summary::-webkit-details-marker{display:none}details.roop>summary::after{content:"▾";color:var(--mute)}details.roop[open]>summary::after{content:"▴"}details.roop .paper{box-shadow:none;border:0;border-radius:0}
+.pcb{padding:4px 16px 14px}.pc{padding:14px 0;border-bottom:1px solid var(--line,rgba(120,60,20,.14))}.pc:last-of-type{border:0}.pc b{display:block;font-size:18px;line-height:1.35}.pc p{margin:6px 0 0;font-size:16.5px;line-height:1.65}
+.pcl{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:6px;font-size:14px}.pcl a{display:inline-flex;align-items:center;min-height:40px;color:var(--mar);font-weight:600}
+.dhq p{font-weight:600}.dhq small{color:var(--mute)}.skl{margin:0;padding-left:20px;font-size:16px;line-height:1.75}
+.slb{padding:2px 14px}.slx{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line,rgba(120,60,20,.14));scroll-margin-top:84px}.slx:last-child{border:0}.slx:target{background:var(--tek);margin:0 -14px;padding-left:14px;padding-right:14px}
+.slx>.n{font-weight:700;color:var(--mar);font-size:16px;text-align:right;line-height:1.45}.slx>div{min-width:0}.slx b{display:block;font-size:16.5px;line-height:1.45}.slx small{font-size:13.5px;color:var(--mute)}.slx .kread{display:flex;align-items:center;min-height:40px;padding:0}.slx .bjr{margin-top:8px}.slx .bjr b{font-size:13.5px}
+#katha{scroll-margin-top:132px}
+.slx .kread{gap:5px}

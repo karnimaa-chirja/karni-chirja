@@ -25,6 +25,8 @@ class Page:
         return e(s)
 
 
+AUR = []  # बिना पूरे पाठ वाले कवि: [(पता, नाम, छोटी पंक्ति)]
+CHX = lambda b, c: ""  # छंद-पेज पर पाठ के ऊपर (जैसे वीडियो)
 BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
 def runs(pg, rr, sup_href=None):
     out = []
@@ -290,6 +292,8 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     for s in sants:
         cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
                      f'<small>{len(s.books)} ग्रंथ · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
+    for u_, n_, t_ in AUR:
+        cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small><i>रचनाएँ देखें →</i></span></a>')
     total_ch = sum(len(b.chh) for s in sants for b in s.books)
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
     FEAT = ("hariras", "deviyaan")
@@ -461,7 +465,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
                          f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>' +
                          abtn(b, next((t_ for t_, p_, l_ in (b.d.get("ऑडियो") or {}).get("समय", []) if p_ == n), 0)) +
-                         f'<div class="st mool lyr">{mool}</div>' +
+                         CHX(b, c) + f'<div class="st mool lyr">{mool}</div>' +
                          ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
                 put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],

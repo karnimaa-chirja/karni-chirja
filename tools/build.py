@@ -30,6 +30,16 @@ for c in D:
     c["tags_all"] = c["tags"]
     p_ = prim_of(c["t"])
     c["tags"] = [p_[0] if p_ else c["tags"][0]]
+# v52: पुस्तक का पाठ मुख्य, पहले वाला पाठ दूसरे रूप में (data/pustak/roop.json; chirja.json नहीं बदलती)
+_PU = ROOT / "data/pustak"
+def _pj(f, d): return json.loads((_PU / f).read_text(encoding="utf-8")) if (_PU / f).exists() else d
+ROOP, SLS, CHARIT = _pj("roop.json", {"पाठ": {}, "जुड़वाँ": {}}), _pj("shakti-leela-sagar.json", []), _pj("charitra.json", {})
+SLSF = (ROOT / "data/sahitya/sohandan-ji/shakti-leela-sagar").is_dir()  # पूरी पुस्तक — अनुमति के बाद
+SLSU = "/sahitya/sohandan-ji/shakti-leela-sagar/"
+def slsu(n): return f"{SLSU}{n}/" if SLSF else f"{SLSU}#ch{n}"
+for c in D:
+    _r = ROOP["पाठ"].get(str(c["n"]))
+    if _r: c["purana"], c["s"], c["pn"], c["kavi"] = c["s"], _r["s"], _r["पुस्तक"], _r["कवि"]
 NAME = "करणी माँ की चिरजाएँ"
 CREDIT = "संकलन एवं सेवा: विक्रम चारण, बाड़मेर (राजस्थान)"
 
@@ -58,6 +68,16 @@ ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_by
 DATA_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([ROOT / "data/chirja.json", ROOT / "data/chirja-layout.json", ROOT / "data/bhajan.json", *(ROOT / "data/kosh").glob("*.json"), *(ROOT / "data/sahitya").rglob("*.json"), *(ROOT / "tools").glob("*.py")]) if f.exists())).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
 LAYOUT = json.load(open(ROOT / "data/chirja-layout.json", encoding="utf-8")) if (ROOT / "data/chirja-layout.json").exists() else {}
+LAYOUT = {k: v for k, v in LAYOUT.items() if k not in ROOP["पाठ"]}
+def roop_html(c):
+    """पाठ के नीचे: स्रोत, दूसरा रूप, जुड़वाँ चिरजा — app.js यही HTML data.json (rh) से लेता है"""
+    e, h, tw = html.escape, "", ROOP["जुड़वाँ"].get(str(c["n"]))
+    if c.get("purana"):
+        h += (f'<p class="psrc">पाठ: <a href="{slsu(c["pn"])}">शक्ति लीला सागर, चिरजा {c["pn"]}</a> · कवि: {e(c["kavi"])}</p>'
+              '<details class="roop"><summary>दूसरा रूप — पहले वाला पाठ</summary><div class="paper">'
+              + "".join(f'<div class="st{" tek" if s["k"] == "टेर" else ""}">' + "".join(f'<div class="ln"><span>{e(l)}</span></div>' for l in s["l"]) + '</div>' for s in c["purana"]) + '</div></details>')
+    if tw: h += f'<p class="psrc">यही चिरजा थोड़े अलग रूप में: <a href="/c/{tw}/">चिरजा {tw} ›</a></p>'
+    return h
 def ytcard(v, k, name, up, title, n, label=None, start=0):
     return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}"' + (f' data-s="{start}"' if start else "") + f' aria-label="{e(name)} की आवाज़ में सुनें">'
             f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
@@ -131,8 +151,10 @@ def _extra(c):
     x = {}
     if str(c["n"]) in LAYOUT: x["in"] = LAYOUT[str(c["n"])]
     if c["n"] in YV: x["yv"] = YV[c["n"]]
+    _rh = roop_html(c)
+    if _rh: x["rh"] = _rh
     return x
-(OUT / "data.json").write_text(json.dumps([dict(c, **_extra(c)) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+(OUT / "data.json").write_text(json.dumps([dict({k_: v_ for k_, v_ in c.items() if k_ not in ("purana", "pn", "kavi")}, **_extra(c)) for c in D], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 KCNT = {k: sum(1 for b, _ in ALLB if b["कलाकार"] == k) for k in KAL}
 KVIEWS = collections.Counter()
 for _b2, _r2 in ALLB:
@@ -318,6 +340,7 @@ sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
 # मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya
+if SLS and not SLSF: sahitya.AUR = [("/sahitya/sohandan-ji/", "सोहनदान जी सिंहढायच", "शक्ति लीला सागर · 107 चिरजाएँ · देशनोक")]
 sahitya.BAN = pban("sahitya")
 sahitya.GVIDS = [b_["ग्रंथ"].replace(" ", "") for b_, _ in ALLB if b_.get("ग्रंथ")]
 HOME_SAH = ""
@@ -342,7 +365,7 @@ SBAR = ('<div class="sbar"><div class="srch"><span class="si">' + ui.ic("search"
         '<div class="chips" id="chips"><button class="chip on" type="button" data-t="">सभी <small>' + str(len(D)) + '</small></button>'
         + "".join(f'<button class="chip" type="button" data-t="{t}">{nm} <small>{cnt[t]}</small></button>' for t, _, nm in DEVI if cnt.get(t)) + '</div></div>')
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — नंबर, पहले अक्षर या English से खोजें, बोल पढ़ें और साथ गाएँ।",
-     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header>{SBAR}<div class="wrap"><div id="mtop"></div><ul class="list card" id="res">{rows}</ul><div id="kdevi"></div>'
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header>{SBAR}<div class="wrap"><div id="mtop"></div><ul class="list card" id="res">{rows}</ul><div id="kdevi"></div>' + (f'<a class="card srow" href="{SLSU}"><span class="n">📖</span><span class="ax"><b>शक्ति लीला सागर — 107 चिरजाएँ और</b><small>सोहनदान जी सिंहढायच, देशनोक</small></span><i class="cv">›</i></a>' if SLS else "") +
      f'<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>{ui.ic("pdf")} पूरी पुस्तक PDF</a><button class="act" id="off" type="button">{ui.ic("phone")} बिना नेट के लिए रखें</button></div>{FOOT}</div>',
      crumb_ld(("चिरजाएँ", "/chirja/")))
 
@@ -461,7 +484,7 @@ def article(c, first=True):
             f'<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">{ui.ic("full")}</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">{WA_B}</button>'
             f'<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">{ui.ic("share")}</button><a class="ib pdfi" href="/pdf/c/{n}.pdf" download aria-label="PDF डाउनलोड">{ui.ic("pdf")}</a>'
             f'<button class="ib fvb" type="button" data-fu="/c/{n}/" data-t="चिरजा {n}: {e(c["t"])}" data-s="चिरजा · {e(", ".join(c["tags"]))}" aria-label="पसंद">{ui.ic("heart")}</button></span></div>'
-            f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div><details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
+            f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div>{roop_html(c)}<details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
 def xsum(c):
     return "कलाकार और जुड़ी चिरजाएँ"
 for c in D:
@@ -544,6 +567,62 @@ def mstrip(skip=""):
     return '<div class="chips mstr">' + "".join(f'<a class="chip" href="/mata/{sl}/">{MDN(nm)}</a>' for nm, sl in MORDER if sl != skip) + '</div>'
 # 🙏 माँ-वार भजन (v19): हर भजन अपनी माँ के पेज पर भी — चिरजा का tag या CSV का "देवी" खाना
 TAGSET = {t for c in D for t in c["tags"]}
+SLST = {x["n"]: x for x in SLS}
+_c65 = lambda c: f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span></span><i class="cv">›</i></a></li>'
+def prcha(x):
+    return (f'<div class="pc"><b>{e(x["शीर्षक"])}</b><p>{e(x["पाठ"])}</p>' + (('<div class="pcl">🎵 ' + "".join(f'<a href="{slsu(n)}">{e(SLST[n]["टेर"][:34])}{"…" if len(SLST[n]["टेर"]) > 34 else ""}</a>' for n in x["चिरजा"][:3]) + '</div>') if x["चिरजा"] else "") + '</div>')
+_ksrc = f'<p class="psrc">आधार: <a href="/sahitya/sohandan-ji/">शक्ति लीला सागर</a>, सोहनदान जी सिंहढायच, देशनोक</p>'
+def katha_box(nm, sl):
+    k = CHARIT.get(nm)
+    if not k: return ""
+    if isinstance(k, dict):
+        n = sum(len(x) for _, x in k["भाग"]); t = [k["भाग"][0][1][0], k["भाग"][4][1][0]]
+        return (f'<h2 class="sec" id="katha">🌟 जीवन और परचे <small class="cnt">{n}</small></h2><div class="box pcb">{"".join(prcha(x) for x in t)}<a class="btn go" href="/mata/{sl}/charitra/">सभी {n} प्रसंग पढ़ें →</a></div>')
+    return f'<h2 class="sec" id="katha">🌟 परचे और परिचय</h2><div class="box pcb">{"".join(prcha(x) for x in k)}{_ksrc}</div>'
+def slsrow(x):
+    return f'<li><a href="{slsu(x["n"])}"><span class="n">{x["n"]}</span><span><span class="t">{e(x["टेर"])}</span><span class="tags">{e(x["कवि"])}</span></span>' + (f'<i class="vc">▶ {len(x["वीडियो"])}</i>' if x["वीडियो"] else '<i class="cv">›</i>') + '</a></li>'
+def sls_box(nm):
+    l = sorted([x for x in SLS if x["माँ"] == nm and "साइट" not in x], key=lambda x: (-len(x["वीडियो"]), x["n"]))
+    if not l: return ""
+    return (f'<h2 class="sec">📖 शक्ति लीला सागर से <small class="cnt">{gin(len(l))}</small></h2><div class="box kbx"><ul class="list">{"".join(map(slsrow, l[:5]))}</ul>'
+            + (f'<details class="kdx"><summary>बाकी {gin(len(l) - 5)}</summary><ul class="list">{"".join(map(slsrow, l[5:]))}</ul></details>' if len(l) > 5 else "") + '</div>')
+if CHARIT:
+    _kc = CHARIT["करणी"]; _i = 0; _kh = ""
+    for t_, l_ in _kc["भाग"]:
+        _i += 1; _kh += f'<h2 class="sec" id="b{_i}">{e(t_)}</h2><div class="box pcb">{"".join(map(prcha, l_))}</div>'
+    _kn = sum(len(x) for _, x in _kc["भाग"])
+    _kd = '<h2 class="sec">इसी पुस्तक के दोहे</h2><div class="box pcb">' + "".join(f'<div class="pc dhq"><p>{"<br>".join(e(y.strip()) for y in _re0.split(r"(?<=[।.]) (?=[^ ])", d_, maxsplit=1))}</p><small>{e(s_)}</small></div>' for s_, d_ in _kc["दोहे"]) + '</div>'
+    page("/mata/karni/charitra/", f"श्री करणी माँ — जीवन और परचे | {NAME}", "सुवाप में जन्म, साठीका, देशनोक की स्थापना, झगड़ू शाह की नाव, राव शेखा, दशरथ मेघवाल और दूसरे परचे — श्री करणी माँ की जीवन-कथा।",
+         f'<header class="top"><a class="back" href="/mata/karni/" aria-label="करणी माँ">‹</a><div class="tt">{JAI}<h1>श्री करणी माँ</h1><div class="hsub">जीवन और परचे · {_kn} प्रसंग</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya>{pban("mata-karni") or mshow("karni", "श्री करणी माँ")}'
+         f'<section class="mshare" data-su="/mata/karni/charitra/" data-st="श्री करणी माँ — जीवन और परचे" data-sx="जय श्री करणी माँ! 🙏 माँ के जीवन और परचों के {_kn} प्रसंग सरल हिन्दी में पढ़िए और भक्तों तक पहुँचाइए।"><p>माँ की यह कथा भक्तों को भेजिए</p><div><button class="msw" type="button" data-sh="wa">{ui.ic("wa")}<span>WhatsApp पर भेजें</span></button><button class="msq" type="button" data-sh="sheet">{ui.ic("share")}<span>QR व लिंक</span></button></div></section>'
+         f'<div class="chips wrapc">{"".join(f"""<a class="chip" href="#b{i_}">{e(t_)} <small>{len(l_)}</small></a>""" for i_, (t_, l_) in enumerate(_kc["भाग"], 1))}</div>{_kh}{_kd}{_ksrc}'
+         f'<a class="card srow" href="/mata/karni/"><span class="n">🙏</span><span class="ax"><b>श्री करणी माँ की चिरजाएँ</b><small>पढ़ें और सुनें</small></span><i class="cv">›</i></a>{FOOT}</div>',
+         crumb_ld(("माँ का गुणगान", "/mata/"), ("श्री करणी माँ", "/mata/karni/"), ("जीवन और परचे", "/mata/karni/charitra/")))
+    KURLS.append("/mata/karni/charitra/")
+if SLS and not SLSF:  # पूरी पुस्तक आने तक: कवि का पेज और 107 की सूची (पाठ नहीं)
+    _row_of = {r_[0]: (b_, r_) for b_, r_ in ALLB}
+    def _slsi(x):
+        v = sorted([_row_of[y][1] for y in x["वीडियो"] if y in _row_of], key=lambda r: (not KAL[r[1]].get("⭐"), KAL[r[1]].get("समूह", "चारण") != "चारण", -r[5]))
+        lk = f'<a class="kread" href="/c/{x["साइट"]}/">📖 पूरा पाठ: चिरजा {x["साइट"]} ›</a>' if "साइट" in x else {97: '<a class="kread" href="/sahitya/kesari-singh-ji/jai-bhawani-ambike/">📖 पूरा पाठ ›</a>', 103: '<a class="kread" href="/sahitya/raja-man/bees-hathi/">📖 पूरा पाठ ›</a>'}.get(x["n"], "")
+        return (f'<div class="slx" id="ch{x["n"]}"><span class="n">{x["n"]}</span><div><b>{e(x["टेर"])}</b><small>{e(" · ".join(y for y in (MDN(x["माँ"]) if x["माँ"] in SLUG else x["माँ"], x.get("विषय", ""), "" if x["कवि"].startswith("सोहनदान") else "कवि: " + x["कवि"]) if y))}</small>{lk}'
+                + ('<div class="bjr">' + "".join(ytcard(r[0], r[1], r[2], f"{vfmt(r[5])} बार सुना गया" if r[5] else r[3], r[4], "", None, r[7]) for r in v[:8]) + '</div>' if v and "साइट" not in x else "") + '</div></div>')
+    _nv = sum(1 for x in SLS if x["वीडियो"]); _pr = lambda t_: f'<p class="intro">{t_}</p>'
+    page(SLSU, f"शक्ति लीला सागर — 107 चिरजाएँ, सोहनदान जी सिंहढायच | {NAME}", "देशनोक के कवि सोहनदान जी सिंहढायच की पुस्तक शक्ति लीला सागर की 107 चिरजाओं की सूची — माँ, विषय, कवि और सुनने के वीडियो।",
+         f'<header class="top"><a class="back" href="/sahitya/sohandan-ji/" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>शक्ति लीला सागर</h1><div class="hsub">107 चिरजाएँ · सोहनदान जी सिंहढायच</div></div>{HZ}</header>'
+         f'<div class="wrap" data-sahitya>{_pr(f"पुस्तक की सभी चिरजाओं और आरतियों की सूची, पुस्तक के क्रम से। अभी {_nv} पर वीडियो हैं।")}<div class="box slb">{"".join(map(_slsi, SLS))}</div>{FOOT}</div>',
+         crumb_ld(("साहित्य", "/sahitya/"), ("सोहनदान जी", "/sahitya/sohandan-ji/"), ("शक्ति लीला सागर", SLSU)))
+    _dk = collections.Counter(x["माँ"] for x in SLS)
+    page("/sahitya/sohandan-ji/", f"सोहनदान जी सिंहढायच — कवि, देशनोक | {NAME}", "देशनोक के चारण कवि सोहनदान जी सिंहढायच (रातड़िया) — शक्ति लीला सागर, शक्ति गुण शतक, आवड़ चालीसा और करणी चालीसा के रचनाकार।",
+         f'<header class="top"><a class="back" href="/sahitya/" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>सोहनदान जी सिंहढायच</h1><div class="hsub">कवि, देशनोक</div></div>{HZ}</header><div class="wrap" data-sahitya>'
+         + _pr("सोहनदान जी सिंहढायच (रातड़िया) देशनोक के चारण कवि, सेवानिवृत्त अध्यापक और श्री करणी माँ के अनन्य भक्त। माँ के जन्म, बाल-लीला, ब्याव, परचे, ओरण और जन्मभूमि पर उन्होंने एक क्रम में चिरजाएँ रची हैं।")
+         + _pr("चिरजाओं में वे अपना नाम ‘सोहन’, ‘सोन’ या ‘सोनियो’ लिखते हैं। पुस्तक में उनकी पुत्री ओम कंवर जी और दूसरे कवियों की चिरजाएँ भी हैं।")
+         + f'<h2 class="sec">📖 पुस्तक</h2><a class="card srow" href="{SLSU}"><span class="n">📖</span><span class="ax"><b>शक्ति लीला सागर — 107 चिरजाएँ</b><small>सूची, विषय और वीडियो</small></span><i class="cv">›</i></a>'
+         + '<a class="card srow" href="/mata/karni/charitra/"><span class="n">🌟</span><span class="ax"><b>करणी माँ का जीवन और परचे</b><small>इसी पुस्तक के आधार पर, सरल हिन्दी में</small></span><i class="cv">›</i></a>'
+         + '<h2 class="sec">पुस्तक की दूसरी रचनाएँ</h2><div class="box"><ul class="skl"><li><b>शक्ति गुण शतक</b>: करणी माँ के जीवन पर 128 दोहे</li><li><b>श्री करणी चालीसा</b></li><li><b>श्री आवड़ चालीसा</b></li><li><b>प्रवाड़ा और करुणा पुकार</b>: सोरठे</li><li><b>गणेश, सरस्वती और करणी वंदना</b>: त्रिभंगी, हरिगीतिका, मोतीदाम</li></ul></div>'
+         + f'<h2 class="sec">📖 यहाँ पूरा पाठ पढ़ें</h2><div class="box kbx"><ul class="list">' + "".join(_c65(c) for c in D if c.get("kavi", "").startswith("सोहनदान") or c["n"] in (24, 56)) + f'</ul></div><h2 class="sec">किस माँ की कितनी</h2><div class="chips wrapc">' + "".join((f'<a class="chip" href="/mata/{SLUG[m_]}/">{MDN(m_)} <small>{n_}</small></a>' if m_ in SLUG and any(sl_ == SLUG[m_] for _, sl_ in MATA) else f'<span class="chip">{e(m_)} <small>{n_}</small></span>') for m_, n_ in _dk.most_common()) + f'</div>{FOOT}</div>',
+         crumb_ld(("साहित्य", "/sahitya/"), ("सोहनदान जी", "/sahitya/sohandan-ji/")))
+    KURLS += ["/sahitya/sohandan-ji/", SLSU]
 for (nm, sl), l in MATA.items():
     ours = [x for x in l if x[0].get("चिरजा")]; more = [x for x in l if not x[0].get("चिरजा")]
     sec = lambda t, xs, j: (f'<h2 class="sec">{t} <small class="cnt">{len(xs)}</small></h2>' + gal([mcard(b_, r_) for b_, r_ in xs], f"m-{sl}-{j}")) if xs else ""
@@ -551,7 +630,7 @@ for (nm, sl), l in MATA.items():
     _row = lambda c: f'<li><a href="/c/{c["n"]}/"><span class="n">{c["n"]}</span><span><span class="t">{e(c["t"])}</span></span>' + (f'<i class="vc">▶ {len(YV[c["n"]])}</i>' if c["n"] in YV else '<i class="cv">›</i>') + '</a></li>'
     _ka = collections.Counter(r_[1] for _, r_ in l)
     _kk = sorted(_ka, key=lambda k: (KAL[k].get("समूह", "चारण") != "चारण", KAL[k].get("प्राथमिकता", 9), -_ka[k]))[:20]
-    hub = '<nav class="hub" aria-label="इस पेज पर">' + (f'<a href="#padhen">पढ़ें <small>{len(path_)}</small></a>' if path_ else "") + f'<a href="#kalakar">कलाकार <small>{len(_ka)}</small></a><a href="#sunen">सुनें <small>{len(l)}</small></a><a href="#sahitya">साहित्य</a>' + ('<a href="#dham">धाम</a>' if DHAM.get(nm) else "") + '</nav>'
+    hub = '<nav class="hub" aria-label="इस पेज पर">' + (f'<a href="#padhen">पढ़ें <small>{len(path_)}</small></a>' if path_ else "") + f'<a href="#kalakar">कलाकार <small>{len(_ka)}</small></a><a href="#sunen">सुनें <small>{len(l)}</small></a><a href="#sahitya">साहित्य</a>' + ('<a href="#katha">परचे</a>' if CHARIT.get(nm) else "") + ('<a href="#dham">धाम</a>' if DHAM.get(nm) else "") + '</nav>'
     top = ""
     if path_:
         top += f'<h2 class="sec" id="padhen">📖 पढ़ें और साथ गाएँ <small class="cnt">{len(path_)} चिरजाएँ</small></h2><div class="box kbx"><ul class="list">{"".join(_row(c) for c in path_[:6])}</ul>' + (f'<details class="kdx"><summary>बाकी {len(path_) - 6} चिरजाएँ</summary><ul class="list">{"".join(_row(c) for c in path_[6:])}</ul></details>' if len(path_) > 6 else "") + '</div>'
@@ -566,7 +645,7 @@ for (nm, sl), l in MATA.items():
             f'<div><button class="msw" type="button" data-sh="wa">{ui.ic("wa")}<span>WhatsApp पर भेजें</span></button><button class="msq" type="button" data-sh="sheet">{ui.ic("share")}<span>QR व लिंक</span></button></div></section>')
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl, "जय " + MDN(nm)) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{msh_}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl, "जय " + MDN(nm)) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{msh_}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{katha_box(nm, sl)}{sls_box(nm)}{sah_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -709,6 +788,13 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
     OGMAP[_b.base] = f"/og/g-{_b.id}.jpg"
+if SLSF:
+    _row_of = {r_[0]: r_ for _, r_ in ALLB}
+    def _chx(b, c):
+        if b.id != "shakti-leela-sagar" or c["प्रकार"] != "चिरजा": return ""
+        x = SLST[c["संख्या"]]; v = sorted([_row_of[y] for y in x["वीडियो"] if y in _row_of], key=lambda r: (not KAL[r[1]].get("⭐"), KAL[r[1]].get("समूह", "चारण") != "चारण", -r[5]))
+        return ('<div class="bhj vtop noprint"><div class="bjr">' + "".join(ytcard(r[0], r[1], r[2], f"{vfmt(r[5])} बार सुना गया" if r[5] else r[3], r[4], "", None, r[7]) for r in v) + '</div></div>' if v else "") + f'<p class="psrc">{e(MDN(x["माँ"]) if x["माँ"] in SLUG else x["माँ"])} · कवि: {e(x["कवि"])}</p>'
+    sahitya.CHX = _chx
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
 kosh.BAN = pban("kosh")
@@ -725,6 +811,9 @@ _ent = [["maa", f"/mata/{sl}/", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get
          " ".join(x_ for rx_ in [rx for n2, s2, rx in PRIM if s2 == sl] for x_ in rx_.split("|") if _re0.fullmatch(r"[\u0900-\u097f ]+", x_))] for nm, sl in MORDER]
 _ent += [["book", b_.base, b_.d["शीर्षक"], b_.sant.name + (" · " + b_.d["उपशीर्षक"] if b_.d.get("उपशीर्षक") else ""), "ग्रंथ"] for b_ in _books]
 _ent += [["sant", f"/sahitya/{st_.id}/", st_.name, "ग्रंथ और रचनाएँ", ""] for st_ in sahitya.load(ROOT)]
+if SLS and not SLSF: _ent += [["sant", "/sahitya/sohandan-ji/", "सोहनदान जी सिंहढायच", "कवि, देशनोक", "सोहन सोनियो sohandan"], ["book", SLSU, "शक्ति लीला सागर", "107 चिरजाएँ · सोहनदान जी", "ग्रंथ shakti leela sagar"]]
+if SLS: _ent += [["page", slsu(x["n"]), x["टेर"], f'शक्ति लीला सागर · {x["n"]} · {x["कवि"]}', x.get("विषय", "")] for x in SLS if "साइट" not in x]
+if CHARIT: _ent += [["page", "/mata/karni/charitra/", "करणी माँ का जीवन और परचे", "जन्म, देशनोक, चमत्कार", "कथा कहानी चमत्कार इतिहास परचा karni mata history"]]
 _ent += [["kavi", u_, n_, f"{c_} रचनाएँ · ज्ञान-कोश", "कवि"] for n_, u_, c_ in kosh.KAVI]
 _ent += [["page", "/karni-chirja.pdf", "पूरी पुस्तक PDF", f"सभी {len(D)} चिरजाएँ, छापने लायक", "pdf किताब book डाउनलोड"], ["page", "/pasand/", "मेरी पसंद", "पसंद के वीडियो और पाठ", "playlist प्लेलिस्ट favourite"],
          ["page", "/khata/", "मेरा खाता", "नाम, गाँव, PIN", "account login लॉगिन"], ["page", "/about/", "साइट के बारे में और संपर्क", "विक्रम चारण", "contact परिचय संकलन"], ["page", "/kosh/", "ज्ञान-कोश", "कवि, गीत, छंद, लेख", ""], ["page", "/mata/", "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ", ""]]
