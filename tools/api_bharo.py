@@ -7,14 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # (शब्द, माँ) — पहले आने वाला नाम ही मुख्य माँ
-DEVI = [(r"करणी|करनी|करनल|करणला|करनादे|karni|karani|karnal|मेहाई|mehai|किनियाणी|किनियाँणी|देशनोक|देशाण|deshnok", "करणी माता"),
-        (r"आवड़|आवड|awad|aavad|avad|तेमड़|तेमड|तेम्बड़|temda|डूंगरेच|डूंगर ?राय|भादरिया|तनोट|tanot|आईनाथ|भाखरियो|bhakhriyo|bhakariyo", "आवड़ माता"),
-        (r"हिंगलाज|हिंगळाज|हिंगल|hinglaj", "हिंगलाज माता"), (r"इंद्र|इन्द्र|indra|indar|inder|खुड़द|खुडद|khudad|khurad", "इंद्र बाईसा"),
+DEVI = [(r"करणी(?! ?सिंह)|करनी(?! ?सिंह)|करनल|करणला|करनादे|karni|karani|karnal(?!a|i)|मेहाई|mehai|किनियाणी|किनियाँणी|देशनोक|देशाण|deshnok", "करणी माता"),
+        (r"आवड़|आवड(?!त|ा बाळ|ा बा)|(?<![a-z])aa?wad|(?<![a-z])aa?vad|तेमड़|तेमड|तेम्बड़|temda|डूंगरेच|डूंगर ?राय|भादरिया|तनोट|tanot|आईनाथ|भाखरियो|bhakhriyo|bhakariyo", "आवड़ माता"),
+        (r"हिंगलाज|हिंगळाज|हिंगल|hinglaj", "हिंगलाज माता"), (r"(?<!देवराज )(?:इंद्र|इन्द्र|(?<![a-z])ind(?:ra|ar|er)(?!a?[j-n]))(?! ?(?:सिंह|सिह|कुमार|देव|जाल|जीत|राज|धनुष|[आा]? ?[ढध]ा[वँं]|a? ?dha+[vw]|singh|kumar|dev|khan|raj))|खुड़द|खुडद|khudad|khurad", "इंद्र बाईसा"),
         (r"गीगाई|गीगल|gigai|gigal", "गीगाई माता"), (r"राजल|rajal", "राजल बाईसा"), (r"देवल (माँ|मां|माता|माऊ|मा\b)|आई देवल|dewal (maa|mata)|deval (maa|mata)", "देवल माता"),
-        (r"सोनल|sonal", "सोनल माता"), (r"मोगल|mogal|मोगल", "मोगल माता"), (r"खोडियार|खोड़ियार|खोडल|khodiyar|khodal", "खोडियार माता"),
-        (r"चाळकनेच|चालकनेच|चाळराय|चालराय|चाल राय|chal ?rai|chalak", "चाळकनेची माता"), (r"सायर|sayar", "सायर बाईसा"),
+        (r"(?:सोनल|sonal)(?!बे?न| ?(?:sang|संघ|सं?ग|kanwar|कंवर))", "सोनल माता"), (r"मोगल|mogal|मोगल", "मोगल माता"), (r"खोडियार|खोड़ियार|खोडल|khodiyar|khodal", "खोडियार माता"),
+        (r"चाळकनेच|चालकनेच|चाळराय|चालराय|चाल राय|chal ?rai|chalak", "चाळकनेची माता"), (r"(?:सायर|(?<![a-z])sayar)(?! ?(?:जी )?(?:खा|ख़ा|राम|सिंह|जाट|khan|kha\b|ram|singh))", "सायर बाईसा"),
         (r"सुवा बाई|सुआ|suwa ?bai", "सुवा बाईसा"), (r"चंदू|चंडू|chandu", "चंदू माँ"), (r"शीला|शीलां|सीलां|sheela|sila", "शीलां माता"),
-        (r"सैणल|सैणा|sainal", "सैणल माता"), (r"बिरवड़|बिरवड|birwad", "बिरवड़ी माता"), (r"गोमां|गौमां", "गोमां माता"),
+        (r"सैणल|सैणा|सैणी(?! ?दान)|sainal", "सैणल माता"), (r"बिरवड़|बिरवड|birwad(?!.{0,4} ?(?:fort|killa))", "बिरवड़ी माता"), (r"गोमां|गौमां", "गोमां माता"),
         (r"सांपु|सांपू", "सांपु बाईसा"), (r"जोगमाया", "जोगमाया"), (r"मोहन बाई", "मोहन बाईसा"), (r"लूंग|लुंग|lung maa", "लूंग बाईसा"), (r"सोनबाई|sonbai|સોનબાઈ", "सोनबाई माँ"), (r"रवेची|रावेची|ravechi|રવેચી", "रवेची माँ"), (r"नागबाई|nagbai|નાગબાઈ", "नागबाई माँ"),
         (r"કરણી", "करणी माता"), (r"આવડ", "आवड़ माता"), (r"ખોડિયાર|ખોડલ", "खोडियार माता"), (r"મોગલ", "मोगल माता"), (r"સોનલ", "सोनल माता"), (r"હિંગળાજ", "हिंगलाज माता")]
 STRONG = re.compile("|".join(r for r, _ in DEVI) + r"|चिरजा|चीरजा|चिरंजा|chirja|chirza|chirjha|देवियांण|हरिरस|deviyan|hariras", re.I)
@@ -22,18 +22,19 @@ WEAK = re.compile(r"माताजी|माता जी|mataji|mata ji|मा
 SPEC = re.compile("|".join(r for r, _ in DEVI), re.I)
 OTHER = re.compile(r"शिव|shiv|siv ji|गणेश|ganesh|गणपति|ganpati|गजानंद|गणराज|भैरव|भैरू|भेरू|bhairav|bheru|रामदेव|ramdev|बाबा|baba|हनुमान|hanuman|बालाजी|balaji|श्याम|shyam|कृष्ण|krishn|krishan|कान्हा|मीरा|mira bai|सत्संग|satsang|चेतावनी|chetavani|ग़ज़ल|गज़ल|gazal|ghazal|gajl|कथा|ktha|katha|कॉमेडी|comedy|funny|बन्ना|banna|विवाह|शादी|wedding|travels|safety|tabla|तबला|dance|डांस|जीण|jeen|गंगा|सुदामा|गुरु|guru|सांवरिया|पाबू|तेजाजी|गोगा|देवनारायण|यशोमती|lok ?geet|लोक ?गीत|हरजस|नाथ जी|गुरुदेव|vivah|status|स्टेटस|travels|bus\b|गाँधी|गांधी|प्रताप|jagdish|gosala|गौशाला|gomata|गौमाता|किसान|kisan|desh ?bhakti|देशभक्ति|भोमिया|दादोसा|बंजारा|रु?ू?क्मणी|काली|\\bkali\\b|कालका|kalka|kalika|कालिका|गो ?माता|गौ ?माता|गऊ|ब्रह्मचारिणी|वैष्णो|शेरावाली|दुर्गा|durga|तारा देवी|शीतला|shitala|सरस्वती|लक्ष्मी|गायत्री|संतोषी|पल्लू|सूचना|स्टंट|गाड़ि|परिचय|मंत्र|mantra|गरबा|garba|नवरात्रि गरबा|कावड़|सिकोतर|स्टील|दशा ?मा|dasha|चेहर|chehar|विहत|vihat|बायण|ब्राहणी|ब्रह्माणी|brahmani|जैकल|आमज|मेलडी|meldi|बहुचर|bahuchar|वेराई|verai|गवरी|जलाराम|jalaram|बायोसा|मोमाई|momai|love|bewafa|v/s|मुकाबला|कीर्तन|kirtan|marathi|असेल|birthday|vlog|प्रवचन|varta|वार्ता|film|फिल्म|शटिंग|sad song|लग्नगीत|wedding|dance|डांस|नृत्य", re.I)
 JUNK = re.compile(r"#shorts?\b|#reel|\bshorts?\b|शॉर्ट्स|रील|dj\b|remix|रीमिक्स|status|स्टेटस|stetas|whatsh?app|travels|\bbus\b|volvo", re.I)
-SING = re.compile(r"(?:गायक|गायिका|गायन|स्वर|singer|singar|singr|vocal|voice|by)\s*(?:व रचना|एवं रचना)?\s*[:\-–—_~=.]*\s*([^|/#(\[,।\n:;\-–—]{3,60})", re.I)
+SING = re.compile(r"(?:गायक|गायिका|गायन|स्वर|singer|singar|singr|vocal|voice|\bby)(?![\u093e-\u094d])\s*(?:व रचना|एवं रचना)?\s*[:\-–—_~=.]*\s*([^|/#(\[,।\n:;\-–—]{3,60})", re.I)
 STOPW = re.compile(r"(\b(live|tabla|dholak|dholk|organ|kdcharan|official|channel|chenal|video|bhajan|chirja|new|latest|super ?hit|presents?)\b|सुपरहिट|लाइव|तबला|ढोलक|चिरजा|भजन| ने | से | में | मे |\d).*", re.I)
 AWAJ = re.compile(r"([\u0900-\u097F]+(?: [\u0900-\u097F]+){1,4}?) (?:सा |जी )?की (?:मधुर |सुरीली |शानदार )?आवाज़? ?मे[ं]?")
 CH_DEFAULT = {"singerrajdeepsinghcharan": "राजदीप सिंह चारण जी", "ghanshyamsinghcharan": "घनश्याम सिंह खातोलाई जी",
               "ShreeMandhGopaliUrmilaRatnu": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी"}
-LATIN = [(r"prem ?dan|parem ?dan", "प्रेमदान राणेरी जी"), (r"kailash ?dan", "कैलाश दान चारण जी"), (r"shreni ?dan", "श्रेणी दान देथा जी"),
+LATIN = [(r"mah?av(ee|i)r jajar", "महावीर जाजड़ा जी"), (r"kesh(a)?v depawat", "केशवराज देपावत जी"), (r"suman soni", "सुमन सोनी जी"), (r"priya charan", "प्रिया चारण जी"), (r"nisha bhura", "निशा भूरा जी"), (r"baldev rana", "बलदेव राणा (रासीसर) जी"), (r"tejdan gad", "तेजदान गढ़वी जी"), (r"mekarandan", "मेकरणदान गढ़वी जी"),
+         (r"prem ?dan|parem ?dan", "प्रेमदान राणेरी जी"), (r"kailash ?dan", "कैलाश दान चारण जी"), (r"shreni ?dan", "श्रेणी दान देथा जी"),
          (r"karan ?rahi", "कवि करण राही जी"), (r"rajdeep", "राजदीप सिंह चारण जी"), (r"murli", "मुरली देपावत जी"), (r"ghanshyam", "घनश्याम सिंह खातोलाई जी"),
          (r"urmila", "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी"), (r"himanshi", "हिमांशी चारण (ढाणी चारण, झुंझुनूं) जी"),
-         (r"vishal", "विशाल सिंह कविया जी"), (r"shankar ?dan.*(bithu|bithoo|beethu)", "शंकरदान बिठू (बासनी, जोधपुर) जी"),
+         (r"vishal(?! ?dan)", "विशाल सिंह कविया जी"), (r"shankar ?dan.*(bithu|bithoo|beethu)", "शंकरदान बिठू (बासनी, जोधपुर) जी"),
          (r"shankar ?dan.*sandu", "शंकरदान सांदू (बीकानेर) जी"), (r"kalyan ?singh", "कल्याण सिंह पलावत जी"),
          (r"ratan ?dan.*(barhath|dharvi|karnisar)", "रतनदान बारहठ (धारवी) जी"), (r"narayan ?dan", "नारायणदान रतनू जी"),
-         (r"govind ?dan", "गोविंद दान देपावत जी"), (r"ganpat ?dan", "गणपतदान सांगड़ जी"), (r"shantanu|santanu", "शांतनु सिंह किशनावत (केरिया खुर्द) जी")]
+         (r"govind ?dan", "गोविंद दान देपावत जी"), (r"ganpat ?dan", "गणपतदान सांगड़ जी"), (r"shantanu|santanu", "शांतनु सिंह किशनावत (केरिया खुर्द) जी"), (r"ramavtar", "रामावतार मारवाड़ी जी")]
 HI_FIX = [(r"हिमांशी", "हिमांशी चारण (ढाणी चारण, झुंझुनूं) जी"), (r"कर्ण ?(जी )?राही|करण ?(जी )?राही", "कवि करण राही जी"), (r"श्रै?े?णी ?दान", "श्रेणी दान देथा जी"), (r"कालू दर्जी", "कालू दर्जी जी"), (r"प्रे?म ?दान", "प्रेमदान राणेरी जी"), (r"कैलाश ?दान(?! (रतनू|झी|झा))", "कैलाश दान चारण जी"), (r"श्रेणी ?दान", "श्रेणी दान देथा जी"),
           (r"उर्मिला", "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी"), (r"घनश्याम सिंह (बिठू |बीठू |चारण )?(खातोलाई)?", "घनश्याम सिंह खातोलाई जी")]
 
@@ -53,6 +54,8 @@ def singer(t, desc, ch_link):
             n = STOPW.sub("", m.group(1)).strip(" .-_*~'\"🎤🎵")
             n = re.sub(r"[^\w\s.'\u0900-\u097F]", "", n).replace("_", " ").strip()
             n = re.sub(r"\s+(एण्ड|एंड|and|पार्टी|party|camera|director|dirctor|music|मो|सम्पर्क|like|प्रसारणकर्ता|लेखक|रचयिता|योजक\S*|जागरण|मंदिर|मन्दिर|नवरात्रि|नवा|स्पेशल|पहली|एक बार|भावुक|ऐसे|इस|का|की|के|को|कि|द्वारा|और|व|रिदम|पुरानी|नाचते|प्यारो|man|सुपर|सूपर|at|आरती|ब्रह्मांड|लाईव|लाई|लाइव|जय|भाई शेर|माताजी|करणी|मां|माँ|shree|sona|उतारने|artist|writer|starcast|अपलोड|न्यू|नया|best|माजीसा|बार|हास्य|ओरण|our|श्री|मेरे|रचयीता|रचयिता)\b.*$", "", n, flags=re.I)
+            n = re.sub(r"\s*(रिकॉर्डिंग|सुपरहीट|सुपरहिट|निर्मात|निर्माता|videography|chenal|जरूर|सब्सक्राइब|(?<= )ll? |गाँव हदां|भादरिया माता).*$", "", n, flags=re.I).strip()
+            if re.match(r"[\u0900-\u0903\u093e-\u094d]|भावपूर्ण|है |भँवर$|Pooja Dotasara chen", n): continue
             n = re.sub(r"\s+(स्व|s|M|\.+)$", "", n).strip(" .")
             if re.match(r"(में|मे|कर रहे|लहरियों|भक्तों|नवरात्रि|उनके|करणी माता|तनोट|इंद्र माँ|mehai|karni putra|baloch|कलाकार|कलाकर|स्व$|चित|की |का |भक्त कवि$|अब तो|बहुत|बार |shree ram|आजा|डिंगल कवि$)", n, re.I) or len(n) < 4: continue
             n = re.sub(r"^(डिंगल कवि|उस्ताद|गो भक्त|डॉ\.?)\s+", "", n)
@@ -97,6 +100,7 @@ if __name__ == "__main__":
     GEM.update(json.load(open(gp, encoding="utf-8")) if gp.exists() else {})
     gjp = ROOT / "data/gherav/gujarati-chainal.json"
     GUJ = {l for l, v in (json.load(open(gjp, encoding="utf-8")) if gjp.exists() else {}).items() if v["guj"] >= 0.5}
+    GUJ |= {r["चैनल_लिंक"] for r in R if r["चैनल"].strip() == "SADGURU VIDEO"}
     keep, drop = [], []
     for r in R:
         t = r["वीडियो_शीर्षक"]; v = r["youtube_link"][-11:]
@@ -110,9 +114,10 @@ if __name__ == "__main__":
         spec = SPEC.search(t2)
         if not why and not (strong or weak): why = "माताजी का नहीं"
         # v41.8: पक्का तभी जब माँ का नाम/चिरजा हो और दूसरे देव/गीत का शब्द न हो; बाकी शक वाले Gemini के लिए रुकें
+        if re.search(r"#\S*(comedy|कॉमेडी|news|vlog)", t, re.I): t2 += " comedy"
         chir = re.search(r"चिरजा|चीरजा|चिराज|chirja|chiraj|chirza", t2, re.I)
-        hard = re.search(r"news|न्यूज|vlog|dance|डांस|नृत्य|katha|कथा|प्रवचन|birthday|wedding|लग्न|jokes|comedy|कॉमेडी|v/s|मुकाबला|भागवत|सुंदरकांड|sunderkand|गो ?माता|गौ ?माता|भोमिया|भैरव|भेरू|bheru|bhairav|माजीसा|भटियाणी|रामदेव|बालाजी|हनुमान|सांवरिया|कृष्ण|krishn|गुरु महिमा|चेतावनी|chetawani|kirtan|कीर्तन", t2, re.I)
-        ok = (spec and chir and not hard) or (spec and not other) or (chir and not other)
+        hard = re.search(r"करणी ?सेना|karni ?sena|scorpio|corridor|economy|explained|मत्स्येंद्र|\bfort\b|किल्ला|sanctuary|उद्घाटन|व्याख्यान|dr\.? karni pratap|karni pratap|करणी ?प्रताप|मायरा|comedy|news|न्यूज|vlog|dance|डांस|नृत्य|katha|कथा|प्रवचन|birthday|wedding|लग्न|jokes|comedy|कॉमेडी|v/s|मुकाबला|भागवत|सुंदरकांड|sunderkand|गो ?माता|गौ ?माता|भोमिया|भैरव|भेरू|bheru|bhairav|माजीसा|भटियाणी|रामदेव|बालाजी|हनुमान|सांवरिया|कृष्ण|krishn|गुरु महिमा|चेतावनी|chetawani|kirtan|कीर्तन", t2, re.I)
+        ok = not re.search(r"karni ?pratap|करणी ?प्रताप|करणी ?सेना|karni ?sena|explained|scorpio|comedy", t2, re.I) and ((spec and chir and not hard) or (spec and not other and not hard) or (chir and not other))
         if not why and gm_none(v) and not ok: why = "शक — Gemini जाँच बाकी"
         if not why and not strong and re.search(r"live streaming of|लाइव स्ट्रीम", t, re.I): why = "बिना नाम का लाइव"
         if not why and re.search(r"news|न्यूज़|न्यूज|media", r["चैनल"], re.I) and not re.search(r"चिरजा|chirja|भजन|bhajan|आरती|aarti|छंद|दर्शन|darshan", t, re.I): why = "ख़बर-चैनल (गीत नहीं)"
