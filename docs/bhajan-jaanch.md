@@ -1,19 +1,17 @@
 # जाँच के लिए — 'शायद' मिलान
 
-- चिरजा 5: विशाल सिंह कविया करणी माता चिरजा// थाने विनती करू में बारम बार// — विशाल सिंह कविया जी — https://youtu.be/VjhTerHPSIE
-- चिरजा 24: प्रकाश बाई सा के जन्मोत्सव पर विशाल सिंह कविया की बहुत ही प्यारी चिरजा — विशाल सिंह कविया जी — https://youtu.be/kydw0GpKm7I
-- चिरजा 5: माँ भगवती का भजन// थाने विनती करू में बार बार //सिंगर किशोर मीणा //singar kishor meena — किशोर मीणा जी — https://youtu.be/oF82ElyJFuk
-- चिरजा 64: सगत लक्ष्मी बाईसा जन्मोत्सव 2022 कल्याण सिंह पालावत kalyan singh palawat चवदस की हे रात मया आज थान — कल्याण सिंह पलावत जी — https://youtu.be/3xyLysYfBLo
-- चिरजा 5: सिंगर -नंदु शेखावाटी माँ करणी जी चिरजा थान विनती करू में बार बार जगदम्बा महारी — नंदु शेखावाटी जी — https://youtu.be/6phVNAPfOGs
-- चिरजा 5: गायक़ -विशाल सिंह कविया की सुपरहिट चिरजा बार बार करू विन्ती माँ कठे तो लगायी — विशाल सिंह कविया जी — https://youtu.be/JYHU2qq0zks
-- चिरजा 24: अन्नदाता थारो नगर देशाणो प्यारो लागे l कल्याण सिंह पालावत l Kalyan Singh Palawat l Karni music — कल्याण सिंह पलावत जी — https://youtu.be/1I7T8y0yFAA
-- चिरजा 24: करणी इन्द्र थारो नाम प्यारो लागे ।। शांतनु सिंह किशनावत।। सुन्दर प्रस्तुति@maakarniyuwamandal7131 — शांतनु सिंह किशनावत (केरिया खुर्द) जी — https://youtu.be/zDDUNmcs2wg
-- चिरजा 35: करणी जी मारे आया काज सरे।। भुरू राणा देशनोक ।। द्वारा सुन्दर प्रस्तुति @maakarniyuwamandal7131 — भुरू राणा (देशनोक) जी — https://youtu.be/2Gb45aJ12tQ
-- चिरजा 8: जठे आवड मां रो थान ।। मां करणी युवा मंडल, तिलक नगर, बीकानेर — Maa Karni Yuwa Mandal — https://youtu.be/KCAWAld4Kpg
-- चिरजा 24: करणी मैया थारो धाम प्यारो लागे — tv99rajasthan — https://youtu.be/cYV7AoRIc0U
-- चिरजा 22: हिंगलाज माँ की चिरजा:- म्हारी माँ हिंगलाज , राजा महाराजा तीनों लोक री । केशवराज देपावत देशनोक — केशवराज देपावत जी — https://youtu.be/qylJcKGz_SM
-- चिरजा 35: आवड़ माता की चिरजा - आवड़ मां म्हारे आयो काज सरे 🙏// स्वर- Ganpat dan Sangad — गणपतदान सांगड़ जी — https://youtu.be/KtU4trWxqoI
-- चिरजा 33: चिरजा - नवलाख मिली गिरजा संग में जुड़िये मढ़ रास रचावत है 🙏//स्वर - गणपत दान जी सांगड़ & संदीप जुड़िया — गणपतदान सांगड़ जी — https://youtu.be/A68DXxEqvMI
-- चिरजा 45: राजल बाई सा री चिरजा// राजल धर मृगपति को रूप 🙏🙏 // by- Ganpat Dan ji Sangad #chirja — गणपतदान सांगड़ जी — https://youtu.be/y7BO0t1RYKg
-- चिरजा 16: Mane darshan ri avalu ghanni aave karni // kavi - Ratan Dan kiniya // by- Ganpat Dan ji Sangad — गणपतदान सांगड़ जी — https://youtu.be/ADH25ZISVkI
-- चिरजा 8: भाखरियो मन भावनों जठे आवड़ मां रो थान रे बोहत सुंदर चिरजा गायक विशाल दान जी कविया🙏🙏🙏🚩🚩 — विशाल सिंह कविया जी — https://youtu.be/tmoxrU328jY
+- चिरजा 8: भाखरियो मन भावनो जठे आवड़ माँ रो थान || गायक रत्न दान जी || Live KDCharan || Bhakhriyo || Ratn Dan — रत्न दान जी — https://youtu.be/cb1Vg-XPNZg
+- चिरजा 8: | चिरजा | भाखरियो मन भावणों जठे आवड़ माँ रो थान गायक कैलाश दान बिठु रावनेरी | bhakhriyo man bhavno — कैलाश दान चारण जी — https://youtu.be/Ituj4PtL-sU
+- चिरजा 16: श्रैणीदान सा #दर्शन री ओळु आवे करणी मां#बहुत ही भावपूर्ण चिरजा#karani mata #chiraja 2025# — श्रेणी दान देथा जी — https://youtu.be/E_F5LaxGgwg
+- चिरजा 13: अर्ज सुण आप पधारो आज#चिरजा#सुमन जी देपावत की आवाज मे#vidio#2024# — सुमन देपावत (देशनोक) जी — https://youtu.be/UbqGV_Tv-Ck
+- चिरजा 5: बार-बार करूँ वीनती #चिरजा#शंकर दान सा बीठूऔर रतन दान सा करणीसर की आवाज मे#बहुत ही भावपूर्ण चिरजा# — रतनदान बारहठ (धारवी) जी — https://youtu.be/Rp0VPNk0mzE
+- चिरजा 45: राजल धर मृगपती को रूप#चिरजा#नारायण दान जी की गाई बहुत ही भावपूर्ण चिरजा#2023# — SHREE AWAR KARNI CHIRJA — https://youtu.be/jXCqYoL4-Mc
+- चिरजा 5: बार-बार करू वीनती ।मन्जू देवल की आवाज मे करणी माता चिरजा#2023#चिरजा# — SHREE AWAR KARNI CHIRJA — https://youtu.be/rG1oZ262l58
+- चिरजा 5: बार बार कँरू वीनती ,चिरजा प्रोग्राम बिलेडा़ 27 अक्टुबर 2023 ।आवाज शंकर दान सा बीठु ।#चिरजा# — SHREE AWAR KARNI CHIRJA — https://youtu.be/Wv73hQeft2s
+- चिरजा 64: 🚩श्री करणी मेहर🚩 संदीप सिंह मेवाडा की आवाज में कीर्तन की हे रात करणी आज आप ने आणो हे।🚩🚩🙏🙏 — संदीप सिंह मेवाडा जी — https://youtu.be/jq9KRtvuRZU
+- चिरजा 34: करो मन याद करणी को।। Karo Man Yaad Karni Ko ||CHIRJA|| — Maa Chalrai Mehar — https://youtu.be/l4Za1vJz6bc
+- चिरजा 24: खम्मा खम्मा इंद्र बाई | करणी इंद्र थारो नाम प्यारो लागे | Khamma Khamma Indar Bai | — विशाल सिंह कविया जी — https://youtu.be/1E_Lf2r4RaY
+- चिरजा 15: थाने विनती करूलां बारम्बार|CHIRJA|| Shree Karni Mandir Charan Hostel Jaipur — Maa Chalrai Mehar — https://youtu.be/-GM9h4I7vsc
+- चिरजा 5: बार बार करूं विनती ||CHIRJA|| Shree Karni Mandir Charan Hostel Jaipur — Maa Chalrai Mehar — https://youtu.be/si-ET_BKBcg
+- चिरजा 8: दुनिया सु निरालो देख्यो आवड माँ रो थान singer Ghanshyam singh लेखक घनश्याम सिंह बिठू — घनश्याम सिंह खातोलाई जी — https://youtu.be/Xwb8eGP-loo
+- चिरजा 38: धिन देशाण जंगल धरणी।। Dhin Desan jangul dharani.Chirja (हिमांशी चारण) — हिमांशी चारण (ढाणी चारण, झुंझुनूं) जी — https://youtu.be/hk-HQCunXKY
