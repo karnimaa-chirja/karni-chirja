@@ -388,7 +388,7 @@ function itemOf(b) {
 var rc = b && b.closest && b.closest(".rc");
 if (rc) { var a = rc.querySelector(".rcn"), bt = (document.querySelector(".binfo h2") || {}).textContent || ""; return { u: a.getAttribute("href"), t: a.querySelector("b").textContent + " — " + bt, x: lns(rc, ".ln"), au: !!document.querySelector(".aplay") }; }
 var sh = b && b.closest && b.closest("[data-su]");
-if (sh) { var u = sh.getAttribute("data-su"); return { u: u, t: sh.getAttribute("data-st") || "", x: location.pathname === u ? pageX() : "", au: location.pathname === u && !!document.querySelector(".aplay") }; }
+if (sh) { var u = sh.getAttribute("data-su"); return { u: u, t: sh.getAttribute("data-st") || "", x: sh.getAttribute("data-sx") ? sh.getAttribute("data-sx") : location.pathname === u ? pageX() : "", au: location.pathname === u && !!document.querySelector(".aplay") }; }
 var art = b && b.closest && b.closest("article");
 if (art) return artItem(art);
 return pageItem();
@@ -403,7 +403,7 @@ function pageItem() {
 var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/);
 if (m && D && D[+m[1] - 1]) return chirjaItem(+m[1]);
 var ar = document.querySelector("article .st.mool"); if (ar) return artItem(ar.closest("article"));
-var sh = document.querySelector(".binfo [data-su]"); if (sh) return itemOf(sh);
+var sh = document.querySelector(".binfo [data-su], .mshare[data-su]"); if (sh) return itemOf(sh);
 var h = (document.querySelector(".top h1") || {}).textContent || document.title.split(" | ")[0], sub = (document.querySelector(".top .hsub") || {}).textContent || "";
 if (p === "/") h = "करणी माँ की चिरजाएँ — जागरण में सब साथ गाएँ";
 return { u: p, t: h + (sub ? " — " + sub : ""), x: (document.querySelector('meta[name="description"]') || {}).content || "" };

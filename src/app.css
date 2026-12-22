@@ -1069,3 +1069,12 @@ html.dark .adhome{background:var(--card)}
 /* ===== v43.1: माँ के पेज पर असली फ़ोटो की चलती पट्टी ===== */
 .mshow{border-radius:18px;margin:4px 0 12px;background:#4a1410}
 .mshow .cap{padding:30px 14px 19px}.mshow .cap b{font-size:16px}.mshow .cap small{font-size:12px}
+
+/* ===== v49: माँ का पेज शेयर ===== */
+.mshare{margin:0 0 14px;padding:12px 14px 14px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}
+.mshare p{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.35}
+.mshare div{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.mshare button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:14px;padding:0 8px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.mshare svg{width:21px;height:21px;flex:none}.mshare .msw{background:#12783F;color:#fff}.mshare .msq{background:var(--tek);color:var(--mar)}
+.kst .ka b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media print{.mshare{display:none}}

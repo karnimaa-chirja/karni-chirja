@@ -545,9 +545,13 @@ for (nm, sl), l in MATA.items():
             '<a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>📜 देवियांण</b><small>महात्मा ईसरदास जी</small></a>'
             + (f'<a class="dcard" href="/chirja/?d={nm}#kdevi"><b>📚 और रचनाएँ</b><small>{MDN(nm)} — गीत, छंद, लेख</small></a><a class="dcard" href="/kosh/maa/"><b>📚 ज्ञान-कोश</b><small>कवियों की स्तुतियाँ</small></a><a class="dcard" href="/chirja/"><b>🪔 सभी {len(D)} चिरजाएँ</b><small>नंबर से खोलें</small></a>' if nm in TAGSET else '<a class="dcard" href="/kosh/"><b>📚 ज्ञान-कोश</b><small>कवि, ग्रंथ, गीत, छंद</small></a>') + '</div>')
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
+    # v49: इसी माँ का पेज श्रद्धालुओं को भेजना
+    _sx = f"जय {MDN(nm)}! 🙏 इस पेज पर {MDN(nm)} " + (f"की {gin(len(path_))} पाठ सहित, और " if path_ else "के ") + f"{len(l)} वीडियो एक जगह हैं। सुनिए, साथ गाइए और माँ के भक्तों तक पहुँचाइए।"
+    msh_ = (f'<section class="mshare" data-su="/mata/{sl}/" data-st="{MDN(nm)} — चिरजाएँ व स्तुतियाँ" data-sx="{e(_sx)}"><p>{MDN(nm)} का यह पेज भक्तों को भेजिए</p>'
+            f'<div><button class="msw" type="button" data-sh="wa">{ui.ic("wa")}<span>WhatsApp पर भेजें</span></button><button class="msq" type="button" data-sh="sheet">{ui.ic("share")}<span>QR व लिंक</span></button></div></section>')
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{msh_}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -805,14 +809,14 @@ def _ogbg(stem):
     im = Image.new("RGB", (OGW, OGH), "#5b1512"); u = img(stem)
     if u:
         h_ = Image.open(OUT / u.lstrip("/")).convert("RGB"); k_ = max(OGW * .62 / h_.width, OGH / h_.height); h_ = h_.resize((int(h_.width * k_) + 1, int(h_.height * k_) + 1))
-        bx = Image.new("RGB", (OGW, OGH), "#5b1512"); bx.paste(h_, (OGW - h_.width if h_.width < OGW else (OGW - h_.width) // 2, (OGH - h_.height) // 2))
+        bx = Image.new("RGB", (OGW, OGH), "#5b1512"); bx.paste(h_, ((OGW - h_.width if h_.width < OGW else (OGW - h_.width) // 2) + (135 if stem.startswith("asli/") else 0), (OGH - h_.height) // 2))
         mk = Image.new("L", (OGW, OGH)); m_ = ImageDraw.Draw(mk)
         for x in range(OGW): m_.line([(x, 0), (x, OGH)], fill=int(255 * min(1, max(0, 1.28 - x / (OGW * .74)))))
         im = Image.composite(im, bx, mk)
     ImageDraw.Draw(im).rectangle([0, 0, OGW - 1, OGH - 1], outline="#C99A2E", width=6)
     _OB[stem] = im
     return im.copy()
-def _ogcard(out, stem, small, big, line):
+def _ogcard(out, stem, small, big, line, shrey=""):
     im = _ogbg(stem); d = ImageDraw.Draw(im)
     d.text((44, 34), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(19, False), fill="#F6CE78")
     d.text((44, 74), small, font=_ft(34), fill="#FFD27A")
@@ -827,12 +831,14 @@ def _ogcard(out, stem, small, big, line):
     for i_, t in enumerate(L[:4]): d.text((44, 124 + i_ * int(z * 1.38)), t, font=f, fill="#FFF8E7")
     d.text((44, OGH - 92), line, font=_ft(23, False), fill="#FFE2B8")
     d.text((44, OGH - 56), SITE.replace("https://", ""), font=_ft(22), fill="#F6CE78")
+    if shrey: _w = d.textlength(shrey, font=_ft(15, False)); d.rectangle([OGW - _w - 30, OGH - 36, OGW - 6, OGH - 6], fill="#3a0f0c"); d.text((OGW - _w - 18, OGH - 32), shrey, font=_ft(15, False), fill="#FFE2B8")
     im.save(OUT / "og" / out, quality=74, optimize=False)
 for c in D:
     _sl0 = SLUG.get(c["tags"][0], "mataji")
     _ogcard(f"c-{c['n']}.jpg", "devi/" + _sl0 if img("devi/" + _sl0) else "hero", f"चिरजा {c['n']}", c["t"], "पढ़ें · सुनें · सब साथ गाएँ")
 for nm, sl in MORDER:
-    _ogcard(f"m-{sl}.jpg", "devi/" + sl if img("devi/" + sl) else "hero", "माँ का गुणगान", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो")
+    _as = not img("devi/" + sl) and img("asli/" + sl) and sl != "mataji"  # AI चित्र न हो तो असली फ़ोटो, श्रेय सहित
+    _ogcard(f"m-{sl}.jpg", "devi/" + sl if img("devi/" + sl) else "asli/" + sl if _as else "hero", "माँ का गुणगान", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो", "फ़ोटो: " + _by(ASLI[sl][0]["src"][0]) + " · " + ASLI[sl][0]["src"][0]["lic"] if _as else "")
 for b_ in _books:
     _ogcard(f"g-{b_.id}.jpg", "seg-sahitya", b_.sant.name, b_.d["शीर्षक"], "मूल पाठ · अर्थ · निःशुल्क")
 
