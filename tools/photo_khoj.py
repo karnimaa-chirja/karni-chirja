@@ -4,20 +4,16 @@ import json, re, time, urllib.parse, urllib.request
 from pathlib import Path
 UA = {"User-Agent": "karni-chirja-photo-khoj/1.0 (https://karni-chirja.web.app)"}
 Q = {
- "karni": ["Karni Mata Temple Deshnok", "Karni Mata idol", "Karni Mata", "करणी माता"],
- "aavad": ["Tanot Mata temple", "Temde Rai temple Jaisalmer", "Bhadariya Rai temple", "Awad Mata", "Tanot Mata"],
- "hinglaj": ["Hinglaj Mata temple", "Hinglaj Mata", "Hinglaj cave temple Balochistan"],
- "bayan": ["Baan Mata Chittorgarh", "Ban Mata temple Chittorgarh", "Bayan Mata"],
- "khodiyar": ["Khodiyar temple", "Khodiyar Mataji temple Bhavnagar", "Khodiyar Mata"],
- "mogal": ["Mogal Dham", "Mogal Maa temple", "Mogal Mata"],
- "sonal": ["Sonal Dham Madhada temple", "Sonal Mata temple"],
- "indra-baisa": ["Khurad temple Nagaur", "Indra Baisa temple Khurad"],
- "rajal": ["Rajal Mata temple", "Rajal Baisa temple"],
- "deval": ["Deval Mata temple", "Deval Mata Charan"],
- "chalkanechi": ["Chalaknechi Mata temple", "Chalkana Barmer temple"],
- "chandu": ["Chandu Mata temple Dasori"], "saini": ["Sainal Mata temple", "Junagadh Sainal Mata"],
- "ghanti": ["temple bells India", "brass temple bell India"], "diya": ["diya oil lamp aarti", "akhand jyoti lamp temple"],
+ "karni": ["Karni Mata", "Karni Mata temple", "Deshnok", "Deshnoke", "rat temple Bikaner", "करणी माता", "देशनोक"],
+ "aavad": ["Tanot", "Tanot Mata", "Bhadariya", "Tanot Rai", "तनोट"],
+ "hinglaj": ["Hinglaj Mata temple", "Hinglaj Mata", "Hinglaj"],
+ "bayan": ["Chittorgarh fort temple", "Kalika Mata temple Chittorgarh"],
+ "khodiyar": ["Khodiyar temple", "Khodiyar", "Khodaldham"],
+ "sonal": ["Sonal Mata", "Sonal Dham"], "mogal": ["Mogal Mata", "Mogal Dham Kabrau"],
+ "indra-baisa": ["Khurad Nagaur"], "rajal": ["Rajal Mata"],
+ "ghanti": ["temple bells India"], "diya": ["diya lamp", "aarti lamp", "Diwali diya", "oil lamp temple India"],
 }
+BAD = re.compile(r"women|football|basketball|olympic|cooch|dighi|softball|handball|\bmap\b|station|train|railway", re.I)
 def get(u):
     for t in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
@@ -27,16 +23,17 @@ out = Path("photo-khoj"); L = {}
 for sl, qs in Q.items():
     seen, rows = set(), []
     for q in qs:
-        b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=30, gsrsearch=q, prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1600)))
+        b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=50, gsrsearch=q, prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1600)))
         if not b: continue
         for p in sorted((json.loads(b).get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
             i = (p.get("imageinfo") or [{}])[0]; m = i.get("extmetadata", {})
             if p["title"] in seen or i.get("mime") not in ("image/jpeg", "image/png") or min(i.get("width", 0), i.get("height", 0)) < 700: continue
+            if BAD.search(p["title"]): continue
             seen.add(p["title"])
             rows.append(dict(title=p["title"], w=i["width"], h=i["height"], url=i.get("thumburl") or i["url"], page=i["descriptionurl"], q=q,
                              by=strip(m.get("Artist", {}).get("value")), lic=strip(m.get("LicenseShortName", {}).get("value")), desc=strip(m.get("ImageDescription", {}).get("value"))[:300]))
         time.sleep(1)
-    print(sl, "मिले", len(rows)); keep = rows[:16]
+    print(sl, "मिले", len(rows)); keep = rows[:30]
     (out / sl).mkdir(parents=True, exist_ok=True)
     for n, r in enumerate(keep, 1):
         d = get(r["url"]); time.sleep(1)
