@@ -1318,5 +1318,89 @@
 "devi": "",
 "granth": "",
 "prakar": ""
+},
+"m76uXt69fwM": {
+"id": "m76uXt69fwM",
+"rakho": true,
+"karan": "हिंगलाज/आवड़/करणी माता स्तुति",
+"kalakar": "अमृत राजस्थानी जी",
+"artist_english": "Amrit Rajsthani",
+"tek": "माँ थारी औरण वाली परिक्रमा",
+"devi": "हिंगलाज माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"yP9xFkOjOFo": {
+"id": "yP9xFkOjOFo",
+"rakho": true,
+"karan": "जीण माताजी का भजन",
+"kalakar": "अमृत राजस्थानी जी",
+"artist_english": "Amrit Rajsthani",
+"tek": "जीणे रो गेलो बतादे मावड़ी",
+"devi": "जीण माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"mHVfcooLWcY": {
+"id": "mHVfcooLWcY",
+"rakho": true,
+"karan": "नागणेच्या माता भजन",
+"kalakar": "अमृत राजस्थानी जी",
+"artist_english": "Amrit Rajasthani Ji",
+"tek": "जद जद भीड़ पड़े भक्ता में",
+"devi": "नागणेच्या माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"LGhX0yliL8w": {
+"id": "LGhX0yliL8w",
+"rakho": true,
+"karan": "करणी माता गरबा",
+"kalakar": "अमृत राजस्थानी जी",
+"artist_english": "Amrit Rajasthani Ji",
+"tek": "बुलाल्यो देशाणे दरबार",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"qZIUg5FFM0o": {
+"id": "qZIUg5FFM0o",
+"rakho": true,
+"karan": "सच्चियाय माता भजन",
+"kalakar": "अमृत राजस्थानी जी",
+"artist_english": "Amrit Rajasthani Ji",
+"tek": "म्हारी अर्जी सुणज्यो मावड़ी",
+"devi": "सच्चियाय माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"6BXToda3cwM": {
+"id": "6BXToda3cwM",
+"rakho": true,
+"karan": "करणी माता भजन",
+"kalakar": "Amrit Rajsthani जी",
+"artist_english": "Amrit Rajsthani",
+"tek": "आगे करणी अम्बा सागे दुर्गा दाता",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"VvJR1BNfJ1c": {
+"id": "VvJR1BNfJ1c",
+"rakho": true,
+"karan": "करणी माता मंत्र",
+"kalakar": "",
+"artist_english": "",
+"tek": "ॐ करणी नमः",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
 }
 }

@@ -1,0 +1,110 @@
+{
+"fL_jjzzsRAw": {
+"id": "fL_jjzzsRAw",
+"rakho": false,
+"karan": "संगीत/बंदिश",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"DxksnUtK1FM": {
+"id": "DxksnUtK1FM",
+"rakho": true,
+"karan": "छंद",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"3cT2o7xiHyU": {
+"id": "3cT2o7xiHyU",
+"rakho": false,
+"karan": "कॉमेडी/व्लॉग",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"tWZ_e_HXG9E": {
+"id": "tWZ_e_HXG9E",
+"rakho": false,
+"karan": "संगीत जुगलबंदी",
+"kalakar": "सुरेश हसोर जी व इलीयाश जी",
+"artist_english": "Suresh Hasor, Iliyash",
+"tek": "",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"Eaxk9mwRIY8": {
+"id": "Eaxk9mwRIY8",
+"rakho": true,
+"karan": "जगदम्बा होली गीत",
+"kalakar": "कल्याण सिंह पलावत जी",
+"artist_english": "Kalyan Singh Palawat",
+"tek": "Melo Bhariyo Ye Jagdamba",
+"devi": "जगदम्बा",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"iJf5SjeFibc": {
+"id": "iJf5SjeFibc",
+"rakho": false,
+"karan": "गो माता भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "गो माता पे संकट भारी",
+"devi": "गो माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"ylG94moAv7A": {
+"id": "ylG94moAv7A",
+"rakho": false,
+"karan": "गणेश वंदना",
+"kalakar": "कालूराम बिखरनिया जी",
+"artist_english": "Kaluram Bikarniya",
+"tek": "सुपरहिट गणेश वंदना",
+"devi": "",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+},
+"qKohsOjiOgk": {
+"id": "qKohsOjiOgk",
+"rakho": false,
+"karan": "प्रवचन/ममता गीत",
+"kalakar": "ओमजी मुंडेल जी",
+"artist_english": "Omji Mundel",
+"tek": "माँ की ममता क्या होती हे",
+"devi": "",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+},
+"fvPII0XsOhI": {
+"id": "fvPII0XsOhI",
+"rakho": false,
+"karan": "जीण माता",
+"kalakar": "रमा कुमारी जी",
+"artist_english": "Rama Kumari",
+"tek": "लाडकरी लाडेसर म्हारी जीण बाईसा",
+"devi": "जीण माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+}
+}

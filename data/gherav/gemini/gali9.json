@@ -1,0 +1,98 @@
+{
+"e3pw_yKHID8": {
+"id": "e3pw_yKHID8",
+"rakho": true,
+"karan": "खिमज माता",
+"kalakar": "Chotu Singh Rawna जी",
+"artist_english": "Chotu Singh Rawna",
+"tek": "ऊंचा डूंगर थारो बेसनो मारी खिमज मोटी मां",
+"devi": "खिमज माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"mjVKJ313ros": {
+"id": "mjVKJ313ros",
+"rakho": true,
+"karan": "देवियांण पाठ",
+"kalakar": "मलेश दान जी",
+"artist_english": "Malesh Dan",
+"tek": "देवियांण",
+"devi": "करणी माता",
+"granth": "देवियांण",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"v2lremYQ3s4": {
+"id": "v2lremYQ3s4",
+"rakho": true,
+"karan": "कुलदेवी माताजी का भजन",
+"kalakar": "छोटू सिंह रावणा जी",
+"artist_english": "Chotu Singh Ravna",
+"tek": "थाने तो मनावा मारी कुलदेवी मां",
+"devi": "कुलदेवी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"fU5fB8wgv7s": {
+"id": "fU5fB8wgv7s",
+"rakho": false,
+"karan": "सिंधी गीत",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"xPyDYwm7HU4": {
+"id": "xPyDYwm7HU4",
+"rakho": false,
+"karan": "सामान्य भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"M3NS6NJb8xw": {
+"id": "M3NS6NJb8xw",
+"rakho": false,
+"karan": "सामान्य भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"BD_DOgpIe8s": {
+"id": "BD_DOgpIe8s",
+"rakho": true,
+"karan": "आयल माँ (चारण-शक्ति)",
+"kalakar": "मदन राणा जी",
+"artist_english": "Madan Rana",
+"tek": "आयल माँ की छावली",
+"devi": "आयल माँ",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+},
+"SEPQZxhRbfI": {
+"id": "SEPQZxhRbfI",
+"rakho": false,
+"karan": "सुंधा माता",
+"kalakar": "रामेश्वर माली जी",
+"artist_english": "Rameshwar Mali",
+"tek": "सुता हो तो जागो",
+"devi": "सुंधा माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+}
+}

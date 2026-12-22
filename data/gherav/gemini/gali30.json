@@ -1,0 +1,50 @@
+{
+"rc64IL1PyNI": {
+"id": "rc64IL1PyNI",
+"rakho": false,
+"karan": "सामान्य देवी गीत",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "मेलडी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"Wh5828w7ffM": {
+"id": "Wh5828w7ffM",
+"rakho": true,
+"karan": "रवेची माता",
+"kalakar": "Rajbha Gadhvi जी",
+"artist_english": "Rajbha Gadhvi",
+"tek": "",
+"devi": "रवेची माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"u59RtJMBwoE": {
+"id": "u59RtJMBwoE",
+"rakho": true,
+"karan": "सती माताजी की कथा",
+"kalakar": "राजदीप सिंह चारण जी",
+"artist_english": "Rajdeep Singh Charan",
+"tek": "",
+"devi": "सती माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"4BuDRKu6N6Q": {
+"id": "4BuDRKu6N6Q",
+"rakho": true,
+"karan": "देवियांण",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "माताजी",
+"granth": "देवियांण",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+}
+}

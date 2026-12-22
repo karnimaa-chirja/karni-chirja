@@ -1,0 +1,50 @@
+{
+"e9SnIJWCCvs": {
+"id": "e9SnIJWCCvs",
+"rakho": true,
+"karan": "मोगल माताजी गरबा",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "मोगल माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"iQ5UL_Rl8tI": {
+"id": "iQ5UL_Rl8tI",
+"rakho": true,
+"karan": "चामुंडा माता",
+"kalakar": "",
+"artist_english": "",
+"tek": "Chamund Maa Dayadu",
+"devi": "चामुंडा माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"7ZAdV8eh3eg": {
+"id": "7ZAdV8eh3eg",
+"rakho": false,
+"karan": "अम्बे माता आरती",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "अम्बे माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+},
+"_u8vAF4qh44": {
+"id": "_u8vAF4qh44",
+"rakho": false,
+"karan": "मेलडी माता व्रत कथा",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "मेलडी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3-flash-preview"
+}
+}
