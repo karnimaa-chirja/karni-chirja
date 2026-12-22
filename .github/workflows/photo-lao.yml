@@ -1,0 +1,21 @@
+name: चुनी फ़ोटो लाओ (Wikimedia, खुला लाइसेंस)
+on:
+  workflow_dispatch:
+    inputs:
+      csv: {description: "CSV", default: "data/photo/pplx-photo-1.csv"}
+permissions:
+  contents: write
+jobs:
+  lao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: {F: "${{ inputs.csv }}"}
+        run: python3 -u tools/photo_lao.py "$F"
+      - run: |
+          git config user.name "फ़ोटो बॉट"
+          git config user.email "noreply@github.com"
+          mv photo-lao /tmp/pl
+          git checkout --orphan photo-lao && git rm -rfq . && mv /tmp/pl photo-lao
+          git add -f photo-lao && git commit -qm "चुनी फ़ोटो" && git push -f origin photo-lao
