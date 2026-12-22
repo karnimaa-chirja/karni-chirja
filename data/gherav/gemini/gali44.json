@@ -1,0 +1,68 @@
+{
+"MQQWCHrpzrQ": {
+"id": "MQQWCHrpzrQ",
+"rakho": false,
+"karan": "कुबेर स्तुति",
+"m": "gemini-3.5-flash"
+},
+"9T7SvEJnwOI": {
+"id": "9T7SvEJnwOI",
+"rakho": false,
+"karan": "मंत्र",
+"m": "gemini-3.1-flash-lite"
+},
+"OoNftUc4dmo": {
+"id": "OoNftUc4dmo",
+"rakho": false,
+"karan": "अन्य देवी",
+"m": "gemini-3.1-flash-lite"
+},
+"ryzAwUGRVYc": {
+"id": "ryzAwUGRVYc",
+"rakho": false,
+"karan": "आम अंबा आरती",
+"m": "gemini-3.1-flash-lite"
+},
+"tXoz-_7Sm9k": {
+"id": "tXoz-_7Sm9k",
+"rakho": false,
+"karan": "सामान्य स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"k_eeXNjm3fc": {
+"id": "k_eeXNjm3fc",
+"rakho": false,
+"karan": "अंबे आरती",
+"m": "gemini-3.1-flash-lite"
+},
+"dGs8tNRnwIE": {
+"id": "dGs8tNRnwIE",
+"rakho": false,
+"karan": "अम्बे माँ",
+"m": "gemini-3.1-flash-lite"
+},
+"hR8dURCTPAY": {
+"id": "hR8dURCTPAY",
+"rakho": false,
+"karan": "शिव स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"z89V0gbb-ic": {
+"id": "z89V0gbb-ic",
+"rakho": false,
+"karan": "वंदे मातरम",
+"m": "gemini-3.1-flash-lite"
+},
+"xRkw7hLu_Bw": {
+"id": "xRkw7hLu_Bw",
+"rakho": true,
+"karan": "खोडल माताजी का गीत",
+"kalakar": "",
+"artist_english": "",
+"tek": "Khodiyar Ramava aave",
+"devi": "खोडल माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite-preview"
+}
+}

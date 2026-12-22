@@ -1,0 +1,588 @@
+{
+"dn7AjKwDc4o": {
+"id": "dn7AjKwDc4o",
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.7-flash"
+},
+"PD8vjvMd4no": {
+"id": "PD8vjvMd4no",
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.6-flash"
+},
+"sfpelx71hAU": {
+"id": "sfpelx71hAU",
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.6-flash"
+},
+"HNLcU_yP71Q": {
+"id": "HNLcU_yP71Q",
+"rakho": false,
+"karan": "आशापुरा माता",
+"m": "gemini-3.6-flash"
+},
+"8nBMwdA-5wQ": {
+"id": "8nBMwdA-5wQ",
+"rakho": false,
+"karan": "बगलामुखी स्तुति",
+"m": "gemini-3.6-flash"
+},
+"vjFFdqx9tsU": {
+"id": "vjFFdqx9tsU",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी स्तुति",
+"m": "gemini-3.6-flash"
+},
+"bNSLtyYXQOQ": {
+"id": "bNSLtyYXQOQ",
+"rakho": false,
+"karan": "पार्वती स्तुति",
+"m": "gemini-3.6-flash"
+},
+"5YvdBdgvM1Q": {
+"id": "5YvdBdgvM1Q",
+"rakho": false,
+"karan": "त्रिपुरसुंदरी (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
+},
+"hhZGoZ4KMh0": {
+"id": "hhZGoZ4KMh0",
+"rakho": false,
+"karan": "अपराजिता रक्षा स्तोत्र",
+"m": "gemini-flash-latest"
+},
+"3ydWBj72nCc": {
+"id": "3ydWBj72nCc",
+"rakho": false,
+"karan": "विंध्यवासिनी स्तुति",
+"m": "gemini-3.5-flash"
+},
+"QS4bGFTWPJ0": {
+"id": "QS4bGFTWPJ0",
+"rakho": false,
+"karan": "माँ मातंगी वंदना",
+"m": "gemini-3.5-flash"
+},
+"17LO-x0Fa7I": {
+"id": "17LO-x0Fa7I",
+"rakho": false,
+"karan": "बगलामुखी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"bmgDMjgxyhM": {
+"id": "bmgDMjgxyhM",
+"rakho": false,
+"karan": "त्रिपुरसुंदरी स्तोत्र",
+"m": "gemini-3.1-flash-lite"
+},
+"RRuzTJXi_W0": {
+"id": "RRuzTJXi_W0",
+"rakho": false,
+"karan": "शक्ति पीठ स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"S1NbFrBt3SE": {
+"id": "S1NbFrBt3SE",
+"rakho": false,
+"karan": "दुर्गा स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"y-dh50APdaA": {
+"id": "y-dh50APdaA",
+"rakho": false,
+"karan": "लोक गीत",
+"m": "gemini-3.1-flash-lite"
+},
+"o_m1APn1ki0": {
+"id": "o_m1APn1ki0",
+"rakho": false,
+"karan": "चंद्रघंटा स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"8hF0xSF7rAo": {
+"id": "8hF0xSF7rAo",
+"rakho": false,
+"karan": "कूष्माण्डा माता",
+"m": "gemini-3.1-flash-lite"
+},
+"PYOKS4GqDAA": {
+"id": "PYOKS4GqDAA",
+"rakho": false,
+"karan": "आशापुरा चालीसा",
+"m": "gemini-3.1-flash-lite"
+},
+"pp5SzWnyNls": {
+"id": "pp5SzWnyNls",
+"rakho": false,
+"karan": "महागौरी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"URlrcuBzBSk": {
+"id": "URlrcuBzBSk",
+"rakho": false,
+"karan": "विंध्यवासिनी वंदना",
+"m": "gemini-3.1-flash-lite"
+},
+"1g9hgMUjHwE": {
+"id": "1g9hgMUjHwE",
+"rakho": false,
+"karan": "महागौरी",
+"m": "gemini-3.1-flash-lite"
+},
+"Akmy-pKMn7s": {
+"id": "Akmy-pKMn7s",
+"rakho": false,
+"karan": "पार्वती चालीसा",
+"m": "gemini-3.1-flash-lite"
+},
+"nu4e-SidCRs": {
+"id": "nu4e-SidCRs",
+"rakho": false,
+"karan": "सिद्धिदात्री (सामान्य)",
+"m": "gemini-3.1-flash-lite"
+},
+"_oxeqYf3gtk": {
+"id": "_oxeqYf3gtk",
+"rakho": false,
+"karan": "स्कन्दमाता स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"GvCC2ecFF3s": {
+"id": "GvCC2ecFF3s",
+"rakho": false,
+"karan": "कात्यायनी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"_kKiMQmYWOs": {
+"id": "_kKiMQmYWOs",
+"rakho": false,
+"karan": "कालरात्रि स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"iBQP7nxE_3g": {
+"id": "iBQP7nxE_3g",
+"rakho": false,
+"karan": "स्तोत्रम",
+"m": "gemini-3.1-flash-lite"
+},
+"0fF_oKbUqLc": {
+"id": "0fF_oKbUqLc",
+"rakho": false,
+"karan": "गीत",
+"m": "gemini-3.1-flash-lite"
+},
+"e107vbgUoRI": {
+"id": "e107vbgUoRI",
+"rakho": false,
+"karan": "स्तोत्रम",
+"m": "gemini-3.1-flash-lite"
+},
+"-FI-cq9S8s0": {
+"id": "-FI-cq9S8s0",
+"rakho": false,
+"karan": "भेंट",
+"m": "gemini-3.1-flash-lite"
+},
+"SAIlk2t-V0E": {
+"id": "SAIlk2t-V0E",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"fMvWB756KY8": {
+"id": "fMvWB756KY8",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी प्रार्थना",
+"m": "gemini-3.1-flash-lite"
+},
+"fO96UqG11z4": {
+"id": "fO96UqG11z4",
+"rakho": false,
+"karan": "बगलामुखी",
+"m": "gemini-3.1-flash-lite"
+},
+"i8S4fORWGSM": {
+"id": "i8S4fORWGSM",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी",
+"m": "gemini-3.1-flash-lite"
+},
+"NXq3V3t5ZyU": {
+"id": "NXq3V3t5ZyU",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी",
+"m": "gemini-3.1-flash-lite"
+},
+"gDb65VzghDE": {
+"id": "gDb65VzghDE",
+"rakho": false,
+"karan": "मंत्र/कवच",
+"m": "gemini-3.1-flash-lite"
+},
+"znlRQEYUq4U": {
+"id": "znlRQEYUq4U",
+"rakho": false,
+"karan": "अंबा माता",
+"m": "gemini-3.1-flash-lite"
+},
+"wL1T-olftKk": {
+"id": "wL1T-olftKk",
+"rakho": false,
+"karan": "चंडिका स्तोत्र",
+"m": "gemini-3.1-flash-lite"
+},
+"cLMMoHdBFEM": {
+"id": "cLMMoHdBFEM",
+"rakho": true,
+"karan": "लक्ष्मी बाईसा चिरजा",
+"kalakar": "मोनिका लखावत जी",
+"artist_english": "Monika Lakhawat",
+"tek": "लक्ष्मीबाईसा चिरजा",
+"devi": "लक्ष्मी बाईसा",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"nkDx5eQVf0Y": {
+"id": "nkDx5eQVf0Y",
+"rakho": false,
+"karan": "कामाख्या माता",
+"m": "gemini-3.1-flash-lite"
+},
+"11NYN3Zozkc": {
+"id": "11NYN3Zozkc",
+"rakho": false,
+"karan": "कामाख्या माता",
+"m": "gemini-3.1-flash-lite"
+},
+"t8-5NnWx8T8": {
+"id": "t8-5NnWx8T8",
+"rakho": true,
+"karan": "करणी माता चिरजा",
+"kalakar": "",
+"artist_english": "",
+"tek": "मन मत डरपे लख रोज",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"3nwJORU5bKo": {
+"id": "3nwJORU5bKo",
+"rakho": false,
+"karan": "कालरात्रि स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"CucSsRAFC8A": {
+"id": "CucSsRAFC8A",
+"rakho": false,
+"karan": "सामान्य देवी प्रार्थना",
+"m": "gemini-3.1-flash-lite"
+},
+"Z6Vi6Z_rVTc": {
+"id": "Z6Vi6Z_rVTc",
+"rakho": false,
+"karan": "सामान्य शक्तिपीठ स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"-QJaI1z_kI8": {
+"id": "-QJaI1z_kI8",
+"rakho": false,
+"karan": "विंध्यवासिनी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"x46x6n5oY5U": {
+"id": "x46x6n5oY5U",
+"rakho": false,
+"karan": "त्रिपुरसुंदरी (सामान्य भेंट)",
+"m": "gemini-3.1-flash-lite"
+},
+"bEzDC3IheJM": {
+"id": "bEzDC3IheJM",
+"rakho": false,
+"karan": "तारा माँ (सामान्य वंदना)",
+"m": "gemini-3.1-flash-lite"
+},
+"hN2ccfA8Bz0": {
+"id": "hN2ccfA8Bz0",
+"rakho": false,
+"karan": "सामान्य भजन",
+"m": "gemini-3.1-flash-lite"
+},
+"NbASz2PlBxM": {
+"id": "NbASz2PlBxM",
+"rakho": false,
+"karan": "आदि शक्ति",
+"m": "gemini-3.1-flash-lite"
+},
+"oLIY2ugArHk": {
+"id": "oLIY2ugArHk",
+"rakho": false,
+"karan": "त्रिपुर सुंदरी",
+"m": "gemini-3.1-flash-lite"
+},
+"xgqs0jaL2AI": {
+"id": "xgqs0jaL2AI",
+"rakho": false,
+"karan": "स्तोत्रम्",
+"m": "gemini-3.1-flash-lite"
+},
+"xOzCuWpCMJ4": {
+"id": "xOzCuWpCMJ4",
+"rakho": false,
+"karan": "धूमावती स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"K803O8thRMk": {
+"id": "K803O8thRMk",
+"rakho": false,
+"karan": "चंद्रघंटा",
+"m": "gemini-3.1-flash-lite"
+},
+"jbaedihsEm0": {
+"id": "jbaedihsEm0",
+"rakho": false,
+"karan": "सामान्य स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"Wzf_gZeJBzI": {
+"id": "Wzf_gZeJBzI",
+"rakho": true,
+"karan": "तनोटराय आवड़ माँ",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "आवड़ माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"oMo5L2K-Cu0": {
+"id": "oMo5L2K-Cu0",
+"rakho": false,
+"karan": "आदिशक्ति स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"xacr0Fb-5z8": {
+"id": "xacr0Fb-5z8",
+"rakho": false,
+"karan": "सामान्य आरती",
+"m": "gemini-3.1-flash-lite"
+},
+"IBzdDaEmJQc": {
+"id": "IBzdDaEmJQc",
+"rakho": false,
+"karan": "सामान्य शक्ति भजन",
+"m": "gemini-3.1-flash-lite"
+},
+"VQnH5yAW6ZM": {
+"id": "VQnH5yAW6ZM",
+"rakho": false,
+"karan": "स्तोत्र",
+"m": "gemini-3.1-flash-lite"
+},
+"iVBeKulXPJw": {
+"id": "iVBeKulXPJw",
+"rakho": false,
+"karan": "सामान्य भजन",
+"m": "gemini-3.1-flash-lite"
+},
+"bTQfo1dUKaI": {
+"id": "bTQfo1dUKaI",
+"rakho": false,
+"karan": "पार्वती स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"y7G9ICqWd_c": {
+"id": "y7G9ICqWd_c",
+"rakho": false,
+"karan": "स्कंदमाता",
+"m": "gemini-3.1-flash-lite"
+},
+"3CBWQIJWfJ8": {
+"id": "3CBWQIJWfJ8",
+"rakho": false,
+"karan": "भवानी अष्टकम्",
+"m": "gemini-3.1-flash-lite"
+},
+"J6vIY77eMrY": {
+"id": "J6vIY77eMrY",
+"rakho": false,
+"karan": "सिद्धिदात्री स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"zkFR5JdrGZ8": {
+"id": "zkFR5JdrGZ8",
+"rakho": false,
+"karan": "स्तोत्रम्",
+"m": "gemini-3.1-flash-lite"
+},
+"zeYDjKg94hU": {
+"id": "zeYDjKg94hU",
+"rakho": false,
+"karan": "बगलामुखी स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"dy20ddW_aE4": {
+"id": "dy20ddW_aE4",
+"rakho": false,
+"karan": "कूष्मांडा स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"HpuxOfAMers": {
+"id": "HpuxOfAMers",
+"rakho": true,
+"karan": "माताजी भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "सबका नसीबा बुनती है माँ",
+"devi": "माताजी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"vDVe29HpAlk": {
+"id": "vDVe29HpAlk",
+"rakho": false,
+"karan": "बहुचर माता",
+"m": "gemini-3.1-flash-lite"
+},
+"8laneF2HV4Q": {
+"id": "8laneF2HV4Q",
+"rakho": true,
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "रवेची माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"B60zDZzynBc": {
+"id": "B60zDZzynBc",
+"rakho": false,
+"karan": "आशापुरा माता",
+"m": "gemini-3.1-flash-lite"
+},
+"1Dbpfe25dQw": {
+"id": "1Dbpfe25dQw",
+"rakho": false,
+"karan": "अंबे माता",
+"m": "gemini-3.1-flash-lite"
+},
+"aiKEF_c4KVQ": {
+"id": "aiKEF_c4KVQ",
+"rakho": false,
+"karan": "रामायण कथा",
+"m": "gemini-3.1-flash-lite"
+},
+"dmxEfPkWg3I": {
+"id": "dmxEfPkWg3I",
+"rakho": false,
+"karan": "राजबाई माता (अन्य)",
+"m": "gemini-3.1-flash-lite"
+},
+"l6QqPSShegk": {
+"id": "l6QqPSShegk",
+"rakho": true,
+"karan": "करणी माता चर्चा",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"KP---7VJiIk": {
+"id": "KP---7VJiIk",
+"rakho": true,
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "बिरवड़ी",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"fkA_rq2BzK0": {
+"id": "fkA_rq2BzK0",
+"rakho": true,
+"karan": "आशापुरा माता भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "aai ashapura aai madhvadi mari maa",
+"devi": "आशापुरा माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.1-flash-lite"
+},
+"MOCCgTqBPDM": {
+"id": "MOCCgTqBPDM",
+"rakho": false,
+"karan": "आशापुरा माता",
+"m": "gemini-3.1-flash-lite"
+},
+"3XnOKA8G6yo": {
+"id": "3XnOKA8G6yo",
+"rakho": false,
+"karan": "दत्तात्रेय स्तुति",
+"m": "gemini-3.1-flash-lite"
+},
+"inhwEJ7qiUk": {
+"id": "inhwEJ7qiUk",
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.1-flash-lite"
+},
+"gmGJ2mGXbkQ": {
+"id": "gmGJ2mGXbkQ",
+"rakho": false,
+"karan": "आशापुरा माता",
+"m": "gemini-3.1-flash-lite"
+},
+"-5nQVDqXUBg": {
+"id": "-5nQVDqXUBg",
+"rakho": false,
+"karan": "आशापुरा",
+"m": "gemini-3.1-flash-lite"
+},
+"7IsFag3ujFs": {
+"id": "7IsFag3ujFs",
+"rakho": false,
+"karan": "सामान्य भक्ति",
+"m": "gemini-3.1-flash-lite"
+},
+"9u79kd3Tr6E": {
+"id": "9u79kd3Tr6E",
+"rakho": true,
+"karan": "बरवड़ी माता दर्शन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "बरवड़ी माता",
+"granth": "",
+"prakar": "दर्शन",
+"m": "gemini-3.1-flash-lite"
+},
+"h_vuJ4O_9Yg": {
+"id": "h_vuJ4O_9Yg",
+"rakho": false,
+"karan": "सामान्य गीत",
+"m": "gemini-3.1-flash-lite"
+},
+"znzxbemcSS4": {
+"id": "znzxbemcSS4",
+"rakho": false,
+"karan": "बहुचर माता",
+"m": "gemini-3.1-flash-lite"
+},
+"AhqFZRa3IWs": {
+"id": "AhqFZRa3IWs",
+"rakho": false,
+"karan": "अंबे माता",
+"m": "gemini-3.1-flash-lite"
+}
+}
