@@ -8,6 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/gherav/gemini/shayad.json"
 
+PROMPT = ("नीचे 65 चिरजाओं की टेर (पहली पंक्तियाँ) हैं, फिर YouTube वीडियो के शीर्षक। हर वीडियो के लिए बताओ उसका शीर्षक किस चिरजा की टेर है। "
+          "सिर्फ़ तब pakka=true जब शीर्षक में उसी चिरजा की टेर के शब्द साफ़ हों (वर्तनी/भाषा का फ़र्क़ चलेगा: ण/न, री/की, Roman)। मिलती-जुलती दूसरी चिरजा से भ्रम हो या शीर्षक में टेर ही न हो तो n=0, pakka=false। "
+          'सिर्फ़ JSON array: [{"id":"...","n":12,"pakka":true,"karan":"छोटा कारण"}]\n\nचिरजाएँ:\n')
+
 def teks():
     D = json.load(open(ROOT / "public/data.json", encoding="utf-8")) if (ROOT / "public/data.json").exists() else []
     out = []
@@ -48,9 +52,7 @@ if __name__ == "__main__":
     R = json.load(open(OUT, encoding="utf-8")) if OUT.exists() else {}
     todo = [(v, x) for v, x in rows() if v not in R]
     T = teks(); print("शायद:", len(todo), flush=True)
-    P = ("नीचे 65 चिरजाओं की टेर (पहली पंक्तियाँ) हैं, फिर YouTube वीडियो के शीर्षक। हर वीडियो के लिए बताओ उसका शीर्षक किस चिरजा की टेर है। "
-         "सिर्फ़ तब pakka=true जब शीर्षक में उसी चिरजा की टेर के शब्द साफ़ हों (वर्तनी/भाषा का फ़र्क़ चलेगा: ण/न, री/की, Roman)। मिलती-जुलती दूसरी चिरजा से भ्रम हो या शीर्षक में टेर ही न हो तो n=0, pakka=false। "
-         'सिर्फ़ JSON array: [{"id":"...","n":12,"pakka":true,"karan":"छोटा कारण"}]\n\nचिरजाएँ:\n' + T + "\n\nवीडियो:\n")
+    P = PROMPT + T + "\n\nवीडियो:\n"
     for i in range(0, len(todo), 50):
         part = todo[i:i + 50]
         items = "\n".join(json.dumps({"id": v, "t": x.get("शीर्षक", ""), "abhi": x["चिरजा"]}, ensure_ascii=False) for v, x in part)
