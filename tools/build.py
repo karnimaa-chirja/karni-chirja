@@ -272,6 +272,20 @@ def pban(stem):
     """पेज के ऊपर की बड़ी तस्वीर (assets/img/page/<stem>.jpg) — हो तो दिखे, न हो तो कुछ नहीं"""
     u = img("page/" + stem)
     return f'<div class="pban"><img src="{u}" alt="" fetchpriority="high"></div>' if u else ""
+# v43.1: माँ की असली फ़ोटो (assets/img/asli/, श्रेय data/photo/asli.json) — न हो तो devi/ वाला चित्र
+ASLI = json.loads((ROOT / "data/photo/asli.json").read_text(encoding="utf-8")) if (ROOT / "data/photo/asli.json").exists() else {}
+def dimg(sl):
+    return img("asli/" + sl) or img("devi/" + sl)
+_by = lambda x: x["by"].split(" from ")[0].strip()
+def mshow(sl, nm):
+    """माँ के पेज की अपने-आप चलने वाली पट्टी (app.js homeShow चलाता है)"""
+    L = [(img(f"asli/{sl}-{i}"), x) for i, x in enumerate(ASLI.get(sl, []), 1) if img(f"asli/{sl}-{i}")]
+    if not L: return ""
+    return ('<section class="hero mshow"><div class="show" id="show" role="region" aria-label="' + nm + ' के चित्र"><div class="shw">' + "".join(
+        f'<a class="sld{" on" if i == 0 else ""}" href="/about/#photo"><img ' + (f'src="{u}" fetchpriority="high"' if i == 0 else f'data-src="{u}"') + f' alt="{e(x["jagah"])}" decoding="async"><span class="cap"><b>{e(x["jagah"])}</b><small>फ़ोटो: {e(" · ".join(dict.fromkeys(_by(z) for z in x["src"])))}</small></span></a>' for i, (u, x) in enumerate(L))
+        + '</div><button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button><div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div></section>')
+PHOTOC = ('<h2 class="sec" id="photo">📷 माँ की फ़ोटो किसने खींची</h2><p style="font-size:15px">ये फ़ोटो Wikimedia Commons से, इनके खींचने वालों की खुली अनुमति से हैं। साइट के नाप में काटी या जोड़ी गई हैं।</p><ul style="font-size:14px;padding-left:20px;line-height:1.7">'
+    + "".join(f'<li>{e(x["jagah"])} — ' + ", ".join(f'<a href="{e(z["page"])}" rel="noopener" target="_blank">{e(_by(z))}</a> ({e(z["lic"])})' for z in x["src"]) + '</li>' for l_ in ASLI.values() for x in l_) + '</ul>') if ASLI else ""
 def pic(stem, cls, alt=""):
     u = img(stem)
     return f'<img class="{cls}" src="{u}" alt="{e(alt)}" loading="lazy">' if u else ""
@@ -531,11 +545,11 @@ for (nm, sl), l in MATA.items():
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{mshow(sl, MDN(nm)) or pban("mata-" + sl) or (f'<div class="pban sq"><img src="{img("devi/" + sl)}" alt="{MDN(nm)}"></div>' if img("devi/" + sl) else "")}{hub}{top}{sec("▶ हमारी चिरजाएँ सुनें", ours, 1)}{sec("🎶 और चिरजाएँ व स्तुतियाँ", more, 2)}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
-    u = img("devi/" + sl)
+    u = dimg(sl)
     return f'<img src="{u}" alt="" loading="lazy" decoding="async" width="320" height="160">' if u else f'<span class="mph mph-{sl}">{ui.ic("temple")}</span>'
 _npath = collections.Counter(c["tags"][0] for c in D)
 _mt = "".join(f'<a class="mt" href="/mata/{sl}/">{mimg(sl)}<span><b>{MDN(nm)}</b><small>' + (f'{gin(_npath[nm])} · ' if _npath.get(nm) else "") + f'{len(MATA[(nm, sl)])} वीडियो</small></span></a>' for nm, sl in MORDER)
@@ -594,7 +608,7 @@ DOORS = "".join(f'<a class="door" href="{u}">{ic}<b>{t}</b><small>{x}</small></a
 # v42: चलती फ़ोटो-पट्टी — [चित्र, नाम, छोटी पंक्ति, पता]; नई फ़ोटो devi/ या slide/ में डालते ही अपने-आप
 def _sl():
     L = [("hero", "जागरण में सब साथ गाएँ", f"{len(D)} चिरजाएँ, एक जगह", "/chirja/")]
-    L += [("devi/" + sl, MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो", f"/mata/{sl}/") for nm, sl in MORDER]
+    L += [("asli/" + sl if img("asli/" + sl) else "devi/" + sl, MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो", f"/mata/{sl}/") for nm, sl in MORDER]
     L += [("seg-chirja", "अपने कलाकारों की आवाज़ में", f"{len(KORDER)} कलाकार और चैनल", "/kalakar/"), ("seg-sahitya", "हरिरस और देवियांण", "मूल पाठ, अर्थ सहित", "/sahitya/"), ("sant/isardas-ji", "महात्मा ईसरदास जी", "ग्रंथ, आरती और वाणी", "/sahitya/isardas-ji/")]
     L += [("slide/" + x, "", "", "/chirja/") for x in sorted({r_[6:].rsplit(".", 1)[0] for r_ in IMG if r_.startswith("slide/")})]
     out = []
@@ -669,7 +683,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
      f'<h2 class="sec"><a class="sklink" href="/sankalankarta/">संकलनकर्ता</a></h2><p><b>विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़<br>गाँव- धारोई, बाड़मेर (राजस्थान)</p>'
      f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
      f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
-     + (f'<p style="font-size:14px;color:var(--mute)">साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
+     + (f'<p style="font-size:14px;color:var(--mute)">साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:

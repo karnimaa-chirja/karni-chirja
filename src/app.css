@@ -1065,3 +1065,7 @@ html.bw [data-home] .door .ti{background:#000}
 .adhome{margin:0 0 12px;border:1px solid rgba(201,149,43,.35);background:linear-gradient(90deg,#FFF3DD,var(--card))}
 .adhome .n{font-size:22px}
 html.dark .adhome{background:var(--card)}
+
+/* ===== v43.1: माँ के पेज पर असली फ़ोटो की चलती पट्टी ===== */
+.mshow{border-radius:18px;margin:4px 0 12px;background:#4a1410}
+.mshow .cap{padding:30px 14px 19px}.mshow .cap b{font-size:16px}.mshow .cap small{font-size:12px}
