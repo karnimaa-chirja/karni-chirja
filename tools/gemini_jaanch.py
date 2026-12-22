@@ -53,7 +53,8 @@ def bekar(t):
 def shak(lite=False):
     """lite=True: जिन्हें किसी ने नहीं पढ़ा; False: वे + जिन्हें सिर्फ़ lite ने "रखो" कहा"""
     have = {x["यूट्यूब"][-11:] for x in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"]}
-    out, seen = [], set()
+    pj = ROOT / "data/gherav/pplx-jawab.json"
+    out, seen = [], set(load(pj))  # Perplexity से जाँचे हुए दोबारा नहीं
     for f in sorted((ROOT / "data/gherav").glob("gali*/api-chhoda.csv")):
         g = f.parent.name; R = load(G / f"{g}.json"); A = ROOT / f"data/gherav/api/{g}.csv"
         D = {r["youtube_link"][-11:]: r["विवरण"] for r in csv.DictReader(open(A, encoding="utf-8"))} if A.exists() else {}
