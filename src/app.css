@@ -1136,3 +1136,10 @@ html.saopen .rc{content-visibility:visible}html.saopen .wrap{padding-bottom:265p
 @media(max-width:372px){.sav iframe{width:150px;height:85px}.samini .atm{display:none}}
 @media print{.saath{display:none}}
 article~article .saath,.flow article:not(:first-child) .saath{display:none}.samini .apb{flex:none}.samini .ac{justify-content:space-between}.samini .atm{display:block!important;margin:2px 0 0;text-align:left;font-size:12.5px}
+/* v57: अपनी ऑडियो फ़ाइल; YouTube का शीर्षक छोटा */
+.saw{flex:none;width:176px;height:99px;border-radius:11px;overflow:hidden;background:#000}.saw iframe{width:528px;height:297px;border-radius:0;transform:scale(.33334);transform-origin:0 0}
+@media(max-width:372px){.saw{width:150px;height:85px}.saw iframe{width:528px;height:299px;transform:scale(.28409)}}
+.samini.noyt .sai{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:10px;padding:0 4px}.samini.noyt .sah{grid-column:1/-1;align-items:center}.samini.noyt .sal,.samini.noyt .atm{margin:0}.samini.noyt .atm{text-align:right}
+.saath:has(+.sajod){margin-bottom:0;border-radius:18px 18px 0 0}.sajod{display:flex;align-items:center;gap:8px;min-height:50px;margin:0 0 12px;padding:4px 14px;border-radius:0 0 18px 18px;background:var(--card);box-shadow:var(--sh);font-size:14.5px;line-height:1.35}
+.sajod label{flex:1;padding:7px 0;font-weight:700;color:var(--mar);cursor:pointer}.sajod label small{display:block;font-weight:500;font-size:13px;color:var(--mute)}.sajod input{position:absolute;opacity:0;width:1px;height:1px}
+.sajod .ok{flex:1;font-weight:700;color:#17602F}html.dark .sajod .ok{color:#8BE3A6}.sajod button{flex:none;min-height:44px;border:0;background:none;color:var(--mute);font-size:13.5px;text-decoration:underline;font-family:inherit}
