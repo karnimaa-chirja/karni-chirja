@@ -7,7 +7,7 @@ data/sahitya/<संत-id>/<ग्रंथ-id>/ में डालें (द
 टुकड़े को पेज में अक्षरशः और सही क्रम में ढूँढता है; न मिले तो build रुक जाता है.
 docx / pdf / md कभी public/ में नहीं जाते.
 """
-import html, json, re, shutil
+import difflib, hashlib, html, json, re, shutil
 from pathlib import Path
 
 e = html.escape
@@ -91,7 +91,51 @@ def tek(book, rr):
     return " tek" if any(t.startswith(p) for p in book.d.get("टेक", [])) else ""
 
 
+def samay_jodo(ROOT, d):
+    """v56: सेव किए समय को आज के पाठ से जोड़ना — पंक्ति के **पाठ** से, नंबर से नहीं. वर्तनी सुधरे, पंक्ति जुड़े/हटे तो भी क्रम वही."""
+    sp = d["साथ_पाठ"]; J = json.load(open(ROOT / sp["समय_फ़ाइल"], encoding="utf-8")); A = J["पंक्तियाँ"]  # [शुरू, अंत, पाठ]
+    B, n = [], 0
+    def walk(items):
+        nonlocal n
+        for x in items:
+            if is_chhand(x):
+                n += 1; m_ = n
+                if is_lines(x["मूल_पाठ"]): B.extend((m_, li, plain(l)) for li, l in enumerate(x["मूल_पाठ"], 1))
+            if isinstance(x, dict): walk(x.get("सामग्री", []) or [])
+    for k in d["खंड"]: walk(k.get("सामग्री", []))
+    saf = lambda t: re.sub(r"[^\u0904-\u0939\u093e-\u094c\u0958-\u0963]", "", t)
+    a, b = [saf(x[2]) for x in A], [saf(x[2]) for x in B]
+    def mel(x, y): return 1.0 if x == y else difflib.SequenceMatcher(None, x, y, autojunk=False).ratio()
+    N, M = len(a), len(b); S = [[0.0] * (M + 1) for _ in range(N + 1)]; W = {}
+    for i in range(1, N + 1):
+        for j in range(1, M + 1):
+            v = max(S[i-1][j], S[i][j-1])
+            if a[i-1] == b[j-1] or abs(i - j) <= 40:
+                r = W[i, j] = mel(a[i-1], b[j-1])
+                if r >= 0.55: v = max(v, S[i-1][j-1] + r)
+            S[i][j] = v
+    out, i, j = [], N, M
+    while i and j:
+        if S[i][j] == S[i-1][j]: i -= 1
+        elif S[i][j] == S[i][j-1]: j -= 1
+        else: out.append([A[i-1][0], B[j-1][0], B[j-1][1], A[i-1][1]]); i -= 1; j -= 1
+    out.reverse()
+    print(f"  🟡 साथ-साथ पाठ — {d['शीर्षक']}: रिकॉर्डिंग की {N} में से {len(out)} पंक्तियाँ जुड़ीं")
+    assert len(out) >= 0.9 * N and all(x[0] < y[0] and (x[1], x[2]) < (y[1], y[2]) for x, y in zip(out, out[1:])), "साथ-पाठ का क्रम टूटा"
+    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out}
+
+
+def sbtn(book, n=0):
+    s = book.d.get("साथ_पाठ")
+    if not s or (n and not any(x[1] == n for x in s["_"]["T"])): return ""
+    import ui
+    mi = round(s["_"]["d"] / 60)
+    return (f'<button class="saath noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद साथ-साथ सुनें" if n else "साथ-साथ पाठ करें"}</b>'
+            f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>{"" if n else "जो पंक्ति चले वह पीली · "}किसी भी पंक्ति पर टैप करें, वहीं से चलेगा</small></span></button>')
+
+
 def al(book, n, li):
+    if book.d.get("साथ_पाठ"): return f' data-al="{n}-{li}"' if (n, li) in book.d["साथ_पाठ"]["_k"] else ""
     return f' data-al="{n}-{li}"' if book.d.get("ऑडियो") else ""
 
 
@@ -271,6 +315,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     sants = load(ROOT)
     if not sants:
         return []
+    for s_ in sants:
+        for b in s_.books:
+            sp = b.d.get("साथ_पाठ")
+            if not sp: continue
+            sp["_"] = dict(samay_jodo(ROOT, b.d), t=b.d["शीर्षक"], u=b.base); sp["_k"] = {(x[1], x[2]) for x in sp["_"]["T"]}
+            js = json.dumps(sp["_"], ensure_ascii=False, separators=(",", ":")); (OUT / "samay").mkdir(exist_ok=True)
+            sp["_u"] = f"/samay/{b.id}.json?v={hashlib.md5(js.encode()).hexdigest()[:8]}"; (OUT / "samay" / f"{b.id}.json").write_text(js, encoding="utf-8")
     urls, checks = [], []
 
     def put(path, title, desc, inner, pg=None, back="/sahitya/", h1="साहित्य", sub="", ld=None):
@@ -405,7 +456,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
-                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + tabs + next_books(b))
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + sbtn(b) + tabs + next_books(b))
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},
@@ -474,7 +525,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                          toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
                          f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>' +
                          abtn(b, next((t_ for t_, p_, l_ in (b.d.get("ऑडियो") or {}).get("समय", []) if p_ == n), 0)) +
-                         CHX(b, c) + f'<div class="st mool lyr">{mool}</div>' +
+                         sbtn(b, n) + CHX(b, c) + f'<div class="st mool lyr">{mool}</div>' +
                          ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
                 put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
@@ -487,7 +538,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     return urls
 
 
-def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल", "विषय_संत", "टेक", "रचना_प्रकार", "शैली", "ऑडियो")):
+def strings(o, skip=("प्रकार", "id", "स्रोत", "कुल", "विषय_संत", "टेक", "रचना_प्रकार", "शैली", "ऑडियो", "साथ_पाठ")):
     if isinstance(o, str):
         yield o
     elif isinstance(o, list):
