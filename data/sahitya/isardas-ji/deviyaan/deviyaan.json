@@ -11,7 +11,7 @@
   "हिन्दी"
  ],
  "छंद": "अडल, भुजंगी, छप्पय, चित्त इलौळ",
- "साथ_पाठ": {"समय_फ़ाइल": "data/audio-orig/deviyaan-samay.json"},
+ "साथ_पाठ": {"समय_फ़ाइल": "data/audio-orig/deviyaan-samay.json", "src": "deviyaan-narayandan.m4a", "अनुमति": "Karni Studio की अनुमति — विक्रम जी की पुष्टि, 23-12-2026"},
  "खंड": [
   {
    "शीर्षक": "छन्द – अडल",
