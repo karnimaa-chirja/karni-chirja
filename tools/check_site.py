@@ -33,6 +33,8 @@ for _c in json.load(open(ROOT / "data/chirja.json", encoding="utf-8")):
     assert len(_t) <= 1 and (_c["n"] < 66 or not _m or _t == _m[:1]), ("टेर ग़लत", _c["n"], _t, _m)
 _sh = (ROOT / "public/sahitya/index.html").read_text(encoding="utf-8"); _sh = _sh[_sh.index("संत और कवि"):]
 assert _sh.index("/sahitya/isardas-ji/") < _sh.index("/sahitya/chand-bardai/") < _sh.index("/sahitya/sohandan-ji/"), "संतों का क्रम"
+_dv = (ROOT / "public/mata/deval/index.html").read_text(encoding="utf-8")
+assert not _r54.search(r"(ऊँचो|ऊंचो|उंचो|उचो|थारे|थारो) देवल|/c/18/", _dv), "देवल माँ के पेज पर मंदिर वाला 'देवल'"
 _rp = ROOT / "data/pustak/roop.json"
 RP = {int(k): [l for s in v["s"] for l in s["l"]] for k, v in json.load(open(_rp, encoding="utf-8"))["पाठ"].items()} if _rp.exists() else {}
 purana = {n: lines[n] for n in RP}

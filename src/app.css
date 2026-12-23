@@ -1118,3 +1118,4 @@ html.bw .prg{background:#fff;color:#000;box-shadow:0 0 0 2px #000}
 .ln{text-wrap:balance}.st .h{font-size:13px;line-height:1.4;margin-bottom:3px}
 .wrap>.prr{padding-top:8px}
 .book+.duo,.sant+.duo{margin-top:12px}
+.anya{margin:18px 0 0;padding:0 14px}.anya>summary{min-height:52px;display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:700;cursor:pointer;list-style:none}.anya>summary::-webkit-details-marker{display:none}.anya>summary::after{content:"▾";margin-left:auto;color:var(--mute)}.anya[open]>summary::after{content:"▴"}.anya>p{font-size:15.5px;line-height:1.6;margin:0 0 12px}.anya .kgal{padding-bottom:14px}
