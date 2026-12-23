@@ -122,7 +122,7 @@ def samay_jodo(ROOT, d):
     out.reverse()
     print(f"  🟡 साथ-साथ पाठ — {d['शीर्षक']}: रिकॉर्डिंग की {N} में से {len(out)} पंक्तियाँ जुड़ीं")
     assert len(out) >= 0.9 * N and all(x[0] < y[0] and (x[1], x[2]) < (y[1], y[2]) for x, y in zip(out, out[1:])), "साथ-पाठ का क्रम टूटा"
-    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out}
+    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out, **({"w": 1} if J.get("खिड़की") else {})}  # v60: w = ऊपर-नीचे दोनों पंक्तियाँ हरी
 
 
 def sbtn(book, n=0):
