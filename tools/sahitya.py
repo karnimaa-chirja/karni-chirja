@@ -81,6 +81,7 @@ def type_count(b):
     c = {}
     for _, x, _ in b.chh:
         c[x["प्रकार"]] = c.get(x["प्रकार"], 0) + 1
+    if len(c) > 3: return f"{sum(c.values())} छंद"
     return " · ".join(f"{v} {k}" for k, v in c.items()) or "छंद"
 
 
@@ -251,11 +252,18 @@ class Sant:
         self.meta = meta
 
 
+# विक्रम जी का स्थायी नियम: महात्मा ईसरदास जी हमेशा सबसे ऊपर, फिर महाकवि चंद बरदाई
+KRAM = ["isardas-ji", "chand-bardai", "sohandan-ji", "mahadan-ji", "kesari-singh-ji", "raja-man"]
+def aksh(n):
+    """गोल चित्र का अक्षर: उपाधि छोड़कर नाम का"""
+    return re.sub(r"^(महात्मा|महाकवि|ठाकुर|राजा|कवि) ", "", n)[0]
+
+
 def load(ROOT):
     src = ROOT / "data/sahitya"
     if not src.is_dir():
         return []
-    sants = [Sant(p) for p in sorted(src.iterdir()) if p.is_dir()]
+    sants = sorted((Sant(p) for p in sorted(src.iterdir()) if p.is_dir()), key=lambda s: KRAM.index(s.id) if s.id in KRAM else 99)
     return [s for s in sants if s.books]
 
 
@@ -281,7 +289,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     # /sahitya/
     def portrait(sant, cls):
         u = img(f"sant/{sant.id}")
-        return f'<img class="{cls}" src="{u}" alt="{e(sant.name)}" loading="lazy">' if u else f'<span class="{cls} pf">{e(sant.name.replace("महात्मा ", "")[0])}</span>'
+        return f'<img class="{cls}" src="{u}" alt="{e(sant.name)}" loading="lazy">' if u else f'<span class="{cls} pf">{e(aksh(sant.name))}</span>'
 
     def cover(b, cls="cov"):
         u = img(f"granth/{b.id}")
@@ -292,7 +300,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     cards = []
     for s in sants:
         cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
-                     f'<small>{len(s.books)} ग्रंथ · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
+                     f'<small>{f"{len(s.books)} रचनाएँ" if len(s.books) > 1 else "1 रचना"} · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
     for u_, n_, t_ in AUR:
         cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small><i>रचनाएँ देखें →</i></span></a>')
     total_ch = sum(len(b.chh) for s in sants for b in s.books)
@@ -336,7 +344,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
             f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
-            f'<small>{len(s.books) + len(other_own)} ग्रंथ</small></div></div>' +
+            f'<small>{len(s.books) + len(other_own)} {"रचनाएँ" if len(s.books) + len(other_own) > 1 else "रचना"}</small></div></div>' +
             (f'<a class="card srow" href="/kalakar/{e(s.meta["कलाकार"])}/"><span class="n">🎤</span><span class="ax"><b>इनकी आवाज़ में सुनें</b><small>कलाकार पेज — इनके गाए सारे वीडियो</small></span><i class="cv">›</i></a>' if s.meta.get("कलाकार") else "") +
             (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
             SANTX.get(s.id, "") + (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own])}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
@@ -497,6 +505,7 @@ def check(OUT, sants, checks):
     pages = {}
     for path, pg in checks:
         doc = (OUT / path.strip("/") / "index.html").read_text(encoding="utf-8")
+        doc = re.sub(r'<span class="nb">(.*?)</span>', r"\1", doc)
         pages[path] = doc
         pos = 0
         for s in pg.expect:

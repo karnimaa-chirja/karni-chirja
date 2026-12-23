@@ -1422,6 +1422,7 @@
   }
   function xtraHTML(c, n) { return related(c) + koshMore(c); }
   function xsum(c) { return "कलाकार और जुड़ी चिरजाएँ"; }
+  function nb(h) { return h.replace(/^([^<\n]*?)([^\s<]{0,16}\s?[॥।|]+\s*(?:[०-९\d]+|टेर|टरे)\s*[॥।|]+)(\s*)$/, '$1<span class="nb">$2</span>$3'); } // build.py का _NB
   function chirjaArticle(n, first) { // build.py के article() से अक्षरशः एक जैसा; बाद में जुड़ी चिरजाओं की जुड़ी चीज़ें बंद खाने में
     var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
     a.setAttribute("data-n", n);
@@ -1431,7 +1432,7 @@
       '<button class="ib fvb" type="button" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">' + ic("heart") + '</button></span></div>' +
       lsnRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
         return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.h || (s.k === "दोहा" ? ["दोहा"] : [])).map(function (x) { return '<div class="h">' + esc(x) + '</div>'; }).join("") +
-          s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
+          s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + nb(esc(l)) + '</span></div>'; }).join("") + '</div>';
       }).join("") + '</div></div>' + (c.rh || "") + '<details class="xtra noprint"' + (first ? ' open=""' : "") + '><summary>' + xsum(c) + '</summary><div class="xb">' + (first ? xtraHTML(c, n) : "") + '</div></details>';
     paintFav(a);
     return a;

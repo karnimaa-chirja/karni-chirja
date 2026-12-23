@@ -58,9 +58,16 @@ def stz(n):
     hd = re.sub(r"^(?:चिरजा|आरती)\s*-?\s*\d+\s*", "", P[CH[n][0]][1].strip()).strip(); out, h = [], [hd] if hd else []
     for s, x in blk(*CH[n])[1:]:
         if s == "K":
-            out.append({"k": "टेर" if any(re.search("टेर|टरे", l) for l in x) else "अंतरा", **({"h": h} if h else {}), "l": x}); h = []
+            out.append({"k": "अंतरा", **({"h": h} if h else {}), "l": x}); h = []
         elif x[0] != "० ० ०": h.append(x[0])
     assert not h, n
+    # टेर: "॥ टेर ॥" निशान वाला पहला भाग (बीच में "टेर सुणी" जैसा शब्द नहीं); निशान न हो तो बिना अंक वाला पहला भाग
+    MK, NU = re.compile(r"[॥।|]\s*\.?\s*(?:टेर|टरे)|(?:टेर|टरे)\s*[॥।|.]"), re.compile(r"[॥।|]\s*[०-९\d]+\s*[॥।|]")
+    t = next((s for s in out if any(MK.search(l) for l in s["l"])), None)
+    if not t and n not in (38, 96):  # 38, 96: गीत, टेर नहीं
+        t = out[0]
+        if any(NU.search(l) for l in t["l"]): out.insert(1, {"k": "अंतरा", "l": t["l"][1:]}); t["l"] = t["l"][:1]
+    if t: t["k"] = "टेर"
     return out
 # 65 में से वही चिरजा: साइट-नंबर → पुस्तक-नंबर (पढ़कर मिलाया)
 ROOP = {6: 72, 8: 8, 9: 6, 40: 98, 44: 9, 47: 51, 49: 48}

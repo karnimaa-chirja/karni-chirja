@@ -24,16 +24,25 @@ D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 lines = {c["n"]: [l for s in c["s"] for l in s["l"]] for c in D}
 if sorted(lines) != list(range(1, len(D) + 1)) or len(D) < 165: bad.append("चिरजाओं के नंबर ठीक नहीं")
 # v52: पुस्तक का पाठ ऊपर, पहले वाला पाठ (chirja.json) नीचे — दोनों अक्षरशः मिलाओ
+_re_nb = lambda x: re.sub(r'<span class="nb">(.*?)</span>$', r"\1", x + ("</span>" if 'class="nb"' in x and not x.rstrip().endswith("</span>") else ""))
+# v54: टेर सिर्फ़ एक, और सही जगह; ईसरदास जी सबसे ऊपर, चंद बरदाई दूसरे
+import re as _r54
+_mk = _r54.compile(r"[॥।|]\s*\.?\s*(?:टेर|टरे)|(?:टेर|टरे)\s*[॥।|.]")
+for _c in json.load(open(ROOT / "data/chirja.json", encoding="utf-8")):
+    _t = [i for i, s_ in enumerate(_c["s"]) if s_["k"] == "टेर"]; _m = [i for i, s_ in enumerate(_c["s"]) if any(_mk.search(l) for l in s_["l"])]
+    assert len(_t) <= 1 and (_c["n"] < 66 or not _m or _t == _m[:1]), ("टेर ग़लत", _c["n"], _t, _m)
+_sh = (ROOT / "public/sahitya/index.html").read_text(encoding="utf-8"); _sh = _sh[_sh.index("संत और कवि"):]
+assert _sh.index("/sahitya/isardas-ji/") < _sh.index("/sahitya/chand-bardai/") < _sh.index("/sahitya/sohandan-ji/"), "संतों का क्रम"
 _rp = ROOT / "data/pustak/roop.json"
 RP = {int(k): [l for s in v["s"] for l in s["l"]] for k, v in json.load(open(_rp, encoding="utf-8"))["पाठ"].items()} if _rp.exists() else {}
 purana = {n: lines[n] for n in RP}
 lines.update(RP)
 for n, L in purana.items():
     _h = (OUT / f"c/{n}/index.html").read_text(encoding="utf-8").split('<details class="roop">')[1].split("</details>")[0]
-    if [html.unescape(x) for x in re.findall(r'<div class="ln"><span>(.*?)</span></div>', _h, re.S)] != L: bad.append(f"चिरजा {n}: पहले वाला पाठ अलग")
+    if [html.unescape(_re_nb(x)) for x in re.findall(r'<div class="ln"><span>(.*?)</span></div>', _h, re.S)] != L: bad.append(f"चिरजा {n}: पहले वाला पाठ अलग")
 for n, L in lines.items():
     p = OUT / f"c/{n}/index.html"
-    got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" data-l="\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
+    got = [html.unescape(_re_nb(x)) for x in re.findall(r'<div class="ln[^"]*" data-l="\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
     if got != L: bad.append(f"चिरजा {n}: पाठ अलग या पेज नहीं")
 print(f"लिंक: {len(pages)} पेज, {len(seen)} अलग पते; {len(D)} चिरजा-पाठ जाँचे; गड़बड़ {len(bad)}")
 # v41: जुड़ाव-नाप — मुख्य पेज से हर पेज तक रास्ता, और किस प्रकार के पेज से किस तक
@@ -83,7 +92,7 @@ if "--quick" not in sys.argv:
                 if m:
                     try:
                         g.wait_for_selector("#flow article", timeout=4000)
-                        L = g.evaluate("n=>[...document.querySelectorAll('#flow article[data-n=\"'+n+'\"] .ln span')].map(x=>x.textContent)", m.group(1))
+                        L = g.evaluate("n=>[...document.querySelectorAll('#flow article[data-n=\"'+n+'\"] .ln>span')].map(x=>x.textContent)", m.group(1))
                         if L != lines[int(m.group(1))] + purana.get(int(m.group(1)), []): bad.append(f"{u} {w}px: स्क्रीन पर पाठ अलग")
                     except Exception as x: bad.append(f"{u} {w}px: पाठ नहीं खुला {str(x)[:60]}")
                 sw, off = g.evaluate(JS)
