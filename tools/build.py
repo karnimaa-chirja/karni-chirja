@@ -824,7 +824,7 @@ KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)
 # v43: सर्व-खोज में सबसे ऊपर: माँ, ग्रंथ, संत, कवि, खास पेज — [प्रकार, पता, नाम, छोटी पंक्ति, खोज के और शब्द]
 _ent = [["maa", f"/mata/{sl}/", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो · कलाकार",
          " ".join(x_ for rx_ in [rx for n2, s2, rx in PRIM if s2 == sl] for x_ in rx_.split("|") if _re0.fullmatch(r"[\u0900-\u097f ]+", x_))] for nm, sl in MORDER]
-_ent += [["book", b_.base, b_.d["शीर्षक"], b_.sant.name + (" · " + b_.d["उपशीर्षक"] if b_.d.get("उपशीर्षक") else ""), "ग्रंथ"] for b_ in _books]
+_ent += [["book", b_.base, b_.d["शीर्षक"], b_.sant.name + (" · " + b_.d["उपशीर्षक"] if b_.d.get("उपशीर्षक") else ""), "ग्रंथ" + (" नमस्ते भवानी ज्वालामुखी स्तुति छंद भगवती स्तुति namaste bhavani bhawani jwalamukhi stuti chand bardai" if b_.id == "bhagwati-stuti" else "")] for b_ in _books]
 _ent += [["sant", f"/sahitya/{st_.id}/", st_.name, "ग्रंथ और रचनाएँ", ""] for st_ in sahitya.load(ROOT)]
 if SLS: _ent += [["book", SLSU, "शक्ति लीला सागर", "107 चिरजाएँ · सोहनदान जी", "ग्रंथ shakti leela sagar"]]
 if 0: _ent += [["page", slsu(x["n"]), x["टेर"], f'शक्ति लीला सागर · {x["n"]} · {x["कवि"]}', x.get("विषय", "")] for x in SLS if "साइट" not in x]

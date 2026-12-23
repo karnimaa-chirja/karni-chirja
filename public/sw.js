@@ -1,5 +1,5 @@
-const V = "kc-2e6e6d8cb4", PG = "kc-pages", KEEP = "kc-keep";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=6472df73", "/app.js?v=6472df73", "/data.json?v=6472df73-bc16ebb6", "/fonts/mb.woff2", "/img/s/hero.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/"];
+const V = "kc-e93adc685b", PG = "kc-pages", KEEP = "kc-keep";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=c5dace4c", "/app.js?v=c5dace4c", "/data.json?v=c5dace4c-ee34560e", "/fonts/mb.woff2", "/img/s/hero.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/"];
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 self.addEventListener("install", e => {
 e.waitUntil((async () => {
