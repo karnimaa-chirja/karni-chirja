@@ -91,6 +91,11 @@ def tek(book, rr):
     return " tek" if any(t.startswith(p) for p in book.d.get("टेक", [])) else ""
 
 
+def aawaz(ROOT, f):
+    """v62: साथ-पाठ की अपनी आवाज़ (assets/audio/) — मालिक की अनुमति हो तभी `src` लिखें."""
+    return f"/audio/{f}?v={hashlib.md5((ROOT / 'assets/audio' / f).read_bytes()).hexdigest()[:8]}"
+
+
 def samay_jodo(ROOT, d):
     """v56: सेव किए समय को आज के पाठ से जोड़ना — पंक्ति के **पाठ** से, नंबर से नहीं. वर्तनी सुधरे, पंक्ति जुड़े/हटे तो भी क्रम वही."""
     sp = d["साथ_पाठ"]; J = json.load(open(ROOT / sp["समय_फ़ाइल"], encoding="utf-8")); A = J["पंक्तियाँ"]  # [शुरू, अंत, पाठ]
@@ -122,7 +127,7 @@ def samay_jodo(ROOT, d):
     out.reverse()
     print(f"  🟡 साथ-साथ पाठ — {d['शीर्षक']}: रिकॉर्डिंग की {N} में से {len(out)} पंक्तियाँ जुड़ीं")
     assert len(out) >= 0.9 * N and all(x[0] < y[0] and (x[1], x[2]) < (y[1], y[2]) for x, y in zip(out, out[1:])), "साथ-पाठ का क्रम टूटा"
-    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out, **({"w": 1} if J.get("खिड़की") else {})}  # v60: w = ऊपर-नीचे दोनों पंक्तियाँ हरी
+    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out, **({"w": 1} if J.get("खिड़की") else {}), **({"src": aawaz(ROOT, sp["src"])} if sp.get("src") else {})}  # v60: w = ऊपर-नीचे दोनों पंक्तियाँ हरी
 
 
 def sbtn(book, n=0):

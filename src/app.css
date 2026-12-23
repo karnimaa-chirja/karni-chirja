@@ -1148,3 +1148,8 @@ html.safull .rcl .ln{line-height:1.62}
 .sam{width:252px}.samini .ac .mb{width:38px;height:38px}.saq button{width:34px}html.dark .samini{border:1px solid rgba(255,213,74,.35)}
 .sahi{display:none;margin:7px 4px 3px;font-size:15px;font-weight:700;color:#FFD54A;text-align:center}.samini.big .sahi{display:block}.samini.big .sav{flex-wrap:wrap;justify-content:flex-end;width:276px}.samini.big .saw{width:276px;height:156px}.samini.big .saw iframe{transform:scale(.6)}
 .wrap>.duo{margin-top:12px}
+/* ===== v62: अपनी आवाज़ वाली पट्टी; शेयर-निशान "अर्थ" के बगल में ===== */
+.samini.au .sav .sai{flex-direction:column;align-items:flex-start;min-width:104px;padding:0 4px 0 9px}.samini.au .atm{margin:0;font-size:12px}
+.samini.wait .apb{animation:sawait 1s ease-in-out infinite alternate}@keyframes sawait{to{opacity:.35}}
+.rc{gap:6px}.rcn{min-width:66px}.rcn i{margin-right:29px}.shc{top:29px;bottom:auto;right:0;width:28px;height:34px;background:none;box-shadow:none;border-radius:8px}html.bw .shc{border:0}
+html.safull .rcn i{margin-right:0}
