@@ -1,5 +1,5 @@
 """घेराव योजना, चरण 2 का साथी: Perplexity से आई "चैनल/गायक की पूरी सूची" (बिना चिरजा-नंबर) को
-हमारी 65 चिरजाओं से अपने-आप मिलाता है, और bhajan_import.py वाली 18 खानों की CSV बनाता है।
+हमारी सभी चिरजाओं से अपने-आप मिलाता है, और bhajan_import.py वाली 18 खानों की CSV बनाता है।
 उपयोग: python3 tools/chirja_milan.py आई.csv data/bhajan-csv/gherav-<नाम>.csv
 - मिलान शीर्षक (और "पहली_पंक्ति" खाना हो तो उससे) पर: टेर की पहली पंक्ति के शब्द कितने मिले।
 - ≥0.75 → पक्का, 0.5–0.75 → शायद, कम → चिरजा-नंबर खाली (वीडियो फिर भी कलाकार/माँ के पेज पर जुड़ेगा)।"""
@@ -15,7 +15,8 @@ STOP = set(norm("जी ए ओ हे रे री रा थे म्हा�
 D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 TEK = {}
 for c in D:
-    t = [l for l in c["s"][0]["l"] if not l.startswith("तर्ज")]
+    s0 = next((s for s in c["s"] if s["k"] == "टेर"), c["s"][0]) if c.get("पुस्तक") else c["s"][0]
+    t = [l for l in s0["l"] if not l.startswith("तर्ज")]
     w = [x for x in norm(re.sub(r"।।.*", "", t[0])) if x not in STOP]
     TEK[c["n"]] = list(dict.fromkeys(w))
 def best(text, both=False):

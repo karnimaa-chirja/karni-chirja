@@ -37,7 +37,7 @@ if (!window.IntersectionObserver) return f(true);
 new IntersectionObserver(function (L) { f(L[L.length - 1].isIntersecting && !document.hidden); }).observe(el);
 }
 var D = null, IDX = [], app = document.getElementById("app");
-var DN = { "करणी": "श्री करणी माँ", "आवड़": "श्री आवड़ माँ", "हिंगलाज": "श्री हिंगलाज माँ", "राजल": "श्री राजल माँ", "देवल": "श्री देवल माँ", "बायण": "श्री बायण माँ", "इंद्र बाईसा": "श्री इंद्र बाईसा", "माताजी": "श्री माताजी" };
+var DN = { "करणी": "श्री करणी माँ", "आवड़": "श्री आवड़ माँ", "हिंगलाज": "श्री हिंगलाज माँ", "राजल": "श्री राजल माँ", "देवल": "श्री देवल माँ", "बायण": "श्री बायण माँ", "इंद्र बाईसा": "श्री इंद्र बाईसा", "माताजी": "श्री माताजी", "चंदू": "श्री चंदू माँ", "सैणी": "श्री सैणी माँ", "चाळकनेची": "श्री चाळकनेची माँ", "सुवा": "श्री सुवा माँ", "बिरवड़": "श्री बिरवड़ माँ", "समंद माँ": "श्री समंद माँ", "दुर्गा माँ": "श्री दुर्गा माँ", "भैरवनाथ": "श्री भैरवनाथ" };
 function tagsOf() { return Object.keys(DN).filter(function (t) { return D.some(function (c) { return c.tags.indexOf(t) >= 0; }); }); }
 function dn(t) { return DN[t] || t; }
 var st = { tag: "", q: "" };
@@ -799,7 +799,7 @@ if (e.target.closest("[data-inst],.instbtn")) { e.preventDefault(); doInstall();
 if (e.target.closest(".inst .ix")) { store.set("instx", String(Date.now() + 30 * 864e5)); var b = document.querySelector(".inst"); if (b) b.remove(); }
 });
 function landing() {
-var f = document.getElementById("nf"), max = 65;
+var f = document.getElementById("nf"), max = 165;
 try {
 var all = JSON.parse(document.getElementById("aajd").textContent); max = all.length;
 var now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
@@ -817,7 +817,7 @@ if (n >= 1 && n <= max) goTo("/c/" + n + "/"); else toast("1 से " + max + " 
 function homeShow() {
 var sh = document.getElementById("show"), ni = document.getElementById("ni"), sp = document.getElementById("steps");
 if (sp && ni && !sp._d) { sp._d = 1; // "नंबर क्यों": तीनों कदम और डिब्बे का उदाहरण साथ-साथ
-var ex = ["1–65", "1–65", "जैसे 2", "जैसे 23", "जैसे 23", "जैसे 23"], k = 0, sv = false, base = ni.placeholder;
+var ex = ["1–165", "1–165", "जैसे 2", "जैसे 23", "जैसे 23", "जैसे 23"], k = 0, sv = false, base = ni.placeholder;
 seen(sp, function (v) { sv = v; });
 var iv2 = setInterval(function () {
 if (!live() || !document.body.contains(ni)) { clearInterval(iv2); return; }
@@ -855,8 +855,8 @@ function chirjaList() {
 stopReader();
 var qs = new URLSearchParams(location.search), had = document.getElementById("res"), n0 = +qs.get("n");
 st.tag = qs.get("d") || "";
-if (n0 >= 1 && n0 <= 65) { location.replace("/c/" + n0 + "/"); return; }
-document.title = (st.tag ? dn(st.tag) + " की चिरजाएँ" : "सभी 65 चिरजाएँ") + " | करणी माँ की चिरजाएँ";
+if (n0 >= 1 && n0 <= 165) { location.replace("/c/" + n0 + "/"); return; }
+document.title = (st.tag ? dn(st.tag) + " की चिरजाएँ" : "सभी 165 चिरजाएँ") + " | करणी माँ की चिरजाएँ";
 if (!had) { // दूसरी चिरजा से लौटे: build.py के SBAR जैसा ही रूप
 var tg = tagsOf(), keys = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split(" ");
 app.innerHTML =
@@ -872,7 +872,7 @@ FOOT + '</div>';
 }
 [].forEach.call(document.getElementById("chips").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === st.tag); });
 var q = document.getElementById("q"); if (st.q && !q.value) q.value = st.q; else st.q = q.value;
-q.onkeydown = function (e) { if (e.key === "Enter") { var n = parseInt(q.value, 10); if (/^\s*\d+\s*$/.test(q.value) && n >= 1 && n <= 65) nav("/c/" + n + "/"); else q.blur(); } };
+q.onkeydown = function (e) { if (e.key === "Enter") { var n = parseInt(q.value, 10); if (/^\s*\d+\s*$/.test(q.value) && n >= 1 && n <= 165) nav("/c/" + n + "/"); else q.blur(); } };
 q.oninput = function () { st.q = q.value; DP().then(list, function () { toast("नेट जाँचें"); }); };
 document.getElementById("kpb").onclick = function () { document.getElementById("kp").classList.toggle("on"); };
 document.getElementById("kp").onclick = function (e) {
@@ -1028,7 +1028,8 @@ function bjCard(v, n) {
 return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
 '<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span><b>' + esc(v[2]) + '</b><small>' + (v[5] ? vfmt(v[5]) + " बार सुना गया" : esc(v[3])) + '</small></button>';
 }
-var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji" };
+var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji", "चंदू": "chandu", "सैणी": "saini", "चाळकनेची": "chalkanechi" };
+function turl(t) { return MSL[t] ? "/mata/" + MSL[t] + "/" : "/chirja/?d=" + encodeURIComponent(t); }
 function bhajanRow(c, n) {
 if (!c.yv || !c.yv.length) return "";
 var main = c.yv.filter(function (v) { return v[6] !== "अन्य"; }), oth = c.yv.filter(function (v) { return v[6] === "अन्य"; });
@@ -1358,7 +1359,7 @@ for (j = 1; j <= Math.min(3, L.length - 1); j++) sm.push(L[(i + j) % L.length]);
 return '<section class="jud noprint"><h3>इससे जुड़ा</h3>' +
 (sg.length ? '<div class="chips judk">' + sg.slice(0, 10).map(function (v) { return '<a class="chip" href="/kalakar/' + v[1] + '/"><svg class=ic aria-hidden=true><use href=#i-mic /></svg> ' + esc(v[2]) + '</a>'; }).join("") + '</div>' : "") +
 (sm.length ? '<ul class="list card">' + sm.map(function (x) { return '<li><a href="/c/' + x.n + '/" data-go><span class="n">' + x.n + '</span><span><span class="t">' + esc(x.t) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>' : "") +
-'<div class="duo"><a class="dcard" href="/mata/' + (MSL[t] || "mataji") + '/"><b>' + dn(t) + '</b><small>सभी चिरजाएँ, कलाकार, वीडियो</small></a><a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>देवियांण</b><small>महात्मा ईसरदास जी</small></a></div></section>';
+'<div class="duo"><a class="dcard" href="' + turl(t) + '"><b>' + dn(t) + '</b><small>सभी चिरजाएँ, कलाकार, वीडियो</small></a><a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>देवियांण</b><small>महात्मा ईसरदास जी</small></a></div></section>';
 }
 function lsnRow(c, n) { // v40.1: पाठ के ऊपर खुली वीडियो-पट्टी — ज़्यादा सुने पहले (क्रम बिल्ड में)
 var l = c.yv || []; if (!l.length) return "";
@@ -1370,12 +1371,12 @@ function xsum(c) { return "कलाकार और जुड़ी चिर�
 function chirjaArticle(n, first) { // build.py के article() से अक्षरशः एक जैसा; बाद में जुड़ी चिरजाओं की जुड़ी चीज़ें बंद खाने में
 var c = D[n - 1], k = 0, ind = c["in"] || [], a = document.createElement("article");
 a.setAttribute("data-n", n);
-a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2></div><span class="abar"><span class="dtags">' + c.tags.map(function (t) { return '<a href="/mata/' + (MSL[t] || "mataji") + '/">' + dn(t) + ' ›</a>'; }).join("") + '</span>' +
+a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at"><h2 class="ctitle">' + esc(c.t) + '</h2></div><span class="abar"><span class="dtags">' + c.tags.map(function (t) { return '<a href="' + turl(t) + '">' + dn(t) + ' ›</a>'; }).join("") + '</span>' +
 '<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">' + ic("full") + '</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button>' +
 '<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">' + ic("share") + '</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf" download aria-label="PDF डाउनलोड">' + ic("pdf") + '</a>' +
 '<button class="ib fvb" type="button" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">' + ic("heart") + '</button></span></div>' +
 lsnRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
-return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.k === "दोहा" ? '<div class="h">दोहा</div>' : "") +
+return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.h || (s.k === "दोहा" ? ["दोहा"] : [])).map(function (x) { return '<div class="h">' + esc(x) + '</div>'; }).join("") +
 s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + esc(l) + '</span></div>'; }).join("") + '</div>';
 }).join("") + '</div></div>' + (c.rh || "") + '<details class="xtra noprint"' + (first ? ' open=""' : "") + '><summary>' + xsum(c) + '</summary><div class="xb">' + (first ? xtraHTML(c, n) : "") + '</div></details>';
 paintFav(a);
@@ -1495,7 +1496,7 @@ return Promise.all(g.map(function (u) { return fetch(u, { cache: "no-cache" }).t
 }
 function offlinePage() { // service worker ने /offline/ दिया: नंबर, पहले देखे पेज, नेट लौटते ही असली पेज
 var f = document.getElementById("nf"), box = document.getElementById("offp");
-if (f) f.onsubmit = function (e) { e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10); if (n >= 1 && n <= 65) nav("/c/" + n + "/"); else toast("1 से 65 तक नंबर डालें"); };
+if (f) f.onsubmit = function (e) { e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10); if (n >= 1 && n <= 165) nav("/c/" + n + "/"); else toast("1 से 165 तक नंबर डालें"); };
 winOn("online", function () { location.reload(); });
 if (!box || !("caches" in window)) return;
 Promise.all(["kc-pages", "kc-keep"].map(function (k) { return caches.open(k).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.slice(-40).filter(function (r) { return !/\.pdf|\/c\/|\/offline\//.test(r.url); }).map(function (r) { return c.match(r).then(function (x) { return x.text(); }).then(function (t) { var m = t.match(/<title>([^<|]*)/), u = new URL(r.url).pathname; return m && [u, m[1].split(" — ")[0].trim()]; }); })); }); }); })).then(function (A) {

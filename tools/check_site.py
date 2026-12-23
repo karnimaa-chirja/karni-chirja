@@ -22,7 +22,7 @@ for f in pages + more:
             if not seen[u]: bad.append(f"टूटा लिंक {u} — {f.relative_to(OUT)}")
 D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 lines = {c["n"]: [l for s in c["s"] for l in s["l"]] for c in D}
-if sorted(lines) != list(range(1, 66)): bad.append("65 चिरजाओं के नंबर ठीक नहीं")
+if sorted(lines) != list(range(1, len(D) + 1)) or len(D) < 165: bad.append("चिरजाओं के नंबर ठीक नहीं")
 # v52: पुस्तक का पाठ ऊपर, पहले वाला पाठ (chirja.json) नीचे — दोनों अक्षरशः मिलाओ
 _rp = ROOT / "data/pustak/roop.json"
 RP = {int(k): [l for s in v["s"] for l in s["l"]] for k, v in json.load(open(_rp, encoding="utf-8"))["पाठ"].items()} if _rp.exists() else {}
@@ -35,7 +35,7 @@ for n, L in lines.items():
     p = OUT / f"c/{n}/index.html"
     got = [html.unescape(x) for x in re.findall(r'<div class="ln[^"]*" data-l="\d+-\d+"><span>(.*?)</span></div>', p.read_text(encoding="utf-8"), re.S)] if p.exists() else None
     if got != L: bad.append(f"चिरजा {n}: पाठ अलग या पेज नहीं")
-print(f"लिंक: {len(pages)} पेज, {len(seen)} अलग पते; 65 चिरजा-पाठ जाँचे; गड़बड़ {len(bad)}")
+print(f"लिंक: {len(pages)} पेज, {len(seen)} अलग पते; {len(D)} चिरजा-पाठ जाँचे; गड़बड़ {len(bad)}")
 # v41: जुड़ाव-नाप — मुख्य पेज से हर पेज तक रास्ता, और किस प्रकार के पेज से किस तक
 import collections
 KIND = {"c": "चिरजा", "chirja": "चिरजा", "mata": "माँ", "kalakar": "कलाकार", "sahitya": "साहित्य", "kosh": "कोश"}
@@ -69,7 +69,7 @@ if "--quick" not in sys.argv:
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
     P = ["/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
-         "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in range(1, 66)]
+         "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in list(range(1, 66)) + list(range(66, len(D) + 1, 6))]
     JS = """()=>{const W=innerWidth,o=[];for(const x of document.querySelectorAll('#app *,.tabbar *')){const r=x.getBoundingClientRect();if(!r.width||r.right<=W+1)continue;let c=0;for(let q=x.parentElement;q;q=q.parentElement)if(getComputedStyle(q).overflowX!='visible'){c=1;break}if(!c)o.push(x.className||x.tagName)}return [document.documentElement.scrollWidth-W,o.slice(0,3)]}"""
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -99,7 +99,7 @@ if "--quick" not in sys.argv:
           const s=f(P(await (await fetch('/c/'+n+'/')).text(),'#flow article'));
           document.querySelector('#res a[href="/c/'+n+'/"]').click();let j=null;for(let i=0;i<40&&!j;i++){await new Promise(r=>setTimeout(r,50));j=document.querySelector('#flow article[data-n="'+n+'"]')}
           if(!j)return 'नहीं खुला';j=f(P(j.outerHTML,'article'));if(s===j)return '';let i=0;while(s[i]===j[i])i++;return s.slice(Math.max(0,i-40),i+60)+' ≠ '+j.slice(Math.max(0,i-40),i+60)}"""
-        for n in range(1, 66):
+        for n in range(1, len(D) + 1):
             d = g.evaluate(NZ, n)
             if d: bad.append(f"चिरजा {n}: build और app.js का पेज अलग: {d}")
             g.goto(base + "/chirja/", wait_until="load"); g.wait_for_timeout(60)
@@ -110,8 +110,8 @@ if "--quick" not in sys.argv:
         g.goto(base + "/c/6"); g.wait_for_timeout(500)
         if not g.url.endswith("/c/6/") or not g.query_selector(".ln"): bad.append(f"/c/6 (बिना /) नहीं खुला: {g.url}")
         c.set_offline(True)
-        for u, js, need in (("/", "document.querySelectorAll('.doors a, .hub a, a').length", 20), ("/c/12/", "document.querySelectorAll('#flow article[data-n=\"12\"] .ln').length", len(lines[12])), ("/c/65/", "document.querySelectorAll('#flow article[data-n=\"65\"] .ln').length", len(lines[65])),
-                            ("/chirja/", "document.querySelectorAll('#res li').length", 65), ("/sahitya/isardas-ji/hariras/", "document.querySelectorAll('.rread .ln, .rread p, .rd .ln, .ln').length", 100), ("/kalakar/", "document.querySelectorAll('[data-offline]').length", 1)):
+        for u, js, need in (("/", "document.querySelectorAll('.doors a, .hub a, a').length", 20), ("/c/12/", "document.querySelectorAll('#flow article[data-n=\"12\"] .ln').length", len(lines[12])), ("/c/165/", "document.querySelectorAll('#flow article[data-n=\"165\"] .ln').length", len(lines[165])),
+                            ("/chirja/", "document.querySelectorAll('#res li').length", len(D)), ("/sahitya/isardas-ji/hariras/", "document.querySelectorAll('.rread .ln, .rread p, .rd .ln, .ln').length", 100), ("/kalakar/", "document.querySelectorAll('[data-offline]').length", 1)):
             g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
             try: g.goto(base + u, timeout=9000); g.wait_for_timeout(900); k = g.evaluate(js)
             except Exception as x: k = -1; er.append(str(x)[:80])

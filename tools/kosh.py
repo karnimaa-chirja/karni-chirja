@@ -128,7 +128,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     maa_vids = [v for v in V if re.search(r"चिरजा|माता|माँ|मां|करणी|करनी|आवड|देवी|भवानी|रातीजगा", v["t"] + v["on"])]
     put("/kosh/maa/", "माँ का गुणगान — अन्य चिरजाएँ, स्तुतियाँ, छंद", "माँ का गुणगान",
         f'<p class="intro">करणी माँ, आवड़ माँ, हिंगलाज माँ और सभी शक्तियों की <b>{len(maa)}</b> चिरजाएँ, गीत, छंद, दोहे और लेख — '
-        f'देवी के अनुसार, फिर विधा के क्रम में। हमारी <a href="/chirja/">मुख्य 65 चिरजाएँ</a> अलग हैं, वे वैसी ही रहेंगी।</p>'
+        f'देवी के अनुसार, फिर विधा के क्रम में। हमारी <a href="/chirja/">मुख्य चिरजाएँ</a> अलग हैं, वे वैसी ही रहेंगी।</p>'
         + NOTE + f'<div class="chips">{"".join(chips)}</div>' + "".join(parts)
         + (f'<h2 class="sec">🎵 माँ के चिरजा-वीडियो <small class="cnt">{len(maa_vids)}</small></h2><div class="ytg">{"".join(ytbtn(v["v"]) for v in maa_vids)}</div>' if maa_vids else ""),
         sub=f"{len(maa)} रचनाएँ · charans.org सूची")

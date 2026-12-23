@@ -1,9 +1,10 @@
 """Temple QR poster (A4 PDF).  Usage: python3 tools/poster.py [SITE_URL]"""
-import io, base64, sys
+import io, base64, json, sys
 from pathlib import Path
 import qrcode
 from weasyprint import HTML, CSS
 ROOT = Path(__file__).resolve().parent.parent
+N = len(json.load(open(ROOT / "data/chirja.json", encoding="utf-8")))
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://karni-chirja.web.app").rstrip("/")
 q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)
 q.add_data(SITE + "/?src=poster"); q.make()
@@ -16,7 +17,7 @@ html = f"""<html lang="hi"><body><div class="p">
 <p class="how">📷 कैमरा खोलो, स्कैन करो</p>
 <div class="qr"><img src="data:image/png;base64,{img}"></div>
 <p class="url">{SITE.replace('https://','')}</p>
-<p class="f">65 चिरजा · हर चिरजा का नंबर · बड़े अक्षर · मुफ़्त · बिना ऐप</p>
+<p class="f">{N} चिरजाएँ · हर चिरजा का नंबर · बड़े अक्षर · मुफ़्त · बिना ऐप</p>
 <p class="cr">संकलन एवं सेवा: विक्रम चारण, बाड़मेर (राजस्थान)</p></div></body></html>"""
 css = f"""@font-face{{font-family:M;src:url({f})}}@font-face{{font-family:M;src:url({fb});font-weight:700}}
 @page{{size:A4;margin:12mm}}body{{font-family:M;margin:0}}
