@@ -6,7 +6,12 @@ import json, re, sys
 from pathlib import Path
 from docx import Document
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "tools"))
-P = [(p.style.name, p.text) for p in Document(sys.argv[1]).paragraphs]; FULL = "--anumati" in sys.argv
+# Word में टूटे शब्द — सिर्फ़ विक्रम जी की पुष्टि से (23-12-2026)
+SUDHAR = {"बीस ह थी सेवगरी बाहर मांकरणी मे हाई": "बीस हथी सेवग री बाहर मां करणी मेहाई", "कर नल तेरो काज तूं ही सार दी जिये": "करनल तेरो काज तूं ही सार दीजिये"}
+def sudh(t):
+    for a, b in SUDHAR.items(): t = t.replace(a, b)
+    return t
+P = [(p.style.name, sudh(p.text)) for p in Document(sys.argv[1]).paragraphs]; FULL = "--anumati" in sys.argv
 def blk(a, b):
     """[(शैली, [पंक्तियाँ])] — खाली पंक्ति पर नया अंतरा"""
     out, cur = [], []
