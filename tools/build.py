@@ -275,7 +275,7 @@ def page(path, title, desc, body, extra_head="", og=None):
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
 <link rel="stylesheet" href="/app.css?v={ASSET_V}">{pre}{GA_HEAD}{extra_head}
-<script>try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||Date.now()<+(localStorage.getItem("instx")||0)||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}</script>
+<script>try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
 </head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={ASSET_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -749,7 +749,7 @@ SHOW = ('<div class="show" id="show" role="region" aria-label="चित्र">
 _stp = lambda k, t, on="": f'<li{on}>{ui.ic(k, "ti")}<span>{t}</span></li>'
 STEPS = '<ol class="steps" id="steps">' + _stp("speak", "एक जन नंबर बोले", ' class="on"') + _stp("phonein", "सब फ़ोन में लिखें") + _stp("group", "सब साथ गाएँ") + '</ol>'
 ACCB = ('<button id="accbar" type="button" class="accbar noprint" data-acc=""><span class="ai">' + ui.ic("user") + '</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i></button>') if FB_HEAD else ""
-INSTB = '<div class="inst noprint"><span class="ii">माँ</span><span class="it"><b>ऐप की तरह सेव करें</b><small>फ़ोन में रहेगा · बिना नेट भी खुलेगा</small></span><button class="go1" type="button" data-inst>सेव करें</button><button class="ix" type="button" aria-label="बंद करें">✕</button></div>'
+APPSV = '<button class="appsv noprint" type="button" data-inst><span class="n">' + ui.ic("save") + '</span><span><small>ऐप के रूप में</small><b>सेव करें</b></span></button>'  # v64: सेव होते ही html.noinst से हटता है
 import datetime as _dt
 _ajc = D[(_dt.date.today().timetuple().tm_yday * 7) % len(D)]  # app.js रोज़ इसे उस दिन की चिरजा से बदलता है
 AAJ = f'<a class="aajl" href="/c/{_ajc["n"]}/"><span class="n">{_ajc["n"]}</span><span class="ax"><small>आज की चिरजा</small><span class="t">{e(_ajc["t"])}</span></span><i class="cv">›</i></a>'
@@ -759,10 +759,10 @@ HOME = (
     '<button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button>'
     '<section class="hero">' + SHOW + '</section>'
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'
-    + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small>देशनोक व दूसरे धाम · माँ चुनें · {len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") +
+    + '<div class="adsv">' + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small><span class="adl">देशनोक व दूसरे धाम · माँ चुनें · </span>{len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") + APPSV + '</div>' +
     f'<form class="numbar nb2" id="nf" action="/chirja/"><label class="nbl" for="ni"><b>चिरजा नंबर</b><small>जागरण में सब साथ गाएँ</small></label><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
     '<div class="card aaj" id="cont"></div>' + f'<div class="card aaj" id="aaj">{AAJ}</div>'
-    f'<div class="duo" id="duo">{ACCB}{INSTB}</div>'
+    f'<div class="duo" id="duo">{ACCB}</div>'
     + MRING + (f'<div class="sech"><h2>करणी माँ के परचे</h2><a href="/mata/karni/charitra/">सभी {len(_KP)} ›</a></div>' + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "") + ARING +
     '<div id="hfav"></div>' + hot_html() +
     f'<div class="sech"><h2>माँ का गुणगान</h2><a href="/mata/">सभी {len(MORDER)} ›</a></div>{MTILES}'
@@ -878,7 +878,7 @@ page("/404/", f"पेज नहीं मिला | {NAME}", "यह पेज
 shutil.rmtree(OUT / "404")
 
 # manifest + icons
-(OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone",
+(OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone", "related_applications": [{"platform": "webapp", "url": SITE + "/manifest.webmanifest"}], "prefer_related_applications": False,
     "shortcuts": [{"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "साहित्य", "url": "/sahitya/"}, {"name": "ज्ञान-कोश", "url": "/kosh/"}], "background_color": "#FFF8E7", "theme_color": "#7B1E1E",
     "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False), encoding="utf-8")
 from PIL import Image, ImageDraw, ImageFont

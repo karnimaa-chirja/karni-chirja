@@ -767,31 +767,38 @@ if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preven
 winOn("popstate", function () { if (keepP()) return; route(); });
 var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
 var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600"><svg class=ic aria-hidden=true><use href=#i-chat /></svg> सुझाव / संपर्क: 9509553600</a> · <a href="/about/" data-go>परिचय</a></div>';
-var deferredPrompt = null;
 function standalone() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
-winOn("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; showInstall(); });
-winOn("appinstalled", function () { store.set("inst", "done"); var b = document.querySelector(".inst"); if (b) b.remove(); toast("✓ ऐप फ़ोन में सेव हो गया"); });
+function canInst() { if (!standalone() && store.get("inst", "") === "done") store.set("inst", ""); } // Chrome यह तभी भेजता है जब ऐप फ़ोन में न हो → हटाया गया ऐप, बटन लौटे
+winOn("beforeinstallprompt", function (e) { e.preventDefault(); window.__kcDP = e; canInst(); showInstall(); });
+function instDone() { store.set("inst", "done"); window.__kcDP = null; showInstall(); }
+winOn("appinstalled", function () { instDone(); toast("✓ ऐप फ़ोन में सेव हो गया"); });
 function showInstall() {
+if (window.__kcDP) canInst();
+if (standalone()) store.set("inst", "done");
+else if (!window.__kcIR && navigator.getInstalledRelatedApps) { window.__kcIR = 1; navigator.getInstalledRelatedApps().then(function (r) { if (r && r.length) instDone(); }).catch(function () {}); }
 var no = standalone() || store.get("inst", "") === "done", hide = no || Date.now() < +store.get("instx", "0"), bs = document.querySelectorAll(".inst");
+document.documentElement.classList.toggle("noinst", no);
 [].forEach.call(document.querySelectorAll(".instbtn"), function (b) { b.hidden = no; });
-if (bs.length) { if (hide) [].forEach.call(bs, function (b) { b.remove(); }); return; } // मुख्य पेज पर पहले से बना है
+if (bs.length) { if (hide) [].forEach.call(bs, function (b) { b.remove(); }); return; }
 if (hide) return;
 var art = document.querySelector("#flow article .xb"); if (!art) return; // बाकी पेजों पर सिर्फ़ चिरजा के बाद — पढ़ने के बीच नहीं
 var b = document.createElement("div"); b.className = "inst noprint";
 b.innerHTML = '<span class="ii">माँ</span><span class="it"><b>इसे ऐप की तरह सेव करें</b><small>फ़ोन में रहेगा · बिना नेट भी खुलेगा</small></span><button class="go1" type="button" data-inst>सेव करें</button><button class="ix" type="button" aria-label="बंद करें">✕</button>';
 art.appendChild(b);
 }
-function doInstall() {
-if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(function (r) { if (r.outcome === "accepted") store.set("inst", "done"); deferredPrompt = null; }); return; }
+function doInstall(k) { // पेज अभी-अभी खुला हो तो Chrome का मौक़ा आने तक 2 सेकंड रुको, फिर कदम
+if (!window.__kcDP && "onbeforeinstallprompt" in window && (k || performance.now() < 6000) && (k || 0) < 10) { setTimeout(function () { doInstall((k || 0) + 1); }, 200); return; }
+if (document.querySelector(".isteps")) return;
+var dp = window.__kcDP; if (dp) { window.__kcDP = null; dp.prompt(); dp.userChoice.then(function (r) { if (r.outcome === "accepted") instDone(); }); return; }
 var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), inapp = /WhatsApp|FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua), steps;
 if (inapp) steps = ["यह पेज अभी WhatsApp या किसी ऐप के अंदर खुला है।", "ऊपर दाएँ <b>⋮</b> दबाएँ → <b>Chrome में खोलें</b> (iPhone पर <b>Safari में खोलें</b>)।", "फिर वहाँ फिर से <b>सेव करें</b> दबाएँ।"];
 else if (ios) steps = ["नीचे बीच में <b>शेयर ⬆</b> बटन दबाएँ।", "सूची में <b>होम स्क्रीन पर जोड़ें</b> (Add to Home Screen) चुनें।", "ऊपर <b>जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
 else steps = ["ऊपर दाएँ Chrome का <b>⋮</b> मेन्यू दबाएँ।", "<b>ऐप इंस्टॉल करें</b> या <b>होम स्क्रीन में जोड़ें</b> चुनें।", "<b>इंस्टॉल / जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
 var sh = document.createElement("div"); sh.className = "sheet";
-sh.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b><svg class=ic aria-hidden=true><use href=#i-phone /></svg> फ़ोन में ऐप की तरह सेव करें</b><ol class="isteps">' + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>';
+sh.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b><svg class=ic aria-hidden=true><use href=#i-phone /></svg> फ़ोन में ऐप की तरह सेव करें</b><ol class="isteps">' + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>' + (inapp ? "" : '<button class="btn sm isdone" type="button">✓ मैंने सेव कर लिया</button>');
 document.body.appendChild(sh);
 function shut() { sh.remove(); ovShut(shut); } ovOpen(shut);
-sh.onclick = function (e) { if (e.target.closest(".sx")) shut(); };
+sh.onclick = function (e) { if (e.target.closest(".isdone")) { instDone(); shut(); } else if (e.target.closest(".sx")) shut(); };
 }
 docOn("click", function (e) {
 if (!e.target.closest) return;

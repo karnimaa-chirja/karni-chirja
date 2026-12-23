@@ -1153,3 +1153,11 @@ html.safull .rcl .ln{line-height:1.62}
 .samini.wait .apb{animation:sawait 1s ease-in-out infinite alternate}@keyframes sawait{to{opacity:.35}}
 .rc{gap:6px}.rcn{min-width:66px}.rcn i{margin-right:29px}.shc{top:29px;bottom:auto;right:0;width:28px;height:34px;background:none;box-shadow:none;border-radius:8px}html.bw .shc{border:0}
 html.safull .rcn i{margin-right:0}
+/* ===== v64: लाइव दर्शन + "ऐप के रूप में सेव करें" एक पट्टी में ===== */
+.adsv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.adsv .adhome{margin:0;min-width:0;padding:8px 10px;gap:8px}
+.adsv .adhome .cv,.adsv .adl{display:none}.adsv .adhome .n{width:34px;height:34px;flex:none}.adsv .adhome b{font-size:15px;line-height:1.3}
+.appsv{display:flex;align-items:center;gap:9px;min-width:0;min-height:60px;padding:8px 10px;border:0;border-radius:18px;background:linear-gradient(135deg,#8B1E1E,#C2571A);color:#fff;box-shadow:var(--sh);font-family:inherit;text-align:left;cursor:pointer}
+.appsv .n{flex:none;width:38px;height:38px;border-radius:50%;background:#FFD54A;color:#6E1414;display:flex;align-items:center;justify-content:center}.appsv .n .ic{width:23px;height:23px}
+.appsv small{display:block;font-size:13px;line-height:1.3;color:#FFE9C2}.appsv b{display:block;font-size:17px;line-height:1.3}
+.noinst .appsv{display:none}.noinst .adsv{grid-template-columns:1fr}.noinst .adsv .adl{display:inline}.noinst .adsv .adhome .cv{display:block}
+html.bw .appsv{background:#000}.isdone{margin-top:10px}
