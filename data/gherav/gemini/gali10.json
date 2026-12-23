@@ -13,15 +13,9 @@
 },
 "SFQpSKU0ajo": {
 "id": "SFQpSKU0ajo",
-"rakho": true,
-"karan": "जोगणी माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जोगणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "जोगणी माता (सामान्य भजन)",
+"m": "gemini-3-flash-preview"
 },
 "l2mSTBXd9WE": {
 "id": "l2mSTBXd9WE",
@@ -31,15 +25,9 @@
 },
 "Oo71XMJExcI": {
 "id": "Oo71XMJExcI",
-"rakho": true,
-"karan": "भैरव स्तुति",
-"kalakar": "सुरेन्द्र सिंह रतनू जी",
-"artist_english": "Surendra Singh Ratnu Ji",
-"tek": "भैरव आवजो काशी रा बाशी",
-"devi": "भैरव",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी स्तुति",
+"m": "gemini-3-flash-preview"
 },
 "rXDEnSdpMcI": {
 "id": "rXDEnSdpMcI",
@@ -86,14 +74,14 @@
 "HDzEhcn_Jlk": {
 "id": "HDzEhcn_Jlk",
 "rakho": true,
-"karan": "राजल बाईसा",
+"karan": "राजल माता (चारण शक्ति) कथा",
 "kalakar": "भीखाराम जाजड़ा जी",
-"artist_english": "Bhikharam Jajda ji",
-"tek": "",
-"devi": "राजल बाईसा",
+"artist_english": "Bhikharam Jajra जी",
+"tek": "राजल बाई राजा पिथु की कथा",
+"devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "OMms8OfCGPw": {
 "id": "OMms8OfCGPw",
@@ -115,15 +103,9 @@
 },
 "4RPpF5RmDTc": {
 "id": "4RPpF5RmDTc",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "सम्पत लाल उपाध्याय जी",
-"artist_english": "Sampat Lal Upadhyay Ji",
-"tek": "मैया थारे भूरोडे भाकर में सिंघड़ो गाजियो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सुंधा माता",
+"m": "gemini-3.5-flash"
 },
 "ESQGvtia95k": {
 "id": "ESQGvtia95k",

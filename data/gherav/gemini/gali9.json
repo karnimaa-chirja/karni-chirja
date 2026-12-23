@@ -139,39 +139,21 @@
 },
 "zjqX851co6I": {
 "id": "zjqX851co6I",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "मारा माताजी मनडा री पूरी कर दो आस",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "_McAtTGeBu0": {
 "id": "_McAtTGeBu0",
-"rakho": true,
-"karan": "खिमाज माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "कुलदेवी माता ऐडा फुल गुलाबी जेड़ा",
-"devi": "खिमाज माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खीमज माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "H5GquBPQ_bs": {
 "id": "H5GquBPQ_bs",
-"rakho": true,
-"karan": "खीमज माता चिरजा",
-"kalakar": "रामेश्वर माली जी",
-"artist_english": "Rameshwar Mali Ji",
-"tek": "हमके अवसरिये वेगा आवजो खीमजमाता",
-"devi": "खीमज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खीमज माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "ldQdFblae0A": {
 "id": "ldQdFblae0A",
@@ -194,26 +176,20 @@
 "zR2oV6TO_g0": {
 "id": "zR2oV6TO_g0",
 "rakho": true,
-"karan": "छावली (चारण-शक्ति)",
+"karan": "चारण शक्ति (माताजी की छावली)",
 "kalakar": "मदन राणा ऊदट जी",
-"artist_english": "Madan Rana Udat Ji",
-"tek": "भुरे भाखरिये छावली माता जी की",
-"devi": "छावली माता",
+"artist_english": "Madan Rana Udat",
+"tek": "भुरे भाखरिये छावली",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "6Nvvq7LSxHo": {
 "id": "6Nvvq7LSxHo",
-"rakho": true,
-"karan": "भटियाणी माँ (चारण-शक्ति)",
-"kalakar": "लालचंद राणा जी",
-"artist_english": "Lalchand Rana Ji",
-"tek": "भटियाणी माँ की छावली",
-"devi": "भटियाणी माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं (भटियाणी)",
+"m": "gemini-3-flash-preview"
 },
 "4Gw2YqkrH_s": {
 "id": "4Gw2YqkrH_s",
@@ -229,15 +205,9 @@
 },
 "8dKvbi2ZCMs": {
 "id": "8dKvbi2ZCMs",
-"rakho": true,
-"karan": "भैरव नाथ चिरजा",
-"kalakar": "शंकरदान बिठू (बासनी, जोधपुर) जी",
-"artist_english": "Shankar Dan Bithu",
-"tek": "हेत तज कैथ गया लटियाल",
-"devi": "लटियाल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव जी का भजन",
+"m": "gemini-3-flash-preview"
 },
 "78-arl75q58": {
 "id": "78-arl75q58",
@@ -259,15 +229,9 @@
 },
 "ieVONnMjDew": {
 "id": "ieVONnMjDew",
-"rakho": true,
-"karan": "देवल माता",
-"kalakar": "मंदन राणा ऊंदट जी",
-"artist_english": "Mandan Rana Undat ji",
-"tek": "ऊँचो थारो देवलं माँ ऊँजलो",
-"devi": "देवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अम्बे माता भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "-i6mOHSsO24": {
 "id": "-i6mOHSsO24",
@@ -290,14 +254,14 @@
 "HqiKR-EOAtM": {
 "id": "HqiKR-EOAtM",
 "rakho": true,
-"karan": "खिवलं माता चिरजा",
-"kalakar": "मदन राणा जी",
-"artist_english": "Madan Rana ji",
+"karan": "खिवल माता (चारण शक्ति) छावली",
+"kalakar": "",
+"artist_english": "",
 "tek": "खिवलं माँ की छावली",
-"devi": "खिवलं माता",
+"devi": "खिवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ZEV9MEDU16Y": {
 "id": "ZEV9MEDU16Y",

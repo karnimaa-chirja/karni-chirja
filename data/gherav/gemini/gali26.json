@@ -217,15 +217,9 @@
 },
 "RiV_BWla7Ts": {
 "id": "RiV_BWla7Ts",
-"rakho": true,
-"karan": "सिकोतर माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सिकोतर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "सिकोतर माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "rxkfPB6NmSs": {
 "id": "rxkfPB6NmSs",
@@ -289,15 +283,9 @@
 },
 "htSK_S1ATjM": {
 "id": "htSK_S1ATjM",
-"rakho": true,
-"karan": "मेलडी माँ डाकला",
-"kalakar": "Sonal Sangar जी",
-"artist_english": "Sonal Sangar",
-"tek": "",
-"devi": "मेलडी माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "मेलडी माता",
+"m": "gemini-3-flash-preview"
 },
 "bgV_EzopsIU": {
 "id": "bgV_EzopsIU",
@@ -673,15 +661,9 @@
 },
 "jTwoHViSvI4": {
 "id": "jTwoHViSvI4",
-"rakho": true,
-"karan": "देवल माँ प्रवचन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन",
+"m": "gemini-3-flash-preview"
 },
 "1MYuaIy-YM4": {
 "id": "1MYuaIy-YM4",
@@ -703,39 +685,33 @@
 },
 "bMu3IyU_Bt4": {
 "id": "bMu3IyU_Bt4",
-"rakho": true,
-"karan": "मोमाई माता प्रवचन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोमाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मोमाई माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "s4-0oBp_b4E": {
 "id": "s4-0oBp_b4E",
 "rakho": true,
-"karan": "सोनल माता चिरजा",
-"kalakar": "घनश्याम झूला जी",
-"artist_english": "Ghanshyam Zula Ji",
-"tek": "जलजे बावड़ी मारी रे सोनबाई मावड़ी मारी रे",
+"karan": "चारण शक्ति (सोनल माता)",
+"kalakar": "Ganshyam Zula जी",
+"artist_english": "Ganshyam Zula",
+"tek": "Jalje Bavdi Mari Re Sonbai Mavdi Mari Re",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Y1--E5MyS7U": {
 "id": "Y1--E5MyS7U",
 "rakho": true,
-"karan": "सोनल माता चिरजा",
-"kalakar": "घनश्याम झूला जी",
-"artist_english": "Ghanshyam Zula Ji",
-"tek": "आई सोनल मां बहु कृपाळी",
+"karan": "चारण शक्ति (सोनल माता)",
+"kalakar": "Ganshyam Zula जी",
+"artist_english": "Ganshyam Zula",
+"tek": "Aai Sonal Ma Bahu Kripadi",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "WnDZQZJZrXI": {
 "id": "WnDZQZJZrXI",
@@ -745,27 +721,21 @@
 },
 "oxiUYiVALXw": {
 "id": "oxiUYiVALXw",
-"rakho": true,
-"karan": "मसाणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "Dil Thi Vali Maa Masani",
-"devi": "मसाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मसाणी माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "zekDp68JUXQ": {
 "id": "zekDp68JUXQ",
 "rakho": true,
-"karan": "सोनल माता चिरजा",
+"karan": "चारण शक्ति (सोनल माता)",
 "kalakar": "राजभा गढ़वी जी",
-"artist_english": "Rajbha Gadhvi Ji",
-"tek": "Pahelo Gadvaiyo Maa",
+"artist_english": "Rajbha Gadhvi",
+"tek": "પહેલો ઘડવૈયો માં",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "8L6sq5t4g9g": {
 "id": "8L6sq5t4g9g",
@@ -788,14 +758,14 @@
 "RWNxpP4jdmw": {
 "id": "RWNxpP4jdmw",
 "rakho": true,
-"karan": "देवल माता दर्शन",
+"karan": "चारण शक्ति (देवल माता)",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "U445A1PpxpU": {
 "id": "U445A1PpxpU",
@@ -823,51 +793,33 @@
 },
 "g5Z6uabzXls": {
 "id": "g5Z6uabzXls",
-"rakho": true,
-"karan": "मसाणी माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "મસાણી માં ની આરતી",
-"devi": "मसाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं (मसाणी)",
+"m": "gemini-3-flash-preview"
 },
 "FPgBWbH0-oA": {
 "id": "FPgBWbH0-oA",
 "rakho": true,
-"karan": "मोगल माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति (मोगल माँ)",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ganashyam Zula",
 "tek": "नमो मंगला रूप मोगल माडी",
-"devi": "मोगल माता",
+"devi": "मोगल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "T6aUc2jFkPE": {
 "id": "T6aUc2jFkPE",
-"rakho": true,
-"karan": "मोगल माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "કટારી",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (मोमाय माता)",
+"m": "gemini-3-flash-preview"
 },
 "zi-5Rs4BHFU": {
 "id": "zi-5Rs4BHFU",
-"rakho": true,
-"karan": "मोमाय माताजी आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोमाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (मोमाय माता)",
+"m": "gemini-3-flash-preview"
 },
 "TdjES9gz5uo": {
 "id": "TdjES9gz5uo",
@@ -890,26 +842,26 @@
 "qlX97mhh2Xc": {
 "id": "qlX97mhh2Xc",
 "rakho": true,
-"karan": "चारण साहित्य/स्तुति",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति (भगवती)",
+"kalakar": "यशवंत लांबा जी",
+"artist_english": "Yashvant Lamba",
 "tek": "जय जय भगवती",
-"devi": "भगवती",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ICaWvMObiWI": {
 "id": "ICaWvMObiWI",
 "rakho": true,
-"karan": "आई श्री देवश्री माताजी पाठोत्सव",
-"kalakar": "जयश्रीदास माताजी जी",
-"artist_english": "JayshriDas Mataji",
+"karan": "चारण-शक्ति (देवश्री माँ)",
+"kalakar": "पुनसी गढवी जी व जयश्रीदास माताजी व जितुगिरी गोस्वामी जी",
+"artist_english": "Punsi Gadhvi & JayshriDas Mataji & Jitugiri Goswami",
 "tek": "",
-"devi": "देवश्री माताजी",
+"devi": "देवश्री माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "v7e-DaAIX4c": {
 "id": "v7e-DaAIX4c",
@@ -926,26 +878,26 @@
 "mNiMQE_woIY": {
 "id": "mNiMQE_woIY",
 "rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "हकभा गढ़वी जी",
+"karan": "चारण-शक्ति (चिरजा)",
+"kalakar": "हाकाभा गढवी जी",
 "artist_english": "Hakabha Gadhvi",
-"tek": "",
+"tek": "माताजी नी चरज",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "zQWzaZgSXXU": {
 "id": "zQWzaZgSXXU",
 "rakho": true,
-"karan": "माताजी सपाखरु",
-"kalakar": "अनुभा गढ़वी जी",
+"karan": "चारण-शक्ति (सपाखरु)",
+"kalakar": "अनुभा गढवी जी",
 "artist_english": "Anubha Gadhvi",
 "tek": "बाइ आविए सँकटाँ पडये",
-"devi": "माताजी",
+"devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3OXFY3OIcv8": {
 "id": "3OXFY3OIcv8",
@@ -1027,39 +979,21 @@
 },
 "UgmXxv7EC4Y": {
 "id": "UgmXxv7EC4Y",
-"rakho": true,
-"karan": "मोगल/मेलडी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Maa Taro Saharo",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य भक्ति गीत",
+"m": "gemini-3-flash-preview"
 },
 "fQQEQFhWlYM": {
 "id": "fQQEQFhWlYM",
-"rakho": true,
-"karan": "खोडियार माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "ખોડિયાર માવતર મારા",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3-flash-preview"
 },
 "DC7I4LZFLVE": {
 "id": "DC7I4LZFLVE",
-"rakho": true,
-"karan": "मोमाई माता उत्सव",
-"kalakar": "विशाल गढ़वी जी व जिग्नेश गढ़वी जी",
-"artist_english": "Vishal Gadhvi Ji & Jignesh Gadhvi Ji",
-"tek": "",
-"devi": "मोमाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा/रासोत्सव",
+"m": "gemini-3-flash-preview"
 },
 "gGo-Ywb7muY": {
 "id": "gGo-Ywb7muY",
@@ -1076,50 +1010,44 @@
 "DaF_SYw8pJc": {
 "id": "DaF_SYw8pJc",
 "rakho": true,
-"karan": "माताजी",
-"kalakar": "विजय गढवी जी",
-"artist_english": "Vijay Gadhvi ji",
-"tek": "Nathi Beri Thai",
+"karan": "माताजी की चिरजा",
+"kalakar": "",
+"artist_english": "",
+"tek": "नथी बेरी थई",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "da-pAeRUeT8": {
 "id": "da-pAeRUeT8",
 "rakho": true,
-"karan": "देवल माता",
+"karan": "देवल माता (चारण शक्ति) दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देवल माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "SLQVbx9Vgvc": {
 "id": "SLQVbx9Vgvc",
 "rakho": true,
-"karan": "सोनल माता",
-"kalakar": "श्याम गढवी जी",
-"artist_english": "Shyam Gadhvi ji",
+"karan": "सोनल माता (चारण शक्ति) आराधना",
+"kalakar": "",
+"artist_english": "",
 "tek": "ભજુ તુને ભવાની સોનલ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dGV0wVsx_5Q": {
 "id": "dGV0wVsx_5Q",
-"rakho": true,
-"karan": "माताजी",
-"kalakar": "प्रवीण लुणी जी",
-"artist_english": "Pravin Luni ji",
-"tek": "જાગ જે માતા તારી જરૂર પડી",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "krF5xnY4K1o": {
 "id": "krF5xnY4K1o",
@@ -1136,14 +1064,14 @@
 "jPFLE-xGVCI": {
 "id": "jPFLE-xGVCI",
 "rakho": true,
-"karan": "सोनल माता",
-"kalakar": "विशालदान गढवी जी",
-"artist_english": "Vishaldan Gadhvi Ji",
+"karan": "बनु माँ (चारण शक्ति) पुण्यतिथि",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
-"devi": "सोनल माता",
+"devi": "बनु माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Gffj98ifWos": {
 "id": "Gffj98ifWos",
@@ -1369,27 +1297,15 @@
 },
 "fzuxQ4TgGJg": {
 "id": "fzuxQ4TgGJg",
-"rakho": true,
-"karan": "जोगणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Mata Mari Jogani",
-"devi": "जोगणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जोगाणी माता",
+"m": "gemini-3.5-flash"
 },
 "g3dfw531NQs": {
 "id": "g3dfw531NQs",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Duniya Mena Mare",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मेलडी माता/सामान्य माताजी",
+"m": "gemini-3.5-flash"
 },
 "7dHOEfh6MfI": {
 "id": "7dHOEfh6MfI",

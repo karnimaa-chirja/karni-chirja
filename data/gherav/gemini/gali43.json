@@ -74,26 +74,20 @@
 "1Pxj3tWRSLU": {
 "id": "1Pxj3tWRSLU",
 "rakho": true,
-"karan": "देवियांण पाठ",
-"kalakar": "",
-"artist_english": "",
+"karan": "देवियांण पाठ (चारण-शक्ति)",
+"kalakar": "कीर्तिदान गढवी जी",
+"artist_english": "Kirtidan Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "rax5m_0QJZo": {
 "id": "rax5m_0QJZo",
-"rakho": true,
-"karan": "सुरजल माताजी महिमा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सुरजल माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य माताजी",
+"m": "gemini-3-flash-preview"
 },
 "OykMaGVHzqY": {
 "id": "OykMaGVHzqY",
@@ -104,37 +98,38 @@
 "htGEA4rYGIY": {
 "id": "htGEA4rYGIY",
 "rakho": true,
-"karan": "करणी माता चिरजा",
+"karan": "चारण शक्ति (करणी माता)",
 "kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
+"artist_english": "Amrit Rajasthani",
 "tek": "देशाणे वाली माँ कर्नल कीनियाणी माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ENbDR_uJkgg": {
 "id": "ENbDR_uJkgg",
 "rakho": true,
-"karan": "काबा वाली माता चिरजा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "अनिल नागौरी जी",
+"artist_english": "Anil Nagori",
 "tek": "काबा वाली मात बड़ा उपकारी",
-"devi": "काबा वाली माता",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_MxPw5dvOoI": {
 "id": "_MxPw5dvOoI",
 "rakho": true,
+"karan": "चारण-शक्ति (करणी माता)",
 "kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "",
+"artist_english": "Vishal Singh Kaviya",
+"tek": "करणी माता जी की आरती",
 "devi": "करणी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3-flash-preview"
 },
 "2VEDZnQ1ZbE": {
 "id": "2VEDZnQ1ZbE",
@@ -169,14 +164,14 @@
 "tjftEmoeVBI": {
 "id": "tjftEmoeVBI",
 "rakho": true,
-"karan": "खोड़ियार माता चिरजा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति खोडियार माता की चिरजा",
+"kalakar": "इंद्र कुमार जी",
+"artist_english": "Indra Kumar",
 "tek": "खोड़ीयार छे जोगमाया",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "ZjPYaTXwaDA": {
 "id": "ZjPYaTXwaDA",

@@ -31,15 +31,9 @@
 },
 "m2ax224TvD4": {
 "id": "m2ax224TvD4",
-"rakho": true,
-"karan": "माताजी इतिहास वार्ता",
-"kalakar": "राजभा गढ़वी जी",
-"artist_english": "Rajbha Gadhvi Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "I1ywrobfIC4": {
 "id": "I1ywrobfIC4",

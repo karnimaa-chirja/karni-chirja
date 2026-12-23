@@ -25,15 +25,9 @@
 },
 "Vq8oJ1MfJ7c": {
 "id": "Vq8oJ1MfJ7c",
-"rakho": true,
-"karan": "नागणेच्या माता (चारण-शक्ति)",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "नागणेच्या माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "नागणेची माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "akbAvckJVsg": {
 "id": "akbAvckJVsg",
@@ -199,51 +193,27 @@
 },
 "lNgg_oWKu3c": {
 "id": "lNgg_oWKu3c",
-"rakho": true,
-"karan": "आवड़ माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3-flash-preview"
 },
 "CyE04lPrWME": {
 "id": "CyE04lPrWME",
-"rakho": true,
-"karan": "वांकल माता ऐतिहासिक बात",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "वांकल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "mLuPj_00r7U": {
 "id": "mLuPj_00r7U",
-"rakho": true,
-"karan": "मेहाजी मांगलिया ऐतिहासिक बात",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "मेहाजी मांगलिया",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "पुरुष लोकदेवता",
+"m": "gemini-3-flash-preview"
 },
 "GukaAWAfwBw": {
 "id": "GukaAWAfwBw",
-"rakho": true,
-"karan": "कैवाय माताजी ऐतिहासिक बात",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "कैवाय माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "दहिया राजवंश कुलदेवी",
+"m": "gemini-3-flash-preview"
 },
 "A1paUEU8QaQ": {
 "id": "A1paUEU8QaQ",
@@ -260,14 +230,14 @@
 "pR17tmNNc1Y": {
 "id": "pR17tmNNc1Y",
 "rakho": true,
-"karan": "माताजी पैदल यात्रा भजन",
+"karan": "चारण शक्ति (इंद्र बाईसा)",
 "kalakar": "",
 "artist_english": "",
-"tek": "म्हें तो पगा उबाणा जास्या",
-"devi": "माताजी",
+"tek": "म्हें तो पगा उबाणा जास्या हेलो माता ने सुणास्या",
+"devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "gtr6V0QbOMg": {
 "id": "gtr6V0QbOMg",
@@ -289,15 +259,9 @@
 },
 "8g89Zussouo": {
 "id": "8g89Zussouo",
-"rakho": true,
-"karan": "अणदू माँ बलिदान कथा",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "अणदू माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "cw6PfWZfAvo": {
 "id": "cw6PfWZfAvo",
@@ -326,26 +290,26 @@
 "mY0hK8SOIM4": {
 "id": "mY0hK8SOIM4",
 "rakho": true,
-"karan": "भेरूजी/चिरजा",
-"kalakar": "हमीद खान जी",
-"artist_english": "Hamid Khan Ji",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "Hamid Khan जी",
+"artist_english": "Hamid Khan",
 "tek": "भेरू विलमायो रे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ZYH4SzXIr50": {
 "id": "ZYH4SzXIr50",
 "rakho": true,
-"karan": "वेणू माँ ऐतिहासिक जानकारी",
+"karan": "चारण-शक्ति (वेणू माँ)",
 "kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati Deep",
+"artist_english": "Deepsingh Bhati 'Deep'",
 "tek": "",
 "devi": "वेणू माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ACgZwBKji_A": {
 "id": "ACgZwBKji_A",
@@ -403,14 +367,14 @@
 "K_ZowafBjrQ": {
 "id": "K_ZowafBjrQ",
 "rakho": true,
-"karan": "वांकल विरात्रा माताजी चमत्कार",
+"karan": "चारण-शक्ति (वांकल माता)",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "वांकल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "2wZ99__udxA": {
 "id": "2wZ99__udxA",
@@ -427,74 +391,50 @@
 "ii_hJ57ulls": {
 "id": "ii_hJ57ulls",
 "rakho": true,
-"karan": "चांपल माता चमत्कार",
+"karan": "चांपल माता (चारण शक्ति) की बात",
 "kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
+"artist_english": "Deep Singh Bhati 'Deep'",
 "tek": "",
 "devi": "चांपल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "pWXXYjN5Xik": {
 "id": "pWXXYjN5Xik",
 "rakho": true,
-"karan": "चारण-शक्ति चिरजा",
+"karan": "आवड माता (चारण शक्ति) चिरजा",
 "kalakar": "रतनदान बारहठ (धारवी) जी व शंकरदान बिठू (बासनी, जोधपुर) जी",
-"artist_english": "Ratan Dan Barath (Dharvi) Ji & Shankar Dan Bithu (Basni, Jodhpur) Ji",
+"artist_english": "Ratandan Barhat (Dharvi) & Shankardan Bithu (Basni, Jodhpur)",
 "tek": "लटियाला लेता आईजो",
-"devi": "आवड़ माता",
+"devi": "आवड माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "orPm7lsctTM": {
 "id": "orPm7lsctTM",
-"rakho": true,
-"karan": "माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "आओ पधारो सा म्हारा माताजी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "z32RvPgTW80": {
 "id": "z32RvPgTW80",
-"rakho": true,
-"karan": "वांकल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "वाह!! सबलींग बा! मां वांकल विरात्रा माताजी री मेहर है",
-"devi": "वांकल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "वांकल माता (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "qPnKHDfIme8": {
 "id": "qPnKHDfIme8",
-"rakho": true,
-"karan": "आवड़ माता",
-"kalakar": "आवड़दान जुडिया जी",
-"artist_english": "Aawardan Judia Ji",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शिव भजन",
+"m": "gemini-3-flash-preview"
 },
 "-1J74VDZPls": {
 "id": "-1J74VDZPls",
-"rakho": true,
-"karan": "पेमां सती (चारण सती)",
-"kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "पेमां सती",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सती कथा (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "0K5ZXiqmrLQ": {
 "id": "0K5ZXiqmrLQ",
@@ -685,26 +625,26 @@
 "H3w2HHIJB70": {
 "id": "H3w2HHIJB70",
 "rakho": true,
-"karan": "कूबड़ माता छंद",
+"karan": "चारण-शक्ति कूबड़ माता जी का छंद",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "देवी श्री कूबड़ माता जी का छंद",
 "devi": "कूबड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "KwWckjXx9a0": {
 "id": "KwWckjXx9a0",
 "rakho": true,
-"karan": "भादरिया माता आरती",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति भादरिया राय (आवड़ माता) की आरती",
+"kalakar": "चम्पे खान जी",
+"artist_english": "Champe Khan",
 "tek": "करूँ आरती माँ भादरिये री राया",
-"devi": "भादरिया माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "H0Qz5jgyZ2s": {
 "id": "H0Qz5jgyZ2s",

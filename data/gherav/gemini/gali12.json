@@ -13,27 +13,15 @@
 },
 "UST2bsH5ijk": {
 "id": "UST2bsH5ijk",
-"rakho": true,
-"karan": "भेरूजी (चारण-शक्ति के साथ)",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3-flash-preview"
 },
 "SSZkZJKKI54": {
 "id": "SSZkZJKKI54",
-"rakho": true,
-"karan": "भैरूजी चिरजा",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kavia",
-"tek": "मिणधर थारी घणी करा",
-"devi": "भैरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3-flash-preview"
 },
 "v5m_GeMNa3I": {
 "id": "v5m_GeMNa3I",
@@ -49,15 +37,9 @@
 },
 "bb_lIZ5PLrY": {
 "id": "bb_lIZ5PLrY",
-"rakho": true,
-"karan": "भेरूजी चिरजा",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "देख्या सखी ओरण में दो भाई",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3-flash-preview"
 },
 "Mu-KaKNzUNo": {
 "id": "Mu-KaKNzUNo",
@@ -103,27 +85,15 @@
 },
 "kTXnyFI5q2U": {
 "id": "kTXnyFI5q2U",
-"rakho": true,
-"karan": "चावंड माता चिरजा",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "चावंड म्हारे आप सहायक रिज्यो",
-"devi": "चावंड माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चामुंडा माता (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "BN8QN_uZy_Y": {
 "id": "BN8QN_uZy_Y",
-"rakho": true,
-"karan": "भेरूजी",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "कद सु उडीकु भैरव",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "2gyMxeIj4yQ": {
 "id": "2gyMxeIj4yQ",
@@ -133,15 +103,9 @@
 },
 "GumsEpq9y34": {
 "id": "GumsEpq9y34",
-"rakho": true,
-"karan": "कैवाय माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "कैवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कैवाय माता",
+"m": "gemini-3.5-flash"
 },
 "9gVmkvjejkw": {
 "id": "9gVmkvjejkw",

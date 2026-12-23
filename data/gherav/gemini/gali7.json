@@ -8,38 +8,38 @@
 "RZ4wTk5lZRs": {
 "id": "RZ4wTk5lZRs",
 "rakho": true,
-"karan": "भादरिया माता भजन",
+"karan": "चारण-शक्ति (आवड़ माता)",
 "kalakar": "लालचंद राणा जी",
 "artist_english": "Lalchand Rana",
 "tek": "खेतल खेडो आयल मां रो",
-"devi": "भादरिया माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ySW3PehDOnI": {
 "id": "ySW3PehDOnI",
 "rakho": true,
-"karan": "चारण जुगलबंधी",
-"kalakar": "हाकम खान (निम्बला) जी",
-"artist_english": "Hakam Khan (Nimbla) Ji",
+"karan": "चारण शक्ति स्तुति",
+"kalakar": "जीतूदान गढ़वी जी व हरेशदान गढ़वी जी",
+"artist_english": "Jitu daad Gadhvi & Hareshdan Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "reiR60CWpJY": {
 "id": "reiR60CWpJY",
 "rakho": true,
-"karan": "माताजी वंदना",
+"karan": "चारण शक्ति वंदना",
 "kalakar": "हरेशदान गढ़वी जी",
-"artist_english": "Hareshdan Gadhvi Ji",
+"artist_english": "Hareshdan Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "PY2ch5x04b0": {
 "id": "PY2ch5x04b0",
@@ -86,14 +86,14 @@
 "0pI8PHt4krk": {
 "id": "0pI8PHt4krk",
 "rakho": true,
-"karan": "आयल माता जी की छावली",
+"karan": "चारण-शक्ति आयल (आवड़) माता जी की छावली",
 "kalakar": "भीखाराम जाजड़ा जी व भगवान पंचारिया जी",
-"artist_english": "Bhikharam Jajda & Bhagwan Panchariya",
-"tek": "",
-"devi": "आयल माता",
+"artist_english": "Bhikharam Jajra & Bhagwan Panchariya",
+"tek": "आयल माता जी छावली",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "kJw0cJGRkbc": {
 "id": "kJw0cJGRkbc",

@@ -289,75 +289,69 @@
 },
 "pQfByiDEowg": {
 "id": "pQfByiDEowg",
-"rakho": true,
-"karan": "आशापुरा माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "आशापुरा माताजी थोरो देवरो ओ राज",
-"devi": "आशापुरा माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माताजी (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "9IO9TeyFggg": {
 "id": "9IO9TeyFggg",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
-"artist_english": "Prakash Gandhi Ji va Pushpa Sankhla Ji",
-"tek": "यार तो मेले चलो",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "Prakash Gandhi जी व Pushpa Sankhla जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
+"tek": "यार तो मेले चालो सा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "4zbBiB5reck": {
 "id": "4zbBiB5reck",
 "rakho": true,
-"karan": "देगराय माता चिरजा",
+"karan": "चारण शक्ति (देगराय माता)",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "Degrai mataji bhajan bhadariya rai mataji",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "7cmB3mqjpfk": {
 "id": "7cmB3mqjpfk",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
-"artist_english": "Prakash Gandhi Ji va Pushpa Sankhla Ji",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "Prakash Gandhi जी व Pushpa Sankhla जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
 "tek": "राठौड़ी बाताँ तो म्हारे हिरदे कोनी लागे हो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "5QEOfCaJa6w": {
 "id": "5QEOfCaJa6w",
 "rakho": true,
-"karan": "करणी माता का भजन",
-"kalakar": "प्रकाश माली जी",
-"artist_english": "Prakash Mali Ji",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
+"artist_english": "Prakash Gandhi and Pushpa Sankhla",
 "tek": "अरे देदो थारोड़ो आशीष मात करणी ओ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "LVipSuz8Tyw": {
 "id": "LVipSuz8Tyw",
 "rakho": true,
-"karan": "करणी माता की कथा",
-"kalakar": "प्रकाश माली जी",
-"artist_english": "Prakash Mali Ji",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
+"artist_english": "Prakash Gandhi and Pushpa Sankhla",
 "tek": "सुख देणो दुख मेटणो माँ करणी रो नाम",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "p5ZAADsBbRo": {
 "id": "p5ZAADsBbRo",
@@ -379,15 +373,9 @@
 },
 "2-pv1xToOTQ": {
 "id": "2-pv1xToOTQ",
-"rakho": true,
-"karan": "मुंडारा माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "राज घणावर मुण्डारा नगरी में",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (मुण्डारा माता)",
+"m": "gemini-3-flash-preview"
 },
 "7K8BCsPFYo4": {
 "id": "7K8BCsPFYo4",
@@ -403,15 +391,9 @@
 },
 "lAyezmVuA_M": {
 "id": "lAyezmVuA_M",
-"rakho": true,
-"karan": "देवी भजन",
-"kalakar": "मुकेश दमामी जी",
-"artist_english": "Mukesh Damami Ji",
-"tek": "इती कठे जेज लगाई माँ",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "S44TvyaY4tk": {
 "id": "S44TvyaY4tk",
@@ -476,14 +458,14 @@
 "jqTyffB6dV4": {
 "id": "jqTyffB6dV4",
 "rakho": true,
-"karan": "करणी माता कथा",
+"karan": "करणी माता (चारण शक्ति) कथा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "nc0onmk02ng": {
 "id": "nc0onmk02ng",
@@ -548,26 +530,26 @@
 "JUrI2x9t600": {
 "id": "JUrI2x9t600",
 "rakho": true,
-"karan": "करणी माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण-शक्ति करणी माता की ओरण परिक्रमा का गीत",
+"kalakar": "प्रकाश गांधी जी",
+"artist_english": "Prakash Gandhi",
+"tek": "ओरण वाळी परिक्रमा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "ex8gwkgJdiM": {
 "id": "ex8gwkgJdiM",
 "rakho": true,
-"karan": "करणी माता अर्ज",
+"karan": "चारण-शक्ति करणी माता की चिरजा/अर्ज",
 "kalakar": "सम्पत लाल उपाध्याय जी",
-"artist_english": "Sampat Lal Upadhyay Ji",
+"artist_english": "Sampat Lal Upadhyay",
 "tek": "करणी माता अर्ज सुनो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "yOP1OSzdtsk": {
 "id": "yOP1OSzdtsk",

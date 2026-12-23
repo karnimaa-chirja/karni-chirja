@@ -55,27 +55,15 @@
 },
 "_sLPb52wSKg": {
 "id": "_sLPb52wSKg",
-"rakho": true,
-"karan": "जमवाय माता चिरजा",
-"kalakar": "रामावतार मारवाड़ी जी",
-"artist_english": "Ramavtar Marwadi Ji",
-"tek": "म्हारे आज्यो माँ जमवाय",
-"devi": "जमवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जमवाय माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "Pf7H85aqc8Y": {
 "id": "Pf7H85aqc8Y",
-"rakho": true,
-"karan": "करणी माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सूचना/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "vxsDmO9d62Y": {
 "id": "vxsDmO9d62Y",
@@ -85,14 +73,9 @@
 },
 "OmhlligSf6E": {
 "id": "OmhlligSf6E",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सूचना/खबर",
+"m": "gemini-3-flash-preview"
 },
 "VYOB_Kwrr9w": {
 "id": "VYOB_Kwrr9w",
@@ -127,26 +110,20 @@
 "livCH2KzgWI": {
 "id": "livCH2KzgWI",
 "rakho": true,
-"karan": "करणी माता मंत्र",
-"kalakar": "",
-"artist_english": "",
+"karan": "करणी माता गायत्री मंत्र",
+"kalakar": "नंदनी कंवर जी",
+"artist_english": "Nandani Kanwar",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ITDnTfWYPZU": {
 "id": "ITDnTfWYPZU",
-"rakho": true,
-"karan": "करणी माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3-flash-preview"
 },
 "u4iUEGwpSiA": {
 "id": "u4iUEGwpSiA",
@@ -216,27 +193,15 @@
 },
 "bqYzjR8Z0gw": {
 "id": "bqYzjR8Z0gw",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/कथा",
+"m": "gemini-3.5-flash"
 },
 "LGyCEWKNCN8": {
 "id": "LGyCEWKNCN8",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सूचना",
+"m": "gemini-3.5-flash"
 },
 "r0lw9Ql-Z-Y": {
 "id": "r0lw9Ql-Z-Y",

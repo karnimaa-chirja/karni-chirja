@@ -841,15 +841,9 @@
 },
 "dk6qniBEk6o": {
 "id": "dk6qniBEk6o",
-"rakho": true,
-"karan": "हडकाई माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हडकाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "हड़कई माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "xe3u30THx0g": {
 "id": "xe3u30THx0g",
@@ -986,50 +980,38 @@
 "SpYzS_nHxL4": {
 "id": "SpYzS_nHxL4",
 "rakho": true,
-"karan": "मोगल माँ मंत्र",
-"kalakar": "Ruchita Prajapati जी",
+"karan": "मोगल माता (चारण-शक्ति)",
+"kalakar": "रुचिता प्रजापति जी",
 "artist_english": "Ruchita Prajapati",
 "tek": "",
-"devi": "मोगल माँ",
+"devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "O-14YKdNskA": {
 "id": "O-14YKdNskA",
 "rakho": true,
-"karan": "खोड़ियार माँ मंत्र",
-"kalakar": "Ruchita Prajapati जी",
+"karan": "खोड़ियार माता (चारण-शक्ति)",
+"kalakar": "रुचिता प्रजापति जी",
 "artist_english": "Ruchita Prajapati",
 "tek": "",
-"devi": "खोड़ियार माँ",
+"devi": "खोड़ियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "jnVF0V4DkLs": {
 "id": "jnVF0V4DkLs",
-"rakho": true,
-"karan": "विसात माँ स्तुति",
-"kalakar": "Ruchita Prajapati जी",
-"artist_english": "Ruchita Prajapati",
-"tek": "",
-"devi": "विसात माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "विहत माता",
+"m": "gemini-3-flash-preview"
 },
 "VcpMHL1hz3o": {
 "id": "VcpMHL1hz3o",
-"rakho": true,
-"karan": "साधी माँ थाल",
-"kalakar": "Jyoti Vanjara जी",
-"artist_english": "Jyoti Vanjara",
-"tek": "",
-"devi": "साधी माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "सधी माता",
+"m": "gemini-3-flash-preview"
 },
 "V2B9Yg-miGg": {
 "id": "V2B9Yg-miGg",
@@ -1346,26 +1328,26 @@
 "R4dCDhdb6MY": {
 "id": "R4dCDhdb6MY",
 "rakho": true,
-"karan": "हिंगलाज माता मंत्र",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण शक्ति (हिंगलाज माता)",
+"kalakar": "Ruchita Prajapati जी",
+"artist_english": "Ruchita Prajapati",
+"tek": "Hinglaj Maa No Mantra",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "uGiS8biR6y8": {
 "id": "uGiS8biR6y8",
 "rakho": true,
-"karan": "पीठड माता गीत",
-"kalakar": "हेमंत चौहान जी",
-"artist_english": "Hemant Chauhan Ji",
-"tek": "",
-"devi": "पीठड माता",
+"karan": "चारण शक्ति (पीठड़ माता)",
+"kalakar": "Hemant Chauhan जी",
+"artist_english": "Hemant Chauhan",
+"tek": "પીઠડ માં પંજાળી",
+"devi": "पीठड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "kFYIq-8UVT4": {
 "id": "kFYIq-8UVT4",
@@ -1405,15 +1387,9 @@
 },
 "wa69d58fyiY": {
 "id": "wa69d58fyiY",
-"rakho": true,
-"karan": "दीपेश्वरी माता थाल",
-"kalakar": "",
-"artist_english": "",
-"tek": "Dipeshwari Maa No Thal",
-"devi": "दीपेश्वरी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं (दिपेश्वरी)",
+"m": "gemini-3-flash-preview"
 },
 "HDSRlr6N8Oc": {
 "id": "HDSRlr6N8Oc",
@@ -1555,27 +1531,15 @@
 },
 "JpUfozjz5aM": {
 "id": "JpUfozjz5aM",
-"rakho": true,
-"karan": "जाहु माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Jahu Maa No Thal",
-"devi": "जाहु माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जहु माता (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "Kolmki4FFmk": {
 "id": "Kolmki4FFmk",
-"rakho": true,
-"karan": "जोगणी माता आरती",
-"kalakar": "Hemant Chauhan जी",
-"artist_english": "Hemant Chauhan Ji",
-"tek": "જોગણીમાની આરતી",
-"devi": "जोगणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जोगणी माता (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "ceQAmGb7jEY": {
 "id": "ceQAmGb7jEY",
@@ -1729,15 +1693,9 @@
 },
 "gC3ITOsphzc": {
 "id": "gC3ITOsphzc",
-"rakho": true,
-"karan": "माताजी गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "MATAJI NO GHAMMAR GHADULIYO",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी गरबा",
+"m": "gemini-3.5-flash"
 },
 "_R6YhepqJuo": {
 "id": "_R6YhepqJuo",

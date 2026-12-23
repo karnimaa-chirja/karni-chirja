@@ -151,15 +151,9 @@
 },
 "ghQkS1xf05Q": {
 "id": "ghQkS1xf05Q",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चमत्कार वीडियो क्लिप",
+"m": "gemini-3-flash-preview"
 },
 "VSPM-VoseZM": {
 "id": "VSPM-VoseZM",
@@ -169,27 +163,15 @@
 },
 "keFv2nF3e0s": {
 "id": "keFv2nF3e0s",
-"rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "सोनारा झांझर बाजना",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "zTNdfFbM6cU": {
 "id": "zTNdfFbM6cU",
-"rakho": true,
-"karan": "माताजी भजन (चारण-शक्ति संदर्भ)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "_SMO_jYQrD0": {
 "id": "_SMO_jYQrD0",
@@ -212,14 +194,14 @@
 "M_H85pcOqnY": {
 "id": "M_H85pcOqnY",
 "rakho": true,
-"karan": "आवड़ माता भजन",
+"karan": "चारण-शक्ति (आवड़ माता)",
 "kalakar": "दीपदान चारण जी",
-"artist_english": "Deep Dan Charan",
-"tek": "भादरिया राय का भजन",
+"artist_english": "Deepdan Charan",
+"tek": "भादरिया राय का भजन आवड माता आईनाथ जी",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Xw2UdMiCXhw": {
 "id": "Xw2UdMiCXhw",
@@ -301,15 +283,9 @@
 },
 "JfqoRxwumNI": {
 "id": "JfqoRxwumNI",
-"rakho": true,
-"karan": "भैरवनाथ/चारण-शक्ति चिरजा",
-"kalakar": "कल्याण सिंह पलावत जी",
-"artist_english": "Kalyan Singh Palawat Ji",
-"tek": "Mahare kalo Goro Aasi",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव/भेरूजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "4xcca0v2eXA": {
 "id": "4xcca0v2eXA",
@@ -493,15 +469,9 @@
 },
 "5LteW7gwOeU": {
 "id": "5LteW7gwOeU",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खोल भरम रो तालो ये माँ",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चेतावनी भजन",
+"m": "gemini-3.5-flash"
 },
 "UFkgpPo2h_Q": {
 "id": "UFkgpPo2h_Q",
@@ -523,51 +493,27 @@
 },
 "9D1PJD1F_l4": {
 "id": "9D1PJD1F_l4",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "कल्याण सिंह पलावत जी",
-"artist_english": "Kalyan Singh Palawat Ji",
-"tek": "मद पीवो भैरव मतवाळा",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी चिरजा",
+"m": "gemini-3.5-flash"
 },
 "E9ZT6jCsPmE": {
 "id": "E9ZT6jCsPmE",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "रमा कुमारी जी",
-"artist_english": "Rama Kumari Ji",
-"tek": "चम चम चमके चुनड़ी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.5-flash"
 },
 "uR2gTA_TsVg": {
 "id": "uR2gTA_TsVg",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खोल भरम रो तालो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चेतावनी भजन",
+"m": "gemini-3.5-flash"
 },
 "6r3X8sVZYQI": {
 "id": "6r3X8sVZYQI",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "रमा कुमारी जी",
-"artist_english": "Rama Kumari Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.5-flash"
 },
 "Hlj8NXUDPjQ": {
 "id": "Hlj8NXUDPjQ",

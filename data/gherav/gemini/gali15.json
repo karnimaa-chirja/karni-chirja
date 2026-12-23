@@ -68,14 +68,14 @@
 "jKDCp-Acxw0": {
 "id": "jKDCp-Acxw0",
 "rakho": true,
-"karan": "हरिरस पाठ",
-"kalakar": "आदित्य गढवी जी",
-"artist_english": "Aditya Gadhvi Ji",
-"tek": "",
-"devi": "करणी माता",
+"karan": "चारण साहित्य (हरिरस)",
+"kalakar": "आदित्य गढ़वी जी",
+"artist_english": "Aditya Gadhvi",
+"tek": "हरिरस",
+"devi": "भगवान",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "HdsWIw3m9No": {
 "id": "HdsWIw3m9No",
@@ -145,15 +145,9 @@
 },
 "0if2I_Hf29U": {
 "id": "0if2I_Hf29U",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "हाकम खान जी",
-"artist_english": "Hakam Khan Ji",
-"tek": "मतवाला काळा आवो नी पधारे म्हारे देश",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी चिरजा",
+"m": "gemini-3.5-flash"
 },
 "YtXHGl2EOhw": {
 "id": "YtXHGl2EOhw",

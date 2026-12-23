@@ -1364,14 +1364,14 @@
 "6BXToda3cwM": {
 "id": "6BXToda3cwM",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "Amrit Rajsthani जी",
+"karan": "करणी माता (चारण-शक्ति)",
+"kalakar": "अमृत राजस्थानी जी",
 "artist_english": "Amrit Rajsthani",
 "tek": "आगे करणी अम्बा सागे दुर्गा दाता",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "VvJR1BNfJ1c": {
 "id": "VvJR1BNfJ1c",
@@ -1400,26 +1400,20 @@
 "3-Cetc20QBY": {
 "id": "3-Cetc20QBY",
 "rakho": true,
-"karan": "करणी माता चिरजा",
+"karan": "चारण शक्ति (करणी माता)",
 "kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
-"tek": "में तो घणा कोड स्यूँ देऊंला",
+"artist_english": "Amrit Rajasthani",
+"tek": "में तो घणा कोड स्यूँ देऊंला! माँ थारी ओरण वाळी परिक्रमा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Ct5Y6kMjXhk": {
 "id": "Ct5Y6kMjXhk",
-"rakho": true,
-"karan": "माजीसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "पगल्या मांडदो माजीसा म्हारे आंगणीया",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं (माजीसा)",
+"m": "gemini-3-flash-preview"
 },
 "K8QNuOxiP2Q": {
 "id": "K8QNuOxiP2Q",
@@ -1465,27 +1459,21 @@
 },
 "A_SMOpO8dwc": {
 "id": "A_SMOpO8dwc",
-"rakho": true,
-"karan": "ओम कंवर माता भजन",
-"kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajsthani Ji",
-"tek": "माँ ओम कंवर मेलो भरावे",
-"devi": "ओम कंवर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ओम कंवर माता",
+"m": "gemini-3.5-flash"
 },
 "fB_umrKttxs": {
 "id": "fB_umrKttxs",
 "rakho": true,
-"karan": "हिंगलाज माता भजन",
+"karan": "चारण-शक्ति हिंगलाज माता का भजन",
 "kalakar": "भगत खेताराम ओझा (छैलहार) जी",
-"artist_english": "Bhagat Khetaram Ojha (Chelhar) Ji",
-"tek": "Maa Naam Lagey Tera Piyara",
+"artist_english": "Bhagat Khetaram Ojha (Chelhar)",
+"tek": "माँ नाम लगे तेरा प्यारा",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "RKKfPdL1Jj0": {
 "id": "RKKfPdL1Jj0",

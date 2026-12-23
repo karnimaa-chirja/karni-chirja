@@ -163,15 +163,9 @@
 },
 "S7aF7g4f7eo": {
 "id": "S7aF7g4f7eo",
-"rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी",
-"artist_english": "Urmila Baisa Ratanu Harmada (Jaipur) Ji",
-"tek": "रुणझुण पायल बाजे",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नृत्य/घूमर गीत",
+"m": "gemini-3-flash-preview"
 },
 "wL3jvZqZo74": {
 "id": "wL3jvZqZo74",
@@ -206,14 +200,14 @@
 "uEGaRsb9B-o": {
 "id": "uEGaRsb9B-o",
 "rakho": true,
-"karan": "बामणी मां की छावली",
-"kalakar": "",
-"artist_english": "",
-"tek": "बामणी मां री छावली",
+"karan": "चारण शक्ति (बामणी माता)",
+"kalakar": "बीजाराम जी मूंगडा जी",
+"artist_english": "Bijaram Ji Mungda",
+"tek": "बाँमणी मां री छावली",
 "devi": "बामणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "iYUc2D_rXHQ": {
 "id": "iYUc2D_rXHQ",
@@ -230,26 +224,26 @@
 "uMwqsRF_IeE": {
 "id": "uMwqsRF_IeE",
 "rakho": true,
-"karan": "करणी माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "Pyari Lage Mataji Ri Chunari",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "अजय सिंह बीकानेर जी",
+"artist_english": "Ajay Singh Bikaner",
+"tek": "Pyari Lage Mataji Ri Chunari Kanni Mari Chunri",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_IRkyTAFFmE": {
 "id": "_IRkyTAFFmE",
 "rakho": true,
-"karan": "देवल माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "Maa dewal shhawali",
+"karan": "चारण शक्ति (देवल माता)",
+"kalakar": "बीजाराम मूंगड़ा जी",
+"artist_english": "Bijaram Mungda",
+"tek": "मां देवल शावली",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "93o7qkIZbIU": {
 "id": "93o7qkIZbIU",
@@ -295,27 +289,15 @@
 },
 "UKGJdw4GVNc": {
 "id": "UKGJdw4GVNc",
-"rakho": true,
-"karan": "चारण-शक्ति गीत",
-"kalakar": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी",
-"artist_english": "Urmila Baisa Ratanu Harmada (Jaipur) Ji",
-"tek": "सावरा सपना बना ले म्हाने नैन का",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण/सावन गीत",
+"m": "gemini-3-flash-preview"
 },
 "bECabVBHk8o": {
 "id": "bECabVBHk8o",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "कौशल्या रामावत जी",
-"artist_english": "Kausalya Ramawat Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भजन",
+"m": "gemini-3-flash-preview"
 },
 "OFcrqCRyJ1M": {
 "id": "OFcrqCRyJ1M",
@@ -332,14 +314,14 @@
 "q5DV2jAXc0A": {
 "id": "q5DV2jAXc0A",
 "rakho": true,
-"karan": "करणी माता",
+"karan": "करणी माता (चारण शक्ति) भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "म्हारे आंँगण आज पधारो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ri3_pDigWQ4": {
 "id": "ri3_pDigWQ4",
@@ -463,15 +445,9 @@
 },
 "ZaaiYz1hIIw": {
 "id": "ZaaiYz1hIIw",
-"rakho": true,
-"karan": "ममोई माता छावली",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "ममोई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मोमाई माता",
+"m": "gemini-3.5-flash"
 },
 "gEqduBn4bes": {
 "id": "gEqduBn4bes",

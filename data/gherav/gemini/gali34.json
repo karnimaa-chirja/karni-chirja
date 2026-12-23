@@ -85,15 +85,9 @@
 },
 "7e2m8rrGeXM": {
 "id": "7e2m8rrGeXM",
-"rakho": true,
-"karan": "मोगाल माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगाल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "JUVI4g9IOI8": {
 "id": "JUVI4g9IOI8",
@@ -109,15 +103,9 @@
 },
 "WjogQvICJBs": {
 "id": "WjogQvICJBs",
-"rakho": true,
-"karan": "मोगल माँ आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माँ",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "072QGeckYE0": {
 "id": "072QGeckYE0",
@@ -320,14 +308,14 @@
 "UWeUviLd8Sc": {
 "id": "UWeUviLd8Sc",
 "rakho": true,
-"karan": "मोगल धाम आरती",
+"karan": "चारण शक्ति (मोगल माता)",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "2g9-uBIwLqw": {
 "id": "2g9-uBIwLqw",
@@ -343,15 +331,9 @@
 },
 "Bi4yTpgCnUU": {
 "id": "Bi4yTpgCnUU",
-"rakho": true,
-"karan": "मोगल माताजी व्लॉग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग (Vlog)",
+"m": "gemini-3-flash-preview"
 },
 "0jFmMUyOL_Q": {
 "id": "0jFmMUyOL_Q",
@@ -379,15 +361,9 @@
 },
 "2bFiIIEoS_I": {
 "id": "2bFiIIEoS_I",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravna",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "FWdwv70asd0": {
 "id": "FWdwv70asd0",
@@ -415,15 +391,9 @@
 },
 "pzlhfkKuWNs": {
 "id": "pzlhfkKuWNs",
-"rakho": true,
-"karan": "मोगल माता व्लॉग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "NGRMknOkZ4g": {
 "id": "NGRMknOkZ4g",
@@ -445,39 +415,21 @@
 },
 "D1clAdszdCA": {
 "id": "D1clAdszdCA",
-"rakho": true,
-"karan": "माजीसा भटियाणी",
-"kalakar": "कालूराम बिखरनिया जी",
-"artist_english": "Kaluram Bikharniya ji",
-"tek": "माँ रानी भटियाणी री चुन्दरी",
-"devi": "माजीसा भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भटियाणी (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "fmc47RS1Bhc": {
 "id": "fmc47RS1Bhc",
-"rakho": true,
-"karan": "गात्रड़ माता",
-"kalakar": "मितल रबारी जी",
-"artist_english": "Mital Rabari ji",
-"tek": "Hal Ne Gatrad Maa",
-"devi": "गात्रड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गातरद माता (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "W72jZEZdmbo": {
 "id": "W72jZEZdmbo",
-"rakho": true,
-"karan": "मोगल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग (Vlog)",
+"m": "gemini-3-flash-preview"
 },
 "0N13vsfK_oM": {
 "id": "0N13vsfK_oM",
@@ -493,15 +445,9 @@
 },
 "sbLIN7Az6tM": {
 "id": "sbLIN7Az6tM",
-"rakho": true,
-"karan": "मोगल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग (Vlog)",
+"m": "gemini-3-flash-preview"
 },
 "BaJtMoWfu-8": {
 "id": "BaJtMoWfu-8",
@@ -613,15 +559,9 @@
 },
 "llIsNgF8a4Y": {
 "id": "llIsNgF8a4Y",
-"rakho": true,
-"karan": "मोगल माता व्लॉग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-3.5-flash"
 },
 "H4GuZqB6ob0": {
 "id": "H4GuZqB6ob0",

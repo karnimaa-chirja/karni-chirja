@@ -248,14 +248,14 @@
 "W5ABymt5Fp4": {
 "id": "W5ABymt5Fp4",
 "rakho": true,
-"karan": "वांकल माताजी आरती",
-"kalakar": "Kalu Singh Gangasara जी",
+"karan": "वांकल माता (चारण-शक्ति)",
+"kalakar": "कालू सिंह गंगासरा जी",
 "artist_english": "Kalu Singh Gangasara",
 "tek": "विनवूं हे मात वांकल वरदाई",
-"devi": "वांकल माताजी",
+"devi": "वांकल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "Ed2Rw1htUBM": {
 "id": "Ed2Rw1htUBM",
@@ -624,15 +624,9 @@
 },
 "E_x3fohnn94": {
 "id": "E_x3fohnn94",
-"rakho": true,
-"karan": "जयश्री माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जयश्री माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी/भजन",
+"m": "gemini-3-flash-preview"
 },
 "KrJN22vF-LI": {
 "id": "KrJN22vF-LI",
@@ -643,14 +637,14 @@
 "7W6Uvbs055k": {
 "id": "7W6Uvbs055k",
 "rakho": true,
-"karan": "मोगल माता स्तुति",
+"karan": "मोगल माता (चारण शक्ति) भजन",
 "kalakar": "कीर्तिदान गढ़वी जी",
-"artist_english": "Kirtidan Gadhvi Ji",
-"tek": "મોગલ છેડતા કાળો નાગ",
+"artist_english": "Kirtidan Gadhvi",
+"tek": "मोगल छेड़ता काळो नाग",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "y5OcoHVYpRY": {
 "id": "y5OcoHVYpRY",
@@ -672,15 +666,9 @@
 },
 "64joJ3YFSII": {
 "id": "64joJ3YFSII",
-"rakho": true,
-"karan": "जयश्री माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जयश्री माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य संतवाणी",
+"m": "gemini-3-flash-preview"
 },
 "AXr84dxDqzU": {
 "id": "AXr84dxDqzU",
@@ -799,14 +787,14 @@
 "SL0k0QaV4M8": {
 "id": "SL0k0QaV4M8",
 "rakho": true,
-"karan": "लूणों जी दादोसा की चिरजा",
-"kalakar": "कंचनवर्षा बीठू जी",
-"artist_english": "Kanchanvarsha Bithu",
-"tek": "ओ दादोसा आओ सा",
-"devi": "लूणों जी",
+"karan": "करणी माता के दादोसा (लूणो जी) की चिरजा",
+"kalakar": "कंचन वर्षा बीठू (सींथल) जी",
+"artist_english": "Kanchan Varsha Bithu (Sinthalthal)",
+"tek": "लुनो जी आवो सा दादोसा आवो सा",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "SMvdH0jH3-8": {
 "id": "SMvdH0jH3-8",

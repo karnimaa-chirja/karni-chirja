@@ -145,15 +145,9 @@
 },
 "ILGWuKJ2f-s": {
 "id": "ILGWuKJ2f-s",
-"rakho": true,
-"karan": "माजीसा भटियाणी",
-"kalakar": "मानवेन्द्र सिंह दहिया जी",
-"artist_english": "Manvendra Singh Dahiya ji",
-"tek": "जासोल री भटियाणी माता",
-"devi": "माजीसा भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "4EPYssvGPK4": {
 "id": "4EPYssvGPK4",
@@ -181,15 +175,9 @@
 },
 "sIRRm0-e7Cs": {
 "id": "sIRRm0-e7Cs",
-"rakho": true,
-"karan": "आवड़-करणी-हिंगलाज माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/इतिहास वीडियो",
+"m": "gemini-3.5-flash"
 },
 "QOoCVXxYJ9M": {
 "id": "QOoCVXxYJ9M",

@@ -200,62 +200,56 @@
 "vRXnZwW_bns": {
 "id": "vRXnZwW_bns",
 "rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "रामप्रताप सिंह गाडण (चारणवासी) जी",
-"artist_english": "Rampratap Singh Gadan",
-"tek": "मेहाई किया तबारिया",
+"karan": "करणी माता (चारण-शक्ति)",
+"kalakar": "रामावतार मारवाड़ी जी",
+"artist_english": "Ramavtar Marwadi",
+"tek": "मेहाई किया टाबरिया ने",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "c2xqK-AQoPk": {
 "id": "c2xqK-AQoPk",
-"rakho": true,
-"karan": "नागणेची माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "MA NAGNECHI BAN KULDEVI RATHODA NE TARI",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता",
+"m": "gemini-3-flash-preview"
 },
 "LPn_-6EWSdo": {
 "id": "LPn_-6EWSdo",
 "rakho": true,
-"karan": "माताजी चिरजा",
+"karan": "चारण शक्ति (करणी माता व गीगाई माता)",
 "kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
+"artist_english": "Amrit Rajasthani",
 "tek": "अब आवोनी करनादे माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_-5M9UTBFfY": {
 "id": "_-5M9UTBFfY",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "किन्नू बन्ना जी",
+"artist_english": "Kinnu Banna",
 "tek": "Karni Naam Su Safal Zindagani Laage",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "5Bev-3ZWA5c": {
 "id": "5Bev-3ZWA5c",
 "rakho": true,
-"karan": "भादरिया राय भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
+"karan": "चारण शक्ति (भादरिया राय)",
+"kalakar": "स्वरूप पंवार जी व बिहारी पंवार जी",
+"artist_english": "Swaroop Panwar and Bihari Panwar",
+"tek": "Maa Bhadriya Ri Ray",
+"devi": "भादरिया राय",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dvlNknNHdzE": {
 "id": "dvlNknNHdzE",
@@ -276,27 +270,21 @@
 },
 "ZCcwGvaIiog": {
 "id": "ZCcwGvaIiog",
-"rakho": true,
-"karan": "बाईसा भजन",
-"kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani",
-"tek": "बाईसा री चुंदरी",
-"devi": "बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "S1w2kCppsYU": {
 "id": "S1w2kCppsYU",
 "rakho": true,
-"karan": "देगराय/आईनाथ माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति (देगराय माता)",
+"kalakar": "स्वरूप पंवार जी व बिहारी पंवार जी",
+"artist_english": "Swaroop Panwar & Bihari Panwar",
 "tek": "मंदिर सुहावणो",
-"devi": "देगराय माताजी",
+"devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "47dUvgr84MA": {
 "id": "47dUvgr84MA",
@@ -338,61 +326,43 @@
 "id": "to-3S22JJBU",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Baalakiya Thane Bulave ji",
+"kalakar": "किन्नू बन्ना जी",
+"artist_english": "Kinnu Banna",
+"tek": "बालक़िया थानै बुलावै जी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "SYj3VS0kX3I": {
 "id": "SYj3VS0kX3I",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3-flash-preview"
 },
 "xloHtmEUJ84": {
 "id": "xloHtmEUJ84",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3-flash-preview"
 },
 "6NPyvq7oXEk": {
 "id": "6NPyvq7oXEk",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3-flash-preview"
 },
 "XC3KnQlUAnY": {
 "id": "XC3KnQlUAnY",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Maiya Ji Meri laaj rakhna",
+"kalakar": "किन्नू बन्ना जी",
+"artist_english": "Kinnu Banna",
+"tek": "मैया जी मेरी लाज रखना",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "0-e70hsfDDQ": {
 "id": "0-e70hsfDDQ",
@@ -408,63 +378,45 @@
 },
 "8wPQQDcqBn4": {
 "id": "8wPQQDcqBn4",
-"rakho": true,
-"karan": "हिंगलाज माता अमृत वाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु महिमा",
+"m": "gemini-3-flash-preview"
 },
 "ggrVLWcqiQs": {
 "id": "ggrVLWcqiQs",
-"rakho": true,
-"karan": "माजीसा भटियाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "जसोल री धनियानी",
-"devi": "माजीसा भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भटियाणी (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "J16eRW8nVeM": {
 "id": "J16eRW8nVeM",
 "rakho": true,
-"karan": "तेमड़ाराय",
+"karan": "तेमड़ाराय माता (चारण शक्ति) चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "तेमडराय जावे झांकी सज धज के",
-"devi": "आवड़ माता",
+"devi": "तेमड़ाराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3g71WK3hPUg": {
 "id": "3g71WK3hPUg",
 "rakho": true,
-"karan": "करणी माता",
-"kalakar": "डॉ करणी प्रतापसिंह जी",
-"artist_english": "Dr Karni Pratapsingh ji",
+"karan": "करणी माता (चारण शक्ति) कथा",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "s9xA9oNCzkw": {
 "id": "s9xA9oNCzkw",
-"rakho": true,
-"karan": "नागणेची माता",
-"kalakar": "डॉ करणी प्रतापसिंह जी व किन्नू बन्ना जी",
-"artist_english": "Dr Karni Pratapsingh ji va Kinnu Banna ji",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेच्या माता कथा (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "rh5cn0UFiKo": {
 "id": "rh5cn0UFiKo",
@@ -475,26 +427,26 @@
 "Pn31pPyoWsg": {
 "id": "Pn31pPyoWsg",
 "rakho": true,
-"karan": "करणी माता कथा",
+"karan": "करणी माता (चारण शक्ति) कथा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "I94xKpLuvIY": {
 "id": "I94xKpLuvIY",
 "rakho": true,
-"karan": "आईनाथ माता",
-"kalakar": "स्वरूप पंवार जी",
-"artist_english": "Swaroop Panwar Ji",
-"tek": "BAAR BAAR KARU VINATI",
+"karan": "आईनाथ माता (चारण शक्ति) भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "बार-बार करूं विनती ओ म्हारी देगाणा री राय",
 "devi": "आईनाथ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ZOAZXqiFxJg": {
 "id": "ZOAZXqiFxJg",
@@ -511,38 +463,32 @@
 "16-BY2iw800": {
 "id": "16-BY2iw800",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "करणी माता (चारण शक्ति) भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "Mein To Darshan Re Mish Aayo Ji",
+"tek": "मैं तो दर्शन रे मिस आयो जी करणी माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_MRpIsLArxA": {
 "id": "_MRpIsLArxA",
 "rakho": true,
-"karan": "करणी कथा",
-"kalakar": "किन्नू बन्ना जी",
-"artist_english": "Kinnu Banna Ji",
+"karan": "करणी माता (चारण शक्ति) कथा",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "oTX_WTXdMZ8": {
 "id": "oTX_WTXdMZ8",
-"rakho": true,
-"karan": "नागणेची माता कथा",
-"kalakar": "किन्नू बन्ना जी",
-"artist_english": "Kinnu Banna Ji",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेच्या माता कथा (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "q-AOboA77dg": {
 "id": "q-AOboA77dg",
@@ -840,51 +786,27 @@
 },
 "3AUD3IJUux4": {
 "id": "3AUD3IJUux4",
-"rakho": true,
+"rakho": false,
 "karan": "जमवाय माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जमवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "MywbW0dqtkw": {
 "id": "MywbW0dqtkw",
-"rakho": true,
-"karan": "दादी माँ चिरजा",
-"kalakar": "रामावतार मारवाड़ी जी",
-"artist_english": "Ramavtar Marwadi Ji",
-"tek": "चाकर बणियो दादी माँ थारे चरणा रो",
-"devi": "दादी माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "राणी सती दादी जी",
+"m": "gemini-3.5-flash"
 },
 "9ZFmI1fPEfE": {
 "id": "9ZFmI1fPEfE",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "TEpj-9f5byA": {
 "id": "TEpj-9f5byA",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "4WpBDEK88ao": {
 "id": "4WpBDEK88ao",

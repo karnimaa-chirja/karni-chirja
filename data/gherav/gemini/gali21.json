@@ -37,15 +37,9 @@
 },
 "Gb_Bx6d9J2s": {
 "id": "Gb_Bx6d9J2s",
-"rakho": true,
-"karan": "करणी माता इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/जानकारी",
+"m": "gemini-3-flash-preview"
 },
 "M9X32nR8W7c": {
 "id": "M9X32nR8W7c",
@@ -55,15 +49,9 @@
 },
 "KmsNLA5gj1s": {
 "id": "KmsNLA5gj1s",
-"rakho": true,
-"karan": "नागणेची माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (नागणेची माता)",
+"m": "gemini-3-flash-preview"
 },
 "mxTAflXEsJY": {
 "id": "mxTAflXEsJY",
@@ -91,39 +79,21 @@
 },
 "NNe2POxILf4": {
 "id": "NNe2POxILf4",
-"rakho": true,
-"karan": "सुंधा माता यात्रा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सुंधा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सुंधा माता (चामुंडा)",
+"m": "gemini-3-flash-preview"
 },
 "eRh_CJmbkp8": {
 "id": "eRh_CJmbkp8",
-"rakho": true,
-"karan": "नागणेची माता",
-"kalakar": "जोगराज सिंह राठौड़ जी",
-"artist_english": "Jograj Singh Rathore ji",
-"tek": "Jaagi Jaagi Diwla Ri Jyota Jagi",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "p0M5gCTyXJM": {
 "id": "p0M5gCTyXJM",
-"rakho": true,
-"karan": "करणी माता के भगत के प्रवचन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन (Pravachan)",
+"m": "gemini-3-flash-preview"
 },
 "IQuY4iHnvvU": {
 "id": "IQuY4iHnvvU",

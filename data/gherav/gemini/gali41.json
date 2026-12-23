@@ -67,27 +67,15 @@
 },
 "d95ZFEF6Zzw": {
 "id": "d95ZFEF6Zzw",
-"rakho": true,
-"karan": "वाहनवती माता भजन",
-"kalakar": "Hemant Chauhan जी",
-"artist_english": "Hemant Chauhan Ji",
-"tek": "वંદન વંદન મારી માવલડી",
-"devi": "वाहनवती माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "वाहनवटी माता (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "UmIM3IGg1U0": {
 "id": "UmIM3IGg1U0",
-"rakho": true,
-"karan": "आशापुरा माता",
-"kalakar": "हेमंत चौहान जी",
-"artist_english": "Hemant Chauhan Ji",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माता (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "R-rMb563iXg": {
 "id": "R-rMb563iXg",
@@ -875,5 +863,17 @@
 "granth": "",
 "prakar": "",
 "m": "gemini-3.1-flash-lite-preview"
+},
+"UdWnkAwzX7g": {
+"id": "UdWnkAwzX7g",
+"rakho": true,
+"karan": "मोगाळ माता की अरज",
+"kalakar": "दिशा गढ़वी जी",
+"artist_english": "Disha Gadhavi",
+"tek": "Mogal ma ni araj",
+"devi": "मोगाळ माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-flash-lite-latest"
 }
 }

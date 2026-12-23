@@ -37,15 +37,9 @@
 },
 "rWGW6KUWwP0": {
 "id": "rWGW6KUWwP0",
-"rakho": true,
-"karan": "बाण माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "चित्तौड़ री धरती पर थारो देवरो",
-"devi": "बाण माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "बाण माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "mj0d-eiq2W8": {
 "id": "mj0d-eiq2W8",
@@ -61,15 +55,9 @@
 },
 "vtvzEavdqj8": {
 "id": "vtvzEavdqj8",
-"rakho": true,
-"karan": "भैरव नाथ चिरजा",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kavia",
-"tek": "भैरव नित रास रमो मिण धार",
-"devi": "भैरव नाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3-flash-preview"
 },
 "mvk6QmuQaBo": {
 "id": "mvk6QmuQaBo",
@@ -151,15 +139,9 @@
 },
 "lZldwM4Q63g": {
 "id": "lZldwM4Q63g",
-"rakho": true,
-"karan": "देसण माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "सत जुग री बाया",
-"devi": "देसण माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बायसा माताजी (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "upere75MLbY": {
 "id": "upere75MLbY",
@@ -169,51 +151,27 @@
 },
 "spjDVPrUKcI": {
 "id": "spjDVPrUKcI",
-"rakho": true,
-"karan": "माजीसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं (माजीसा)",
+"m": "gemini-3-flash-preview"
 },
 "btrGv4WxVII": {
 "id": "btrGv4WxVII",
-"rakho": true,
-"karan": "माताजी भजन (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "d4VhAeaRW4o": {
 "id": "d4VhAeaRW4o",
-"rakho": true,
-"karan": "ब्राह्मणी माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "गांव बीसलपुर माहिने मारी ब्राह्मणी मां रो धाम",
-"devi": "ब्राह्मणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (ब्राह्मणी माता)",
+"m": "gemini-3-flash-preview"
 },
 "z3BSeQu0020": {
 "id": "z3BSeQu0020",
-"rakho": true,
-"karan": "संध्या माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "संध्या माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (संध्या माता)",
+"m": "gemini-3-flash-preview"
 },
 "oDhesD4J9WY": {
 "id": "oDhesD4J9WY",
@@ -272,14 +230,14 @@
 "7SeCYJMhMOE": {
 "id": "7SeCYJMhMOE",
 "rakho": true,
-"karan": "हिंगलाज माता",
+"karan": "हिंगलाज माता (चारण शक्ति) भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "राम देकिया लक्ष्मण डेकिया देकी सीता मही",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "mnT2Omuu6Yc": {
 "id": "mnT2Omuu6Yc",
@@ -409,27 +367,15 @@
 },
 "9V14Dgh3P0A": {
 "id": "9V14Dgh3P0A",
-"rakho": true,
-"karan": "ब्राह्मणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "ब्राह्मणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ब्राह्मणी माता",
+"m": "gemini-3.5-flash"
 },
 "YqGI1xE1Kmc": {
 "id": "YqGI1xE1Kmc",
-"rakho": true,
-"karan": "जैमन्त माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जैमन्त माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जैमन्त माता",
+"m": "gemini-3.5-flash"
 },
 "yJJiAZKWByc": {
 "id": "yJJiAZKWByc",
@@ -445,39 +391,21 @@
 },
 "YV2EGYe8atE": {
 "id": "YV2EGYe8atE",
-"rakho": true,
-"karan": "बाण माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बाण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बाण माता",
+"m": "gemini-3.5-flash"
 },
 "KB6Fxtx3k58": {
 "id": "KB6Fxtx3k58",
-"rakho": true,
-"karan": "भटियानी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "भटियानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भटियाणी माता",
+"m": "gemini-3.5-flash"
 },
 "U-ALm9FZRyw": {
 "id": "U-ALm9FZRyw",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.5-flash"
 },
 "enSuCjp7B2U": {
 "id": "enSuCjp7B2U",

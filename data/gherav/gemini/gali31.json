@@ -277,27 +277,15 @@
 },
 "Gli3H0xLDyg": {
 "id": "Gli3H0xLDyg",
-"rakho": true,
-"karan": "महालकाली माँ डाकला",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "महालकाली माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "महाकाली माता",
+"m": "gemini-3-flash-preview"
 },
 "RHX19lmd4Gg": {
 "id": "RHX19lmd4Gg",
-"rakho": true,
-"karan": "शक्ति माँ भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "હાલો શક્તિ માં ના દેવળે",
-"devi": "शक्ति माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "शक्ति माता (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "Ll8UPJNTpNo": {
 "id": "Ll8UPJNTpNo",
@@ -433,27 +421,21 @@
 },
 "Su-CYZyYWnA": {
 "id": "Su-CYZyYWnA",
-"rakho": true,
-"karan": "हिंगलाज माताजी की वार्ता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "l_zZdbNQQy0": {
 "id": "l_zZdbNQQy0",
 "rakho": true,
-"karan": "आइड जीवणी (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आइड जीवणी",
+"karan": "चारण शक्ति (जीवणी माता)",
+"kalakar": "धीरुभाई सरवैय्या जी",
+"artist_english": "Dhirubhai Sarvaiya",
+"tek": "આઈ જીવણી સિંહમોઈમાં",
+"devi": "जीवणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "huvdP1vncDU": {
 "id": "huvdP1vncDU",
@@ -464,14 +446,14 @@
 "JWMHHsyHFvA": {
 "id": "JWMHHsyHFvA",
 "rakho": true,
-"karan": "रामबाई माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति (रामबाई माता)",
+"kalakar": "कानु सिंधव जी",
+"artist_english": "Kanu Sindhav",
 "tek": "આહિર નો આવકાર રામબાઈમા",
 "devi": "रामबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Rdc-_bIqsp0": {
 "id": "Rdc-_bIqsp0",
@@ -481,15 +463,9 @@
 },
 "Y3GfVHO2Xsg": {
 "id": "Y3GfVHO2Xsg",
-"rakho": true,
-"karan": "मोमाय माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोमाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (मोमाय माता)",
+"m": "gemini-3-flash-preview"
 },
 "EZn1G39svOM": {
 "id": "EZn1G39svOM",
@@ -529,39 +505,33 @@
 },
 "b7qYSXhFH5c": {
 "id": "b7qYSXhFH5c",
-"rakho": true,
-"karan": "खोड़ियार माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "ગરબો ગવરાવું ખોડલ આઈ નો",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3-flash-preview"
 },
 "tuS5lzBDpAU": {
 "id": "tuS5lzBDpAU",
 "rakho": true,
-"karan": "हिंगलाज माता",
+"karan": "हिंगलाज माता (चारण शक्ति) की वार्ता/डाकला",
 "kalakar": "",
 "artist_english": "",
-"tek": "હિંગળાજ_માતાજીના_ડાકલાં",
+"tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "DA90Dgk8t5E": {
 "id": "DA90Dgk8t5E",
 "rakho": true,
-"karan": "खोडियार माता",
+"karan": "खोडियार माता (चारण शक्ति) गरबा",
 "kalakar": "",
 "artist_english": "",
 "tek": "હાલોને ખોડલમાં ગરબે રમાડું",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "1LxlmICzWlA": {
 "id": "1LxlmICzWlA",
@@ -620,14 +590,14 @@
 "uCmadmfJtXs": {
 "id": "uCmadmfJtXs",
 "rakho": true,
-"karan": "खोड़ियार माताजी का गरबा",
+"karan": "चारण-शक्ति खोडियार माता जी का गरबा",
 "kalakar": "",
 "artist_english": "",
-"tek": "ખોડિયાર છે જોગમાયા",
+"tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "USta1_zhb80": {
 "id": "USta1_zhb80",

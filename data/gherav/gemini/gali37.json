@@ -307,27 +307,15 @@
 },
 "-vlVO09ASXM": {
 "id": "-vlVO09ASXM",
-"rakho": true,
-"karan": "माजीसा (भटियाणी) की आरती",
-"kalakar": "Champe Kha जी",
-"artist_english": "Champe Kha",
-"tek": "करू आरती रानी भटियाणी",
-"devi": "माजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "रानी भटियाणी",
+"m": "gemini-3-flash-preview"
 },
 "HuLC60ZB0jM": {
 "id": "HuLC60ZB0jM",
-"rakho": true,
+"rakho": false,
 "karan": "माजीसा भजन",
-"kalakar": "भीखाराम जाजड़ा जी",
-"artist_english": "Bhikharam Jajda",
-"tek": "गैरो ढोल बाजे माँ माजीसा",
-"devi": "माजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "TsrR3_NsnrM": {
 "id": "TsrR3_NsnrM",
@@ -355,15 +343,9 @@
 },
 "sFp2mPLYGGI": {
 "id": "sFp2mPLYGGI",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "Prakash Gandhi जी व Pushpa Sankhla जी",
-"artist_english": "Prakash Gandhi, Pushpa Sankhla",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3-flash-preview"
 },
 "erbb6uHVZxE": {
 "id": "erbb6uHVZxE",
@@ -379,15 +361,9 @@
 },
 "tEFz4zSqWlc": {
 "id": "tEFz4zSqWlc",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "Prakash Gandhi जी व Pushpa Sankhla जी",
-"artist_english": "Prakash Gandhi, Pushpa Sankhla",
-"tek": "अरे थे तो म्हारे धर्म री बहन कर्नल बाई हो",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3-flash-preview"
 },
 "Y95ZYYDtFCA": {
 "id": "Y95ZYYDtFCA",
@@ -758,14 +734,14 @@
 "RDIob4qJsXc": {
 "id": "RDIob4qJsXc",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण शक्ति (करणी माता)",
+"kalakar": "Prakash Gandhi जी व Pushpa Sankhla जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
+"tek": "हाथ पकड़ ने कर्नल बोली उठो म्हारा भोला सेवक",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "fj7ZILkQKWQ": {
 "id": "fj7ZILkQKWQ",
@@ -776,26 +752,20 @@
 "16fZDpMfdYs": {
 "id": "16fZDpMfdYs",
 "rakho": true,
-"karan": "मोगल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण शक्ति (मोगल माता)",
+"kalakar": "Kiran Prajapati जी",
+"artist_english": "Kiran Prajapati",
+"tek": "Mogal Maa Na Kanku Pagla",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "QGjsrpfOmiY": {
 "id": "QGjsrpfOmiY",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "घोड़लियो मंगवा मारी मां",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "3K_Y5jeiivA": {
 "id": "3K_Y5jeiivA",
@@ -830,26 +800,26 @@
 "-StKhypKXnk": {
 "id": "-StKhypKXnk",
 "rakho": true,
-"karan": "खोडियार माता चिरजा",
+"karan": "चारण शक्ति (खोडियार माता)",
 "kalakar": "",
 "artist_english": "",
-"tek": "Charan Kud Ma Ho Pragtya Ho Mavadi",
+"tek": "Khodiyar Maa Jayanti 2025",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "eM3kyZ89ex8": {
 "id": "eM3kyZ89ex8",
 "rakho": true,
-"karan": "राजल माता (चारण-शक्ति)",
+"karan": "चारण शक्ति (राजल माता)",
 "kalakar": "इसरदान गढ़वी जी",
-"artist_english": "Ishardan Gadhvi Ji",
-"tek": "",
+"artist_english": "Ishardan Gadhvi",
+"tek": "Aai Rajal Udani",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "40P0vhIApLQ": {
 "id": "40P0vhIApLQ",
@@ -860,14 +830,14 @@
 "qEeh7juSyKY": {
 "id": "qEeh7juSyKY",
 "rakho": true,
-"karan": "शक्ति माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण शक्ति (शक्ति माता)",
+"kalakar": "केशूभाई भोजविया जी व जयश्री भोजविया जी",
+"artist_english": "Keshubhai Bhojaviya and Jayshree Bhojaviya",
+"tek": "Maa Shaktimaa Na Parcha",
 "devi": "शक्ति माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "VWpIIycOADg": {
 "id": "VWpIIycOADg",
@@ -878,50 +848,50 @@
 "0r7tKtGGDXs": {
 "id": "0r7tKtGGDXs",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति (करणी माता)",
+"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
 "tek": "चरण शरण दे चारणी बारबार करूँ प्रणाम",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "svyTSw5uvTI": {
 "id": "svyTSw5uvTI",
 "rakho": true,
-"karan": "खोड़ियार माताजी गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "આઈ ખોડલ તને ખમ્મા ખમ્મા",
-"devi": "खोड़ियार माता",
+"karan": "चारण-शक्ति (खोडियार माँ)",
+"kalakar": "काजल चौहान जी",
+"artist_english": "Kajal Chauhan",
+"tek": "आई खोडल तने खम्मा खम्मा",
+"devi": "खोडियार माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_qkHWGp5Rcs": {
 "id": "_qkHWGp5Rcs",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति (करणी माता)",
+"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
 "tek": "कष्ट मेटसी मात करणी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "faCkq83BPpY": {
 "id": "faCkq83BPpY",
 "rakho": true,
-"karan": "इंद्र बाईसा कथा",
-"kalakar": "प्रकाश गाँधी",
-"artist_english": "Prakash Gandhi",
+"karan": "चारण-शक्ति (इंद्र बाईसा)",
+"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
+"artist_english": "Prakash Gandhi & Pushpa Sankhla",
 "tek": "कष्ट मेटसी मात भवानी करां बाई इन्द्र रो ध्यान",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "XGVt6xNtE-Y": {
 "id": "XGVt6xNtE-Y",
@@ -938,26 +908,26 @@
 "fyn4GhxFaQQ": {
 "id": "fyn4GhxFaQQ",
 "rakho": true,
-"karan": "सोनल माता लोकगीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "सोनल रामती गढडा ने गोख जो",
-"devi": "सोनल माता",
+"karan": "चारण-शक्ति (सोनल माँ)",
+"kalakar": "प्रवीणाबेन राजपूत जी",
+"artist_english": "Pravinaben Rajput",
+"tek": "सोनल रमती गढडा ने गोख जो",
+"devi": "सोनल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "fxEmqKYVGrU": {
 "id": "fxEmqKYVGrU",
 "rakho": true,
-"karan": "आलबाई माँ का भेड़ियों",
+"karan": "चारण-शक्ति (आलबाई माँ)",
 "kalakar": "परसोत्तम परी गोस्वामी जी",
-"artist_english": "Parsotam Pari Goswami Ji",
-"tek": "Aalbai Maa Mithi Najaru Tame Rakhjo",
-"devi": "आलबाई माता",
+"artist_english": "Parsotam Pari Goswami",
+"tek": "आलबाई माँ मीठी नजरु तमे राखजो",
+"devi": "आलबाई माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ac0BsmsLzqY": {
 "id": "ac0BsmsLzqY",
@@ -1010,74 +980,50 @@
 "jVZJD5gRPBA": {
 "id": "jVZJD5gRPBA",
 "rakho": true,
-"karan": "भादरिया राय",
-"kalakar": "सादिक़ खान (वेसरोली) जी",
-"artist_english": "Sadik Khan (Vesroli) ji",
+"karan": "भादरिया राय (चारण शक्ति) की छावली",
+"kalakar": "सादिक़ खान मिरासी जी",
+"artist_english": "Sadik Kha Mirasi",
 "tek": "भादरिया राय की छावली",
-"devi": "आवड़ माता",
+"devi": "भादरिया राय",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Ht9R8Y04UxU": {
 "id": "Ht9R8Y04UxU",
-"rakho": true,
-"karan": "सोनल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "Sonal Garbo",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3-flash-preview"
 },
 "Lu-o9aRImF8": {
 "id": "Lu-o9aRImF8",
-"rakho": true,
-"karan": "माजीसा भटियाणी",
-"kalakar": "प्रकाश माली जी व कृति जोशी जी व मोईनुद्दीन मनचला जी",
-"artist_english": "Prakash Mali ji va Kriti Joshi ji va Moinuddin Manchala ji",
-"tek": "थारे भरोसे ए मावड़ी",
-"devi": "माजीसा भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "1PIGssvxRoU": {
 "id": "1PIGssvxRoU",
 "rakho": true,
-"karan": "खोडियार माता",
-"kalakar": "किरण प्रजापति जी",
-"artist_english": "Kiran Prajapati ji",
-"tek": "Shihori Khodiyar Na Diva Bale",
+"karan": "खोडियार माता (चारण शक्ति) गरबा",
+"kalakar": "",
+"artist_english": "",
+"tek": "शिहोरी खोडियार ना दीवा बले",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "RoIeft5IXPQ": {
 "id": "RoIeft5IXPQ",
-"rakho": true,
-"karan": "माजीसा भटियाणी",
-"kalakar": "कुशल बारठ जी व अर्जुन राव जी",
-"artist_english": "Kushal Barath ji va Arjun Rao ji",
-"tek": "मोतीयों वाली मां तु हैं बड़ी",
-"devi": "माजीसा भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "dPWTyiT2jRo": {
 "id": "dPWTyiT2jRo",
-"rakho": true,
-"karan": "आई माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता भजन (गैर-चारण शक्ति)",
+"m": "gemini-3-flash-preview"
 },
 "WDM2D3OKCR4": {
 "id": "WDM2D3OKCR4",
@@ -1100,14 +1046,14 @@
 "Pa7B8C_XCgA": {
 "id": "Pa7B8C_XCgA",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "प्रकाश गाँधी जी व पुष्पा सांखला जी",
-"artist_english": "Prakash Gandhi ji va Pushpa Sankhla ji",
+"karan": "करणी माता (चारण शक्ति) कथा",
+"kalakar": "",
+"artist_english": "",
 "tek": "म्हाने आज बचालो करणी माता",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ccV1_pZSC80": {
 "id": "ccV1_pZSC80",
@@ -1250,38 +1196,38 @@
 "hZhyJPnLLbI": {
 "id": "hZhyJPnLLbI",
 "rakho": true,
-"karan": "खोडियार माता गरबा",
+"karan": "चारण-शक्ति खोडियार माता का गरबा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "5qKnKhh7JJY": {
 "id": "5qKnKhh7JJY",
 "rakho": true,
-"karan": "खोडियार माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "Janda Ma Jagti Devi Shihori Maa",
+"karan": "चारण-शक्ति खोडियार माता का गरबा",
+"kalakar": "किरण प्रजापति जी",
+"artist_english": "Kiran Prajapati",
+"tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "OrySPRDjXiQ": {
 "id": "OrySPRDjXiQ",
 "rakho": true,
-"karan": "हिंगलाज माता गरबा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति हिंगलाज माता का गरबा",
+"kalakar": "अंजना पटेल जी",
+"artist_english": "Anjana Patel",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "4gdqKbuTjAs": {
 "id": "4gdqKbuTjAs",

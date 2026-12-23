@@ -68,14 +68,14 @@
 "r46oxRymrqw": {
 "id": "r46oxRymrqw",
 "rakho": true,
-"karan": "राजल बाईसा (चारण-शक्ति)",
+"karan": "चारण शक्ति (राजल माता)",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल बाईसा",
+"devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "RxyTBT2d5SE": {
 "id": "RxyTBT2d5SE",
@@ -146,14 +146,14 @@
 "mHUniGwKhLk": {
 "id": "mHUniGwKhLk",
 "rakho": true,
-"karan": "राजल बाईसा",
+"karan": "राजल माता (चारण शक्ति) महिमा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल",
+"devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "42XTGLmvMhk": {
 "id": "42XTGLmvMhk",
@@ -230,26 +230,26 @@
 "8VzWFWLyuxE": {
 "id": "8VzWFWLyuxE",
 "rakho": true,
-"karan": "राजल बाईसा स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"VXVlIlx6ZUg": {
-"id": "VXVlIlx6ZUg",
-"rakho": true,
-"karan": "राजल करनी माता स्तुति",
+"karan": "चारण-शक्ति मां गुरु राजल बाईसा का वीडियो",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
+},
+"VXVlIlx6ZUg": {
+"id": "VXVlIlx6ZUg",
+"rakho": true,
+"karan": "चारण-शक्ति राजल व करणी माता का वीडियो",
+"kalakar": "",
+"artist_english": "",
+"tek": "मां गुरु राजल करनी माता जी",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.5-flash"
 },
 "qNk_5-b56jM": {
 "id": "qNk_5-b56jM",
