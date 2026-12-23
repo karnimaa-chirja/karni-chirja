@@ -1296,65 +1296,12 @@
   function miniWake() { try { if (navigator.wakeLock && document.getElementById("mini") && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (w) { wlM = w; }).catch(function () {}); } catch (e) {} }
   docOn("visibilitychange", miniWake);
   /* ---------- 🟡 साथ-साथ पाठ (v56): रिकॉर्डिंग की घड़ी से पंक्ति-पंक्ति चमक; टैप → वहीं से; स्पीड बदले तो भी वही घड़ी ---------- */
-  var SARATE = [0.75, 1, 1.25, 1.5, 1.75, 2], SAF = {};
+  var SARATE = [0.75, 1, 1.25, 1.5, 1.75, 2], SAF = {}, SAJ = {};
   function saBtn() { return document.querySelector("button.saath"); }
-  function saLoad(b) { var u = b.getAttribute("data-tf"); return SAF[u] || (SAF[u] = fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { delete SAF[u]; return saGet(b.getAttribute("data-yv")).then(function (x) { if (x && x.J) return x.J; throw e; }); })); } // नेट न हो तो फ़ाइल के साथ सेव समय
-  /* v57: अपनी ऑडियो फ़ाइल — सिर्फ़ इसी फ़ोन में (IndexedDB) */
-  function saDB(mode, f) {
-    return new Promise(function (ok, no) {
-      var q = indexedDB.open("kc-audio", 1); q.onupgradeneeded = function () { q.result.createObjectStore("a"); }; q.onerror = function () { no(q.error); };
-      q.onsuccess = function () { var d = q.result, t = d.transaction("a", mode), r = f(t.objectStore("a")); t.oncomplete = function () { d.close(); ok(r && r.result); }; t.onerror = t.onabort = function () { d.close(); no(t.error); }; };
-    });
-  }
-  function saGet(v) { return saDB("readonly", function (s) { return s.get(v); }).catch(function () { return null; }); }
-  function mp3Khol(buf) { // mp3 → वही आवाज़ mp4 के खोल में, हर टुकड़े की सूची सहित: VBR में छलाँग सटीक. mp3 न हो तो null
-    var B = new Uint8Array(buf), p = 0, SZ = [], st = -1, sr = 0, ch = 2, BR = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], SR = [44100, 48000, 32000];
-    if (B[0] === 73 && B[1] === 68 && B[2] === 51) p = 10 + (B[6] << 21 | B[7] << 14 | B[8] << 7 | B[9]);
-    function fl(i) { if (B[i] !== 255 || (B[i + 1] & 254) !== 250) return 0; var b = BR[B[i + 2] >> 4], s = SR[B[i + 2] >> 2 & 3]; return b && s ? Math.floor(144000 * b / s) + (B[i + 2] >> 1 & 1) : 0; }
-    for (var lim = p + 8192; p < lim; p++) { var a = fl(p); if (a && fl(p + a)) break; }
-    if (!fl(p)) return null;
-    sr = SR[B[p + 2] >> 2 & 3]; ch = B[p + 3] >> 6 === 3 ? 1 : 2;
-    var h = String.fromCharCode.apply(null, B.subarray(p, p + 60)); if (/Xing|Info/.test(h)) p += fl(p);
-    st = p; while (p < B.length - 4) { var n = fl(p); if (!n || p + n > B.length) break; SZ.push(n); p += n; }
-    if (SZ.length < 100 || p < B.length * 0.97) return null;
-    var N = SZ.length, D = N * 1152;
-    function u32(x) { return [x >>> 24, x >>> 16 & 255, x >>> 8 & 255, x & 255]; }
-    function z(n) { var r = []; while (n--) r.push(0); return r; }
-    function box(t, parts) { var L = 8; parts.forEach(function (x) { L += x.length; }); var o = new Uint8Array(L), q = 8; o.set(u32(L)); for (var i = 0; i < 4; i++) o[4 + i] = t.charCodeAt(i); parts.forEach(function (x) { o.set(x, q); q += x.length; }); return o; }
-    var MX = [0, 1, 0, 0].concat(z(12), [0, 1, 0, 0], z(12), [64, 0, 0, 0]), sz = new Uint8Array(12 + 4 * N); sz.set(u32(N), 8); SZ.forEach(function (x, i) { sz.set(u32(x), 12 + 4 * i); });
-    var ds = [3, 21, 0, 1, 0, 4, 13, 107, 21, 0, 0, 0].concat(u32(320000), u32(140000), [6, 1, 2]);
-    function moov(off) {
-      return box("moov", [box("mvhd", [z(12), u32(sr), u32(D), [0, 1, 0, 0, 1, 0], z(10), MX, z(24), u32(2)]), box("trak", [box("tkhd", [[0, 0, 0, 7], z(8), u32(1), z(4), u32(D), z(12), [1, 0, 0, 0], MX, z(8)]),
-        box("mdia", [box("mdhd", [z(12), u32(sr), u32(D), [85, 196, 0, 0]]), box("hdlr", [z(8), [115, 111, 117, 110], z(13)]), box("minf", [box("smhd", [z(8)]), box("dinf", [box("dref", [z(4), u32(1), box("url ", [[0, 0, 0, 1]])])]),
-          box("stbl", [box("stsd", [z(4), u32(1), box("mp4a", [z(6), [0, 1], z(8), [0, ch, 0, 16], z(4), [sr >> 8, sr & 255, 0, 0], box("esds", [z(4), ds])])]), box("stts", [z(4), u32(1), u32(N), u32(1152)]), box("stsc", [z(4), u32(1), u32(1), u32(N), u32(1)]), box("stsz", [sz]), box("stco", [z(4), u32(1), u32(off)])])])])])]);
-    }
-    var ft = box("ftyp", [[105, 115, 111, 109, 0, 0, 2, 0, 105, 115, 111, 109, 109, 112, 52, 49]]), mv = moov(0); mv = moov(ft.length + mv.length + 8);
-    return { b: new Blob([ft, mv, new Uint8Array(u32(p - st + 8).concat([109, 100, 97, 116])), B.subarray(st, p)], { type: "audio/mp4" }), d: D / sr };
-  }
-  function saLambai(b) { return new Promise(function (ok, no) { var a = new Audio(), u = URL.createObjectURL(b), t = setTimeout(function () { no(0); }, 15000); a.preload = "metadata"; a.onloadedmetadata = function () { clearTimeout(t); ok(a.duration); URL.revokeObjectURL(u); }; a.onerror = function () { clearTimeout(t); no(1); URL.revokeObjectURL(u); }; a.src = u; }); }
-  function saJodo(b, f) { // फ़ाइल चुनी → जाँच → फ़ोन में सेव → चालू
-    var v = b.getAttribute("data-yv"); toast("ऑडियो फ़ाइल तैयार हो रही है…");
-    Promise.all([saLoad(b), f.arrayBuffer()]).then(function (r) {
-      var J = r[0], m = mp3Khol(r[1]), bl = m ? m.b : f;
-      return (m ? Promise.resolve(m.d) : saLambai(f)).then(function (d) {
-        if (Math.abs(d - J.d) > 2.5) { toast("यह वही रिकॉर्डिंग नहीं है — " + J.a + " वाली " + fmtT(J.d) + " की फ़ाइल चुनें"); return; }
-        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-        return saDB("readwrite", function (s) { return s.put({ b: bl, J: J }, v); }).then(function () { closeSa(); saNote(); toast("✓ ऑडियो इस फ़ोन में सेव — अब बिना नेट भी चलेगा"); openSaath(b, 0); });
-      });
-    }).catch(function (e) { toast(e && e.name === "QuotaExceededError" ? "फ़ोन में जगह कम है — थोड़ी जगह खाली करके फिर जोड़ें" : "यह फ़ाइल नहीं खुली — mp3 या m4a चुनें"); });
-  }
-  function saNote() { // बटन के नीचे की पंक्ति: फ़ाइल जुड़ी या नहीं
-    var b = saBtn(), n = document.querySelector(".sajod"); if (!b || !n) return;
-    saGet(b.getAttribute("data-yv")).then(function (x) {
-      n.innerHTML = x ? '<span class="ok">✓ ऑडियो इस फ़ोन में है · बिना नेट, स्क्रीन बंद भी चलेगा</span><button type="button" data-sax="1">हटाएँ</button>' : '<label><input type="file" accept="audio/*,.mp3,.m4a">📎 अपनी ऑडियो फ़ाइल जोड़ें<small>फिर बिना नेट, स्क्रीन बंद भी चलेगा</small></label>';
-      var i = n.querySelector("input"); if (i) i.onchange = function () { if (i.files[0]) saJodo(b, i.files[0]); };
-    });
-  }
-  docOn("click", function (e) { var x = e.target.closest && e.target.closest("[data-sax]"), b = saBtn(); if (x && b && confirm("इस फ़ोन से ऑडियो फ़ाइल हटाएँ?")) saDB("readwrite", function (s) { return s.delete(b.getAttribute("data-yv")); }).then(function () { closeSa(); saNote(); }); });
+  function saLoad(b) { var u = b.getAttribute("data-tf"); return SAF[u] || (SAF[u] = fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { delete SAF[u]; throw e; }).then(function (J) { SAJ[u] = J; return J; })); }
   function saCmd(f, a) {
-    var S = window.__kcSA, A = S && S.A; if (A) { if (f === "seekTo") A.currentTime = a[0]; else if (f === "playVideo") A.play().catch(function () {}); else if (f === "pauseVideo") A.pause(); else if (f === "setPlaybackRate") A.playbackRate = a[0]; return; }
     var i = document.getElementById("saif"); try { i.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [], id: 1, channel: "widget" }), "*"); } catch (e) {} }
-  function saNow(S) { if (S.A) return S.A.currentTime; return S.st === 1 ? S.base + Math.min((performance.now() - S.at) / 1000 * S.rate, 3) : S.base; }
+  function saNow(S) { return S.st === 1 ? S.base + Math.min((performance.now() - S.at) / 1000 * S.rate, 3) : S.base; }
   function saSet(S, t) { S.base = t; S.at = performance.now(); }
   function saIdx(S, t) { // T = [शुरू, छंद, पंक्ति, अंत] बढ़ते क्रम में
     var T = S.T, a = 0, z = T.length - 1, i = -1; t += 0.12;
@@ -1390,7 +1337,7 @@
       m.querySelector(".sar").textContent = S.rate + "×";
     }
   }
-  function saSeek(S, t) { t = Math.max(0, Math.min(S.dur - 1, t)); S.sk = S.A ? null : t; S.skAt = performance.now(); S.hold = 0; saSet(S, t); saCmd("seekTo", [t, true]); saPlay(S, true); saPaint(S, true); }
+  function saSeek(S, t) { t = Math.max(0, Math.min(S.dur - 1, t)); S.sk = t; S.skAt = performance.now(); S.hold = 0; saSet(S, t); saCmd("seekTo", [t, true]); saPlay(S, true); saPaint(S, true); }
   function saPlay(S, on) { S.want = on; if (!on && S.st === 1) { saSet(S, saNow(S)); S.st = 2; } saCmd(on ? "playVideo" : "pauseVideo"); saPaint(S, true); }
   function saRate(S, d) {
     var k = SARATE.indexOf(S.rate); k = Math.max(0, Math.min(SARATE.length - 1, (k < 0 ? 1 : k) + d)); saSet(S, saNow(S));
@@ -1401,7 +1348,7 @@
     for (var j = 0; j < T.length; j++) if (T[j][1] === tg) return saSeek(S, T[j][0] - 0.1);
     if (d < 0) saSeek(S, 0);
   }
-  function closeSa() { var S0 = window.__kcSA; if (S0 && S0.A) { S0.A.pause(); URL.revokeObjectURL(S0.A.src); S0.A.removeAttribute("src"); } var m = document.getElementById("samini"); if (m) m.remove(); window.__kcSA = null; saClear(); document.documentElement.classList.remove("saopen", "safull"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } }
+  function closeSa() { var m = document.getElementById("samini"); if (m) m.remove(); window.__kcSA = null; saClear(); document.documentElement.classList.remove("saopen", "safull"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } }
   function saWake() { try { if (navigator.wakeLock && window.__kcSA && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (w) { wlM = w; }).catch(function () {}); } catch (e) {} }
   docOn("visibilitychange", saWake);
   function saTick() { if (!live() || !window.__kcSA) return; saPaint(window.__kcSA); setTimeout(saTick, 60); }
@@ -1423,49 +1370,45 @@
   }
   function openSaath(b, t0) {
     closeAud(); var mi = document.getElementById("mini"); if (mi) { mi.remove(); document.documentElement.classList.remove("mpopen"); } window.__kcPL = null;
-    Promise.all([saLoad(b), saGet(b.getAttribute("data-yv"))]).then(function (R) {
-      var J = R[0], F = R[1];
+    var J0 = SAJ[b.getAttribute("data-tf")]; // तैयार हो तो टैप के उसी पल — देर होने पर फ़ोन अपने-आप चलना रोक देता है
+    if (J0) return saKholo(J0, t0);
+    saLoad(b).then(function (J) { saKholo(J, t0); }).catch(function () { toast("पाठ का समय नहीं खुला — नेट जाँचें"); });
+  }
+  function saKholo(J, t0) {
       if (t0 && t0.push) { var f = J.T.filter(function (x) { return x[1] === t0[0] && x[2] === t0[1]; })[0]; if (!f) { toast("यह पंक्ति इस रिकॉर्डिंग में नहीं पढ़ी गई"); return; } t0 = f[0] - 0.1; }
       t0 = Math.max(0, t0 || 0);
       if (window.__kcSA && window.__kcSA.v === J.v && document.getElementById("samini")) { saSeek(window.__kcSA, t0); return; }
       closeSa(); ga("video_play", { video_id: J.v, chirja: "", artist: J.a, mode: "saath" });
       var S = window.__kcSA = { v: J.v, T: J.T, dur: J.d, u: J.u, st: -1, want: true, base: t0, at: performance.now(), rate: +store.get("sarate", "1") || 1, i: -9, sk: t0 > 0.5 ? t0 : null, skAt: performance.now(), first: 1 };
       var m = document.createElement("div"); m.id = "samini"; m.className = "amini samini noprint";
-      if (F) { S.rate = +store.get("sarate", "1") || 1; S.sk = null; S.A = new Audio(URL.createObjectURL(F.b)); }
-      m.classList.toggle("noyt", !!F);
-      m.innerHTML = '<div class="sav">' + (F ? '<span class="sagr">' + ic("grip") + '</span><b class="sal"></b>' : '<div class="saw"><iframe id="saif" src="' + ytEmbed(J.v, Math.floor(t0)) + '" title="' + esc(J.t) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><i class="sacv"></i></div>') +
+      m.innerHTML = '<div class="sav">' + '<div class="saw"><iframe id="saif" src="' + ytEmbed(J.v, Math.floor(t0)) + '" title="' + esc(J.t) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><i class="sacv"></i></div>' +
         '<button class="apb" type="button"></button><button class="mb" type="button" id="samo" aria-label="स्पीड और दूसरे बटन">⋯</button><button class="mb" type="button" id="sax" aria-label="बंद करें">✕</button></div>' +
-        '<div class="sam"><div class="sai">' + (F ? "" : '<b class="sal"></b>') + '<span class="atm"></span></div><input class="apr" type="range" min="0" max="1000" value="0" aria-label="पाठ में आगे-पीछे">' +
+        '<p class="sahi">वीडियो पर एक बार ▶ दबाएँ</p><div class="sam"><div class="sai"><b class="sal"></b><span class="atm"></span></div><input class="apr" type="range" min="0" max="1000" value="0" aria-label="पाठ में आगे-पीछे">' +
         '<div class="ac"><button class="mb" type="button" id="sapv" aria-label="पिछला छंद">' + ic("prev") + '</button><button class="mb" type="button" id="sanx" aria-label="अगला छंद">' + ic("next") + '</button>' +
         '<span class="saq"><button type="button" id="sadn" aria-label="स्पीड घटाएँ">−</button><b class="sar"></b><button type="button" id="saup" aria-label="स्पीड बढ़ाएँ">+</button></span>' +
         '<button class="mb afl' + (store.get("afollow", "1") === "1" ? " on" : "") + '" type="button" id="safl" aria-label="पेज पाठ के साथ चले">' + ic("sync") + '</button></div></div>';
       document.body.appendChild(m); saDrag(m, S);
-      if (F) { saAud(S, J, t0); saHand(); return; }
-      document.getElementById("saif").onload = function () { try { this.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); ["onStateChange", "onError"].forEach(function (x) { saCmd("addEventListener", [x]); }); } catch (e) {} };
+      S.t00 = Date.now(); saSuno(S);
       saHand(); saWake();
-    }).catch(function () { toast("पाठ का समय नहीं खुला — नेट जाँचें"); });
   }
-  function saAud(S, J, t0) { // आवाज़ फ़ोन की फ़ाइल से: स्क्रीन बंद, नेट बंद, दूसरे ऐप में भी
-    var A = S.A; A.preload = "auto"; try { A.preservesPitch = true; } catch (e) {}
-    A.addEventListener("loadedmetadata", function () { if (t0) A.currentTime = t0; A.playbackRate = S.rate; });
-    A.addEventListener("play", function () { S.st = 1; S.want = true; }); A.addEventListener("pause", function () { S.st = 2; S.want = false; });
-    A.addEventListener("ended", function () { S.want = false; toast("🙏 पाठ पूरा हुआ"); });
-    A.addEventListener("error", function () { if (window.__kcSA === S) toast("ऑडियो नहीं चला — फ़ाइल हटाकर दोबारा जोड़ें"); });
-    A.defaultPlaybackRate = S.rate; A.playbackRate = S.rate; A.play().catch(function () { S.want = false; });
-    if ("mediaSession" in navigator) try {
-      var ms = navigator.mediaSession; ms.metadata = new MediaMetadata({ title: J.t + " — साथ-साथ पाठ", artist: J.a, album: "महात्मा ईसरदास जी", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
-      [["play", function () { saPlay(S, true); }], ["pause", function () { saPlay(S, false); }], ["previoustrack", function () { saJump(S, -1); }], ["nexttrack", function () { saJump(S, 1); }], ["seekbackward", function () { saSeek(S, A.currentTime - 10); }], ["seekforward", function () { saSeek(S, A.currentTime + 10); }], ["seekto", function (d) { saSeek(S, d.seekTime); }]].forEach(function (x) { try { ms.setActionHandler(x[0], x[1]); } catch (e) {} });
-    } catch (e) {}
+  function saSuno(S) { // YouTube जवाब दे तब तक पुकारते रहना; फ़ोन ने अपने-आप चलना रोका तो खिड़की बड़ी
+    if (window.__kcSA !== S) return;
+    var fr = document.getElementById("saif"), m = document.getElementById("samini"), g = Date.now() - S.t00; if (!fr || !m) return;
+    if (!S.heard) { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} ["onStateChange", "onError"].forEach(function (x) { saCmd("addEventListener", [x]); }); }
+    else if (S.first && S.st !== 3 && g > 1500 && !S.pv) { S.pv = 1; saCmd("playVideo"); }
+    if (S.first && g > 5000 && S.st !== 3 && !m.classList.contains("big")) { m.classList.add("big"); placeP(m, "saminipos"); }
+    if (S.first || !S.heard) setTimeout(function () { saSuno(S); }, 400);
   }
   winOn("message", function (e) {
     var S = window.__kcSA, fr = document.getElementById("saif"), d; if (!S || !fr || e.source !== fr.contentWindow || !/youtube(-nocookie)?\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!d) return;
+    S.heard = 1;
     if (d.event === "onError") { var v = S.v; closeSa(); toast("यह वीडियो यहाँ नहीं चल पाया", "YouTube पर खोलें", function () { window.open("https://www.youtube.com/watch?v=" + v, "_blank", "noopener"); }); return; }
     var I = d.event === "onStateChange" ? { playerState: d.info } : d.info && typeof d.info === "object" ? d.info : {}, now = performance.now();
     if (I.playerState !== undefined && I.playerState !== S.st) {
       saSet(S, saNow(S)); S.st = I.playerState;
-      if (S.st === 1) { S.want = true; var mm = document.getElementById("samini"); if (mm) mm.classList.add("ran"); if (S.first) { S.first = 0; if (S.rate !== 1) saCmd("setPlaybackRate", [S.rate]); if (S.sk !== null) { S.skAt = now; saCmd("seekTo", [S.sk, true]); } } }
+      if (S.st === 1) { S.want = true; var mm = document.getElementById("samini"); if (mm) { mm.classList.add("ran"); if (mm.classList.contains("big")) { mm.classList.remove("big"); placeP(mm, "saminipos"); } } if (S.first) { S.first = 0; if (S.rate !== 1) saCmd("setPlaybackRate", [S.rate]); if (S.sk !== null) { S.skAt = now; saCmd("seekTo", [S.sk, true]); } } }
       if (S.st === 2) S.want = false;
       if (S.st === 0) { S.want = false; toast("🙏 पाठ पूरा हुआ"); }
       saPaint(S, true);
@@ -1486,7 +1429,7 @@
     if (!l || !b || e.target.closest("a,button") || String(getSelection && getSelection() || "")) return;
     openSaath(b, l.getAttribute("data-al").split("-").map(Number));
   }, true);
-  if (saBtn()) { saLoad(saBtn()).catch(function () {}); saNote(); }
+  if (saBtn()) { saLoad(saBtn()).catch(function () {}); try { indexedDB.deleteDatabase("kc-audio"); } catch (e) {} } // v57 की सेव प्रति साफ़
   if (window.__kcSA) saHand();
   function openMini(b) {
     var sb = saBtn(); if (sb && sb.getAttribute("data-yv") === b.getAttribute("data-v") && !b.__pl) { openSaath(sb, 0); return; }
