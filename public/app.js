@@ -1270,7 +1270,7 @@ document.documentElement.classList.toggle("safull", location.pathname.indexOf(S.
 if (force || i !== S.i) {
 S.i = i; saClear();
 if (location.pathname.indexOf(S.u) === 0) {
-[i - 1, i - 2].forEach(function (j) { if (j >= 0) saEls(S, j).forEach(function (x) { x.classList.add("sa-done"); }); });
+(S.w ? [i - 1, i + 1] : [i - 1, i - 2]).forEach(function (j) { if (j >= 0 && j < S.T.length) saEls(S, j).forEach(function (x) { x.classList.add("sa-done"); }); }); // v60 हरिरस: ऊपर-नीचे दोनों
 var E = saEls(S, i); E.forEach(function (x) { x.classList.add("sa-now"); });
 if (E[0] && store.get("afollow", "1") === "1" && n > (S.hold || 0)) saScroll(E[0]);
 }
@@ -1326,7 +1326,7 @@ if (t0 && t0.push) { var f = J.T.filter(function (x) { return x[1] === t0[0] && 
 t0 = Math.max(0, t0 || 0);
 if (window.__kcSA && window.__kcSA.v === J.v && document.getElementById("samini")) { saSeek(window.__kcSA, t0); return; }
 closeSa(); ga("video_play", { video_id: J.v, chirja: "", artist: J.a, mode: "saath" });
-var S = window.__kcSA = { v: J.v, T: J.T, dur: J.d, u: J.u, st: -1, want: true, base: t0, at: performance.now(), rate: +store.get("sarate", "1") || 1, i: -9, sk: t0 > 0.5 ? t0 : null, skAt: performance.now(), first: 1 };
+var S = window.__kcSA = { v: J.v, T: J.T, dur: J.d, u: J.u, w: J.w, st: -1, want: true, base: t0, at: performance.now(), rate: +store.get("sarate", "1") || 1, i: -9, sk: t0 > 0.5 ? t0 : null, skAt: performance.now(), first: 1 };
 var m = document.createElement("div"); m.id = "samini"; m.className = "amini samini noprint";
 m.innerHTML = '<div class="sav">' + '<div class="saw"><iframe id="saif" src="' + ytEmbed(J.v, Math.floor(t0)) + '" title="' + esc(J.t) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><i class="sacv"></i></div>' +
 '<button class="apb" type="button"></button><button class="mb" type="button" id="samo" aria-label="स्पीड और दूसरे बटन">⋯</button><button class="mb" type="button" id="sax" aria-label="बंद करें">✕</button></div>' +
