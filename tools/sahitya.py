@@ -131,7 +131,7 @@ def sbtn(book, n=0):
     import ui
     mi = round(s["_"]["d"] / 60)
     return (f'<button class="saath noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद साथ-साथ सुनें" if n else "साथ-साथ पाठ करें"}</b>'
-            f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>{"" if n else "जो पंक्ति चले वह पीली · "}किसी भी पंक्ति पर टैप करें, वहीं से चलेगा</small></span></button>' + ('' if n else '<div class="sajod noprint"></div>'))
+            f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>{"" if n else "जो पंक्ति चले वह पीली · "}किसी भी पंक्ति पर टैप करें, वहीं से चलेगा</small></span></button>')
 
 
 def al(book, n, li):
@@ -456,7 +456,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
-                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + sbtn(b) + tabs + next_books(b))
+                     '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + sbtn(b) + tabs + ('<div class="sajod noprint"></div>' if b.d.get("साथ_पाठ") else "") + next_books(b))
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],
                        "author": {"@type": "Person", "name": d.get("रचयिता", "")}, "editor": {"@type": "Person", "name": d.get("संपादक", "")},

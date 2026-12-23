@@ -1310,13 +1310,15 @@ return i === T.length - 1 && i >= 0 && t > T[i][3] + 1.5 ? T.length : i;
 function saEls(S, i) { var x = S.T[i]; return x ? [].slice.call(document.querySelectorAll('[data-al="' + x[1] + "-" + x[2] + '"]')) : []; }
 function saClear() { [].forEach.call(document.querySelectorAll(".sa-now,.sa-done"), function (x) { x.classList.remove("sa-now", "sa-done"); }); }
 function saScroll(el) {
-var d = document.getElementById("samini"), h = document.querySelector(".top"), top = h ? h.getBoundingClientRect().bottom : 60, bot = d && !d.classList.contains("moved") ? d.getBoundingClientRect().top : innerHeight - 70;
-var r = el.getBoundingClientRect(), y = Math.round(scrollY + r.top - (top + (bot - top) * 0.42 - r.height / 2));
+var W = document.getElementById("samini"), w = W ? W.getBoundingClientRect() : null, lh = el.getBoundingClientRect().height, at = innerHeight * 0.42; // पंक्ति का बीच
+if (w && w.bottom > at - lh / 2 - 8 && w.top < at + lh / 2 + 8) at = w.bottom + lh / 2 + 12 < innerHeight * 0.8 ? w.bottom + lh / 2 + 12 : w.top - lh / 2 - 12; // खिड़की के नीचे न छिपे
+var r = el.getBoundingClientRect(), y = Math.round(scrollY + r.top - (at - r.height / 2));
 if (Math.abs(y - scrollY) > 6) scrollTo({ top: Math.max(0, y), behavior: Math.abs(y - scrollY) > innerHeight * 2 ? "auto" : "smooth" });
 }
 function saPaint(S, force) {
 var m = document.getElementById("samini"); if (!m) return;
 var t = saNow(S), i = saIdx(S, t), n = Date.now();
+document.documentElement.classList.toggle("safull", location.pathname.indexOf(S.u) === 0); // पाठ के पेज पर पूरी स्क्रीन
 if (force || i !== S.i) {
 S.i = i; saClear();
 if (location.pathname.indexOf(S.u) === 0) {
@@ -1345,14 +1347,19 @@ var T = S.T, i = Math.max(0, Math.min(T.length - 1, S.i)), c = T[i][1], tg = d >
 for (var j = 0; j < T.length; j++) if (T[j][1] === tg) return saSeek(S, T[j][0] - 0.1);
 if (d < 0) saSeek(S, 0);
 }
-function closeSa() { var S0 = window.__kcSA; if (S0 && S0.A) { S0.A.pause(); URL.revokeObjectURL(S0.A.src); S0.A.removeAttribute("src"); } var m = document.getElementById("samini"); if (m) m.remove(); window.__kcSA = null; saClear(); document.documentElement.classList.remove("saopen"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } }
+function closeSa() { var S0 = window.__kcSA; if (S0 && S0.A) { S0.A.pause(); URL.revokeObjectURL(S0.A.src); S0.A.removeAttribute("src"); } var m = document.getElementById("samini"); if (m) m.remove(); window.__kcSA = null; saClear(); document.documentElement.classList.remove("saopen", "safull"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } }
 function saWake() { try { if (navigator.wakeLock && window.__kcSA && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (w) { wlM = w; }).catch(function () {}); } catch (e) {} }
 docOn("visibilitychange", saWake);
 function saTick() { if (!live() || !window.__kcSA) return; saPaint(window.__kcSA); setTimeout(saTick, 60); }
+function saDrag(m, S) { // पूरी खिड़की कहीं से भी पकड़कर कहीं भी; बिना खिसकाए वीडियो पर टैप = रोकें/चलाएँ
+dragP(m, m, "saminipos"); var x = 0, y = 0, on = false;
+m.addEventListener("pointerdown", function (e) { on = !!e.target.closest(".sacv"); x = e.clientX; y = e.clientY; });
+m.addEventListener("pointerup", function (e) { if (on && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) < 8) saPlay(S, !S.want); on = false; });
+}
 function saHand() { // हर पीढ़ी के app.js में बटन फिर से जोड़ना
 var m = document.getElementById("samini"), S = window.__kcSA; if (!m || !S) return;
 var q = function (c, f) { m.querySelector(c).onclick = f; };
-q(".apb", function () { saPlay(S, !S.want); }); q("#sax", closeSa); q("#sapv", function () { saJump(S, -1); }); q("#sanx", function () { saJump(S, 1); });
+q(".apb", function () { saPlay(S, !S.want); }); q("#sax", closeSa); q("#samo", function () { m.classList.toggle("open"); placeP(m, "saminipos"); }); q("#sapv", function () { saJump(S, -1); }); q("#sanx", function () { saJump(S, 1); });
 q("#sadn", function () { saRate(S, -1); }); q("#saup", function () { saRate(S, 1); });
 q("#safl", function () { var on = store.get("afollow", "1") !== "1"; store.set("afollow", on ? "1" : "0"); this.classList.toggle("on", on); S.hold = 0; toast(on ? "पेज पाठ के साथ चलेगा" : "पेज अपनी जगह रहेगा"); saPaint(S, true); });
 var pr = m.querySelector(".apr");
@@ -1372,12 +1379,13 @@ var S = window.__kcSA = { v: J.v, T: J.T, dur: J.d, u: J.u, st: -1, want: true, 
 var m = document.createElement("div"); m.id = "samini"; m.className = "amini samini noprint";
 if (F) { S.rate = +store.get("sarate", "1") || 1; S.sk = null; S.A = new Audio(URL.createObjectURL(F.b)); }
 m.classList.toggle("noyt", !!F);
-m.innerHTML = '<div class="sav">' + (F ? "" : '<div class="saw"><iframe id="saif" src="' + ytEmbed(J.v, Math.floor(t0)) + '" title="' + esc(J.t) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>') + '<div class="sai"><div class="sah"><b>' + esc(J.t) + '</b><button class="mb" type="button" id="sax" aria-label="बंद करें">✕</button></div><small>' + esc(J.a) + '</small><span class="sal"></span><span class="atm"></span></div></div>' +
-'<input class="apr" type="range" min="0" max="1000" value="0" aria-label="पाठ में आगे-पीछे">' +
-'<div class="ac"><button class="mb" type="button" id="sapv" aria-label="पिछला छंद">' + ic("prev") + '</button><button class="apb" type="button"></button><button class="mb" type="button" id="sanx" aria-label="अगला छंद">' + ic("next") + '</button>' +
+m.innerHTML = '<div class="sav">' + (F ? '<span class="sagr">' + ic("grip") + '</span><b class="sal"></b>' : '<div class="saw"><iframe id="saif" src="' + ytEmbed(J.v, Math.floor(t0)) + '" title="' + esc(J.t) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><i class="sacv"></i></div>') +
+'<button class="apb" type="button"></button><button class="mb" type="button" id="samo" aria-label="स्पीड और दूसरे बटन">⋯</button><button class="mb" type="button" id="sax" aria-label="बंद करें">✕</button></div>' +
+'<div class="sam"><div class="sai">' + (F ? "" : '<b class="sal"></b>') + '<span class="atm"></span></div><input class="apr" type="range" min="0" max="1000" value="0" aria-label="पाठ में आगे-पीछे">' +
+'<div class="ac"><button class="mb" type="button" id="sapv" aria-label="पिछला छंद">' + ic("prev") + '</button><button class="mb" type="button" id="sanx" aria-label="अगला छंद">' + ic("next") + '</button>' +
 '<span class="saq"><button type="button" id="sadn" aria-label="स्पीड घटाएँ">−</button><b class="sar"></b><button type="button" id="saup" aria-label="स्पीड बढ़ाएँ">+</button></span>' +
-'<button class="mb afl' + (store.get("afollow", "1") === "1" ? " on" : "") + '" type="button" id="safl" aria-label="पेज पाठ के साथ चले">' + ic("sync") + '</button></div>';
-document.body.appendChild(m);
+'<button class="mb afl' + (store.get("afollow", "1") === "1" ? " on" : "") + '" type="button" id="safl" aria-label="पेज पाठ के साथ चले">' + ic("sync") + '</button></div></div>';
+document.body.appendChild(m); saDrag(m, S);
 if (F) { saAud(S, J, t0); saHand(); return; }
 document.getElementById("saif").onload = function () { try { this.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); ["onStateChange", "onError"].forEach(function (x) { saCmd("addEventListener", [x]); }); } catch (e) {} };
 saHand(); saWake();
@@ -1403,7 +1411,7 @@ if (d.event === "onError") { var v = S.v; closeSa(); toast("यह वीडि�
 var I = d.event === "onStateChange" ? { playerState: d.info } : d.info && typeof d.info === "object" ? d.info : {}, now = performance.now();
 if (I.playerState !== undefined && I.playerState !== S.st) {
 saSet(S, saNow(S)); S.st = I.playerState;
-if (S.st === 1) { S.want = true; if (S.first) { S.first = 0; if (S.rate !== 1) saCmd("setPlaybackRate", [S.rate]); if (S.sk !== null) { S.skAt = now; saCmd("seekTo", [S.sk, true]); } } }
+if (S.st === 1) { S.want = true; var mm = document.getElementById("samini"); if (mm) mm.classList.add("ran"); if (S.first) { S.first = 0; if (S.rate !== 1) saCmd("setPlaybackRate", [S.rate]); if (S.sk !== null) { S.skAt = now; saCmd("seekTo", [S.sk, true]); } } }
 if (S.st === 2) S.want = false;
 if (S.st === 0) { S.want = false; toast("🙏 पाठ पूरा हुआ"); }
 saPaint(S, true);
