@@ -67,8 +67,8 @@ def _mehrab_d(L, R, S, T, B, n=5, ub=.56):
     return d + f"V{_f(B)}"
 
 
-JW, JH = 390, 236
-JL, JR, JS, JT = 41, 349, 104, 13  # खुला हिस्सा: बायाँ, दायाँ, पाया, चोटी
+JW, JH = 390, 242
+JL, JR, JS, JT = 41, 349, 110, 19  # खुला हिस्सा: बायाँ, दायाँ, पाया, चोटी
 
 
 def _phaank(P, kadam, ub=.56):
@@ -92,21 +92,21 @@ def jharokha():
         k.bindu(JL - 6.5, y, 1); k.bindu(JR + 6.5, y, 1)
     # दोनों पाये: हीरा और फूल बारी-बारी
     for x in (13.5, JW - 13.5):
-        for i, y in enumerate((116, 147, 178, 209)):
+        for i, y in enumerate((122, 153, 184, 215)):
             if i % 2: k.phool(x, y, 10, 8, 0, .34)
             else: k.heera(x, y, 9, 13)
             k.bindu(x - 9, y + 15.5, 1); k.bindu(x + 9, y + 15.5, 1); k.bindu(x, y + 15.5, 1.3)
     # कंधे: बड़ा फूल, पत्तियाँ, मोती
     for s in (1, -1):
         X = lambda v: v if s == 1 else JW - v
-        x, y = X(27), 33
+        x, y = X(27), 36
         k.phool(x, y, 19, 8, 4.5, .27, False); k.gol(x, y, 4.2); k.bindu(x, y, 1.6)
         for i in range(16):
             a = 2 * math.pi * i / 16 + math.pi / 16; k.bindu(x + 22.5 * math.cos(a), y + 22.5 * math.sin(a), 1)
-        for (u, v, a, l) in ((63, 24, -.28, 21), (63, 24, .42, 14), (63, 24, -1.02, 13), (11, 84, 1.0, 11), (11, 84, 2.1, 11), (11, 84, -1.57, 17)):
+        for (u, v, a, l) in ((63, 27, -.28, 21), (63, 27, .42, 14), (63, 27, -1.02, 13), (11, 90, 1.0, 11), (11, 90, 2.1, 11), (11, 90, -1.57, 17)):
             k.patta(X(u), v, a if s == 1 else math.pi - a, l, 4.4)
-        k.bindu(X(59), 25, 1.5); k.bindu(X(11), 88, 1.5)
-        for u, v in ((92, 13), (101, 10.5), (110, 8)): k.bindu(X(u), v, 1.1)
+        k.bindu(X(59), 28, 1.5); k.bindu(X(11), 94, 1.5)
+        for u, v in ((92, 16), (101, 13), (110, 10.5)): k.bindu(X(u), v, 1.1)
     khula = _mehrab_d(JL, JR, JS, JT, JH); bahar = _mehrab_d(JL - 13, JR + 13, JS, JT - 13, JH)
     return (f'<svg class="jhs" viewBox="0 0 {JW} {JH}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H{JW}V{JH}H0Z{khula}Z" fill="var(--wall)" fill-rule="evenodd"/>'
             f'<path d="{khula}" fill="none" stroke="var(--khadi)" stroke-width="2.6"/><path d="{bahar}" fill="none" stroke="var(--khadi)" stroke-width="1.3" opacity=".9"/>'
