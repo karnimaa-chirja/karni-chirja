@@ -953,7 +953,7 @@
   }
   function cth(c) { // चिरजा की छोटी तस्वीर: दबाओ तो बजे — build.py cth() जैसी
     var im = function (v) { return '<img src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><i class="pb">' + ic("play") + '</i>'; }, r = (c.yv || [])[0];
-    if (c.sy) return '<button class="cth sp noprint" type="button" data-sp="' + c.n + '" aria-label="चिरजा ' + c.n + ' सुनें, पंक्ति साथ चलेगी">' + im(c.sy.v[0][0]) + '</button>';
+    if (c.sy) return '<button class="cth sp noprint" type="button" data-sp="' + c.n + '" data-v="' + c.sy.v[0][0] + '" data-k="' + c.sy.v[0][2] + '" data-a="' + esc(c.sy.v[0][1]) + '" aria-label="चिरजा ' + c.n + ' सुनें, पंक्ति साथ चलेगी">' + im(c.sy.v[0][0]) + '</button>';
     return r ? '<button class="yt bj cth noprint" type="button" data-v="' + r[0] + '" data-n="' + c.n + '" data-k="' + r[1] + '" data-a="' + esc(r[2]) + '" data-t="' + esc(r[4]) + '"' + (r[7] ? ' data-s="' + r[7] + '"' : "") + ' aria-label="चिरजा ' + c.n + ' सुनें">' + im(r[0]) + '</button>' : "";
   }
   function crow(c, x, href, hit) { return '<li class="cr"><a href="' + (href || "/c/" + c.n + "/") + '" data-go><span class="n">' + c.n + '</span><span><span class="t">' + esc(c.t) + '</span>' + (hit ? '<span class="hit">' + esc(hit) + '</span>' : x ? '<span class="tags">' + x + '</span>' : "") + '</span></a>' + cth(c) + '</li>'; }
@@ -1478,6 +1478,7 @@
     var pr = m.querySelector(".apr");
     pr.oninput = function () { pr.__drag = 1; m.querySelector(".atm").textContent = fmtT(pr.value / 1000 * S.dur) + " / " + fmtT(S.dur); };
     pr.onchange = function () { pr.__drag = 0; saSeek(S, pr.value / 1000 * S.dur); };
+    if (document.documentElement.classList.contains("safull") && OV.indexOf(saBack) < 0) ovOpen(saBack); // पुरानी पीढ़ी ने पूरी स्क्रीन खोली हो तब भी "वापस" इसे बंद करे
     document.documentElement.classList.add("saopen"); saPaint(S, true); saTick();
   }
   function openSaath(b, t0) {
@@ -2013,7 +2014,7 @@
   }
   function plNext() {
     var P = window.__kcPL; if (!P) return;
-    if (P.i + 1 >= P.l.length) { window.__kcPL = null; toast("🙏 पसंद की प्लेलिस्ट पूरी हुई"); return; }
+    if (P.i + 1 >= P.l.length) { window.__kcPL = null; toast("🙏 सूची पूरी हुई"); return; }
     plPlay(P.l, P.i + 1);
   }
   function pasand() {
@@ -2097,6 +2098,17 @@
   }
   markTab(); setTimeout(showInstall, 0); kalFind();
   kosh(); paintFav();
+  /* v69: "सब लगातार सुनें" — पेज के सारे वीडियो एक सूची में (हर वीडियो एक बार) */
+  function plPage() {
+    var S = {}, L = [];
+    [].forEach.call(document.querySelectorAll("#app button.cth[data-v],#app button.yt.bj[data-v]"), function (b) { var v = b.getAttribute("data-v"); if (S[v] || b.closest(".vtop")) return; S[v] = 1; var it = vitOf(b); if (b.hasAttribute("data-sp")) { it.n = b.getAttribute("data-sp"); it.t = "चिरजा " + it.n; } L.push(it); });
+    if (L.length) plPlay(L.slice(0, 200), 0);
+  }
+  docOn("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pla],[data-plg]"); if (!b || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopImmediatePropagation();
+    if (b.hasAttribute("data-pla")) return plPage(); going(b); window.__kcPLG = 1; softGo(b.getAttribute("href"), true);
+  }, true);
+  if (window.__kcPLG) { window.__kcPLG = 0; if (document.querySelector("[data-pla]")) setTimeout(plPage, 0); }
   if (document.getElementById("pasand")) pasand();
   var P0 = location.pathname, m0 = P0.match(/^\/c\/(\d+)\/?$/);
   /* v42.1: आरती-दर्शन की माँ-पट्टी में चुनी हुई माँ दिखे */

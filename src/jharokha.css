@@ -60,6 +60,7 @@ ul.list li+li a::before,.crow+.crow::before{left:57px;border-top:1px solid var(-
 .jh .show{position:absolute;left:9.6%;right:9.6%;top:6%;bottom:0;border:0;background:#33120a;contain:strict}
 .jh .shw{height:100%}.jh .sld,[data-home] .jh .sld{aspect-ratio:auto;height:100%;background:#33120a}
 .jh .sld img{width:100%;height:100%;object-fit:cover}
+.jh .sld .kt0{position:absolute;inset:0;width:100%;height:100%}.jh .sld .kt0 img{height:auto;object-fit:fill}
 .jh .cap,[data-home] .jh .cap{padding:34px 12px 32px;text-align:center;background:linear-gradient(transparent,rgba(30,8,3,.82))}
 .jh .cap b,[data-home] .jh .cap b{font:400 20px/1.25 Yatra,sans-serif;text-shadow:none}.jh .cap small{font-size:12px;color:#F9DDC4}
 .jh .dots{display:none}.jh .shp{right:calc(9.6% + 8px);top:auto;bottom:34px;width:30px;height:30px}
@@ -198,3 +199,35 @@ body{padding-bottom:0}.wrap{padding-bottom:0}
 .foot b,.foot .fj{color:var(--khadi)}.foot .fj{font:400 17px/1.4 Yatra,sans-serif}.foot a,.foot .fwa{color:#FFD98A}html.dark .foot .fwa{color:#FFD98A}
 html.dark .foot::before{opacity:.5}html.bw .foot{background:#fff;color:#000;border-top:2.5px solid #000}html.bw .foot::before{display:none}
 @media print{.jh,.jhb,.gaa,.smr,.foot::before{display:none!important}}
+/* ---------- गेरू की दीवार पर परिचय: कलाकार ---------- */
+.wal{position:relative;margin:-10px -12px 0;padding:14px 14px 22px;background:var(--wall);color:var(--khadi);overflow:hidden}
+.wal::before{content:"";position:absolute;inset:0;background:var(--chowk) right -80px center/290px no-repeat;opacity:.13;pointer-events:none}.wal>*{position:relative}
+.wal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--patti) center/48px 9px repeat-x;opacity:.92}
+.wal h2{margin:0 0 10px;font-size:21.5px;color:var(--khadi)}
+.ksam{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ksam .ka{text-align:center;text-decoration:none;color:inherit;min-width:0}.ksam .kav{width:100%;max-width:92px;height:auto;aspect-ratio:1;box-shadow:0 0 0 2px var(--wall),0 0 0 4px var(--haldi);margin:4px auto 9px;display:block}
+.ksam b{display:block;font:400 15px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.ksam small{font-size:12.5px;color:#F5D8C5}
+.ksh{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:28px}.ksh .kav{flex:none}.ksh>div{flex:1;min-width:0}
+.ksh h1{margin:0;font-size:23px;line-height:1.22;color:var(--khadi);overflow-wrap:anywhere}.ksh p{margin:5px 0 0;font-size:14px;line-height:1.45;color:#F5D8C5}
+.smb button{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 15px;border:0;border-radius:22px;font-family:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.smb button.go{background:var(--haldi);color:var(--hink)}.ksh .smb{flex-wrap:wrap;margin-top:12px}.ksh .smb a{height:44px;border-radius:22px;background:var(--sp)}
+.top .h1{font:400 20px/1.25 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--khadi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.bw .top .h1{color:#000}
+html.bw .wal{background:#fff;color:#000;border-bottom:2.5px solid #000}html.bw .wal::before,html.bw .wal::after{display:none}html.bw .wal h1,html.bw .wal h2,html.bw .wal p,html.bw .wal small{color:#000}html.bw .smb button.go{background:#000;color:#fff}
+/* ---------- एक चिरजा, कई रिकॉर्डिंग ---------- */
+ul.list li.cr:has(.aur){flex-wrap:wrap}.aur{flex:1 1 100%;min-width:0;margin:-9px 0 5px;padding:0 0 0 57px}
+.aur>summary{display:inline-flex;align-items:center;min-height:34px;padding:0 2px;font-size:13.5px;font-weight:600;color:var(--mar);cursor:pointer;list-style:none}.aur>summary::-webkit-details-marker{display:none}.aur>summary::after{content:" ▾";margin-left:4px}.aur[open]>summary::after{content:" ▴"}
+.aur .bjr{margin:4px 0 0 -57px;padding-left:12px}
+/* ---------- वीडियो के कार्ड ---------- */
+button.yt b{font-size:14.5px;line-height:1.36;font-weight:600}button.yt.bj small{font-size:13px;margin-top:-2px}
+button.yt .pl{width:38px;height:38px;margin-left:-19px;margin-top:calc((100% * 9 / 16) / 2 - 19px);background:rgba(30,10,4,.72)}button.yt .pl .ic{width:18px;height:18px}
+.vfh{background:rgba(20,8,3,.5);box-shadow:none;width:34px;height:34px}
+.kgal{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 10px}.kc{gap:3px}.kmeta{font-size:13px;margin:0}.kmeta a{padding:4px 0;color:var(--mute);font-weight:500}.kmeta .kv{padding:1px 0;color:var(--mute)}.kread{padding:4px 0;font-size:13.5px}
+.bjr{margin:0 -12px;padding:2px 12px 6px;gap:10px}.bjr.hot2 button.yt,.bjr.hot .kc{width:166px}
+button.more{height:50px;padding:0;border:0;box-shadow:var(--sh);border-radius:14px;color:var(--mar);font:400 17px/1 Yatra,"Noto Sans Devanagari",sans-serif;background:var(--card);cursor:pointer}
+/* ---------- माँ का पेज ---------- */
+.mshare.mkm{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:0;background:none;box-shadow:none}
+.mkm .go,.mkm .spa{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:50px;min-height:50px;padding:0 10px;border:0;border-radius:14px;text-decoration:none;white-space:nowrap;font:400 18px/1 Yatra,"Noto Sans Devanagari",sans-serif;cursor:pointer}
+.mkm .go{background:var(--haldi);color:var(--hink)}.mkm .go .ic{width:16px;height:16px;fill:currentColor;stroke:none}.mkm .spa{background:var(--sp);color:#fff}
+.mkm .ib{flex:none;width:50px;height:50px;min-height:50px;padding:0;border-radius:14px;box-shadow:var(--sh);background:var(--card)}.mkm .ib .ic{width:23px;height:23px}
+.jh+.jhb{margin-bottom:12px}[data-home] .jh+.jhb{margin-bottom:12px}
+.hub{gap:0;margin:0 -12px 4px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line)}.hub a{height:46px;padding:0 11px;border-radius:0;background:none;box-shadow:none;font-size:15px;color:var(--ink)}
+.kdx>summary{background:none;font:400 16.5px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;padding:14px}
+.prb{padding:14px 6px 10px}.prg{background:var(--wall)}.prb .btn,.btn.go{height:50px;font-size:17px;border-radius:14px}

@@ -2,7 +2,7 @@
 var VER = ((document.currentScript && document.currentScript.src) || "").split("v=")[1] || "";
 "use strict";
 var MYGEN = window.__kcGen = (window.__kcGen || 0) + 1; // v24: साथ चलते प्लेयर के लिए app.js बिना रीलोड दोबारा चलता है — पुरानी पीढ़ी चुप
-var KSPH = {"1":"47f5d299","4":"8cf8b986","10":"c0c863bc","11":"34749956","15":"4314aa9b","16":"976097ec","17":"a80fcba2","19":"f6ba3c46","21":"2010da2f","22":"3a814178","23":"4f6bb355","25":"55fdb61b","26":"ae0f750f","27":"c677b5e7","31":"c98ba67b","32":"ef80a80f","34":"476e0cfa","36":"be0ab644","38":"b924cddc","39":"bb58934f","41":"b11618e8","42":"e06de71c","43":"dc98893e","45":"bae4a82c","46":"a347cd93","51":"cde14d11","53":"bc76bd5a","55":"76c34d9b","56":"46403874","57":"1685c3f0","59":"b1a9dc1a","60":"d5e611ab","61":"57185bd7","62":"7b146560","63":"0822f15b","64":"e34da5bc","65":"1fb08538","67":"83b4f3d2","75":"517e332c","91":"bf37b38b","109":"158cdb4e","111":"8b887e15","125":"d8dc2828","126":"1658c40f","156":"9b0c84bb"}, KSP = [31,111,64,11,23,63,16,62,1,51,60,61,56,38,32,4,53,10,19,22,45,25,65,57,15,42,91,39,46,59,55,34,109,43,75,21,36,125,41,156,27,126,67,26,17], KAVX = {"narayandan":["Oiq6CFfF74c","width:303.8%;left:-11.4%;top:-76.6%"],"govinddan":["I-K1SEdbx78","width:279.1%;left:-115.7%;top:-22.1%"],"kalyansinghpalawat":["66C0_B9F-VA","width:300.0%;left:2.5%;top:-57.5%"],"ratandan":["_U-IZBd0adw","width:285.7%;left:-158.3%;top:-22.6%"]}; // ★ स्पेशल चिरजाएँ
+var KSPH = {"1":"47f5d299","4":"8cf8b986","10":"c0c863bc","11":"34749956","15":"4314aa9b","16":"976097ec","17":"a80fcba2","19":"f6ba3c46","21":"2010da2f","22":"3a814178","23":"4f6bb355","25":"55fdb61b","26":"ae0f750f","27":"c677b5e7","31":"c98ba67b","32":"ef80a80f","34":"476e0cfa","36":"be0ab644","38":"b924cddc","39":"bb58934f","41":"b11618e8","42":"e06de71c","43":"dc98893e","45":"bae4a82c","46":"a347cd93","51":"cde14d11","53":"bc76bd5a","55":"76c34d9b","56":"46403874","57":"1685c3f0","59":"b1a9dc1a","60":"d5e611ab","61":"57185bd7","62":"7b146560","63":"0822f15b","64":"e34da5bc","65":"1fb08538","67":"83b4f3d2","75":"517e332c","91":"bf37b38b","109":"158cdb4e","111":"8b887e15","125":"d8dc2828","126":"1658c40f","156":"9b0c84bb"}, KSP = [31,111,64,11,23,63,16,62,1,51,60,61,56,38,32,4,53,10,19,22,45,25,65,57,15,42,91,39,46,59,55,34,109,43,75,21,36,125,41,156,27,126,67,26,17], KAVX = {"narayandan":["Oiq6CFfF74c","width:342.9%;left:-17.9%;top:-90.0%"],"govinddan":["I-K1SEdbx78","width:320.0%;left:-140.0%;top:-28.7%"],"kalyansinghpalawat":["66C0_B9F-VA","width:320.0%;left:-0.7%;top:-59.3%"],"ratandan":["_U-IZBd0adw","width:320.0%;left:-184.7%;top:-28.7%"]}; // ★ स्पेशल चिरजाएँ
 function live() { return window.__kcGen === MYGEN; }
 function onEl(el, t, f, o) { var h = function (e) { if (live()) return f.call(this, e); }; el.addEventListener(t, h, o); return function () { el.removeEventListener(t, h, o); }; }
 function docOn(t, f, o) { return onEl(document, t, f, o); } // लौटाया function बुलाओ तो listener हटे
@@ -910,11 +910,11 @@ h = D.filter(function (c) { return !st.tag || inTag(c); }).map(function (c) { re
 ul.innerHTML = h; var qa = document.getElementById("q2all"); if (qa) qa.onclick = function () { openSearch(q); };
 }
 function kav(k, v, c) { // गायक की गोल तस्वीर — build.py gk() जैसी
-return KAVX[k] ? '<span class="' + c + ' kt0"><img src="https://i.ytimg.com/vi/' + KAVX[k][0] + '/hqdefault.jpg" style="' + KAVX[k][1] + '" alt="" loading="lazy" decoding="async"></span>' : '<img class="' + c + '" src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg" alt="" loading="lazy" decoding="async">';
+return KAVX[k] ? '<span class="' + c + ' kt0"><img src="https://i.ytimg.com/vi/' + KAVX[k][0] + '/hqdefault.jpg" style="' + KAVX[k][1] + '" alt="" width="480" height="360" loading="lazy" decoding="async"></span>' : '<img class="' + c + '" src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg" alt="" loading="lazy" decoding="async">';
 }
 function cth(c) { // चिरजा की छोटी तस्वीर: दबाओ तो बजे — build.py cth() जैसी
 var im = function (v) { return '<img src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><i class="pb">' + ic("play") + '</i>'; }, r = (c.yv || [])[0];
-if (c.sy) return '<button class="cth sp noprint" type="button" data-sp="' + c.n + '" aria-label="चिरजा ' + c.n + ' सुनें, पंक्ति साथ चलेगी">' + im(c.sy.v[0][0]) + '</button>';
+if (c.sy) return '<button class="cth sp noprint" type="button" data-sp="' + c.n + '" data-v="' + c.sy.v[0][0] + '" data-k="' + c.sy.v[0][2] + '" data-a="' + esc(c.sy.v[0][1]) + '" aria-label="चिरजा ' + c.n + ' सुनें, पंक्ति साथ चलेगी">' + im(c.sy.v[0][0]) + '</button>';
 return r ? '<button class="yt bj cth noprint" type="button" data-v="' + r[0] + '" data-n="' + c.n + '" data-k="' + r[1] + '" data-a="' + esc(r[2]) + '" data-t="' + esc(r[4]) + '"' + (r[7] ? ' data-s="' + r[7] + '"' : "") + ' aria-label="चिरजा ' + c.n + ' सुनें">' + im(r[0]) + '</button>' : "";
 }
 function crow(c, x, href, hit) { return '<li class="cr"><a href="' + (href || "/c/" + c.n + "/") + '" data-go><span class="n">' + c.n + '</span><span><span class="t">' + esc(c.t) + '</span>' + (hit ? '<span class="hit">' + esc(hit) + '</span>' : x ? '<span class="tags">' + x + '</span>' : "") + '</span></a>' + cth(c) + '</li>'; }
@@ -1419,6 +1419,7 @@ q(".apb", function () { saPlay(S, !S.want); }); q("#sax", function () { closeSa(
 var pr = m.querySelector(".apr");
 pr.oninput = function () { pr.__drag = 1; m.querySelector(".atm").textContent = fmtT(pr.value / 1000 * S.dur) + " / " + fmtT(S.dur); };
 pr.onchange = function () { pr.__drag = 0; saSeek(S, pr.value / 1000 * S.dur); };
+if (document.documentElement.classList.contains("safull") && OV.indexOf(saBack) < 0) ovOpen(saBack); // पुरानी पीढ़ी ने पूरी स्क्रीन खोली हो तब भी "वापस" इसे बंद करे
 document.documentElement.classList.add("saopen"); saPaint(S, true); saTick();
 }
 function openSaath(b, t0) {
@@ -1940,7 +1941,7 @@ fb.__pl = 1; openMini(fb);
 }
 function plNext() {
 var P = window.__kcPL; if (!P) return;
-if (P.i + 1 >= P.l.length) { window.__kcPL = null; toast("🙏 पसंद की प्लेलिस्ट पूरी हुई"); return; }
+if (P.i + 1 >= P.l.length) { window.__kcPL = null; toast("🙏 सूची पूरी हुई"); return; }
 plPlay(P.l, P.i + 1);
 }
 function pasand() {
@@ -2023,6 +2024,16 @@ var k = document.getElementById("kfc"); k.hidden = !v; k.textContent = c ? c + "
 }
 markTab(); setTimeout(showInstall, 0); kalFind();
 kosh(); paintFav();
+function plPage() {
+var S = {}, L = [];
+[].forEach.call(document.querySelectorAll("#app button.cth[data-v],#app button.yt.bj[data-v]"), function (b) { var v = b.getAttribute("data-v"); if (S[v] || b.closest(".vtop")) return; S[v] = 1; var it = vitOf(b); if (b.hasAttribute("data-sp")) { it.n = b.getAttribute("data-sp"); it.t = "चिरजा " + it.n; } L.push(it); });
+if (L.length) plPlay(L.slice(0, 200), 0);
+}
+docOn("click", function (e) {
+var b = e.target.closest && e.target.closest("[data-pla],[data-plg]"); if (!b || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopImmediatePropagation();
+if (b.hasAttribute("data-pla")) return plPage(); going(b); window.__kcPLG = 1; softGo(b.getAttribute("href"), true);
+}, true);
+if (window.__kcPLG) { window.__kcPLG = 0; if (document.querySelector("[data-pla]")) setTimeout(plPage, 0); }
 if (document.getElementById("pasand")) pasand();
 var P0 = location.pathname, m0 = P0.match(/^\/c\/(\d+)\/?$/);
 try { var adOn = document.querySelector(".adchips .on"); if (adOn) adOn.parentNode.scrollLeft = adOn.offsetLeft - 16; } catch (e) {}
