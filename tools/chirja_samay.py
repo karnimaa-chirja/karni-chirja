@@ -70,7 +70,8 @@ def parakh(only):
             json.dump({"m": m, "L": A}, open(PAR / f"{g}-{m}.json", "w"), ensure_ascii=False)
             d = [t - T[i - 1][0] for t, i in A if 0 < i <= len(T)]
             print(f"★ {g} {m}: टोकन {tok} · पंक्तियाँ {len({i for _, i in A if i > 0})}/{len(T)} · अंतर median {statistics.median(d):+.2f} · 1 से. में {sum(abs(x) <= 1 for x in d)}/{len(d)} · 2 से. में {sum(abs(x) <= 2 for x in d)} · सबसे बड़ा {max(map(abs, d)):.1f}", flush=True); time.sleep(5)
-CH = {c["n"]: c for c in json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))}
+CH = {c["n"]: c for c in json.load(open(ROOT / "public/data.json", encoding="utf-8"))}  # साइट पर दिखने वाला मुख्य रूप ही
+BADLE = {6, 8, 9, 40, 44, 47, 49}  # इनके पुराने जवाब (बिना "x") दूसरे रूप के पाठ से थे — काम के नहीं
 def panktiyan(n): return [(f"{a}-{b}", l) for a, x in enumerate(CH[n]["s"]) for b, l in enumerate(x["l"])]
 def suchi():
     """[(पट्टी में क्रम, चिरजा, वीडियो, अवधि)] — पक्के मिलान, एक ही चिरजा वाले, 1–20 मिनट; पहले हर चिरजा का पहला"""
@@ -85,7 +86,9 @@ def suchi():
             if len(x) != 1 or x[0].get("शायद") or x[0].get("शुरू") or not 60 < sec(x[0].get("अवधि")) < 1200: continue
             out.append((k, c["n"], r[0], int(sec(x[0]["अवधि"])))); k += 1
     return sorted(out)
-def load(v): return json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
+def load(v):
+    J = json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
+    return {"bar": []} if J.get("n") in BADLE and "x" not in J else J
 def sahej():
     """Action में: हर थोड़ी देर में जवाब रिपो में — बीच में रुके तो भी कुछ न खोए"""
     if not os.environ.get("GITHUB_ACTIONS"): return
@@ -108,7 +111,7 @@ def bharo(kitne, tarike, sirf=()):
         except GJ.Khatam: print(t, "आज की सीमा पूरी", flush=True); return
         if A is None: print("  नहीं मिला", n, v, t, flush=True); return
         with T:
-            J = load(v); J.update(n=n, d=d); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
+            J = load(v); J.update(n=n, d=d, x=1); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
             json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False); done[0] += 1
             print(f"{done[0]}. चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True)
             if done[0] % 20 == 0: sahej()
@@ -144,7 +147,7 @@ def milao():
     S, nahi = {}, []
     sahi = {x[2]: x[1] for x in suchi()}
     for f in sorted(K.glob("*.json")):
-        J = json.load(open(f, encoding="utf-8")); v = f.stem; n = J.get("n")
+        v = f.stem; J = load(v); n = J.get("n")
         if sahi.get(v) != n or len(J["bar"]) < 2: continue
         P = [i for i, _ in panktiyan(n)]; best = None
         for i, x in enumerate(J["bar"]):
@@ -154,7 +157,7 @@ def milao():
                 if best is None or m * h > best[0] * best[1]: best = (m, h, c, T)
         if not best: continue
         m, h, c, T = best
-        if m >= .85 and h >= .55 and c >= .6: S[v] = {"n": n, "p": dhancha(n), "T": T}
+        if m >= .8 and h >= .55 and c >= .6: S[v] = {"n": n, "p": dhancha(n), "T": T}
         else: nahi.append((n, v, len(J["bar"]), round(m, 2), round(h, 2), round(c, 2)))
     json.dump(S, open(ROOT / "data/chirja-samay/samay.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("पक्के:", len(S), "वीडियो,", len({x["n"] for x in S.values()}), "चिरजाएँ; नहीं मिले:", len(nahi)); print(*nahi, sep="\n")
