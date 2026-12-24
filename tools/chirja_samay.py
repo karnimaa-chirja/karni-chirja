@@ -53,14 +53,14 @@ def pukar(M, *q):
     if not M: raise GJ.Khatam("आज की सीमा पूरी")
     return None, None, M[0]
 def deviyaan(b):
-    J = json.load(open(ROOT / "data/audio-orig/deviyaan-samay.json", encoding="utf-8")); T = J["T"] if isinstance(J, dict) else J
+    T = json.load(open(ROOT / "public/samay/deviyaan.json", encoding="utf-8"))["T"]
     h = (ROOT / "public/sahitya/isardas-ji/deviyaan/index.html").read_text(encoding="utf-8")
     tx = {k: re.sub(r"<[^>]+>", "", x) for k, x in re.findall(r'data-al="(\d+-\d+)"[^>]*>(.*?)</div>', h)}
     T = [t for t in T if t[0] < b]; return T, [tx[f"{t[1]}-{t[2]}"] for t in T]
 def parakh(only):
     PAR.mkdir(parents=True, exist_ok=True); T, L = deviyaan(300)
     for m in [x for x in GJ.models() if not only or x in only]:
-        A, tok, mm = pukar([m], "9c8hN7tFRNk", L, 0, 300) if True else 0
+        A, tok, mm = pukar([m], "9c8hN7tFRNk", L, 0, 300)
         if not A: continue
         json.dump({"m": m, "L": A}, open(PAR / f"dev-{m}.json", "w"), ensure_ascii=False)
         d = [t - T[i - 1][0] for t, i in A if 0 < i <= len(T)]
