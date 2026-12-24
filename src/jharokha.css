@@ -264,3 +264,37 @@ html.bw .binfo,html.bw .santhero{background:#fff;color:#000;border-bottom:2.5px 
 html.bw .gap,html.bw .smb a.go,html.bw .pb,html.bw .pb .ic{color:#fff!important}html.bw .adsv .n .ic,html.bw .appsv .n .ic{color:#fff!important}html.bw .khoj .usbig{border:2px solid #000}
 .jh+.jhb{margin-top:-1px}
 .rakho{margin:-2px 8px 12px 0;height:40px;display:inline-flex;align-items:center;gap:7px}.rakho.on{background:var(--oran);color:#fff}.rakho.on .ic{color:#fff}.szero{display:inline-flex;align-items:center;margin-right:8px}
+/* ---------- माइक, लिपि, भूल ---------- */
+.khoj{position:relative}.kmic{position:absolute;left:0;top:0;width:46px;height:50px;border:0;background:none;color:var(--mar);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.khoj .usbig:has(+.kmic),[data-home] .khoj .usbig:has(+.kmic){padding-left:44px}.khoj .usbig:has(+.kmic) .ui{display:none}.kmic .ic{width:23px;height:23px}
+.umic{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--on);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.umic .ic{width:24px;height:24px}.umic.on{background:var(--haldi);color:var(--hink);animation:mic 1.1s ease-out infinite}@keyframes mic{from{box-shadow:0 0 0 0 rgba(255,207,63,.8)}to{box-shadow:0 0 0 16px rgba(255,207,63,0)}}
+.ush{gap:9px}#uq{height:48px;border:0;box-shadow:var(--sh);border-radius:14px;padding:0 14px}
+.aap{border-radius:16px;box-shadow:0 14px 34px rgba(40,15,5,.3)}.aam span{flex:none;width:44px}.aal{gap:8px;border-top:1px solid var(--line);padding-top:10px}.aal a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:12px;background:var(--bg);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+.bhul{display:block;margin:10px 2px 0;padding:8px 0;text-align:center;font-size:14px;color:var(--mute);text-decoration:none}
+/* ---------- भाव से चुनें ---------- */
+.bhh2 a{flex:none;display:flex;align-items:center;gap:11px;padding:10px 15px 10px 11px;border-radius:14px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:var(--ink);scroll-snap-align:start}
+.bhh2 b{display:block;font:400 17px/1.25 Yatra,"Noto Sans Devanagari",sans-serif;white-space:nowrap}.bhh2 small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.bhv{scroll-margin-top:66px}.bhv .sech{margin-bottom:0}.bhv .sech .chip{display:inline-flex;align-items:center;gap:6px;height:38px;font-weight:700}.bhv .sech .chip .ic{width:13px;height:13px;fill:currentColor;stroke:none}.bhs{margin:0 0 9px;font-size:14.5px;color:var(--mute)}
+.prr b{font:400 14.5px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}
+/* ---------- जागरण की सूची ---------- */
+.jagc{display:flex;align-items:center;gap:12px;margin:20px 0 0;padding:13px 14px;border-radius:16px;background:var(--wall);color:var(--khadi);text-decoration:none}.jagc .n{width:42px;height:42px;background:var(--haldi);color:var(--hink)}.jagc .n .ic{width:22px;height:22px}.jagc>span:nth-child(2){flex:1;min-width:0}.jagc b{display:block;font:400 19px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.jagc small{display:block;font-size:13.5px;color:#F5D8C5}.jagc .cv{color:inherit}
+html.bw .jagc{background:#fff;color:#000;border:2.5px solid #000}html.bw .jagc small{color:#000}html.bw .jagc .n .ic{color:#fff}
+.d2{margin:2px 0 10px}.d2 .dcard{padding:10px 12px;min-height:0}
+.jhd{padding-bottom:24px;margin-bottom:12px}.jhd h2{font-size:23px;margin:4px 0 5px}.jhd p{margin:0 0 12px;font-size:15px;line-height:1.5;color:#F5D8C5}.jhd input{width:100%;height:50px;padding:0 14px;border:0;border-radius:12px;background:var(--khadi);color:#2E1108;font:600 17px "Noto Sans Devanagari",system-ui,sans-serif;outline-offset:2px}.jhd input::placeholder{color:#7A5B4B;font-weight:500}
+.jact{margin-bottom:12px!important}
+.jad{position:relative;margin:0 0 12px}#jq{width:100%;height:52px;padding:0 15px;border:0;border-radius:14px;box-shadow:var(--sh);background:var(--card);color:var(--ink);font-size:17px;outline:none}#jq:focus{box-shadow:0 0 0 2px var(--wall)}
+#jqr{border-radius:14px;overflow:hidden;box-shadow:var(--sh);margin-top:6px}#jqr:empty{display:none}#jqr button{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:7px 12px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.35 "Noto Sans Devanagari",system-ui,sans-serif;text-align:left;cursor:pointer}#jqr button span:nth-child(2){flex:1}#jqr i{font:400 26px/1 Yatra,sans-serif;color:var(--mar)}
+.jn{flex:none;min-width:22px;text-align:center;font:400 17px/1 Yatra,sans-serif;color:var(--mute)}
+ul.list li.jr{gap:9px;padding:8px 6px 8px 10px;min-height:56px}.jr .t{flex:1;min-width:0;font-size:15.5px}.jr button{flex:none;width:36px;height:44px;border:0;border-radius:10px;background:none;color:var(--mar);font-size:19px;cursor:pointer}.jr button:disabled{opacity:.25}
+.jsj{margin:4px 0 10px;gap:8px}.jsj .chip{height:44px;border-radius:22px}
+#jagb{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:11;display:flex;align-items:center;gap:6px;height:54px;padding:0 6px;background:var(--wall);color:var(--khadi)}
+#jagb a{color:inherit;text-decoration:none}#jagb .jp{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:27px;border-radius:12px;background:rgba(255,253,248,.14)}#jagb .off{opacity:.3}
+#jagb .jm{flex:1;min-width:0;text-align:center}#jagb .jm b{display:block;font:400 17px/1.2 Yatra,sans-serif}#jagb .jm small{display:block;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jagb .jx{flex:none;display:flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;background:var(--haldi);color:var(--hink);font:400 18px/1 Yatra,sans-serif}#jagb button{flex:none;width:36px;height:44px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
+html.jagon .pos{display:none}html.safull #jagb{display:none}html.bw #jagb{background:#fff;color:#000;border-top:2.5px solid #000}html.bw #jagb .jp{border:2px solid #000}html.bw #jagb .jx{color:#fff}
+/* ---------- कलाकार-सूची: बंद समूह हल्के ---------- */
+.kdx li>a::after,.kdg li>a::after{content:"›";margin-left:auto;padding-left:8px;font-size:22px;line-height:1;color:var(--mute)}
+.kdx li>a>span,.kdg li>a>span{flex:1;min-width:0}.kbx img.kav.sm{object-fit:cover}
+/* जागरण की पंक्ति: क्रम, नंबर, बोल */
+#jagran .cr>a{display:flex;align-items:center;gap:10px}#jagran .cr>a>span:last-child{flex:1;min-width:0}#jagran .n{flex:none;width:36px;height:36px}
+.ojg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:0 0 10px;border:0;border-radius:14px;background:var(--wall);color:var(--khadi);font:600 16px "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.ojg .ic{width:20px;height:20px}

@@ -52,7 +52,7 @@ ICONS_JS = {
     "moon": '<path d="M19.500 14.500a8 8 0 0 1-10-10 8 8 0 1 0 10 10z"/>', "half": '<circle cx="12" cy="12" r="8"/><path fill="currentColor" stroke="none" d="M12 4a8 8 0 0 1 0 16z"/>',
     "trash": '<path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v6M13.500 10.500v6"/>', "exit": '<path d="M14 4H6v16h8M10 12h10M17 8.500l3.500 3.500-3.500 3.500"/>',
     "link": '<path d="M10 14a3.500 3.500 0 0 0 5 0l3.500-3.500a3.500 3.500 0 0 0-5-5l-1 1M14 10a3.500 3.500 0 0 0-5 0l-3.500 3.500a3.500 3.500 0 0 0 5 5l1-1"/>',
-    "copy": '<path d="M9 8h10v12H9zM6 16H5V4h10v1"/>', "image": '<path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 3-3L20 16"/><circle cx="15.500" cy="9" r="1.300"/>',
+    "copy": '<path d="M9 8h10v12H9zM6 16H5V4h10v1"/>', "qr": '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM17.500 17.500H20V20h-2.500zM18 14h2M14 20h.5"/>', "image": '<path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 3-3L20 16"/><circle cx="15.500" cy="9" r="1.300"/>',
     "sync": '<path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/>', "undo": '<path d="m8.500 5.500-4 4 4 4M5 9.500h9a5 5 0 0 1 0 10h-3"/>',
 }
 _num = lambda v: re.sub(r"\.0+(?!\d)", "", re.sub(r"(\.\d*?[1-9])0+(?!\d)", r"\1", v))

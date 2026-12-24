@@ -133,7 +133,7 @@ if "--quick" not in sys.argv:
         c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True, service_workers="block"); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)
-            for bt, sel in ((".usb", ".usx"), (".tabbar .tsh", "#shs"), (".aab", "#aap")):
+            for bt, sel in ((".usbig" if u == "/" else ".usb", ".usx"), (".tabbar .tsh", "#shs"), (".aab", "#aap")):
                 g.click(bt); g.wait_for_selector(sel, timeout=3000); g.wait_for_timeout(120); g.go_back(); g.wait_for_timeout(250)
                 if g.query_selector(sel) or not g.url.endswith(u): bad.append(f"वापस बटन {u} {bt}: खिड़की खुली या पेज बदला {g.url}")
             g.close()
