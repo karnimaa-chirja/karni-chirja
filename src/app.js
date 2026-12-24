@@ -1444,15 +1444,16 @@
     if (!on) { S.A.pause(); return; }
     var p = S.A.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === "NotAllowedError") { S.want = false; if (window.__kcSA === S) saPaint(S, true); } });
   }
-  function saAwaz(S, J) {
-    var A = S.A = new Audio(); A.preload = "auto"; A.src = J.src; A.defaultPlaybackRate = A.playbackRate = S.rate;
-    var on = function (k, f) { A.addEventListener(k, function () { if (window.__kcSA === S) f(); }); };
+  function awSuchi(J) { var A = document.createElement("audio"), L = (J.srcs || [[J.src, "audio/mp4"]]).filter(function (x) { return A.canPlayType(x[1]); }); return L.length ? L : [[J.src, "audio/mp4"]]; } // इस फ़ोन में जो बजे, हल्की पहले
+  function saAwaz(S, J, kr) {
+    var L = awSuchi(J), A = S.A = new Audio(); kr = kr || 0; A.preload = "auto"; A.src = L[kr][0]; A.defaultPlaybackRate = A.playbackRate = S.rate;
+    var on = function (k, f) { A.addEventListener(k, function () { if (window.__kcSA === S && S.A === A) f(); }); };
     on("loadedmetadata", function () { A.playbackRate = S.rate; if (S.sk !== null) A.currentTime = S.sk; });
     on("seeked", function () { if (S.sk !== null && Math.abs(A.currentTime - S.sk) < 1) S.sk = null; });
     on("playing", function () { S.st = 1; S.want = true; S.first = 0; saPaint(S, true); });
     on("pause", function () { S.st = 2; S.want = false; saPaint(S, true); });
     on("ended", function () { S.st = 0; S.want = false; saPaint(S, true); spPoora(S); });
-    on("error", function () { var t = saNow(S), k = {}; for (var x in J) if (x !== "src") k[x] = J[x]; closeSa(); toast("आवाज़ नहीं खुली — YouTube से चला रहे हैं"); saKholo(k, t); });
+    on("error", function () { var t = saNow(S), k = {}; if (L[kr + 1]) { S.sk = t > 0.5 ? t : null; saAwaz(S, J, kr + 1); return; } for (var x in J) if (x !== "src" && x !== "srcs") k[x] = J[x]; closeSa(); toast("आवाज़ नहीं खुली — YouTube से चला रहे हैं"); saKholo(k, t); });
     if ("mediaSession" in navigator) try {
       var ms = navigator.mediaSession; ms.metadata = new MediaMetadata({ title: J.t + " — साथ-साथ पाठ", artist: J.a, album: "करणी माँ की चिरजाएँ · साहित्य", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
       [["play", function () { saPlay(S, true); }], ["pause", function () { saPlay(S, false); }], ["previoustrack", function () { saJump(S, -1); }], ["nexttrack", function () { saJump(S, 1); }], ["seekbackward", function () { saSeek(S, saNow(S) - 10); }], ["seekforward", function () { saSeek(S, saNow(S) + 10); }], ["seekto", function (d) { saSeek(S, d.seekTime); }]].forEach(function (x) { try { ms.setActionHandler(x[0], x[1]); } catch (e) {} });
@@ -1547,6 +1548,31 @@
     z.onclick = function () { b.removeAttribute("data-t0"); z.remove(); openSaath(b, 0); };
   }
   granthJari();
+  /* v69: "फ़ोन में रखें" — मूल आवाज़ एक बार उतरे, फिर बिना नेट (sw.js kc-awaz से टुकड़े देता है) */
+  function awazRakho() {
+    var b = saBtn(); if (!b || +(b.getAttribute("data-c") || 0) || b._r || !("caches" in window) || !navigator.serviceWorker) return; b._r = 1;
+    saLoad(b).then(function (J) {
+      if (!J.srcs || !live()) return; var u = awSuchi(J)[0][0]; if (u[0] !== "/") u = J.srcs[J.srcs.length - 1][0];
+      caches.open("kc-awaz").then(function (C) {
+        C.keys().then(function (K) { K.forEach(function (r) { var p = new URL(r.url); if (p.pathname === u.split("?")[0] && p.pathname + p.search !== u) C.delete(r); }); }); // पुराना संस्करण हटे
+        C.match(u).then(function (m) {
+          var z = document.createElement("button"); z.type = "button"; z.className = "chip rakho noprint"; (document.querySelector(".szero") || b).insertAdjacentElement("afterend", z); put(m ? 2 : 0);
+          function put(s, p) { z._s = s; z.classList.toggle("on", s === 2); z.innerHTML = s === 1 ? "उतर रही है… " + p + "%" : ic(s ? "ok" : "save") + (s ? " फ़ोन में है, बिना नेट चलेगी" : " आवाज़ फ़ोन में रखें <small>" + J.mb + " MB</small>"); }
+          function sw() { try { navigator.serviceWorker.controller.postMessage({ aw: 1 }); } catch (e) {} }
+          z.onclick = function () {
+            if (z._s === 1) return;
+            if (z._s === 2) { toast("आवाज़ फ़ोन में है", "हटाएँ", function () { C.delete(u).then(function () { put(0); sw(); }); }); return; }
+            put(1, 0); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+            fetch(u).then(function (r) {
+              if (!r.ok) throw 0; var n = +r.headers.get("content-length") || J.mb * 1e6, g = 0, P = [], R = r.body.getReader(), ty = r.headers.get("content-type") || "";
+              return R.read().then(function f(x) { if (x.done) return new Blob(P, { type: ty }); P.push(x.value); g += x.value.length; put(1, Math.min(99, Math.round(g / n * 100))); return R.read().then(f); });
+            }).then(function (B) { return C.put(u, new Response(B, { headers: { "Content-Type": B.type, "Content-Length": String(B.size) } })); }).then(function () { put(2); sw(); toast("✓ अब बिना नेट भी सुन सकते हैं"); }).catch(function () { put(0); toast("पूरी नहीं उतरी — नेट या फ़ोन की जगह देखें"); });
+          };
+        });
+      });
+    }).catch(function () {});
+  }
+  awazRakho();
   if (saBtn()) { saLoad(saBtn()).catch(function () {}); try { indexedDB.deleteDatabase("kc-audio"); } catch (e) {} } // v57 की सेव प्रति साफ़
   if (window.__kcSA) saHand();
   /* ---------- ★ स्पेशल: चिरजा का साथ-साथ पाठ (v67) — खिड़की, चमक, स्क्रॉल ऊपर वाले sa* से ही ---------- */

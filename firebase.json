@@ -36,7 +36,7 @@
         ]
       },
       {
-        "source": "**/*.@(woff2|png|pdf)",
+        "source": "**/*.@(woff2|png|pdf|webp)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "source": "audio/@(hariras-devalmata|deviyaan-narayandan).m4a",
+        "source": "audio/@(hariras-devalmata|deviyaan-narayandan).@(m4a|webm)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -59,6 +59,24 @@
           {
             "key": "Cache-Control",
             "value": "public,max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "@(app.css|app.js|data.json|qr.js|fb.js|search-bhajan.json|search-sahitya.json|search-ent.json|kalakar.json|kosh.json|kosh-rel.json|mata.json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "@(samay|more)/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=604800"
           }
         ]
       },
@@ -84,7 +102,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://karni-chirja.firebaseapp.com https://accounts.google.com https://apis.google.com; frame-ancestors 'none'"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self' blob: https://karnimaa-chirja.github.io; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://karni-chirja.firebaseapp.com https://accounts.google.com https://apis.google.com; frame-ancestors 'none'"
           }
         ]
       }

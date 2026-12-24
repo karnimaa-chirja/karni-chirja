@@ -263,3 +263,4 @@ html.bw .binfo,html.bw .santhero{background:#fff;color:#000;border-bottom:2.5px 
 .toast{background:rgba(35,18,10,.95)}
 html.bw .gap,html.bw .smb a.go,html.bw .pb,html.bw .pb .ic{color:#fff!important}html.bw .adsv .n .ic,html.bw .appsv .n .ic{color:#fff!important}html.bw .khoj .usbig{border:2px solid #000}
 .jh+.jhb{margin-top:-1px}
+.rakho{margin:-2px 8px 12px 0;height:40px;display:inline-flex;align-items:center;gap:7px}.rakho.on{background:var(--oran);color:#fff}.rakho.on .ic{color:#fff}.szero{display:inline-flex;align-items:center;margin-right:8px}

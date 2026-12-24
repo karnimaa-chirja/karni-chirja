@@ -243,7 +243,7 @@ e = html.escape
 if (ROOT / "assets/audio").is_dir():
     (OUT / "audio").mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "assets/audio").glob("*"):
-        if f.suffix.lower() in (".m4a", ".mp3", ".ogg"):
+        if f.suffix.lower() in (".m4a", ".mp3", ".ogg", ".webm"):
             shutil.copy(f, OUT / "audio" / f.name)
 # तस्वीरें: assets/img/ में तय नाम की फ़ाइल डालो, अपने आप लग जाएगी (docs/photos.md)
 IMG = set()
@@ -722,7 +722,7 @@ def chhota(stem, w, h, x=None, q=70):
     u = img(stem)
     if not u: return ""
     x = chitra.NAZAR.get(stem, 50) if x is None else x
-    f_ = OUT / "img/j" / f"{stem.replace('/', '-')}-{w}x{h}.webp"
+    f_ = OUT / "img/j" / f"{stem.replace('/', '-')}-{w}x{h}-{hashlib.md5((OUT / u.lstrip('/')).read_bytes() + str((x, q)).encode()).hexdigest()[:5]}.webp"  # नाम में छाप: फ़ोटो बदले तो नया पता
     if not f_.exists():
         im = Image.open(OUT / u.lstrip("/")).convert("RGB"); W0, H0 = im.size; k_ = min(W0 / w, H0 / h); cw, ch = w * k_, h * k_; l_ = max(0, min(W0 - cw, W0 * x / 100 - cw / 2)); t_ = (H0 - ch) * (.18 if H0 > W0 else .5)
         f_.parent.mkdir(parents=True, exist_ok=True); im.crop((int(l_), int(t_), int(l_ + cw), int(t_ + ch))).resize((w, h), Image.LANCZOS).save(f_, "WEBP", quality=q, method=5)
@@ -942,7 +942,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
     OGMAP[_b.base] = f"/og/g-{_b.id}.jpg"
-sahitya.FEATX = GRANTH2
+sahitya.FEATX = GRANTH2; sahitya.AWAZ_GHAR = ((json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "") if (ROOT / "data/site.json").exists() else "").rstrip("/")
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
 kosh.BAN = pban("kosh")

@@ -1,8 +1,8 @@
 /* करणी माँ की चिरजाएँ — बिना नेट चलाने वाला काम (v43). __V__, __CORE__, __PAGES__ build.py भरता है।
    CORE  = रूप, कोड, 65 चिरजाओं के बोल, /offline/ — पहली बार साइट खुलते ही फ़ोन में
    PAGES = हरिरस, देवियांण, आरती, वांणी + जो पेज देखे गए
-   kc-keep = "बिना नेट के लिए रखें" दबाने पर (नए संस्करण में भी नहीं मिटता) */
-const V = "__V__", PG = "kc-pages", KEEP = "kc-keep";
+   kc-keep = "बिना नेट के लिए रखें" दबाने पर, kc-awaz = "आवाज़ फ़ोन में रखें" दबाने पर (नए संस्करण में भी नहीं मिटते) */
+const V = "__V__", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz";
 const CORE = __CORE__, PAGES = __PAGES__;
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 self.addEventListener("install", e => {
@@ -14,7 +14,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (![V, PG, KEEP].includes(k)) await caches.delete(k);
+    for (const k of await caches.keys()) if (![V, PG, KEEP, AWZ].includes(k)) await caches.delete(k);
     await self.clients.claim();
     const c = await caches.open(PG), ks = await c.keys();
     for (const r of ks.slice(0, Math.max(0, ks.length - 120))) await c.delete(r); // पुराने देखे पेज, ताकि फ़ोन न भरे
@@ -22,6 +22,20 @@ self.addEventListener("activate", e => {
     if (!sd) for (const u of PAGES) await one(c, u, { cache: "no-cache" });
   })());
 });
+// फ़ोन में रखी आवाज़: प्लेयर जितना टुकड़ा माँगे उतना (Range) फ़ोन से; न रखी हो तो सीधे नेट से, बीच में नहीं आते
+let AW = null;
+const awPadho = () => caches.open(AWZ).then(c => c.keys()).then(k => { AW = new Set(k.map(r => { const u = new URL(r.url); return u.pathname + u.search; })); }).catch(() => { AW = new Set(); });
+const awReady = awPadho();
+self.addEventListener("message", e => { if (e.data && e.data.aw) e.waitUntil(awPadho()); });
+async function awaz(r, k) {
+  await awReady; const m = AW.has(k) && await (await caches.open(AWZ)).match(k);
+  if (!m) return fetch(r);
+  const b = await m.blob(), n = b.size, R = /bytes=(\d+)-(\d*)/.exec(r.headers.get("range") || ""), H = { "Content-Type": m.headers.get("Content-Type") || "audio/webm", "Accept-Ranges": "bytes" };
+  if (!R) return new Response(b, { headers: { ...H, "Content-Length": String(n) } });
+  const a = +R[1], z = R[2] ? Math.min(+R[2], n - 1) : n - 1;
+  if (a >= n) return new Response("", { status: 416, headers: { "Content-Range": `bytes */${n}` } });
+  return new Response(b.slice(a, z + 1, H["Content-Type"]), { status: 206, headers: { ...H, "Content-Range": `bytes ${a}-${z}/${n}`, "Content-Length": String(z - a + 1) } });
+}
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function page(e, r, u) {
   const hit = (await caches.match(r, { ignoreSearch: true })) || (u.pathname.endsWith("/") ? null : await caches.match(u.pathname + "/", { ignoreSearch: true }));
@@ -39,7 +53,8 @@ async function page(e, r, u) {
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;
-  if (u.pathname.startsWith("/audio/") || u.pathname === "/version.json" || r.headers.has("range")) return;
+  if (u.pathname.startsWith("/audio/")) { const k = u.pathname + u.search; if (!AW || AW.has(k)) e.respondWith(awaz(r, k)); return; }
+  if (u.pathname === "/version.json" || r.headers.has("range")) return;
   if (r.mode === "navigate") { if (!/\.[a-z0-9]+$/i.test(u.pathname)) e.respondWith(page(e, r, u)); return; }
   if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
