@@ -942,6 +942,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
     OGMAP[_b.base] = f"/og/g-{_b.id}.jpg"
+sahitya.FEATX = GRANTH2
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 import kosh
 kosh.BAN = pban("kosh")
@@ -1206,7 +1207,7 @@ for _base, _pu in SAH_PDF.items():
             _h = _h.replace(_ps, _ps[:-6] + ui.emo(f'<a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>'), 1)
         if _tv and _f.parent == OUT / _base.strip("/") and '<nav class="rtoc' in _h:  # ग्रंथ-पेज: सबसे ऊपर चिरजा
             _tl = sorted(_tv[0], key=lambda br: (bool(br[0].get("शायद")), _grp(br[1][1]), -br[1][5], -_AV[br[1][1]]))  # v42.2: ⭐ → चारण → बाकी, हर में ज़्यादा सुने पहले
-            _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">🎵 {e(_tv[1])} — सुनें · {len(_tl)} वीडियो <small>सबसे ज़्यादा सुने पहले · टैप करें, नीचे वीडियो चलेगा, ऊपर पाठ पढ़ते रहें</small></div><div class="bjr">'
+            _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">सुनें <small>{len(_tl)} वीडियो</small></div><div class="bjr">'
                     + "".join(ytcard(r_[0], r_[1], r_[2], (f"{vfmt(r_[5])} बार सुना गया" if r_[5] else r_[3]), r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tl) + "</div></div>")
             _h = _h.replace('<nav class="rtoc', ui.emo(_row) + '<nav class="rtoc', 1)
         _f.write_text(_h, encoding="utf-8")

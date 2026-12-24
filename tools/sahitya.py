@@ -29,6 +29,8 @@ SANTX = {}  # संत-पेज पर रचनाओं के ऊपर: {i
 AUR = []  # बिना पूरे पाठ वाले कवि: [(पता, नाम, छोटी पंक्ति)]
 CHX = lambda b, c: ""  # छंद-पेज पर पाठ के ऊपर (जैसे वीडियो)
 BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
+FEATX = ""  # v69: हरिरस और देवियांण की पोथियाँ (build.py भरता है)
+
 def runs(pg, rr, sup_href=None):
     out = []
     for r in rr:
@@ -135,8 +137,8 @@ def sbtn(book, n=0):
     if not s or (n and not any(x[1] == n for x in s["_"]["T"])): return ""
     import ui
     mi = round(s["_"]["d"] / 60)
-    return (f'<button class="saath spk noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद साथ-साथ सुनें" if n else "★ स्पेशल: साथ-साथ पाठ"}</b>'
-            f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>{"" if n else "जो पंक्ति चले वह पीली · "}किसी भी पंक्ति पर टैप करें, वहीं से चलेगा</small></span></button>')
+    return (f'<button class="saath spk noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद सुनें, साथ पढ़ें" if n else "सुनें और साथ पढ़ें"}</b>'
+            f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>किसी भी पंक्ति को दबाइए, वहीं से बजेगी</small></span></button>')
 
 
 def al(book, n, li):
@@ -356,16 +358,14 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     cards = []
     for s in sants:
         cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
-                     f'<small>{f"{len(s.books)} रचनाएँ" if len(s.books) > 1 else "1 रचना"} · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small><i>रचनाएँ देखें →</i></span></a>')
+                     f'<small>{f"{len(s.books)} रचनाएँ" if len(s.books) > 1 else "1 रचना"} · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small></span></a>')
     for u_, n_, t_ in AUR:
-        cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small><i>रचनाएँ देखें →</i></span></a>')
+        cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small></span></a>')
     total_ch = sum(len(b.chh) for s in sants for b in s.books)
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
     FEAT = ("hariras", "deviyaan")
     fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
-    feat = ('<h2 class="sec">🌟 महात्मा ईसरदास जी के अमर ग्रंथ</h2><div class="feat">' + "".join(
-        f'<div class="fcard"><a href="{b.base}">{cover(b)}<span class="fx"><b>{e(b.d["शीर्षक"])}</b><small>{e(b.d.get("उपशीर्षक", ""))}</small><small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>'
-        f'<div class="shr noprint" data-su="{b.base}" data-st="{e(b.d["शीर्षक"])} — {e(b.sant.name)}"></div></div>' for b in fb) + '</div>') if fb else ""
+    feat = f'<h2 class="sec">महात्मा ईसरदास जी के अमर ग्रंथ</h2>{FEATX}' if fb else ""
     put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
         BAN + f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
         f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>' +
@@ -380,7 +380,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             by = d.get("रचयिता", "")
             return (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
                     + (f'<small class="by">रचयिता: {e(by)}</small>' if by_ and by else "") +
-                    f'<small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>')
+                    f'<small>{e(book_line(b))}</small></span></a>')
         BYID = {x.id: x for x in sants}
         stuti = [bcard(bb) for si_, bi_ in s.meta.get("स्तुति", []) if si_ in BYID for bb in BYID[si_].books if bb.id == bi_]
         other_own = [bb for x in sants if x is not s for bb in x.books if not bb.parent and stem in bb.d.get("रचयिता", "")]
@@ -391,7 +391,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             mine = (not by) or stem in by
             card = (f'<a class="book" href="{b.base}">{cover(b)}<span class="bx"><b>{e(d["शीर्षक"])}</b><small>{e(d.get("उपशीर्षक", ""))}</small>'
                     + ("" if mine else f'<small class="by">रचयिता: {e(by)}</small>') +
-                    f'<small>{e(book_line(b))}</small><i>पढ़ें →</i></span></a>')
+                    f'<small>{e(book_line(b))}</small></span></a>')
             (own if mine else about).append(card)
             LLMS.append((f'{d["शीर्षक"]} (' + (f"रचयिता: {by}; विषय: {s.name}" if not mine else f"रचयिता: {s.name}") + ")", b.base))
             for ki, k in enumerate(d["खंड"], 1):
