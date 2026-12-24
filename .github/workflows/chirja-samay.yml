@@ -23,7 +23,10 @@ jobs:
       - name: Gemini से सुनवाना
         timeout-minutes: 180
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # पेड key (Google AI Pro का मासिक क्रेडिट) सिर्फ़ हाथ से चलाने पर और 7 डॉलर की सीमा तक; रोज़ वाला काम हमेशा मुफ़्त key से
+          GEMINI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_PAID_KEY || secrets.GEMINI_API_KEY }}
+          SEEMA_DOLLAR: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_PAID_KEY && '7' || '' }}
+          SAATH: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_PAID_KEY && '10' || '4' }}
           KAAM: ${{ github.event.inputs.kaam || 'bharo' }}
           KITNE: ${{ github.event.inputs.kitne }}
         run: python3 -u tools/chirja_samay.py $KAAM $KITNE

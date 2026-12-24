@@ -21,6 +21,7 @@ PROMPT = """यह चारणी/राजस्थानी भक्ति-�
 
 पाठ:
 """
+KHARCH = [0.0]; SEEMA = float(os.environ.get("SEEMA_DOLLAR") or 1e9)  # पेड key पर इतने डॉलर के बाद रुक जाए
 def sec(d):
     s = 0
     for x in str(d or 0).split(":"): s = s * 60 + float(x or 0)
@@ -36,7 +37,9 @@ def sun(m, vid, lines, a=None, b=None):
     j = GJ.req(f"models/{m}:generateContent", body)
     t = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"] if not p.get("thought"))
     L = [[round(sec(x[0]), 2), int(x[1])] for x in json.loads(re.sub(r"^```(json)?|```$", "", t.strip()))]
-    return L, j.get("usageMetadata", {}).get("promptTokenCount")
+    u = j.get("usageMetadata", {}); ti, to = u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+    r = (.5, 2.5) if "lite" in m else (3, 18); KHARCH[0] += (ti * r[0] + to * r[1]) / 1e6  # डॉलर, जान-बूझकर ज़्यादा मानकर
+    return L, ti
 def pukar(M, *q):
     """सूची का पहला चलता मॉडल; सीमा पूरी वाला हटता है"""
     bad = 0
@@ -115,6 +118,7 @@ def bharo(kitne, tarike, sirf=()):
     def ek(x):
         n, v, d, t = x
         if not M[t] or time.time() - t0 > 165 * 60: return
+        if KHARCH[0] >= SEEMA: return
         P = panktiyan(n)
         try: A, tok, m = pukar(M[t], v, [l for _, l in P])
         except GJ.Khatam: print(t, "आज की सीमा पूरी", flush=True); return
@@ -124,7 +128,8 @@ def bharo(kitne, tarike, sirf=()):
             json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False); done[0] += 1
             print(f"{done[0]}. चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True)
             if done[0] % 20 == 0: sahej()
-    with ThreadPoolExecutor(4) as E: list(E.map(ek, KAAM))
+    with ThreadPoolExecutor(int(os.environ.get("SAATH") or 4)) as E: list(E.map(ek, KAAM))
+    print(f"खर्च (पेड key हो तो, ऊपर का अंदाज़ा): ${KHARCH[0]:.2f}" + (" — तय सीमा पर रुका" if KHARCH[0] >= SEEMA else ""), flush=True)
 def dhancha(n): return ",".join(str(len(x["l"])) for x in CH[n]["s"])  # पाठ का ढाँचा बदले तो पुराना समय काम में नहीं (build.py देखता है)
 def patti(L, d):
     """हर 0.1 से. पर कौन-सी पंक्ति"""
