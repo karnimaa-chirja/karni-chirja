@@ -52,19 +52,23 @@ def pukar(M, *q):
         except Exception as e: print("  ", m, repr(e)[:200], flush=True); bad += 1; time.sleep(8)
     if not M: raise GJ.Khatam("आज की सीमा पूरी")
     return None, None, M[0]
-def deviyaan(b):
-    T = json.load(open(ROOT / "public/samay/deviyaan.json", encoding="utf-8"))["T"]
-    h = (ROOT / "public/sahitya/isardas-ji/deviyaan/index.html").read_text(encoding="utf-8")
+def jana(g, b):
+    """जाना हुआ सही समय: देवियांण (तेज़ पाठ) या हरिरस (धीमा गायन)"""
+    J = json.load(open(ROOT / f"public/samay/{g}.json", encoding="utf-8"))
+    h = (ROOT / f"public/sahitya/isardas-ji/{g}/index.html").read_text(encoding="utf-8")
     tx = {k: re.sub(r"<[^>]+>", "", x) for k, x in re.findall(r'data-al="(\d+-\d+)"[^>]*>(.*?)</div>', h)}
-    T = [t for t in T if t[0] < b]; return T, [tx[f"{t[1]}-{t[2]}"] for t in T]
+    T = [t for t in J["T"] if t[0] < b]; return J["v"], T, [tx[f"{t[1]}-{t[2]}"] for t in T]
 def parakh(only):
-    PAR.mkdir(parents=True, exist_ok=True); T, L = deviyaan(300)
+    PAR.mkdir(parents=True, exist_ok=True)
     for m in [x for x in GJ.models() if not only or x in only]:
-        A, tok, mm = pukar([m], "9c8hN7tFRNk", L, 0, 300)
-        if not A: continue
-        json.dump({"m": m, "L": A}, open(PAR / f"dev-{m}.json", "w"), ensure_ascii=False)
-        d = [t - T[i - 1][0] for t, i in A if 0 < i <= len(T)]
-        print(f"★ {m}: टोकन {tok} · पंक्तियाँ {len({i for _, i in A if i > 0})}/{len(T)} · अंतर median {statistics.median(d):+.2f} · 1 से. में {sum(abs(x) <= 1 for x in d)}/{len(d)} · 2 से. में {sum(abs(x) <= 2 for x in d)} · सबसे बड़ा {max(map(abs, d)):.1f}", flush=True); time.sleep(5)
+        for g, b in (("deviyaan", 300), ("hariras", 420)):
+            v, T, L = jana(g, b)
+            try: A, tok, mm = pukar([m], v, L, 0, b)
+            except GJ.Khatam: print(m, "आज नहीं"); break
+            if not A: continue
+            json.dump({"m": m, "L": A}, open(PAR / f"{g}-{m}.json", "w"), ensure_ascii=False)
+            d = [t - T[i - 1][0] for t, i in A if 0 < i <= len(T)]
+            print(f"★ {g} {m}: टोकन {tok} · पंक्तियाँ {len({i for _, i in A if i > 0})}/{len(T)} · अंतर median {statistics.median(d):+.2f} · 1 से. में {sum(abs(x) <= 1 for x in d)}/{len(d)} · 2 से. में {sum(abs(x) <= 2 for x in d)} · सबसे बड़ा {max(map(abs, d)):.1f}", flush=True); time.sleep(5)
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
     if c[0] == "parakh":
