@@ -69,8 +69,43 @@ def parakh(only):
             json.dump({"m": m, "L": A}, open(PAR / f"{g}-{m}.json", "w"), ensure_ascii=False)
             d = [t - T[i - 1][0] for t, i in A if 0 < i <= len(T)]
             print(f"★ {g} {m}: टोकन {tok} · पंक्तियाँ {len({i for _, i in A if i > 0})}/{len(T)} · अंतर median {statistics.median(d):+.2f} · 1 से. में {sum(abs(x) <= 1 for x in d)}/{len(d)} · 2 से. में {sum(abs(x) <= 2 for x in d)} · सबसे बड़ा {max(map(abs, d)):.1f}", flush=True); time.sleep(5)
+CH = {c["n"]: c for c in json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))}
+def panktiyan(n): return [(f"{a}-{b}", l) for a, x in enumerate(CH[n]["s"]) for b, l in enumerate(x["l"])]
+def suchi():
+    """[(पट्टी में क्रम, चिरजा, वीडियो, अवधि)] — पक्के मिलान, एक ही चिरजा वाले, 1–20 मिनट; पहले हर चिरजा का पहला"""
+    B = {}
+    for x in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"]:
+        if x.get("चिरजा"): B.setdefault(x["यूट्यूब"][-11:], []).append(x)
+    out = []
+    for c in json.load(open(ROOT / "public/data.json", encoding="utf-8")):
+        k = 0
+        for r in c.get("yv") or []:
+            x = B.get(r[0], [])
+            if len(x) != 1 or x[0].get("शायद") or x[0].get("शुरू") or not 60 < sec(x[0].get("अवधि")) < 1200: continue
+            out.append((k, c["n"], r[0], int(sec(x[0]["अवधि"])))); k += 1
+    return sorted(out)
+def load(v): return json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
+def bharo(kitne, tarike, sirf=()):
+    """tarike: मॉडल के नाम का हिस्सा; जो वीडियो उस तरीके से सुना जा चुका वह नहीं"""
+    K.mkdir(parents=True, exist_ok=True); AL = GJ.models(); t0 = time.time(); g = 0
+    M = {t: ([t] if t in AL else [m for m in AL if "lite" not in m and "omni" not in m] if t == "bade" else []) for t in tarike}
+    for kram, n, v, d in suchi():
+        if sirf and n not in sirf: continue
+        for t in tarike:
+            J = load(v)
+            if not M[t] or any(b["t"] == t for b in J["bar"]) or J.get("band"): continue
+            if g >= kitne or time.time() - t0 > 170 * 60: print("आज के लिए बस"); return
+            P = panktiyan(n); g += 1
+            try: A, tok, m = pukar(M[t], v, [l for _, l in P])
+            except GJ.Khatam: print(t, "आज की सीमा पूरी", flush=True); continue
+            if A is None: print("  नहीं मिला", n, v, t, flush=True); continue
+            J.update(n=n, d=d); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
+            json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False)
+            print(f"चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True); time.sleep(4)
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
-    if c[0] == "parakh":
-        try: parakh(c[1:])
-        except GJ.Khatam as e: print(e)
+    if c[0] == "parakh": parakh(c[1:])
+    elif c[0] == "bharo":  # bharo 200 मॉडल,मॉडल 1,4,31
+        bharo(int(c[1]) if c[1:] else 300, (c[2] if c[2:] else "gemini-flash-lite-latest,gemini-3.1-flash-lite,bade").split(","), [int(x) for x in c[3].split(",")] if c[3:] else ())
+    else:
+        S = suchi(); print(len(S), "वीडियो,", len({x[1] for x in S}), "चिरजाएँ,", round(sum(x[3] for x in S) / 3600, 1), "घंटे; पहले वाले", round(sum(x[3] for x in S if x[0] == 0) / 3600, 1)); print(S[:5])
