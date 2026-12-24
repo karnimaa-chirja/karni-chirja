@@ -49,15 +49,9 @@
 },
 "bEg2sMrVcGk": {
 "id": "bEg2sMrVcGk",
-"rakho": true,
-"karan": "लींबोज माताजी की आरती",
-"kalakar": "हेमંત ચૌહાણ જી",
-"artist_english": "Hemant Chauhan",
-"tek": "",
-"devi": "लींबोज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.6-flash"
 },
 "ZyheslcPt10": {
 "id": "ZyheslcPt10",
@@ -85,15 +79,9 @@
 },
 "rOWJVud0pVM": {
 "id": "rOWJVud0pVM",
-"rakho": true,
-"karan": "धारवाणी माताजी गरबा",
-"kalakar": "हेमंत चौहान जी",
-"artist_english": "Hemant Chauhan",
-"tek": "",
-"devi": "धारवाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी गरबा",
+"m": "gemini-3.5-flash"
 },
 "O3tW0_lNY_4": {
 "id": "O3tW0_lNY_4",
@@ -115,15 +103,9 @@
 },
 "nFWM2k43-I8": {
 "id": "nFWM2k43-I8",
-"rakho": true,
-"karan": "सिकोतर माता भजन",
-"kalakar": "हेमंत चौहान जी",
-"artist_english": "Hemant Chauhan",
-"tek": "",
-"devi": "सिकोतर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "iebYwToMuQg": {
 "id": "iebYwToMuQg",
@@ -145,15 +127,9 @@
 },
 "KMuNCsBLFqE": {
 "id": "KMuNCsBLFqE",
-"rakho": true,
-"karan": "माजीसा माता भजन",
-"kalakar": "हाकम खान (निम्बला) जी",
-"artist_english": "Hakam Khan (Nimbla) Ji",
-"tek": "",
-"devi": "माजीसा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन",
+"m": "gemini-3.8-flash"
 },
 "MqghLXdQy8Q": {
 "id": "MqghLXdQy8Q",
@@ -198,14 +174,14 @@
 "B-kONskzHtw": {
 "id": "B-kONskzHtw",
 "rakho": true,
-"karan": "देवल माता",
+"karan": "देवल माता भजन",
 "kalakar": "हाकम खान (निम्बला) जी",
 "artist_english": "Hakam Khan (Nimbla) Ji",
 "tek": "",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "hCN4_BUIpW8": {
 "id": "hCN4_BUIpW8",

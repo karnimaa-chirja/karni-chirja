@@ -197,11 +197,11 @@
 "karan": "करणी माता चिरजा",
 "kalakar": "विशाल सिंह कविया जी",
 "artist_english": "Vishal Singh Kaviya Ji",
-"tek": "करणी माता री चिरज",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "fGUGYXlTLzU": {
 "id": "fGUGYXlTLzU",
@@ -211,39 +211,21 @@
 },
 "wlJmYHDwRp0": {
 "id": "wlJmYHDwRp0",
-"rakho": true,
-"karan": "करणी माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "डीजे भजन",
+"m": "gemini-3.5-flash"
 },
 "pKrRzDenjAs": {
 "id": "pKrRzDenjAs",
-"rakho": true,
-"karan": "भैरूंनाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "चिरजा खारी रा कैरिया भैरूंनाथ री",
-"devi": "भैरूंनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3.8-flash"
 },
 "ZvaHPkpxmHw": {
 "id": "ZvaHPkpxmHw",
-"rakho": true,
-"karan": "सोनल माता (चारण-शक्ति) का गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ગરબા રાસ",
+"m": "gemini-3.6-flash"
 },
 "jJuicFb4Ezk": {
 "id": "jJuicFb4Ezk",
@@ -263,23 +245,23 @@
 "karan": "करणी माता भजन",
 "kalakar": "अजय सिंह जी",
 "artist_english": "Ajay Singh Ji",
-"tek": "",
+"tek": "करणी माता की महिमा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "JdyRY3gFyiU": {
 "id": "JdyRY3gFyiU",
 "rakho": true,
-"karan": "हरिरस",
-"kalakar": "पालु भगत जी",
-"artist_english": "Palu Bhagat",
+"karan": "ईसरदास जी कृत हरिरस पाठ",
+"kalakar": "पालू भगत जी",
+"artist_english": "Palu Bhagat Ji",
 "tek": "",
 "devi": "माताजी",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "EPT12F4XPRw": {
 "id": "EPT12F4XPRw",

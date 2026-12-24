@@ -1429,15 +1429,9 @@
 },
 "4X2UiqMcd_M": {
 "id": "4X2UiqMcd_M",
-"rakho": true,
+"rakho": false,
 "karan": "सच्चियाय माता भजन",
-"kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
-"tek": "क्रिपा करज्यो माँ सच्चियाय",
-"devi": "सच्चियाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "wwTJmJK-rdw": {
 "id": "wwTJmJK-rdw",
@@ -1447,15 +1441,9 @@
 },
 "o_EdICtJtxQ": {
 "id": "o_EdICtJtxQ",
-"rakho": true,
-"karan": "करणी माता गरबा",
-"kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा/टीज़र",
+"m": "gemini-3.5-flash"
 },
 "A_SMOpO8dwc": {
 "id": "A_SMOpO8dwc",
@@ -1477,27 +1465,21 @@
 },
 "RKKfPdL1Jj0": {
 "id": "RKKfPdL1Jj0",
-"rakho": true,
-"karan": "हिंगलाज माता भजन",
-"kalakar": "भगत खेताराम ओझा (छैलहार) जी",
-"artist_english": "Bhagat Khetaram Ojha",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माँ-बाप का भजन",
+"m": "gemini-3.5-flash"
 },
 "80sMcoy8Avs": {
 "id": "80sMcoy8Avs",
 "rakho": true,
 "karan": "इंद्र बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "मुरली राणा जी",
+"artist_english": "Murli Rana",
 "tek": "दास दीवानो मां थारे नाम रो",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "E5yHnc_dOTc": {
 "id": "E5yHnc_dOTc",
@@ -1549,27 +1531,15 @@
 },
 "x28bjy-xEtc": {
 "id": "x28bjy-xEtc",
-"rakho": true,
-"karan": "चारण-शक्ति (माँ भवानी) का भजन",
-"kalakar": "भगत खेताराम ओझा (छैलहार) जी",
-"artist_english": "Bhagat Khetaram Ojha (Chelhar) Ji",
-"tek": "Maa Bhawani Mein Agiyani",
-"devi": "माँ भवानी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "दुर्गा/भवानी भजन",
+"m": "gemini-3.8-flash"
 },
 "mq-3BUurC6s": {
 "id": "mq-3BUurC6s",
-"rakho": true,
-"karan": "बायासा/महामाया भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खुला खुला केश माँ का",
-"devi": "बायासा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3.8-flash"
 },
 "3NvV20Nrl_k": {
 "id": "3NvV20Nrl_k",
@@ -1588,12 +1558,12 @@
 "rakho": true,
 "karan": "हिंगलाज माता भजन",
 "kalakar": "भगत प्रदीप ओझा (छैलहार) जी",
-"artist_english": "Bhagat Pardeep Ojha (Chelhar) Ji",
-"tek": "फूल भी ना मांगती",
+"artist_english": "Bhagat Pradeep Ojha (Chelhar) Ji",
+"tek": "मां तो बस भक्तों का प्यार मांगती",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "moTmvnXn_fs": {
 "id": "moTmvnXn_fs",
@@ -1603,27 +1573,15 @@
 },
 "v5m2UloJSEY": {
 "id": "v5m2UloJSEY",
-"rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "माताजी का रातिजोगा भजन",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य रातिजोगा भजन",
+"m": "gemini-3.6-flash"
 },
 "8sDzeg5qKUU": {
 "id": "8sDzeg5qKUU",
-"rakho": true,
+"rakho": false,
 "karan": "सती माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सती माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5XL56QwJlpQ": {
 "id": "5XL56QwJlpQ",
@@ -1633,27 +1591,15 @@
 },
 "ZrmICa5G3pQ": {
 "id": "ZrmICa5G3pQ",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "wF37twnY7-8": {
 "id": "wF37twnY7-8",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "DMKziDIk6j0": {
 "id": "DMKziDIk6j0",
@@ -1663,39 +1609,27 @@
 },
 "6BFzLAPgVtk": {
 "id": "6BFzLAPgVtk",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "मतवाला काला पाला ही पधारो प्रथ्वी नाथ",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव चिरजा",
+"m": "gemini-3.5-flash"
 },
 "EAmqe-D3FVw": {
 "id": "EAmqe-D3FVw",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शेरावाली भजन",
+"m": "gemini-3.5-flash"
 },
 "I35hlsgDCSA": {
 "id": "I35hlsgDCSA",
 "rakho": true,
-"karan": "करणी इंद्र भक्त मंडल महोत्सव",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "lj2VBCQnPTc": {
 "id": "lj2VBCQnPTc",
@@ -1723,15 +1657,9 @@
 },
 "IlUEqY1QFpU": {
 "id": "IlUEqY1QFpU",
-"rakho": true,
-"karan": "माजीसा (भटियाणी) माता",
-"kalakar": "रामनिवास जाजड़ा जी",
-"artist_english": "Ramnivas Jajra",
-"tek": "माजीसा मां म्हारी सुणज्यो विनती",
-"devi": "माजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन",
+"m": "gemini-flash-latest"
 },
 "9B5009mTXtY": {
 "id": "9B5009mTXtY",

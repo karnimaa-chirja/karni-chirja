@@ -79,15 +79,9 @@
 },
 "VYOB_Kwrr9w": {
 "id": "VYOB_Kwrr9w",
-"rakho": true,
-"karan": "करणी माता व भैरवनाथ स्थापना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सलाह वीडियो",
+"m": "gemini-3.6-flash"
 },
 "P8ENnoMPVUk": {
 "id": "P8ENnoMPVUk",
@@ -102,10 +96,10 @@
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "livCH2KzgWI": {
 "id": "livCH2KzgWI",
@@ -127,15 +121,9 @@
 },
 "u4iUEGwpSiA": {
 "id": "u4iUEGwpSiA",
-"rakho": true,
-"karan": "चिरजा",
-"kalakar": "रामावतार मारवाड़ी जी",
-"artist_english": "Ramavtar Marwadi ji",
-"tek": "माँवड़ी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भोमिया जी भजन",
+"m": "gemini-3.6-flash"
 },
 "PUDMlboDO9w": {
 "id": "PUDMlboDO9w",
@@ -145,51 +133,27 @@
 },
 "T2D7w76LfR0": {
 "id": "T2D7w76LfR0",
-"rakho": true,
-"karan": "मोगल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा/रास",
+"m": "gemini-3.5-flash"
 },
 "5HUuJxMbOAc": {
 "id": "5HUuJxMbOAc",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "भीखूदान गढ़वी जी",
-"artist_english": "Bhikhudan Gadhvi Ji",
-"tek": "भले रे ओઢ્યો माताજી તમે ભેળીયો રે",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन/लोक साहित्य",
+"m": "gemini-3.5-flash"
 },
 "1Z7ZLpwxTjY": {
 "id": "1Z7ZLpwxTjY",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/न्यूज़",
+"m": "gemini-3.5-flash"
 },
 "JCKfZt-ViCI": {
 "id": "JCKfZt-ViCI",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "bqYzjR8Z0gw": {
 "id": "bqYzjR8Z0gw",
@@ -205,15 +169,9 @@
 },
 "r0lw9Ql-Z-Y": {
 "id": "r0lw9Ql-Z-Y",
-"rakho": true,
-"karan": "करणी माता इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/कथा",
+"m": "gemini-3.5-flash"
 },
 "d1pXhD7nwJY": {
 "id": "d1pXhD7nwJY",
@@ -231,13 +189,13 @@
 "id": "zQJFlQt7zHk",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "कुलदीप राजस्थानी जी",
+"artist_english": "Kuldeep Rajasthani",
 "tek": "गंगा सिंह ने भी ध्यायो थानें करणी माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "lpI_E1ATL9w": {
 "id": "lpI_E1ATL9w",
@@ -277,37 +235,21 @@
 },
 "4yBWx5jGjok": {
 "id": "4yBWx5jGjok",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-flash-latest"
 },
 "JEmhAr_QVd8": {
 "id": "JEmhAr_QVd8",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/भ्रमण",
+"m": "gemini-flash-latest"
 },
 "UvLuSBUvJXA": {
 "id": "UvLuSBUvJXA",
-"rakho": true,
-"karan": "करणी माता महिमा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-flash-latest"
 },
 "x2hfi8--zQo": {
 "id": "x2hfi8--zQo",
@@ -319,7 +261,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "Gyvo8y0O_g8": {
 "id": "Gyvo8y0O_g8",
@@ -329,27 +271,15 @@
 },
 "IkO6O9LXZGw": {
 "id": "IkO6O9LXZGw",
-"rakho": true,
-"karan": "करणी मंदिर सूचना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सूचना/ख़बर",
+"m": "gemini-flash-latest"
 },
 "0bNkCoyTRVU": {
 "id": "0bNkCoyTRVU",
-"rakho": true,
-"karan": "करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सूचना/ख़बर",
+"m": "gemini-3.8-flash"
 },
 "VdULbT0tQRo": {
 "id": "VdULbT0tQRo",
@@ -371,51 +301,27 @@
 },
 "fRe43lxqqtY": {
 "id": "fRe43lxqqtY",
-"rakho": true,
-"karan": "करणी माता ओरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/संदेश",
+"m": "gemini-flash-latest"
 },
 "wvtFWMiMZ0w": {
 "id": "wvtFWMiMZ0w",
-"rakho": true,
-"karan": "करणी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "परिचय/वार्ता",
+"m": "gemini-flash-latest"
 },
 "Jo0Gq2LT1cE": {
 "id": "Jo0Gq2LT1cE",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-flash-latest"
 },
 "oJzyDZv-nNc": {
 "id": "oJzyDZv-nNc",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/मार्ग",
+"m": "gemini-3.8-flash"
 },
 "yTe4kKNY1zw": {
 "id": "yTe4kKNY1zw",
@@ -431,27 +337,15 @@
 },
 "S1dqEN7SDDM": {
 "id": "S1dqEN7SDDM",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा पुराण प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "q7gNyrWc5jI": {
 "id": "q7gNyrWc5jI",
-"rakho": true,
-"karan": "सुंधा माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सुंधा माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सुंधा माता व्लॉग",
+"m": "gemini-3.8-flash"
 },
 "yJ7Aa0q5VxQ": {
 "id": "yJ7Aa0q5VxQ",
@@ -461,39 +355,27 @@
 },
 "HUqtiMDn718": {
 "id": "HUqtiMDn718",
-"rakho": true,
-"karan": "करणी माता शोभा यात्रा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शोभा यात्रा व्लॉग",
+"m": "gemini-3.8-flash"
 },
 "lOtfN12Onws": {
 "id": "lOtfN12Onws",
 "rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"yBplhxcBgo4": {
-"id": "yBplhxcBgo4",
-"rakho": true,
-"karan": "करणी माता कथा",
+"karan": "करणी माता नामावली",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
+},
+"yBplhxcBgo4": {
+"id": "yBplhxcBgo4",
+"rakho": false,
+"karan": "शोभा यात्रा",
+"m": "gemini-3.8-flash"
 },
 "zaAIAh-AgMI": {
 "id": "zaAIAh-AgMI",
@@ -517,19 +399,13 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "afYTKLtZ5KI": {
 "id": "afYTKLtZ5KI",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "COWPkwVGV8g": {
 "id": "COWPkwVGV8g",
@@ -540,98 +416,68 @@
 "x2QcPaNWhaU": {
 "id": "x2QcPaNWhaU",
 "rakho": true,
-"karan": "मोगल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल माता गीत",
+"kalakar": "कृष्णा आहिर जी",
+"artist_english": "Krishna Ahir Ji",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "p9Gui2nIqxg": {
 "id": "p9Gui2nIqxg",
-"rakho": true,
-"karan": "करणी/इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "WYpdlU5b6jE": {
 "id": "WYpdlU5b6jE",
-"rakho": true,
-"karan": "करणी/इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "VTLjy6vX7W8": {
 "id": "VTLjy6vX7W8",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "_BDkk0sqWIg": {
 "id": "_BDkk0sqWIg",
 "rakho": true,
-"karan": "करणी माता कीर्तन",
+"karan": "करणी माता व आवड़ माता कीर्तन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5rIaN4t35-w": {
 "id": "5rIaN4t35-w",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "G3g4KzTizVc": {
 "id": "G3g4KzTizVc",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "u_5iivwZSJU": {
 "id": "u_5iivwZSJU",
 "rakho": true,
-"karan": "करणी माता कथा भजन",
+"karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "आजा करणी रे मैया सदा रे भवानी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "PRNcGPUYAjE": {
 "id": "PRNcGPUYAjE",
@@ -661,127 +507,67 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "0BPGFQUPlz0": {
 "id": "0BPGFQUPlz0",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "MbKPm8gUh1Y": {
 "id": "MbKPm8gUh1Y",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "Y7ZOhRsDOAU": {
 "id": "Y7ZOhRsDOAU",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "muEe6WUIkvU": {
 "id": "muEe6WUIkvU",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "gq3AdvkKXK8": {
 "id": "gq3AdvkKXK8",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "iMQFTB18G1A": {
 "id": "iMQFTB18G1A",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉ गुलाब सिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "6aAd2KlHqQ4": {
 "id": "6aAd2KlHqQ4",
-"rakho": true,
-"karan": "करणी माता प्रवचन",
-"kalakar": "डॉ गुलाब सिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन",
+"m": "gemini-3.6-flash"
 },
 "gKkdG9iHTnY": {
 "id": "gKkdG9iHTnY",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉ गुलाब सिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "L2ZUicNSw3o": {
 "id": "L2ZUicNSw3o",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी इंद्र कथा",
+"m": "gemini-3.6-flash"
 },
 "o62I8SVs-3Y": {
 "id": "o62I8SVs-3Y",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "VJNzzgF_RsQ": {
 "id": "VJNzzgF_RsQ",
@@ -792,50 +578,36 @@
 "8Gr-5bkqCUQ": {
 "id": "8Gr-5bkqCUQ",
 "rakho": true,
-"karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "आपा बाबाजी बन जावा रे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5BOLyOAtg78": {
 "id": "5BOLyOAtg78",
 "rakho": true,
-"karan": "आवड़ माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "विमला जाखड़ जी",
+"artist_english": "Vimla Jakhad",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "pJBv2OW9wL0": {
 "id": "pJBv2OW9wL0",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मंदिर सूचना व्लॉग",
+"m": "gemini-3.6-flash"
 },
 "d9rURpUwPlA": {
 "id": "d9rURpUwPlA",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "me14ENP6wEs": {
 "id": "me14ENP6wEs",
@@ -845,358 +617,207 @@
 },
 "wONlJLeg9-o": {
 "id": "wONlJLeg9-o",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "RBGiZvvR0us": {
 "id": "RBGiZvvR0us",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.6-flash"
 },
 "WS7UUJc8umY": {
 "id": "WS7UUJc8umY",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉ गुलाबसिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "cnY0JNF34fA": {
 "id": "cnY0JNF34fA",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉ गुलाबसिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "Bcj_h6QctFk": {
 "id": "Bcj_h6QctFk",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "HhytM5CSB4c": {
 "id": "HhytM5CSB4c",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "ioFuSvhESX0": {
 "id": "ioFuSvhESX0",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "4p6cSefGEwE": {
 "id": "4p6cSefGEwE",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "1z1UruFZGl4": {
 "id": "1z1UruFZGl4",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "Tlp3qUJu7gs": {
 "id": "Tlp3qUJu7gs",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "Lpu9RULx92E": {
 "id": "Lpu9RULx92E",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "mmAeLklFORA": {
 "id": "mmAeLklFORA",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "करणी माता का भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "तुम्ही आवाड़ा ज्वालामुखी तुम्ही मांकालका",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "XUtHUhiuh18": {
 "id": "XUtHUhiuh18",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "LVtjzX40wNU": {
 "id": "LVtjzX40wNU",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "OI5Rohueomk": {
 "id": "OI5Rohueomk",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "muWJoOFoNCs": {
 "id": "muWJoOFoNCs",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "9Ttbb1t9CLs": {
 "id": "9Ttbb1t9CLs",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "i2338H0AKno": {
 "id": "i2338H0AKno",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "37jjKP1yCBM": {
 "id": "37jjKP1yCBM",
 "rakho": true,
-"karan": "करणी माता स्तुति",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "अरज सुनो बेगा पधारो देशानेरी कर्णल माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "2TpFJG5ZkIY": {
 "id": "2TpFJG5ZkIY",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "gE7FPsjlA78": {
 "id": "gE7FPsjlA78",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "zdgOQCj1tq0": {
 "id": "zdgOQCj1tq0",
 "rakho": true,
-"karan": "तेमड़ाराय माता मंदिर",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "5ZX5JSAZ-nI": {
 "id": "5ZX5JSAZ-nI",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "डॉ गुलाबसिंह जी",
-"artist_english": "Dr Gulabsingh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "1V3NF1a3-As": {
 "id": "1V3NF1a3-As",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "डॉ गुलाबसिंह जी",
-"artist_english": "Dr Gulabsingh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "oClCfqfjlO0": {
 "id": "oClCfqfjlO0",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "0qhcMvj2pIQ": {
 "id": "0qhcMvj2pIQ",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "xYMrEflU6WQ": {
 "id": "xYMrEflU6WQ",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "-bykJT0hwmI": {
 "id": "-bykJT0hwmI",
 "rakho": true,
-"karan": "करणी माता कीर्तन",
-"kalakar": "",
-"artist_english": "",
+"karan": "करणी माता का कीर्तन",
+"kalakar": "नंदनी कंवर जी",
+"artist_english": "Nandani Kanwar Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "y89f8OeU0-g": {
 "id": "y89f8OeU0-g",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "vIUVFtIy42M": {
 "id": "vIUVFtIy42M",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "ZXPMox213II": {
 "id": "ZXPMox213II",
@@ -1218,27 +839,15 @@
 },
 "z4P_cwEcxBI": {
 "id": "z4P_cwEcxBI",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "f7orWOEl9sw": {
 "id": "f7orWOEl9sw",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "O2ZHGcAtAdg": {
 "id": "O2ZHGcAtAdg",
@@ -1254,75 +863,39 @@
 },
 "HnKtCDSmyVA": {
 "id": "HnKtCDSmyVA",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "gPM3QTUVJ4M": {
 "id": "gPM3QTUVJ4M",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-3.5-flash"
 },
 "ApaIrUZyuko": {
 "id": "ApaIrUZyuko",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-flash-latest"
 },
 "L49eVx-7Sgk": {
 "id": "L49eVx-7Sgk",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-flash-latest"
 },
 "H75AXk9aS30": {
 "id": "H75AXk9aS30",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "ee61wQPTzhU": {
 "id": "ee61wQPTzhU",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी कथा",
+"m": "gemini-flash-latest"
 },
 "S-F-wZUAbKY": {
 "id": "S-F-wZUAbKY",
@@ -1332,97 +905,51 @@
 },
 "2OXRCX6f6h0": {
 "id": "2OXRCX6f6h0",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "9nzz-S4B8mc": {
 "id": "9nzz-S4B8mc",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉ. गुलाब सिंह जी",
-"artist_english": "Dr. Gulab Singh",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "hAp648w6_So": {
 "id": "hAp648w6_So",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "गुलाब सिंह जी",
-"artist_english": "Gulab Singh",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "lCt9pXcJP4k": {
 "id": "lCt9pXcJP4k",
-"rakho": true,
-"karan": "करणी माता",
-"kalakar": "गणपत सिंह साकड़ा जी",
-"artist_english": "Ganpat Singh Sakda",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "वार्ता साक्षात्कार",
+"m": "gemini-flash-latest"
 },
 "fQANNdUjT78": {
 "id": "fQANNdUjT78",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "डॉ. गुलाब सिंह जी",
-"artist_english": "Dr. Gulab Singh",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "32ny4MQ_640": {
 "id": "32ny4MQ_640",
-"rakho": true,
+"rakho": false,
 "karan": "करणी कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "G7ZN4zK5lA8": {
 "id": "G7ZN4zK5lA8",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "nLsWPS2-Bik": {
 "id": "nLsWPS2-Bik",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मंदिर परिचय",
+"m": "gemini-flash-latest"
 },
 "TMXTYTAUUTM": {
 "id": "TMXTYTAUUTM",
@@ -1432,63 +959,33 @@
 },
 "XoIb-fEnnlE": {
 "id": "XoIb-fEnnlE",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "ayeDTq7j5Us": {
 "id": "ayeDTq7j5Us",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "cM1Xmc9Jttg": {
 "id": "cM1Xmc9Jttg",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "G_O2oTj2-2I": {
 "id": "G_O2oTj2-2I",
-"rakho": true,
-"karan": "करणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कार्यक्रम",
+"m": "gemini-3.6-flash"
 },
 "93LYdhJaOmE": {
 "id": "93LYdhJaOmE",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "a3SAJq-ptl0": {
 "id": "a3SAJq-ptl0",

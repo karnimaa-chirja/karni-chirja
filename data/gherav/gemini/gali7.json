@@ -56,14 +56,14 @@
 "pu6dHBLPidQ": {
 "id": "pu6dHBLPidQ",
 "rakho": true,
-"karan": "धींगारी माताजी (चारण-शक्ति)",
+"karan": "चारण शक्ति धींगारी माता का लाइव भजन",
 "kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravna Ji",
+"artist_english": "Chhotu Singh Rawna",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.5-flash"
 },
 "82N0XRJVxCs": {
 "id": "82N0XRJVxCs",
@@ -74,14 +74,14 @@
 "PTWA4jOu-UU": {
 "id": "PTWA4jOu-UU",
 "rakho": true,
-"karan": "धींगारी माताजी (चारण-शक्ति)",
+"karan": "चारण शक्ति धींगारी माता मंदिर का लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
-"tek": "श्री धींगारी माताजी मन्दिर बिरामी ओरण",
+"tek": "",
 "devi": "धींगारी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "0pI8PHt4krk": {
 "id": "0pI8PHt4krk",
@@ -99,49 +99,43 @@
 "id": "kJw0cJGRkbc",
 "rakho": true,
 "karan": "करणी माता चिरजा",
-"kalakar": "महेन्द्र सिंह भादा जी",
+"kalakar": "महेंद्र सिंह भादा जी",
 "artist_english": "Mahendra Singh Bhada",
 "tek": "मात साथ भैरूंनाथ मनावा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "_4srhRRNVxY": {
 "id": "_4srhRRNVxY",
 "rakho": true,
-"karan": "धिंगारी माता मेला",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "धिंगारी माता का भजन",
+"kalakar": "दिलीप दानोदिया जी",
+"artist_english": "Dilip Danodiya",
+"tek": "कलियुग में परसा देवा लगी",
 "devi": "धिंगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "VbilA661I1o": {
 "id": "VbilA661I1o",
 "rakho": true,
-"karan": "धींगारी माताजी मंदिर दर्शन",
-"kalakar": "गणपत चारण जी",
-"artist_english": "Ganpat Charan Ji",
+"karan": "धींगारी माता प्राण प्रतिष्ठा",
+"kalakar": "कविता कलावती जी व महेंद्र गोयल जी",
+"artist_english": "Kavita Kalawati and Mahendra Goyal",
 "tek": "",
-"devi": "धींगारी माताजी",
+"devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "rHWsA4NZE44": {
 "id": "rHWsA4NZE44",
-"rakho": true,
-"karan": "घुमर (माताजी)",
-"kalakar": "अनुराधा योगी जी",
-"artist_english": "Anuradha Yogi Ji",
-"tek": "जसोल गढ सु घुमर रमता पधारो म्हारी मां",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "63ok6koQQo0": {
 "id": "63ok6koQQo0",
@@ -193,61 +187,45 @@
 },
 "OZcGuQubHTw": {
 "id": "OZcGuQubHTw",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-flash-latest"
 },
 "LveZfVW4hco": {
 "id": "LveZfVW4hco",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "धिंगारी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "GsmUNM3f0oo": {
 "id": "GsmUNM3f0oo",
 "rakho": true,
-"karan": "धींगारी माता दर्शन",
+"karan": "धींगारी माताजी भजन",
 "kalakar": "गणपतदान सांगड़ जी",
-"artist_english": "Ganpatdan Sangad",
+"artist_english": "Ganpatdan Sangad Ji",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.5-flash"
 },
 "bgIVv8Z_5fc": {
 "id": "bgIVv8Z_5fc",
-"rakho": true,
-"karan": "इंद्र बाईसा/करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "परचा वार्ता",
+"m": "gemini-3.5-flash"
 },
 "TkykmQ-jGAg": {
 "id": "TkykmQ-jGAg",
 "rakho": true,
-"karan": "धिंगारी माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण शक्ति धिंगारी माता भजन",
+"kalakar": "पीयूष जांगिड़ जी",
+"artist_english": "Piyush Jangid",
+"tek": "बिरामी धिंगारी माता जी",
 "devi": "धिंगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "aaBqM8QZHII": {
 "id": "aaBqM8QZHII",
@@ -264,14 +242,14 @@
 "61K0Sb0xZQk": {
 "id": "61K0Sb0xZQk",
 "rakho": true,
-"karan": "धींगारी माता मंदिर",
+"karan": "धींगारी माता जागरण",
 "kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravna Ji",
+"artist_english": "Chhotu Singh Rawna Ji",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-flash-latest"
 },
 "Uf80uGMV7_w": {
 "id": "Uf80uGMV7_w",
@@ -300,25 +278,26 @@
 "gjKwAsmtLN4": {
 "id": "gjKwAsmtLN4",
 "rakho": true,
+"karan": "धींगारी माता भजन",
 "kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Rawna",
+"artist_english": "Chhotu Singh Rawna",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.8-flash"
 },
 "6w1pebbpzaY": {
 "id": "6w1pebbpzaY",
 "rakho": true,
-"karan": "धिंगारी माता (चारण-शक्ति)",
+"karan": "धींगारी माता जागरण",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "धिंगारी माता",
+"devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.8-flash"
 },
 "Z0hjInpZ9N4": {
 "id": "Z0hjInpZ9N4",
@@ -329,14 +308,14 @@
 "1wK8sWz76Qw": {
 "id": "1wK8sWz76Qw",
 "rakho": true,
-"karan": "चारण-शक्ति (धिंगारी माता) का भजन",
-"kalakar": "नरेंद्र राठौड़ जी",
-"artist_english": "Narendra Rathore Ji",
+"karan": "धिंगारी माताजी (चारण-शक्ति) भजन",
+"kalakar": "",
+"artist_english": "",
 "tek": "बिरामी जागी जोता ओरण में जागी",
 "devi": "धिंगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "iWvZaxZF_ik": {
 "id": "iWvZaxZF_ik",
@@ -347,14 +326,14 @@
 "RpqTdYLnREA": {
 "id": "RpqTdYLnREA",
 "rakho": true,
-"karan": "चारण-शक्ति (धिंगारी माता) का जागरण",
+"karan": "धींगारी माता मंदिर लाइव भजन",
 "kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Rawnaji",
+"artist_english": "Chotu Singh Rawna ji",
 "tek": "",
 "devi": "धिंगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "LjnN9x-XvZA": {
 "id": "LjnN9x-XvZA",
@@ -366,37 +345,25 @@
 "id": "iR_K-zr0-VM",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "सीताराम पंचारिया जी",
+"artist_english": "Sitaram Panchariya Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "51MNlpwjzMk": {
 "id": "51MNlpwjzMk",
-"rakho": true,
-"karan": "खिवल माता भजन",
-"kalakar": "सम्पत लाल उपाध्याय जी",
-"artist_english": "Sampat Lal Upadhyay Ji",
-"tek": "हेलो म्हारो सभज्यो खिवल कुलरी देवी मां",
-"devi": "खिवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.8-flash"
 },
 "ydJw86T69Y4": {
 "id": "ydJw86T69Y4",
-"rakho": true,
-"karan": "धींगारी माताजी जागरण",
-"kalakar": "गणपतदान सांगड़ जी",
-"artist_english": "Ganpatdan Sangad Ji",
-"tek": "",
-"devi": "धींगारी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.8-flash"
 },
 "SZhYrPbLqYM": {
 "id": "SZhYrPbLqYM",
@@ -430,39 +397,33 @@
 },
 "aForJ9M6WuA": {
 "id": "aForJ9M6WuA",
-"rakho": true,
-"karan": "धींगारी माता",
-"kalakar": "महेंद्र गोयल जी",
-"artist_english": "Mahendra Goyal",
-"tek": "",
-"devi": "धींगारी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "tkDLz5XKKpQ": {
 "id": "tkDLz5XKKpQ",
 "rakho": true,
-"karan": "धींगारी माता (चारण-शक्ति) मंदिर दर्शन",
-"kalakar": "गणपत चारण जी",
-"artist_english": "Ganpat Charan",
+"karan": "धींगारी माता लाइव जागरण",
+"kalakar": "शंकर टांक जी",
+"artist_english": "Shankar Tank Ji",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "X3VlHiA85zE": {
 "id": "X3VlHiA85zE",
 "rakho": true,
-"karan": "भादरिया माता की छावली",
+"karan": "भादरिया राय छावली",
 "kalakar": "लालचंद राणा जी",
-"artist_english": "Lalchand Rana",
+"artist_english": "Lalchand Rana Ji",
 "tek": "",
 "devi": "भादरिया माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "CB-enMAxih4": {
 "id": "CB-enMAxih4",
@@ -481,24 +442,24 @@
 "rakho": true,
 "karan": "धींगारी माताजी भजन",
 "kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chhotu Singh Ravana Ji",
-"tek": "छोटू सिंह live",
+"artist_english": "Chhotu Singh Rawana Ji",
+"tek": "",
 "devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "zwFHbYi-4lY": {
 "id": "zwFHbYi-4lY",
 "rakho": true,
-"karan": "धींगारी माताजी प्राण प्रतिष्ठा",
-"kalakar": "गणपतदान सांगड़ जी",
-"artist_english": "Ganpatdan Sangad Ji",
-"tek": "श्री धींगारी माता जी प्राण प्रतिष्ठा",
+"karan": "धींगारी माताजी भजन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
 "devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "y-BNW5rD-wI": {
 "id": "y-BNW5rD-wI",
@@ -516,13 +477,13 @@
 "id": "HA2clyJ36d4",
 "rakho": true,
 "karan": "भादरिया माता छावली",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "रामनिवास भियासर जी",
+"artist_english": "Ramnivas Bhiyasar Ji",
 "tek": "",
-"devi": "भादरिया माता",
+"devi": "भादरिया राय",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "keZJ11WRD6Y": {
 "id": "keZJ11WRD6Y",
@@ -545,14 +506,14 @@
 "S7IMfF8VloA": {
 "id": "S7IMfF8VloA",
 "rakho": true,
-"karan": "धिगारी माताजी",
+"karan": "धींगारी माता भजन",
 "kalakar": "भंवर प्रजापत जी व शंकर टाक जी",
-"artist_english": "Bhanwar Prajapat Ji va Shankar Tak Ji",
+"artist_english": "Bhanwar Prajapat Ji & Shankar Tak Ji",
 "tek": "",
-"devi": "धिगारी माता",
+"devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5OjbN6lfOmQ": {
 "id": "5OjbN6lfOmQ",
@@ -569,14 +530,14 @@
 "BaJm4fY6doM": {
 "id": "BaJm4fY6doM",
 "rakho": true,
-"karan": "धिगारी माताजी",
+"karan": "धींगारी माता भजन",
 "kalakar": "शंकर टाक जी",
 "artist_english": "Shankar Tak Ji",
 "tek": "",
-"devi": "धिगारी माता",
+"devi": "धींगारी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "Gh4kmWdEBHY": {
 "id": "Gh4kmWdEBHY",
@@ -586,15 +547,9 @@
 },
 "Rq6k3GGKJ9Q": {
 "id": "Rq6k3GGKJ9Q",
-"rakho": true,
-"karan": "धींगारी माता प्राण प्रतिष्ठा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "धींगारी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्राण प्रतिष्ठा कार्यक्रम",
+"m": "gemini-3.6-flash"
 },
 "8DMezGYSrig": {
 "id": "8DMezGYSrig",
@@ -610,75 +565,57 @@
 },
 "8ULcL2hKYbM": {
 "id": "8ULcL2hKYbM",
-"rakho": true,
-"karan": "नागची माता भजन",
-"kalakar": "भीखाराम जाजड़ा जी",
-"artist_english": "Bhikharam Jajda Ji",
-"tek": "",
-"devi": "नागची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता भजन",
+"m": "gemini-3.6-flash"
 },
 "dyMuV-oo7kQ": {
 "id": "dyMuV-oo7kQ",
-"rakho": true,
-"karan": "धिगारी माताजी मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "धिगारी माताजी",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मीटिंग व्लॉग",
+"m": "gemini-3.6-flash"
 },
 "N8EHqL-8ZLE": {
 "id": "N8EHqL-8ZLE",
 "rakho": true,
-"karan": "चारण-शक्ति भजन",
-"kalakar": "दिलीप दांदिया जी",
+"karan": "धींगारी माता भजन",
+"kalakar": "दिलीप दांडिया जी",
 "artist_english": "Dilip Dandiya Ji",
-"tek": "",
+"tek": "श्री धींगारी माता जी प्राण प्रतिष्ठा",
 "devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "w9cSlf5dqmU": {
 "id": "w9cSlf5dqmU",
-"rakho": true,
-"karan": "भटियाणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भटियाणी माँ भजन",
+"m": "gemini-3.6-flash"
 },
 "GoZYdyEuFKg": {
 "id": "GoZYdyEuFKg",
 "rakho": true,
-"karan": "धिगारी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "धिगारी माता",
+"karan": "धींगारी माता भजन",
+"kalakar": "किशोर कुमार बोराणा जी",
+"artist_english": "Kishore Kumar Borana Ji",
+"tek": "धिगारी माता जी प्राण प्रतिष्ठा बिरामी",
+"devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "WbKS8fM7o1s": {
 "id": "WbKS8fM7o1s",
 "rakho": true,
-"karan": "सारदा माता चिरजा",
+"karan": "माताजी छावली",
 "kalakar": "भीखाराम जाजड़ा जी",
 "artist_english": "Bhikharam Jajda Ji",
 "tek": "सिवरु देवी मां सारदा",
-"devi": "सारदा माता",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "kHb4PdNnEoM": {
 "id": "kHb4PdNnEoM",
@@ -688,27 +625,21 @@
 },
 "56ehf9_-K9o": {
 "id": "56ehf9_-K9o",
-"rakho": true,
-"karan": "धिंगारी माता भजन",
-"kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravana",
-"tek": "",
-"devi": "धिंगारी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3.5-flash"
 },
 "BA2EmRzVo94": {
 "id": "BA2EmRzVo94",
 "rakho": true,
-"karan": "धींगारी माता लाइव",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति धींगारी माता का गीत",
+"kalakar": "शंकर टांक जी",
+"artist_english": "Shankar Tank",
 "tek": "",
 "devi": "धींगारी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "viD0YsthqMQ": {
 "id": "viD0YsthqMQ",
@@ -731,13 +662,14 @@
 "vzqONDV8IEA": {
 "id": "vzqONDV8IEA",
 "rakho": true,
-"kalakar": "उदयदान बोगसा (सरवड़ी) जी",
-"artist_english": "Udaydan Bogsa (Sarvadi) Ji",
-"tek": "सायर थारे करणी कोट माय",
+"karan": "",
+"kalakar": "उदयदान जी",
+"artist_english": "Udaydan Ji",
+"tek": "सायर थारे करणी कोट माय, रामतोड़ा भैरव आवे।",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "YdbHPo6eFTk": {
 "id": "YdbHPo6eFTk",
@@ -747,15 +679,9 @@
 },
 "apRudI4UgD0": {
 "id": "apRudI4UgD0",
-"rakho": true,
-"karan": "चारण-शक्ति छावली",
-"kalakar": "सीताराम जी पंचारिया",
-"artist_english": "Sitaram Ji Panchariya",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.5-flash"
 },
 "k7iszoJTCpQ": {
 "id": "k7iszoJTCpQ",
@@ -772,14 +698,14 @@
 "qiBOiJoigg0": {
 "id": "qiBOiJoigg0",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "करणी माता का भजन",
 "kalakar": "भीखाराम जाजड़ा जी",
 "artist_english": "Bhikharam Jajra Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "OxCIMl8ueRo": {
 "id": "OxCIMl8ueRo",
@@ -813,27 +739,15 @@
 },
 "nyjh4M6JeSs": {
 "id": "nyjh4M6JeSs",
-"rakho": true,
-"karan": "देवल माँ प्रवचन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देवल माँ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "k3HxaxddXG8": {
 "id": "k3HxaxddXG8",
-"rakho": true,
-"karan": "धिंगारी माता मीटिंग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "धिंगारी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सभा बैठक",
+"m": "gemini-flash-latest"
 },
 "SuuMeNfInZk": {
 "id": "SuuMeNfInZk",
@@ -862,26 +776,20 @@
 "oJDmmm8g_XU": {
 "id": "oJDmmm8g_XU",
 "rakho": true,
-"karan": "भादरिया राय का भजन",
+"karan": "भादरिया राय भजन",
 "kalakar": "लालचंद राणा जी",
 "artist_english": "Lalchand Rana Ji",
 "tek": "",
 "devi": "भादरिया राय",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "EZA_LS9u8Uo": {
 "id": "EZA_LS9u8Uo",
-"rakho": true,
-"karan": "इंद्र बाईसा कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-flash-latest"
 },
 "LK_fk0TB5aA": {
 "id": "LK_fk0TB5aA",
@@ -902,14 +810,9 @@
 },
 "XJu0XXSPvcY": {
 "id": "XJu0XXSPvcY",
-"rakho": true,
-"kalakar": "गोकुल बन्ना जी",
-"artist_english": "Gokul Banna Ji",
-"tek": "सुखधाम रा भैरू आज्यौ",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3.6-flash"
 },
 "T44ClNhAh4Q": {
 "id": "T44ClNhAh4Q",
@@ -924,14 +827,9 @@
 },
 "Pkwje84_TTk": {
 "id": "Pkwje84_TTk",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शोभायात्रा",
+"m": "gemini-3.6-flash"
 },
 "RUvL_sfJeuU": {
 "id": "RUvL_sfJeuU",

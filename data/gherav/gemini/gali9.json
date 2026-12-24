@@ -277,15 +277,9 @@
 },
 "fgeCvqdkaOQ": {
 "id": "fgeCvqdkaOQ",
-"rakho": true,
-"karan": "सुन्धा माता भजन",
-"kalakar": "रामेश्वर माली जी",
-"artist_english": "Rameshwar Mali ji",
-"tek": "आवो सुन्धा माँ पावणा",
-"devi": "सुन्धा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सुंधा माता/चामुंडा भजन",
+"m": "gemini-3.6-flash"
 },
 "b5GSf7IBaqo": {
 "id": "b5GSf7IBaqo",
@@ -325,15 +319,9 @@
 },
 "HeP5B4HnuEs": {
 "id": "HeP5B4HnuEs",
-"rakho": true,
-"karan": "माताजी का भजन",
-"kalakar": "रामेश्वर माली जी",
-"artist_english": "Rameshwar Mali Ji",
-"tek": "चुनर मारी तारगोटा वाली",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खेतलाजी/भैरूजी भजन",
+"m": "gemini-3.5-flash"
 },
 "pN7Hsl2aTE0": {
 "id": "pN7Hsl2aTE0",
@@ -481,15 +469,9 @@
 },
 "HXbPw4BYNLM": {
 "id": "HXbPw4BYNLM",
-"rakho": true,
-"karan": "छावली माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "ऊंचा देवल ऊजला भवानी",
-"devi": "छावली माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "VLJ7oed0W2o": {
 "id": "VLJ7oed0W2o",
@@ -517,51 +499,33 @@
 },
 "Bp9SPQ4xdUg": {
 "id": "Bp9SPQ4xdUg",
-"rakho": true,
-"karan": "जाखल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "सोजत नगरी जावो मारी जाखल माँ ने मनावो",
-"devi": "जाखल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जाखल माता",
+"m": "gemini-3.8-flash"
 },
 "WeG0d0JH7Q4": {
 "id": "WeG0d0JH7Q4",
-"rakho": true,
-"karan": "ओसिया माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "ओसिया री माता भवानी",
-"devi": "ओसिया माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ओसियां माता भजन",
+"m": "gemini-3.8-flash"
 },
 "ncL1Fz37wpI": {
 "id": "ncL1Fz37wpI",
 "rakho": true,
-"karan": "चारण-शक्ति (आयल माता) का भजन",
-"kalakar": "यासीन खान जी",
-"artist_english": "Yasin Khan Ji",
+"karan": "आईल माता (आवड़) छावली",
+"kalakar": "",
+"artist_english": "",
 "tek": "छावली आयल माता",
-"devi": "आयल माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "TPDWumxHQmE": {
 "id": "TPDWumxHQmE",
-"rakho": true,
-"karan": "चारण-शक्ति (माँ भवानी) का भजन",
-"kalakar": "मदन राणा ऊदट जी",
-"artist_english": "Madan Rana Udat Ji",
-"tek": "में थाने सिवंरा माँ भवानी",
-"devi": "माँ भवानी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य भवानी भजन",
+"m": "gemini-3.8-flash"
 },
 "TwtKzminAgI": {
 "id": "TwtKzminAgI",
@@ -577,39 +541,21 @@
 },
 "AauN1LXfRNY": {
 "id": "AauN1LXfRNY",
-"rakho": true,
-"karan": "बाणमाता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "सुता रे वोतो जागो गहलोतों",
-"devi": "बाणमाता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बाण माता भजन",
+"m": "gemini-3.8-flash"
 },
 "3jfsO-yHweI": {
 "id": "3jfsO-yHweI",
-"rakho": true,
+"rakho": false,
 "karan": "नखत बन्ना भजन",
-"kalakar": "रतनदान बारहठ (धारवी) जी",
-"artist_english": "Ratandan Barhath (Dharvi) Ji",
-"tek": "सोलंकी नखत बन्ना आयो शरणं थारी",
-"devi": "नखत बन्ना",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "vnfN1jTU5WM": {
 "id": "vnfN1jTU5WM",
-"rakho": true,
-"karan": "बाण माताजी मेलोत्सव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बाण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बाण माता भजन",
+"m": "gemini-3.8-flash"
 },
 "AwccvErAivM": {
 "id": "AwccvErAivM",
@@ -619,27 +565,15 @@
 },
 "6ymGDNOqG3c": {
 "id": "6ymGDNOqG3c",
-"rakho": true,
-"karan": "शक्ति माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "शक्ति माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-3.8-flash"
 },
 "oU2nXq_wLoI": {
 "id": "oU2nXq_wLoI",
-"rakho": true,
-"karan": "आशापुरा माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "में तो मनाऊ म्हारी आशापुरा माँ",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माता",
+"m": "gemini-3.8-flash"
 },
 "c-dmK1VtIQ4": {
 "id": "c-dmK1VtIQ4",
@@ -661,15 +595,9 @@
 },
 "0wRMHgvd6h0": {
 "id": "0wRMHgvd6h0",
-"rakho": true,
-"karan": "कुलदेवी",
-"kalakar": "",
-"artist_english": "",
-"tek": "कुलदेवी माता मुंडे बोल",
-"devi": "कुलदेवी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "9j4yONCIS-Q": {
 "id": "9j4yONCIS-Q",
@@ -697,27 +625,15 @@
 },
 "YpvUJXGuD3w": {
 "id": "YpvUJXGuD3w",
-"rakho": true,
-"karan": "नागाणा राय माताजी",
-"kalakar": "महेन्द्र राणासर जी",
-"artist_english": "Mahendra Ranasar Ji",
-"tek": "दर्शन दो भवानी नागाणा री राय",
-"devi": "नागाणा राय",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता भजन",
+"m": "gemini-3.6-flash"
 },
 "ZHRBd4SiZ4Y": {
 "id": "ZHRBd4SiZ4Y",
-"rakho": true,
-"karan": "नंखत बन्ना (चारण-शक्ति)",
-"kalakar": "करणीदान जीआशीया जी",
-"artist_english": "Karnidan Jiashiya Ji",
-"tek": "धोरां धरती रो धाकड़ देवता",
-"devi": "नंखत बन्ना",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नखत बन्ना भजन",
+"m": "gemini-3.6-flash"
 },
 "KqXW3eAgBCw": {
 "id": "KqXW3eAgBCw",
@@ -728,14 +644,14 @@
 "ioYRxRyZg2U": {
 "id": "ioYRxRyZg2U",
 "rakho": true,
-"karan": "करणी माता स्तुति",
+"karan": "माताजी की स्तुति",
 "kalakar": "शंकरदान बिठू (बासनी, जोधपुर) जी",
-"artist_english": "Shankardan Bithu",
+"artist_english": "Shankardan Bithu (Basni, Jodhpur) Ji",
 "tek": "सदा जय सदा जय सदा जय भवानी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Wk6wdH-C7Z4": {
 "id": "Wk6wdH-C7Z4",
@@ -751,15 +667,9 @@
 },
 "w9rjC7FfP70": {
 "id": "w9rjC7FfP70",
-"rakho": true,
+"rakho": false,
 "karan": "भटियाणी माता छावली",
-"kalakar": "लालचंद राणा जी",
-"artist_english": "Lalchand Rana Ji",
-"tek": "पालणीयो मंडवादे माँ",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "fP18nGOpsZ8": {
 "id": "fP18nGOpsZ8",
@@ -769,15 +679,9 @@
 },
 "l_ATLlVyMKM": {
 "id": "l_ATLlVyMKM",
-"rakho": true,
+"rakho": false,
 "karan": "बाण माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "दर्शन कर लो बाण माता वालों",
-"devi": "बाण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "b0x-xIur1ys": {
 "id": "b0x-xIur1ys",
@@ -793,27 +697,21 @@
 },
 "4r1nzxhRedY": {
 "id": "4r1nzxhRedY",
-"rakho": true,
-"karan": "माँजीसा की छावली",
-"kalakar": "लालचंद राणा जी",
-"artist_english": "Lalchand Rana Ji",
-"tek": "",
-"devi": "माँजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मांझीसा भजन",
+"m": "gemini-3.6-flash"
 },
 "DViBoXw6dII": {
 "id": "DViBoXw6dII",
 "rakho": true,
-"karan": "आयल माता भजन",
+"karan": "आवड़ माता छावली",
 "kalakar": "लालचंद राणा जी",
 "artist_english": "Lalchand Rana Ji",
 "tek": "आज AayalMata आंगणीये आवसी",
-"devi": "आयल माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ujdeOaMD05k": {
 "id": "ujdeOaMD05k",
@@ -825,13 +723,13 @@
 "id": "8mEqT7h6F8o",
 "rakho": true,
 "karan": "करणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "Karni Maiya Naiya Laga Do Kinare",
+"kalakar": "कृपेश राणा (सुवाप) जी व गणेश राणा (सुवाप) जी",
+"artist_english": "Kripesh Rana (Suwap) Ji & Ganesh Rana (Suwap) Ji",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "c8KngUa9YBk": {
 "id": "c8KngUa9YBk",
@@ -841,15 +739,9 @@
 },
 "HDbkhFYHZKo": {
 "id": "HDbkhFYHZKo",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "सोनु सिसोदिया जी",
-"artist_english": "Sonu Sisodiya Ji",
-"tek": "बाग़ लगायो फुला रो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण भजन",
+"m": "gemini-3.5-flash"
 },
 "8uTSxa4mksY": {
 "id": "8uTSxa4mksY",
@@ -878,14 +770,14 @@
 "WtNpJdnW5MM": {
 "id": "WtNpJdnW5MM",
 "rakho": true,
-"karan": "माताजी भजन",
+"karan": "",
 "kalakar": "कौशल्या रामावत जी",
-"artist_english": "Koushalya Ramawat Ji",
+"artist_english": "Koushalya Ramawat",
 "tek": "सोने रा झांझर बाजना",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "tNUGBkGuTco": {
 "id": "tNUGBkGuTco",
@@ -907,15 +799,9 @@
 },
 "KC6l0gsxB5Y": {
 "id": "KC6l0gsxB5Y",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "माताज़ी रा मंदिर में बंधियों रे हिंडोलों",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण देवी नहीं",
+"m": "gemini-flash-latest"
 },
 "GIjO5KY87d0": {
 "id": "GIjO5KY87d0",
@@ -932,14 +818,14 @@
 "eyrlMXELjMQ": {
 "id": "eyrlMXELjMQ",
 "rakho": true,
-"karan": "माताजी छावली",
+"karan": "माताजी की छावली",
 "kalakar": "लालचंद राणा जी",
 "artist_english": "Lalchand Rana Ji",
 "tek": "ऊँचो थारो देवल ऊजला",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "KnBCTY3bekA": {
 "id": "KnBCTY3bekA",

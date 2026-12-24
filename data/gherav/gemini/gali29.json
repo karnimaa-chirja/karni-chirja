@@ -805,15 +805,9 @@
 },
 "wwlSV2LrcNw": {
 "id": "wwlSV2LrcNw",
-"rakho": true,
-"karan": "मोगल माताजी गीत",
-"kalakar": "धवल बारोट जी",
-"artist_english": "Dhaval Barot",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.6-flash"
 },
 "4ESU52TvpIo": {
 "id": "4ESU52TvpIo",
@@ -824,26 +818,20 @@
 "UlnUwN4lVbA": {
 "id": "UlnUwN4lVbA",
 "rakho": true,
-"karan": "मोगल माता गरबा",
-"kalakar": "भीखूदान गढ़वी जी",
-"artist_english": "Bhikhudan Gadhvi Ji",
+"karan": "मोगलधाम में रास गरबा",
+"kalakar": "हकाभा गढवी जी, विवेक सांचला जी, शीतल बारोट जी, कुलदीप गढवी जी, मित्रराज गढवी जी, भीखूदान गढवी जी, मंगल राठौड़ जी व सुखदेव गढवी जी",
+"artist_english": "Hakabha Gadhvi Ji, Vivek Sanchala Ji, Shital Barot Ji, Kuldip Gadhvi Ji, Mitraj Gadhvi Ji, Bhikhudan Gadhvi Ji, Mangal Rathod Ji & Sukhdev Gadhvi Ji",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "pRiRGcKIDJs": {
 "id": "pRiRGcKIDJs",
-"rakho": true,
-"karan": "मोगल माता संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी भजन",
+"m": "gemini-3.6-flash"
 },
 "nJetJI6ut3U": {
 "id": "nJetJI6ut3U",
@@ -956,14 +944,13 @@
 "sDWxk57lL4c": {
 "id": "sDWxk57lL4c",
 "rakho": true,
-"karan": "मोगल माता भजन",
-"kalakar": "उमेश बारोट जी व घनश्याम झूला जी",
-"artist_english": "Umesh Barot ji va Ganshyam Zula ji",
-"tek": "મોગલ ને કેજે",
-"devi": "मोगल माता",
+"kalakar": "",
+"artist_english": "",
+"tek": "Mogal Ne Keje",
+"devi": "मोगल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ZoQEeQXSq0M": {
 "id": "ZoQEeQXSq0M",
@@ -991,15 +978,9 @@
 },
 "6bWSqAePUKA": {
 "id": "6bWSqAePUKA",
-"rakho": true,
-"karan": "मोगल माताजी संतवाणी",
-"kalakar": "जयश्री माताजी जी",
-"artist_english": "Jayshree Mataji",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी/भजन",
+"m": "gemini-3.5-flash"
 },
 "vOMmSn-WQfs": {
 "id": "vOMmSn-WQfs",
@@ -1016,14 +997,14 @@
 "9_gSFg-J_i0": {
 "id": "9_gSFg-J_i0",
 "rakho": true,
-"karan": "सोनबाई माता",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति सोनबाई माता का गीत",
+"kalakar": "उमेश बारोट जी व घनश्याम जुला जी",
+"artist_english": "Umesh Barot & Ghanshyam Zula",
 "tek": "સોનબાઈ માવડી મારી રે",
 "devi": "सोनबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "I7olL1AAaK4": {
 "id": "I7olL1AAaK4",
@@ -1051,15 +1032,9 @@
 },
 "piTprUqcDWA": {
 "id": "piTprUqcDWA",
-"rakho": true,
-"karan": "मोगल माता संतवाणी",
-"kalakar": "हर्षुखगिरी गोस्वामी जी व जयश्री माताजी",
-"artist_english": "Harsukhgiri Goswami Ji va Jayshree Mataji Ji",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी",
+"m": "gemini-3.5-flash"
 },
 "rzAL7KvzTmI": {
 "id": "rzAL7KvzTmI",
@@ -1124,62 +1099,56 @@
 "s4InWiYDZ3g": {
 "id": "s4InWiYDZ3g",
 "rakho": true,
-"karan": "मंगल माता का भजन",
+"karan": "मोगल माता भजन",
 "kalakar": "कीर्तिदान गढ़वी जी",
-"artist_english": "Kirtidan Gadhvi Ji",
+"artist_english": "Kirtidan Gadhavi",
 "tek": "",
-"devi": "मंगल माता",
+"devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Aml5CTfQe8c": {
 "id": "Aml5CTfQe8c",
 "rakho": true,
-"karan": "मोगल माता का भेळियो",
+"karan": "मोगल माता रो भेड़िया",
 "kalakar": "सुरेश रबारी जी",
-"artist_english": "Suresh Rabari Ji",
-"tek": "નવરાત્રીનો માતાજીનો ભેળિયો",
+"artist_english": "Suresh Rabari",
+"tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "rWLdrPc6IkI": {
 "id": "rWLdrPc6IkI",
 "rakho": true,
-"karan": "सोनल/हसबाई माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "हसबाई माता भजन",
+"kalakar": "सोनल संगार जी",
+"artist_english": "Sonal Sangar",
 "tek": "રતડીયા વારી માવડી",
 "devi": "हसबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "zDBk5WtSeRk": {
 "id": "zDBk5WtSeRk",
 "rakho": true,
 "karan": "राजल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ghanshyam Zula",
 "tek": "",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "iF5PURmBRd8": {
 "id": "iF5PURmBRd8",
-"rakho": true,
-"karan": "जावूमरकी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जावूमरकी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जावुमरकी माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "6D9qFgaMolU": {
 "id": "6D9qFgaMolU",
@@ -1321,39 +1290,21 @@
 },
 "Ry_z8b1pyzg": {
 "id": "Ry_z8b1pyzg",
-"rakho": true,
-"karan": "रवेची माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "રણ થી આવે રવેચી",
-"devi": "रवेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.8-flash"
 },
 "Aff3MXEqJTM": {
 "id": "Aff3MXEqJTM",
-"rakho": true,
-"karan": "मोगल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "હે જંતર વાગે",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शादी/रासोत्सव",
+"m": "gemini-3.8-flash"
 },
 "ovVtKdrLAOA": {
 "id": "ovVtKdrLAOA",
-"rakho": true,
-"karan": "खोडियार माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "સેગર ની ખોડલનો જયકારો",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.8-flash"
 },
 "keXwqjQWiQY": {
 "id": "keXwqjQWiQY",
@@ -1399,110 +1350,69 @@
 },
 "Pzb9VrrBHAo": {
 "id": "Pzb9VrrBHAo",
-"rakho": true,
-"karan": "मोगल माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मोमाई माता चिरजा",
+"m": "gemini-3.5-flash"
 },
 "5qLcyIH636Y": {
 "id": "5qLcyIH636Y",
-"rakho": true,
-"karan": "हड़कमोई माताजी डायारो",
-"kalakar": "भगवती गोस्वामी जी",
-"artist_english": "Bhagwati Goswami",
-"tek": "",
-"devi": "हड़कमोई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मेलडी माता दायरो",
+"m": "gemini-3.5-flash"
 },
 "W4d4miby2J8": {
 "id": "W4d4miby2J8",
-"rakho": true,
-"karan": "मोगल माता संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी",
+"m": "gemini-flash-latest"
 },
 "aTIV4g9dNRs": {
 "id": "aTIV4g9dNRs",
-"rakho": true,
+"rakho": false,
 "karan": "संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "Xm0Wxf3s778": {
 "id": "Xm0Wxf3s778",
-"rakho": true,
-"karan": "कामई माता भजन",
-"kalakar": "विजय गढवी जी",
-"artist_english": "Vijay Gadhvi",
-"tek": "",
-"devi": "कामई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "cGLXwOaVWPo": {
 "id": "cGLXwOaVWPo",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी",
+"m": "gemini-3.8-flash"
 },
 "bEnMzIvqm_A": {
 "id": "bEnMzIvqm_A",
 "rakho": true,
-"karan": "देवल माता (चारण-शक्ति)",
+"karan": "देवल माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "હળવે હળવે આવો માં",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "KGrCafzsPZ4": {
 "id": "KGrCafzsPZ4",
 "rakho": true,
-"karan": "वरुड़ी माता (चारण-शक्ति)",
+"karan": "वरवड़ी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "वरुड़ी माता",
+"tek": "Charan Kul Ne Ujadyu",
+"devi": "बिरवड़ी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "JsQA4MZ3_nU": {
 "id": "JsQA4MZ3_nU",
-"rakho": true,
-"karan": "आवड़ माता (चारण-शक्ति)",
-"kalakar": "",
-"artist_english": "",
-"tek": "मુંજી સિંધોડીવારી આવડ",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.8-flash"
 },
 "1QcssTjCNlI": {
 "id": "1QcssTjCNlI",
@@ -1512,15 +1422,9 @@
 },
 "S4SU3A2LDJE": {
 "id": "S4SU3A2LDJE",
-"rakho": true,
-"karan": "मोगल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-3.8-flash"
 },
 "K0dduzJI-BQ": {
 "id": "K0dduzJI-BQ",
@@ -1531,14 +1435,14 @@
 "d7ozhGqv-ag": {
 "id": "d7ozhGqv-ag",
 "rakho": true,
-"karan": "रूपल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "रूपाळ माता भजन",
+"kalakar": "रानी ओडेदरा जी",
+"artist_english": "Rani Odedra Ji",
 "tek": "જોઈ નાગલનાં રૂપે નેજા વાળી",
-"devi": "रूपल माता",
+"devi": "रूपाळ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "BDpQI6iElc8": {
 "id": "BDpQI6iElc8",
@@ -1549,38 +1453,32 @@
 "rhtnfEEyQ2U": {
 "id": "rhtnfEEyQ2U",
 "rakho": true,
-"karan": "वरुड़ी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "वरुड़ी माता का स्तुति गीत",
+"kalakar": "प्रभुलाल त्रिवेदी जी व किरण प्रजापति जी",
+"artist_english": "Prabhulal Trivedi Ji & Kiran Prajapati Ji",
+"tek": "Charan Kul Maa Avataar Lidha",
 "devi": "वरुड़ी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "lpWRvOgDxhk": {
 "id": "lpWRvOgDxhk",
-"rakho": true,
-"karan": "मंगल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मंगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "दायरो/वार्ता",
+"m": "gemini-3.8-flash"
 },
 "ejYW17IZFPE": {
 "id": "ejYW17IZFPE",
 "rakho": true,
-"karan": "मोगल माता भेळियो",
-"kalakar": "",
-"artist_english": "",
-"tek": "નવરાત્રીનો માતાજીનો ભેળિયો",
+"karan": "मोगल माता का भेळियो",
+"kalakar": "सुरेश रबारी जी",
+"artist_english": "Suresh Rabari Ji",
+"tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "XefuaATwUys": {
 "id": "XefuaATwUys",
@@ -1596,27 +1494,15 @@
 },
 "GkCMg-JKhpc": {
 "id": "GkCMg-JKhpc",
-"rakho": true,
-"karan": "रवेची माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "RAVRAY MAA RAV GAME RASS RAME CHE",
-"devi": "रवेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रास/गरबा",
+"m": "gemini-3.8-flash"
 },
 "-pPkSMmaCTg": {
 "id": "-pPkSMmaCTg",
-"rakho": true,
-"karan": "सोनल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा रास",
+"m": "gemini-3.6-flash"
 },
 "kmYxrpN0TDE": {
 "id": "kmYxrpN0TDE",
@@ -1632,39 +1518,33 @@
 },
 "I4UU8w9P8-g": {
 "id": "I4UU8w9P8-g",
-"rakho": true,
-"karan": "सोनल माता भजन",
-"kalakar": "हરેશદાન ગઢવી",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "સોનલ તારું સપનું પૂરું કરશે",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ગરબા રાસ",
+"m": "gemini-3.6-flash"
 },
 "IhroC0Pd0k4": {
 "id": "IhroC0Pd0k4",
 "rakho": true,
-"karan": "माताजी का भेदियों",
-"kalakar": "",
-"artist_english": "",
+"karan": "माताजी नो भेडियो",
+"kalakar": "विजय गढवी जी",
+"artist_english": "Vijay Gadhvi Ji",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "N7QMZXBZT-U": {
 "id": "N7QMZXBZT-U",
 "rakho": true,
-"karan": "मोगल माता चिरजा",
+"karan": "माताजी नी चारज",
 "kalakar": "जयदीप गढवी जी",
-"artist_english": "Jaydip Gadhvi",
-"tek": "",
-"devi": "मोगल माता",
+"artist_english": "Jaydip Gadhavi Ji",
+"tek": "આંગણ તલાવડી",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "R0MLafcgD_k": {
 "id": "R0MLafcgD_k",
@@ -1698,27 +1578,21 @@
 },
 "U9rkTKnuSM4": {
 "id": "U9rkTKnuSM4",
-"rakho": true,
-"karan": "मोगल धाम कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भागवत कथा",
+"m": "gemini-3.6-flash"
 },
 "ocKcSsmL9So": {
 "id": "ocKcSsmL9So",
 "rakho": true,
-"karan": "सोनल/रूपल आई भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "सोणल/रूपल माता भजन",
+"kalakar": "शिवराजभा वाला जी व देवराज गढ़वी जी",
+"artist_english": "Shivrajbha Vala Ji & Devraj Gadhvi Ji",
 "tek": "",
-"devi": "सोनल माता",
+"devi": "सोणल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "dVZ_w10TwH4": {
 "id": "dVZ_w10TwH4",
@@ -1734,51 +1608,32 @@
 },
 "--lmPn6jYrY": {
 "id": "--lmPn6jYrY",
-"rakho": true,
-"karan": "मोगल माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भागवत कथा",
+"m": "gemini-3.6-flash"
 },
 "NTTJzd7O4GM": {
 "id": "NTTJzd7O4GM",
 "rakho": true,
-"karan": "वरुड़ी माता की चिरजा",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "किरण त्रिवेदी जी",
+"artist_english": "Kiran Trivedi",
 "tek": "Himmat ne Haam Haiye Deje Maa",
-"devi": "वरुड़ी माता",
+"devi": "वरुडी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "58WpFmCSuig": {
 "id": "58WpFmCSuig",
-"rakho": true,
-"karan": "चारण-शक्ति संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी",
+"m": "gemini-3.6-flash"
 },
 "sCWt1lrvi4s": {
 "id": "sCWt1lrvi4s",
-"rakho": true,
-"karan": "लिंबोज माता भजन",
-"kalakar": "सुरेश रबारी जी",
-"artist_english": "Suresh Rabari",
-"tek": "",
-"devi": "लिंबोज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.5-flash"
 },
 "eBLDp6v-uXs": {
 "id": "eBLDp6v-uXs",
@@ -1795,13 +1650,14 @@
 "fMRbBGd1Kq0": {
 "id": "fMRbBGd1Kq0",
 "rakho": true,
-"kalakar": "भरतदान गढवी जी",
-"artist_english": "Bharatdan Gadhvi Ji",
-"tek": "ખમ્મા મારી ખોડિયાર માં",
+"karan": "",
+"kalakar": "भरतदान गढ़वी जी",
+"artist_english": "Bharatdan Gadhvi",
+"tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "h_NZVFiCw9c": {
 "id": "h_NZVFiCw9c",
@@ -1836,14 +1692,14 @@
 "xcMkKvJXsus": {
 "id": "xcMkKvJXsus",
 "rakho": true,
-"karan": "माताजी गीत",
-"kalakar": "राज गढवी जी",
-"artist_english": "Raj Gadhvi Ji",
+"karan": "",
+"kalakar": "राज गढ़वी जी",
+"artist_english": "Raj Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "m7Vfrs0T45o": {
 "id": "m7Vfrs0T45o",
@@ -1865,15 +1721,9 @@
 },
 "IMu5W0kXrJE": {
 "id": "IMu5W0kXrJE",
-"rakho": true,
-"karan": "रूपल माता कथा",
-"kalakar": "इसरदान गढ़वी जी",
-"artist_english": "Isardan Gadhvi",
-"tek": "",
-"devi": "रूपल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा वार्ता",
+"m": "gemini-3.5-flash"
 },
 "fibEb8toI1c": {
 "id": "fibEb8toI1c",
@@ -1884,26 +1734,20 @@
 "6dbEe-klr1c": {
 "id": "6dbEe-klr1c",
 "rakho": true,
-"karan": "सोनल माता",
+"karan": "सोनल माता भजन",
 "kalakar": "श्याम गढ़वी जी",
-"artist_english": "Shyam Gadhvi",
+"artist_english": "Shyam Gadhvi Ji",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "2Ylb9DXPJns": {
 "id": "2Ylb9DXPJns",
-"rakho": true,
-"karan": "सोनल माता",
-"kalakar": "घनश्याम झूला जी",
-"artist_english": "Ghanshyam Zula",
-"tek": "ભજુ તને ભેળીયાવાળી",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रास गरबा",
+"m": "gemini-flash-latest"
 },
 "cAVYLJECGHg": {
 "id": "cAVYLJECGHg",
@@ -1919,15 +1763,9 @@
 },
 "NZTxEhjCy5U": {
 "id": "NZTxEhjCy5U",
-"rakho": true,
-"karan": "मोगल माता लोकडायरो",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी",
+"m": "gemini-3.6-flash"
 },
 "0NFvJYyEp1g": {
 "id": "0NFvJYyEp1g",

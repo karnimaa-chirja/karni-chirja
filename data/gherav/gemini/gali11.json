@@ -37,15 +37,9 @@
 },
 "I1ywrobfIC4": {
 "id": "I1ywrobfIC4",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता भजन",
-"kalakar": "सतार भाई चोचरा जी",
-"artist_english": "Satar Bhai Chochra Ji",
-"tek": "चौहान थारी जात कहिजे धरती मो डंको बाजे राज",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "2n2yJighX6c": {
 "id": "2n2yJighX6c",
@@ -61,15 +55,9 @@
 },
 "2QE25XQaX8o": {
 "id": "2QE25XQaX8o",
-"rakho": true,
-"karan": "भटियल/माजीसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "भटियल मां पल में सुणो पुकार",
-"devi": "भटियानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (गैर-चारण)",
+"m": "gemini-3-flash-preview"
 },
 "jnS_DV__-as": {
 "id": "jnS_DV__-as",
@@ -103,15 +91,9 @@
 },
 "d0t2YYk30_g": {
 "id": "d0t2YYk30_g",
-"rakho": true,
+"rakho": false,
 "karan": "भैरवनाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "सेवगां रो आदि रूखालो रे भैरव दुख काटण वालो रे",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "ree-ZgPaSbs": {
 "id": "ree-ZgPaSbs",
@@ -130,11 +112,11 @@
 "karan": "करणी माता भजन",
 "kalakar": "भेरू सिंह चारण जी",
 "artist_english": "Bheru Singh Charan Ji",
-"tek": "bhal jo maa mera tere aage jhuka",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "LR_Ltqy0i9w": {
 "id": "LR_Ltqy0i9w",
@@ -144,39 +126,27 @@
 },
 "WV9BJN-E54s": {
 "id": "WV9BJN-E54s",
-"rakho": true,
-"karan": "भटियल माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "हथेली में दिवला जलाउ म्हारी भटियल मां",
-"devi": "भटियल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भटियाणी माजीसा भजन",
+"m": "gemini-3.5-flash"
 },
 "DO2IdWiGkJU": {
 "id": "DO2IdWiGkJU",
-"rakho": true,
-"karan": "राजबाई माता परचा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजबाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोक वार्ता",
+"m": "gemini-3.5-flash"
 },
 "-2tVE7cayLc": {
 "id": "-2tVE7cayLc",
 "rakho": true,
-"karan": "चिरजा",
+"karan": "चारण शक्ति हिंगलाज माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "मां विपत बड़ी विकराळ, काळ बण कोपे",
-"devi": "हिंगलाज",
+"devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "_JjfKt7Mo_A": {
 "id": "_JjfKt7Mo_A",
@@ -192,27 +162,15 @@
 },
 "AYM_y5sjIX0": {
 "id": "AYM_y5sjIX0",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "देवी स्पष्ट नहीं",
+"m": "gemini-3.8-flash"
 },
 "Uh127YBxWIw": {
 "id": "Uh127YBxWIw",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "गोविंददान देपावत जी",
-"artist_english": "Govinddan Depawat Ji",
-"tek": "सियाणां दुख भंजणा",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3.8-flash"
 },
 "QurtRrTqdlE": {
 "id": "QurtRrTqdlE",
@@ -246,27 +204,15 @@
 },
 "BkmHD3_kvss": {
 "id": "BkmHD3_kvss",
-"rakho": true,
-"karan": "भटियाणी माता छावली",
-"kalakar": "थानवीर चौहान जी",
-"artist_english": "Thanveer Chauhan",
-"tek": "भटियल मां पल मो सुणोनी पुकार",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा छांवली",
+"m": "gemini-3.5-flash"
 },
 "Jt097Li8f9s": {
 "id": "Jt097Li8f9s",
-"rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "गोपाल दान जी छोटङिया जी",
-"artist_english": "Gopal Dan Ji Chhotadiya Ji",
-"tek": "हेलो म्हारो सूणज्यो भैंरू बाबा",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3.5-flash"
 },
 "PJhxHqW3-6c": {
 "id": "PJhxHqW3-6c",
@@ -294,15 +240,9 @@
 },
 "6FRTqUVOJw8": {
 "id": "6FRTqUVOJw8",
-"rakho": true,
-"karan": "खीमज माता की चावली",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "खीमज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खीमज माता भजन",
+"m": "gemini-flash-latest"
 },
 "-MqGIX46sKA": {
 "id": "-MqGIX46sKA",
@@ -319,13 +259,14 @@
 "RPRQkeeOLjk": {
 "id": "RPRQkeeOLjk",
 "rakho": true,
+"karan": "करणी माता की चिरजा",
 "kalakar": "गोपाल दान जी छोटङिया जी",
 "artist_english": "Gopal Dan Ji Chotadiya Ji",
 "tek": "चडाऊ चीरजा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "kyiNoiAUEJ8": {
 "id": "kyiNoiAUEJ8",
@@ -336,13 +277,14 @@
 "nMMod_-KuOc": {
 "id": "nMMod_-KuOc",
 "rakho": true,
+"karan": "कलू माता चिरजा",
 "kalakar": "गुलाब दान झीबा जी व हाकम दान बूठ जी",
-"artist_english": "Gulab Dan Jhiba Ji va Hakam Dan Booth Ji",
+"artist_english": "Gulab Dan Jhiba Ji & Hakam Dan Booth Ji",
 "tek": "",
-"devi": "कलू माता",
+"devi": "कलु माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ihGlWCwDhvA": {
 "id": "ihGlWCwDhvA",

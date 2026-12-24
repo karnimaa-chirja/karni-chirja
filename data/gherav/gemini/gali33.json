@@ -121,15 +121,9 @@
 },
 "iLnbnCvddE4": {
 "id": "iLnbnCvddE4",
-"rakho": true,
-"karan": "देवंगी माँ गीत",
-"kalakar": "रामदास गोंडलिया जी",
-"artist_english": "Ramdas Gondaliya Ji",
-"tek": "દેવંગી માંની ચુંદડી",
-"devi": "देवंगी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.6-flash"
 },
 "AkOu51WEseA": {
 "id": "AkOu51WEseA",
@@ -158,26 +152,19 @@
 "NGV2wwu-bFg": {
 "id": "NGV2wwu-bFg",
 "rakho": true,
-"karan": "नरवाई माताजी दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "नरवाई माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "sqhH08LO_-Y": {
 "id": "sqhH08LO_-Y",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "देविण ओडेदरा जी",
-"artist_english": "Devin Odedra",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शादी/सगाई वीडियो",
+"m": "gemini-3.5-flash"
 },
 "3722TcaRBTA": {
 "id": "3722TcaRBTA",
@@ -278,14 +265,14 @@
 "Ll-OLnBMZtI": {
 "id": "Ll-OLnBMZtI",
 "rakho": true,
-"karan": "चारण-कुल देवियों का संकलन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "चारण कुल देवियाँ भक्ति गीत",
+"kalakar": "नवनीत शुक्ला जी",
+"artist_english": "Navneet Shukla Ji",
+"tek": "સવારે સમરું આઈ ખોડલને",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "xAzS9eCLmYA": {
 "id": "xAzS9eCLmYA",
@@ -325,14 +312,9 @@
 },
 "CIqEiFiUOmQ": {
 "id": "CIqEiFiUOmQ",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "MARE SAVAR PADE SONAL NA NAME THI",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रास गरबा",
+"m": "gemini-3.8-flash"
 },
 "mDVtLyc-P90": {
 "id": "mDVtLyc-P90",
@@ -409,14 +391,14 @@
 "xdWQU2Scmwo": {
 "id": "xdWQU2Scmwo",
 "rakho": true,
-"karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "आवो नवलख नेजादी",
-"devi": "सोनल माता",
+"karan": "नवलाख नेजाळी स्तुति",
+"kalakar": "गीता रबारी जी",
+"artist_english": "Geeta Rabari Ji",
+"tek": "AAVO NAVLAKH NEJADI",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "fkjQR82wPsE": {
 "id": "fkjQR82wPsE",
@@ -433,26 +415,20 @@
 "8JvQVIEY-Vs": {
 "id": "8JvQVIEY-Vs",
 "rakho": true,
-"karan": "खोडियार माता चिरजा",
-"kalakar": "उदय धंधल जी",
-"artist_english": "Uday Dhandhal",
-"tek": "खમ્મા ખમ્મા ખોડિયાર માં જોગમાયા",
+"karan": "खोडियार माता स्तुति",
+"kalakar": "उदय धांधल जी",
+"artist_english": "Uday Dhandhal Ji",
+"tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "p2aSbcH8sgI": {
 "id": "p2aSbcH8sgI",
-"rakho": true,
-"karan": "लीरबाई (चारण-शक्ति) स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "लीरबाई",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ગરબા રાસ",
+"m": "gemini-3.6-flash"
 },
 "XrWGyPM2ZJY": {
 "id": "XrWGyPM2ZJY",
@@ -475,26 +451,20 @@
 "yQNXPHWmbUw": {
 "id": "yQNXPHWmbUw",
 "rakho": true,
-"karan": "चारण कुल की देवियां",
+"karan": "चारण कुल देवियों के भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "प्रभाते समरु मां मोगलने",
+"tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "F55IFV1VC5g": {
 "id": "F55IFV1VC5g",
-"rakho": true,
-"karan": "सोनल माता भजन",
-"kalakar": "लखांशी अंतरोलिया जी",
-"artist_english": "Lakhanshi Antroliya",
-"tek": "साद करू त्या आवजे सोनल",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "डांडिया रास गरबा",
+"m": "gemini-3.6-flash"
 },
 "ZPRf_TU5mE8": {
 "id": "ZPRf_TU5mE8",
@@ -517,14 +487,14 @@
 "vSXB_M0nMb8": {
 "id": "vSXB_M0nMb8",
 "rakho": true,
-"karan": "माताजी का भेळियो",
-"kalakar": "",
-"artist_english": "",
+"karan": "माताजी रो भेळियो",
+"kalakar": "भनू ओडेदरा जी",
+"artist_english": "Bhanu Odedara Ji",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "3fTNIXH4qvY": {
 "id": "3fTNIXH4qvY",
@@ -571,14 +541,14 @@
 "L6rkR7W77x8": {
 "id": "L6rkR7W77x8",
 "rakho": true,
-"karan": "चारण-शक्ति संतवाणी",
+"karan": "माताजी चिरजा",
 "kalakar": "विजय गढवी जी",
 "artist_english": "Vijay Gadhvi Ji",
-"tek": "NATHI BERI THAY MAA",
+"tek": "નથી બેરી થઈ માં",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "tmv1vcpAylY": {
 "id": "tmv1vcpAylY",
@@ -595,14 +565,14 @@
 "ipm3hGwfVPE": {
 "id": "ipm3hGwfVPE",
 "rakho": true,
-"karan": "माताजी का भेड़ियों",
-"kalakar": "",
-"artist_english": "",
-"tek": "MATAJI NO BHEDIYO",
+"karan": "माताजी भेळीयो",
+"kalakar": "शैलेश महाराज जी व दलसुख प्रजापति जी",
+"artist_english": "Sailesh Maharaj Ji & Dalsukh Prajapati Ji",
+"tek": "માતાજી નો ભેળીયો‌",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Hfc7Ezs8o1g": {
 "id": "Hfc7Ezs8o1g",
@@ -631,13 +601,14 @@
 "-H9-mObpF_Y": {
 "id": "-H9-mObpF_Y",
 "rakho": true,
+"karan": "",
 "kalakar": "हरदेव चारण जी",
-"artist_english": "Hardev Charan Ji",
-"tek": "माताजीनो ભેળીયો",
+"artist_english": "Hardev Charan",
+"tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "7ELuM73Mme0": {
 "id": "7ELuM73Mme0",
@@ -647,15 +618,9 @@
 },
 "pXR39FoCoy0": {
 "id": "pXR39FoCoy0",
-"rakho": true,
-"karan": "सोनल बीज गणेश वंदना",
-"kalakar": "मुकेश बारोट जी",
-"artist_english": "Mukesh Barot Ji",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणेश वंदना",
+"m": "gemini-3.5-flash"
 },
 "kZScBq7exNo": {
 "id": "kZScBq7exNo",

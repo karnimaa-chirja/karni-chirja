@@ -607,14 +607,14 @@
 "Dpfn3w_5zlA": {
 "id": "Dpfn3w_5zlA",
 "rakho": true,
-"karan": "सोनल माता स्तुति",
-"kalakar": "कीर्तिदान गढ़वी जी",
+"karan": "आई श्री सोनल मां का छंद",
+"kalakar": "कीर्तिदान गढवी जी",
 "artist_english": "Kirtidan Gadhvi Ji",
 "tek": "Sonal Maa Aabh Kapali",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "64bVfG6l5wA": {
 "id": "64bVfG6l5wA",
@@ -822,27 +822,15 @@
 },
 "Yg7tjlzRJlM": {
 "id": "Yg7tjlzRJlM",
-"rakho": true,
-"karan": "चिरजा",
-"kalakar": "कंचनवर्षा बीठू जी",
-"artist_english": "Kanchanvarsha Bithu Ji",
-"tek": "कंवर चंडी रा गोरा काला",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरवनाथ भजन",
+"m": "gemini-3-flash-preview"
 },
 "1s6thatwaIc": {
 "id": "1s6thatwaIc",
-"rakho": true,
-"karan": "जयश्री माताजी संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जयश्री माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "cyh-crO-wrY": {
 "id": "cyh-crO-wrY",
@@ -882,15 +870,9 @@
 },
 "PgYofhXnE2s": {
 "id": "PgYofhXnE2s",
-"rakho": true,
-"karan": "हरिरस पाठ",
-"kalakar": "डॉ गजादान चारण 'शक्तिसुत' जी",
-"artist_english": "Dr Gajadan Charan Shaktisut Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "हरिरस",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "vNQMEEZRk94": {
 "id": "vNQMEEZRk94",
@@ -936,15 +918,9 @@
 },
 "Ax5PUTShNtA": {
 "id": "Ax5PUTShNtA",
-"rakho": true,
-"karan": "संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी/समारोह",
+"m": "gemini-flash-latest"
 },
 "BXWu0SWowmo": {
 "id": "BXWu0SWowmo",
@@ -1027,26 +1003,24 @@
 "Zx9Rss2HG3s": {
 "id": "Zx9Rss2HG3s",
 "rakho": true,
-"karan": "हरिरस पाठ",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "डॉ. गजादान चारण 'शक्तिसुत' जी",
+"artist_english": "Dr. Gajadan Charan 'Shaktisut'",
+"tek": "राम नाम की महिमा",
 "devi": "माताजी",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "0g-H3vaSWiY": {
 "id": "0g-H3vaSWiY",
 "rakho": true,
-"karan": "करणी माता की चिरजा",
-"kalakar": "कंचनवर्षा बीठू (सींथल) जी",
-"artist_english": "Kanchanvarsha Bithu (Seenthal) Ji",
+"kalakar": "कंचनवर्षा बीठू जी",
+"artist_english": "Kanchanvarsha Bithu",
 "tek": "tu kitni achhi he tu kitni bholi he maa",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "xLerDnIzcnM": {
 "id": "xLerDnIzcnM",
@@ -1062,15 +1036,9 @@
 },
 "9qsqhsLQPq0": {
 "id": "9qsqhsLQPq0",
-"rakho": true,
-"karan": "चारण-शक्ति इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "कामई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/कथा",
+"m": "gemini-3.6-flash"
 },
 "olhRkDPbs0M": {
 "id": "olhRkDPbs0M",
@@ -1099,26 +1067,26 @@
 "VBc7pXur_Uk": {
 "id": "VBc7pXur_Uk",
 "rakho": true,
-"karan": "चारणी सपाखरु",
-"kalakar": "",
-"artist_english": "",
-"tek": "માતાજી નુ સપાખરુ",
+"karan": "माताजी का सपाखरा छंद",
+"kalakar": "अनुभा जामंग गढ़वी जी",
+"artist_english": "Anubha Jamang Gadhvi Ji",
+"tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "v0CIXVhzudI": {
 "id": "v0CIXVhzudI",
 "rakho": true,
-"karan": "आवड़ माता छंद",
-"kalakar": "डॉ. गजादान चारण जी",
-"artist_english": "Dr. Gajadan Charan Ji",
+"karan": "आवड़ माता का छंद प्रपाठ",
+"kalakar": "डॉ. गजादान चारण 'शक्तिसुत' जी",
+"artist_english": "Dr. Gajadan Charan 'Shaktisut' Ji",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "dd10R0JdVo8": {
 "id": "dd10R0JdVo8",

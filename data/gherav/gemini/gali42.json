@@ -149,14 +149,9 @@
 },
 "psZOYIAf9IM": {
 "id": "psZOYIAf9IM",
-"rakho": true,
-"kalakar": "लीला रतनू जी",
-"artist_english": "Leela Ratnu Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा",
+"m": "gemini-3.6-flash"
 },
 "8v6faMR794I": {
 "id": "8v6faMR794I",

@@ -7,15 +7,9 @@
 },
 "77EXf1zqpY8": {
 "id": "77EXf1zqpY8",
-"rakho": true,
-"karan": "सोनल माता (चारण-शक्ति)",
-"kalakar": "Pareshdan Gadhvi जी",
-"artist_english": "Pareshdan Gadhvi Ji",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/रील",
+"m": "gemini-3.8-flash"
 },
 "FEDti8LFBtk": {
 "id": "FEDti8LFBtk",
@@ -27,31 +21,25 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "nXTokX6MxsA": {
 "id": "nXTokX6MxsA",
-"rakho": true,
-"karan": "बिरवड़ी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बिरवड़ी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ट्रैवल/व्लॉग",
+"m": "gemini-3.8-flash"
 },
 "8xx8Nj05lEo": {
 "id": "8xx8Nj05lEo",
 "rakho": true,
 "karan": "करणी माता भजन",
 "kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani",
+"artist_english": "Amrit Rajasthani Ji",
 "tek": "आगे करणी अम्बा सागे दुर्गा दाता",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "So8uw7Bn3pc": {
 "id": "So8uw7Bn3pc",

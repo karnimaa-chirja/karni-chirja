@@ -36,15 +36,9 @@
 },
 "Yqkd0U9M1WQ": {
 "id": "Yqkd0U9M1WQ",
-"rakho": true,
-"karan": "आवड़ माता",
-"kalakar": "आवड़दान जुडिया जी",
-"artist_english": "Aawardan Judia Ji",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकगीत",
+"m": "gemini-3.8-flash"
 },
 "K7HMW6w5vnI": {
 "id": "K7HMW6w5vnI",
@@ -96,37 +90,26 @@
 "HZQAbvi2wUs": {
 "id": "HZQAbvi2wUs",
 "rakho": true,
+"karan": "",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "आदिशक्ति, दुर्गा अनंत रूपम्",
 "devi": "करणी माता",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "djnndumxQso": {
 "id": "djnndumxQso",
-"rakho": true,
-"karan": "आवड माता भजन",
-"kalakar": "आवड़दान जुडिया जी",
-"artist_english": "Aavaddan Judia Ji",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु-महिमा भजन",
+"m": "gemini-3.5-flash"
 },
 "HAoDx1X3JKw": {
 "id": "HAoDx1X3JKw",
-"rakho": true,
-"karan": "शक्तिपीठ दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी मंदिर",
+"m": "gemini-3.5-flash"
 },
 "3KU4DjN9oU0": {
 "id": "3KU4DjN9oU0",

@@ -43,27 +43,15 @@
 },
 "3f1rnRuQYqA": {
 "id": "3f1rnRuQYqA",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी",
-"artist_english": "Urmila Baisa Ratanu Harmada (Jaipur) Ji",
-"tek": "देख्या ए सखी काशी का दो छैल",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव नाथ भजन",
+"m": "gemini-3.8-flash"
 },
 "Jr1766S1Ftk": {
 "id": "Jr1766S1Ftk",
-"rakho": true,
-"karan": "भुआसा-बाईसा संगम",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "समारोह कार्यक्रम",
+"m": "gemini-3.8-flash"
 },
 "yhE5BcMktBA": {
 "id": "yhE5BcMktBA",
@@ -91,15 +79,9 @@
 },
 "7zeKjs9H4oA": {
 "id": "7zeKjs9H4oA",
-"rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "शंकरदान बिठू (बासनी, जोधपुर) जी",
-"artist_english": "Shankardan Bithu",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भोमिया जी",
+"m": "gemini-3.6-flash"
 },
 "AxpGEpTCbQc": {
 "id": "AxpGEpTCbQc",
@@ -128,14 +110,14 @@
 "CY7u2znyhes": {
 "id": "CY7u2znyhes",
 "rakho": true,
-"karan": "चालराय माता चिरजा",
+"karan": "करणी भवानी की चिरजा",
 "kalakar": "नारायणदान रतनू जी",
-"artist_english": "Narayan Dan Ratanu Ji",
+"artist_english": "Narayan Dan Ratanu",
 "tek": "हृदय बेसो नी भवानी माँ",
-"devi": "चालराय माता",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "-NI61TXTSnU": {
 "id": "-NI61TXTSnU",
@@ -151,26 +133,20 @@
 "QhUbouM8t3E": {
 "id": "QhUbouM8t3E",
 "rakho": true,
-"karan": "कुलदेवी भजन संध्या",
+"karan": "",
 "kalakar": "प्रेमदान जी",
 "artist_english": "Premdan Ji",
 "tek": "",
-"devi": "कुलदेवी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "lOnBuInzkVs": {
 "id": "lOnBuInzkVs",
-"rakho": true,
-"karan": "कुबड़ माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "कुबड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य स्थानीय देवी",
+"m": "gemini-3.5-flash"
 },
 "f6mFyCo76RQ": {
 "id": "f6mFyCo76RQ",
@@ -180,39 +156,33 @@
 },
 "Jm3T7W0_LVk": {
 "id": "Jm3T7W0_LVk",
-"rakho": true,
-"karan": "आवड करणी कथा",
-"kalakar": "घनश्याम सिंह खातोलाई जी",
-"artist_english": "Ghanshyam Singh Khatolai",
-"tek": "",
-"devi": "आवड माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "IZxmyPBI6wQ": {
 "id": "IZxmyPBI6wQ",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "करणी माता का भजन",
 "kalakar": "प्रेमदान जी",
 "artist_english": "Premdan Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "W3n-_A_QK3I": {
 "id": "W3n-_A_QK3I",
 "rakho": true,
 "karan": "करणी माता चिरजा",
-"kalakar": "उर्मिला रतनू जी",
-"artist_english": "Urmila Ratnu",
+"kalakar": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी",
+"artist_english": "Urmila Baisa Ratnu Harmada (Jaipur) Ji",
 "tek": "भवानी भैरव भैळा ही पधारो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "4fqmwhBiO-s": {
 "id": "4fqmwhBiO-s",
@@ -229,26 +199,26 @@
 "7JMyJBBXPKM": {
 "id": "7JMyJBBXPKM",
 "rakho": true,
-"karan": "चावंड माता चिरजा",
-"kalakar": "",
-"artist_english": "",
+"karan": "चावंड माता की चिरजा",
+"kalakar": "योगेश कंवर जी",
+"artist_english": "Yogesh Kanwar Ji",
 "tek": "माँ म्हारी चावंड आद भवानी",
-"devi": "चावंड माता",
+"devi": "चाळकनेची माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "h84odfBa2b8": {
 "id": "h84odfBa2b8",
 "rakho": true,
-"karan": "शैणल माता चिरजा",
+"karan": "सैणल माताजी का वीडियो",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "शैणल माता",
+"devi": "सैणल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "QRfGpc3bF9o": {
 "id": "QRfGpc3bF9o",

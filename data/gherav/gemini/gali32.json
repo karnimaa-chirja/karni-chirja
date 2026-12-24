@@ -1514,14 +1514,14 @@
 "S42aopk91vA": {
 "id": "S42aopk91vA",
 "rakho": true,
-"karan": "माताजी की चरज",
-"kalakar": "हेमંત ચૌહાણ જી",
-"artist_english": "Hemant Chauhan",
-"tek": "धमકે ધમકે ગુગળ કેરા ધૂપ",
+"karan": "माताजी की चिरजा",
+"kalakar": "हेमंत चौहान जी",
+"artist_english": "Hemant Chauhan Ji",
+"tek": "ધમકે ધમકે ગુગળ કેરા ધૂપ",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "GJqUW6UZ37Q": {
 "id": "GJqUW6UZ37Q",
@@ -1705,39 +1705,21 @@
 },
 "o38OH-75TgA": {
 "id": "o38OH-75TgA",
-"rakho": true,
-"karan": "मोगल माता गरबा",
-"kalakar": "सागरदान गढवी जी",
-"artist_english": "Sagardan Gadhvi",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.5-flash"
 },
 "NrfGpt0rnVk": {
 "id": "NrfGpt0rnVk",
-"rakho": true,
-"karan": "सिकोतर माता थड़",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सिकोतर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सिकोतर माता",
+"m": "gemini-3.5-flash"
 },
 "VSEzplwDmY8": {
 "id": "VSEzplwDmY8",
-"rakho": true,
-"karan": "बलाड़ माताजी प्रसाद",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बलाड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "-OoM3vPpTEo": {
 "id": "-OoM3vPpTEo",
@@ -1759,15 +1741,9 @@
 },
 "ub85VIXyhwg": {
 "id": "ub85VIXyhwg",
-"rakho": true,
-"karan": "खोडियार माता का गरबा",
-"kalakar": "वनिता पटेल जी",
-"artist_english": "Vanita Patel Ji",
-"tek": "SAAT SAAT BENADI MA KHODAL KEHVAY",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.5-flash"
 },
 "hRvcgKVNO1s": {
 "id": "hRvcgKVNO1s",
@@ -1861,15 +1837,9 @@
 },
 "PjoqHSgvlQg": {
 "id": "PjoqHSgvlQg",
-"rakho": true,
-"karan": "मोगल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-flash-latest"
 },
 "6Yqhl5l-qX0": {
 "id": "6Yqhl5l-qX0",
@@ -1879,15 +1849,9 @@
 },
 "J5K4BPiWvDQ": {
 "id": "J5K4BPiWvDQ",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "ઊંચો ડુંગર તારો",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "jCkQnZDLw9s": {
 "id": "jCkQnZDLw9s",
@@ -1909,14 +1873,9 @@
 },
 "PhSeYS5pV4M": {
 "id": "PhSeYS5pV4M",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जगदंबा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य जगदम्बा आरती",
+"m": "gemini-3.8-flash"
 },
 "qTqyo9Z2aDk": {
 "id": "qTqyo9Z2aDk",
@@ -1938,15 +1897,9 @@
 },
 "0rMb6xQqFI4": {
 "id": "0rMb6xQqFI4",
-"rakho": true,
-"karan": "सिंगोतर माता गीत",
-"kalakar": "हेमंत चौहान जी",
-"artist_english": "Hemant Chauhan Ji",
-"tek": "હાલો હાલો હજીરા",
-"devi": "सिंगोतर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण शक्ति नहीं",
+"m": "gemini-3.8-flash"
 },
 "XeyAz75bGbg": {
 "id": "XeyAz75bGbg",
@@ -2035,14 +1988,14 @@
 "S5wcv0OBvOA": {
 "id": "S5wcv0OBvOA",
 "rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "नरहरदान गढवी जी",
-"artist_english": "Narhardan Gadhvi Ji",
+"karan": "",
+"kalakar": "नरहरदान गढ़वी जी",
+"artist_english": "Narhardan Gadhavi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "8Gu8nMkHFrE": {
 "id": "8Gu8nMkHFrE",

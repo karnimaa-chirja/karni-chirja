@@ -349,15 +349,9 @@
 },
 "Wzf_gZeJBzI": {
 "id": "Wzf_gZeJBzI",
-"rakho": true,
-"karan": "तनोटराय आवड़ माँ",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/जानकारी",
+"m": "gemini-3.8-flash"
 },
 "oMo5L2K-Cu0": {
 "id": "oMo5L2K-Cu0",
@@ -433,15 +427,9 @@
 },
 "HpuxOfAMers": {
 "id": "HpuxOfAMers",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "सबका नसीबा बुनती है माँ",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3.5-flash"
 },
 "vDVe29HpAlk": {
 "id": "vDVe29HpAlk",
@@ -451,14 +439,9 @@
 },
 "8laneF2HV4Q": {
 "id": "8laneF2HV4Q",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "रवेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "राम कथा",
+"m": "gemini-flash-latest"
 },
 "B60zDZzynBc": {
 "id": "B60zDZzynBc",

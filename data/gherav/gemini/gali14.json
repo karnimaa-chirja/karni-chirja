@@ -30,15 +30,9 @@
 },
 "EFO_1h7wQh0": {
 "id": "EFO_1h7wQh0",
-"rakho": true,
-"karan": "आई माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सीरवी आई माता",
+"m": "gemini-3.6-flash"
 },
 "aXYz1P-QRjQ": {
 "id": "aXYz1P-QRjQ",
