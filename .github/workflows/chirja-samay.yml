@@ -1,5 +1,7 @@
 name: चिरजा का समय (Gemini वीडियो सुनकर)
 on:
+  schedule:
+    - cron: "3 8 * * *"  # 1:33 दोपहर IST — विक्रम जी की अनुमति से (24-12-2026); सिर्फ़ data/chirja-samay में लिखता है, साइट नहीं बदलती
   workflow_dispatch:
     inputs:
       kaam:

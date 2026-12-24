@@ -100,12 +100,17 @@ def sahej():
     sp.run("""git config user.name "Gemini जाँच बॉट"; git config user.email noreply@github.com; git add -A data/chirja-samay
 git diff --cached --quiet || git commit -qm "चिरजा का समय: Gemini के जवाब [skip ci]"
 for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break; sleep 8; done""", shell=True)
+def teesri(kram, n, v, d):
+    """तीसरी जाँच (बड़ा मॉडल, सीमा कम) सिर्फ़ वहाँ जहाँ दो जाँचें नहीं मिलीं, और हर चिरजा के पहले तीन वीडियो तक"""
+    B = load(v)["bar"]
+    if kram > 2 or len(B) < 2: return False
+    m, h, _ = jodi(B[0]["L"], B[1]["L"], d); return m < .8 or h < .55
 def bharo(kitne, tarike, sirf=()):
     """tarike: मॉडल के नाम का हिस्सा; जो वीडियो उस तरीके से सुना जा चुका वह नहीं. चार पुकार साथ-साथ"""
     from concurrent.futures import ThreadPoolExecutor; import threading
     K.mkdir(parents=True, exist_ok=True); AL = GJ.models(); t0 = time.time(); T = threading.Lock(); done = [0]
     M = {t: ([t] if t in AL else [m for m in AL if "lite" not in m and "omni" not in m] if t == "bade" else []) for t in tarike}
-    KAAM = [(n, v, d, t) for kram, n, v, d in suchi() if not sirf or n in sirf for t in tarike if not any(b["t"] == t for b in load(v)["bar"])][:kitne]
+    KAAM = [(n, v, d, t) for kram, n, v, d in suchi() if not sirf or n in sirf for t in tarike if not any(b["t"] == t for b in load(v)["bar"]) and (t != "bade" or teesri(kram, n, v, d))][:kitne]
     print("पुकार:", len(KAAM), flush=True)
     def ek(x):
         n, v, d, t = x
