@@ -47,7 +47,7 @@ def pukar(M, *q):
             b = e.read().decode("utf-8", "replace"); qd = re.findall(r'"quotaId":\s*"([^"]+)"', b)
             print("  ", m, e.code, qd or b[:300].replace("\n", " "), flush=True)
             if e.code == 429 and qd and not any("PerDay" in x for x in qd): bad += 1; time.sleep(62)
-            elif e.code in (429, 404) or e.code == 400 and "model" in b.lower(): M.pop(0)
+            elif e.code in (429, 404) or e.code == 400 and "model" in b.lower(): m in M and M.remove(m)
             elif e.code in (400, 403): return None, None, m  # वीडियो निजी/बंद
             else: bad += 1; time.sleep(20)
         except Exception as e: print("  ", m, repr(e)[:200], flush=True); bad += 1; time.sleep(8)
@@ -86,23 +86,33 @@ def suchi():
             out.append((k, c["n"], r[0], int(sec(x[0]["अवधि"])))); k += 1
     return sorted(out)
 def load(v): return json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
+def sahej():
+    """Action में: हर थोड़ी देर में जवाब रिपो में — बीच में रुके तो भी कुछ न खोए"""
+    if not os.environ.get("GITHUB_ACTIONS"): return
+    import subprocess as sp
+    sp.run("""git config user.name "Gemini जाँच बॉट"; git config user.email noreply@github.com; git add -A data/chirja-samay
+git diff --cached --quiet || git commit -qm "चिरजा का समय: Gemini के जवाब [skip ci]"
+for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break; sleep 8; done""", shell=True)
 def bharo(kitne, tarike, sirf=()):
-    """tarike: मॉडल के नाम का हिस्सा; जो वीडियो उस तरीके से सुना जा चुका वह नहीं"""
-    K.mkdir(parents=True, exist_ok=True); AL = GJ.models(); t0 = time.time(); g = 0
+    """tarike: मॉडल के नाम का हिस्सा; जो वीडियो उस तरीके से सुना जा चुका वह नहीं. चार पुकार साथ-साथ"""
+    from concurrent.futures import ThreadPoolExecutor; import threading
+    K.mkdir(parents=True, exist_ok=True); AL = GJ.models(); t0 = time.time(); T = threading.Lock(); done = [0]
     M = {t: ([t] if t in AL else [m for m in AL if "lite" not in m and "omni" not in m] if t == "bade" else []) for t in tarike}
-    for kram, n, v, d in suchi():
-        if sirf and n not in sirf: continue
-        for t in tarike:
-            J = load(v)
-            if not M[t] or any(b["t"] == t for b in J["bar"]) or J.get("band"): continue
-            if g >= kitne or time.time() - t0 > 170 * 60: print("आज के लिए बस"); return
-            P = panktiyan(n); g += 1
-            try: A, tok, m = pukar(M[t], v, [l for _, l in P])
-            except GJ.Khatam: print(t, "आज की सीमा पूरी", flush=True); continue
-            if A is None: print("  नहीं मिला", n, v, t, flush=True); continue
-            J.update(n=n, d=d); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
-            json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False)
-            print(f"चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True); time.sleep(4)
+    KAAM = [(n, v, d, t) for kram, n, v, d in suchi() if not sirf or n in sirf for t in tarike if not any(b["t"] == t for b in load(v)["bar"])][:kitne]
+    print("पुकार:", len(KAAM), flush=True)
+    def ek(x):
+        n, v, d, t = x
+        if not M[t] or time.time() - t0 > 165 * 60: return
+        P = panktiyan(n)
+        try: A, tok, m = pukar(M[t], v, [l for _, l in P])
+        except GJ.Khatam: print(t, "आज की सीमा पूरी", flush=True); return
+        if A is None: print("  नहीं मिला", n, v, t, flush=True); return
+        with T:
+            J = load(v); J.update(n=n, d=d); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
+            json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False); done[0] += 1
+            print(f"{done[0]}. चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True)
+            if done[0] % 20 == 0: sahej()
+    with ThreadPoolExecutor(4) as E: list(E.map(ek, KAAM))
 def dhancha(n): return ",".join(str(len(x["l"])) for x in CH[n]["s"])  # पाठ का ढाँचा बदले तो पुराना समय काम में नहीं (build.py देखता है)
 def patti(L, d):
     """हर 0.1 से. पर कौन-सी पंक्ति"""

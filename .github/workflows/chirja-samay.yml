@@ -33,4 +33,4 @@ jobs:
           git add -A data/chirja-samay
           git diff --cached --quiet && exit 0
           git commit -qm "चिरजा का समय: Gemini के जवाब [skip ci]"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push && exit 0; sleep 10; done; exit 1
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push && exit 0; sleep 10; done; exit 1
