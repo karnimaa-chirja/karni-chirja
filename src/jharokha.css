@@ -302,3 +302,4 @@ html.jagon .pos{display:none}html.safull #jagb{display:none}html.bw #jagb{backgr
 /* जागरण की पंक्ति: क्रम, नंबर, बोल */
 #jagran .cr>a{display:flex;align-items:center;gap:10px}#jagran .cr>a>span:last-child{flex:1;min-width:0}#jagran .n{flex:none;width:36px;height:36px}
 .ojg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:0 0 10px;border:0;border-radius:14px;background:var(--wall);color:var(--khadi);font:600 16px "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.ojg .ic{width:20px;height:20px}
+#jagran .cr{min-height:68px}#jagran .jr{min-height:58px}
