@@ -113,6 +113,26 @@ def jharokha():
             f'<g opacity=".9">{k.svg(1.25)}</g></svg>')
 
 
+OGL, OGR, OGS, OGT = 470, 758, 196, 42  # शेयर-चित्र (800×420) में झरोखे का खुला हिस्सा
+
+
+def og():
+    """WhatsApp वाले शेयर-चित्र की दीवार 800×420: दाएँ खुला झरोखा, बाएँ लिखने की जगह (assets/og/diwar.png इसी से बना — python3 tools/mandana.py og)"""
+    k = Kalam(5, .5); W, H = 800, 420
+    for x, y in _phaank(_kaman(OGL - 10, OGR + 10, OGS, OGT - 10, 5), 11)[1:]: k.bindu(x, y, 1.6)
+    for y in range(OGS + 11, H - 22, 12): k.bindu(OGL - 10, y, 1.6); k.bindu(OGR + 10, y, 1.6)
+    for x, y in ((OGL, 42), (OGR, 42)):
+        k.phool(x, y, 25, 8, 5.5, .27, False); k.gol(x, y, 5.2); k.bindu(x, y, 2)
+        for i in range(16):
+            a = 2 * math.pi * i / 16 + math.pi / 16; k.bindu(x + 30 * math.cos(a), y + 30 * math.sin(a), 1.4)
+    kh, ba = _mehrab_d(OGL, OGR, OGS, OGT, H), _mehrab_d(OGL - 20, OGR + 20, OGS, OGT - 20, H)
+    c = Kalam(9, .5); c.phool(120, 372, 150, 16, 60, .1, False); c.phool(120, 372, 58, 12, 20, .2, False); c.gol(120, 372, 164); c.gol(120, 372, 60)
+    pt = patti(); pt = pt[pt.index(">") + 1:-6]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><path d="M0 0H{W}V{H}H0Z{kh}Z" fill="#8C2F1B" fill-rule="evenodd"/><g opacity=".13">{c.svg(2, "#FFFDF8")}</g>'
+            f'<path d="{kh}" fill="none" stroke="#FFFDF8" stroke-width="4"/><path d="{ba}" fill="none" stroke="#FFFDF8" stroke-width="2" opacity=".9"/><g opacity=".92">{k.svg(1.8, "#FFFDF8")}</g>'
+            f'<path d="M0 {H - 18}H{W}V{H}H0Z" fill="#8C2F1B"/>' + "".join(f'<g transform="translate({i * 80} {H - 16}) scale(1.6667)">{pt}</g>' for i in range(10)) + '</svg>')
+
+
 def chowk(kr="#FFFDF8", trishul=True):
     k = Kalam(3, .45); c = 100
     for q in (0, 45):
@@ -154,6 +174,13 @@ def css():
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["og"]:  # शेयर-चित्र की दीवार दोबारा बनानी हो तो (Playwright चाहिए); build सिर्फ़ PNG पढ़ता है
+        from pathlib import Path; from playwright.sync_api import sync_playwright
+        o = Path(__file__).resolve().parent.parent / "assets/og"; o.mkdir(exist_ok=True)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(); g = b.new_page(viewport={"width": 800, "height": 420}, device_scale_factor=1.5)
+            g.set_content("<style>*{margin:0}svg{display:block;width:800px}</style>" + og()); g.screenshot(path=str(o / "diwar.png"), omit_background=True); b.close()
+        print("assets/og/diwar.png", (o / "diwar.png").stat().st_size); sys.exit()
     p = sys.argv[1] if len(sys.argv) > 1 else "/tmp/mandana.html"
     open(p, "w").write(f'''<meta charset=utf-8><style>{css()}:root{{--wall:#8C2F1B;--khadi:#FFFDF8}}body{{margin:0;background:#fff;width:390px}}.j{{position:relative;height:236px;background:#555 url(/tmp/w/j.jpg) center/cover}}.j svg{{position:absolute;inset:0;width:100%;height:100%}}
     .p{{height:9px;background:var(--wall) var(--patti)}}.q{{height:9px;margin:20px 0;background:var(--pattig)}}.c{{height:230px;background:var(--wall) var(--chowk) center/220px no-repeat}}.m{{display:inline-block;width:92px;height:104px;margin:8px;background:url(/tmp/w/j.jpg) center/cover;-webkit-mask:var(--mehrab) center/100% 100%;mask:var(--mehrab) center/100% 100%}}</style>

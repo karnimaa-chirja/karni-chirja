@@ -1,5 +1,5 @@
 """Build public/ from data/chirja.json.  Usage: python3 tools/build.py [SITE_URL]"""
-import collections, hashlib, html, json, os, shutil, sys
+import collections, hashlib, html, json, math, os, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -329,7 +329,8 @@ def page(path, title, desc, body, extra_head="", og=None):
     body = ui.emo(_re0.sub(r'<h1>[^\w<]+(?=\w)', '<h1>', body))
     canon = SITE + path
     og = og or OGMAP.get(path)
-    ogt = (f'<meta property="og:image" content="{SITE}{og}?v={ASSET_V}"><meta property="og:image:width" content="{OGW}"><meta property="og:image:height" content="{OGH}">' if og else
+    ogt = (f'<meta property="og:image" content="{og}"><meta property="og:image:width" content="480"><meta property="og:image:height" content="360">' if og and og.startswith("http") else  # कलाकार: उनके वीडियो का YouTube थंबनेल
+           f'<meta property="og:image" content="{SITE}{og}?v={ASSET_V}"><meta property="og:image:width" content="{OGW}"><meta property="og:image:height" content="{OGH}">' if og else
            f'<meta property="og:image" content="{SITE}/og.jpg?v={ASSET_V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
     tk = tab_of(path)
     tabs = (TABS.replace('class="tsp"', 'class="tsp on" aria-current="page"') if tk == "/special/" else TABS.replace(f'data-tab="{tk}"', f'data-tab="{tk}" class="on" aria-current="page"', 1)) if tk else TABS
@@ -349,6 +350,9 @@ def page(path, title, desc, body, extra_head="", og=None):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc, encoding="utf-8")
 OGMAP, OGW, OGH = {f"/c/{c['n']}/": f"/og/c-{c['n']}.jpg" for c in D}, 800, 420  # v43: अपने शेयर-चित्र वाले पते
+OGAUR = [("p-special", "karni", "स्पेशल", "गायक गाए, पंक्ति साथ चले", "एक टैप में चालू", True), ("p-jagran", "seg-chirja@66", "जागरण की सूची", "सबके फ़ोन में एक ही क्रम", "खोलिए और साथ गाइए", False),
+         ("p-bhav", "aavad", "भाव से चुनें", "जैसा मन का भाव, वैसी चिरजा", "बुलावा, संकट हरण, ओलूँ, आरती", False), ("p-darshan", "page/aarti-darshan@56", "घर बैठे", "लाइव आरती और दर्शन", "करणी माँ, आवड़ माँ, हिंगलाज माँ", False), ("p-kalakar", "seg-chirja@24", "चिरजा गायक", "भजन-सम्राट और चारण कलाकार", "सुनें और साथ गाएँ", False)]
+OGMAP.update({"/special/": "/og/p-special.jpg", "/jagran/": "/og/p-jagran.jpg", "/bhav/": "/og/p-bhav.jpg", "/aarti-darshan/": "/og/p-darshan.jpg", "/kalakar/": "/og/p-kalakar.jpg"})
 
 
 def stanzas(c):
@@ -582,6 +586,7 @@ def kav(k, cls="kav"):
     if k in chitra.KAL: return chitra.kata(chitra.KAL[k], cls)
     v_ = KPH.get(k, ("", 0))[0]
     return f'<img class="{cls}" src="https://i.ytimg.com/vi/{v_}/mqdefault.jpg" alt="" loading="lazy" decoding="async">' if v_ else f'<span class="{cls} pf">{e(KAL[k]["नाम"][:1])}</span>'
+OGMAP.update({f"/kalakar/{k}/": f"https://i.ytimg.com/vi/{chitra.KAL[k][0] if k in chitra.KAL else KPH[k][0]}/hqdefault.jpg" for k in KORDER if KPH.get(k, ("",))[0]})  # WhatsApp में उन्हीं के वीडियो का चित्र
 SAME = {}  # इसी नाम से दर्ज दूसरे कलाकार-पेज (आपस में लिंक; मिलाते नहीं — अंदाज़े से कोई पहचान नहीं)
 for k in KORDER:
     SAME.setdefault(naam.chabi(KAL[k]["नाम"]), []).append(k)
@@ -1038,88 +1043,76 @@ shutil.rmtree(OUT / "404")
 
 # manifest + icons
 (OUT / "manifest.webmanifest").write_text(json.dumps({"id": "/", "name": NAME, "short_name": "चिरजाएँ", "description": "करणी माँ, आवड़ माँ की चिरजाएँ और चारण साहित्य — नंबर से खोलें, बिना नेट पढ़ें", "categories": ["books", "lifestyle"], "lang": "hi", "dir": "ltr", "orientation": "portrait", "start_url": "/?src=app", "scope": "/", "display": "standalone", "related_applications": [{"platform": "webapp", "url": SITE + "/manifest.webmanifest"}], "prefer_related_applications": False,
-    "shortcuts": [{"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "साहित्य", "url": "/sahitya/"}, {"name": "ज्ञान-कोश", "url": "/kosh/"}], "background_color": "#FFF8E7", "theme_color": "#8C2F1B",
+    "shortcuts": [{"name": "★ स्पेशल", "url": "/special/"}, {"name": "चिरजाएँ", "url": "/chirja/"}, {"name": "जागरण की सूची", "url": "/jagran/"}, {"name": "लाइव दर्शन", "url": "/aarti-darshan/"}], "background_color": "#8C2F1B", "theme_color": "#8C2F1B",
     "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False), encoding="utf-8")
 from PIL import Image, ImageDraw, ImageFont
 for sz in (192, 512):
-    im = Image.new("RGB", (sz, sz), "#7B1E1E")
-    d = ImageDraw.Draw(im)
-    d.ellipse([sz * .08, sz * .08, sz * .92, sz * .92], fill="#E2711D")
-    f = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), int(sz * .42), layout_engine=ImageFont.Layout.RAQM)
-    d.text((sz / 2, sz * .5), "माँ", font=f, fill="#FFF8E7", anchor="mm")
-    im.save(OUT / f"icon-{sz}.png")
+    # v69: गेरू पर खड़िया का झरोखा, अंदर "माँ" (बीच के 80% में, ताकि गोल निशान वाले फ़ोन में भी पूरा दिखे)
+    S = sz * 4; im = Image.new("RGB", (S, S), "#8C2F1B"); d = ImageDraw.Draw(im); C = S / 2
+    def _arch(L_, R_, S_, T_, B_, fill):
+        P = mandana._kaman(L_, R_, S_, T_, 4)
+        for p_, q_ in zip(P, P[1:]):
+            l_ = math.dist(p_, q_); r_ = l_ * .56; h_ = math.sqrt(r_ * r_ - l_ * l_ / 4); cx = (p_[0] + q_[0]) / 2 - (q_[1] - p_[1]) / l_ * h_; cy = (p_[1] + q_[1]) / 2 + (q_[0] - p_[0]) / l_ * h_; d.ellipse([cx - r_, cy - r_, cx + r_, cy + r_], fill=fill)
+        d.polygon([(L_, B_)] + P + [(R_, B_)], fill=fill)
+    for g_, c_ in ((.045, "#FFFDF8"), (.032, "#8C2F1B"), (0, "#FFFDF8")): _arch(S * (.255 - g_), S * (.745 + g_), S * .47, S * (.185 - g_), S * (.80 + (g_ and .008)), c_)
+    d.rectangle([S * .17, S * .80, S * .83, S * .835], fill="#FFCF3F")
+    d.text((C, S * .555), "माँ", font=ImageFont.truetype(str(ROOT / "fonts/yatra.woff2"), int(S * .33), layout_engine=ImageFont.Layout.RAQM), fill="#8C2F1B", anchor="mm")
+    im.resize((sz, sz), Image.LANCZOS).save(OUT / f"icon-{sz}.png", optimize=True)
 
-# WhatsApp/Facebook शेयर-चित्र og.jpg (1200x630)
-W_, H_ = 1200, 630
-og = Image.new("RGB", (W_, H_), "#7B1E1E")
-_bg = img("devi/karni") or hero_img
-if _bg:
-    hb = Image.open(OUT / _bg.lstrip("/")).convert("RGB")
-    r_ = max(W_ / hb.width, H_ / hb.height); hb = hb.resize((int(hb.width * r_) + 1, int(hb.height * r_) + 1))
-    og.paste(hb, ((W_ - hb.width) // 2, (H_ - hb.height) // 2))
-    # बाएँ से गहरा मैरून → दाएँ मंदिर साफ़ दिखे
-    sh = Image.new("RGB", (W_, H_), "#2a0c06"); mk = Image.new("L", (W_, H_))
-    md_ = ImageDraw.Draw(mk)
-    for x in range(W_):
-        md_.line([(x, 0), (x, H_)], fill=int(235 * max(0, 1 - x / (W_ * .78)) ** 1.1))
-    og = Image.composite(sh, og, mk)
-d = ImageDraw.Draw(og)
-fj = ImageFont.truetype(str(ROOT / "fonts/m.ttf"), 30, layout_engine=ImageFont.Layout.RAQM)
-fh = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 84, layout_engine=ImageFont.Layout.RAQM)
-fm = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 46, layout_engine=ImageFont.Layout.RAQM)
-fs_ = ImageFont.truetype(str(ROOT / "fonts/mb.ttf"), 34, layout_engine=ImageFont.Layout.RAQM)
-d.text((64, 110), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=fj, fill="#F3C969")
-d.text((64, 165), NAME, font=fh, fill="#FFF8E7")
-d.text((64, 290), "जागरण में सब साथ गाएँ", font=fm, fill="#FFD27A")
-d.text((64, 370), f"{len(D)} चिरजाएँ  ·  {len(ALLB):,} वीडियो  ·  {len(KTOP)} चारण कलाकार", font=fs_, fill="#FFE2B8")
-d.text((64, 418), "हर माँ की चिरजाएँ  ·  ईसरदास जी का साहित्य", font=fs_, fill="#FFE2B8")
-d.rounded_rectangle([60, 520, 470, 578], 14, fill="#E8741A")
-d.text((84, 528), SITE.replace("https://", ""), font=fj, fill="#FFFFFF")
-og.save(OUT / "og.jpg", quality=86)
-
-# v43: हर चिरजा, माँ और ग्रंथ का अपना शेयर-चित्र — WhatsApp में लिंक के साथ नाम बड़ा दिखे
+# WhatsApp/Facebook शेयर-चित्र (v69): गेरू की दीवार पर झरोखा — दीवार assets/og/diwar.png (tools/mandana.py og), पीछे उसी माँ की फ़ोटो श्रेय सहित
+from fontTools.ttLib import TTFont as _TF
+_DW, _YC = Image.open(ROOT / "assets/og/diwar.png").convert("RGBA"), set(_TF(str(ROOT / "fonts/yatra.woff2")).getBestCmap())
 (OUT / "og").mkdir(exist_ok=True)
-_F = {}
-def _ft(z, b=True):
-    return _F.setdefault((z, b), ImageFont.truetype(str(ROOT / ("fonts/mb.ttf" if b else "fonts/m.ttf")), z, layout_engine=ImageFont.Layout.RAQM))
-_OB = {}
-def _ogbg(stem):
-    if stem in _OB: return _OB[stem].copy()
-    im = Image.new("RGB", (OGW, OGH), "#5b1512"); u = img(stem)
-    if u:
-        h_ = Image.open(OUT / u.lstrip("/")).convert("RGB"); k_ = max(OGW * .62 / h_.width, OGH / h_.height); h_ = h_.resize((int(h_.width * k_) + 1, int(h_.height * k_) + 1))
-        bx = Image.new("RGB", (OGW, OGH), "#5b1512"); bx.paste(h_, ((OGW - h_.width if h_.width < OGW else (OGW - h_.width) // 2) + (135 if stem.startswith("asli/") else 0), (OGH - h_.height) // 2))
-        mk = Image.new("L", (OGW, OGH)); m_ = ImageDraw.Draw(mk)
-        for x in range(OGW): m_.line([(x, 0), (x, OGH)], fill=int(255 * min(1, max(0, 1.28 - x / (OGW * .74)))))
-        im = Image.composite(im, bx, mk)
-    ImageDraw.Draw(im).rectangle([0, 0, OGW - 1, OGH - 1], outline="#C99A2E", width=6)
-    _OB[stem] = im
-    return im.copy()
-def _ogcard(out, stem, small, big, line, shrey=""):
-    im = _ogbg(stem); d = ImageDraw.Draw(im)
-    d.text((44, 34), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(19, False), fill="#F6CE78")
-    d.text((44, 74), small, font=_ft(34), fill="#FFD27A")
-    for z in (50, 44, 38, 33):  # जितना बड़ा तीन पंक्तियों में आ जाए
-        f, L, cur = _ft(z), [], ""
+_F, _OB = {}, {}
+def _ft(z, f="yatra.woff2"): return _F.setdefault((z, f), ImageFont.truetype(str(ROOT / "fonts" / f), z, layout_engine=ImageFont.Layout.RAQM))
+def _ogfoto(sl):
+    """(फ़ाइल, मूरत कहाँ, श्रेय) — असली फ़ोटो → चित्र → सजावट की फ़ोटो"""
+    if img(sl.split("@")[0]): x = SAJ.get(sl.split("@")[0].split("/")[-1]); return sl, f"{_by(x)}, {x['lic']}" if x else ""
+    if img(f"asli/{sl}-1"): return f"asli/{sl}-1", " · ".join(dict.fromkeys(f"{_by(z)}, {z['lic']}" for z in ASLI[sl][0]["src"]))
+    if img("devi/" + sl): return "devi/" + sl, ""
+    st = "page/mata-" + sl if img("page/mata-" + sl) else "hero"; x = SAJ.get(st[5:]); return st, f"{_by(x)}, {x['lic']}" if x else ""
+def _ogbg(st):
+    """st = फ़ोटो, या "फ़ोटो@28" (मूरत बाएँ से 28% पर)"""
+    if st not in _OB:
+        im = Image.new("RGB", (1200, 630), "#8C2F1B"); s0, _, x0 = st.partition("@"); u = img(s0)
+        if u:
+            h_ = Image.open(OUT / u.lstrip("/")).convert("RGB")
+            if s0 == "asli/mataji-1": h_ = h_.crop((0, int(h_.height * .235), h_.width, int(h_.height * .765))); x0 = x0 or 31  # सप्त मातृका: ऊपर की दीवार और नीचे की पट्टिका नहीं
+            w, h = 476, 566; k_ = min(h_.width / w, h_.height / h); cw, ch = w * k_, h * k_
+            l_ = max(0, min(h_.width - cw, h_.width * float(x0 or chitra.NAZAR.get(s0, 50)) / 100 - cw / 2)); t_ = (h_.height - ch) * (.18 if h_.height > h_.width else .5)
+            im.paste(h_.crop((int(l_), int(t_), int(l_ + cw), int(t_ + ch))).resize((w, h), Image.LANCZOS), (683, 42))
+        im.paste(_DW, (0, 0), _DW); _OB[st] = im
+    return _OB[st].copy()
+def _ogcard(out, sl, small, big, line, star=False, full=False):
+    st, shrey = _ogfoto(sl); im = _ogbg(st); d = ImageDraw.Draw(im); Y = lambda t: "yatra.woff2" if all(ord(ch) in _YC or ch == " " for ch in t) else "mb.ttf"
+    d.text((56, 40), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(27), fill="#F9D9A6")
+    d.text((56, 92), small, font=_ft(46, Y(small)), fill="#FFCF3F")
+    for z in (76, 66, 58, 50, 43):  # जितना बड़ा उस जगह में आ जाए
+        f, L, cur = _ft(z, Y(big)), [], ""
         for w in big.split():
             t = (cur + " " + w).strip()
-            if d.textlength(t, font=f) <= 500: cur = t
+            if d.textlength(t, font=f) <= 590: cur = t
             else: L.append(cur); cur = w
-        L.append(cur); L = [x for x in L if x]
-        if len(L) <= 3: break
-    for i_, t in enumerate(L[:4]): d.text((44, 124 + i_ * int(z * 1.38)), t, font=f, fill="#FFF8E7")
-    d.text((44, OGH - 92), line, font=_ft(23, False), fill="#FFE2B8")
-    d.text((44, OGH - 56), SITE.replace("https://", ""), font=_ft(22), fill="#F6CE78")
-    if shrey: _w = d.textlength(shrey, font=_ft(15, False)); d.rectangle([OGW - _w - 30, OGH - 36, OGW - 6, OGH - 6], fill="#3a0f0c"); d.text((OGW - _w - 18, OGH - 32), shrey, font=_ft(15, False), fill="#FFE2B8")
-    im.save(OUT / "og" / out, quality=74, optimize=False)
+        L = [x for x in L + [cur] if x]
+        if len(L) * z * 1.3 <= 258 and max(d.textlength(x, font=f) for x in L) <= 590: break
+    for i_, t in enumerate(L[:4]): d.text((56, 172 + i_ * int(z * 1.3)), t, font=f, fill="#FFFDF8")
+    f = _ft(33, "mb.ttf")
+    if star:
+        w = d.textlength(line, font=f); d.rounded_rectangle([56, 440, 56 + w + 86, 504], 32, fill="#5B2391")
+        P = [(90 + (17 if q % 2 == 0 else 7.2) * math.sin(math.pi * q / 5), 472 - (17 if q % 2 == 0 else 7.2) * math.cos(math.pi * q / 5)) for q in range(10)]; d.polygon(P, fill="#FFCF3F")
+        d.text((116, 472), line, font=f, fill="#FFFDF8", anchor="lm")
+    else: d.text((56, 472), line, font=f, fill="#FFE3C4", anchor="lm")
+    d.text((56, 556), SITE.replace("https://", ""), font=_ft(34, "mb.ttf"), fill="#FFFDF8", anchor="lm")
+    if shrey: w = d.textlength("फ़ोटो: " + shrey, font=_ft(17, "m.ttf")); d.text((1118 - w, 578), "फ़ोटो: " + shrey, font=_ft(17, "m.ttf"), fill="#FFFDF8", stroke_width=3, stroke_fill="#2A0F08")
+    (im if full else im.resize((OGW, OGH), Image.LANCZOS)).save(OUT / out, quality=80 if full else 78, optimize=True)
+_ogcard("og.jpg", "karni", "जागरण में सब साथ गाएँ", NAME, f"{len(D)} चिरजाएँ · {len(ALLB):,} वीडियो", full=True)
 for c in D:
-    _sl0 = SLUG.get(c["tags"][0], "mataji")
-    _ogcard(f"c-{c['n']}.jpg", "devi/" + _sl0 if img("devi/" + _sl0) else "hero", f"चिरजा {c['n']}", c["t"], "पढ़ें · सुनें · सब साथ गाएँ")
+    n = c["n"]; s_ = SPV.get(n); _ogcard(f"og/c-{n}.jpg", SLUG.get(c["tags"][0], "mataji"), f"चिरजा {n}", c["t"], (f"{s_[0][2].split(' (')[0]} के साथ गाएँ" if len(s_[0][2]) < 26 else "गायक गाए, आप साथ गाएँ") if s_ else "पढ़ें, सुनें, सब साथ गाएँ", bool(s_))
 for nm, sl in MORDER:
-    _as = not img("devi/" + sl) and img("asli/" + sl) and sl != "mataji"  # AI चित्र न हो तो असली फ़ोटो, श्रेय सहित
-    _ogcard(f"m-{sl}.jpg", "devi/" + sl if img("devi/" + sl) else "asli/" + sl if _as else "hero", "माँ का गुणगान", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो", "फ़ोटो: " + _by(ASLI[sl][0]["src"][0]) + " · " + ASLI[sl][0]["src"][0]["lic"] if _as else "")
+    _ogcard(f"og/m-{sl}.jpg", sl, "माँ का गुणगान", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो")
 for b_ in _books:
-    _ogcard(f"g-{b_.id}.jpg", "seg-sahitya", b_.sant.name, b_.d["शीर्षक"], "मूल पाठ · अर्थ · निःशुल्क")
+    _aw = "साथ_पाठ" in b_.d; _ogcard(f"og/g-{b_.id}.jpg", "seg-sahitya", b_.sant.name, b_.d["शीर्षक"], "आवाज़ के साथ-साथ पढ़ें" if _aw else "मूल पाठ और अर्थ", _aw)
+for k_, sl, a_, b_, c_, st_ in OGAUR: _ogcard(f"og/{k_}.jpg", sl, a_, b_, c_, st_)
 
 # sitemap, robots, llms.txt
 urls = ["/", "/chirja/", "/about/"] + [f"/c/{c['n']}/" for c in D] + SAH + KOSH + ["/pasand/"] + KURLS
@@ -1250,7 +1243,7 @@ for _f in OUT.rglob("*.html"):
 
 # service worker (src/sw.js): बिना नेट भी 65 चिरजाएँ + मुख्य ग्रंथ
 CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={ASSET_V}", f"/app.js?v={ASSET_V}", f"/data.json?v={ASSET_V}-{DATA_V}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
-KEEPP = [b_.base for b_ in _books if b_.id in ("hariras", "deviyaan", "isardas-aarti", "isardas-vani")]
+KEEPP = [b_.base for b_ in _books if b_.id in ("hariras", "deviyaan", "isardas-aarti", "isardas-vani")] + ["/jagran/"]
 h = hashlib.sha1()
 for u in CORE:
     q_ = OUT / u.split("?")[0].strip("/")

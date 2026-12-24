@@ -1,0 +1,17 @@
+name: हमारी आवाज़ GitHub Pages पर (सिर्फ़ हाथ से चलाने पर)
+# हरिरस और देवियांण की आवाज़ बड़ी है (22 MB)। भीड़ बढ़े तो वह Firebase (महीने का 10 GB) की जगह GitHub Pages (महीने का 100 GB) से जाए।
+# पूरा तरीका: docs/awaz-ghar.md
+on: { workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  awaz:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: assets/audio }
+      - run: mkdir -p _site/audio && cp assets/audio/*.webm assets/audio/*.m4a _site/audio/ && ls -la _site/audio
+      - uses: actions/upload-pages-artifact@v3
+      - id: d
+        uses: actions/deploy-pages@v4
