@@ -1161,3 +1161,10 @@ html.safull .rcn i{margin-right:0}
 .appsv small{display:block;font-size:13px;line-height:1.3;color:#FFE9C2}.appsv b{display:block;font-size:17px;line-height:1.3}
 .noinst .appsv{display:none}.noinst .adsv{grid-template-columns:1fr}.noinst .adsv .adl{display:inline}.noinst .adsv .adhome .cv{display:block}
 html.bw .appsv{background:#000}.isdone{margin-top:10px}
+
+/* v65: चिरजा का साथ-साथ पाठ */
+.syh{margin:10px 2px 8px;font-size:14px;line-height:1.5;color:var(--mute)}
+.lyr[data-sy] .ln{cursor:pointer;-webkit-tap-highlight-color:rgba(255,213,74,.35);border-radius:9px;transition:background .18s,color .18s}
+.lyr .ln.cs-now{background:#FFD54A!important;color:#3B1206!important;box-shadow:0 0 0 5px #FFD54A}
+html.bw .lyr .ln.cs-now{background:#000!important;color:#fff!important;box-shadow:0 0 0 5px #000}
+.bj{position:relative}.syb{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:9px;background:#FFD54A;color:#3B1206;font-size:11px;font-weight:700;line-height:1.6;font-style:normal}

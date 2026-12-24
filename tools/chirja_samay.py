@@ -2,6 +2,7 @@
 key सिर्फ़ GitHub Secret GEMINI_API_KEY. लिखता: data/chirja-samay/kacha/<वीडियो>.json {"n","d","bar":[{"m":मॉडल,"L":[[सेकंड,"si-li"],…]}]}
 python3 tools/chirja_samay.py parakh [मॉडल]   → देवियांण के जाने हुए समय से Gemini की परख
 python3 tools/chirja_samay.py bharo [कितने]    → चिरजाओं के वीडियो (हर एक दो बार, दो अलग मॉडल)
+python3 tools/chirja_samay.py milao            → दो जाँचें मिलाकर data/chirja-samay/samay.json (सिर्फ़ जहाँ दोनों एक जैसी; बिना key)
 python3 tools/chirja_samay.py suchi            → कौन-से वीडियो बाकी (बिना key)"""
 import collections, json, os, re, statistics, sys, time, urllib.error
 from pathlib import Path
@@ -102,9 +103,55 @@ def bharo(kitne, tarike, sirf=()):
             J.update(n=n, d=d); J["bar"].append({"t": t, "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
             json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False)
             print(f"चिरजा {n} {v} {t}: {len(A)} टुकड़े, आख़िरी {A[-1][0] if A else 0:.0f}/{d}", flush=True); time.sleep(4)
+def dhancha(n): return ",".join(str(len(x["l"])) for x in CH[n]["s"])  # पाठ का ढाँचा बदले तो पुराना समय काम में नहीं (build.py देखता है)
+def patti(L, d):
+    """हर 0.1 से. पर कौन-सी पंक्ति"""
+    L = sorted(L, key=lambda x: x[0]); o, j = [], -1
+    for k in range(int(d * 10)):
+        while j + 1 < len(L) and L[j + 1][0] <= k / 10: j += 1
+        o.append(L[j][1] if j >= 0 else 0)
+    return o
+def jodi(A, B, d):
+    """दो जाँचों का मेल → (सहमति, हिस्सा, [[शुरू, पंक्ति, अंत]…]) — जहाँ दोनों एक ही पंक्ति कहें वही"""
+    a, b = patti(A, d), patti(B, d); g = lambda x: isinstance(x, str)
+    dono = sum(g(x) and g(y) for x, y in zip(a, b)); koi = sum(g(x) or g(y) for x, y in zip(a, b)); ek = sum(g(x) and x == y for x, y in zip(a, b))
+    T, k = [], 0
+    while k < len(a):
+        if not (g(a[k]) and a[k] == b[k]): k += 1; continue
+        z = k
+        while z < len(a) and a[z] == b[z] == a[k]: z += 1
+        if T and T[-1][1] == a[k] and k / 10 - T[-1][2] < 2: T[-1][2] = z / 10
+        elif z - k >= 8: T.append([k / 10, a[k], z / 10])
+        k = z
+    for i, t in enumerate(T):  # दोनों की शुरुआत में ज़रा अंतर: बीच का पल (ज़्यादा से ज़्यादा 1.5 से. पहले)
+        k = int(round(t[0] * 10)); f = k
+        while f > 0 and k - f < 40 and (a[f - 1] == t[1]) != (b[f - 1] == t[1]): f -= 1
+        t[0] = round(max(t[0] - min((k - f) / 20, 1.5), T[i - 1][2] if i else 0), 1)
+    for i in range(len(T) - 1):
+        if T[i + 1][0] - T[i][2] < 3: T[i][2] = T[i + 1][0]
+    return ek / max(1, dono), ek / max(1, koi), T
+def milao():
+    S, nahi = {}, []
+    sahi = {x[2]: x[1] for x in suchi()}
+    for f in sorted(K.glob("*.json")):
+        J = json.load(open(f, encoding="utf-8")); v = f.stem; n = J.get("n")
+        if sahi.get(v) != n or len(J["bar"]) < 2: continue
+        P = [i for i, _ in panktiyan(n)]; best = None
+        for i, x in enumerate(J["bar"]):
+            for y in J["bar"][i + 1:]:
+                if x["m"].replace("-preview", "") == y["m"].replace("-preview", ""): continue  # वही मॉडल दोबारा = दूसरी जाँच नहीं
+                m, h, T = jodi(x["L"], y["L"], J["d"]); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P)
+                if best is None or m * h > best[0] * best[1]: best = (m, h, c, T)
+        if not best: continue
+        m, h, c, T = best
+        if m >= .85 and h >= .55 and c >= .6: S[v] = {"n": n, "p": dhancha(n), "T": T}
+        else: nahi.append((n, v, len(J["bar"]), round(m, 2), round(h, 2), round(c, 2)))
+    json.dump(S, open(ROOT / "data/chirja-samay/samay.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("पक्के:", len(S), "वीडियो,", len({x["n"] for x in S.values()}), "चिरजाएँ; नहीं मिले:", len(nahi)); print(*nahi, sep="\n")
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
-    if c[0] == "parakh": parakh(c[1:])
+    if c[0] == "milao": milao()
+    elif c[0] == "parakh": parakh(c[1:])
     elif c[0] == "bharo":  # bharo 200 मॉडल,मॉडल 1,4,31
         bharo(int(c[1]) if c[1:] else 300, (c[2] if c[2:] else "gemini-flash-lite-latest,gemini-3.1-flash-lite,bade").split(","), [int(x) for x in c[3].split(",")] if c[3:] else ())
     else:

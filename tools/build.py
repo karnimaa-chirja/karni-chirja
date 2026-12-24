@@ -82,9 +82,9 @@ def _roop(c):
               + "".join(f'<div class="st{" tek" if s["k"] == "टेर" else ""}">' + "".join(f'<div class="ln"><span>{e(l)}</span></div>' for l in s["l"]) + '</div>' for s in c["purana"]) + '</div></details>')
     if tw: h += f'<p class="psrc">यही चिरजा थोड़े अलग रूप में: <a href="/c/{tw}/">चिरजा {tw} ›</a></p>'
     return h
-def ytcard(v, k, name, up, title, n, label=None, start=0):
+def ytcard(v, k, name, up, title, n, label=None, start=0, sy=False):
     return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}"' + (f' data-s="{start}"' if start else "") + f' aria-label="{e(name)} की आवाज़ में सुनें">'
-            f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
+            f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>' + ('<i class="syb">पंक्ति-साथ</i>' if sy else "") +
             f'<b>{e(label or name)}</b><small>{e(up)}</small></button>')
 def vfmt(n):
     """6,00,088 → "6 लाख", 45,300 → "45 हज़ार" """
@@ -151,8 +151,19 @@ for _a, _z in ((12, 51), (20, 41), (44, 56)):
         for r, _sh in _m.values(): (_SH.add if _sh else _SH.discard)((r[0], _n))
 for _n, _L in YV.items():
     _L.sort(key=_vord(_n))
+# v65: चिरजा का साथ-साथ पाठ — वीडियो में हर पंक्ति का समय (tools/chirja_samay.py milao); पाठ का ढाँचा बदला हो तो नहीं
+SY, _syf = {}, ROOT / "data/chirja-samay/samay.json"
+_syd = json.load(open(_syf, encoding="utf-8")) if _syf.exists() else {}
+shutil.rmtree(OUT / "samay/c", ignore_errors=True); (OUT / "samay/c").mkdir(parents=True)
+for c in D:
+    _m = {r[0]: _syd[r[0]]["T"] for r in YV.get(c["n"], []) if _syd.get(r[0], {}).get("n") == c["n"] and _syd[r[0]]["p"] == ",".join(str(len(x["l"])) for x in c["s"])}
+    if _m:
+        _js = json.dumps(_m, separators=(",", ":")); (OUT / f"samay/c/{c['n']}.json").write_text(_js, encoding="utf-8")
+        SY[c["n"]] = {"h": hashlib.md5(_js.encode()).hexdigest()[:8], "v": list(_m)}
+SYH = '<p class="syh noprint">👆 पंक्ति पर टैप करें — वीडियो वहीं से चलेगा</p>'
 def _extra(c):
     x = {}
+    if c["n"] in SY: x["sy"] = SY[c["n"]]
     if str(c["n"]) in LAYOUT: x["in"] = LAYOUT[str(c["n"])]
     if c["n"] in YV: x["yv"] = YV[c["n"]]
     _rh = roop_html(c)
@@ -455,7 +466,7 @@ def bhajan_block(n):
     l = YV.get(n)
     if not l:
         return ""
-    cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7]) for x in l)
+    cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7], x[0] in SY.get(n, {"v": ()})["v"]) for x in l)
     return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>⭐ चिरजा-सम्राट, फिर चारण कलाकार — ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
             f'<div class="bjr">{cards}</div></div>')
 def same_mata(c, k=3):
@@ -483,6 +494,7 @@ def kosh_more(c):
     t = c["tags"][0]
     return f'<details class="kdet noprint" data-d="{t}"><summary>{ui.ic("books")} {DN.get(t, t)} की और रचनाएँ <small>ज्ञान-कोश से</small></summary></details>'
 WA_B = ui.ic("wa")
+def sya(n): return f' data-sy="{SY[n]["h"]}" data-syv="{" ".join(SY[n]["v"])}"' if n in SY else ""
 def article(c, first=True):
     """एक चिरजा का पूरा लेख — app.js के chirjaArticle() से अक्षरशः एक जैसा (check_site.py मिलाता है)"""
     n = c["n"]
@@ -491,7 +503,7 @@ def article(c, first=True):
             f'<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">{ui.ic("full")}</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">{WA_B}</button>'
             f'<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">{ui.ic("share")}</button><a class="ib pdfi" href="/pdf/c/{n}.pdf" download aria-label="PDF डाउनलोड">{ui.ic("pdf")}</a>'
             f'<button class="ib fvb" type="button" data-fu="/c/{n}/" data-t="चिरजा {n}: {e(c["t"])}" data-s="चिरजा · {e(", ".join(c["tags"]))}" aria-label="पसंद">{ui.ic("heart")}</button></span></div>'
-            f'{bhajan_block(n)}<div class="lyr">{stanzas(c)}</div>{roop_html(c)}<details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
+            f'{bhajan_block(n)}{SYH if n in SY else ""}<div class="lyr"{sya(n)}>{stanzas(c)}</div>{roop_html(c)}<details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
 def xsum(c):
     return "कलाकार और जुड़ी चिरजाएँ"
 for c in D:

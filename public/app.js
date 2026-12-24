@@ -1031,9 +1031,9 @@ if (location.hash === "#kdevi") setTimeout(function () { box.scrollIntoView(); }
 });
 }
 function vfmt(x) { return x >= 100000 ? (+(x / 100000).toFixed(1)) + " लाख" : x >= 1000 ? Math.floor(x / 1000) + " हज़ार" : String(x); }
-function bjCard(v, n) {
+function bjCard(v, n, sy) {
 return '<button class="yt bj" type="button" data-v="' + v[0] + '" data-n="' + n + '" data-k="' + v[1] + '" data-a="' + esc(v[2]) + '" data-t="' + esc(v[4]) + '"' + (v[7] ? ' data-s="' + v[7] + '"' : "") + ' aria-label="' + esc(v[2]) + ' की आवाज़ में सुनें">' +
-'<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span><b>' + esc(v[2]) + '</b><small>' + (v[5] ? vfmt(v[5]) + " बार सुना गया" : esc(v[3])) + '</small></button>';
+'<img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span>' + (sy ? '<i class="syb">पंक्ति-साथ</i>' : "") + '<b>' + esc(v[2]) + '</b><small>' + (v[5] ? vfmt(v[5]) + " बार सुना गया" : esc(v[3])) + '</small></button>';
 }
 var MSL = { "करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan", "इंद्र बाईसा": "indra-baisa", "माताजी": "mataji", "चंदू": "chandu", "सैणी": "saini", "चाळकनेची": "chalkanechi" };
 function turl(t) { return MSL[t] ? "/mata/" + MSL[t] + "/" : "/chirja/?d=" + encodeURIComponent(t); }
@@ -1158,7 +1158,7 @@ if (tgt !== null) { A.currentTime = tgt; A.play(); }
 }
 function openAud(b) {
 closeSa();
-var mi = document.getElementById("mini"); if (mi) { mi.remove(); document.documentElement.classList.remove("mpopen"); }
+var mi = document.getElementById("mini"); if (mi) { csBand(); mi.remove(); document.documentElement.classList.remove("mpopen"); }
 var src = b.getAttribute("data-src"), A = window.__kcAU;
 ga("audio_play", { item_id: b.getAttribute("data-u"), title: b.getAttribute("data-ti") });
 if (!A || A.__src !== src) {
@@ -1264,8 +1264,8 @@ return i === T.length - 1 && i >= 0 && t > T[i][3] + 1.5 ? T.length : i;
 }
 function saEls(S, i) { var x = S.T[i]; return x ? [].slice.call(document.querySelectorAll('[data-al="' + x[1] + "-" + x[2] + '"]')) : []; }
 function saClear() { [].forEach.call(document.querySelectorAll(".sa-now,.sa-done"), function (x) { x.classList.remove("sa-now", "sa-done"); }); }
-function saScroll(el) {
-var W = document.getElementById("samini"), w = W ? W.getBoundingClientRect() : null, lh = el.getBoundingClientRect().height, at = innerHeight * 0.42; // पंक्ति का बीच
+function saScroll(el, W0) {
+var W = W0 || document.getElementById("samini"), w = W ? W.getBoundingClientRect() : null, lh = el.getBoundingClientRect().height, at = innerHeight * 0.42; // पंक्ति का बीच
 if (w && w.bottom > at - lh / 2 - 8 && w.top < at + lh / 2 + 8) at = w.bottom + lh / 2 + 12 < innerHeight * 0.8 ? w.bottom + lh / 2 + 12 : w.top - lh / 2 - 12; // खिड़की के नीचे न छिपे
 var r = el.getBoundingClientRect(), y = Math.round(scrollY + r.top - (at - r.height / 2));
 if (Math.abs(y - scrollY) > 6) scrollTo({ top: Math.max(0, y), behavior: Math.abs(y - scrollY) > innerHeight * 2 ? "auto" : "smooth" });
@@ -1343,7 +1343,7 @@ pr.onchange = function () { pr.__drag = 0; saSeek(S, pr.value / 1000 * S.dur); }
 document.documentElement.classList.add("saopen"); saPaint(S, true); saTick();
 }
 function openSaath(b, t0) {
-closeAud(); var mi = document.getElementById("mini"); if (mi) { mi.remove(); document.documentElement.classList.remove("mpopen"); } window.__kcPL = null;
+closeAud(); var mi = document.getElementById("mini"); if (mi) { csBand(); mi.remove(); document.documentElement.classList.remove("mpopen"); } window.__kcPL = null;
 var J0 = SAJ[b.getAttribute("data-tf")]; // तैयार हो तो टैप के उसी पल — देर होने पर फ़ोन अपने-आप चलना रोक देता है
 if (J0) return saKholo(J0, t0);
 saLoad(b).then(function (J) { saKholo(J, t0); }).catch(function () { toast("पाठ का समय नहीं खुला — नेट जाँचें"); });
@@ -1406,6 +1406,68 @@ openSaath(b, l.getAttribute("data-al").split("-").map(Number));
 }, true);
 if (saBtn()) { saLoad(saBtn()).catch(function () {}); try { indexedDB.deleteDatabase("kc-audio"); } catch (e) {} } // v57 की सेव प्रति साफ़
 if (window.__kcSA) saHand();
+var CSF = {}, CSJ = {};
+function csArt(n) { return document.querySelector('article[data-n="' + n + '"]'); }
+function csLoad(n, h) { var u = "/samay/c/" + n + ".json?v=" + h; return CSF[u] || (CSF[u] = fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (J) { CSJ[n] = J; return J; }).catch(function (e) { delete CSF[u]; throw e; })); }
+function csTaiyar(a) { var l = a && a.querySelector(".lyr[data-sy]"); if (l) csLoad(+a.getAttribute("data-n"), l.getAttribute("data-sy")).catch(function () {}); }
+function csBand() { window.__kcCS = null; [].forEach.call(document.querySelectorAll(".cs-now"), function (x) { x.classList.remove("cs-now"); }); }
+function csCmd(f, a) { var i = document.getElementById("miniif"); try { i.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [], id: 1, channel: "widget" }), "*"); } catch (e) {} }
+function csNow(S) { return S.st === 1 ? S.base + Math.min((performance.now() - S.at) / 1000 * S.rate, 3) : S.base; }
+function csShuru(v, n, t0) {
+csBand(); if (!n) return;
+var S = window.__kcCS = { v: v, n: n, T: null, st: -1, base: t0, at: performance.now(), rate: 1, i: -9, hold: 0, sk: null, skAt: 0 };
+function lagao(J) { if (window.__kcCS === S && J && J[v]) S.T = J[v]; }
+if (CSJ[n]) lagao(CSJ[n]); else { var a = csArt(n), l = a && a.querySelector(".lyr[data-sy]"); if (l) csLoad(n, l.getAttribute("data-sy")).then(lagao).catch(function () {}); else if (D && D[n - 1] && D[n - 1].sy) csLoad(n, D[n - 1].sy.h).then(lagao).catch(function () {}); }
+csSuno(S); csTick();
+}
+function csSuno(S) { // YouTube जवाब दे तब तक पुकारना
+if (window.__kcCS !== S || S.heard) return; var i = document.getElementById("miniif");
+if (i) try { i.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {}
+setTimeout(function () { csSuno(S); }, 500);
+}
+function csTick() { if (!live() || !window.__kcCS) return; csPaint(window.__kcCS); clearTimeout(window.__kcCSt); window.__kcCSt = setTimeout(csTick, 100); }
+function csPaint(S) {
+if (!S.T) return; var t = csNow(S) + 0.15, i = -1, k;
+for (k = 0; k < S.T.length && S.T[k][0] <= t; k++) i = k;
+if (i >= 0 && t > S.T[i][2] + 0.4) i = -1; // सिर्फ़ संगीत: कोई पंक्ति नहीं
+var a = csArt(S.n), el = i >= 0 && a ? a.querySelector('.lyr [data-l="' + S.T[i][1] + '"]') : null, old = document.querySelector(".cs-now");
+if (i === S.i && el === old) return;
+S.i = i; if (old && old !== el) old.classList.remove("cs-now");
+if (!el || el === old) return;
+el.classList.add("cs-now");
+if (store.get("afollow", "1") === "1" && Date.now() > S.hold) saScroll(el, document.getElementById("mini"));
+}
+function csSeek(S, t) { S.sk = t; S.skAt = performance.now(); S.base = t; S.at = S.skAt; S.hold = 0; S.i = -9; csCmd("seekTo", [t, true]); csCmd("playVideo"); csPaint(S); }
+winOn("message", function (e) {
+var S = window.__kcCS, fr = document.getElementById("miniif"), d; if (!S || !fr || e.source !== fr.contentWindow || !/youtube(-nocookie)?\.com$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
+try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+if (!d) return; S.heard = 1;
+var I = d.event === "onStateChange" ? { playerState: d.info } : d.info && typeof d.info === "object" ? d.info : {}, now = performance.now();
+if (typeof I.playbackRate === "number" && I.playbackRate !== S.rate) { S.base = csNow(S); S.at = now; S.rate = I.playbackRate; }
+if (I.playerState !== undefined && I.playerState !== S.st) { S.base = csNow(S); S.at = now; S.st = I.playerState; }
+if (typeof I.currentTime === "number") {
+if (S.sk !== null) { if (Math.abs(I.currentTime - S.sk) < 1.5 && now - S.skAt > 80 || now - S.skAt > 4000) S.sk = null; else return; }
+var t = I.currentTime, lag = I.currentTimeLastUpdated_ ? Date.now() / 1000 - I.currentTimeLastUpdated_ : 0; if (S.st === 1 && lag > 0 && lag < 1.5) t += lag * S.rate;
+S.base = t; S.at = now;
+}
+});
+["touchmove", "wheel"].forEach(function (ev) { winOn(ev, function (e) { var S = window.__kcCS; if (S && !(e.target.closest && e.target.closest("#mini"))) S.hold = Date.now() + 5000; }, { passive: true }); }); // हाथ से सरकाया → 5 सेकंड पेज नहीं खिंचेगा
+docOn("click", function (e) {
+var l = e.target.closest && e.target.closest(".lyr[data-sy] .ln[data-l]"); if (!l || e.target.closest("a,button") || String(getSelection && getSelection() || "")) return;
+var a = l.closest("article"), n = +a.getAttribute("data-n"), id = l.getAttribute("data-l"), J = CSJ[n], S = window.__kcCS;
+if (!J) { csLoad(n, l.closest(".lyr").getAttribute("data-sy")).then(function () { toast("तैयार है — अब पंक्ति पर टैप करें"); }).catch(function () { toast("पंक्तियों का समय नहीं खुला — नेट जाँचें"); }); return; }
+function kab(T, t) { var x = T.filter(function (r) { return r[1] === id; }); if (!x.length) return null; var ag = x.filter(function (r) { return r[0] > t; }); return Math.max(0, (S && S.n === n && t > 0 && ag.length && l.classList.contains("cs-now") ? ag[0] : x[0])[0] - 0.4); } // चमकती पंक्ति पर फिर टैप → उसका अगला दोहराव
+function chalao(v) {
+var t = kab(J[v], 0), c = [].filter.call(a.querySelectorAll("button.bj"), function (x) { return x.getAttribute("data-v") === v; })[0]; if (t === null || !c) return false;
+var f = c.cloneNode(false); f.setAttribute("data-s", Math.floor(t)); f.__cs = Math.floor(t); f.__auto = 1; openMini(f); return true;
+}
+if (S && S.n === n && S.T && document.getElementById("mini")) { var t = kab(S.T, csNow(S)); if (t === null) toast("इस गायक ने यह पंक्ति नहीं गाई"); else csSeek(S, t); return; }
+var V = l.closest(".lyr").getAttribute("data-syv").split(" ");
+if (S && S.n === n && document.getElementById("mini")) { toast("इस वीडियो में पंक्तियों का समय अभी नहीं जुड़ा", "“पंक्ति-साथ” वाला चलाएँ", function () { V.some(chalao); }); return; }
+if (!V.some(chalao)) toast("यह पंक्ति इन वीडियो में नहीं गाई गई");
+}, true);
+if (window.__kcCS) csTick();
+[].forEach.call(document.querySelectorAll("article[data-n]"), csTaiyar);
 function openMini(b) {
 var sb = saBtn(); if (sb && sb.getAttribute("data-yv") === b.getAttribute("data-v") && !b.__pl) { openSaath(sb, 0); return; }
 closeSa(); closeAud();
@@ -1427,10 +1489,10 @@ m.innerHTML = '<div class="mh"><span class="mg" aria-label="पकड़कर �
 '<a class="mb" href="https://www.youtube.com/watch?v=' + v + (st0 ? '&t=' + st0 + 's' : "") + '" target="_blank" rel="noopener" aria-label="YouTube पर खोलें"><svg class=ic aria-hidden=true><use href=#i-ext /></svg></a><button class="mb" type="button" id="minix" aria-label="बंद करें">✕</button></div>' +
 '<div class="mrow' + (n ? "" : " no") + '">' + (PL ? '<b class="plc">' + (PL.i + 1) + "/" + PL.l.length + '</b>' : "") + (n ? '<a href="/c/' + esc(n) + '/">' + ic("book") + ' चिरजा ' + esc(n) + ' के बोल ›</a>' : "") + (k ? '<a class="mra" href="/kalakar/' + esc(k) + '/">' + ic("mic") + ' ' + esc(a) + '</a>' : '<span class="mra">' + esc(t || a) + '</span>') + '</div>' +
 '<iframe id="miniif" src="' + ytEmbed(v, st0) + '" title="' + esc(t || a) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-document.documentElement.classList.add("mpopen");
+document.documentElement.classList.add("mpopen"); csShuru(v, +n || 0, b.__cs !== undefined ? b.__cs : st0);
 var ifr = document.getElementById("miniif");
 ifr.onload = function () { try { ifr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); ["onStateChange", "onError"].forEach(function (x) { ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: [x], id: 1, channel: "widget" }), "*"); }); } catch (e) {} };
-document.getElementById("minix").onclick = function () { m.remove(); document.documentElement.classList.remove("mpopen"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } };
+document.getElementById("minix").onclick = function () { csBand(); m.remove(); document.documentElement.classList.remove("mpopen"); if (wlM) { try { wlM.release(); } catch (e) {} wlM = null; } };
 document.getElementById("minis").onclick = function () { var sm = !m.classList.contains("sm"); m.classList.toggle("sm", sm); store.set("minis2", sm ? "1" : "0"); this.innerHTML = ic(sm ? "grow" : "shrink"); placeP(m, "minipos"); };
 dragP(m, m.querySelector(".mh"), "minipos");
 document.getElementById("minif").onclick = function () { toggleVfav(m._it); };
@@ -1529,7 +1591,7 @@ return '<section class="jud noprint"><h3>इससे जुड़ा</h3>' +
 function lsnRow(c, n) { // v40.1: पाठ के ऊपर खुली वीडियो-पट्टी — ज़्यादा सुने पहले (क्रम बिल्ड में)
 var l = c.yv || []; if (!l.length) return "";
 return '<div class="bhj vtop noprint" id="bhj' + n + '"><div class="bhh"><svg class=ic aria-hidden=true><use href=#i-note /></svg> सुनें — ' + l.length + ' वीडियो <small>⭐ चिरजा-सम्राट, फिर चारण कलाकार — ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div><div class="bjr">' +
-l.map(function (v) { return bjCard(v, n); }).join("") + '</div></div>';
+l.map(function (v) { return bjCard(v, n, c.sy && c.sy.v.indexOf(v[0]) >= 0); }).join("") + '</div></div>';
 }
 function xtraHTML(c, n) { return related(c) + koshMore(c); }
 function xsum(c) { return "कलाकार और जुड़ी चिरजाएँ"; }
@@ -1541,11 +1603,11 @@ a.innerHTML = '<div class="ahead"><span class="n">' + n + '</span><div class="at
 '<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">' + ic("full") + '</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">' + WASVG + '</button>' +
 '<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">' + ic("share") + '</button><a class="ib pdfi" href="/pdf/c/' + n + '.pdf" download aria-label="PDF डाउनलोड">' + ic("pdf") + '</a>' +
 '<button class="ib fvb" type="button" data-fu="/c/' + n + '/" data-t="चिरजा ' + n + ': ' + esc(c.t) + '" data-s="चिरजा · ' + esc(c.tags.join(", ")) + '" aria-label="पसंद">' + ic("heart") + '</button></span></div>' +
-lsnRow(c, n) + '<div class="lyr"><div class="paper">' + c.s.map(function (s, si) {
+lsnRow(c, n) + (c.sy ? '<p class="syh noprint">👆 पंक्ति पर टैप करें — वीडियो वहीं से चलेगा</p>' : "") + '<div class="lyr"' + (c.sy ? ' data-sy="' + c.sy.h + '" data-syv="' + c.sy.v.join(" ") + '"' : "") + '><div class="paper">' + c.s.map(function (s, si) {
 return '<div class="st' + (s.k === "टेर" ? " tek" : "") + '">' + (s.h || (s.k === "दोहा" ? ["दोहा"] : [])).map(function (x) { return '<div class="h">' + esc(x) + '</div>'; }).join("") +
 s.l.map(function (l, li) { return '<div class="ln' + (ind[k++] ? " in" : "") + '" data-l="' + si + "-" + li + '"><span>' + nb(esc(l)) + '</span></div>'; }).join("") + '</div>';
 }).join("") + '</div></div>' + (c.rh || "") + '<details class="xtra noprint"' + (first ? ' open=""' : "") + '><summary>' + xsum(c) + '</summary><div class="xb">' + (first ? xtraHTML(c, n) : "") + '</div></details>';
-paintFav(a);
+paintFav(a); csTaiyar(a);
 return a;
 }
 var RDOFF = null;
