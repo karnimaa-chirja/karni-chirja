@@ -60,11 +60,8 @@ if OUT.exists():
 for f in ("mb.woff2",):
     shutil.copy(ROOT / "fonts" / f, OUT / "fonts" / f)
 import ui  # v43: चिह्न (sprite), emoji→चिह्न, हल्की फ़ाइलें
-(OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8")), encoding="utf-8")
-(OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))))), encoding="utf-8")
 shutil.copy(ROOT / "src/vendor/qr.js", OUT / "qr.js")
 shutil.copy(ROOT / "src/vendor/fb.js", OUT / "fb.js")  # v35 खाते: Firebase auth+firestore (ज़रूरत पर ही लोड)  # QR बनाने के लिए (शेयर-पत्र खुलने पर ही लोड)
-ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes()).hexdigest()[:8]
 # v43: data का अलग संस्करण — नया वीडियो/पाठ जुड़ते ही सबको ताज़ी सूची मिले (पहले 24 घंटे तक पुरानी रह सकती थी)
 DATA_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([ROOT / "data/chirja.json", ROOT / "data/chirja-layout.json", ROOT / "data/bhajan.json", *(ROOT / "data/kosh").glob("*.json"), *(ROOT / "data/sahitya").rglob("*.json"), *(ROOT / "tools").glob("*.py")]) if f.exists())).hexdigest()[:8]
 # पंक्ति अंदर खिसकी है या नहीं (मूल docx के हिसाब से) — पाठ नहीं बदलता, सिर्फ़ सजावट
@@ -84,7 +81,7 @@ def _roop(c):
     return h
 def ytcard(v, k, name, up, title, n, label=None, start=0, sy=False):
     return (f'<button class="yt bj" type="button" data-v="{v}" data-n="{n}" data-k="{k}" data-a="{e(name)}" data-t="{e(title)}"' + (f' data-s="{start}"' if start else "") + f' aria-label="{e(name)} की आवाज़ में सुनें">'
-            f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>' + ('<i class="syb">पंक्ति-साथ</i>' if sy else "") +
+            f'<img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>' + ('<i class="syb">★ स्पेशल</i>' if sy else "") +
             f'<b>{e(label or name)}</b><small>{e(up)}</small></button>')
 def vfmt(n):
     """6,00,088 → "6 लाख", 45,300 → "45 हज़ार" """
@@ -151,16 +148,35 @@ for _a, _z in ((12, 51), (20, 41), (44, 56)):
         for r, _sh in _m.values(): (_SH.add if _sh else _SH.discard)((r[0], _n))
 for _n, _L in YV.items():
     _L.sort(key=_vord(_n))
-# v65: चिरजा का साथ-साथ पाठ — वीडियो में हर पंक्ति का समय (tools/chirja_samay.py milao); पाठ का ढाँचा बदला हो तो नहीं
+# v65/v67: ★ स्पेशल — चिरजा का साथ-साथ पाठ: वीडियो में हर पंक्ति का समय (tools/chirja_samay.py milao); पाठ का ढाँचा बदला हो तो नहीं
+SPK = ["narayandan", "govinddan", "kalyansinghpalawat", "ratandan"]  # विक्रम जी का क्रम; फिर ज़्यादा सुने हुए
 SY, _syf = {}, ROOT / "data/chirja-samay/samay.json"
 _syd = json.load(open(_syf, encoding="utf-8")) if _syf.exists() else {}
+_sydur = {x["यूट्यूब"][-11:]: sum(int(float(t_ or 0)) * 60 ** i_ for i_, t_ in enumerate(reversed(str(x.get("अवधि") or 0).split(":")))) for x in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"] if x["यूट्यूब"][-11:] in _syd}
 shutil.rmtree(OUT / "samay/c", ignore_errors=True); (OUT / "samay/c").mkdir(parents=True)
 for c in D:
-    _m = {r[0]: _syd[r[0]]["T"] for r in YV.get(c["n"], []) if _syd.get(r[0], {}).get("n") == c["n"] and _syd[r[0]]["p"] == ",".join(str(len(x["l"])) for x in c["s"])}
+    _m = [r for r in YV.get(c["n"], []) if _syd.get(r[0], {}).get("n") == c["n"] and _syd[r[0]]["p"] == ",".join(str(len(x["l"])) for x in c["s"])]
+    _m.sort(key=lambda r: (SPK.index(r[1]) if r[1] in SPK else 9, -(r[5] or 0)))
+    _m = [r for r in _m if r[1] in SPK or (r[5] or 0) >= 10000] or [r for r in _m if (r[5] or 0) >= 1000][:1]
     if _m:
-        _js = json.dumps(_m, separators=(",", ":")); (OUT / f"samay/c/{c['n']}.json").write_text(_js, encoding="utf-8")
-        SY[c["n"]] = {"h": hashlib.md5(_js.encode()).hexdigest()[:8], "v": list(_m)}
-SYH = '<p class="syh noprint">👆 पंक्ति पर टैप करें — वीडियो वहीं से चलेगा</p>'
+        _js = json.dumps([[r[0], r[2], _sydur[r[0]], [[t_[0], *map(int, t_[1].split("-")), t_[2]] for t_ in _syd[r[0]]["T"]]] for r in _m], ensure_ascii=False, separators=(",", ":")); (OUT / f"samay/c/{c['n']}.json").write_text(_js, encoding="utf-8")
+        SY[c["n"]] = {"h": hashlib.md5(_js.encode()).hexdigest()[:8], "v": [[r[0], r[2]] for r in _m]}
+SPG = [f"/sahitya/isardas-ji/{x}/" for x in ("hariras", "deviyaan")]
+_h = lambda f_: ",".join([f_(f"/c/{n}/") for n in SY] + [f_(u) for u in SPG])
+SPCSS = (_h(lambda u: f'a[href="{u}"]>.n') + "," + ",".join(f'article[data-n="{n}"]>.ahead>.n' for n in SY) + "{background:var(--sp)!important;color:#fff!important;position:relative}"
+         + _h(lambda u: f'a[href="{u}"]>.n::after') + "," + ",".join(f'article[data-n="{n}"]>.ahead>.n::after' for n in SY) + '{content:"★";position:absolute;right:-5px;top:-7px;font-size:15px;line-height:1;color:#FFC93C;-webkit-text-stroke:.6px #6B2FA0}'
+         + _h(lambda u: f'a[href="{u}"] .t::after') + "," + ",".join(f'a.hb[href="{u}"]>b::after' for u in SPG) + '{content:"★ स्पेशल";display:inline-block;margin-left:7px;padding:0 8px;border-radius:9px;background:var(--sp);color:#fff;font-size:11.5px;font-weight:700;line-height:19px;vertical-align:2px;white-space:nowrap}')
+def spx(n):
+    """चिरजा के सबसे ऊपर बैंगनी बटन — app.js के spx() से अक्षरशः एक जैसा"""
+    if n not in SY: return ""
+    V = SY[n]["v"]; o, d_ = [], {V[0][1]}
+    for v, a in V[1:]:
+        if a not in d_ and len(o) < 4: d_.add(a); o.append(f'<button class="chip spv" type="button" data-v="{v}">{e(a)}</button>')
+    return (f'<div class="spx noprint"><button class="spb" type="button" data-v="{V[0][0]}"><i class="sps">★</i><span><b>स्पेशल: साथ-साथ पाठ</b><small>{e(V[0][1])} · टैप करें, पंक्ति अपने-आप चलेगी</small></span></button>'
+            + (f'<div class="spvs"><span>दूसरी आवाज़</span>{"".join(o)}</div>' if o else "") + '</div>')
+(OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
+(OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__SP__", json.dumps(list(SY))))), encoding="utf-8")
+ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes()).hexdigest()[:8]
 def _extra(c):
     x = {}
     if c["n"] in SY: x["sy"] = SY[c["n"]]
@@ -380,7 +396,7 @@ SBAR = ('<div class="sbar"><div class="srch"><span class="si">' + ui.ic("search"
         '<button id="kpb" type="button" aria-label="अक्षर पैड">क ख</button></div><div class="kp" id="kp">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in KEYS)
         + '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>'
         '<div class="chips" id="chips"><button class="chip on" type="button" data-t="">सभी <small>' + str(len(D)) + '</small></button>'
-        + "".join(f'<button class="chip" type="button" data-t="{t}">{nm} <small>{cnt[t]}</small></button>' for t, _, nm in DEVI + DEVI2 if cnt.get(t)) + '</div></div>')
+        + (f'<button class="chip spc" type="button" data-t="★">★ स्पेशल <small>{len(SY)}</small></button>' if SY else "") + "".join(f'<button class="chip" type="button" data-t="{t}">{nm} <small>{cnt[t]}</small></button>' for t, _, nm in DEVI + DEVI2 if cnt.get(t)) + '</div></div>')
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — नंबर, पहले अक्षर या English से खोजें, बोल पढ़ें और साथ गाएँ।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header>{SBAR}<div class="wrap"><div id="mtop"></div><ul class="list card" id="res">{rows}</ul><div id="kdevi"></div>' + (f'<a class="card srow" href="{SLSU}"><span class="n">📖</span><span class="ax"><b>शक्ति लीला सागर — 107 चिरजाएँ</b><small>पुस्तक के क्रम से · सोहनदान जी सिंहढायच</small></span><i class="cv">›</i></a>' if SLS else "") +
      f'<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>{ui.ic("pdf")} पूरी पुस्तक PDF</a><button class="act" id="off" type="button">{ui.ic("phone")} बिना नेट के लिए रखें</button></div>{FOOT}</div>',
@@ -466,7 +482,7 @@ def bhajan_block(n):
     l = YV.get(n)
     if not l:
         return ""
-    cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7], x[0] in SY.get(n, {"v": ()})["v"]) for x in l)
+    cards = "".join(ytcard(x[0], x[1], x[2], (f"{vfmt(x[5])} बार सुना गया" if x[5] else x[3]), x[4], n, None, x[7], x[0] in {y[0] for y in SY.get(n, {"v": ()})["v"]}) for x in l)
     return (f'<div class="bhj vtop noprint" id="bhj{n}"><div class="bhh">🎵 सुनें — {len(l)} वीडियो <small>⭐ चिरजा-सम्राट, फिर चारण कलाकार — ज़्यादा सुने पहले · बाएँ सरकाएँ, टैप करें — वीडियो चलता रहेगा, पाठ साथ पढ़ें</small></div>'
             f'<div class="bjr">{cards}</div></div>')
 def same_mata(c, k=3):
@@ -494,7 +510,7 @@ def kosh_more(c):
     t = c["tags"][0]
     return f'<details class="kdet noprint" data-d="{t}"><summary>{ui.ic("books")} {DN.get(t, t)} की और रचनाएँ <small>ज्ञान-कोश से</small></summary></details>'
 WA_B = ui.ic("wa")
-def sya(n): return f' data-sy="{SY[n]["h"]}" data-syv="{" ".join(SY[n]["v"])}"' if n in SY else ""
+def sya(n): return f' data-sy="{SY[n]["h"]}"' if n in SY else ""
 def article(c, first=True):
     """एक चिरजा का पूरा लेख — app.js के chirjaArticle() से अक्षरशः एक जैसा (check_site.py मिलाता है)"""
     n = c["n"]
@@ -503,7 +519,7 @@ def article(c, first=True):
             f'<button class="ib" type="button" data-a="pm" aria-label="पाठ-मोड: बड़े अक्षर, एक-एक अंतरा">{ui.ic("full")}</button><button class="ib wa" type="button" data-a="wa" aria-label="WhatsApp पर भेजें">{WA_B}</button>'
             f'<button class="ib" type="button" data-sh="sheet" aria-label="शेयर — लिंक, QR, दूसरे ऐप">{ui.ic("share")}</button><a class="ib pdfi" href="/pdf/c/{n}.pdf" download aria-label="PDF डाउनलोड">{ui.ic("pdf")}</a>'
             f'<button class="ib fvb" type="button" data-fu="/c/{n}/" data-t="चिरजा {n}: {e(c["t"])}" data-s="चिरजा · {e(", ".join(c["tags"]))}" aria-label="पसंद">{ui.ic("heart")}</button></span></div>'
-            f'{bhajan_block(n)}{SYH if n in SY else ""}<div class="lyr"{sya(n)}>{stanzas(c)}</div>{roop_html(c)}<details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
+            f'{spx(n)}{bhajan_block(n)}<div class="lyr"{sya(n)}>{stanzas(c)}</div>{roop_html(c)}<details class="xtra noprint" open><summary>{xsum(c)}</summary><div class="xb">{related(c)}{kosh_more(c)}</div></details></article>')
 def xsum(c):
     return "कलाकार और जुड़ी चिरजाएँ"
 for c in D:
@@ -738,6 +754,17 @@ DOORS = "".join(f'<a class="door" href="{u}">{ic}<b>{t}</b><small>{x}</small></a
     ("/chirja/", ti("diya"), "चिरजाएँ", f"{len(D)} पाठ"), ("/mata/", ti("temple"), "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ"),
     ("/kalakar/", ti("mic"), "कलाकार", f"{len(ALLB):,} वीडियो"), ("/sahitya/", ti("book"), "साहित्य", f"{len(_books)} ग्रंथ"),
     ("/kosh/", ti("books"), "ज्ञान-कोश", "कवि · छंद"), ("/pasand/", ti("heart"), "मेरी पसंद", "प्लेलिस्ट")))
+# v67: ★ स्पेशल — मुख्य पेज की पट्टी और /special/ (दिखाने के लिए सीधा पेज)
+SPH = (f'<section class="sph"><a class="sphh" href="/special/"><i class="sps">★</i><span><b>स्पेशल: साथ-साथ पाठ</b><small>हरिरस, देवियांण और {len(SY)} चिरजाएँ — गाने के साथ पंक्ति अपने-आप पीली</small></span><i class="cv">›</i></a>'
+       '<div class="sphr"><a href="/sahitya/isardas-ji/hariras/">हरिरस</a><a href="/sahitya/isardas-ji/deviyaan/">देवियांण</a>' + "".join(f'<a href="/c/{n}/">{n}</a>' for n in SY) + '</div></section>') if SY else ""
+if SY:
+    _ga = lambda u, t, x: f'<li><a href="{u}"><span class="n">{ui.ic("book")}</span><span><span class="t">{t}</span><span class="tags">{x}</span></span><i class="cv">›</i></a></li>'
+    page("/special/", f"★ स्पेशल: साथ-साथ पाठ — हरिरस, देवियांण और {len(SY)} चिरजाएँ | {NAME}", "गाने के साथ पंक्ति अपने-आप पीली होती है। हरिरस, देवियांण और करणी माँ की चिरजाएँ — पंक्ति पर टैप करें, वहीं से सुनें; बड़े अक्षर और स्पीड सामने।",
+         f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>★ स्पेशल</h1></div>{HZ}</header><div class="wrap" data-sahitya>'
+         '<div class="card spi"><b>गाने के साथ पाठ अपने-आप चलता है</b><ul><li><i>1</i>बैंगनी बटन दबाएँ, या किसी भी पंक्ति पर अंगुली रखें — वहीं से चलेगा</li><li><i>2</i>जो पंक्ति गाई जा रही है वह पीली; पेज खुद सरकता है</li><li><i>3</i>ऊपर A− A+ से अक्षर, नीचे 1× से 2× तक स्पीड</li></ul></div>'
+         '<div class="sech"><h2>महात्मा ईसरदास जी</h2></div><ul class="list card">' + _ga(SPG[0], "हरिरस", "पूरा पाठ · 71 मिनट") + _ga(SPG[1], "देवियांण", "पूरा पाठ · 17 मिनट") + f'</ul><div class="sech"><h2>चिरजाएँ <small>{len(SY)}</small></h2></div><ul class="list card">'
+         + "".join(f'<li><a href="/c/{n}/"><span class="n">{n}</span><span><span class="t">{e(CT[n])}</span><span class="tags">{e(" · ".join(dict.fromkeys(a_ for _, a_ in SY[n]["v"])))}</span></span><i class="cv">›</i></a></li>' for n in SY) + f'</ul>{FOOT}</div>')
+    KURLS.append("/special/")
 # v42: चलती फ़ोटो-पट्टी — [चित्र, नाम, छोटी पंक्ति, पता]; नई फ़ोटो devi/ या slide/ में डालते ही अपने-आप
 def _sl():
     L = [("hero", "जागरण में सब साथ गाएँ", f"{len(D)} चिरजाएँ, एक जगह", "/chirja/")]
@@ -773,7 +800,7 @@ HOME = (
     f'<nav class="doors" aria-label="मुख्य द्वार">{DOORS}</nav>'
     + '<div class="adsv">' + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन</b><small><span class="adl">देशनोक व दूसरे धाम · माँ चुनें · </span>{len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") + APPSV + '</div>' +
     f'<form class="numbar nb2" id="nf" action="/chirja/"><label class="nbl" for="ni"><b>चिरजा नंबर</b><small>जागरण में सब साथ गाएँ</small></label><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form>'
-    '<div class="card aaj" id="cont"></div>' + f'<div class="card aaj" id="aaj">{AAJ}</div>'
+    + SPH + '<div class="card aaj" id="cont"></div>' + f'<div class="card aaj" id="aaj">{AAJ}</div>'
     f'<div class="duo" id="duo">{ACCB}</div>'
     + MRING + (f'<div class="sech"><h2>करणी माँ के परचे</h2><a href="/mata/karni/charitra/">सभी {len(_KP)} ›</a></div>' + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "") + ARING +
     '<div id="hfav"></div>' + hot_html() +

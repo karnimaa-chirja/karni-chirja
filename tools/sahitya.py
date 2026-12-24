@@ -135,7 +135,7 @@ def sbtn(book, n=0):
     if not s or (n and not any(x[1] == n for x in s["_"]["T"])): return ""
     import ui
     mi = round(s["_"]["d"] / 60)
-    return (f'<button class="saath noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद साथ-साथ सुनें" if n else "साथ-साथ पाठ करें"}</b>'
+    return (f'<button class="saath spk noprint" type="button" data-tf="{s["_u"]}" data-yv="{s["_"]["v"]}" data-c="{n or 0}"><span class="ai">{ui.ic("play")}</span><span><b>{"यह छंद साथ-साथ सुनें" if n else "★ स्पेशल: साथ-साथ पाठ"}</b>'
             f'<small>{e(s["_"]["a"])}{"" if n else f" · {mi} मिनट"}<br>{"" if n else "जो पंक्ति चले वह पीली · "}किसी भी पंक्ति पर टैप करें, वहीं से चलेगा</small></span></button>')
 
 

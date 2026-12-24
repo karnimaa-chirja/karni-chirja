@@ -73,6 +73,7 @@ def parakh(only):
 CH = {c["n"]: c for c in json.load(open(ROOT / "public/data.json", encoding="utf-8"))}  # साइट पर दिखने वाला मुख्य रूप ही
 BADLE = {6, 8, 9, 40, 44, 47, 49}  # इनके पुराने जवाब (बिना "x") दूसरे रूप के पाठ से थे — काम के नहीं
 def panktiyan(n): return [(f"{a}-{b}", l) for a, x in enumerate(CH[n]["s"]) for b, l in enumerate(x["l"])]
+SPK = ["narayandan", "govinddan", "kalyansinghpalawat", "ratandan"]  # build.py जैसा
 def suchi():
     """[(पट्टी में क्रम, चिरजा, वीडियो, अवधि)] — पक्के मिलान, एक ही चिरजा वाले, 1–20 मिनट; पहले हर चिरजा का पहला"""
     B = {}
@@ -80,12 +81,15 @@ def suchi():
         if x.get("चिरजा"): B.setdefault(x["यूट्यूब"][-11:], []).append(x)
     out = []
     for c in json.load(open(ROOT / "public/data.json", encoding="utf-8")):
-        k = 0
         for r in c.get("yv") or []:
             x = B.get(r[0], [])
             if len(x) != 1 or x[0].get("शायद") or x[0].get("शुरू") or not 60 < sec(x[0].get("अवधि")) < 1200: continue
-            out.append((k, c["n"], r[0], int(sec(x[0]["अवधि"])))); k += 1
-    return sorted(out)
+            w = x[0]["कलाकार"]; out.append(((SPK.index(w) if w in SPK else 9, -(x[0].get("views") or 0)), c["n"], r[0], int(sec(x[0]["अवधि"]))))
+    kr, res = {}, []  # v67: हर चिरजा में विक्रम जी का कलाकार-क्रम, फिर ज़्यादा सुने हुए
+    for w, n, v, d in sorted(out):
+        if w[0] == 9 and -w[1] < 1000: continue
+        res.append((kr.get(n, 0), n, v, d)); kr[n] = kr.get(n, 0) + 1
+    return sorted(res)
 def load(v):
     J = json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
     return {"bar": []} if J.get("n") in BADLE and "x" not in J else J
