@@ -29,6 +29,8 @@ SANTX = {}  # संत-पेज पर रचनाओं के ऊपर: {i
 AUR = []  # बिना पूरे पाठ वाले कवि: [(पता, नाम, छोटी पंक्ति)]
 CHX = lambda b, c: ""  # छंद-पेज पर पाठ के ऊपर (जैसे वीडियो)
 BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
+ADHIK, NICHE = {}, {}  # v70: संत-पेज पर और रचनाओं के कार्ड · सबसे नीचे के जुड़ाव (sangrah.py से)
+UPAR = BEECH = KAVI = ""  # v70: /sahitya/ का परिचय और पट्टी · ग्रंथ और स्तुतियाँ · सदी के क्रम में कवि
 FEATX = ""  # v69: हरिरस और देवियांण की पोथियाँ (build.py भरता है)
 
 def runs(pg, rr, sup_href=None):
@@ -370,15 +372,12 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                      f'<small>{f"{len(s.books)} रचनाएँ" if len(s.books) > 1 else "1 रचना"} · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small></span></a>')
     for u_, n_, t_ in AUR:
         cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small></span></a>')
-    total_ch = sum(len(b.chh) for s in sants for b in s.books)
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
     FEAT = ("hariras", "deviyaan")
     fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
     feat = f'<h2 class="sec">महात्मा ईसरदास जी के अमर ग्रंथ</h2>{FEATX}' if fb else ""
     put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
-        BAN + f'<p class="intro">संतों और चारण कवियों के ग्रंथ, मूल पाठ, हिन्दी व्याख्या और शब्दार्थ के साथ। अभी {len(sants)} संत, '
-        f'{sum(len(s.books) for s in sants)} ग्रंथ, {total_ch} छंद। आगे और ग्रंथ जुड़ते रहेंगे।</p>' +
-        feat + f'<h2 class="sec">संत और कवि</h2><div class="sants">{"".join(cards)}</div><!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
+        BAN + UPAR + feat + BEECH + f'<h2 class="sec" id="kavi">संत और कवि</h2><div class="sants">{"".join(cards)}</div>{KAVI}<!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
 
     for s in sants:
         own, about = [], []
@@ -409,13 +408,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
             f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
-            f'<small>{len(s.books) + len(other_own)} {"रचनाएँ" if len(s.books) + len(other_own) > 1 else "रचना"}</small></div></div>' +
+            f'<small>{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}</small></div></div>' +
             (f'<a class="card srow" href="/kalakar/{e(s.meta["कलाकार"])}/"><span class="n">🎤</span><span class="ax"><b>इनकी आवाज़ में सुनें</b><small>कलाकार पेज — इनके गाए सारे वीडियो</small></span><i class="cv">›</i></a>' if s.meta.get("कलाकार") else "") +
             (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
-            SANTX.get(s.id, "") + (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own])}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
+            SANTX.get(s.id, "") + (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own] + ADHIK.get(s.id, []))}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
             (f'<h2 class="sec">इनके बारे में ग्रंथ</h2><div class="books">{"".join(about)}</div>' if about else "") +
             (f'<h2 class="sec">इनके द्वारा संपादित ग्रंथ</h2><div class="books">{"".join(sampadit)}</div>' if sampadit else "") +
-            (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else ""),
+            (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else "") + NICHE.get(s.id, ""),
             h1=s.name)
 
         for b in s.books:
@@ -542,7 +541,8 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                          sbtn(b, n) + CHX(b, c) + f'<div class="st mool lyr">{mool}</div>' +
                          ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
-                put(b.chh_url(n), f'{lab} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
+                ek = sum(chhand_label(x[1]) == lab for x in b.chh) < 2; pahli = plain((mp if is_lines(mp) else [mp])[0])[:34].rsplit(" ", 1)[0].strip(" ,।॥|")  # v70: एक ही नाम के कई छंद हों तो शीर्षक में पहली पंक्ति भी
+                put(b.chh_url(n), f'{lab}{"" if ek else ": " + pahli} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
                     inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"],
                     ld=[{"@context": "https://schema.org", "@type": "Chapter", "name": f'{d["शीर्षक"]} — {lab}', "position": n, "inLanguage": "raj", "url": SITE_ + b.chh_url(n),
                          "isPartOf": {"@type": "Book", "name": d["शीर्षक"], "url": SITE_ + b.base}},

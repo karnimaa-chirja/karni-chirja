@@ -63,7 +63,7 @@
         ]
       },
       {
-        "source": "@(app.css|app.js|data.json|qr.js|fb.js|search-bhajan.json|search-sahitya.json|search-ent.json|kalakar.json|kosh.json|kosh-rel.json|mata.json)",
+        "source": "@(app.css|app.js|data.json|qr.js|fb.js|search-bhajan.json|search-sahitya.json|search-ent.json|search-sangrah.json|gaon.json|kalakar.json|kosh.json|kosh-rel.json|mata.json)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -406,6 +406,321 @@
       {
         "source": "/kalakar/kanchanvarshabithusinthal/",
         "destination": "/kalakar/kanchanvarshabithusinthal2/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/23/",
+        "destination": "/sahitya/isardas-ji/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/55/",
+        "destination": "/sahitya/kesari-singh-ji/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/122/",
+        "destination": "/sahitya/aasaji-rohadiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/157/",
+        "destination": "/sahitya/alunath-kaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/53/",
+        "destination": "/sahitya/dursa-adha/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/103/",
+        "destination": "/sahitya/prithviraj-rathore/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/105/",
+        "destination": "/sahitya/sanyaji-jhula/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/35/",
+        "destination": "/sahitya/mehaji-vithu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/125/",
+        "destination": "/sahitya/nandan-barhath/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/128/",
+        "destination": "/sahitya/chauth-vithu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/43/",
+        "destination": "/sahitya/narharidas-barhath/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/207/",
+        "destination": "/sahitya/kalyandas-gadan/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/303/",
+        "destination": "/sahitya/tejsi-khidiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/183/",
+        "destination": "/sahitya/karnidan-kaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/143/",
+        "destination": "/sahitya/pahadkhan-adha/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/139/",
+        "destination": "/sahitya/himmata-dholi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/78/",
+        "destination": "/sahitya/hamirdan-ratnu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/72/",
+        "destination": "/sahitya/brahmdas-vithu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/177/",
+        "destination": "/sahitya/hukmichand-khidiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/10/",
+        "destination": "/sahitya/brahmanand-swami/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/24/",
+        "destination": "/sahitya/bankidas-asiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/126/",
+        "destination": "/sahitya/opa-adha/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/74/",
+        "destination": "/sahitya/mahadan-mehdu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/12/",
+        "destination": "/sahitya/kisnaji-adha/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/63/",
+        "destination": "/sahitya/kriparam-khidiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/154/",
+        "destination": "/sahitya/nathuram-lalas/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/172/",
+        "destination": "/sahitya/chainji-sandu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/121/",
+        "destination": "/sahitya/bagsiram-ratnu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/6/",
+        "destination": "/sahitya/swarupdas-swami/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/44/",
+        "destination": "/sahitya/ramnath-kaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/80/",
+        "destination": "/sahitya/kandas-mehdu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/40/",
+        "destination": "/sahitya/gangaram-bogsa/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/16/",
+        "destination": "/sahitya/suryamal-mishran/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/21/",
+        "destination": "/sahitya/saman-bai/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/110/",
+        "destination": "/sahitya/ganeshpuri-swami/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/138/",
+        "destination": "/sahitya/modji-asiya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/66/",
+        "destination": "/sahitya/vajmal-mehdu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/17/",
+        "destination": "/sahitya/umardan-lalas/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/167/",
+        "destination": "/sahitya/pingalshi-narela/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/13/",
+        "destination": "/sahitya/hinglajdan-kaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/171/",
+        "destination": "/sahitya/kishorsingh-barhaspatya/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/169/",
+        "destination": "/sahitya/pravin-sagar/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/60/",
+        "destination": "/sahitya/meghani-zaverchand/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/83/",
+        "destination": "/sahitya/sohandan-ji/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/26/",
+        "destination": "/kosh/kavi/8/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/29/",
+        "destination": "/kosh/kavi/28/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/86/",
+        "destination": "/kosh/kavi/41/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/88/",
+        "destination": "/kosh/kavi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/101/",
+        "destination": "/kosh/kavi/7/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/104/",
+        "destination": "/kosh/kavi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/106/",
+        "destination": "/kosh/kavi/32/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/119/",
+        "destination": "/kosh/kavi/67/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/152/",
+        "destination": "/kosh/kavi/38/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/165/",
+        "destination": "/kosh/kavi/73/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/170/",
+        "destination": "/kosh/kavi/7/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/176/",
+        "destination": "/kosh/kavi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/187/",
+        "destination": "/kosh/kavi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/188/",
+        "destination": "/sahitya/kandas-mehdu/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/196/",
+        "destination": "/kosh/kavi/41/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/209/",
+        "destination": "/kosh/kavi/1/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/211/",
+        "destination": "/kosh/kavi/108/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/212/",
+        "destination": "/kosh/kavi/",
+        "type": 301
+      },
+      {
+        "source": "/kosh/kavi/220/",
+        "destination": "/kosh/kavi/",
         "type": 301
       }
     ]

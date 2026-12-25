@@ -304,3 +304,50 @@ html.jagon .pos{display:none}html.safull #jagb{display:none}html.bw #jagb{backgr
 #jagran .cr>a{display:flex;align-items:center;gap:10px}#jagran .cr>a>span:last-child{flex:1;min-width:0}#jagran .n{flex:none;width:36px;height:36px}
 .ojg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:0 0 10px;border:0;border-radius:14px;background:var(--wall);color:var(--khadi);font:600 16px "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.ojg .ic{width:20px;height:20px}
 #jagran .cr{min-height:68px}#jagran .jr{min-height:58px}
+
+/* ---------- v70: संग्रह — पुराने कवि, मूल पाठ, विषय, समाज (tools/sangrah.py) ---------- */
+/* पोथी का पन्ना: भाग के नाम हिंगलू (लाल) से, हर छंद अलग, लंबी पंक्ति टूटे तो अंदर खिसकी */
+.gr{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:6px 14px 12px;margin:14px 0;font-size:calc(var(--fs)*.9);line-height:1.68}
+.gr .gc{position:relative;padding:11px 26px 11px 0;content-visibility:auto;contain-intrinsic-size:auto 150px;scroll-margin-top:calc(var(--hd) + 12px)}
+.gr .gc+.gc{border-top:1px solid var(--line)}
+.gr .ln{padding-left:1em;text-indent:-1em;overflow-wrap:break-word}.gr .gd .ln{padding:0;text-indent:0;font-size:.94em}.gr .gd .ln+.ln{margin-top:8px}
+.gr .gh{margin:20px 0 2px;color:var(--mar);font:400 1.02em/1.4 Yatra,"Noto Sans Devanagari",sans-serif}.gr>.gh:first-child{margin-top:8px}.gr .gh+.gc{border-top:0;padding-top:4px}
+.gr .gc:target{background:var(--tek);margin:0 -14px;padding-left:14px;padding-right:40px}
+a.gn{position:absolute;right:-8px;top:6px;width:36px;height:36px;color:var(--mute);opacity:.62}
+a.gn::before{content:"";position:absolute;inset:9px;background:currentColor;-webkit-mask:var(--bhejo) center/contain no-repeat;mask:var(--bhejo) center/contain no-repeat}
+:root{--bhejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4m0 0L8 8m4-4 4 4M5 13v7h14v-7'/%3E%3C/svg%3E")}
+.gtb{overflow-x:auto;margin:8px 0}.gtb table{border-collapse:collapse;font-size:.8em;line-height:1.45}.gtb td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.gbi{padding-bottom:22px}.gbi .bcount{display:block;margin-top:2px}
+.kby{display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:var(--khadi);text-decoration:none;font-size:15.5px;line-height:1.3;max-width:calc(100% - 104px)}.kby small{display:block;color:#F5D8C5;font-size:13px}
+.sp.xs{width:44px;height:44px;font-size:19px;box-shadow:0 0 0 2px var(--gold)}.srow .sp.xs{width:44px;height:44px}
+.rst{margin:0 0 8px}.gsrc{font-size:13.5px;line-height:1.6;color:var(--mute);margin:14px 2px}.gsrc a{color:var(--mar)}
+.gvs .kc{flex:none;width:200px;scroll-snap-align:start}
+/* कवि: गोल चेहरे */
+.kvg{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;min-width:0;scroll-snap-align:start}
+.kvg .sp{margin:4px 0 9px}.kvg b{font:400 14.5px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.kvg small{font-size:12px;line-height:1.35;color:var(--mute)}
+.kvs.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;margin:4px 0 6px}.kvs.k4 .kvg{width:auto}
+.sdh{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar);margin:20px 0 10px}.sdh small{font:400 13px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute)}
+.kprc p{margin:0 0 10px;line-height:1.7}.kprc dl,.shbd dl{margin:0}.kprc dl div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}.kprc dt{flex:none;width:52px;color:var(--mute)}.kprc dd{margin:0;min-width:0}.kprc dd a{color:var(--mar)}
+.kprc,.shbd{margin-top:12px}
+/* पुरानी तस्वीरें: खड़िया के काग़ज़ पर */
+.ptf{margin:14px 0;padding:10px;background:var(--card);box-shadow:var(--sh);border-radius:4px}.ptf img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--tek)}.ptf figcaption{font-size:14.5px;line-height:1.55;color:var(--mute);padding:9px 2px 0}.ptf figcaption b{font:400 17px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.ptf a{color:var(--mar)}
+.ptg{display:grid;gap:4px}@media(min-width:640px){.ptg{grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}}
+/* विषय */
+.vhr{align-items:flex-start}.vhr p{margin:4px 0 0;color:#F5D8C5;font-size:15px;line-height:1.55}.vhr .prg.bd{width:76px;height:76px;background:none;box-shadow:0 0 0 2px var(--haldi);color:var(--haldi)}.vhr .prg.bd svg{width:42px;height:42px}
+.vsr small{font-size:12px;color:var(--mute);margin-top:-6px}.vsr a{gap:9px}
+.kdb{margin-top:10px;background:var(--card);border-radius:16px;box-shadow:var(--sh)}.kdb .books{padding:0 0 4px;gap:0}.kdb .book{box-shadow:none;border-radius:0;border-top:1px solid var(--line)}
+/* समाज */
+.shbd dl div{padding:9px 0;border-top:1px solid var(--line)}.shbd dl div:first-child{border-top:0}.shbd dt a{font:400 17.5px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar);text-decoration:none}.shbd dd{margin:2px 0 0;font-size:15px;line-height:1.6}
+.shk{margin:0 0 12px;scroll-margin-top:calc(var(--hd) + 10px)}.shk h3{margin:0;font-size:19px}.shk h3 small{font:400 13.5px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute)}.shk p{margin:5px 0 0;font-size:15px;line-height:1.6}.shk .jl{color:var(--mute);font-size:14px}.shk .kvs{margin:10px -12px 0}.shk>.chip{margin-top:10px;display:inline-flex}
+/* कोश: जिनका पाठ यहीं है */
+.kr em{display:inline-block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--oran)}.kr.yh .ext{font-size:22px;line-height:1}
+html.bw .gr,html.bw .ptf{border:2px solid #000;box-shadow:none}html.bw .gr .gc+.gc{border-top:1.5px dashed #000}html.bw .gr .gh,html.bw a.gn{color:#000;opacity:1}html.bw .ptf img{filter:grayscale(1) contrast(1.2)}html.bw .vhr .prg.bd{box-shadow:0 0 0 2px #000}
+@media(max-width:350px){.kvs.k4{grid-template-columns:repeat(3,1fr)}}
+@media print{a.gn,.kby,.gvs,.kvs{display:none}.gr{box-shadow:none;padding:0}}
+/* पोथी पर लंबा नाम: लाल रेखाओं के अंदर ही */
+.cov.cf.lng{padding:0 13px 5px}.cov.sm.cf.lng{padding:0 14px 6px}.hb .cov.cf.lng{padding:0 17px 6px}.cov.cf>span{max-width:100%;overflow-wrap:anywhere}
+.kmeta a.kv{color:var(--mar)}
+.gkh{width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:12px 0}
+.cov.cf.xl,.cov.sm.cf.xl{font-size:11.5px}.hb .cov.cf.xl{font-size:13px}
+.cov.sm.cf{padding:0 14px 6px}
+#purane,#granth,#stuti,#kavi,#vishay,#kosh{scroll-margin-top:118px}

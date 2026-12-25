@@ -25,25 +25,86 @@ def maa_vids_all(V):
     return [v for v in V if re.search(r"चिरजा|माता|माँ|मां|भवानी|रातीजगा|देवी", v["t"] + v["on"])]
 
 
-def slug(i):
-    return str(i)
-
-
-TILES = ""
+TILES = VISHAY = ""  # VISHAY: विषय की पट्टी (sangrah.py से)
 KAVI = []  # [(नाम, पता, रचनाओं की संख्या)] — सर्व-खोज के लिए
+LOC = {}   # v70: charans.org का पता → हमारा अपना पेज, जहाँ पूरा पाठ है (sangrah.py भरता है)
+LINK = {}  # v70: कवि का नाम → उनका पेज (/sahitya/<id>/ या /kosh/kavi/N/)
+VT, _D = {}, {}
+NOTE = (f'<p class="knote">📌 ये रचनाएँ <a href="{SRC}" target="_blank" rel="noopener">charans.org</a> पर हैं और उनके कवियों की अपनी हैं। '
+        'दबाते ही पूरा पाठ वहीं खुलेगा। जिन पर "पूरा पाठ यहीं" लिखा है, वे इसी साइट पर हैं।</p>')
+
+
+def load(ROOT):
+    """सूची एक बार पढ़ना"""
+    if not _D:
+        _D.update(json.loads((ROOT / "data/kosh/charans-org.json").read_text(encoding="utf-8")))
+        VT.update({v["v"]: v for v in _D["videos"]})
+        for r in _D["rows"]: r["t"] = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]+", " ", r["t"]).strip()  # शीर्षक के सजावटी 🌹 सूची में नहीं
+    return _D
+
+
+def ytbtn(vid):
+    v = VT.get(vid, {"t": ""})
+    return (f'<button class="yt bj" data-v="{vid}" data-n="" data-k="" data-a="{e(v["t"] or "वीडियो")}" data-t="{e(v["t"])}" type="button" aria-label="वीडियो चलाएँ: {e(v["t"])}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
+            + (f'<b>{e(v["t"])}</b>' if v["t"] else "") + '</button>')
+
+
+def row(r, show_poet=True):
+    """एक पंक्ति. पसंद का ♡ app.js (dil) खुद लगाता है और नाम-पता पास वाले लिंक से लेता है, इसलिए पेज आधा हल्का"""
+    lo = LOC.get(r["u"].replace(SRC, ""))
+    meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else [])
+    yt = f'<div class="ytg kyts">{"".join(ytbtn(v) for v in r["yt"])}</div>' if r["yt"] else ""
+    a = f'<a href="{lo}">' if lo else f'<a href="{e(r["u"])}" target="_blank" rel="noopener">'
+    return (f'<li class="kr{" yh" if lo else ""}">{a}<span class="n">{VICON.get(r["v"], "📄")}</span><span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span>'
+            + ('<em>पूरा पाठ यहीं</em>' if lo else "") + f'</span><i class="ext">{"›" if lo else "↗"}</i></a>{yt}</li>')
+
+
+def rlist(rs, show_poet=True, first=0):
+    rs = sorted(rs, key=lambda r: r["u"].replace(SRC, "") not in LOC)  # जिनका पाठ यहीं है वे पहले
+    li = [row(r, show_poet) for r in rs]
+    if first and len(li) > first + 3:  # कुछ सामने, बाकी एक टैप पर
+        return f'<ul class="list klist">{"".join(li[:first])}</ul><details class="kdx"><summary>बाकी {len(li) - first} देखें</summary><ul class="list klist">{"".join(li[first:])}</ul></details>'
+    return f'<ul class="list klist{" lng" if len(li) > 150 else ""}">{"".join(li)}</ul>'
+
+
+def by_vidha(rs, show_poet=True, first=0):
+    g = defaultdict(list)
+    for r in rs:
+        g[r["v"]].append(r)
+    out, chips = [], []
+    for v in sorted(g, key=lambda x: VORDER.index(x) if x in VORDER else 99):
+        k = "v" + str(VORDER.index(v) if v in VORDER else 99)
+        chips.append(f'<a class="chip" href="#{k}">{VICON.get(v, "")} {e(v)} <small>{len(g[v])}</small></a>')
+        out.append(f'<h2 class="sec" id="{k}">{VICON.get(v, "")} {e(v)} <small class="cnt">{len(g[v])}</small></h2><div class="box kbx">{rlist(g[v], show_poet, first)}</div>')
+    return (f'<div class="chips">{"".join(chips)}</div>' if len(chips) > 1 else "") + "".join(out)
+
+
+def pate(ROOT):
+    """कवि → पक्का नंबर (data/kosh/kavi-id.json). नया कवि आए तो अगला नंबर अपने-आप, पुराना कभी नहीं बदलता"""
+    p = ROOT / "data/kosh/kavi-id.json"; J = json.loads(p.read_text(encoding="utf-8")); N = J["नंबर"]; naye = []
+    for n, _ in Counter(r["p"] for r in load(ROOT)["rows"] if r["p"]).most_common():
+        if n not in N: N[n] = max([*N.values(), *map(int, J["मुड़े"])]) + 1; naye.append(n)
+    if naye: p.write_text(json.dumps(J, ensure_ascii=False, indent=1), encoding="utf-8"); print("  + कोश में नए कवि:", ", ".join(naye))
+    LINK.update({n: f"/sahitya/{J['साहित्य'][n]}/" if n in J["साहित्य"] else f"/kosh/kavi/{i}/" for n, i in N.items()})
+    # पुराने पते → नए (firebase.json में 301)
+    mod = {f"/kosh/kavi/{N[n]}/": f"/sahitya/{s}/" for n, s in J["साहित्य"].items() if n in N}
+    ulta = {i: n for n, i in N.items()}
+    for o, i in J["मुड़े"].items(): mod[f"/kosh/kavi/{o}/"] = LINK[ulta[i]] if i in ulta else "/kosh/kavi/"
+    return N, J["साहित्य"], mod
+
+
+MOD = {}
+KAVI_X = lambda n, rs: ""  # कवि-पेज के ऊपर: इनके विषय (sangrah.py देता है)
 
 
 def build(ROOT, OUT, page, JAI, FOOT):
-    p = ROOT / "data/kosh/charans-org.json"
-    if not p.exists():
+    if not (ROOT / "data/kosh/charans-org.json").exists():
         return []
-    D = json.load(open(p, encoding="utf-8"))
+    D = load(ROOT)
     R, V = D["rows"], D["videos"]
-    VT = {v["v"]: v for v in V}
     urls = []
     HZ = '<div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div>'
-    NOTE = (f'<p class="knote">📌 यह सूची <a href="{SRC}" target="_blank" rel="noopener">charans.org</a> की है। रचनाएँ उनके कवियों की हैं — '
-            'पूरा पाठ वहीं पढ़ें। अनुमति मिलने पर चुनी हुई रचनाएँ यहाँ "साहित्य" में पूरे पाठ के साथ जुड़ेंगी।</p>')
 
     def put(path, title, h1, inner, back="/kosh/", sub="", desc=""):
         body = (f'<header class="top"><a class="back" href="{back}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(h1)}</h1>'
@@ -52,39 +113,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         page(path, f"{title} | ज्ञान-कोश", desc or f"{title} — चारण साहित्य की व्यवस्थित सूची (charans.org)", body)
         urls.append(path)
 
-    pid = {}
-    for name, _ in Counter(r["p"] for r in R if r["p"]).most_common():
-        pid[name] = len(pid) + 1
-
-    def ytbtn(vid):
-        v = VT.get(vid, {"t": ""})
-        return (f'<button class="yt bj" data-v="{vid}" data-n="" data-k="" data-a="{e(v["t"] or "वीडियो")}" data-t="{e(v["t"])}" type="button" aria-label="वीडियो चलाएँ: {e(v["t"])}">'
-                f'<img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl">▶</span>'
-                + (f'<b>{e(v["t"])}</b>' if v["t"] else "") + '</button>')
-
-    def row(r, show_poet=True):
-        meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + (["पोस्ट: " + r["d"][:4]] if r.get("d") else [])
-        yt = (f'<div class="ytg kyts">{"".join(ytbtn(v) for v in r["yt"])}</div>'
-              if r["yt"] else "")
-        return (f'<li class="kr"><a href="{e(r["u"])}" target="_blank" rel="noopener"><span class="n">{VICON.get(r["v"], "📄")}</span>'
-                f'<span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span></span><i class="ext">↗</i></a><button class="fv" type="button" aria-label="पसंद" data-t="{e(r["t"])}" data-u="{e(r["u"])}" data-s="{e(r["v"] + (" · " + r["p"] if r["p"] else ""))}">♡</button>{yt}</li>')
-
-    def rlist(rs, show_poet=True, first=0):
-        li = [row(r, show_poet) for r in rs]
-        if first and len(li) > first + 3:  # दूसरे पेज के नीचे जुड़ी सूची: कुछ सामने, बाकी एक टैप पर
-            return f'<ul class="list klist">{"".join(li[:first])}</ul><details class="kdx"><summary>बाकी {len(li) - first} देखें</summary><ul class="list klist">{"".join(li[first:])}</ul></details>'
-        return f'<ul class="list klist{" lng" if len(li) > 150 else ""}">{"".join(li)}</ul>'
-
-    def by_vidha(rs, show_poet=True):
-        g = defaultdict(list)
-        for r in rs:
-            g[r["v"]].append(r)
-        out, chips = [], []
-        for v in sorted(g, key=lambda x: VORDER.index(x) if x in VORDER else 99):
-            k = "v" + str(VORDER.index(v) if v in VORDER else 99)
-            chips.append(f'<a class="chip" href="#{k}">{VICON.get(v, "")} {e(v)} <small>{len(g[v])}</small></a>')
-            out.append(f'<h2 class="sec" id="{k}">{VICON.get(v, "")} {e(v)} <small class="cnt">{len(g[v])}</small></h2><div class="box kbx">{rlist(g[v], show_poet)}</div>')
-        return (f'<div class="chips">{"".join(chips)}</div>' if len(chips) > 1 else "") + "".join(out)
+    pid, SAHT, mod = pate(ROOT); MOD.clear(); MOD.update(mod)
 
     # ---------- माँ का गुणगान ----------
     maa = [r for r in R if r["maa"]]
@@ -105,13 +134,15 @@ def build(ROOT, OUT, page, JAI, FOOT):
            "देवल": r"देवलजी|देवल माता|देवल मा|देवल रो|देवल महिमा|श्रीदेवल|छँद देवल|महादेवी देवल|शक्ति देवल|देवल वंदना",
            "बायण": r"बायण|बायांण"}
     PRI = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"]
+    def hal(r):  # [शीर्षक, कवि, विधा, पता, वीडियो?, हमारा अपना पता?]
+        u = r["u"].replace(SRC, ""); return [r["t"], r["p"], r["v"], u, 1 if r["yt"] else 0] + ([LOC[u]] if u in LOC else [])
     REL, taken = {}, set()
     def head(t):
         return re.sub(NAMES, "", t.split(" – ")[0].split(" - ")[0])
     def pack(rs, vs, n):
-        rs.sort(key=lambda r: (PRI.index(r["v"]) if r["v"] in PRI else 99, -len(r["yt"])))
+        rs.sort(key=lambda r: (r["u"].replace(SRC, "") not in LOC, PRI.index(r["v"]) if r["v"] in PRI else 99, -len(r["yt"])))
         vids = list(dict.fromkeys(vs + [y for r in rs for y in r["yt"]]))
-        return {"n": n, "c": len(rs), "r": [[r["t"], r["p"], r["v"], r["u"].replace(SRC, ""), 1 if r["yt"] else 0] for r in rs],
+        return {"n": n, "c": len(rs), "r": [hal(r) for r in rs],
                 "v": [[y, VT.get(y, {}).get("t", "")] for y in vids[:12]]}
     for tag, rx in DRX.items():
         rs = [r for r in R if re.search(rx, head(r["t"]))]
@@ -134,20 +165,26 @@ def build(ROOT, OUT, page, JAI, FOOT):
         sub=f"{len(maa)} रचनाएँ · charans.org सूची")
 
     # ---------- कवि ----------
-    pc = Counter(r["p"] for r in R if r["p"])
-    KAVI[:] = [(n, f"/kosh/kavi/{pid[n]}/", c) for n, c in pc.most_common()]
-    kl = "".join(f'<li><a href="/kosh/kavi/{pid[n]}/"><span class="n">{c}</span><span><span class="t">{e(n)}</span>'
-                 f'<span class="tags">{e(" · ".join(v for v, _ in Counter(r["v"] for r in R if r["p"] == n).most_common(3)))}</span></span><i class="cv">›</i></a></li>'
-                 for n, c in pc.most_common())
+    pc = Counter(r["p"] for r in R if r["p"]); BM = defaultdict(list)  # BM: किसके बारे में लेख हैं
+    for r in R:
+        if r.get("b"): BM[r["b"]].append(r)
+    KAVI[:] = [(n, LINK[n], c) for n, c in pc.most_common() if n not in SAHT]
+    def kli(n, c):
+        tg = "परिचय और पूरा पाठ यहीं" if n in SAHT else " · ".join(v for v, _ in Counter(r["v"] for r in R if r["p"] == n).most_common(3))
+        return f'<li{" class=yh" if n in SAHT else ""}><a href="{LINK[n]}"><span class="n">{c}</span><span><span class="t">{e(n)}</span><span class="tags">{e(tg)}</span></span><i class="cv">›</i></a></li>'
+    PL = sorted((x for x in BM if x not in pc and x in pid and x not in SAHT), key=lambda x: -len(BM[x])); KL = pc.most_common(); SL = [x for x in KL if x[0] in SAHT]; BL = [x for x in KL if x[0] not in SAHT]
     put("/kosh/kavi/", "कवि और लेखक", "कवि और लेखक",
-        f'<p class="intro">{len(pc)} कवि-लेखक, रचनाओं की संख्या के क्रम में। नाम लिखें — सूची छँट जाएगी।</p>'
-        f'<input class="kf" type="search" placeholder="कवि का नाम…" aria-label="कवि खोजें"><div class="box kbx"><ul class="list kfl">{kl}</ul></div>',
+        f'<p class="intro">{len(pc)} कवि और लेखक। नाम लिखें, सूची छँट जाएगी।</p>'
+        '<input class="kf" type="search" placeholder="कवि का नाम…" aria-label="कवि खोजें">'
+        f'<h2 class="sec">पुराने कवि <small class="cnt">पूरा पाठ यहीं</small></h2><div class="box kbx"><ul class="list kfl">{"".join(kli(*x) for x in SL)}</ul></div>'
+        f'<h2 class="sec">आज के कवि और लेखक <small class="cnt">charans.org पर</small></h2><div class="box kbx"><ul class="list kfl">{"".join(kli(*x) for x in BL)}</ul></div>'
+        + (f'<h2 class="sec">जिन पर लेख हैं <small class="cnt">{len(PL)}</small></h2><div class="box kbx"><ul class="list kfl">' + "".join(f'<li><a href="{LINK[n]}"><span class="n">{len(BM[n])}</span><span><span class="t">{e(n)}</span><span class="tags">जीवनी और लेख</span></span><i class="cv">›</i></a></li>' for n in PL) + '</ul></div>' if PL else ""),
         sub=f"{len(pc)} कवि")
-    for n in pc:
-        rs = sorted([r for r in R if r["p"] == n], key=lambda r: (r["g"] or "~", r["d"]))
-        g = [r for r in rs if r["g"]]
-        inner = (f'<p class="intro"><b>{e(n)}</b> — {len(rs)} रचनाएँ/लेख, विधा के अनुसार।</p>' + NOTE + by_vidha(rs, False))
-        put(f"/kosh/kavi/{pid[n]}/", n, n, inner, back="/kosh/kavi/", sub=f"{len(rs)} रचनाएँ")
+    for n in [*pc, *PL]:
+        if n in SAHT: continue  # इनका पेज साहित्य में है
+        rs = sorted([r for r in R if r["p"] == n], key=lambda r: (r["g"] or "~", r["d"])); ab = BM.get(n, [])
+        put(f"/kosh/kavi/{pid[n]}/", n, n, KAVI_X(n, rs) + (NOTE + by_vidha(rs, False, 12) if rs else "")
+            + (f'<h2 class="sec">इन पर लेख <small class="cnt">{len(ab)}</small></h2><div class="box kbx">{rlist(ab)}</div>' if ab else ""), back="/kosh/kavi/", sub=f"{len(rs)} रचनाएँ" if rs else f"इन पर {len(ab)} लेख")
 
     # ---------- ग्रंथ ----------
     G = defaultdict(list)
@@ -166,7 +203,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     for v in vc:
         rs = sorted([r for r in R if r["v"] == v], key=lambda r: (r["p"] or "~", r["t"]))
         put(f"/kosh/vidha/{VORDER.index(v) if v in VORDER else 99}/", f"{v} — सभी", f"{VICON.get(v, '')} {v}",
-            f'<p class="intro">{len(rs)} {e(v)}, कवि के क्रम में।</p>' + NOTE + rlist(rs), sub=f"{len(rs)}")
+            f'<p class="intro">{len(rs)} {e(v)}, कवि के क्रम में।</p>' + NOTE + f'<div class="box kbx">{rlist(rs, first=40)}</div>', sub=f"{len(rs)}")
 
     # ---------- charans.org के भाग ----------
     bc = Counter(r["s"] for r in R)
@@ -180,7 +217,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         for si, (s, x) in enumerate(sorted(subs.items(), key=lambda kv: -len(kv[1]))):
             x = sorted(x, key=lambda r: r["d"])
             if len(x) > 40:  # भारी हिस्सा अपने अलग पेज पर, ताकि सस्ता फ़ोन न अटके
-                put(f"/kosh/bhag/{bi}/{si}/", s, s, f'<p class="intro">{e(b)} › {e(s)} — {len(x)} रचनाएँ, विधा के अनुसार।</p>' + NOTE + by_vidha(x),
+                put(f"/kosh/bhag/{bi}/{si}/", f"{s} — {b}", s, f'<p class="intro">{e(b)} › {e(s)} — {len(x)} रचनाएँ, विधा के अनुसार।</p>' + NOTE + by_vidha(x, first=12),
                     back=f"/kosh/bhag/{bi}/", sub=f"{len(x)} रचनाएँ")
                 big.append(f'<li><a href="/kosh/bhag/{bi}/{si}/"><span class="n">{len(x)}</span><span><span class="t">{e(s)}</span><span class="tags">पूरी सूची खोलें</span></span><i class="cv">›</i></a></li>')
             else:
@@ -216,6 +253,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         BAN + '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
         '<div id="kres"></div>'
         f'<div class="ktiles">{tiles}</div>'
+        + (f'<h2 class="sec">विषय के अनुसार</h2>{VISHAY}' if VISHAY else "") +
         f'<h2 class="sec">विधा के अनुसार</h2><div class="chips wrapc">{vchips}</div>'
         f'<h2 class="sec">charans.org के भाग</h2><div class="box kbx"><ul class="list">{bl}</ul></div>'
         f'<p class="intro" style="margin-top:14px">कुल {len(R)} रचनाएँ/पेज, {len(pc)} कवि, {len(V)} वीडियो — सूची {e("-".join(reversed(D.get("तारीख़", "").split("-"))))} की।</p>' + NOTE,
@@ -223,8 +261,8 @@ def build(ROOT, OUT, page, JAI, FOOT):
         desc="चारण साहित्य का ज्ञान-कोश: माँ करणी, आवड़ की चिरजाएँ-स्तुतियाँ, कवि, ग्रंथ, विधा और चिरजा-वीडियो — व्यवस्थित सूची।")
 
     # दूसरे हिस्सों से जोड़ने के लिए: किसी विषय की रचनाएँ + वीडियो
-    def related(rx, title):
-        rs = [r for r in R if re.search(rx, r["t"]) or re.search(rx, r["p"])]
+    def related(rx, title, suchi=True):
+        rs = [r for r in R if re.search(rx, r["t"]) or re.search(rx, r["p"])] if suchi else []
         vs = [v for v in V if re.search(rx, v["t"] + " " + v["on"])]
         if not rs and not vs:
             return ""
@@ -235,5 +273,5 @@ def build(ROOT, OUT, page, JAI, FOOT):
     RELATED = related
 
     # खोज के लिए हल्की सूची
-    (OUT / "kosh.json").write_text(json.dumps([[r["t"], r["p"], r["v"], r["u"].replace(SRC, ""), len(r["yt"])] for r in R], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "kosh.json").write_text(json.dumps([hal(r) for r in R], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return urls

@@ -101,18 +101,25 @@ if (old) toast("पसंद से हटाया", "वापस लाएँ
 else toast("❤️ मेरी पसंद में जुड़ गया");
 return i < 0;
 }
+function favOf(b) { // v70: कोश की पंक्ति में नाम-पता बटन पर दोहराया नहीं जाता, पास वाले लिंक से लेते हैं
+var u = b.getAttribute("data-u") || b.getAttribute("data-fu"), a; if (u) return { u: u, t: b.getAttribute("data-t"), s: b.getAttribute("data-s") || "" };
+a = b.parentNode.querySelector("a"); function x(c) { var y = a.querySelector(c); return y ? y.textContent.trim() : ""; }
+return { u: a.getAttribute("href"), t: x(".t"), s: x(".tags") };
+}
+function dil(root) { // कोश की पंक्तियों पर ♡ — जो खाना खुला है उसी में
+[].forEach.call((root || document).querySelectorAll("li.kr"), function (li) { if (li._d || li.querySelector(".fv") || li.closest("details:not([open])")) return; li._d = 1; li.insertAdjacentHTML("beforeend", '<button class="fv" type="button" aria-label="पसंद"><svg class=ic aria-hidden=true><use href=#i-heart /></svg></button>'); });
+}
 function paintFav(root) {
 var fs_ = document.getElementById("fvs"); if (fs_) fs_.setAttribute("data-fu", location.pathname);
 var set = {}; favs().forEach(function (f) { set[f.u] = 1; });
-[].forEach.call((root || document).querySelectorAll("[data-fu],button.fv"), function (b) { var on = !!set[b.getAttribute("data-u") || b.getAttribute("data-fu")]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+[].forEach.call((root || document).querySelectorAll("[data-fu],button.fv"), function (b) { var on = !!set[favOf(b).u]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
 docOn("click", function (e) {
 var b = e.target.closest && e.target.closest("button.fv,[data-fu]");
 if (!b) return;
 e.preventDefault(); e.stopPropagation();
 if (b.id === "fvs") { b.setAttribute("data-fu", location.pathname); b.setAttribute("data-t", document.title.split(" | ")[0]); b.setAttribute("data-s", "साहित्य"); }
-var u = b.getAttribute("data-u") || b.getAttribute("data-fu");
-toggleFav({ u: u, t: b.getAttribute("data-t"), s: b.getAttribute("data-s") || "" });
+toggleFav(favOf(b));
 paintFav();
 }, true);
 var fs = +store.get("fs", 21);
@@ -286,6 +293,12 @@ part("bh", "/search-bhajan.json", function (a) { return a.map(function (x, i) { 
 part("sah", "/search-sahitya.json", function (a) { return a.map(function (x, i) { var e = mk(x[3]); e.nm = rk(x[2] + " " + x[1], 0); e.x = x; e.o = i; return e; }); });
 part("kosh", "/kosh.json", function (a) { return a.map(function (x, i) { var e = mk(x[0] + " " + x[1]); e.x = x; e.o = i; return e; }); });
 }
+var GR = null, GRP = null; // v70: पुराने कवियों का पूरा पाठ — भारी है, इसलिए बटन दबाने पर ही
+function grLao(cb) { GRP = GRP || getJ("/search-sangrah.json"); GRP.then(function (d) { GR = d.x.map(function (x, i) { var e = mk(x[2]); e.x = x; e.p = d.p[x[0]]; e.o = i; return e; }); cb(1); }, function () { GRP = null; cb(0); }); }
+function grHtml(k, sure) {
+var L = find(GR, k, 0, sure);
+return '<h3 class="ugh" id="us5">पुराने कवियों के पाठ में <small>' + L.length + '</small></h3>' + (L.length ? '<ul class="list card">' + L.slice(0, 40).map(function (r) { var p = r.e.p, x = r.e.x; return '<li><a href="' + esc(p[0]) + "#c" + x[1] + '"><span class="n">' + ic("book") + '</span><span><span class="t">' + esc(p[1]) + '</span><span class="hit">' + esc(p[2] + ": " + x[2].slice(0, 110)) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>' : '<p class="ush2">इन शब्दों का कोई छंद नहीं मिला।</p>');
+}
 function bhKeys() { // वीडियो की चाबी में कलाकार का नाम भी — दोनों सूचियाँ आ जाएँ तब
 if (!SX.bh || !SX.kal || SX.bhk) return; SX.bhk = 1;
 SX.bh.forEach(function (e) { var k = mk(e.x[1] + " " + (SX.kn[e.x[2]] || "")); e.w = k.w; e.j = k.j; e.r = k.r; });
@@ -318,6 +331,7 @@ rc.onend = function () { rc = null; mic.classList.remove("on"); if (inp.value.tr
 };
 o.addEventListener("click", function (e) {
 var c = e.target.closest("[data-q]"); if (c) { inp.value = c.getAttribute("data-q"); run(); inp.blur(); return; }
+var gk = e.target.closest("[data-gkh]"); if (gk) { gk.disabled = true; gk.querySelector("small").textContent = "पाठ आ रहा है…"; grLao(function (ok) { if (!document.body.contains(o)) return; if (ok) { run(); var u5 = document.getElementById("us5"); if (u5) u5.scrollIntoView({ block: "start" }); } else { gk.disabled = false; gk.querySelector("small").textContent = "इसके लिए नेट चाहिए, फिर दबाएँ"; } }); return; }
 var uj = e.target.closest("[data-usj]"); if (uj) { var ue = document.getElementById(uj.getAttribute("data-usj")); if (ue) ue.scrollIntoView({ block: "start" }); return; }
 if (e.target.closest("a[href],button.bj") && inp.value.trim().length > 1) recent(inp.value.trim());
 });
@@ -347,6 +361,7 @@ h += '<h3 class="ugh" id="us2">' + ic("play") + ' वीडियो <small>' + 
 }
 if (sh.length) h += '<h3 class="ugh" id="us3">' + ic("book") + ' साहित्य <small>' + sh.length + '</small></h3><ul class="list card">' + sh.slice(0, 30).map(function (r) { var x = r.e.x; return '<li><a href="' + esc(x[0]) + '"><span class="n">' + ic("book") + '</span><span><span class="t">' + esc(x[2]) + ' — ' + esc(x[1]) + '</span><span class="hit">' + esc(x[3].slice(0, 90)) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + "</ul>";
 if (kh.length) h += '<h3 class="ugh" id="us4">' + ic("books") + ' ज्ञान-कोश <small>' + kh.length + '</small></h3><ul class="list card klist">' + kh.slice(0, 40).map(function (r) { return kRow(r.e.x); }).join("") + "</ul>";
+if (long && !only) h += GR ? grHtml(k, sure) : '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पुराने कवियों के पाठ में भी खोजें</b><small>102 रचनाओं के हर छंद में</small></span><i class="cv">›</i></button>';
 if (!h) h = !ready ? '<p class="ush2">खोज रहे हैं…</p>' : '<div class="pempty"><b>"' + esc(q) + '" नहीं मिला</b><p>कम अक्षर लिखकर या दूसरी वर्तनी से देखिए।' + (SX.bad ? "<br>नेट कमज़ोर है, इसलिए पूरी खोज नहीं हो पाई।" : "") + '</p><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/919509553600?text=' + encodeURIComponent("जय माता जी री सा, साइट पर यह नहीं मिला: " + q) + '">' + ic("chat") + ' विक्रम जी को बताइए</a></div>';
 else if (!ready) h += '<p class="ush2">और खोज रहे हैं…</p>';
 var tabs = [["चिरजाएँ", ch.length, 1], ["वीडियो", bh.length, 2], ["साहित्य", sh.length, 3], ["कोश", kh.length, 4]].filter(function (x) { return x[1]; });
@@ -402,10 +417,12 @@ return msg({ u: a.getAttribute("data-u") || location.pathname, t: lab.trim() + (
 function lns(el, sel) {
 return [].map.call(el.querySelectorAll(sel), function (x) { var c = x.cloneNode(true); [].forEach.call(c.querySelectorAll("sup"), function (y) { y.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
 }
-function pageX() { var r = document.querySelector(".rread"); return r ? lns(r, ".ln, .pl").split("\n").slice(0, 16).join("\n") : ""; }
+function pageX() { var r = document.querySelector(".rread,.gr"); return r ? lns(r, ".ln, .pl").split("\n").slice(0, 16).join("\n") : ""; }
 function itemOf(b) {
 var rc = b && b.closest && b.closest(".rc");
 if (rc) { var a = rc.querySelector(".rcn"), bt = (document.querySelector(".binfo h2") || {}).textContent || ""; return { u: a.getAttribute("href"), t: a.querySelector("b").textContent + " — " + bt, x: lns(rc, ".ln"), au: !!document.querySelector(".aplay") }; }
+var gc = b && b.closest && b.closest(".gc"); // v70: पुराने कवि का एक छंद
+if (gc) return { u: location.pathname + "#" + gc.id, t: (document.querySelector(".binfo h2") || {}).textContent + " — " + ((document.querySelector(".kby span") || { firstChild: {} }).firstChild.textContent || ""), x: lns(gc, ".ln"), cap: 1200 };
 var sh = b && b.closest && b.closest("[data-su]");
 if (sh) { var u = sh.getAttribute("data-su"); return { u: u, t: sh.getAttribute("data-st") || "", x: sh.getAttribute("data-sx") ? sh.getAttribute("data-sx") : location.pathname === u ? pageX() : "", au: location.pathname === u && !!document.querySelector(".aplay") }; }
 var art = b && b.closest && b.closest("article");
@@ -895,7 +912,7 @@ function markTab() {
 setTimeout(homeShow, 0);
 navTrack();
 setTimeout(homeBits, 0); setTimeout(decorShr, 0); setTimeout(taalMode, 0); setTimeout(accBoot, 0); setTimeout(malik, 0);
-var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c|mata)\//.test(p) ? "/chirja/" : /^\/special\//.test(p) ? "/special/" : /^\/(sahitya|kosh)\//.test(p) ? "/sahitya/" : /^\/kalakar\//.test(p) ? "/kalakar/" : "";
+var p = location.pathname, k = p === "/" ? "/" : /^\/(chirja|c|mata)\//.test(p) ? "/chirja/" : /^\/special\//.test(p) ? "/special/" : /^\/(sahitya|kosh|vishay|samaj)\//.test(p) ? "/sahitya/" : /^\/kalakar\//.test(p) ? "/kalakar/" : "";
 [].forEach.call(document.querySelectorAll(".tabbar a"), function (a) { var on = a.getAttribute("data-tab") === k; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 function inTag(c) { return st.tag === "★" ? !!c.sy : c.tags.indexOf(st.tag) >= 0; }
@@ -1035,9 +1052,9 @@ var RELP = null;
 function rel() { RELP = RELP || getJ("/kosh-rel.json").catch(function () { return null; }); return RELP; }
 var VIC = { "चिरजा": "<svg class=ic aria-hidden=true><use href=#i-diya /></svg>", "गीत": "<svg class=ic aria-hidden=true><use href=#i-note /></svg>", "छंद": "<svg class=ic aria-hidden=true><use href=#i-mala /></svg>", "दोहे": "<svg class=ic aria-hidden=true><use href=#i-pen /></svg>", "कवित्त-सवैया": "<svg class=ic aria-hidden=true><use href=#i-book /></svg>", "काव्य": "<svg class=ic aria-hidden=true><use href=#i-flower /></svg>", "कविता": "<svg class=ic aria-hidden=true><use href=#i-pen /></svg>", "ग़ज़ल": "<svg class=ic aria-hidden=true><use href=#i-note /></svg>", "बात": "<svg class=ic aria-hidden=true><use href=#i-chat /></svg>", "लेख": "<svg class=ic aria-hidden=true><use href=#i-list /></svg>", "जीवनी": "<svg class=ic aria-hidden=true><use href=#i-user /></svg>", "वीडियो": "<svg class=ic aria-hidden=true><use href=#i-play /></svg>", "ग्रंथ-सूची": "<svg class=ic aria-hidden=true><use href=#i-books /></svg>" };
 function ytB(v) { return '<button class="yt bj" data-v="' + v[0] + '" data-n="" data-k="" data-a="' + esc(v[1] || "वीडियो") + '" data-t="' + esc(v[1]) + '" type="button" aria-label="वीडियो: ' + esc(v[1]) + '"><img src="https://i.ytimg.com/vi/' + v[0] + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="pl"><svg class=ic aria-hidden=true><use href=#i-play /></svg></span><b>' + esc(v[1]) + '</b></button>'; }
-function kRow(r) {
-return '<li class="kr"><a href="https://charans.org' + esc(r[3]) + '" target="_blank" rel="noopener"><span class="n">' + (VIC[r[2]] || "<svg class=ic aria-hidden=true><use href=#i-list /></svg>") + '</span><span><span class="t">' + esc(r[0]) + '</span><span class="tags">' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + (r[4] ? " · " + ic("play") : "") + '</span></span><i class="ext"><svg class=ic aria-hidden=true><use href=#i-ext /></svg></i></a>' +
-'<button class="fv" type="button" aria-label="पसंद" data-t="' + esc(r[0]) + '" data-u="https://charans.org' + esc(r[3]) + '" data-s="' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + '"><svg class=ic aria-hidden=true><use href=#i-heart /></svg></button></li>';
+function kRow(r) { // [शीर्षक, कवि, विधा, charans.org पता, वीडियो?, हमारा अपना पता?]
+var lo = r[5];
+return '<li class="kr' + (lo ? " yh" : "") + '"><a href="' + (lo ? esc(lo) + '">' : 'https://charans.org' + esc(r[3]) + '" target="_blank" rel="noopener">') + '<span class="n">' + (VIC[r[2]] || "<svg class=ic aria-hidden=true><use href=#i-list /></svg>") + '</span><span><span class="t">' + esc(r[0]) + '</span><span class="tags">' + esc([r[2], r[1]].filter(Boolean).join(" · ")) + (r[4] ? " · " + ic("play") : "") + '</span>' + (lo ? "<em>पूरा पाठ यहीं</em>" : "") + '</span><i class="ext">' + (lo ? "›" : "<svg class=ic aria-hidden=true><use href=#i-ext /></svg>") + '</i></a><button class="fv" type="button" aria-label="पसंद"><svg class=ic aria-hidden=true><use href=#i-heart /></svg></button></li>';
 }
 function koshMore(c) {
 var t = c.tags[0]; return '<details class="kdet noprint" data-d="' + t + '"><summary>' + ic("books") + ' ' + dn(t) + ' की और रचनाएँ <small>ज्ञान-कोश से</small></summary></details>';
@@ -1054,6 +1071,7 @@ paintFav(w);
 }
 docOn("toggle", function (e) { // खुलने वाले खाने: खोलते ही भरें
 var d = e.target; if (!d.open || !d.classList) return;
+if (d.classList.contains("kdx")) { dil(d); paintFav(d); }
 if (d.classList.contains("kdet") && d.getAttribute("data-d")) fillRel(d);
 if (d.classList.contains("xtra")) { var b = d.querySelector(".xb"), a = d.closest("article"); if (b && !b.firstChild && a) DP().then(function () { var n = +a.getAttribute("data-n"); b.innerHTML = xtraHTML(D[n - 1], n); paintFav(b); }); }
 }, true);
@@ -2066,6 +2084,7 @@ if (kf) kf.addEventListener("input", function () {
 var q = kf.value.trim(), L = kf._L || (kf._L = [].map.call(document.querySelectorAll(".kfl li"), function (li) { var e = mk(li.querySelector(".t").textContent); e.li = li; e.o = 0; return e; })), hit = q ? find(L, qk(q)).map(function (r) { return r.e; }) : L;
 L.forEach(function (e) { e.li.hidden = hit.indexOf(e) < 0; });
 });
+gaon();
 var kq = document.getElementById("kq"), out = document.getElementById("kres"), K = null, t = null;
 if (!kq) return;
 function run() {
@@ -2080,6 +2099,30 @@ if (K) return run();
 getJ("/kosh.json").then(function (d) { K = d.map(function (x, i) { var e = mk(x[0] + " " + x[1] + " " + x[2]); e.x = x; e.o = i; return e; }); run(); }).catch(function () { out.innerHTML = '<p class="intro">खोज के लिए नेट चाहिए।</p>'; });
 }, 180);
 });
+}
+function gaon() { // v70: अपना गाँव खोजें — सूची पहला अक्षर लिखते ही आती है
+var q = document.getElementById("gaonq"), out = document.getElementById("gaonr"), G = null, J = {}, KG = {}, t = null, P = null; if (!q) return;
+function run() {
+var v = q.value.trim(); if (v.length < 2) { out.innerHTML = ""; return; }
+var h = find(G, qk(v)), n = h.length;
+out.innerHTML = '<div class="box kbx"><div class="khead">' + (n ? n + " गाँव मिले" : "यह नाम सूची में नहीं मिला। दूसरी वर्तनी से देखिए।") + '</div><ul class="list">' + h.slice(0, 60).map(function (r) {
+var g = r.e.x, k = KG[g[0]] || [];
+return '<li><a href="https://charans.org/villages/?DistrictID=' + (J[g[2]] || "") + '" target="_blank" rel="noopener"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1] && g[1] !== g[2] ? "तहसील " + g[1] : "", "जिला " + g[2]].filter(Boolean).join(", ")) + '</span></span><i class="ext"><svg class=ic aria-hidden=true><use href=#i-ext /></svg></i></a></li>' + k.map(function (z) { return '<li><a href="/sahitya/' + z[0] + '/"><span class="n">' + ic("pen") + '</span><span><span class="t">' + esc(z[1]) + '</span><span class="tags">' + esc(g[0]) + ' के कवि, पूरा पाठ यहाँ</span></span><i class="cv">›</i></a></li>'; }).join("");
+}).join("") + '</ul></div>';
+}
+q.addEventListener("input", function () {
+clearTimeout(t); t = setTimeout(function () {
+if (G) return run();
+P = P || getJ("/gaon.json"); P.then(function (d) { d.j.forEach(function (x) { J[x[0]] = x[3]; }); KG = d.k; G = d.g.map(function (x, i) { var e = mk(x[0] + " " + x[1] + " " + x[2]); e.x = x; e.o = i; return e; }); run(); }, function () { P = null; out.innerHTML = '<p class="intro">गाँव खोजने के लिए नेट चाहिए।</p>'; });
+}, 160);
+});
+}
+function grYaad() { // v70: लंबी पोथी में जहाँ छोड़ा, मुख्य पेज के "पढ़ना जारी रखें" में वही छंद
+var g = document.querySelector("article.gr"), L = g ? g.querySelectorAll(".gc") : [], t = 0; if (L.length < 12) return;
+winOn("scroll", function () { clearTimeout(t); t = setTimeout(function () {
+var y = innerHeight * 0.35, k = 0, a = 0, b = L.length - 1, m; while (a <= b) { m = (a + b) >> 1; if (L[m].getBoundingClientRect().top <= y) { k = m; a = m + 1; } else b = m - 1; }
+if (k > 1) store.set("lasts", JSON.stringify({ u: location.pathname + "#" + L[k].id, t: document.title.split(" | ")[0] + " · छंद " + (k + 1), w: Date.now() }));
+}, 400); }, { passive: true });
 }
 function kalFind() { // v40: कलाकार-सूची में नाम से खोज; v69: चित्र समूह खुलने पर या खोज में ही लगें
 var q = document.getElementById("kfind"); if (!q) return;
@@ -2101,7 +2144,7 @@ var k = document.getElementById("kfc"); k.hidden = !v; k.textContent = c ? c + "
 };
 }
 markTab(); setTimeout(showInstall, 0); kalFind();
-kosh(); paintFav();
+kosh(); grYaad(); dil(); paintFav();
 function plPage(sel) {
 var S = {}, L = [];
 [].forEach.call((sel && document.querySelector(sel) || document.getElementById("app")).querySelectorAll("button.cth[data-v],button.yt.bj[data-v]"), function (b) { var v = b.getAttribute("data-v"); if (S[v] || b.closest(".vtop")) return; S[v] = 1; var it = vitOf(b); if (b.hasAttribute("data-sp")) { it.n = b.getAttribute("data-sp"); it.t = "चिरजा " + it.n; } L.push(it); });

@@ -73,13 +73,36 @@ K5 = ["चिरजा", "माँ", "कलाकार", "साहित्�
 for a in K5:
     us = [u for u in G if kind(u) == a]
     print(f"  {a} ({len(us)}): " + " · ".join(f"{b} {sum(any(kind(v) == b and v != u for v in G[u]) for u in us)}" for b in K5))
+# v70: संग्रह — सिर्फ़ उन पुराने कवियों का पाठ जिनका देहांत 1965 से पहले; हर पेज पर स्रोत; विषय, समाज और पुराने पते सही
+_S = ROOT / "data/sangrah"; _K = {k["id"]: k for k in json.load(open(_S / "kavi.json", encoding="utf-8"))["कवि"]}; _RN = [json.load(open(f, encoding="utf-8")) for f in sorted((_S / "rachna").glob("*/*.json"))]
+_V = {v["id"] for v in json.load(open(_S / "vishay.json", encoding="utf-8"))["विषय"]}
+for k in _K.values():
+    y = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", k["काल"])]
+    if not k.get("अनुमति") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
+    if not exists(f'/sahitya/{k["id"]}/'): bad.append(f'संग्रह: कवि-पेज नहीं {k["id"]}')
+for r in _RN:
+    u = f'/sahitya/{r["कवि"]}/{r["id"]}/'; f = OUT / u.strip("/") / "index.html"
+    if r["कवि"] not in _K: bad.append(f"संग्रह: अनजान कवि {u}"); continue
+    if set(r["विषय"]) - _V: bad.append(f'संग्रह: अनजान विषय {set(r["विषय"]) - _V} — {u}')
+    t = f.read_text(encoding="utf-8") if f.exists() else ""
+    for nd in ('class="gsrc"', 'href="https://charans.org/', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
+        if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
+_fb = json.load(open(ROOT / "firebase.json", encoding="utf-8"))["hosting"]["redirects"]
+for x in _fb:
+    if x.get("source", "").startswith("/kosh/kavi/"):
+        if not exists(x["destination"]): bad.append(f'पुराना पता {x["source"]} → {x["destination"]} खाली है')
+        if exists(x["source"]): bad.append(f'पुराना पता {x["source"]} का पेज भी बना है')
+for x in [*ROOT.glob("data/sangrah/**/*"), *ROOT.glob("data/kosh/**/*"), *ROOT.glob("assets/**/*"), *ROOT.glob("tools/**/*")]:
+    if x.suffix.lower() in (".docx", ".doc", ".zip"): bad.append(f"मूल प्रति repo में आ गई: {x.relative_to(ROOT)}")
+print(f"संग्रह: {len(_K)} कवि, {len(_RN)} रचनाएँ, {len(_V)} विषय जाँचे")
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):  # फ़ोल्डर के पते पर "/" न हो तो 301 — Firebase जैसा
         def log_message(self, *a): pass
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
-    P = ["/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
+    P = ["/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
+         "/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
          "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in list(range(1, 66)) + list(range(66, len(D) + 1, 6))]
     JS = """()=>{const W=innerWidth,o=[];for(const x of document.querySelectorAll('#app *,.tabbar *')){const r=x.getBoundingClientRect();if(!r.width||r.right<=W+1)continue;let c=0;for(let q=x.parentElement;q;q=q.parentElement)if(getComputedStyle(q).overflowX!='visible'){c=1;break}if(!c)o.push(x.className||x.tagName)}return [document.documentElement.scrollWidth-W,o.slice(0,3)]}"""
     with sync_playwright() as p:

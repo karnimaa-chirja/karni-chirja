@@ -1,0 +1,7795 @@
+{
+"_": "v70: हर रचना के विषय (data/sangrah/vishay.json के id), कविता की पंक्तियाँ, पढ़ने के मिनट — पाठ पढ़कर निकाले तथ्य, पाठ यहाँ नहीं. औज़ार: tools/sangrah-nikalo/suchi.py",
+"रचना": {
+"/exam/": [
+"",
+0,
+1
+],
+"/charano-ki-utpatti/": [
+"itihas",
+485,
+85
+],
+"/charan-gotra/": [
+"itihas",
+46,
+23
+],
+"/charan-sahitya-ka-itihas/": [
+"itihas",
+0,
+6
+],
+"/states/": [
+"itihas",
+0,
+0
+],
+"/charan-shakha-parichay/": [
+"itihas kavi-parichay",
+105,
+35
+],
+"/charan-hostels/": [
+"krishna samaj-sudhar",
+89,
+14
+],
+"/pratham-charan/": [
+"itihas",
+63,
+6
+],
+"/charans-on-map/": [
+"",
+0,
+1
+],
+"/calendar/": [
+"",
+0,
+1
+],
+"/social-groups/": [
+"",
+0,
+3
+],
+"/directory_details/": [
+"itihas",
+0,
+0
+],
+"/directory_edit/": [
+"itihas",
+0,
+0
+],
+"/directory_add/": [
+"itihas",
+0,
+0
+],
+"/directory/": [
+"itihas",
+0,
+0
+],
+"/villages/": [
+"itihas",
+0,
+0
+],
+"/mera-ganv/": [
+"kisan-gaon",
+0,
+1
+],
+"/districts/": [
+"itihas",
+0,
+0
+],
+"/charno-ke-ganv-shobhawas/": [
+"itihas",
+2,
+1
+],
+"/charno-ke-ganv-mirgesar/": [
+"samman itihas",
+7,
+2
+],
+"/charno-ke-ganv-district-wise/": [
+"itihas",
+0,
+146
+],
+"/charno-ke-ganv-therasna/": [
+"itihas",
+3,
+4
+],
+"/chaarano-ke-ganv-nokh/": [
+"itihas",
+17,
+10
+],
+"/charno-ke-ganv/": [
+"itihas",
+0,
+146
+],
+"/gadra-baadmer/": [
+"",
+0,
+3
+],
+"/jaisalmer-sanda/": [
+"",
+0,
+7
+],
+"/isardas/": [
+"kavi-parichay",
+33,
+8
+],
+"/narharidas-barhat/": [
+"kavi-parichay",
+134,
+26
+],
+"/swami-swaroopdas-ji/": [
+"kavi-parichay",
+72,
+21
+],
+"/swami-brahmanand/": [
+"krishna kavi-parichay",
+195,
+82
+],
+"/samaan-bai/": [
+"kavi-parichay",
+79,
+37
+],
+"/dula-bhaya-kag/": [
+"kavi-parichay",
+21,
+4
+],
+"/swami-krishnanand-saraswati/": [
+"krishna kavi-parichay",
+61,
+30
+],
+"/suryamal/": [
+"kavi-parichay",
+51,
+19
+],
+"/dursaadha/": [
+"maharana-pratap kavi-parichay",
+199,
+26
+],
+"/kavivar-jada-mehdu/": [
+"kavi-parichay",
+244,
+42
+],
+"/nathusinghmahiyaria/": [
+"kavi-parichay",
+41,
+16
+],
+"/shayamaldasji/": [
+"kavi-parichay",
+2,
+29
+],
+"/thakur-krishn-singh-barhat/": [
+"krishna krantikari kavi-parichay",
+3,
+11
+],
+"/kesrisingh/": [
+"krantikari kavi-parichay",
+45,
+32
+],
+"/thakur-joravar-singh/": [
+"krantikari kavi-parichay",
+30,
+12
+],
+"/shaheed-prapat-singh-barhat/": [
+"krantikari kavi-parichay",
+0,
+10
+],
+"/bankidas-asia/": [
+"kavi-parichay",
+11,
+12
+],
+"/dayaldas-sindhayach/": [
+"kavi-parichay",
+111,
+32
+],
+"/karnidankaviya/": [
+"kavi-parichay",
+4,
+9
+],
+"/hinglaaj-dan-kaviya/": [
+"kavi-parichay",
+46,
+14
+],
+"/jankavi-oomardan-lalas/": [
+"kavi-parichay",
+82,
+38
+],
+"/ganga-stuti/": [
+"",
+36,
+3
+],
+"/vansh-bhaskar-apoorn-kyon-raha/": [
+"kavi-parichay",
+7,
+24
+],
+"/mahakavi-suryamall-postal-stamp/": [
+"",
+0,
+1
+],
+"/nayika-shikh-nakh-varnan/": [
+"ram",
+22,
+2
+],
+"/suryamalji-ka-mauji-swabhav/": [
+"kavi-parichay",
+10,
+1
+],
+"/kavitt-malav-mukut-balwant/": [
+"",
+32,
+2
+],
+"/suryamall-mishran-sangoshti/": [
+"kavi-parichay",
+4,
+4
+],
+"/trikootbandh-geet/": [
+"veer-ras",
+54,
+2
+],
+"/bhramravali/": [
+"veer-ras",
+55,
+2
+],
+"/aauva-satyagrah/": [
+"aauwa-dharna",
+88,
+7
+],
+"/suryamall-mishran-ra-marsiya/": [
+"marsiya",
+20,
+1
+],
+"/duv-sen-uddaggan/": [
+"veer-ras",
+78,
+17
+],
+"/mahadev-suryamall/": [
+"shiv",
+23,
+1
+],
+"/anand-karmanand-meesan/": [
+"kavi-parichay",
+88,
+20
+],
+"/rang-bhar-sundar-shyam-rame/": [
+"raas krishna",
+64,
+6
+],
+"/shabdalankar-savaiya/": [
+"",
+25,
+2
+],
+"/lago-mane-natwar-thi-nedo/": [
+"krishna gujarati",
+18,
+1
+],
+"/ganitik-praelika-kavya/": [
+"kavi-parichay",
+12,
+4
+],
+"/maya-panchak/": [
+"niti",
+30,
+2
+],
+"/narnarayan-dev-stuti/": [
+"krishna",
+36,
+2
+],
+"/sri-dhyan-chintamani-ghanshyamashtak/": [
+"krishna",
+65,
+3
+],
+"/chhand-shekhar-shree-rasastak-renki-chhand/": [
+"raas",
+45,
+3
+],
+"/chhand-shekhar-rasastak-chanchrik-charchari-chhand/": [
+"raas",
+64,
+4
+],
+"/shree-hari-kavyasthak/": [
+"bhakti",
+38,
+2
+],
+"/dashavtar-rup-swami-sahajanand-stuti/": [
+"bhakti",
+54,
+4
+],
+"/sadguru-ka-banda-brahmanada/": [
+"guru",
+61,
+4
+],
+"/sribrahmanand-mangal-stavan/": [
+"krishna",
+0,
+6
+],
+"/aaj-ni-ghadi-re-dhanya/": [
+"gujarati",
+10,
+1
+],
+"/radha-raman-dev-stuti/": [
+"raas krishna",
+59,
+3
+],
+"/kafi/": [
+"",
+20,
+1
+],
+"/shree-siddheswar-mahadev-stuti/": [
+"shiv",
+43,
+2
+],
+"/rashtravadi-chintan-ke-kavi-bankidas/": [
+"kavi-parichay",
+20,
+5
+],
+"/kaljayi-kavi-bankidasji-asiya/": [
+"kavi-parichay",
+136,
+22
+],
+"/bolat-naah-ucharat-fufu/": [
+"",
+8,
+3
+],
+"/bharatpur-angrez-sangram/": [
+"kavi-parichay",
+43,
+5
+],
+"/karni-mata-ra-chhappay/": [
+"shakti-stuti",
+79,
+4
+],
+"/geet-rathod-pabuji-ro/": [
+"pabuji",
+16,
+2
+],
+"/sakhi-ameeno-sahibo/": [
+"",
+115,
+7
+],
+"/sitaram-lalas/": [
+"ram kavi-parichay mayad-bhasha",
+0,
+9
+],
+"/hanuman-ashtak/": [
+"hanuman",
+32,
+2
+],
+"/bhajan-mahima/": [
+"bhakti",
+105,
+4
+],
+"/khote-santan-ro-khulaso/": [
+"",
+80,
+4
+],
+"/dafolashtak-doondi/": [
+"",
+40,
+5
+],
+"/hamaar-ro-haal/": [
+"",
+20,
+2
+],
+"/asantan-ri-aarsi/": [
+"",
+66,
+5
+],
+"/karanyaas/": [
+"",
+38,
+2
+],
+"/shiv-stuti-2/": [
+"shiv",
+27,
+1
+],
+"/dhruv-stuti/": [
+"bhakti",
+25,
+1
+],
+"/isardas-rohdiya/": [
+"samman kavi-parichay",
+130,
+40
+],
+"/ishwar-se-prashn/": [
+"bhakti kavi-parichay",
+47,
+12
+],
+"/isardasji-ra-sorthaa/": [
+"",
+18,
+2
+],
+"/isardasji-ro-jas-bakhan/": [
+"",
+46,
+3
+],
+"/siddh-sant-isardas-ji/": [
+"",
+37,
+2
+],
+"/isanand-mhara-aadesh/": [
+"",
+47,
+2
+],
+"/ashapura-devi-mahima/": [
+"shakti-stuti",
+70,
+3
+],
+"/manvi-samvedna-ke-samvahak-isardaas/": [
+"kavi-parichay",
+41,
+19
+],
+"/geet-hansawalo-isardasji/": [
+"",
+18,
+1
+],
+"/sher-tatha-suwar-ki-ladayi/": [
+"veer-ras",
+68,
+3
+],
+"/bhoorji-balji/": [
+"veer-ras",
+32,
+2
+],
+"/bhav-bhasha-ka-subhag-sangam-mehai-mahima/": [
+"kavi-parichay",
+178,
+24
+],
+"/dingalwani-me-bhagwati-indrabai/": [
+"bhakti kavi-parichay",
+192,
+15
+],
+"/bhoorji-balji-ke-kavitt/": [
+"veer-ras",
+116,
+15
+],
+"/avtaran-ar-pravada-ro-geet/": [
+"",
+67,
+3
+],
+"/bhavani-namo/": [
+"shakti-stuti",
+48,
+2
+],
+"/indra-baisa-ka-shikharni-chhand/": [
+"",
+53,
+3
+],
+"/banasa-ri-madeel-mijaaj/": [
+"tyohar",
+15,
+1
+],
+"/srimadbhagwat-mahima/": [
+"",
+26,
+1
+],
+"/banasa-ri-bacheri-satej/": [
+"tyohar",
+12,
+1
+],
+"/saviya-saman-bai-ka/": [
+"bhakti",
+32,
+2
+],
+"/sman-bai-ke-savaiya/": [
+"",
+32,
+2
+],
+"/ghanshyam-mile-to-batao-hame/": [
+"krishna",
+26,
+2
+],
+"/iish-mahima/": [
+"",
+37,
+3
+],
+"/faislo/": [
+"gujarati",
+40,
+3
+],
+"/kankari/": [
+"",
+33,
+1
+],
+"/mataji-chhand-bhujangi/": [
+"shakti-stuti",
+88,
+3
+],
+"/naklank-asharan-sharan-naagai/": [
+"gujarati",
+44,
+2
+],
+"/jagat-ma-ek-iz-janmyo-jo-raam-ne-rini-rakhya/": [
+"gujarati",
+19,
+1
+],
+"/padmsri-dula-bhaya-kag/": [
+"kavi-parichay gujarati",
+4,
+9
+],
+"/varsha-ritu-varnan/": [
+"",
+42,
+2
+],
+"/ej-sonal-avtari/": [
+"shakti-stuti",
+36,
+2
+],
+"/jede-ram-ne-rini-rakhya/": [
+"gujarati",
+20,
+1
+],
+"/mata-chamunda-ka-tribhangi/": [
+"shakti-stuti",
+87,
+6
+],
+"/aaj-tarchhod-ma-jogmaya/": [
+"gujarati",
+24,
+2
+],
+"/jivan-ma-ferfar/": [
+"gujarati",
+13,
+1
+],
+"/kaankari/": [
+"gujarati",
+25,
+1
+],
+"/charan-kanya/": [
+"gujarati nari",
+79,
+3
+],
+"/jagat-man-ekaj-janmyo-re/": [
+"gujarati",
+18,
+1
+],
+"/machharali-mogal-gandi-thai-danki-tun-dungar-galiye/": [
+"shakti-stuti gujarati",
+38,
+3
+],
+"/kam-prajalan-naach-kare/": [
+"gujarati",
+113,
+6
+],
+"/hind-ki-rajpunatiya/": [
+"",
+80,
+5
+],
+"/sahitya/": [
+"",
+0,
+1
+],
+"/foofi-raso/": [
+"hasya",
+114,
+7
+],
+"/raghuvarjasprakas/": [
+"ram chhand-shastra",
+2,
+29
+],
+"/raghuvarjasprakas-1/": [
+"ram chhand-shastra",
+40,
+23
+],
+"/raghuvarjasprakas-2/": [
+"ram chhand-shastra",
+290,
+25
+],
+"/raghuvarjasprakas-3/": [
+"ram chhand-shastra",
+260,
+23
+],
+"/raghuvarjasprakas-4/": [
+"ram chhand-shastra",
+738,
+41
+],
+"/raghuvarjasprakas-5/": [
+"ram chhand-shastra",
+727,
+49
+],
+"/raghuvarjasprakas-6/": [
+"ram chhand-shastra",
+649,
+48
+],
+"/raghuvarjasprakas-7/": [
+"ram chhand-shastra",
+641,
+50
+],
+"/raghuvarjasprakas-8/": [
+"ram chhand-shastra",
+516,
+50
+],
+"/raghuvarjasprakas-9/": [
+"ram chhand-shastra",
+616,
+49
+],
+"/raghuvarjasprakas-11/": [
+"ram chhand-shastra",
+596,
+53
+],
+"/raghuvarjasprakas-10/": [
+"ram chhand-shastra",
+595,
+49
+],
+"/raghuvarjasprakas-12/": [
+"ram chhand-shastra",
+766,
+67
+],
+"/rajasthani-geeta/": [
+"mahabharat",
+22,
+1
+],
+"/rajasthani-geeta-01/": [
+"krishna mahabharat",
+462,
+22
+],
+"/rajasthani-geeta-02/": [
+"krishna mahabharat",
+745,
+42
+],
+"/rajasthani-geeta-03/": [
+"krishna mahabharat",
+445,
+34
+],
+"/rajasthani-geeta-04/": [
+"krishna mahabharat",
+473,
+38
+],
+"/rajasthani-geeta-05/": [
+"krishna mahabharat",
+305,
+23
+],
+"/rajasthani-geeta-06/": [
+"krishna mahabharat",
+496,
+28
+],
+"/rajasthani-geeta-07/": [
+"mahabharat",
+315,
+17
+],
+"/rajasthani-geeta-08/": [
+"mahabharat",
+297,
+17
+],
+"/rajasthani-geeta-09/": [
+"mahabharat",
+357,
+21
+],
+"/rajasthani-geeta-10/": [
+"mahabharat",
+443,
+23
+],
+"/rajasthani-geeta-11/": [
+"mahabharat",
+555,
+31
+],
+"/rajasthani-geeta-12/": [
+"mahabharat",
+206,
+11
+],
+"/rajasthani-geeta-13/": [
+"mahabharat",
+370,
+19
+],
+"/rajasthani-geeta-14/": [
+"mahabharat",
+285,
+14
+],
+"/rajasthani-geeta-15/": [
+"mahabharat",
+208,
+12
+],
+"/rajasthani-geeta-16/": [
+"mahabharat",
+249,
+13
+],
+"/rajasthani-geeta-17/": [
+"mahabharat",
+289,
+14
+],
+"/rajasthani-geeta-18/": [
+"mahabharat",
+794,
+41
+],
+"/veli-krisan-rukamani-ri/": [
+"krishna",
+1531,
+143
+],
+"/mrigaya-mrigendra/": [
+"veer-ras",
+938,
+134
+],
+"/barhat-trimurti/": [
+"krantikari",
+120,
+102
+],
+"/barhat-trimurti-2/": [
+"krantikari",
+194,
+105
+],
+"/bhagwati-shri-karniji-maharaj/": [
+"",
+14,
+1
+],
+"/bhagwati-shri-karniji-maharaj-1/": [
+"kavi-parichay",
+55,
+101
+],
+"/bhagwati-shri-karniji-maharaj-2/": [
+"kavi-parichay",
+15,
+91
+],
+"/bhagwati-shri-karniji-maharaj-3/": [
+"kavi-parichay",
+50,
+97
+],
+"/sri-karni-mata/": [
+"kavi-parichay",
+62,
+292
+],
+"/subodh-baavni/": [
+"niti",
+440,
+25
+],
+"/sri-ramde-shatak/": [
+"ramdevji",
+201,
+10
+],
+"/shankar-smrati-shatak/": [
+"marsiya",
+239,
+16
+],
+"/durga-bahattari/": [
+"shakti-stuti",
+290,
+12
+],
+"/hala-jhala-ra-kundaliya/": [
+"veer-ras",
+300,
+19
+],
+"/charan-sahitya-ka-itihas-part1-chapter-1/": [
+"itihas",
+29,
+105
+],
+"/charan-sahitya-ka-itihas-part1-chapter-2/": [
+"itihas",
+135,
+95
+],
+"/charan-sahitya-ka-itihas-part1-chapter-3/": [
+"itihas",
+257,
+102
+],
+"/charan-sahitya-ka-itihas-part1-chapter-4a/": [
+"itihas",
+30,
+115
+],
+"/charan-sahitya-ka-itihas-part1-chapter-4b/": [
+"itihas",
+886,
+124
+],
+"/charan-sahitya-ka-itihas-part1-chapter-5a/": [
+"itihas",
+0,
+100
+],
+"/charan-sahitya-ka-itihas-part1-chapter-5b/": [
+"itihas",
+859,
+133
+],
+"/charan-sahitya-ka-itihas-part2-chapter-6a/": [
+"itihas",
+22,
+125
+],
+"/charan-sahitya-ka-itihas-part2-chapter-6b/": [
+"itihas",
+686,
+78
+],
+"/charan-sahitya-ka-itihas-part2-chapter-6c/": [
+"itihas",
+366,
+67
+],
+"/charan-sahitya-ka-itihas-part2-chapter-7a/": [
+"itihas",
+10,
+195
+],
+"/charan-sahitya-ka-itihas-part2-chapter-7b/": [
+"itihas",
+956,
+107
+],
+"/charan-sahitya-ka-itihas-part2-chapter-7c/": [
+"itihas",
+592,
+94
+],
+"/charan-sahitya-ka-itihas-part2-chapter-8a/": [
+"itihas",
+6,
+109
+],
+"/charan-sahitya-ka-itihas-part2-chapter-8b/": [
+"itihas",
+199,
+88
+],
+"/charan-sahitya-ka-itihas-part2-chapter-8c/": [
+"itihas",
+527,
+123
+],
+"/mehai-satsai/": [
+"",
+3,
+2
+],
+"/mehai-satsai-antas-ra-aakhar/": [
+"",
+11,
+8
+],
+"/mehai-satsai-prastavna/": [
+"",
+58,
+14
+],
+"/mehai-maharaj/": [
+"",
+192,
+10
+],
+"/gamiyo-mushak-raj/": [
+"",
+17,
+1
+],
+"/shatak-bane-wa-satsai/": [
+"",
+95,
+5
+],
+"/kare-bhalaya-kaaj/": [
+"",
+97,
+5
+],
+"/tantrokt-devi-suktam-ka-bhavanuvad-mehai-satsai-se/": [
+"shakti-stuti",
+60,
+3
+],
+"/bai-pati-banchje/": [
+"",
+36,
+2
+],
+"/aaj-aavsi-ambika/": [
+"shakti-stuti",
+16,
+1
+],
+"/kaho-keth-ho-dokri/": [
+"",
+32,
+2
+],
+"/siddhakunjikastotram-ka-bhavanuvad/": [
+"",
+64,
+3
+],
+"/argalastotram-ka-bhavanuvad/": [
+"",
+54,
+3
+],
+"/narpat-khud-likhiya-nahin/": [
+"",
+42,
+2
+],
+"/rigvedokt-devisuktam-ka-bhavanuvad/": [
+"shakti-stuti",
+80,
+4
+],
+"/saanz-rup-mata-swayam/": [
+"",
+14,
+1
+],
+"/rigvedokt-ratrisuktm-bhavanuvad/": [
+"",
+34,
+2
+],
+"/tantrokt-ratrisuktam-ka-bhavanuvad/": [
+"",
+64,
+3
+],
+"/aakhar-akhar-aapra/": [
+"",
+16,
+1
+],
+"/devi-atharvsheersham/": [
+"shakti-stuti",
+192,
+10
+],
+"/shukraday-stuti/": [
+"",
+140,
+7
+],
+"/baal-jaan-ma-bagasje/": [
+"",
+23,
+1
+],
+"/bhuvneshi-katyayani-stuti-ka-bhavanuvad/": [
+"",
+104,
+5
+],
+"/dusmahavidhyamayi-mehai-vandana/": [
+"shakti-stuti",
+72,
+3
+],
+"/mayad-bhasha-ne-mile/": [
+"",
+16,
+1
+],
+"/maa-mogal-macharal/": [
+"shakti-stuti",
+218,
+12
+],
+"/pandav-yashendu-chandrika/": [
+"mahabharat",
+0,
+1
+],
+"/pandav-yashendu-chandrika-mayookh-1/": [
+"krishna mahabharat",
+506,
+57
+],
+"/pandav-yashendu-chandrika-mayookh-2/": [
+"krishna mahabharat",
+298,
+49
+],
+"/pandav-yashendu-chandrika-mayookh-3/": [
+"krishna mahabharat",
+737,
+91
+],
+"/pandav-yashendu-chandrika-mayookh-4/": [
+"mahabharat",
+668,
+90
+],
+"/pandav-yashendu-chandrika-mayookh-5/": [
+"krishna mahabharat",
+367,
+45
+],
+"/pandav-yashendu-chandrika-mayookh-6/": [
+"shiv mahabharat",
+364,
+48
+],
+"/pandav-yashendu-chandrika-mayookh-7/": [
+"mahabharat",
+474,
+65
+],
+"/pandav-yashendu-chandrika-mayookh-8/": [
+"krishna mahabharat",
+387,
+52
+],
+"/pandav-yashendu-chandrika-mayookh-9/": [
+"krishna mahabharat",
+372,
+46
+],
+"/pandav-yashendu-chandrika-mayookh-10/": [
+"krishna mahabharat",
+305,
+41
+],
+"/pandav-yashendu-chandrika-mayookh-11/": [
+"krishna mahabharat",
+510,
+67
+],
+"/pandav-yashendu-chandrika-mayookh-12/": [
+"krishna mahabharat",
+603,
+82
+],
+"/pandav-yashendu-chandrika-mayookh-13/": [
+"mahabharat",
+389,
+53
+],
+"/pandav-yashendu-chandrika-mayookh-14/": [
+"krishna mahabharat",
+411,
+53
+],
+"/pandav-yashendu-chandrika-mayookh-15/": [
+"krishna mahabharat",
+453,
+60
+],
+"/pandav-yashendu-chandrika-mayookh-16/": [
+"krishna mahabharat",
+458,
+63
+],
+"/mehai-mahima/": [
+"shakti-stuti",
+721,
+27
+],
+"/saalgirah-shatak/": [
+"",
+762,
+134
+],
+"/naagdaman/": [
+"krishna kavi-parichay",
+538,
+28
+],
+"/draupadi-vinay/": [
+"krishna mahabharat",
+0,
+15
+],
+"/kraparambarhat/": [
+"niti",
+263,
+17
+],
+"/hariras/": [
+"bhakti",
+1266,
+56
+],
+"/deviyaan/": [
+"bhakti",
+28,
+15
+],
+"/sunje-surrai-ameeni-saahal/": [
+"shakti-stuti",
+37,
+1
+],
+"/rakhije-pratipal/": [
+"shakti-stuti",
+0,
+1
+],
+"/charanaribatan/": [
+"",
+0,
+7
+],
+"/morvada-jammar/": [
+"jamar veer-ras samman nari",
+6,
+21
+],
+"/kahan-gaye-wo-log/": [
+"",
+204,
+124
+],
+"/jodhpur-sthapna-aur-poorv-peethika/": [
+"",
+23,
+8
+],
+"/meethee-maskari/": [
+"hasya",
+456,
+103
+],
+"/jambuk-e-kyon-jeeviya/": [
+"",
+23,
+5
+],
+"/naval-huto-jad-nairve/": [
+"",
+46,
+8
+],
+"/moolji-karamsot-ro-marsiyo/": [
+"marsiya",
+20,
+3
+],
+"/seenthal-ka-ek-vritant/": [
+"kisan-gaon",
+2,
+17
+],
+"/kavita-ro-prabhav/": [
+"",
+45,
+6
+],
+"/kood-lare-dhood/": [
+"",
+72,
+15
+],
+"/geli-dadi/": [
+"jamar hasya",
+12,
+12
+],
+"/asahi-sahi-na-jaay/": [
+"",
+14,
+6
+],
+"/bhagu-paras-bhet/": [
+"",
+83,
+13
+],
+"/jethwa-ri-baat-me-bhramak-dharnayen/": [
+"shringar",
+55,
+23
+],
+"/leba-bhachak-roothiyo-lalo/": [
+"",
+48,
+10
+],
+"/kavi-samman-ri-anuthi-misal/": [
+"samman",
+39,
+6
+],
+"/in-ghar-aai-reet/": [
+"",
+10,
+3
+],
+"/ratnu-saliya-rang/": [
+"",
+36,
+11
+],
+"/sharnai-rajput-re-karan-jamar/": [
+"",
+96,
+17
+],
+"/rang-ma-pema-rang/": [
+"nari",
+147,
+20
+],
+"/kai-aapre-aa-mangi/": [
+"hasya",
+42,
+16
+],
+"/thapiya-keerat-thamb/": [
+"jamar",
+92,
+15
+],
+"/pachhe-o-maatho-kayi-kaam-ro/": [
+"",
+56,
+11
+],
+"/temdaray-mandir-karand/": [
+"nari samaj-sudhar",
+8,
+4
+],
+"/kavi-jaalan-si/": [
+"",
+18,
+16
+],
+"/hun-ni-jamar-joma-karsi/": [
+"jamar",
+24,
+9
+],
+"/baludan-ji-bonada-ri-baataan/": [
+"",
+36,
+16
+],
+"/jasoda-ra-boonta-chhod-deyi/": [
+"jamar",
+33,
+7
+],
+"/kamehi-kalo-nag/": [
+"",
+105,
+11
+],
+"/kini-kyon-jej-iti-kiniyani/": [
+"",
+27,
+3
+],
+"/mulak-su-palkiyo-kaadh-mata/": [
+"",
+29,
+4
+],
+"/kahan-ve-log-kahan-ve-baten/": [
+"",
+17,
+3
+],
+"/peethva-charan-aur-jaitmal/": [
+"itihas",
+27,
+3
+],
+"/dingal-kavya-me-hasya-ras/": [
+"krishna veer-ras chhand-shastra hasya",
+20,
+1
+],
+"/bas-karod-ita-hi-hove/": [
+"",
+6,
+2
+],
+"/maharana-pratap-ki-virochit-udarta/": [
+"maharana-pratap",
+31,
+3
+],
+"/jin-ra-ghoda-samanda-peeve/": [
+"",
+16,
+6
+],
+"/bai-padma-ar-veer-amar-singh/": [
+"veer-ras charan-veer",
+25,
+7
+],
+"/umardan-ji-lalas/": [
+"nirbhik-kavi",
+65,
+4
+],
+"/ashiya-prabhudanji/": [
+"",
+41,
+3
+],
+"/bajisa-aap-to-mhari-bhali-ra/": [
+"",
+11,
+6
+],
+"/dingal-getan-maay-charan-kavesar/": [
+"chhand-shastra",
+321,
+55
+],
+"/mhare-kanne-devan-ne-maatho-hai/": [
+"",
+17,
+5
+],
+"/charno-ki-maskhari/": [
+"",
+7,
+4
+],
+"/kavi-ka-vilakshan-uttar/": [
+"nirbhik-kavi",
+9,
+2
+],
+"/tu-kyon-kooke-sankhla/": [
+"",
+6,
+4
+],
+"/dasodi-mitho-dariyav/": [
+"",
+25,
+5
+],
+"/sambandhon-ki-fuharen/": [
+"",
+0,
+8
+],
+"/mhe-deta-ke-leta/": [
+"",
+9,
+4
+],
+"/ganeshpuri-ji-ro-prasang/": [
+"",
+14,
+2
+],
+"/1857-ka-sangram-aur-charans/": [
+"krantikari",
+10,
+29
+],
+"/hukam-oee-chandu-ro-bhatijo-hai/": [
+"",
+32,
+9
+],
+"/aap-ginayat-ho-neetar/": [
+"",
+20,
+5
+],
+"/mahapurush-deva-mahiyariya/": [
+"",
+4,
+2
+],
+"/sanskratik-jharokha/": [
+"kavi-parichay",
+19,
+12
+],
+"/kavita-ki-taakat/": [
+"",
+83,
+6
+],
+"/charano-ke-gaanv-molki-harna/": [
+"itihas",
+44,
+15
+],
+"/wah-bhad-sandu-wah/": [
+"",
+79,
+15
+],
+"/kaviyan-ne-olbho/": [
+"",
+260,
+15
+],
+"/ratnoo-bharmal-ri-vaat/": [
+"",
+99,
+39
+],
+"/rangrelo-veethu/": [
+"kavi-parichay",
+66,
+15
+],
+"/sone-jedi-kalankit-vastu/": [
+"",
+32,
+7
+],
+"/kalo-bhalo-rajpoot-kaheeto/": [
+"",
+22,
+5
+],
+"/kavi-ajaydaan-ji-rohadiya-sansmaran/": [
+"shiv kavi-parichay",
+47,
+9
+],
+"/meghwal-hoyo-to-kanyi/": [
+"",
+10,
+3
+],
+"/mhare-oobhan-medte-pag-deve/": [
+"",
+18,
+6
+],
+"/gadh-me-ubho-badiyo-hoon/": [
+"",
+14,
+5
+],
+"/aauva-dharne-ro-maha-nayak-akhoji-barhat/": [
+"aauwa-dharna",
+16,
+6
+],
+"/auwa-ro-maran-mahochhab/": [
+"jamar aauwa-dharna",
+117,
+10
+],
+"/rang-isar-ri-dhani-ne/": [
+"",
+6,
+4
+],
+"/annadata-inne-e-rajpoot-kevo/": [
+"",
+14,
+4
+],
+"/kaljo-kaad-madhav-kayo/": [
+"krishna",
+12,
+3
+],
+"/geet-seenthalnath-goreji-ro/": [
+"bhairav",
+50,
+4
+],
+"/le-badbhagi-mhane-jod/": [
+"",
+10,
+7
+],
+"/jetiye-re-chaar-joota-jarkao/": [
+"hasya",
+12,
+5
+],
+"/som-bhai-som/": [
+"",
+18,
+5
+],
+"/kavi-samman-me-aapro-kanvar/": [
+"samman",
+28,
+6
+],
+"/khato-maharaj-padamsingh-ro/": [
+"",
+14,
+4
+],
+"/mhe-bhai-nee-badjaani-hoon/": [
+"krishna",
+8,
+3
+],
+"/kavi-ri-baat-raakhan-ne/": [
+"samman",
+6,
+3
+],
+"/edoi-karno-ho-to-bhelu-jao/": [
+"shiv",
+12,
+5
+],
+"/jin-ne-miliyo-jay-jangaldhar/": [
+"",
+6,
+2
+],
+"/panthi-ek-sandesdo/": [
+"",
+14,
+4
+],
+"/sadhu-ar-charanpano/": [
+"",
+4,
+2
+],
+"/lakho-fulani-tu-lachha/": [
+"",
+8,
+3
+],
+"/khoon-re-riste-soon-batto/": [
+"",
+2,
+4
+],
+"/ope-su-roothe/": [
+"",
+3,
+4
+],
+"/jare-dofa-chakhoo-kot-ro-kojo-lagayo/": [
+"",
+0,
+3
+],
+"/keerat-re-khatir-khaya-korda/": [
+"nirbhik-kavi",
+6,
+3
+],
+"/aasu-ro-to-ghar-hai/": [
+"",
+10,
+7
+],
+"/mitra-ro-ver-levnyo-kanha-adha/": [
+"krishna charan-veer",
+4,
+5
+],
+"/matire-ri-raad-chando-barahat/": [
+"",
+0,
+4
+],
+"/suryamal-stuti/": [
+"",
+13,
+4
+],
+"/tejsi-barhat/": [
+"nirbhik-kavi",
+0,
+4
+],
+"/jeevte-ne-bola-diya/": [
+"",
+0,
+3
+],
+"/mahavir-naru-sauda/": [
+"charan-veer",
+41,
+5
+],
+"/charan-ka-vaak-chaturya/": [
+"",
+0,
+19
+],
+"/ghar-kamini-kag-udavati/": [
+"",
+4,
+1
+],
+"/aai-lahi-gagdi-ka-nyay/": [
+"",
+0,
+16
+],
+"/do-aakhar/": [
+"",
+35,
+14
+],
+"/ummeda-maji/": [
+"jamar",
+14,
+4
+],
+"/kavi-kushalji-rantu/": [
+"charan-veer",
+18,
+7
+],
+"/raymal-ratan/": [
+"samman kisan-gaon",
+2,
+4
+],
+"/keerat-ro-dhaado-kiyo/": [
+"",
+40,
+7
+],
+"/datar-bankji-ratnu-sandhan/": [
+"charan-veer",
+16,
+3
+],
+"/jujhar-hanuvant-singh-rohadiya/": [
+"veer-ras charan-veer",
+86,
+8
+],
+"/bhagvati-chandu/": [
+"jamar",
+118,
+7
+],
+"/keshroji-khiriya/": [
+"kavi-parichay",
+90,
+11
+],
+"/suryamall-1/": [
+"",
+0,
+3
+],
+"/rana-sanga/": [
+"maharana-pratap",
+0,
+4
+],
+"/jujhaar-mehardan-sandhayach-madwa/": [
+"veer-ras charan-veer",
+58,
+6
+],
+"/tu-kini-gadh-ne-tillo-deeje/": [
+"jamar",
+42,
+7
+],
+"/mahakavi-ka-atmvishwas/": [
+"",
+0,
+2
+],
+"/jethvaujali/": [
+"shringar",
+2,
+13
+],
+"/asajibarhat/": [
+"",
+0,
+16
+],
+"/kavitakikaramat/": [
+"",
+2,
+12
+],
+"/roothirani/": [
+"",
+0,
+3
+],
+"/bankapadpadmara/": [
+"charan-veer",
+26,
+13
+],
+"/udaibhan-barhat/": [
+"nirbhik-kavi",
+2,
+5
+],
+"/narujikabalidan/": [
+"veer-ras charan-veer nirbhik-kavi",
+28,
+12
+],
+"/kavirajkichaakri/": [
+"",
+36,
+9
+],
+"/sirpratap/": [
+"nirbhik-kavi",
+21,
+11
+],
+"/jabkavineshauryadikhaya/": [
+"veer-ras charan-veer nirbhik-kavi",
+10,
+6
+],
+"/veerdas/": [
+"nirbhik-kavi",
+32,
+12
+],
+"/s-s-ratnu/": [
+"shakti-stuti",
+105,
+13
+],
+"/ratijaga-chirjayen/": [
+"shakti-stuti",
+0,
+1
+],
+"/beeram-gayan/": [
+"",
+5,
+1
+],
+"/youtube/": [
+"",
+0,
+1
+],
+"/chhand-khetarpalji-ro/": [
+"bhairav",
+62,
+3
+],
+"/ratijaga-chirja-chalray/": [
+"shakti-stuti",
+0,
+1
+],
+"/ratijaga-chirjaa-devdugay/": [
+"shakti-stuti",
+0,
+1
+],
+"/bhanjan-bheed-bhagtan-ri/": [
+"shakti-stuti bhakti",
+35,
+1
+],
+"/ratijaga-chirja-chayandeji/": [
+"shakti-stuti",
+13,
+1
+],
+"/ratijaga-chirja-pabuji-gogaji/": [
+"shakti-stuti",
+35,
+1
+],
+"/ma-mhane-bagaso-amar-suhaag/": [
+"shakti-stuti",
+27,
+2
+],
+"/ratijaga-chirja-aaya-mhara-maa-satiyaan-maay/": [
+"shakti-stuti",
+20,
+2
+],
+"/ratijaga-chirja-ho-rivraay-ma/": [
+"shakti-stuti",
+33,
+2
+],
+"/ratijaga-chirja-sundar-bai-hans-hans-parchaa/": [
+"shakti-stuti",
+18,
+1
+],
+"/ma-dugai-ji-ki-aarti/": [
+"shakti-stuti",
+37,
+2
+],
+"/ratijaga-chirja-indra-kanwar-andata-ri-marod/": [
+"shakti-stuti",
+0,
+1
+],
+"/ratijaga-chirja-loong-baaisa/": [
+"shakti-stuti",
+0,
+1
+],
+"/mhare-aajo-beg-hari-jyon/": [
+"shakti-stuti",
+29,
+2
+],
+"/mataji-mhane-bahanu/": [
+"shakti-stuti",
+0,
+1
+],
+"/karni-bin-kun-madat-kare/": [
+"shakti-stuti",
+25,
+1
+],
+"/chirja-dungar-ray-ri/": [
+"shakti-stuti",
+27,
+1
+],
+"/rang-karannal-mat-rame/": [
+"shakti-stuti raas",
+61,
+4
+],
+"/karni-ji/": [
+"",
+2,
+42
+],
+"/sri-tanot-mata-ke-ashirvad-se-yuddh-vijay/": [
+"",
+4,
+19
+],
+"/suwaap/": [
+"",
+2,
+8
+],
+"/kavya-sarita/": [
+"",
+0,
+2
+],
+"/dingal-ri-dankar/": [
+"",
+2,
+2
+],
+"/gira-gurjari/": [
+"gujarati",
+0,
+3
+],
+"/kandankalpit/": [
+"kavi-parichay",
+352,
+20
+],
+"/girdhardanratnoo/": [
+"kavi-parichay",
+176,
+19
+],
+"/vaitalik/": [
+"kavi-parichay",
+112,
+11
+],
+"/gajadan-charan/": [
+"kavi-parichay",
+64,
+22
+],
+"/geet-raisingh-ji-sandu-ro/": [
+"",
+16,
+1
+],
+"/24-october-1995-surya-grahan/": [
+"",
+44,
+2
+],
+"/geet-social-media-ro/": [
+"",
+20,
+1
+],
+"/gaay-dooyar-gindkan-ne-nhakhi/": [
+"paryavaran",
+6,
+3
+],
+"/matwal-ghure-madhro/": [
+"ritu",
+60,
+2
+],
+"/sri-morvada-jujharji/": [
+"veer-ras charan-veer",
+49,
+3
+],
+"/sri-dungrechiyan-ro-chhand/": [
+"shakti-stuti",
+67,
+3
+],
+"/kota-me-kranti-ke-sutrdhar-kaviraj-durgadan/": [
+"krantikari",
+0,
+6
+],
+"/jadamba-stawan/": [
+"shakti-stuti",
+58,
+2
+],
+"/kaal-kavi/": [
+"kisan-gaon",
+159,
+6
+],
+"/durgadas-rathod-ro-geet/": [
+"durgadas",
+32,
+2
+],
+"/deepe-wanra-des/": [
+"",
+246,
+19
+],
+"/charan01/": [
+"",
+116,
+4
+],
+"/kachchh-bhuj-pathshala-granth/": [
+"",
+7,
+30
+],
+"/lahu-seench-ke-hamne-apna/": [
+"maharana-pratap",
+8,
+23
+],
+"/nasihat-ri-nisaani/": [
+"niti",
+25,
+2
+],
+"/geet-kushalji-ratnu-re-veerta-ro/": [
+"charan-veer",
+10,
+2
+],
+"/amar-rahe-ganatantra-hamara/": [
+"",
+32,
+1
+],
+"/beshkeemti-vote/": [
+"",
+29,
+2
+],
+"/beeshath-ra-saurtha/": [
+"shakti-stuti",
+36,
+2
+],
+"/kulvant-kaladhar-kashapara/": [
+"ram",
+44,
+3
+],
+"/gorakhnathji-ro-chhand/": [
+"nath",
+98,
+6
+],
+"/geet-senala-rai-ro/": [
+"shakti-stuti",
+27,
+1
+],
+"/ma-karni-ji-ro-geet/": [
+"shakti-stuti",
+106,
+4
+],
+"/pabuji-ra-chhand/": [
+"pabuji",
+130,
+6
+],
+"/krishn-sudama-preet-ka-geet/": [
+"krishna",
+50,
+2
+],
+"/shubhraj-jugtawat/": [
+"",
+22,
+1
+],
+"/ghanghor-ghata-chahun-or-chadhi/": [
+"",
+17,
+1
+],
+"/hai-chaarni-sukhkarni/": [
+"",
+13,
+1
+],
+"/kar-mat-aatamghaat/": [
+"",
+30,
+2
+],
+"/geet-vaamanavtar-ro/": [
+"bhakti",
+14,
+1
+],
+"/dhur-paind-na-haale/": [
+"hasya",
+25,
+3
+],
+"/kavi-devidan-ji-detha-ka-marsiya/": [
+"marsiya",
+47,
+3
+],
+"/guru-vandana/": [
+"guru",
+70,
+4
+],
+"/gaye-bisari-girdhari/": [
+"krishna",
+46,
+3
+],
+"/aavad-vandana-2/": [
+"",
+121,
+7
+],
+"/sri-doongarray-stawan/": [
+"shakti-stuti",
+111,
+5
+],
+"/ramdevji-ra-duha/": [
+"ramdevji",
+39,
+2
+],
+"/godavan-garima/": [
+"",
+37,
+3
+],
+"/auwa-pachchisi/": [
+"aauwa-dharna",
+48,
+3
+],
+"/beshak-deejo-vote/": [
+"",
+22,
+1
+],
+"/jay-jay-bhavani-ambike/": [
+"shakti-stuti",
+12,
+1
+],
+"/stuti-shri-karni-ma-ki/": [
+"shakti-stuti",
+103,
+5
+],
+"/bhagatmal-tribhangi/": [
+"bhakti",
+120,
+7
+],
+"/bhagat-maal/": [
+"bhakti",
+76,
+4
+],
+"/bhairavnath-ro-chhand/": [
+"bhairav",
+58,
+3
+],
+"/mahadev-mahima-2/": [
+"shiv",
+53,
+3
+],
+"/bhairav-vandana/": [
+"bhairav",
+37,
+3
+],
+"/sri-aavad-aaradhna/": [
+"",
+67,
+3
+],
+"/deshanray-ro-geet/": [
+"shakti-stuti",
+24,
+1
+],
+"/jeet-ranbanka-sipahi/": [
+"veer-ras sainik",
+39,
+2
+],
+"/jeet-ranbanka-sipahi-1/": [
+"veer-ras sainik",
+36,
+1
+],
+"/bhagat-mala-ra-savaiya/": [
+"bhakti",
+112,
+8
+],
+"/ambika-inderbai/": [
+"shakti-stuti",
+40,
+2
+],
+"/rajasthani-bhasha/": [
+"mayad-bhasha",
+56,
+9
+],
+"/charna-kiyo-nit-chanano/": [
+"",
+55,
+2
+],
+"/ma-sun-ardaas/": [
+"shakti-stuti raksha-kavach",
+40,
+2
+],
+"/sri-narsimh-avtar-ki-stuti/": [
+"bhakti",
+48,
+4
+],
+"/lichhmi/": [
+"",
+32,
+2
+],
+"/patwari-ri-pukar/": [
+"",
+48,
+3
+],
+"/sri-aavad-ma-dwara-hakara-shoshan/": [
+"",
+18,
+12
+],
+"/shoorveer-charan-kanaji-aadha/": [
+"veer-ras",
+3,
+7
+],
+"/rashtra-kavi-dursa-aadha/": [
+"samman aauwa-dharna kavi-parichay",
+15,
+17
+],
+"/ghazal-the-bhi-koi-baat-karoji/": [
+"",
+31,
+1
+],
+"/karni-mata-ra-chhand/": [
+"shakti-stuti",
+134,
+9
+],
+"/bakhat-aaygyo-khoto/": [
+"",
+54,
+3
+],
+"/aavhaan/": [
+"",
+19,
+1
+],
+"/parityakta-punarmilan/": [
+"",
+18,
+1
+],
+"/jogmaya-ro-geet-sapakhro/": [
+"",
+20,
+1
+],
+"/ghodi-ri-tareef/": [
+"",
+41,
+2
+],
+"/pratap-chit-ilol/": [
+"sainik",
+42,
+2
+],
+"/pratap-singh-barhat-prashasti/": [
+"krantikari",
+38,
+2
+],
+"/kaash-ham-bhi-prataap-bane-hote/": [
+"",
+39,
+2
+],
+"/jekhal-sujas-judaav/": [
+"",
+28,
+4
+],
+"/dingal-me-mryada-to-mandan/": [
+"",
+18,
+4
+],
+"/chava-charan-charitra/": [
+"",
+128,
+7
+],
+"/sri-hanuman-stuti/": [
+"hanuman",
+64,
+2
+],
+"/indresh-bhawani-ke-do-drashtaant/": [
+"bhakti",
+3,
+5
+],
+"/viplav-ka-kavi-manuj-depawat/": [
+"kavi-parichay",
+23,
+8
+],
+"/jhalaman-shatak/": [
+"",
+21,
+3
+],
+"/chittod-ka-saka-aur-raav-jaymalji/": [
+"",
+80,
+11
+],
+"/rate-bhakhar-babe-ra-chhand/": [
+"nath",
+56,
+4
+],
+"/veenje-babe-ra-chhand/": [
+"nath",
+62,
+4
+],
+"/mukand-das-dadhwadiya-geet/": [
+"charan-veer",
+27,
+2
+],
+"/navdurga-vandana/": [
+"shakti-stuti",
+20,
+1
+],
+"/raksha-kawach-karni-saayar-kaar/": [
+"shakti-stuti raksha-kavach",
+49,
+3
+],
+"/chirja-indrabaisa-ki/": [
+"shakti-stuti",
+44,
+3
+],
+"/chirja-mandir-ki/": [
+"shakti-stuti",
+50,
+2
+],
+"/dhaval-ujjwal-marudhara/": [
+"kisan-gaon",
+24,
+1
+],
+"/bherunath-ra-chhapay/": [
+"bhairav",
+34,
+3
+],
+"/khodiyar-mataji-ri-stuti-2/": [
+"shakti-stuti",
+61,
+3
+],
+"/umiya-mataji-ri-stuti/": [
+"shakti-stuti",
+38,
+2
+],
+"/roopag-gogadeji-ro/": [
+"gogaji",
+103,
+4
+],
+"/siddh-alunathji-ke-chamatkar/": [
+"",
+33,
+3
+],
+"/khari-kamai-khaay/": [
+"",
+27,
+1
+],
+"/geet-nahar-singh-ji-maathe/": [
+"",
+37,
+2
+],
+"/charan-ki-baani/": [
+"",
+33,
+2
+],
+"/deshnok-darshan/": [
+"shakti-stuti",
+27,
+1
+],
+"/chhapay-ashapura-mataji-ra/": [
+"shakti-stuti",
+27,
+2
+],
+"/krantikari-kunwar-pratap/": [
+"krantikari kavi-parichay",
+16,
+20
+],
+"/prasiddh-etihasik-chirja/": [
+"shakti-stuti",
+59,
+4
+],
+"/chalaknechi-ras-raman-chhand/": [
+"shakti-stuti raas",
+76,
+4
+],
+"/karni-mata-ra-tribhangi-chhand/": [
+"shakti-stuti",
+75,
+4
+],
+"/jogidas-bhati-ki-katari/": [
+"",
+77,
+10
+],
+"/hinglaj-mataji-ri-stuti/": [
+"shakti-stuti",
+82,
+4
+],
+"/sri-aavad-ma-ka-geet-jagghar-nisani/": [
+"",
+25,
+2
+],
+"/devi-amba-stuti/": [
+"shakti-stuti",
+48,
+3
+],
+"/jogan-chalaknech-jayo/": [
+"shakti-stuti",
+88,
+5
+],
+"/aavad-ma-ra-ras-raman-chhand/": [
+"shakti-stuti raas",
+32,
+2
+],
+"/aavad-mata-ri-stuti/": [
+"shakti-stuti",
+40,
+2
+],
+"/chirja-deshnok-darshan-ki/": [
+"shakti-stuti",
+42,
+3
+],
+"/jogmaya-ro-sapakhru-geet/": [
+"shakti-stuti",
+37,
+1
+],
+"/aavahan-geet/": [
+"",
+29,
+1
+],
+"/mandodari-shurpankha-samvad/": [
+"ram",
+39,
+2
+],
+"/dingal-fashion/": [
+"hasya",
+20,
+1
+],
+"/kriparam-ji-barhat-ri-soojhboojh/": [
+"",
+5,
+3
+],
+"/des-des-ra-duha/": [
+"krishna",
+26,
+1
+],
+"/chalaknechi-ro-dingal-geet/": [
+"shakti-stuti chhand-shastra",
+29,
+1
+],
+"/goodadi-wale-baba-ganeshdas-ji/": [
+"kavi-parichay",
+29,
+4
+],
+"/kalrav-ra-kamthan/": [
+"",
+110,
+5
+],
+"/mati-thane-bolno-padsi/": [
+"kisan-gaon",
+34,
+2
+],
+"/jambha-sujas/": [
+"jambhoji",
+31,
+2
+],
+"/chhand-bhramar-bhujangi/": [
+"",
+34,
+2
+],
+"/dekh-le/": [
+"",
+25,
+1
+],
+"/aai-shenal-ma-ro-geet/": [
+"shakti-stuti",
+10,
+1
+],
+"/karni-ma-ro-avahan-geet/": [
+"shakti-stuti raksha-kavach",
+14,
+1
+],
+"/charan-veeron-ki-yaaden/": [
+"",
+10,
+5
+],
+"/vah-samay-ve-bhakt-vah-baten/": [
+"bhakti",
+10,
+4
+],
+"/sri-jagdamba-mansar-tat-ras-vilas/": [
+"shakti-stuti raas",
+43,
+3
+],
+"/jab-jab-mausam/": [
+"",
+12,
+1
+],
+"/mein-kisi-ki-hazari/": [
+"",
+11,
+1
+],
+"/sri-karni-raksha-kawach/": [
+"shakti-stuti raksha-kavach",
+18,
+1
+],
+"/chamunda-mataji-ro-geet/": [
+"shakti-stuti chhand-shastra",
+92,
+3
+],
+"/alunathji-kaviya/": [
+"guru jambhoji kavi-parichay",
+76,
+9
+],
+"/shikva/": [
+"",
+14,
+1
+],
+"/yakinan-ye-gile-shikve/": [
+"",
+14,
+1
+],
+"/gazlen/": [
+"",
+12,
+1
+],
+"/betiyaan/": [
+"nari",
+14,
+1
+],
+"/bade-miya/": [
+"",
+14,
+1
+],
+"/badalte-hein/": [
+"",
+12,
+1
+],
+"/bachche/": [
+"",
+10,
+1
+],
+"/geet-sundha-mata-ro/": [
+"shakti-stuti",
+17,
+1
+],
+"/rajal-mataji-ri-stuti/": [
+"shakti-stuti",
+36,
+2
+],
+"/rajkavi-khetdan-meesan/": [
+"kavi-parichay",
+239,
+20
+],
+"/nadi-rupali-nakhrali/": [
+"paryavaran",
+42,
+3
+],
+"/ma-shri-aavadji-ra-chhand/": [
+"shakti-stuti",
+147,
+8
+],
+"/mogal-mataji-ra-naaraach-chhand/": [
+"shakti-stuti",
+107,
+5
+],
+"/avadji-maharaj-ra-narach-chhand/": [
+"shakti-stuti",
+52,
+3
+],
+"/devan-dataran-jujharan/": [
+"veer-ras charan-veer",
+41,
+2
+],
+"/sinjhya-bela-ri-stuti/": [
+"shakti-stuti",
+73,
+3
+],
+"/karunashtak/": [
+"krishna bhakti",
+41,
+3
+],
+"/kaal/": [
+"kisan-gaon",
+81,
+4
+],
+"/rayat-ra-rukhwala/": [
+"",
+56,
+3
+],
+"/stuti-shri-sayar-ma-ki/": [
+"shakti-stuti",
+113,
+5
+],
+"/girand-gaaj-beenbaaj/": [
+"shakti-stuti",
+26,
+1
+],
+"/vad-ma-ro-renki-chhand/": [
+"shakti-stuti",
+51,
+2
+],
+"/khodiyar-ma-ro-geet/": [
+"shakti-stuti chhand-shastra",
+89,
+3
+],
+"/himmat-mat-na-har-manavi/": [
+"niti",
+24,
+1
+],
+"/shiromani-dani-sango-gaud/": [
+"",
+76,
+6
+],
+"/wah-javana/": [
+"",
+0,
+1
+],
+"/sharda-stuti-prabin-sagar-se/": [
+"saraswati",
+51,
+2
+],
+"/het-hu-ki-na-karo-tum-haansi/": [
+"",
+66,
+6
+],
+"/chandu-ma-ra-chhand/": [
+"shakti-stuti nari",
+71,
+4
+],
+"/jharonkhe-drag-laayke/": [
+"",
+24,
+1
+],
+"/rudrashtakam-2/": [
+"",
+39,
+3
+],
+"/aluji-laalas-ra-barahmasa/": [
+"ritu",
+69,
+6
+],
+"/hanuman-tandav/": [
+"hanuman",
+45,
+3
+],
+"/roonkh-richhpal-ri-karo-richchha/": [
+"paryavaran",
+25,
+1
+],
+"/ma-karni-su-vinti/": [
+"shakti-stuti",
+33,
+3
+],
+"/jatan/": [
+"",
+58,
+2
+],
+"/hanuman-vandana/": [
+"hanuman",
+46,
+3
+],
+"/mataji-ka-chhand/": [
+"shakti-stuti",
+37,
+2
+],
+"/maharana-pratap-ro-jas/": [
+"maharana-pratap",
+127,
+7
+],
+"/barahmasa/": [
+"ritu",
+48,
+3
+],
+"/saraswati-avhaahan/": [
+"saraswati",
+48,
+4
+],
+"/mogal-pachhisi/": [
+"shakti-stuti",
+99,
+4
+],
+"/shivashtak/": [
+"shiv",
+34,
+2
+],
+"/mahar-kar-maamadja-mai/": [
+"shakti-stuti",
+33,
+2
+],
+"/amar-saheed-kunwar-pratap/": [
+"krantikari",
+74,
+3
+],
+"/jai-temdarai-chirja/": [
+"shakti-stuti",
+23,
+1
+],
+"/chhand-deval-ro/": [
+"shakti-stuti",
+86,
+6
+],
+"/bhagvaan-na-olumbha/": [
+"kisan-gaon hasya",
+52,
+4
+],
+"/garmi-me-goodfeel/": [
+"",
+20,
+1
+],
+"/paabu-prashansa/": [
+"pabuji",
+63,
+3
+],
+"/sharda-stuti/": [
+"saraswati",
+43,
+3
+],
+"/jal-sanrakshan-baabat-savaiya/": [
+"",
+25,
+2
+],
+"/jai-karni-jai-shankarni/": [
+"shakti-stuti",
+63,
+4
+],
+"/baans-rahe-na-baje-nah-bansuri/": [
+"",
+35,
+3
+],
+"/saraswati-vandana-2/": [
+"saraswati",
+96,
+5
+],
+"/khat-bhasha-kavya-prabin-sagar-se/": [
+"",
+24,
+8
+],
+"/kali-stavan-prabin-sagar-se/": [
+"shakti-stuti",
+36,
+1
+],
+"/shiv-vandana-prabin-sagar-se/": [
+"shiv",
+21,
+1
+],
+"/chakarno-sang/": [
+"",
+40,
+3
+],
+"/ashtpadi/": [
+"shakti-stuti",
+16,
+1
+],
+"/shri-karni-savaiya/": [
+"shakti-stuti",
+17,
+1
+],
+"/lakha-jamar-ro-jas-2/": [
+"jamar",
+61,
+3
+],
+"/mataji-ke-kavitta/": [
+"shakti-stuti",
+12,
+1
+],
+"/tatv-gyaan/": [
+"",
+28,
+1
+],
+"/git-supankharo/": [
+"",
+24,
+1
+],
+"/stuti/": [
+"",
+12,
+1
+],
+"/karni-geet-valia-sanor/": [
+"shakti-stuti",
+26,
+2
+],
+"/karoon-naman-kailash-ne/": [
+"",
+32,
+1
+],
+"/shri-shivashtak/": [
+"shiv",
+51,
+2
+],
+"/shiv-stuti/": [
+"shiv",
+42,
+2
+],
+"/dharant-dhyan-aapako/": [
+"",
+21,
+1
+],
+"/vah-ghoda-vah/": [
+"",
+41,
+2
+],
+"/shiv-vandana-ashtak/": [
+"shiv",
+34,
+2
+],
+"/somnath-mahadev-stuti/": [
+"shiv",
+26,
+2
+],
+"/chamunda-mata-ro-tribhangi-chhand/": [
+"shakti-stuti",
+45,
+3
+],
+"/shree-karniji-ro-chhand/": [
+"shakti-stuti",
+47,
+3
+],
+"/bhrathari-niti-shatak/": [
+"niti",
+129,
+9
+],
+"/suryanarayan-stuti/": [
+"",
+63,
+4
+],
+"/karni-stuti/": [
+"shakti-stuti",
+54,
+4
+],
+"/bhavashtak/": [
+"",
+17,
+2
+],
+"/karant-devi-hingala/": [
+"",
+34,
+2
+],
+"/chand-karniji-ra/": [
+"shakti-stuti",
+108,
+5
+],
+"/sonal-stuti/": [
+"shakti-stuti",
+43,
+3
+],
+"/sonal-stawan/": [
+"shakti-stuti",
+45,
+4
+],
+"/karni-ji-ro-git/": [
+"shakti-stuti",
+16,
+1
+],
+"/prem-hi-me-nahi-jaat/": [
+"",
+14,
+1
+],
+"/aavadji-ro-chitt-illol-git/": [
+"shakti-stuti",
+25,
+1
+],
+"/aavahan-git/": [
+"",
+52,
+2
+],
+"/mataji-ra-aavahan-ra-chadau-chand/": [
+"shakti-stuti raksha-kavach",
+32,
+2
+],
+"/aai-mogal-chalisa/": [
+"shakti-stuti",
+86,
+4
+],
+"/aaj-hamari-ber-iti-karnadey/": [
+"shakti-stuti",
+40,
+3
+],
+"/kalya-ke-sorthe/": [
+"shiv niti",
+62,
+3
+],
+"/khodiyar-mataji-ro-sapakharo-git/": [
+"shakti-stuti",
+22,
+1
+],
+"/khodiyar-mataji-ri-stuti/": [
+"shakti-stuti",
+24,
+1
+],
+"/shatru-parajay-devi-aavahan-stotra/": [
+"shakti-stuti raksha-kavach",
+44,
+2
+],
+"/namo-chandika-roop-chalaknechi/": [
+"",
+43,
+2
+],
+"/khyat-aainath-ri-anopo-wakhane/": [
+"",
+44,
+3
+],
+"/git-girdhar-dan-ji-sa-dasodi-ri-kavya-pratibha-ro/": [
+"",
+28,
+1
+],
+"/sis-ubelan-aav-shakatti/": [
+"",
+11,
+1
+],
+"/shakti-ban-par-ram-ki-manodasha/": [
+"ram",
+20,
+2
+],
+"/git-sorathiyo/": [
+"niti",
+21,
+1
+],
+"/git-jat-artiyo/": [
+"",
+20,
+1
+],
+"/mahakaliy-tun-machharaliya-mogal/": [
+"shakti-stuti",
+58,
+3
+],
+"/chalaknechi-chamunda/": [
+"shakti-stuti",
+49,
+3
+],
+"/jay-mogal-maa-machrali/": [
+"shakti-stuti",
+41,
+2
+],
+"/hinglajmataji-ri-stuti/": [
+"shakti-stuti",
+47,
+2
+],
+"/shri-karni-vijay-stuti/": [
+"shakti-stuti",
+72,
+3
+],
+"/aai-khodiyar-vandana-jaisingh-sinhdhayach/": [
+"shakti-stuti",
+22,
+1
+],
+"/git-sawazdo-bherujiro/": [
+"",
+20,
+1
+],
+"/birbadijirachand/": [
+"shakti-stuti",
+53,
+3
+],
+"/karnidankaviyagit/": [
+"",
+8,
+1
+],
+"/aavad-vandana/": [
+"shakti-stuti",
+33,
+2
+],
+"/saraswati-vandana/": [
+"saraswati",
+20,
+1
+],
+"/mataji-ke-ras-raman-ka-varnan/": [
+"shakti-stuti raas",
+57,
+3
+],
+"/shivastak/": [
+"shiv",
+47,
+3
+],
+"/chalaknechi-ri-stuti/": [
+"shakti-stuti",
+45,
+3
+],
+"/pratap-pachhisi/": [
+"maharana-pratap",
+52,
+3
+],
+"/matru-vandana/": [
+"nari",
+28,
+1
+],
+"/arjandan-muhad-sanwada/": [
+"kavi-parichay",
+24,
+2
+],
+"/charan-hoon-mein/": [
+"",
+163,
+6
+],
+"/apsoon-cp-deval/": [
+"",
+39,
+1
+],
+"/chalaknechi-ka-prahas-sanor/": [
+"shakti-stuti",
+96,
+4
+],
+"/sahit-raag-bateesi/": [
+"",
+65,
+3
+],
+"/ma-mogal-machhral/": [
+"shakti-stuti",
+71,
+4
+],
+"/maa-mogal-macharal-2/": [
+"shakti-stuti",
+20,
+1
+],
+"/chirja/": [
+"shakti-stuti",
+14,
+1
+],
+"/maa-sun-ardas/": [
+"krishna",
+40,
+2
+],
+"/ayi-sri-vanu-ma/": [
+"gujarati",
+45,
+39
+],
+"/bhagvati-aai-sri-jeeva-ma/": [
+"gujarati",
+9,
+14
+],
+"/aai-sri-khodiyar-no-chhand/": [
+"gujarati",
+40,
+5
+],
+"/kachchi-bhasha-na-aadi-kavi-samur-charan/": [
+"gujarati",
+32,
+9
+],
+"/maval-sabani-ane-aai-ravechi-no-kumbh/": [
+"gujarati",
+85,
+23
+],
+"/pingalsi-parbatji-payak/": [
+"kavi-parichay gujarati",
+4,
+2
+],
+"/pingalshibhai-gadhvi/": [
+"kavi-parichay gujarati",
+4,
+9
+],
+"/merubha-gadhvi/": [
+"kavi-parichay gujarati",
+37,
+9
+],
+"/sri-meghanand-gadhvi/": [
+"kavi-parichay gujarati",
+4,
+5
+],
+"/aai-sonal/": [
+"kavi-parichay gujarati",
+2,
+6
+],
+"/aai-kaambai/": [
+"gujarati",
+13,
+7
+],
+"/mojma-revu/": [
+"gujarati",
+27,
+4
+],
+"/aayi-sundar-aayi-no-prasang/": [
+"gujarati",
+41,
+15
+],
+"/garbo-khodiyar-ravma-ne-ave/": [
+"shakti-stuti gujarati",
+27,
+1
+],
+"/shikharo-jyan-sar-karo/": [
+"gujarati",
+9,
+1
+],
+"/jagatni-rit/": [
+"gujarati",
+11,
+1
+],
+"/bhintadiyu-kevi-tame-bhagyshali/": [
+"gujarati",
+26,
+1
+],
+"/kan-tane-radha-game-ke-game-meera/": [
+"krishna gujarati",
+19,
+1
+],
+"/kahejo-be-thapka-na-ven/": [
+"gujarati",
+16,
+1
+],
+"/vhalaji-tun-aape-etlu-hun-laun/": [
+"gujarati",
+8,
+1
+],
+"/kalja-kero-katko/": [
+"gujarati",
+19,
+1
+],
+"/vaatu-kone-jaine-kariye/": [
+"gujarati",
+22,
+1
+],
+"/dhira-dhira-re-vagad-kalja-maa-vage-che-terva/": [
+"gujarati",
+10,
+1
+],
+"/maa-thi-motun-koi-nahi/": [
+"gujarati",
+14,
+1
+],
+"/ram-rakhe-em-rahevu/": [
+"gujarati",
+14,
+1
+],
+"/paaghadiwala-bhale-paa-ghadi-jivya/": [
+"gujarati",
+13,
+1
+],
+"/ame-nisarni-bani-ne/": [
+"gujarati",
+38,
+1
+],
+"/sooran-maran-tao-kee-soch/": [
+"",
+32,
+11
+],
+"/hai-panthi-ye-sandesh-tejmal-bhati-ko/": [
+"",
+74,
+11
+],
+"/gajan-prakas/": [
+"itihas",
+139,
+29
+],
+"/sundharay-ra-chhand/": [
+"shakti-stuti",
+43,
+3
+],
+"/tunkaro-kavi-jyon-tave/": [
+"",
+113,
+11
+],
+"/me-hi-to-morwada-ganv-hoon/": [
+"kisan-gaon",
+153,
+57
+],
+"/ramdevji-ra-chhand/": [
+"ramdevji",
+71,
+5
+],
+"/isi-jamar-agni-se-tu-jalega/": [
+"jamar",
+56,
+10
+],
+"/yashoshwari-ma-ka-kavitta/": [
+"",
+44,
+2
+],
+"/mod-kavi-geedh-mod/": [
+"",
+87,
+5
+],
+"/lakshman-dan-kaviya/": [
+"kavi-parichay",
+237,
+44
+],
+"/iyan-mare-ko-nee-bhau/": [
+"",
+0,
+4
+],
+"/muraridanji-ashiya/": [
+"bhakti kavi-parichay",
+83,
+15
+],
+"/degrai-ra-chhand/": [
+"shakti-stuti",
+62,
+3
+],
+"/teenu-tala-de-gaya/": [
+"jamar",
+33,
+8
+],
+"/fir-me-jeevit-rahkar-kya-karungi/": [
+"jamar",
+54,
+13
+],
+"/me-hadvwchi-baithi-hoon-na/": [
+"jamar",
+102,
+16
+],
+"/mere-vachno-ki-aabru/": [
+"",
+34,
+11
+],
+"/madhyakalen-rambhakti-parampara/": [
+"",
+194,
+30
+],
+"/yah-to-bahan-betiyan-bhi-utha/": [
+"jamar nari",
+122,
+15
+],
+"/mera-yahi-pashchatap-hai/": [
+"jamar nari",
+119,
+17
+],
+"/vanu-virad/": [
+"",
+173,
+20
+],
+"/gayen-harmor-nahin-karne-dungi/": [
+"jamar",
+82,
+10
+],
+"/inse-to-dev-hi-darte-hein-to-fir/": [
+"jamar",
+138,
+17
+],
+"/mere-kanon-ke-loliye-tod-lena/": [
+"jamar",
+107,
+17
+],
+"/maine-tujhe-stanpaan/": [
+"jamar",
+77,
+11
+],
+"/me-jesi-teri-ma-vesi-hi-jalme-ki/": [
+"jamar nari",
+59,
+10
+],
+"/meghwal-bin-dhanyan-ro-ni-hai/": [
+"jamar",
+95,
+12
+],
+"/beti-ka-apman-asahya-hai/": [
+"jamar nari",
+55,
+8
+],
+"/geet-bhati-tejmalji-to/": [
+"",
+60,
+3
+],
+"/ma-janbai/": [
+"kavi-parichay nari",
+92,
+19
+],
+"/ma-punsari/": [
+"kavi-parichay nari",
+92,
+10
+],
+"/sri-karniji-ne-di-mahrangarh-ki-neev/": [
+"",
+47,
+8
+],
+"/matr-roopen-sansthita/": [
+"",
+51,
+11
+],
+"/ubhi-aayi-hoon-ar-aadi-niklunli/": [
+"",
+113,
+19
+],
+"/rang-re-badariya/": [
+"",
+57,
+10
+],
+"/bikaner-bakhan/": [
+"",
+169,
+7
+],
+"/jas-ri-nadiyan-jagat-me/": [
+"shiv paryavaran",
+26,
+6
+],
+"/corona/": [
+"",
+195,
+25
+],
+"/jogmaya-ro-jas/": [
+"shakti-stuti",
+165,
+7
+],
+"/neetiparak-savaiy/": [
+"niti",
+56,
+2
+],
+"/mahashakti-deval-mata/": [
+"shakti-stuti",
+84,
+5
+],
+"/prabhu-pachchisi/": [
+"bhakti",
+83,
+5
+],
+"/marno-ekan-baar/": [
+"",
+37,
+9
+],
+"/mahi-madati-maavdi/": [
+"",
+76,
+3
+],
+"/geet-karniji-ne-araj-ro/": [
+"shakti-stuti raksha-kavach",
+36,
+1
+],
+"/sahajta-samvedna-ki-kahaniyan/": [
+"",
+8,
+35
+],
+"/jhardo-pabu-soon-kardo/": [
+"pabuji",
+101,
+5
+],
+"/beeshathi-ma-birwadi/": [
+"pabuji itihas",
+186,
+38
+],
+"/hai-dokardi-maaf-kareeje/": [
+"",
+65,
+1
+],
+"/oogte-kyon-aankhyan-me-khaar/": [
+"",
+37,
+1
+],
+"/nar-lego-navkot-ra/": [
+"",
+85,
+14
+],
+"/aankhadiyan-dekhan-padam/": [
+"",
+57,
+13
+],
+"/jat-sir-jhat-khagan/": [
+"",
+40,
+10
+],
+"/thathumba-hi-aave-hai-nige/": [
+"",
+51,
+1
+],
+"/jhoopadiya-mita-mothai/": [
+"",
+84,
+1
+],
+"/minkhachar-mile-to-bhai/": [
+"niti",
+98,
+2
+],
+"/yugchetna-ka-pratibimb-hai-dingal/": [
+"chhand-shastra",
+129,
+25
+],
+"/azadi-ri-ot-athe/": [
+"",
+48,
+2
+],
+"/in-dharti-soon-khos-rahya-hai/": [
+"",
+101,
+2
+],
+"/je-thu-mharo-haath-pakadle/": [
+"",
+44,
+1
+],
+"/jajam-jamyodi-batan-me/": [
+"",
+65,
+2
+],
+"/sirole-satrangiye-taran/": [
+"",
+102,
+3
+],
+"/pratap-prashansa/": [
+"",
+56,
+2
+],
+"/marwad-ke-charan-kaviyon-ki-mukharta/": [
+"",
+307,
+41
+],
+"/sada-rang-samiyaan/": [
+"",
+44,
+1
+],
+"/thaggaan-ro-mitsi-thagwado/": [
+"samaj-sudhar",
+60,
+2
+],
+"/man-me-rahi-ummed/": [
+"",
+48,
+13
+],
+"/mauj-kareene-mooliya/": [
+"",
+53,
+8
+],
+"/saideen-darvesh/": [
+"kavi-parichay",
+60,
+7
+],
+"/bhaiyo-bhato-bher/": [
+"",
+57,
+9
+],
+"/geet-paalwani/": [
+"",
+36,
+1
+],
+"/keerat-kaj-kurbaan-kiya/": [
+"samman",
+93,
+3
+],
+"/rahsi-re-surtaniya/": [
+"",
+32,
+6
+],
+"/chava-charan-kavi/": [
+"",
+72,
+3
+],
+"/preet-purani-nah-pade/": [
+"",
+27,
+15
+],
+"/prathwiraj-rathore/": [
+"",
+123,
+18
+],
+"/charan-bhagat-kaviyan-ra-charna-mein/": [
+"bhakti",
+222,
+13
+],
+"/ma-devnaga/": [
+"nari",
+77,
+5
+],
+"/taras-mitaani-teej/": [
+"tyohar",
+16,
+1
+],
+"/sabsoon-hai-mohan-sirmod/": [
+"krishna",
+89,
+3
+],
+"/rainayar-durgo-ratan/": [
+"durgadas",
+50,
+3
+],
+"/kalank-ri-dhara-370/": [
+"",
+42,
+3
+],
+"/surraj-aarji-sune-sahib/": [
+"bhakti",
+97,
+4
+],
+"/indar-se-olbhe-ro-geet/": [
+"ritu hasya",
+56,
+2
+],
+"/kavya-kalrav-sneh-milan-samaroh/": [
+"",
+99,
+5
+],
+"/jad-chhoote-jalore/": [
+"",
+64,
+12
+],
+"/mat-kim-chooko-mor/": [
+"paryavaran",
+44,
+3
+],
+"/pandulipi-sanrakshan-kavi-gangaramji-bogsa/": [
+"",
+93,
+9
+],
+"/khoobad-ji-ri-stuti/": [
+"",
+38,
+3
+],
+"/geet-prathiraj-rathod-ro-by-lakha-ji/": [
+"",
+22,
+3
+],
+"/nyat-nyat-me-howat-natho/": [
+"",
+36,
+7
+],
+"/kirsaan-baaisi/": [
+"kisan-gaon",
+45,
+3
+],
+"/vaah-taravvar-vaah/": [
+"paryavaran",
+28,
+2
+],
+"/geet-mathaniya-rai-ro/": [
+"shakti-stuti",
+61,
+3
+],
+"/oonth-ro-geet/": [
+"paryavaran",
+70,
+3
+],
+"/sharnagat-pankhi-re-saaru-marniya/": [
+"",
+69,
+15
+],
+"/kavita-karni-vhe-to-karjo/": [
+"shakti-stuti",
+124,
+3
+],
+"/so-sudharan-so-sudharan-2/": [
+"",
+30,
+9
+],
+"/aavan-chhaan-amres/": [
+"",
+92,
+29
+],
+"/geet-baluji-champawat-ro/": [
+"veer-ras",
+36,
+2
+],
+"/swabhiman-gaurav-johar/": [
+"",
+73,
+18
+],
+"/vilala-minakh-roonkh-ne-baadhe/": [
+"paryavaran",
+85,
+3
+],
+"/doongran-oopre-chhanh-daki/": [
+"",
+22,
+7
+],
+"/sooran-maran-saam-dharam-saate/": [
+"",
+40,
+11
+],
+"/kaga-bich-dera-kiya/": [
+"",
+34,
+5
+],
+"/aavdashtak/": [
+"",
+84,
+4
+],
+"/soondharai-sattaisi/": [
+"shakti-stuti",
+54,
+3
+],
+"/ramdayal-ji-bithu/": [
+"kavi-parichay",
+144,
+19
+],
+"/van-santan-thane-aadesh/": [
+"bhakti",
+65,
+11
+],
+"/kai-dharti-mathe-ajai-rathod-hai/": [
+"",
+66,
+13
+],
+"/rajwat-rakhi-reet/": [
+"",
+41,
+2
+],
+"/pustak-samiksha-charan-chandrika/": [
+"",
+21,
+7
+],
+"/paarakh-pahchaneey/": [
+"",
+25,
+6
+],
+"/haath-veeja-ko-pakadjo/": [
+"",
+46,
+12
+],
+"/sooran-maran-tano-kee-soch/": [
+"",
+54,
+8
+],
+"/seenthal-sujas-ikteesi/": [
+"",
+77,
+9
+],
+"/oobha-soor-seemade-aada/": [
+"veer-ras",
+57,
+2
+],
+"/deshbhakti/": [
+"",
+76,
+2
+],
+"/abhinandan-ke-abhinandan-me/": [
+"sainik",
+24,
+1
+],
+"/abkhi-kari-ajeet/": [
+"",
+55,
+10
+],
+"/jude-jawan-jorwan/": [
+"",
+45,
+3
+],
+"/hai-divyatma/": [
+"marsiya",
+126,
+3
+],
+"/ehde-naran-par-balihari/": [
+"",
+24,
+1
+],
+"/tane-rang-dasrath-tana/": [
+"ram",
+24,
+1
+],
+"/un-kaal-ne-durkar-kadhyo/": [
+"",
+70,
+2
+],
+"/thirde-ra-thaath/": [
+"",
+42,
+50
+],
+"/tu-jhalle-tarwar/": [
+"",
+12,
+5
+],
+"/temdarai-sandesh/": [
+"shakti-stuti bhakti",
+46,
+4
+],
+"/raan-mile-kim-rajsi/": [
+"",
+23,
+12
+],
+"/dekhapa-ri-daud-machi-chhe/": [
+"",
+16,
+1
+],
+"/hoko-to-khud-dokro-khaanche/": [
+"",
+32,
+11
+],
+"/are-bhaiya-aa-to-gadha-gaalni/": [
+"",
+5,
+5
+],
+"/aandhe-vishwas-tano-andhiyaro/": [
+"samaj-sudhar",
+60,
+2
+],
+"/bhariya-so-chhalke-nahi/": [
+"",
+70,
+9
+],
+"/virachh-vandana/": [
+"paryavaran",
+41,
+2
+],
+"/sainani/": [
+"sainik",
+55,
+3
+],
+"/jalandhar-sujas/": [
+"nath",
+80,
+3
+],
+"/saini-sujas/": [
+"shakti-stuti",
+120,
+5
+],
+"/ran-sheelan-rakhwaliya/": [
+"jamar",
+110,
+23
+],
+"/chidakli/": [
+"",
+30,
+1
+],
+"/minkhan-su-ab-taliya-gaanv/": [
+"kisan-gaon",
+32,
+1
+],
+"/ratnu-ratanmala/": [
+"",
+18,
+1
+],
+"/aapo-vote-amol/": [
+"",
+34,
+2
+],
+"/neh-ro-dariyaav-diwlo/": [
+"tyohar",
+31,
+2
+],
+"/vedarth-chintamani/": [
+"",
+100,
+19
+],
+"/matdatavan-sun-araj/": [
+"",
+46,
+2
+],
+"/madhav-charan-sharan-le-moorakh/": [
+"krishna",
+30,
+1
+],
+"/sodhan-ro-sanskratik-darpan-sodhan-satsai/": [
+"",
+24,
+6
+],
+"/bolo-sach-suhati-baat/": [
+"niti",
+24,
+1
+],
+"/aai-eh-diya-updesh/": [
+"",
+57,
+2
+],
+"/geet-sapankhro-temdarai-ro/": [
+"",
+28,
+1
+],
+"/geet-sanga-mena-ro/": [
+"",
+22,
+4
+],
+"/sooje-jiso-nah-koi-shekho/": [
+"",
+55,
+9
+],
+"/jodhaan-bikaner/": [
+"",
+112,
+3
+],
+"/charna-ro-ragat-pachela-ni/": [
+"",
+70,
+13
+],
+"/geet-mahashakti-deval-to/": [
+"shakti-stuti",
+76,
+3
+],
+"/baap-ar-bol/": [
+"",
+96,
+3
+],
+"/so-sudharan-so-sudharan/": [
+"",
+2,
+5
+],
+"/din-dhole-andhiyaro/": [
+"",
+18,
+1
+],
+"/gali-gali-galgali-kyon-chhe/": [
+"",
+18,
+1
+],
+"/vinayak-vandana/": [
+"ganesh",
+49,
+1
+],
+"/aan-to-waane-bhala/": [
+"",
+24,
+1
+],
+"/nyay-pakh-todade/": [
+"bhakti",
+48,
+2
+],
+"/jaag-jaag-re-voter-jaag/": [
+"",
+70,
+3
+],
+"/soorajdev-stuti/": [
+"",
+83,
+3
+],
+"/minakh-ne-minakh-manano/": [
+"",
+14,
+1
+],
+"/bhanwardan-ratnu-kheri/": [
+"kavi-parichay",
+81,
+13
+],
+"/samvedna-ro-pravah/": [
+"",
+3,
+4
+],
+"/dhin-chandu-raakhi-dhara/": [
+"jamar",
+40,
+9
+],
+"/joga-do-joga/": [
+"",
+52,
+15
+],
+"/veera-tu-banje-jayal-ro-jat/": [
+"",
+32,
+11
+],
+"/o-ben-beti-ro-apman-hai/": [
+"nari",
+2,
+5
+],
+"/mhe-abe-paani-tilaak-diyo/": [
+"paryavaran",
+6,
+6
+],
+"/geet-varsaale-ro/": [
+"ritu",
+28,
+1
+],
+"/kalau-ra-kachariya-yaad-hai/": [
+"",
+77,
+15
+],
+"/mhare-kana-ra-loliya-tode/": [
+"jamar",
+56,
+14
+],
+"/har-diya-haath-jin-sees-herlo/": [
+"shiv",
+37,
+1
+],
+"/bhom-namo-bhadres/": [
+"",
+23,
+9
+],
+"/haan-kavi-deeth-matho-devunlo/": [
+"",
+24,
+6
+],
+"/rangrele-taal-kee-maang-lo/": [
+"",
+99,
+19
+],
+"/kaanchli-ra-maangiya-paanch-baras/": [
+"",
+24,
+8
+],
+"/geet-laachhan-maau-ro/": [
+"shakti-stuti nari",
+38,
+2
+],
+"/wah-re-amra-wah/": [
+"",
+35,
+8
+],
+"/de-nadawat-bheemda/": [
+"",
+19,
+7
+],
+"/doy-udaipur-oojla/": [
+"",
+38,
+9
+],
+"/gayan-tanjhi-ni-manjhi-gi/": [
+"",
+61,
+11
+],
+"/bhaaj-gayi-bhedaanh/": [
+"",
+18,
+6
+],
+"/mhane-to-apnaas-chahije/": [
+"",
+28,
+1
+],
+"/athai-ke-uthe/": [
+"",
+55,
+9
+],
+"/to-kayi-mhari-dal-alooni-hi/": [
+"",
+80,
+13
+],
+"/pat-tu-raakhe-paatla/": [
+"maharana-pratap",
+30,
+6
+],
+"/neta-niti/": [
+"",
+51,
+3
+],
+"/mihir-oog-maharan/": [
+"maharana-pratap",
+77,
+4
+],
+"/aje-kanyi-rotiyan-hove/": [
+"",
+44,
+13
+],
+"/saach-maag-lijiye/": [
+"niti",
+16,
+1
+],
+"/siddh-miliyo-sadool-ro/": [
+"",
+16,
+8
+],
+"/hamara-gauravshali-sahitya/": [
+"",
+2,
+6
+],
+"/mharo-koi-kagaj-aayo/": [
+"",
+70,
+11
+],
+"/kayi-aapan-jameer-bech-chooka/": [
+"",
+96,
+2
+],
+"/kitra-dhritrashtra/": [
+"",
+85,
+2
+],
+"/raliyano-rajasthan-jathe/": [
+"",
+109,
+4
+],
+"/aje-e-kar-rahi-hai-kalaap-kavita/": [
+"",
+64,
+1
+],
+"/udadh-murdhar-tano-ratan/": [
+"durgadas veer-ras",
+60,
+2
+],
+"/nah-leedho-har-naam/": [
+"shiv bhakti",
+60,
+4
+],
+"/padman-sujas-prakash/": [
+"",
+101,
+4
+],
+"/padman-sujas-prakas/": [
+"",
+22,
+1
+],
+"/jangal-thap-than-virake-jaman/": [
+"shakti-stuti",
+84,
+3
+],
+"/sabre-ghare-diwali-hosee/": [
+"tyohar",
+41,
+1
+],
+"/pustak-samiksha-mrityu-raso/": [
+"",
+11,
+14
+],
+"/gun-gogade/": [
+"",
+97,
+4
+],
+"/lok-me-alok-ke-kavi-aaidan-singh-bhati/": [
+"kavi-parichay",
+4,
+5
+],
+"/ek-dohe-ne-kar-diya-hriday-parivartan/": [
+"",
+47,
+5
+],
+"/veerta-kini-ri-bapoti-ni-huve/": [
+"ram",
+52,
+13
+],
+"/karniji-ra-chhappay/": [
+"shakti-stuti",
+44,
+3
+],
+"/pustak-vimochan-samaroh/": [
+"",
+0,
+2
+],
+"/doongar-rai-ki-aarti/": [
+"shakti-stuti",
+51,
+1
+],
+"/pakhapakhi-vihuni-nirakh-parakh/": [
+"",
+12,
+14
+],
+"/chhand-karniji-ra/": [
+"shakti-stuti",
+43,
+3
+],
+"/keerat-girdhar-aa-katthi/": [
+"shakti-stuti",
+41,
+3
+],
+"/sab-baatan-ko-saar/": [
+"",
+16,
+1
+],
+"/lakho-foolani-lachho/": [
+"",
+29,
+13
+],
+"/vijay-vinod/": [
+"",
+82,
+21
+],
+"/veerta-kisi-ki-mohtaz-nahi/": [
+"ram",
+2,
+2
+],
+"/un-avni-avnadan-ra-sees/": [
+"",
+81,
+2
+],
+"/vah-bikana-vah/": [
+"",
+44,
+10
+],
+"/me-daan-ni-praan-devunla/": [
+"",
+37,
+9
+],
+"/revun-to-kai-paani-ni-piwun/": [
+"paryavaran",
+36,
+8
+],
+"/chor-nidane-ke-nhase/": [
+"",
+30,
+12
+],
+"/rangaad-rang-re-to-raghuveer/": [
+"ram",
+61,
+2
+],
+"/geet-temdarai-ro/": [
+"",
+37,
+1
+],
+"/veeran-maau-vandana/": [
+"kavi-parichay nari",
+91,
+7
+],
+"/mhare-jeevta-dand-bharave/": [
+"",
+43,
+4
+],
+"/shelan-mau-ro-geet/": [
+"nari",
+52,
+2
+],
+"/khari-khari-sun-maharaja-kopgya/": [
+"",
+16,
+3
+],
+"/beto-hovan-ri-olkhaan/": [
+"",
+28,
+8
+],
+"/bhanwar-smowan-bhaan/": [
+"",
+22,
+1
+],
+"/gudadiya-chhod-abe-to-gela/": [
+"",
+29,
+1
+],
+"/geet-desaanrai-karniji-ro/": [
+"shakti-stuti",
+66,
+4
+],
+"/kabhi-kabhi-to-dil-ki-bhi/": [
+"",
+16,
+1
+],
+"/shiv-sujas/": [
+"shiv",
+49,
+3
+],
+"/kubaddh-kamai-chhod-baawla/": [
+"samaj-sudhar",
+16,
+1
+],
+"/neta-su-rakhje-mat-yari/": [
+"",
+22,
+1
+],
+"/tu-mandar-mandar-bhatak-mati/": [
+"",
+20,
+1
+],
+"/he-mayad-bhasha-maaf-karje/": [
+"",
+97,
+2
+],
+"/malan-de-mahima/": [
+"shakti-stuti",
+111,
+4
+],
+"/shabdan-wali-chot/": [
+"",
+28,
+1
+],
+"/geet-jangdo/": [
+"",
+72,
+2
+],
+"/sharda-stuti-2/": [
+"saraswati",
+40,
+2
+],
+"/ne-bujhela-kadei-prakash/": [
+"",
+77,
+2
+],
+"/padmini-pachchisi/": [
+"",
+50,
+3
+],
+"/jantantra-to-jhaad-chiyandi/": [
+"",
+45,
+2
+],
+"/sankriya-sundal/": [
+"",
+8,
+3
+],
+"/bajrang-vandana/": [
+"hanuman",
+45,
+3
+],
+"/kar-har-sumaran-pap-kate/": [
+"shiv",
+76,
+3
+],
+"/govind-bhaj-re-gidhiya/": [
+"",
+54,
+3
+],
+"/santan-swami-to-sarnam/": [
+"bhakti",
+87,
+5
+],
+"/akhir-raakh-huve-furare/": [
+"",
+72,
+3
+],
+"/pitrahanta-naresh-ne-saanch-ri-aarsi/": [
+"niti",
+25,
+6
+],
+"/rakhan-reet-purushottam-ram/": [
+"ram",
+41,
+1
+],
+"/kavi-ki-pahchaan/": [
+"",
+32,
+2
+],
+"/aje-medtiya-marno-jaane/": [
+"",
+13,
+4
+],
+"/rat-rat-to-maru-koni/": [
+"",
+10,
+3
+],
+"/mhe-mariya-hi-kot-bhilsi/": [
+"",
+28,
+8
+],
+"/loonoji-rohadiya-ri-veli/": [
+"",
+152,
+10
+],
+"/paramveer-prabhu-prakash/": [
+"veer-ras sainik",
+23,
+7
+],
+"/nanosa-ri-pagarkhyan-rukhaloon/": [
+"",
+10,
+4
+],
+"/maranla-pan-brti-keekar/": [
+"nari",
+13,
+6
+],
+"/vair-sagto-kiniyo-levela/": [
+"",
+4,
+6
+],
+"/saubhagyasinghji/": [
+"mayad-bhasha marsiya",
+50,
+5
+],
+"/parbhada-veergat-tihari/": [
+"veer-ras",
+84,
+4
+],
+"/shaheed-prabhui-singh-rathore/": [
+"sainik marsiya",
+273,
+12
+],
+"/kiniyani-karnall/": [
+"shakti-stuti",
+23,
+1
+],
+"/dhin-vishnu-pagtyo-dhara/": [
+"bhakti",
+30,
+2
+],
+"/samho-ladyo-shaitan/": [
+"",
+22,
+1
+],
+"/jyun-jyun-lar-laparka-mare/": [
+"",
+2,
+5
+],
+"/nena-ud-gee-neend/": [
+"",
+18,
+1
+],
+"/geet-sohno/": [
+"",
+36,
+1
+],
+"/murdhar-nagar-mathaan/": [
+"shakti-stuti",
+22,
+1
+],
+"/parampara-pacheesi/": [
+"",
+208,
+17
+],
+"/daaru-ra-ogan/": [
+"samaj-sudhar",
+28,
+1
+],
+"/veer-meha-mangaliya-sambandhi-bhramak-dharna/": [
+"veer-ras",
+77,
+32
+],
+"/jeto-koompo-margya-ke-jeeve/": [
+"",
+27,
+8
+],
+"/rakhan-reet-pusotam-ram/": [
+"ram",
+41,
+1
+],
+"/thakur-nahar-singhji-jasol/": [
+"",
+49,
+6
+],
+"/mahadevi-devalji-ro-geet/": [
+"shakti-stuti",
+125,
+5
+],
+"/akhar-de-mujh-maat-amaami/": [
+"",
+146,
+5
+],
+"/kee-fir-paaji-haan-kare/": [
+"",
+29,
+1
+],
+"/geet-temdaray-ro/": [
+"",
+37,
+1
+],
+"/chirja-chandu-maji-ri/": [
+"shakti-stuti",
+39,
+4
+],
+"/chirja-karni-ji-ri/": [
+"shakti-stuti",
+29,
+1
+],
+"/pokaran-prashansa-pacheesi/": [
+"",
+50,
+3
+],
+"/sooramde-sujas/": [
+"",
+68,
+4
+],
+"/seemado-veer-rukhale-hai/": [
+"veer-ras",
+49,
+2
+],
+"/shahidan-ne-chadha-diya-thook-ra-do-aansoo/": [
+"sainik",
+93,
+3
+],
+"/kodamdesar-bheruji-ra-chhand/": [
+"",
+81,
+4
+],
+"/geet-trikootbandh-karni-ji-ro/": [
+"shakti-stuti",
+99,
+4
+],
+"/chane-chane-pakad-le-gabad/": [
+"",
+0,
+2
+],
+"/veer-devpal-devel-ro-geet/": [
+"shakti-stuti veer-ras",
+52,
+3
+],
+"/aa-re-mhara-sampampat/": [
+"",
+24,
+1
+],
+"/bhai-re-minkhaan-bhai/": [
+"",
+63,
+2
+],
+"/devki-udar-me-pragtiyo/": [
+"krishna",
+49,
+2
+],
+"/kiriyawar/": [
+"",
+82,
+2
+],
+"/e-he-bharat-ra-bhavi-karndhaar/": [
+"",
+62,
+3
+],
+"/taras-mitani-teej/": [
+"tyohar",
+14,
+1
+],
+"/rakhadi-ro-neg/": [
+"",
+61,
+2
+],
+"/kranti-ra-joravar/": [
+"",
+6,
+7
+],
+"/kalma-ri-taakat-re-aage/": [
+"",
+88,
+4
+],
+"/mat-dekh-minakh-ri-reet-pancheeda/": [
+"",
+52,
+4
+],
+"/mhare-dekhta-dekhta-gamgyo-gaam/": [
+"kisan-gaon",
+79,
+2
+],
+"/mitrataa/": [
+"",
+29,
+1
+],
+"/kad-ugela-thor-me-haath/": [
+"",
+151,
+4
+],
+"/nee-laage-athe-koi-teej/": [
+"tyohar",
+80,
+2
+],
+"/dekho/": [
+"",
+29,
+1
+],
+"/deekari/": [
+"nari",
+69,
+2
+],
+"/deekara/": [
+"",
+50,
+2
+],
+"/ramji/": [
+"ram",
+29,
+1
+],
+"/dokari/": [
+"",
+77,
+3
+],
+"/charan-jiki-amolak-cheez/": [
+"",
+181,
+12
+],
+"/mandi-ras-dasodi-madh-me/": [
+"shakti-stuti raas",
+38,
+2
+],
+"/satguru-marg-sudhar-de/": [
+"guru samaj-sudhar",
+30,
+2
+],
+"/sodhe-oomarkot-re-sir-padiyan-baheeh/": [
+"",
+27,
+10
+],
+"/chaomaso/": [
+"ritu",
+52,
+2
+],
+"/rangmal-su-ki-doha/": [
+"",
+42,
+2
+],
+"/man-mitana-meet/": [
+"",
+51,
+3
+],
+"/sur-raj-kari-gajraj-sawariy/": [
+"bhakti",
+59,
+4
+],
+"/man-kariyo-nach-mor/": [
+"paryavaran",
+24,
+1
+],
+"/aai-ardaas-ra-kavatt-geet/": [
+"",
+94,
+5
+],
+"/prahaas-sanor-birkhaa-ro/": [
+"ritu",
+25,
+1
+],
+"/baluji-champawat-ra-chhand/": [
+"veer-ras",
+69,
+5
+],
+"/kul-charan-lul-naman-kare/": [
+"",
+102,
+7
+],
+"/daru-durgan/": [
+"samaj-sudhar",
+109,
+5
+],
+"/inne-is-keta-rajpooti/": [
+"",
+70,
+5
+],
+"/baankal-vandana/": [
+"",
+75,
+6
+],
+"/sena-im-kam-saban-su-soro/": [
+"",
+74,
+2
+],
+"/pratap-pachchisi/": [
+"maharana-pratap",
+51,
+2
+],
+"/aandhi-ar-badla/": [
+"",
+50,
+2
+],
+"/do-gazlaan/": [
+"",
+40,
+1
+],
+"/amar-shaheed-pratap-barhat/": [
+"krantikari sainik",
+249,
+8
+],
+"/bhopa-bhandan-ro-geet/": [
+"",
+64,
+5
+],
+"/avan-par-kopiyo-dhani-asman-ro/": [
+"",
+44,
+2
+],
+"/beeshath-ra-sortha/": [
+"shakti-stuti",
+148,
+7
+],
+"/madhur-sur-bhasni-man-mata/": [
+"",
+28,
+1
+],
+"/sanatan-dharm-rakshak-veeramde-sonagara/": [
+"veer-ras",
+66,
+5
+],
+"/aaparan-purodha-shivakar-ji-kayiya/": [
+"kavi-parichay",
+40,
+3
+],
+"/jaane-e-kitra-i-daav/": [
+"",
+79,
+3
+],
+"/do-ghazalaan/": [
+"",
+28,
+1
+],
+"/har-ma-ne-samarpit/": [
+"shiv nari",
+75,
+3
+],
+"/majdoor-diwas/": [
+"kisan-gaon",
+21,
+2
+],
+"/sura-saptak/": [
+"samaj-sudhar",
+43,
+3
+],
+"/jal-bina-nahi-dekh-jeevan/": [
+"paryavaran",
+107,
+4
+],
+"/birvadi-vandana/": [
+"",
+42,
+2
+],
+"/namo-karnala-nihale/": [
+"shakti-stuti",
+61,
+2
+],
+"/rang-dhar-mokha-rai-rame/": [
+"raas",
+53,
+7
+],
+"/bapu-ra-teen-bandar/": [
+"",
+33,
+1
+],
+"/jagjami-jagdeesh-jayo/": [
+"bhakti",
+53,
+3
+],
+"/wahar-karni-vishathi/": [
+"shakti-stuti raksha-kavach",
+68,
+4
+],
+"/bhabhuta-siddh-ra-chhand/": [
+"nath",
+43,
+4
+],
+"/nari-bin-nar-janam-nahi/": [
+"nari",
+85,
+3
+],
+"/shambhu-stavan/": [
+"shiv",
+79,
+3
+],
+"/mahadev-mahima/": [
+"shiv",
+31,
+2
+],
+"/majooran/": [
+"nari",
+40,
+1
+],
+"/dheevdi/": [
+"",
+68,
+2
+],
+"/patiyaro/": [
+"",
+42,
+1
+],
+"/daang-ar-doko/": [
+"",
+68,
+2
+],
+"/khejdi/": [
+"paryavaran",
+70,
+2
+],
+"/bagat/": [
+"",
+50,
+2
+],
+"/ma-ar-matrbhasha/": [
+"mayad-bhasha",
+50,
+1
+],
+"/chanwran-wali-choomp/": [
+"hasya",
+60,
+4
+],
+"/ghar-beti-bin-jem-gino/": [
+"nari",
+79,
+3
+],
+"/kaliya-satsai/": [
+"niti",
+23,
+1
+],
+"/olmbho/": [
+"hasya",
+54,
+1
+],
+"/cheerharan/": [
+"mahabharat",
+54,
+1
+],
+"/aasro/": [
+"",
+61,
+2
+],
+"/dingal-sahitya-sadhakan-re-naam/": [
+"bhakti",
+23,
+2
+],
+"/hal-piya-hardrawar/": [
+"",
+29,
+1
+],
+"/goga-gunmala/": [
+"gogaji",
+67,
+6
+],
+"/morardanji-surtaniya/": [
+"shakti-stuti",
+14,
+1
+],
+"/kaliya-ke-sorthe-2/": [
+"niti",
+135,
+7
+],
+"/git-sohano-shaktidanji-kaviya-birai-ro/": [
+"",
+32,
+2
+],
+"/git-desh-ri-dasha-ro/": [
+"",
+30,
+2
+],
+"/git-chandu-mau-ne-araj/": [
+"shakti-stuti raksha-kavach nari",
+15,
+1
+],
+"/git-jangdo-chandu-mau-ne-araj/": [
+"",
+13,
+1
+],
+"/nar-gya-chadha-vansh-re-nir/": [
+"",
+11,
+1
+],
+"/bhagwat-au-nay-rate-ghat-bhodu/": [
+"bhakti",
+11,
+1
+],
+"/charan-ri-vani/": [
+"",
+125,
+11
+],
+"/kise-dharam-ri-baat-kare-tun/": [
+"",
+14,
+1
+],
+"/pokharpuri-babe-ro-chand/": [
+"nath",
+50,
+4
+],
+"/beti-girdhar-dan-ratnoo-dasodi/": [
+"nari",
+24,
+1
+],
+"/giniya-din-to-gaya-gamar/": [
+"",
+33,
+1
+],
+"/jambhesar-jas/": [
+"jambhoji",
+45,
+3
+],
+"/git-sohano-girdhardan-ratnoo-dasodii/": [
+"",
+21,
+1
+],
+"/charna-ne-samarpit-dingal-git/": [
+"chhand-shastra",
+23,
+2
+],
+"/navroopn-nammala-girdhardan-ratoo-dasodi/": [
+"bhakti",
+65,
+4
+],
+"/pabuji-prabha/": [
+"pabuji",
+65,
+4
+],
+"/telgirirachand-girdhardandasodi/": [
+"nath",
+53,
+3
+],
+"/rang-re-rajsthan-girdhardan-ratnu-dasodi/": [
+"",
+43,
+3
+],
+"/bikaner-dasodi/": [
+"samman",
+55,
+6
+],
+"/kesri-kirti-kalash/": [
+"krantikari",
+64,
+3
+],
+"/aavad-aaradhna-geet/": [
+"",
+111,
+4
+],
+"/geet-jaisalmer-ro/": [
+"",
+61,
+5
+],
+"/chandu-maji-ra-chhand/": [
+"shakti-stuti",
+59,
+3
+],
+"/kitra-mhara-badlya-gaon/": [
+"kisan-gaon",
+34,
+1
+],
+"/geet-mahashakti-rajbai-ro/": [
+"shakti-stuti",
+48,
+2
+],
+"/desh-dasha/": [
+"",
+47,
+3
+],
+"/likh-aaj-kavi-koi-isado-geet/": [
+"",
+35,
+1
+],
+"/bhoond/": [
+"",
+103,
+4
+],
+"/naag-ar-minakh/": [
+"",
+71,
+2
+],
+"/iish-aradhna/": [
+"ram bhakti",
+65,
+5
+],
+"/loktantra-ro-oi-lekho/": [
+"",
+84,
+3
+],
+"/desh-dasha-ro-geet/": [
+"",
+61,
+2
+],
+"/jujhaar-mool-sujas/": [
+"veer-ras charan-veer",
+235,
+12
+],
+"/kalam-ri-kadpan-wala/": [
+"",
+32,
+1
+],
+"/hathi-ro-kumbhasthal-cheeriyo/": [
+"veer-ras",
+13,
+5
+],
+"/apnayat/": [
+"",
+72,
+2
+],
+"/kavivar-muraridan-asia/": [
+"kavi-parichay",
+69,
+8
+],
+"/go-bhakt-ma-pema/": [
+"bhakti kavi-parichay nari",
+134,
+10
+],
+"/kai-tha-kai-hovela/": [
+"",
+98,
+3
+],
+"/kavitta-karniji-ra/": [
+"shakti-stuti",
+56,
+3
+],
+"/hingolrai-stuti/": [
+"shakti-stuti",
+42,
+3
+],
+"/jeevat-hi-jeevan-hai/": [
+"",
+38,
+3
+],
+"/fog-ro-chhand/": [
+"paryavaran",
+32,
+2
+],
+"/saraswati-vandana-6/": [
+"saraswati",
+33,
+2
+],
+"/piya-ghan-barsat-anaradhar/": [
+"",
+23,
+1
+],
+"/chalna-tera-kaam/": [
+"",
+38,
+2
+],
+"/bhav-pash-vimochan-tripurati/": [
+"",
+41,
+2
+],
+"/sakhi-ghar-aayenge-chitchor/": [
+"",
+38,
+2
+],
+"/kahan-gaya-wo-boodha-bargad/": [
+"",
+72,
+5
+],
+"/barahmasa-2/": [
+"ritu shringar",
+91,
+5
+],
+"/saraswati-vandana-5/": [
+"saraswati",
+48,
+2
+],
+"/boodat-hai-bhav-sindhu-me-bero/": [
+"",
+72,
+4
+],
+"/devi-vinay-stuti/": [
+"shakti-stuti",
+30,
+1
+],
+"/narmada-stuti/": [
+"",
+76,
+3
+],
+"/ramdev-peer-vandana/": [
+"gujarati",
+133,
+7
+],
+"/siddhi-vinayak-vandana/": [
+"ganesh",
+62,
+4
+],
+"/vairi-par-vikaral-dokari/": [
+"",
+225,
+23
+],
+"/shiv-chalisa/": [
+"shiv",
+94,
+2
+],
+"/bhairav-chalisa/": [
+"bhairav",
+91,
+2
+],
+"/sri-ganpati-chalisa/": [
+"ganesh",
+90,
+2
+],
+"/bhairav-aarti/": [
+"bhairav",
+31,
+1
+],
+"/sri-hinglaj-manavat-hori/": [
+"shakti-stuti",
+64,
+4
+],
+"/chandi-chalisa/": [
+"",
+87,
+3
+],
+"/karun-aarti-thari-ma/": [
+"",
+67,
+11
+],
+"/hori-ke-pad/": [
+"",
+27,
+2
+],
+"/ma-meladi-vandana/": [
+"",
+134,
+7
+],
+"/hanumat-vandana/": [
+"ram hanuman",
+48,
+2
+],
+"/manrangthali-majh/": [
+"",
+86,
+5
+],
+"/baso-nit-mo-chit-sri-hari/": [
+"bhakti",
+39,
+3
+],
+"/mogal-vandana/": [
+"shakti-stuti",
+84,
+4
+],
+"/shiv-vandana/": [
+"shiv",
+37,
+2
+],
+"/sumit-man-shankar-mangalkari/": [
+"",
+14,
+1
+],
+"/sri-ram-vandana-2/": [
+"ram",
+53,
+8
+],
+"/shri-ram-vandana/": [
+"ram",
+94,
+4
+],
+"/hulsaya-man-hans/": [
+"",
+89,
+6
+],
+"/sundha-madh-braje-sagat/": [
+"",
+26,
+1
+],
+"/amba-stawan/": [
+"shakti-stuti",
+63,
+3
+],
+"/ghazal-sanyi/": [
+"",
+66,
+2
+],
+"/raks-me-aasmaan-hota-hai/": [
+"",
+14,
+1
+],
+"/abhiram-chabi-ghanshyam-ki/": [
+"krishna",
+59,
+4
+],
+"/re-baje-samdar-teeraan/": [
+"",
+20,
+1
+],
+"/ik-tak-unko-jab-jab-dekha/": [
+"",
+20,
+1
+],
+"/aav-yogini-ban/": [
+"",
+16,
+1
+],
+"/radha-raman-dev-stavan/": [
+"krishna",
+43,
+3
+],
+"/nazar-ne-chhoo-liya-jis-dam/": [
+"",
+20,
+2
+],
+"/vathe-jhabooke-beejli/": [
+"",
+26,
+1
+],
+"/dai-na-kariyo-bhor/": [
+"",
+0,
+2
+],
+"/jaavan-ni-dyun-nandkumar/": [
+"",
+34,
+2
+],
+"/gangastavan/": [
+"shakti-stuti",
+48,
+3
+],
+"/devi-stuti/": [
+"shakti-stuti",
+14,
+1
+],
+"/sanvara-baji-khelo-chopad-dhali/": [
+"",
+22,
+1
+],
+"/chai-ghazal/": [
+"",
+20,
+1
+],
+"/sri-karni-sukh-roop/": [
+"shakti-stuti",
+18,
+1
+],
+"/rang-re-doha-rang-sakhi-ameeno-sahibo/": [
+"",
+120,
+16
+],
+"/hanuman-vandana-2/": [
+"hanuman",
+70,
+3
+],
+"/kaagal-par/": [
+"gujarati",
+12,
+1
+],
+"/rang-re-doha-rang-hans-aur-bagula/": [
+"",
+48,
+10
+],
+"/rang-re-doha-rang-jogmaya-ko-rang/": [
+"shakti-stuti",
+72,
+10
+],
+"/rang-re-doha-rang-hans-aur-kaag/": [
+"",
+60,
+10
+],
+"/hans-ki-anyokti/": [
+"",
+68,
+11
+],
+"/man-anuragi-mav-ro/": [
+"",
+14,
+1
+],
+"/rang-re-doha-rang/": [
+"krishna",
+69,
+10
+],
+"/moti/": [
+"gujarati",
+15,
+1
+],
+"/ghazal-2/": [
+"gujarati",
+20,
+1
+],
+"/ghazal-sukhanwar-sange-ghazal-che/": [
+"gujarati",
+20,
+1
+],
+"/ghazal/": [
+"gujarati",
+16,
+1
+],
+"/rang-re-doha-rang-basant/": [
+"",
+50,
+10
+],
+"/gazal-ki-gazal/": [
+"",
+24,
+1
+],
+"/lali/": [
+"",
+14,
+1
+],
+"/kahun-vaat-kaan-ma/": [
+"gujarati",
+21,
+1
+],
+"/beliyon-ne-gaal-doon/": [
+"",
+15,
+1
+],
+"/nuve-baras-ri-jai-mataji/": [
+"shakti-stuti gujarati",
+32,
+1
+],
+"/chhoti-bahar-ki-gazal/": [
+"",
+26,
+1
+],
+"/bol-rabari-jai-babari/": [
+"",
+41,
+1
+],
+"/charagon-ka-jab-bolbala/": [
+"",
+15,
+1
+],
+"/bahut-mumkin-gulon-par-var-hoga/": [
+"",
+19,
+1
+],
+"/chhaka-man-ka-gazala/": [
+"",
+21,
+1
+],
+"/sach-hai-wo-samandar-ke/": [
+"",
+15,
+1
+],
+"/yakoob-amir-ke-tarhi-misre-par-gazal/": [
+"",
+14,
+1
+],
+"/welcome-2000/": [
+"",
+20,
+2
+],
+"/hinglaaj-vandana/": [
+"",
+34,
+1
+],
+"/bhadrakali-naraachvrtt-stavan/": [
+"shakti-stuti",
+35,
+1
+],
+"/maha-padarath-laadho-santo/": [
+"",
+16,
+1
+],
+"/oloon/": [
+"",
+20,
+1
+],
+"/chogardam-failun-aajwalun/": [
+"gujarati",
+16,
+1
+],
+"/aaj-udayen-baaz/": [
+"",
+12,
+1
+],
+"/aavo-bega-alakh-dhani/": [
+"",
+40,
+2
+],
+"/suraj-zakal-maa-zadpayo/": [
+"gujarati",
+22,
+1
+],
+"/chaka-rana-chaki-rani/": [
+"gujarati",
+18,
+2
+],
+"/hello-hun-tamne-yaad-karun-chu/": [
+"gujarati",
+16,
+1
+],
+"/darpan/": [
+"gujarati",
+24,
+1
+],
+"/kagad-likhdun-thane-sai/": [
+"",
+18,
+1
+],
+"/hansa-iti-utawal-knai/": [
+"",
+41,
+8
+],
+"/mhu-to-man-mane-jyun-raachun/": [
+"",
+17,
+1
+],
+"/santo-vare-bhav-ri-heli/": [
+"",
+22,
+1
+],
+"/mhu-sabad-brahm-ro-chelo/": [
+"",
+18,
+1
+],
+"/kasa-thame-chala-kalandar/": [
+"",
+14,
+1
+],
+"/saat-rang-ra-sarnama/": [
+"",
+13,
+1
+],
+"/jogi/": [
+"",
+25,
+1
+],
+"/krod-naman-kirmal/": [
+"",
+23,
+1
+],
+"/saj-dhaj-hala-ghumar-ghala/": [
+"",
+50,
+3
+],
+"/gokh-khadi-chai-goradi/": [
+"",
+21,
+1
+],
+"/ghanshyam-sakhi-man-bhavana-hai/": [
+"krishna",
+37,
+2
+],
+"/doha-ne-sab-rang-de-sher-ghazal-ne-dad/": [
+"veer-ras",
+60,
+3
+],
+"/lok-kavi-mithe-khan-ji-meer/": [
+"mayad-bhasha",
+51,
+8
+],
+"/gazal/": [
+"",
+19,
+1
+],
+"/saanvariyo-re-lol/": [
+"",
+22,
+1
+],
+"/aapani-maayad-bhasha/": [
+"",
+17,
+2
+],
+"/ghoonghar-cham-cham-baje/": [
+"shakti-stuti",
+22,
+1
+],
+"/neem-ri-gazal/": [
+"paryavaran",
+18,
+1
+],
+"/nathji-ra-sortha/": [
+"nath",
+56,
+3
+],
+"/jwarda-khamma-ghani/": [
+"",
+24,
+1
+],
+"/whaal-bhawri-ri-ghazal/": [
+"",
+27,
+3
+],
+"/ghazal-haal-manwa/": [
+"",
+23,
+1
+],
+"/ghazal-kalam-kagad-laav-beera/": [
+"",
+24,
+1
+],
+"/saraswati-avahan/": [
+"saraswati",
+80,
+3
+],
+"/ghazal-jindagi-ra-geet-ri/": [
+"",
+20,
+1
+],
+"/saraswati-vandana-4/": [
+"saraswati",
+56,
+3
+],
+"/saraswati-vandana-3/": [
+"saraswati",
+104,
+6
+],
+"/birwadi-vandana/": [
+"shakti-stuti",
+45,
+3
+],
+"/jagmal-ke-savaiya/": [
+"",
+36,
+3
+],
+"/birhan-ar-bansuri/": [
+"",
+26,
+1
+],
+"/dingal/": [
+"",
+34,
+1
+],
+"/do-misaro-ka-granth/": [
+"",
+0,
+67
+],
+"/paati-likhtan-pivne/": [
+"",
+18,
+1
+],
+"/holi-ke-kuch-dohe/": [
+"tyohar",
+24,
+1
+],
+"/fagun-ke-savaiya/": [
+"",
+28,
+2
+],
+"/kesar-bhavani-vandana/": [
+"shakti-stuti",
+47,
+3
+],
+"/faghun-hai-chhaya-sakhi/": [
+"",
+30,
+2
+],
+"/karni-mata-stavan/": [
+"shakti-stuti",
+11,
+1
+],
+"/holi-ra-rang/": [
+"tyohar",
+16,
+1
+],
+"/fagan-ra-duha/": [
+"ritu",
+24,
+1
+],
+"/tara-swaroopa-aavad-vandana/": [
+"shakti-stuti",
+47,
+2
+],
+"/kali-roop-aavad-vandana/": [
+"shakti-stuti",
+41,
+2
+],
+"/lila-pani-nes-aavad-madh-ro-shabad-chitram/": [
+"shakti-stuti",
+84,
+5
+],
+"/naleri-nes-aavad-madh-shabad-chitram/": [
+"shakti-stuti",
+101,
+6
+],
+"/lakh-nav-lovadiyal/": [
+"",
+65,
+4
+],
+"/kale-dunger-ray-re/": [
+"",
+16,
+1
+],
+"/jogan-juni-jal/": [
+"shakti-stuti",
+96,
+5
+],
+"/gaav-khan-re-gundare/": [
+"kisan-gaon",
+32,
+2
+],
+"/saanp-nes-aavad-madh-ro-varnan/": [
+"shakti-stuti",
+96,
+5
+],
+"/hiye-daras-ri-ham/": [
+"",
+18,
+1
+],
+"/madh-main-aavad-mat-re/": [
+"shakti-stuti",
+34,
+2
+],
+"/aavad-maa-ra-rang-ra-duha/": [
+"shakti-stuti",
+64,
+3
+],
+"/sada-richanvan-saam-ri/": [
+"",
+14,
+1
+],
+"/shabad-aradhana/": [
+"",
+28,
+2
+],
+"/shiv-vandanna-ka-bhav/": [
+"shiv niti",
+21,
+1
+],
+"/surya-vandana-ke-bhav-ke/": [
+"",
+21,
+1
+],
+"/beesa-chand-khodiyarji-ro/": [
+"shakti-stuti",
+175,
+15
+],
+"/kaliya-ra-sortha/": [
+"bhairav niti",
+22,
+1
+],
+"/manzal-rat-amol-vaitalik/": [
+"",
+0,
+1
+],
+"/duho-ameena-desh-ro/": [
+"",
+0,
+1
+],
+"/kaliya-ke-sorthe/": [
+"niti",
+428,
+22
+],
+"/gulab-lajawab-hai/": [
+"",
+32,
+2
+],
+"/re-fulan-ra-rajvi/": [
+"",
+16,
+1
+],
+"/aa-re-mere-jogiya/": [
+"",
+16,
+1
+],
+"/yadon-ki-sona-pari/": [
+"",
+40,
+2
+],
+"/yadon-ki-devi-tuze/": [
+"shakti-stuti",
+0,
+2
+],
+"/kesariya-balam-kahun/": [
+"",
+14,
+1
+],
+"/birhan-dhan-ro-olbho/": [
+"hasya",
+14,
+1
+],
+"/rang-re-duha-rang/": [
+"",
+32,
+2
+],
+"/kurjanbirhanyunkahe/": [
+"",
+24,
+1
+],
+"/saras-kalpana-ra-sakhi/": [
+"",
+36,
+2
+],
+"/man-ne-tuzko-paa-liya/": [
+"",
+16,
+1
+],
+"/nain/": [
+"",
+16,
+1
+],
+"/kaga-pag-laga-thanen/": [
+"",
+16,
+1
+],
+"/vani-vardani-vadan/": [
+"",
+44,
+2
+],
+"/barsikali-badli/": [
+"",
+18,
+1
+],
+"/sorathiyaghazal/": [
+"",
+12,
+1
+],
+"/kavitakikhoj/": [
+"",
+44,
+3
+],
+"/kavitemainsajdakarun/": [
+"",
+30,
+2
+],
+"/doha-vandana/": [
+"",
+16,
+1
+],
+"/rishivar-dhar-roop-anupam/": [
+"",
+42,
+3
+],
+"/mat-jao-pardes/": [
+"",
+16,
+1
+],
+"/akhyan-ra-amal/": [
+"",
+18,
+1
+],
+"/ghazals-1/": [
+"",
+86,
+3
+],
+"/kunchi-fenk-samund/": [
+"",
+18,
+1
+],
+"/re-deepak-ri-deekri/": [
+"nari",
+16,
+1
+],
+"/kali-ma-kalika/": [
+"",
+10,
+1
+],
+"/khodal-thara-bal-ri/": [
+"",
+18,
+1
+],
+"/trikoot-bandh-geet/": [
+"shakti-stuti",
+123,
+5
+],
+"/jay-jay-bharat-desh/": [
+"",
+22,
+1
+],
+"/dua/": [
+"",
+20,
+1
+],
+"/ek-atukant-kaviyatri-ko/": [
+"",
+18,
+1
+],
+"/karun-shabar-ra-khajru/": [
+"",
+26,
+1
+],
+"/shivstavan/": [
+"shiv",
+47,
+3
+],
+"/duha-soratha-geet-ri/": [
+"",
+22,
+1
+],
+"/chamunda-stawan/": [
+"shakti-stuti",
+39,
+2
+],
+"/nav-durga-stawan/": [
+"",
+45,
+3
+],
+"/vaitalik-avad-vandana/": [
+"shakti-stuti",
+115,
+6
+],
+"/vaitalik-ranchandi-khandi-khalan/": [
+"",
+28,
+1
+],
+"/vaitalik-amar-shabad-ra-bokda/": [
+"",
+16,
+1
+],
+"/radha-roop-ras-chandrika/": [
+"krishna",
+32,
+2
+],
+"/re-man-chanchal/": [
+"",
+40,
+1
+],
+"/aav-ghazal/": [
+"",
+20,
+1
+],
+"/sant-faakeer-maang-giri/": [
+"bhakti",
+12,
+1
+],
+"/kavita-na-vyapar/": [
+"",
+22,
+1
+],
+"/tripur-sundari-tryambaka/": [
+"",
+42,
+2
+],
+"/aakhar-ra-umrao/": [
+"",
+24,
+1
+],
+"/sajan-ar-sajani/": [
+"",
+14,
+1
+],
+"/vaitalik-navnath-stawan/": [
+"",
+61,
+3
+],
+"/vaitalik-bhairav-stavan/": [
+"bhairav",
+44,
+3
+],
+"/ganpati-vandana/": [
+"ganesh",
+43,
+3
+],
+"/isse-jyada-kya-hoga/": [
+"",
+21,
+1
+],
+"/yah-gaurav-saugat-hai/": [
+"",
+21,
+1
+],
+"/nathi-ka-bada-ke-nimitt/": [
+"",
+20,
+7
+],
+"/o-corona-paachho-aayo/": [
+"",
+42,
+1
+],
+"/wo-swaraj-kad-aasi-kaka/": [
+"",
+28,
+1
+],
+"/chugalkhor-ri-chawna/": [
+"hasya",
+36,
+2
+],
+"/shaktidan-kaviya/": [
+"kavi-parichay mayad-bhasha",
+337,
+112
+],
+"/lok-kathaon-ke-paryay-bijji/": [
+"",
+24,
+28
+],
+"/rajasthani-lokmanas-me-gandhi/": [
+"",
+97,
+30
+],
+"/khamkha-hi-kyon-kisise/": [
+"",
+22,
+1
+],
+"/bhool-na-karni-bhool/": [
+"shakti-stuti",
+20,
+1
+],
+"/advan-ne-olmaa/": [
+"",
+42,
+3
+],
+"/bharat-ri-chhatrani/": [
+"",
+22,
+2
+],
+"/beej-ar-maati-ri-bantal/": [
+"kisan-gaon",
+48,
+2
+],
+"/vah-re-kaljug-ra-kanwran/": [
+"",
+66,
+2
+],
+"/majdooraan-ri-peed/": [
+"",
+52,
+2
+],
+"/mulak-sun-palkiyo-kaadh-mata/": [
+"",
+30,
+1
+],
+"/nav-samvatsar/": [
+"",
+26,
+1
+],
+"/charu-vasanta-book-review/": [
+"",
+41,
+16
+],
+"/aase-barhat-re-charna-me/": [
+"",
+20,
+1
+],
+"/har-dil-hindustan-rahega/": [
+"shiv",
+60,
+2
+],
+"/zindagi/": [
+"",
+36,
+2
+],
+"/sarpanchi-sori-koni-hai/": [
+"",
+96,
+4
+],
+"/ye-shadyantri-daur/": [
+"",
+84,
+3
+],
+"/mat-karo-is-mulk-se-gaddariyan/": [
+"",
+14,
+1
+],
+"/joojhta-rishta/": [
+"",
+6,
+21
+],
+"/dobadi/": [
+"",
+22,
+1
+],
+"/krantiveer-kehar-kesri/": [
+"krantikari",
+119,
+37
+],
+"/rang-joravar-rang/": [
+"",
+24,
+1
+],
+"/kamaal-jindagi/": [
+"",
+38,
+2
+],
+"/sakha-sravan-ko-shraddhanjali/": [
+"marsiya",
+32,
+3
+],
+"/pahle-rashtra-bachana-hoga/": [
+"",
+80,
+3
+],
+"/kavyashastra-vinod-ka-manch-kavya-kalrav/": [
+"",
+102,
+10
+],
+"/met-aarat-meh-kar/": [
+"ritu",
+39,
+1
+],
+"/pustak-prem-pustakalay-sanskriti/": [
+"",
+16,
+33
+],
+"/gazal-suno/": [
+"",
+36,
+2
+],
+"/chunitiyon-ke-chakrvyooh-me-vidyarthi/": [
+"",
+3,
+13
+],
+"/siyavar-ramchandra/": [
+"",
+30,
+35
+],
+"/khaakh-huve-so-laakh-bane/": [
+"",
+56,
+2
+],
+"/het-bin-holi-adhoori/": [
+"tyohar",
+16,
+1
+],
+"/vakt-gazal/": [
+"",
+12,
+1
+],
+"/vijayi-evam-parajayi/": [
+"",
+78,
+16
+],
+"/band-kariye-baapji/": [
+"",
+28,
+2
+],
+"/prashansa/": [
+"",
+76,
+3
+],
+"/ur-me-mat-na-laay-udasi/": [
+"",
+28,
+1
+],
+"/badh-badh-mat-na-bol/": [
+"",
+48,
+2
+],
+"/divla-isado-kare-ujaas/": [
+"",
+23,
+1
+],
+"/sachi-baat-kahoon-re-diwla/": [
+"niti",
+62,
+2
+],
+"/mandna/": [
+"",
+18,
+1
+],
+"/deepmalika-ka-deepak/": [
+"",
+7,
+16
+],
+"/baati-ko-mat-phoonk-laga/": [
+"",
+44,
+6
+],
+"/aaj-ro-samaaj-ar-saradh-ro-riwaj/": [
+"",
+21,
+30
+],
+"/raj-badliyan-kai-hosi/": [
+"",
+126,
+5
+],
+"/samay-ko-pahchano/": [
+"",
+60,
+3
+],
+"/balak-hoon-buddhu-mat-mano/": [
+"",
+76,
+3
+],
+"/jaati-rahi-ghazal/": [
+"",
+16,
+1
+],
+"/hindi/": [
+"",
+36,
+1
+],
+"/buddhi-ke-data-ganesh/": [
+"ganesh",
+48,
+3
+],
+"/chhatrsangh-nirvaachan/": [
+"",
+58,
+2
+],
+"/dadaji-baalkavya/": [
+"",
+52,
+4
+],
+"/daur-e-jahan-ka-dard/": [
+"",
+84,
+3
+],
+"/shikshak/": [
+"",
+48,
+3
+],
+"/guru-amrit-ki-khan/": [
+"guru",
+23,
+12
+],
+"/apbhransh-sahitya-me-veer-rus/": [
+"",
+40,
+9
+],
+"/apbransh-sahitya-ro-singaar/": [
+"shringar",
+33,
+9
+],
+"/bodhisatv-ri-maitri-bhavna/": [
+"",
+43,
+2
+],
+"/gun-garjan/": [
+"",
+53,
+2
+],
+"/kavi-manuj-ki-kranti-chetna/": [
+"",
+49,
+35
+],
+"/kavi-manuj-depawat-ka-avhaan/": [
+"",
+24,
+1
+],
+"/komal-hai-kamzor-nahin/": [
+"",
+35,
+1
+],
+"/ambud/": [
+"",
+44,
+2
+],
+"/tabariyan-ro-sankat/": [
+"",
+0,
+15
+],
+"/kazi-hi-kazi/": [
+"",
+0,
+4
+],
+"/mhari-tinkha-isdi-raani/": [
+"",
+29,
+1
+],
+"/vishwasan-re-gale-katari/": [
+"",
+10,
+1
+],
+"/aapaan-baat-karaan-oraan-ri/": [
+"",
+16,
+10
+],
+"/rajasthani-lok-sahitya/": [
+"",
+38,
+38
+],
+"/navjeevan-sanchar-karo/": [
+"",
+48,
+2
+],
+"/karni-ma-ka-geet-sanor/": [
+"shakti-stuti",
+44,
+2
+],
+"/dukh-ka-karan-nahi-banenge/": [
+"",
+72,
+3
+],
+"/geet-prahas-sanor-rajal-ma/": [
+"",
+36,
+1
+],
+"/didwana-ki-gair/": [
+"",
+24,
+1
+],
+"/mayadbhasa-rajasthani/": [
+"mayad-bhasha",
+2,
+29
+],
+"/pooj-mana-shiv-ke-pad-pankaj/": [
+"shiv",
+16,
+1
+],
+"/manva-mat-kar-bedi-baat/": [
+"",
+23,
+1
+],
+"/rajasthani-loksahitya-me-moolya-bodh/": [
+"",
+70,
+33
+],
+"/sat-path/": [
+"",
+20,
+1
+],
+"/kinane-darad-sunaaun-kanha/": [
+"krishna",
+43,
+6
+],
+"/ham-bharat-ke-yuva/": [
+"",
+20,
+1
+],
+"/apne-charon-dham-khet-me/": [
+"",
+52,
+2
+],
+"/suno-sapoot-hind-ke/": [
+"",
+36,
+2
+],
+"/vichaar-aur-sansaar/": [
+"",
+26,
+2
+],
+"/chakvi-ar-chakvo/": [
+"",
+160,
+6
+],
+"/khud-ke-bheetar-dekh-nirbhaya/": [
+"nari",
+45,
+2
+],
+"/bharat-ne-aaj-sambhalanla/": [
+"",
+64,
+2
+],
+"/bhagwa/": [
+"",
+18,
+1
+],
+"/bagat-soon-bantal-karti-kaagad-ri-kavitavan/": [
+"",
+17,
+12
+],
+"/varenya-veer-durgadas/": [
+"durgadas veer-ras kavi-parichay",
+45,
+21
+],
+"/kiran-jisa-kirdar-kathe/": [
+"",
+13,
+17
+],
+"/mo-par-karo-kripa-karnel/": [
+"shakti-stuti",
+30,
+2
+],
+"/geetan-paili-ghooghri/": [
+"",
+83,
+24
+],
+"/aag-nafarat-ri-bujhao/": [
+"",
+26,
+2
+],
+"/kyun-rakhe-kardaan-anooti/": [
+"",
+28,
+1
+],
+"/kavya-kalrav-kavya-sangrah/": [
+"",
+0,
+11
+],
+"/naman-dhara-nagaur/": [
+"",
+30,
+2
+],
+"/atal-swatnatrya-upasak-maharana-pratap/": [
+"maharana-pratap kavi-parichay",
+10,
+29
+],
+"/jambhwani-ki-vartmaan-prasangikta/": [
+"jambhoji niti",
+0,
+11
+],
+"/aaj-vaar-itvaar/": [
+"",
+24,
+1
+],
+"/dingal-kavyadhara-me-pragati-chetna/": [
+"chhand-shastra",
+169,
+44
+],
+"/maanas-ar-maachhar/": [
+"",
+20,
+1
+],
+"/take-take-mat-bech/": [
+"",
+269,
+11
+],
+"/rani-padmaawati-ri-gourav-gatha/": [
+"",
+124,
+5
+],
+"/padmini-ka-prem/": [
+"shringar",
+34,
+2
+],
+"/bahu-dhakyan-parivar-dhakije/": [
+"",
+2,
+31
+],
+"/gaddar-tumhari-kher-nahi/": [
+"",
+35,
+2
+],
+"/in-ajadi-ri-ijjat/": [
+"",
+26,
+2
+],
+"/thu-mharo-arman-ladesar/": [
+"",
+60,
+2
+],
+"/laadli/": [
+"",
+98,
+3
+],
+"/udhare-aansuwon-ka-bhaar/": [
+"",
+13,
+1
+],
+"/chhappay-sayar-ma/": [
+"",
+13,
+1
+],
+"/namo-judade-nam/": [
+"bhakti",
+30,
+2
+],
+"/sukavi-gajdan-sunave-re/": [
+"",
+33,
+2
+],
+"/reet-neet-taj-raad-kare/": [
+"",
+20,
+1
+],
+"/bhor-bhayi-ab-jaag-jeev/": [
+"",
+30,
+2
+],
+"/bidad-rakh-beeshathi/": [
+"shakti-stuti",
+16,
+1
+],
+"/man-manye-ri-baat/": [
+"",
+2,
+6
+],
+"/aitbar-rakhiye-avas/": [
+"",
+22,
+1
+],
+"/khud-to-khud-soon/": [
+"niti",
+17,
+1
+],
+"/mata-2/": [
+"",
+24,
+1
+],
+"/badlan-ro-helo/": [
+"",
+44,
+2
+],
+"/tha-padsi-beendani-uthanya/": [
+"",
+2,
+6
+],
+"/amma-teri-hai-k-meri/": [
+"",
+2,
+5
+],
+"/adavo/": [
+"",
+10,
+23
+],
+"/mayadbhasa-me-shiksha-ar-vyaktitva-vikas/": [
+"kavi-parichay mayad-bhasha",
+12,
+8
+],
+"/geet-joravarpur-mataji-ro/": [
+"shakti-stuti",
+99,
+4
+],
+"/ghee-dhulyo-toi-moonga-manhi/": [
+"",
+2,
+4
+],
+"/bandookon-se-baat-karo/": [
+"",
+38,
+3
+],
+"/sakh-ra-sabad/": [
+"",
+138,
+27
+],
+"/21vi-sadi-kee-chonotiyan-aur-sahitya-srajan/": [
+"",
+2,
+16
+],
+"/ghada-livi-pan-jadsi-kun/": [
+"",
+4,
+4
+],
+"/balpano-bar-bar-batlave/": [
+"",
+0,
+15
+],
+"/ghanakshari-kavitt/": [
+"",
+40,
+2
+],
+"/aafat-ni-aabhushan-hai-boodha/": [
+"",
+2,
+17
+],
+"/baiji-ko-bolno-ar-bhale-gharan-ri-raad/": [
+"",
+12,
+11
+],
+"/matlab-jathe-bathe-na-mitai/": [
+"krishna",
+40,
+13
+],
+"/javaana/": [
+"",
+27,
+1
+],
+"/dag-dag-mathe-khof/": [
+"",
+24,
+1
+],
+"/mata/": [
+"",
+24,
+1
+],
+"/charan-ne-utkrisht-ka-abhinandan/": [
+"",
+45,
+13
+],
+"/pahle-jan-le-charan-kya-hai/": [
+"",
+0,
+5
+],
+"/bin-beti-sab-soon/": [
+"nari",
+4,
+9
+],
+"/jad-bhor-bhayankar-bhoondi-hai/": [
+"",
+28,
+1
+],
+"/partakh-prerna-punj-lok-deviyan/": [
+"",
+14,
+9
+],
+"/moti-marjadan-maru-bhasha/": [
+"",
+88,
+3
+],
+"/ganv-badalgyo-dekh-kotadi/": [
+"kisan-gaon",
+36,
+1
+],
+"/lahoo-se-likhne-ko-majboor/": [
+"",
+30,
+2
+],
+"/bhale-kam-ro-ant-bhalo/": [
+"",
+28,
+1
+],
+"/facebook-ar-whatsapp/": [
+"",
+28,
+2
+],
+"/isdi-mhari-ram-kahani/": [
+"ram",
+44,
+1
+],
+"/krantikari-kesrisingh/": [
+"",
+80,
+6
+],
+"/badlaav/": [
+"",
+128,
+5
+],
+"/kedi-rafarol-machi-hai/": [
+"",
+22,
+1
+],
+"/khakhi-boli-khari-khari/": [
+"",
+48,
+3
+],
+"/sun-kalam-saanch-bolyaan-sarsee/": [
+"niti",
+128,
+5
+],
+"/boodha-ghar-ri-sakh-huve/": [
+"",
+45,
+3
+],
+"/swarthroopi-holika-ki-god/": [
+"",
+8,
+12
+],
+"/khud-re-badlyan-bina-bawla/": [
+"",
+44,
+2
+],
+"/nyare-nyare/": [
+"",
+16,
+1
+],
+"/amba-astak-shaktisut/": [
+"shakti-stuti",
+24,
+2
+],
+"/mantri-ne-kun-mundiyo-shaktisut/": [
+"",
+85,
+5
+],
+"/kare-kun-kod-beti-ra/": [
+"nari",
+30,
+2
+],
+"/matkar/": [
+"",
+21,
+1
+],
+"/kalaayan/": [
+"ritu",
+20,
+2
+],
+"/me-viplav-ka-kavi-hoon/": [
+"",
+9,
+1
+],
+"/hai-gaanv-tujhe-me-chhod-chala/": [
+"kisan-gaon",
+56,
+5
+],
+"/dhora-wala-des-jaag/": [
+"kisan-gaon",
+26,
+2
+],
+"/aa-batlaaun-kyon-gata-hoon/": [
+"",
+16,
+1
+],
+"/bhav-ka-nav-nirman-karo/": [
+"",
+21,
+2
+],
+"/aaj-jeevan-geet-banane-ja-raha-hai/": [
+"",
+18,
+1
+],
+"/aaj-holi-jal-rahi-hai/": [
+"tyohar",
+16,
+1
+],
+"/me-kisi-aakul-hriday-ki/": [
+"shringar",
+18,
+2
+],
+"/me-pralay-vanhi-ka-vahak-hoon/": [
+"",
+33,
+3
+],
+"/tum-kahte-sangharsh-kuchh-nahi/": [
+"",
+20,
+2
+],
+"/lohit-masi-me-kalam-dubakar/": [
+"",
+30,
+3
+],
+"/pratap-ki-balidan-kahani/": [
+"veer-ras",
+50,
+4
+],
+"/kargil-yuddha/": [
+"sainik",
+24,
+1
+],
+"/hanuman-ashtak-2/": [
+"hanuman",
+49,
+3
+],
+"/sri-karunakar-kirti/": [
+"",
+28,
+2
+],
+"/thalvat-battisi-banam-talvat-ro-that/": [
+"",
+57,
+4
+],
+"/roonkh-rasayan-book-review/": [
+"paryavaran",
+45,
+7
+],
+"/bhairvashtak/": [
+"bhairav",
+56,
+3
+],
+"/nahar-singh-jasol/": [
+"",
+36,
+3
+],
+"/ritu-varnan-trikubandh/": [
+"",
+56,
+2
+],
+"/sindhu-saurabh/": [
+"",
+53,
+3
+],
+"/maalan-mataji-ra-chhand/": [
+"shakti-stuti",
+36,
+2
+],
+"/indrava-ra-sortha/": [
+"",
+54,
+3
+],
+"/arajasthanihashahai/": [
+"",
+50,
+4
+],
+"/shabdkosh-project/": [
+"mayad-bhasha",
+0,
+1
+],
+"/shabdkosh-project-accounts/": [
+"mayad-bhasha",
+0,
+0
+],
+"/shabdkosh-project-faq/": [
+"mayad-bhasha",
+18,
+7
+],
+"/shabdkosh-project-diary/": [
+"mayad-bhasha",
+2,
+10
+],
+"/blute-privacy/": [
+"",
+4,
+8
+],
+"/upsc-aspirants-2021/": [
+"",
+0,
+0
+],
+"/advance-search/": [
+"",
+0,
+0
+],
+"/tag-cloud/": [
+"",
+0,
+2
+],
+"/fourth-anniversary-www-charans-org/": [
+"",
+0,
+3
+],
+"/third-anniversary-www-charans-org/": [
+"",
+0,
+3
+],
+"/khoomdanjibarhat/": [
+"kavi-parichay",
+2,
+4
+],
+"/shaheed-dalpat-singh-shekhawat/": [
+"sainik kavi-parichay",
+16,
+2
+],
+"/kanhadde-songara/": [
+"krishna",
+12,
+18
+],
+"/rajasthani-mahabharat-aur-uska-kavya-saundarya/": [
+"krishna mahabharat kavi-parichay",
+61,
+13
+],
+"/veer-prasuta-charni/": [
+"veer-ras nari",
+14,
+12
+],
+"/surajmal-hada-bundi/": [
+"",
+32,
+5
+],
+"/kavya-avlika/": [
+"",
+0,
+1
+],
+"/arjaas/": [
+"",
+0,
+1
+],
+"/bhuj-ki-pathshala/": [
+"chhand-shastra",
+85,
+56
+],
+"/kavyakalrav/": [
+"",
+0,
+1
+],
+"/learning/": [
+"",
+15,
+1
+],
+"/charan-vanshotkirtanam/": [
+"itihas",
+63,
+3
+],
+"/charan-manohardas-nandu/": [
+"kisan-gaon",
+23,
+4
+],
+"/aayinaath-ri-olag/": [
+"shakti-stuti raksha-kavach",
+30,
+2
+],
+"/shri-indrabaisa-janm/": [
+"kavi-parichay",
+45,
+14
+],
+"/devalma/": [
+"kavi-parichay",
+2,
+3
+],
+"/hinglaaj/": [
+"",
+10,
+9
+],
+"/exam-2024/": [
+"",
+0,
+2
+],
+"/exam-2023/": [
+"",
+0,
+3
+],
+"/manoj/": [
+"kavi-parichay",
+2,
+4
+],
+"/kavya-kalrav-sneh-milan/": [
+"",
+10,
+11
+],
+"/second-anniversary-www-charans-org/": [
+"",
+2,
+2
+],
+"/ek-jhooth/": [
+"",
+18,
+13
+],
+"/first-anniversary-www-charans-org/": [
+"",
+2,
+2
+],
+"/kavyamay-kumkum-patrika/": [
+"",
+97,
+7
+],
+"/madhav-ras-makarand/": [
+"krishna",
+0,
+1
+],
+"/exam-2026/": [
+"",
+0,
+2
+],
+"/exam-2025/": [
+"",
+0,
+2
+],
+"/jai-jawan-jai-kisan/": [
+"sainik kisan-gaon",
+38,
+2
+],
+"/exam-2022/": [
+"",
+0,
+2
+],
+"/charanatva/": [
+"",
+8,
+1
+]
+}
+}
