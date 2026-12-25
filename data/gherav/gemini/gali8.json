@@ -564,39 +564,21 @@
 },
 "_Ba3j7UC5AA": {
 "id": "_Ba3j7UC5AA",
-"rakho": true,
-"karan": "लीलणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "रोवे मत लीलणी माँ की पुकार",
-"devi": "लीलणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "तेजाजी/लीलण संबंधित",
+"m": "gemini-3-flash-preview"
 },
 "fSfzvld5q-U": {
 "id": "fSfzvld5q-U",
-"rakho": true,
-"karan": "जमवाय माता भजन",
-"kalakar": "रामावतार मारवाड़ी जी",
-"artist_english": "Ramavtar Marwadi Ji",
-"tek": "",
-"devi": "जमवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जमवाय माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "Li2TUS-J3fg": {
 "id": "Li2TUS-J3fg",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खोल भरम रो तालों ये माँ",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-3-flash-preview"
 },
 "nLQuHaeiN5I": {
 "id": "nLQuHaeiN5I",

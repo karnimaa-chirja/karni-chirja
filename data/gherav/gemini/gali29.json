@@ -1159,14 +1159,14 @@
 "_hR1uxp69JI": {
 "id": "_hR1uxp69JI",
 "rakho": true,
-"karan": "सोनल माता गरबा",
-"kalakar": "",
-"artist_english": "",
+"karan": "सोनल माता व करणी माता गरबा",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ghanshyam Zula",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "DjN4c0vgH9E": {
 "id": "DjN4c0vgH9E",
@@ -1202,37 +1202,37 @@
 "id": "fvCeasjbvnc",
 "rakho": true,
 "karan": "आवड़ माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "मयूर बारोट जी व कुलदीप पौन जी",
+"artist_english": "Mayur Barot and Kuldeep Paun",
+"tek": "आवड़ माँ नो रणकार",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_ueaBVtHJjk": {
 "id": "_ueaBVtHJjk",
 "rakho": true,
 "karan": "सोनल माता गरबा",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "Hiren Pandya जी व Avani Dholakiya जी",
+"artist_english": "Hiren Pandya and Avani Dholakiya",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "pOY_dilNiNE": {
 "id": "pOY_dilNiNE",
 "rakho": true,
 "karan": "मोगल माता डाकला",
-"kalakar": "जगदीश रावल जी",
+"kalakar": "Jagdish Raval जी",
 "artist_english": "Jagdish Raval",
 "tek": "મોગલ માં ના ડાકલા",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "HlDe5ccOgOg": {
 "id": "HlDe5ccOgOg",

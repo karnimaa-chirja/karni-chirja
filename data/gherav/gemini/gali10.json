@@ -109,15 +109,9 @@
 },
 "71a_WpNJ_UM": {
 "id": "71a_WpNJ_UM",
-"rakho": true,
-"karan": "करणी माता परचा",
-"kalakar": "सीताराम जी पंचारिया",
-"artist_english": "Sitaram Panchariya",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नखत बन्ना भजन",
+"m": "gemini-3-flash-preview"
 },
 "uXGkSiCu-Oo": {
 "id": "uXGkSiCu-Oo",

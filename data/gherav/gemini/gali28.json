@@ -812,26 +812,26 @@
 "ZFq_v8otghI": {
 "id": "ZFq_v8otghI",
 "rakho": true,
-"karan": "सोनल माता गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "Sonal Thai Madi",
+"karan": "सोनल माता गरबा",
+"kalakar": "डेविन ओडेदरा जी",
+"artist_english": "Devin Odedra",
+"tek": "सोनल थई माडी",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "thKxaRLgNSg": {
 "id": "thKxaRLgNSg",
 "rakho": true,
-"karan": "मोगल माता आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल माता आरती व गरबा",
+"kalakar": "कमलेश बारोट जी",
+"artist_english": "Kamlesh Barot",
+"tek": "मोगल माँ नी आरती अने गरबा",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "6sqqgaR1Sfc": {
 "id": "6sqqgaR1Sfc",
@@ -855,13 +855,13 @@
 "id": "2PpE6k1_7z4",
 "rakho": true,
 "karan": "कामबाई माता इतिहास",
-"kalakar": "साक्षीबेन गढवी जी",
+"kalakar": "Shakshiben Gadhavi जी",
 "artist_english": "Shakshiben Gadhavi",
 "tek": "",
 "devi": "कामबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "a61nl1EzDPI": {
 "id": "a61nl1EzDPI",

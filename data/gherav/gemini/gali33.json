@@ -205,14 +205,14 @@
 "zwHAM0N9fRM": {
 "id": "zwHAM0N9fRM",
 "rakho": true,
-"karan": "मोगल भजन",
+"karan": "मोगल माता भजन",
 "kalakar": "Pareshdan Gadhvi जी",
-"artist_english": "Pareshdan Gadhvi Ji",
-"tek": "MOGAL HUKAM NI HAKDAR",
+"artist_english": "Pareshdan Gadhvi",
+"tek": "मोगल हुकम नी हकदार",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "IPzdl2MJFpw": {
 "id": "IPzdl2MJFpw",
@@ -236,7 +236,7 @@
 "devi": "नरवाई माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "rAhwT7BMqLs": {
 "id": "rAhwT7BMqLs",

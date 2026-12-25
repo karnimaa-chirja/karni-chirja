@@ -579,48 +579,48 @@
 "rakho": true,
 "karan": "आवड़ माता कथा",
 "kalakar": "भंवर दान रतनू जी",
-"artist_english": "Bhanwar Dan Ratanu Ji",
+"artist_english": "Bhanwar Dan Ratnu",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "PvpP5pXiHGQ": {
 "id": "PvpP5pXiHGQ",
 "rakho": true,
-"karan": "करणी कथा",
-"kalakar": "प्रकाश गाँधी जी",
+"karan": "करणी माता भजन",
+"kalakar": "प्रकाश गांधी जी",
 "artist_english": "Prakash Gandhi",
 "tek": "देशाणेरी मात भवानी कष्ट म्हारा काटो जी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "aIarjvoTKyw": {
 "id": "aIarjvoTKyw",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
+"karan": "करणी माता भजन",
+"kalakar": "प्रकाश गांधी जी",
+"artist_english": "Prakash Gandhi",
 "tek": "किनियाँ घर अवतार लियो करणी माता हो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Gu_6MMqBOSk": {
 "id": "Gu_6MMqBOSk",
 "rakho": true,
 "karan": "वांकल माता भजन",
-"kalakar": "सद्दीक खान जी",
-"artist_english": "Saddiq Khan Ji",
+"kalakar": "सद्दीक खान जी व भुरा खान जी व स्वरूप खान जी",
+"artist_english": "Saddiq Khan, Bhura Khan and Swaroop Khan",
 "tek": "जागी जागी जोत दिवले री जोत जागी",
 "devi": "वांकल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "OPhArN9Ob3c": {
 "id": "OPhArN9Ob3c",

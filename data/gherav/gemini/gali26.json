@@ -1404,14 +1404,14 @@
 "kRptvcT0Ga8": {
 "id": "kRptvcT0Ga8",
 "rakho": true,
-"karan": "माताजी गीत",
+"karan": "खोडियार माता भजन",
 "kalakar": "प्रवीण लुणी जी",
-"artist_english": "Pravin Luni Ji",
-"tek": "Maa Ajvada Mara Gher Karide",
-"devi": "माताजी",
+"artist_english": "Pravin Luni",
+"tek": "माँ अजवाड़ा मारा घेर करीदे",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "mflfL3YA1a0": {
 "id": "mflfL3YA1a0",
@@ -1445,39 +1445,33 @@
 },
 "6E4LeWKpF3s": {
 "id": "6E4LeWKpF3s",
-"rakho": true,
-"karan": "मोमाई माता उत्सव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोमाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मोमाई माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "IqhaQu4btTg": {
 "id": "IqhaQu4btTg",
 "rakho": true,
-"karan": "नागबाई गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "ગઢ જૂનાણા ની નાગબાઈ છુ",
-"devi": "नागबाई",
+"karan": "नागबाई माता भजन",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ghanshyam Zula",
+"tek": "गढ जूनाणा नी नागबाई",
+"devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "48X6aXdHcq0": {
 "id": "48X6aXdHcq0",
 "rakho": true,
 "karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "अल्पा पटेल जी",
+"artist_english": "Alpa Patel",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "UEdmFvGdin4": {
 "id": "UEdmFvGdin4",
@@ -1494,14 +1488,14 @@
 "Va1UxKIKtm4": {
 "id": "Va1UxKIKtm4",
 "rakho": true,
-"karan": "कामासरी माताजी",
-"kalakar": "",
-"artist_english": "",
+"karan": "कामश्री माताजी भजन",
+"kalakar": "कामश्री माताजी जी",
+"artist_english": "Kamasri Mataji",
 "tek": "",
-"devi": "कामासरी माता",
+"devi": "कामश्री माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Rt_GfpReIfg": {
 "id": "Rt_GfpReIfg",
@@ -1513,13 +1507,13 @@
 "id": "ss2tKc636Hw",
 "rakho": true,
 "karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "Krushnakumarsinh Chavda जी",
+"artist_english": "Krushnakumarsinh Chavda",
 "tek": "સોનલ માડી કરજે ને રખવાળા",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "mPPfC098uSo": {
 "id": "mPPfC098uSo",
@@ -1567,13 +1561,13 @@
 "id": "H8_nzM9XSCo",
 "rakho": true,
 "karan": "सोनल माता गरबा",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "Alpa Patel जी",
+"artist_english": "Alpa Patel",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "OwYsue9YzHM": {
 "id": "OwYsue9YzHM",

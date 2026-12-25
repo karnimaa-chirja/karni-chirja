@@ -181,15 +181,9 @@
 },
 "QOoCVXxYJ9M": {
 "id": "QOoCVXxYJ9M",
-"rakho": true,
-"karan": "भवानी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "ठुमक ठुमक चाल भवानी",
-"devi": "भवानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य भवानी भजन",
+"m": "gemini-3-flash-preview"
 },
 "-DJE1qDbmxk": {
 "id": "-DJE1qDbmxk",
