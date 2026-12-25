@@ -29,7 +29,7 @@ SANTX = {}  # संत-पेज पर रचनाओं के ऊपर: {i
 AUR = []  # बिना पूरे पाठ वाले कवि: [(पता, नाम, छोटी पंक्ति)]
 CHX = lambda b, c: ""  # छंद-पेज पर पाठ के ऊपर (जैसे वीडियो)
 BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
-ADHIK, NICHE = {}, {}  # v70: संत-पेज पर और रचनाओं के कार्ड · सबसे नीचे के जुड़ाव (sangrah.py से)
+ADHIK, NICHE, ADHIK_NAAM = {}, {}, {}  # v70: संत-पेज पर और रचनाओं के कार्ड · सबसे नीचे के जुड़ाव (sangrah.py से)
 UPAR = BEECH = KAVI = ""  # v70: /sahitya/ का परिचय और पट्टी · ग्रंथ और स्तुतियाँ · सदी के क्रम में कवि
 FEATX = ""  # v69: हरिरस और देवियांण की पोथियाँ (build.py भरता है)
 
@@ -368,8 +368,10 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
 
     cards = []
     for s in sants:
+        _st = s.name.replace("महात्मा ", "").replace(" जी", "").strip().split()[0]  # दूसरे कवि के पन्ने में रखी, पर इन्हीं की लिखी पुस्तक भी गिनें (कवि-पेज जैसी गिनती)
+        _nm = [b.d["शीर्षक"] for b in s.books] + [b.d["शीर्षक"] for x in sants if x is not s for b in x.books if not b.parent and _st in b.d.get("रचयिता", "")] + ADHIK_NAAM.get(s.id, [])
         cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
-                     f'<small>{f"{len(s.books)} रचनाएँ" if len(s.books) > 1 else "1 रचना"} · {" · ".join(e(b.d["शीर्षक"]) for b in s.books)}</small></span></a>')
+                     f'<small>{f"{len(_nm)} रचनाएँ" if len(_nm) > 1 else "1 रचना"} · {" · ".join(map(e, _nm))}</small></span></a>')
     for u_, n_, t_ in AUR:
         cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small></span></a>')
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")

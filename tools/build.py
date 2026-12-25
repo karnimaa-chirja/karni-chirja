@@ -1005,7 +1005,7 @@ def vsun(v):
     if v not in _vb: return f'<div class="kc">{kosh.ytbtn(v)}</div>'
     b_, r_ = _vb[v]; return f'<div class="kc">{vtile(b_, r_, r_[2])}<span class="kmeta"><a href="/kalakar/{r_[1]}/">इनके सब वीडियो ›</a></span></div>'
 SANG = sangrah.build(ROOT, OUT, page, JAI, FOOT, img, SITE, {sl: MDN(nm) for nm, sl in MORDER}, vsun, vpatti)
-for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_] = [sangrah.card(r_, False) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_]
+for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.card(r_, False) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
 _sr = [r_ for r_ in kosh.load(ROOT)["rows"] if "सोहनदान जी सिढायच" in r_["p"] and sangrah.nahi(r_)]
 for k_ in ("chand-bardai", "mahadan-ji", "sohandan-ji"): sahitya.NICHE[k_] = vpatti(f"/sahitya/{k_}/")
 if _sr: sahitya.NICHE["sohandan-ji"] += f'<h2 class="sec">इनकी और रचनाएँ <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(_sr, False)}</div>'
