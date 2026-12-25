@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       gali:
-        description: "गली नंबर (जैसे 6), दायरा (जैसे 7-12), khoj (नए चैनल), geet (एक रचना के वीडियो), sahitya (कवि, ग्रंथ, छंद), या jaanch (साहित्य के वीडियो अब भी चलते हैं?)"
+        description: "गली नंबर (जैसे 6), दायरा (जैसे 7-12), khoj (नए चैनल), geet (एक रचना के वीडियो), sahitya (कवि, ग्रंथ, छंद), या jaanch (साहित्य और कथाओं के वीडियो अब भी चलते हैं?), jaanch-chirja, jaanch-aur (आरती, कोश)"
         required: true
         default: "6"
       gemini:
@@ -31,7 +31,7 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
-          if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; elif [ "${{ github.event.inputs.gali }}" = "geet" ]; then python3 tools/yt_geet.py; elif [ "${{ github.event.inputs.gali }}" = "sahitya" ]; then python3 tools/yt_sahitya.py; elif [ "${{ github.event.inputs.gali }}" = "jaanch" ]; then python3 tools/yt_jaanch.py; elif [ "${{ github.event.inputs.gali }}" = "jaanch-chirja" ]; then python3 tools/yt_jaanch.py chirja; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
+          if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; elif [ "${{ github.event.inputs.gali }}" = "geet" ]; then python3 tools/yt_geet.py; elif [ "${{ github.event.inputs.gali }}" = "sahitya" ]; then python3 tools/yt_sahitya.py; elif [ "${{ github.event.inputs.gali }}" = "jaanch" ]; then python3 tools/yt_jaanch.py; elif [ "${{ github.event.inputs.gali }}" = "jaanch-chirja" ]; then python3 tools/yt_jaanch.py chirja; elif [ "${{ github.event.inputs.gali }}" = "jaanch-aur" ]; then python3 tools/yt_jaanch.py aur; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
       - name: Gemini से पढ़वाना (गायक, टेर, माँ)
         if: always() && github.event.inputs.gali != 'khoj' && github.event.inputs.gali != 'geet' && github.event.inputs.gali != 'sahitya' && !startsWith(github.event.inputs.gali, 'jaanch') && github.event.inputs.gemini != 'nahi'
         timeout-minutes: 150

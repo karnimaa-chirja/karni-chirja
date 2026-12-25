@@ -1,18 +1,19 @@
-"""साहित्य के वीडियो छाँटना और जोड़ना (v75): YouTube API से आई कच्ची सूचियाँ → data/sahitya-video.json
+"""साहित्य के वीडियो छाँटना और जोड़ना (v75): YouTube API से आई कच्ची सूचियाँ → data/sahitya-video.json, और माँ की कथाएँ (v76) → data/maa-katha.json
   python3 tools/sahitya_milan.py            बनाता है और गिनती दिखाता है
   python3 tools/sahitya_milan.py dekho X    किसी रचना/कवि/विषय/प्रकार X में क्या-क्या आया (जाँचने के लिए)
 कच्ची सूचियाँ: data/gherav/api/, gali*/all.csv, geet/, sahitya/ (tools/yt_api.py, yt_sahitya.py). नियम और हाथ से किए फ़ैसले: data/gherav/sahitya-niyam.json
 जोड़ के दर्जे: "पाठ" = वीडियो के शीर्षक/विवरण में उसी रचना की पंक्तियाँ (लगातार 3 शब्द, khoj.shabd की चाबी से); "नाम" = रचना का नाम (नियम-फ़ाइल); कवि और विषय = शीर्षक से.
-माँ के पेजों पर ये नहीं जाते; चिरजाओं वाले वीडियो data/bhajan.json में ही रहते हैं."""
+माँ के पेजों पर ये नहीं जाते (वहाँ सिर्फ़ कथाओं का दरवाज़ा); चिरजाओं वाले वीडियो data/bhajan.json में ही रहते हैं.
+हर पंक्ति: [वीडियो, शीर्षक, सुनाने वाला, अवधि, views, प्रकार, [रचनाएँ], [कवि], [विषय], किस माँ की (सिर्फ़ "माँ" प्रकार में), 1 (जो कथा चिरजाओं के वीडियो data/bhajan.json में पहले से है)]. कथाओं के हाथ से किए फ़ैसले: data/gherav/maa-katha.json"""
 import collections, csv, glob, html, json, math, re, sys, unicodedata
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "tools"))
-import khoj
+import band, khoj, maa
 csv.field_size_limit(10 ** 9)
 nz = lambda s: re.sub("[\u200b-\u200f\ufe0f]", "", unicodedata.normalize("NFD", s or "")).replace("ऴ", "ळ").replace("ऽ", "")
 J = lambda p: json.load(open(ROOT / p, encoding="utf-8")); RX = lambda s: re.compile(nz(s), re.I)
 sec = lambda d: sum(int(x) * 60 ** i for i, x in enumerate(reversed((d or "0").split(":"))))
-N = J("data/gherav/sahitya-niyam.json")
+N = J("data/gherav/sahitya-niyam.json"); MK = J("data/gherav/maa-katha.json")
 CHA = {nz(k).strip(): v for k, v in N["चैनल"].items()}; CHP = {nz(k).strip(): v for k, v in N["चैनल_प्रकार"].items()}  # चैनल → सुनाने वाले का नाम, आम प्रकार
 CHK = {"गिरधरदान रतनू दासोड़ी": "k:गिरधरदान रतनू “दासोड़ी”", "Dr. Gajadan Charan SHAKTISUT": "k:डॉ. गजादान चारण “शक्तिसुत”"}; CHK = {nz(k): v for k, v in CHK.items()}  # जिस चैनल का मालिक खुद कवि है
 HATA, PARAI, NAHI = RX(N["हटाओ_शब्द"]), RX(N["पराए_में_नहीं"]), set(N["हटाओ"]); CHN = {nz(k).strip(): v for k, v in N["चैनल_नाम_और"].items() if v}
@@ -26,7 +27,7 @@ def keys(s):
         if len(_M[w]) > 1: o.append(_M[w])
     return o
 def kachchi():
-    V = {}; f = ROOT / "data/gherav/sahitya-jaanch.csv"; JC = {r["id"]: r for r in csv.DictReader(open(f, encoding="utf-8"))} if f.exists() else {}  # tools/yt_jaanch.py: जो साइट पर नहीं चलते, वे बाहर; views ताज़ा
+    V = {}; JC = band.jaanch()  # tools/yt_jaanch.py: जो साइट पर नहीं चलते, वे बाहर; views ताज़ा
     for f in [*sorted(glob.glob(str(ROOT / "data/gherav/sahitya/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/geet/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/api/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/gali*/all.csv")))]:
         for r in csv.DictReader(open(f, encoding="utf-8-sig")):
             m = re.search(r"(?:v=|youtu\.be/|^)([\w-]{11})(?:$|[&?])", r.get("youtube_link") or r.get("id") or "")
@@ -99,8 +100,17 @@ def naam_milan(V, TK):
             a = sum(I(x) for x in k & T); b = sum(map(I, k))
             if b and a >= 8 and a / b >= .72 and (p in kv or p == "k:"): O[v].append((round(a, 1), i))
     return {v: [i for a, i in sorted(x, reverse=True)[:2]] for v, x in O.items()}
-JODO = N["जोड़ो"]; RAKHO, SIRFP, MAAB = set(N["रखो"]), {nz(c).strip() for c in N["सिर्फ़_पहचाने"]}, RX(N["नई_में_माँ_की_बात_नहीं"])
-TAG = re.compile(r"#(?=\s)|#\S+|@\S+|[\U0001F000-\U0001FFFF\u2600-\u27bf\u2b00-\u2bff❤]+|\*+"); SEP = re.compile(r"\s*(?:\|+|।।+|॥|•|:-|::)\s*")
+JODO = N["जोड़ो"]; RAKHO, SIRFP = set(N["रखो"]), {nz(c).strip() for c in N["सिर्फ़_पहचाने"]}
+EKM, SK = {v: g for g, L in MK["एक"].items() for v in L}, MK["साइट_से"]; KTR = {v for k in MK["कतार"] for v in k["v"]}; MALA = {v for s in MK["माला"] for _, v in s["दिन"]}; AUR, JAMAR, INDRA = RX(MK["और_देवी"]), RX(MK["जमर"]), RX("बाई|कंवर|खुड़द|इंद्रेश")
+def samuh(v, t, pr):
+    """किस माँ की कथा: हाथ का फ़ैसला → चुनी हुई सूची → शीर्षक में आया पहला नाम (tools/maa.py) → जमर → दूसरी देवियाँ. बात और चर्चा ही कथा बनते हैं; छंद-गीत अपनी जगह"""
+    if v in MK["समूह"]: return MK["समूह"][v]
+    if v in EKM: return EKM[v]
+    if pr not in ("बात", "चर्चा"): return ""
+    t = TAG.sub(" ", t); p = maa.prim_of(t)
+    if p and p[1] == "indra-baisa" and not INDRA.search(nz(t)): p = None  # "देवराज इन्द्र", "इंद्रवा रा सोरठा"
+    return p[1] if p else "jamar" if JAMAR.search(nz(t)) else "aur" if AUR.search(nz(t)) else ""
+TAG = re.compile(r"#(?=\s|$)|#\S+|@\S+|[\U0001F000-\U0001FFFF\u2600-\u27bf\u2b00-\u2bff❤]+|\*+"); SEP = re.compile(r"\s*(?:\|+|।।+|॥|•|:-|::)\s*")
 IND = "\u0904-\u0939\u0958-\u0961\u0a85-\u0ab9"
 def saaf(t):
     """शीर्षक से हैशटैग, चैनल का नाम, "शेयर करें" और अंग्रेज़ी दोहराव हटाकर छोटा; बचे हुए शब्द नहीं बदलते"""
@@ -148,44 +158,59 @@ def GUJ(i, M={}):
     if not M: M.update({f"k/{r['id']}": r["t"] for r in J("data/kosh/charans-org.json")["rows"]})
     return bool(re.search("[\u0a80-\u0aff]{4}", M.get(i, ""))) or i.split("/")[0] in ("meghani-zaverchand", "brahmanand-swami", "pingalshi-narela") or i in ("k/1285", "k/2431", "k/6050")
 def banao():
-    V = kachchi(); R = rachnayen(); site = {re.search(r"([\w-]{11})$", b["यूट्यूब"])[1] for b in J("data/bhajan.json")["भजन"]}
+    global V_
+    V = V_ = kachchi(); R = rachnayen(); site = {re.search(r"([\w-]{11})$", b["यूट्यूब"])[1] for b in J("data/bhajan.json")["भजन"]}
     kavi = lambda T, c: list(dict.fromkeys([a for a, x in KAVI if x.search(T)] + ([CHK[c]] if c in CHK else [])))
     PM, TM = paath_milan(V, R), ter_milan(V, R); NM = naam_milan(V, {v: k for v, t in V.items() if (k := kavi(nz(t[0]), t[1])) and sec(t[3]) >= 40})
     HK, NJ, BY = N["हाथ_से"], {tuple(x) for x in N["यह_जोड़_नहीं"]}, set(N["रचना_नहीं"]); HV = collections.defaultdict(list); O = []
     for i, L in HK.items():
         for v in L: HV[v].append(i)
     SIRF = {i: nz(c).strip() for i, c in N["सिर्फ़_चैनल"].items()}  # जैसे सुरेन्द्र सिंह रत्नू वाली पोस्ट में सिर्फ़ उन्हीं के वीडियो
+    BH = J("data/bhajan.json"); BV = {b["यूट्यूब"][-11:]: b for b in BH["भजन"]}
     for v, (t, c, n, d, tr, vv) in V.items():
-        T, s, h = nz(t), sec(d), v in HV or v in JODO; apna = c in CHA
+        T, s, h = nz(t), sec(d), v in HV or v in JODO or v in EKM or v in KTR; apna = c in CHA
         L = HV[v] + PM.get(v, []) + ([i for i, x in NAAM if x.search(T)] + TM.get(v, []) + NM.get(v, []) if s >= 45 else [])
         kaam = [i for i in dict.fromkeys(L) if i in HV[v] or ((i, v) not in NJ and i not in BY and SIRF.get(i, c) == c)]
-        if v in NAHI or (not h and HATA.search(T)) or s < 40 and not h: continue
+        if v in NAHI or v in MALA or (not h and v not in RAKHO and HATA.search(T)) or s < 40 and not h: continue
+        if v in SK: continue  # नीचे
         if v in site:
             kaam = [i for i in kaam if i[:2] != "g/"]  # हरिरस और देवियांण के ये वीडियो bhajan.json से ही वहाँ लगते हैं
             if kaam: O.append([v, "", "", d, n, "", kaam, [], []])  # साइट पर पहले से: सिर्फ़ रचना से जोड़, बाकी सब bhajan.json से
             continue
-        if not (kaam and (h or apna or not PARAI.search(T + " | " + c)) or apna and 75 <= s <= 14400 or v in JODO): continue
-        pk = [a for a, x in PRAKAR if x.search(T)] or [a for a, x in PRAKAR2 if x.search(T)]
+        if not (kaam and (h or apna or not PARAI.search(T + " | " + c)) or apna and 75 <= s <= 14400 or v in JODO or v in EKM or v in KTR): continue
+        Q = nz(TAG.sub(" ", t)); pk = [a for a, x in PRAKAR if x.search(Q)] or [a for a, x in PRAKAR2 if x.search(Q)] or [a for a, x in PRAKAR if x.search(T)] or [a for a, x in PRAKAR2 if x.search(T)]
         if not pk and c in VIVP:  # विवरण का वह हिस्सा जो इसी वीडियो का है (आगे चैनल का प्रचार होता है)
             y = nz(KAAT.split(TAG.sub(" ", vv))[0]); pk = [a for a, x in (("बात", "बातपो|कहानी|कथा|कहाणी"), ("गीत", "गायक|भजन"), ("छंद", "छंद|छन्द|स्तुति"), ("कविता", "रचयिता|रचना|कविता|कवीता")) if re.search(nz(x), y)]
-        pk = [N["किस्म"][v]] if v in N["किस्म"] else pk; gu = bool(re.search("[\u0a80-\u0aff]{4}", t)) or not apna and any(GUJ(i) for i in kaam); pr = "गुजराती" if gu and not apna else pk[0] if pk else "गुजराती" if gu else CHP.get(c, "गीत"); kv, vs = list(dict.fromkeys(([JODO[v]] if v in JODO else []) + kavi(T, c)))[:3], [a for a, x in VISHAY if x.search(nz(TAG.sub(" ", t)))][:3]
+        pk = [N["किस्म"][v]] if v in N["किस्म"] else pk; gu = bool(re.search("[\u0a80-\u0aff]{4}", t)) or not apna and any(GUJ(i) for i in kaam); pr = "गुजराती" if gu and not apna else pk[0] if pk else "गुजराती" if gu else CHP.get(c, "गीत"); kv, vs = list(dict.fromkeys(([JODO[v]] if v in JODO else []) + kavi(T, c)))[:3], list(dict.fromkeys([a for a, L in N["विषय_हाथ"].items() if v in L] + [a for a, x in VISHAY if x.search(nz(TAG.sub(" ", t)))]))[:3]; g = samuh(v, t, pr)
         if v in N["सिर्फ़_यह_कवि"]: kv = [N["सिर्फ़_यह_कवि"][v]]
-        if not kaam and v not in RAKHO and v not in JODO:
-            if n < (50 if any(k[:2] != "k:" for k in kv) else N["कम_से_कम_सुना"]) or c in SIRFP and not (pk or vs or len(kv) > (c in CHK)): continue  # जिन चैनलों पर और बातें भी होती हैं, वहाँ से सिर्फ़ पहचाने हुए
-            if pr in ("बात", "चर्चा") and MAAB.search(T): continue  # माँ का इतिहास और परचे इंटरनेट से नहीं (विक्रम जी का नियम); छंद और स्तुति आ सकते हैं
+        if not kaam and v not in RAKHO and not h:
+            if n < (50 if g or any(k[:2] != "k:" for k in kv) else N["कम_से_कम_सुना"]) or c in SIRFP and not (g or pk or vs or len(kv) > (c in CHK)): continue  # जिन चैनलों पर और बातें भी होती हैं, वहाँ से सिर्फ़ पहचाने हुए
         who = kaun(v, t, c, vv); nm = N["साफ़_शीर्षक"].get(v) or saaf(t)
         if "#" in nm or len(re.findall("[\u0904-\u0939\u0a85-\u0ab9A-Za-z]", nm)) < 5: continue  # सिर्फ़ हैशटैग वाला शीर्षक
-        O.append([v, nm, who, d, n, pr, kaam, kv, vs])
+        O.append([v, nm, who, d, n, "माँ" if g else pr, kaam, kv, vs] + ([g] if g else []))
+    for v, g in SK.items():  # माँ की वे कथाएँ जो चिरजाओं के वीडियो में पहले से हैं: कथा के पेज पर भी, गिनती और खोज में दोबारा नहीं
+        if v in band.BAND: continue
+        b = BV[v]; t, c, n, d, _, vv = V.get(v) or (b["शीर्षक"], nz(b.get("चैनल")), int(b.get("views") or 0), b.get("अवधि", ""), "", ""); T = nz(t)
+        kaam = [i for i in dict.fromkeys(HV[v] + PM.get(v, []) + [i for i, x in NAAM if x.search(T)] + TM.get(v, []) + NM.get(v, [])) if i in HV[v] or (i, v) not in NJ and i not in BY and i[:2] != "g/"]
+        O.append([v, N["साफ़_शीर्षक"].get(v) or saaf(t), kaun(v, t, c, vv), d, n, "माँ", kaam, [], [a for a, L in N["विषय_हाथ"].items() if v in L] or [a for a, x in VISHAY if x.search(T)][:2], g, 1])
     G = collections.Counter(); O.sort(key=lambda r: -r[4])
     for r in O:  # एक रचना पर ज़्यादा से ज़्यादा इतने (सबसे सुने हुए); बाकी "सुनिए" पेज पर रहते हैं
         r[6] = [i for i in r[6] if G[i] < N["एक_रचना_पर"] or r[0] in HK.get(i, ())]; G.update(r[6])
-    return [r for r in O if r[6] or r[1] and (V[r[0]][1] in CHA or r[0] in JODO)]
+    return [r for r in O if r[6] or len(r) > 10 or r[1] and (V[r[0]][1] in CHA or r[0] in JODO or r[0] in EKM or r[0] in KTR)]
+def katha(V, O):
+    """data/maa-katha.json: माला = [माँ, जगह, कब, कथावाचक, [[दिन, वीडियो, अवधि]…], views] (जो दिन साइट पर नहीं चलता वह नहीं; दो से कम बचें तो माला नहीं), कतार = [माँ, नाम, बात, [वीडियो…]]"""
+    ID = {r[0]: r[4] for r in O if r[1]}; M = []
+    for s in MK["माला"]:
+        D = [[d, v, V[v][3]] for d, v in s["दिन"] if v in V]
+        if len(D) > 1: M.append([s["माँ"], s["जगह"], s["कब"], s["वक्ता"], D, sum(V[v][2] for _, v, _ in D)])
+    return {"माला": sorted(M, key=lambda x: -x[5]), "कतार": [[k["माँ"], k["नाम"], k["बात"], sorted((v for v in k["v"] if v in ID), key=lambda v: -ID[v] if k.get("सुनी") else 0)] for k in MK["कतार"]]}
 if __name__ == "__main__":
-    O = banao(); (ROOT / "data/sahitya-video.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in O) + "\n]\n", encoding="utf-8")
+    O = banao(); (ROOT / "data/sahitya-video.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in O) + "\n]\n", encoding="utf-8"); MO = katha(V_, O)
+    (ROOT / "data/maa-katha.json").write_text('{"माला":[\n' + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in MO["माला"]) + '\n],\n"कतार":[\n' + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in MO["कतार"]) + "\n]}\n", encoding="utf-8")
     if len(sys.argv) > 2:
-        x = sys.argv[2]; L = [r for r in O if x in (r[5], r[2]) or x in r[6] + r[7] + r[8]]; print(x, len(L))
+        x = sys.argv[2]; L = [r for r in O if x in (r[5], r[2]) or x in r[6] + r[7] + r[8] + r[9:]]; print(x, len(L))
         for r in L[:int(sys.argv[3]) if len(sys.argv) > 3 else 60]: print(r[0], r[3], r[4], "|", r[1][:96], "|", r[2][:24], "|", ",".join(r[6] + r[7] + r[8]))
     else:
-        nay = [r for r in O if r[1]]; print("कुल", len(O), "नए", len(nay), "| प्रकार", dict(collections.Counter(r[5] for r in nay)))
+        nay = [r for r in O if r[1]]; print("माँ", dict(collections.Counter(r[9] for r in O if len(r) > 9)), "| माला", len(MO["माला"]), sum(len(x[4]) for x in MO["माला"])); print("कुल", len(O), "नए", len(nay), "| प्रकार", dict(collections.Counter(r[5] for r in nay)))
         print("रचनाएँ", len({i for r in O for i in r[6] if not i.startswith("k/")}), "कोश", len({i for r in O for i in r[6] if i.startswith("k/")}), "| कवि", dict(collections.Counter(k for r in O for k in r[7]))); print("विषय", dict(collections.Counter(k for r in O for k in r[8])))
         print("सुनाने वाले", collections.Counter(r[2] for r in nay).most_common(45))
