@@ -329,9 +329,29 @@ a.gn::before{content:"";position:absolute;inset:9px;background:currentColor;-web
 .sdh{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar);margin:20px 0 10px}.sdh small{font:400 13px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute)}
 .kprc p{margin:0 0 10px;line-height:1.7}.kprc dl,.shbd dl{margin:0}.kprc dl div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}.kprc dt{flex:none;width:52px;color:var(--mute)}.kprc dd{margin:0;min-width:0}.kprc dd a{color:var(--mar)}
 .kprc,.shbd{margin-top:12px}
-/* पुरानी तस्वीरें: खड़िया के काग़ज़ पर */
-.ptf{margin:14px 0;padding:10px;background:var(--card);box-shadow:var(--sh);border-radius:4px}.ptf img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--tek)}.ptf figcaption{font-size:14.5px;line-height:1.55;color:var(--mute);padding:9px 2px 0}.ptf figcaption b{font:400 17px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.ptf a{color:var(--mar)}
-.ptg{display:grid;gap:4px}@media(min-width:640px){.ptg{grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}}
+/* v71 पुरखों की तस्वीरें (tools/purkhe.py): हवेली की गेरू दीवार पर कील और डोरी से टँगे चौखटे */
+.tdw{margin:16px -12px;padding:20px 12px 22px;background:var(--wall);color:var(--khadi);text-align:center}.tdw h2{margin:0;font-size:22px;line-height:1.3;color:var(--khadi)}.tdw>p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:#F6D7C2}
+.tdw+.tdw{margin-top:0;padding-top:4px;margin-block-start:-16px}
+.tgr{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:34px;align-items:start}
+.tfr{position:relative;display:block;color:var(--khadi);text-decoration:none;scroll-margin-top:calc(var(--hd) + 44px)}.tfr.mid{grid-column:1/-1;width:calc(50% - 7px);margin:0 auto}
+.tfr::before{content:"";position:absolute;left:18%;right:18%;top:-21px;height:22px;background:var(--dori) center/100% 100% no-repeat}
+.tfi{position:relative;display:block;padding:5px;background:var(--khadi);box-shadow:0 3px 10px rgba(30,8,2,.45)}.tfi img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#5d2416}
+.tfr em{display:block;margin-top:9px;font-style:normal;font-size:12.5px;line-height:1.3;color:#F9D9A6}.tfr b{display:block;margin-top:9px;font:400 16.5px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}.tfr em+b{margin-top:2px}.tfr small{display:block;font-size:13px;line-height:1.4;color:#F6D7C2}
+:root{--dori:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M2 22 50 3 98 22' fill='none' stroke='%23F6D7C2' stroke-width='1.200' vector-effect='non-scaling-stroke'/%3E%3Cellipse cx='50' cy='3' rx='1.900' ry='3' fill='%23FFFDF8'/%3E%3C/svg%3E")}
+/* अपने पेज पर बड़ी: दीवार की पूरी चौड़ाई */
+.tek1{margin-top:-10px;padding:12px 6px 18px}.tbd{padding:5px;background:var(--khadi);box-shadow:0 4px 16px rgba(30,8,2,.5)}
+.bada{display:block;-webkit-tap-highlight-color:transparent}.bada img{display:block;width:100%;height:auto;background:#5d2416 center/100% 100% no-repeat}
+.tek1 .tch{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 14px;font-size:13.5px;color:#F6D7C2}.tch .ic{width:17px;height:17px}.tek1 h2{font-size:25px}.tek1 .shr{justify-content:center;margin-top:12px}
+.tau{margin:0 0 16px;padding:6px;background:var(--card);box-shadow:var(--sh);border-radius:4px}.tau figcaption{padding:9px 6px 5px;font-size:15px;line-height:1.6}.tau q{display:block;margin-top:7px;padding-left:12px;border-left:3px solid var(--gold);quotes:none;font-size:16px;line-height:1.75}
+.tpl{display:flex;align-items:center;gap:13px;padding:9px;text-decoration:none;color:inherit}.tpl img{flex:none;width:92px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--tek)}.tpl b{display:block;font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}.tpl small{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--mute)}.tpl em{display:block;margin-top:7px;font-style:normal;font-size:14.5px;font-weight:600;color:var(--mar)}
+.tbj{margin-top:14px}
+@media(min-width:640px){.tgr{grid-template-columns:repeat(4,1fr)}.tfr.mid{grid-column:auto;width:auto;margin:0}.tdw{border-radius:16px;margin:16px 0}.tek1 .tbd{max-width:560px;margin:0 auto}}
+/* पूरी स्क्रीन (src/tasveer.js) */
+.ptz{position:fixed;inset:0;z-index:9999;background:#0d0704;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}.ptz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform}
+.ptz button{position:absolute;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(20,8,3,.62);color:#FFFDF8;font:400 22px/1 system-ui,sans-serif;cursor:pointer;transition:opacity .2s}.ptz .zxb{right:12px;top:calc(env(safe-area-inset-top) + 12px)}.ptz .zpb,.ptz .znb{top:50%;margin-top:-23px;font-size:30px}.ptz .zpb{left:8px}.ptz .znb{right:8px}
+.ptz p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:26px 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(transparent,rgba(13,7,4,.85));color:#FFFDF8;font-size:15px;line-height:1.45;text-align:center;transition:opacity .2s;pointer-events:none}
+.ptz.zhi p,.ptz.zhi .zpb,.ptz.zhi .znb,.ptz.zoo p,.ptz.zoo .zpb,.ptz.zoo .znb{opacity:0;pointer-events:none}
+html.bw .tdw{color:#000;border:solid #000;border-width:2px 0}html.bw .tdw>p,html.bw .tfr em,html.bw .tfr small,html.bw .tek1 .tch{color:#000}html.bw .tfi,html.bw .tbd,html.bw .tau{background:#fff;border:2px solid #000;box-shadow:none}html.bw .tfr::before{filter:brightness(0)}
 /* विषय */
 .vhr{align-items:flex-start}.vhr p{margin:4px 0 0;color:#F5D8C5;font-size:15px;line-height:1.55}.vhr .prg.bd{width:76px;height:76px;background:none;box-shadow:0 0 0 2px var(--haldi);color:var(--haldi)}.vhr .prg.bd svg{width:42px;height:42px}
 .vsr small{font-size:12px;color:var(--mute);margin-top:-6px}.vsr a{gap:9px}
@@ -341,7 +361,7 @@ a.gn::before{content:"";position:absolute;inset:9px;background:currentColor;-web
 .shk{margin:0 0 12px;scroll-margin-top:calc(var(--hd) + 10px)}.shk h3{margin:0;font-size:19px}.shk h3 small{font:400 13.5px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute)}.shk p{margin:5px 0 0;font-size:15px;line-height:1.6}.shk .jl{color:var(--mute);font-size:14px}.shk .kvs{margin:10px -12px 0}.shk>.chip{margin-top:10px;display:inline-flex}
 /* कोश: जिनका पाठ यहीं है */
 .kr em{display:inline-block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--oran)}.kr.yh .ext{font-size:22px;line-height:1}
-html.bw .gr,html.bw .ptf{border:2px solid #000;box-shadow:none}html.bw .gr .gc+.gc{border-top:1.5px dashed #000}html.bw .gr .gh,html.bw a.gn{color:#000;opacity:1}html.bw .ptf img{filter:grayscale(1) contrast(1.2)}html.bw .vhr .prg.bd{box-shadow:0 0 0 2px #000}
+html.bw .gr{border:2px solid #000;box-shadow:none}html.bw .gr .gc+.gc{border-top:1.5px dashed #000}html.bw .gr .gh,html.bw a.gn{color:#000;opacity:1}html.bw .vhr .prg.bd{box-shadow:0 0 0 2px #000}
 @media(max-width:350px){.kvs.k4{grid-template-columns:repeat(3,1fr)}}
 @media print{a.gn,.kby,.gvs,.kvs{display:none}.gr{box-shadow:none;padding:0}}
 /* पोथी पर लंबा नाम: लाल रेखाओं के अंदर ही */

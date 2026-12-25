@@ -199,7 +199,8 @@ def _spkram():
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
-ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes()).hexdigest()[:8]
+(OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
+ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes() + (OUT / "tasveer.js").read_bytes()).hexdigest()[:8]
 def _extra(c):
     x = {}
     if c["n"] in SY: x["sy"] = SY[c["n"]]
@@ -334,7 +335,7 @@ def page(path, title, desc, body, extra_head="", og=None):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc, encoding="utf-8")
 OGMAP, OGW, OGH = {f"/c/{c['n']}/": f"/og/c-{c['n']}.jpg" for c in D}, 800, 420  # v43: अपने शेयर-चित्र वाले पते
-OGAUR = [("p-vishay", "seg-sahitya", "चारण साहित्य", "विषय से पढ़ें", "पाबूजी, प्रताप, धरणा, जमर, नीति", False), ("p-samaj", "seg-sahitya", "पहचान और इतिहास", "चारण समाज", "शाखाएँ, गाँव, कवि, पुरानी तस्वीरें", False), ("p-sahitya", "seg-sahitya", "पुराने कवियों का पूरा पाठ", "चारण साहित्य", "ईसरदास जी से हिंगलाजदान जी तक", False),
+OGAUR = [("p-vishay", "seg-sahitya", "चारण साहित्य", "विषय से पढ़ें", "पाबूजी, प्रताप, धरणा, जमर, नीति", False), ("p-samaj", "seg-sahitya", "पहचान और इतिहास", "चारण समाज", "शाखाएँ, गाँव, कवि, पुरखों की तस्वीरें", False), ("p-tasveer", "purani/kesari-singh", "कवि, क्रांतिकारी, पोथियाँ", "पुरखों की तस्वीरें", "बड़ी और साफ़, परिचय के साथ", False), ("p-sahitya", "seg-sahitya", "पुराने कवियों का पूरा पाठ", "चारण साहित्य", "ईसरदास जी से हिंगलाजदान जी तक", False),
          ("p-special", "karni", "स्पेशल", "गायक गाए, पंक्ति साथ चले", "एक टैप में चालू", True), ("p-jagran", "seg-chirja@66", "जागरण की सूची", "सबके फ़ोन में एक ही क्रम", "खोलिए और साथ गाइए", False),
          ("p-bhav", "aavad", "भाव से चुनें", "जैसा मन का भाव, वैसी चिरजा", "बुलावा, संकट हरण, ओलूँ, आरती", False), ("p-darshan", "page/aarti-darshan@56", "घर बैठे", "लाइव आरती और दर्शन", "करणी माँ, आवड़ माँ, हिंगलाज माँ", False), ("p-kalakar", "seg-chirja@24", "चिरजा गायक", "भजन-सम्राट और चारण कलाकार", "सुनें और साथ गाएँ", False)]
 OGMAP.update({"/sahitya/": "/og/p-sahitya.jpg", "/special/": "/og/p-special.jpg", "/jagran/": "/og/p-jagran.jpg", "/bhav/": "/og/p-bhav.jpg", "/aarti-darshan/": "/og/p-darshan.jpg", "/kalakar/": "/og/p-kalakar.jpg"})
@@ -975,7 +976,7 @@ for _b in _books:
 sahitya.FEATX = GRANTH2; sahitya.AWAZ_GHAR = ((json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "") if (ROOT / "data/site.json").exists() else "").rstrip("/")
 # v70: पुराने कवि, उनका पूरा पाठ, विषय और चारण समाज — sahitya से पहले, ताकि दोनों पुराने संत-पेज में नई रचनाएँ जुड़ें
 _vb = {r_[0]: (b_, r_) for b_, r_ in reversed(ALLB)}
-sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon", "tasveer")}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
+sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon")}, sangrah.purkhe.B: "/og/p-tasveer.jpg", **{sangrah.purkhe.patA(i_): f"/og/t-{i_}.jpg" for i_ in sangrah.purkhe.T}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
 for r_ in sangrah.RC.values():
     for u_ in [sangrah.base(r_)] + [sangrah.murl(r_, i_) for i_ in range(1, len(r_["खंड"]) + 1)]:
         sangrah.OG[u_] = f"/og/r-{r_['id']}.jpg" if r_["id"] in sangrah.SHELF else None if r_["कवि"] in sangrah.PEHLE else f"/og/k-{r_['कवि']}.jpg"
@@ -1025,7 +1026,7 @@ _ent += [["page", "/karni-chirja.pdf", "पूरी पुस्तक PDF", f"
 # v29: ज्ञान-कोश अब साहित्य के अंदर — /sahitya/ में संतों के नीचे कोश की टाइलें अपने-आप
 _sp = OUT / "sahitya/index.html"
 if _sp.exists() and kosh.TILES:
-    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">चारण समाज</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरानी तस्वीरें", f"{len(sangrah.TS)} चित्र और पोथियाँ")))
+    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">चारण समाज</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
         + '</div><h2 class="sec" id="kosh">📚 ज्ञान-कोश</h2><p class="intro">charans.org की पूरी सूची: कवि, ग्रंथ, विधा और वीडियो।</p>'
         + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>'), 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव
@@ -1145,6 +1146,7 @@ for k_ in sangrah.KV.values():
     if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.ginr(len(sangrah.KRC[k_['id']]))}, पूरा पाठ")
 for r_ in sangrah.RC.values():
     if r_["id"] in sangrah.SHELF: _ogcard(f"og/r-{r_['id']}.jpg", _kp(sangrah.KV[r_["कवि"]]), sangrah.KV[r_["कवि"]]["नाम"], r_["शीर्षक"], f"{sangrah.ginti(r_)}, पूरा मूल पाठ")
+for t_ in sangrah.purkhe.T.values(): _ogcard(f"og/t-{t_['id']}.jpg", f"purani/{t_['id']}", "पुरखों की तस्वीरें", t_["नाम"], t_["काल"])
 for k_, sl, a_, b_, c_, st_ in OGAUR: _ogcard(f"og/{k_}.jpg", sl, a_, b_, c_, st_)
 
 # v70: कोश के पुराने कवि-पते → नए पेज (301)

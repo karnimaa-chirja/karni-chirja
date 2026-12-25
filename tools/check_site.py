@@ -109,7 +109,19 @@ for x in _fb:
         if exists(x["source"]): bad.append(f'पुराना पता {x["source"]} का पेज भी बना है')
 for x in [*ROOT.glob("data/sangrah/**/*"), *ROOT.glob("data/kosh/**/*"), *ROOT.glob("assets/**/*"), *ROOT.glob("tools/**/*")]:
     if x.suffix.lower() in (".docx", ".doc", ".zip"): bad.append(f"मूल प्रति repo में आ गई: {x.relative_to(ROOT)}")
-print(f"संग्रह: {len(_K)} कवि, {len(_RN)} रचनाएँ, {len(_V)} विषय जाँचे")
+# v71: पुरखों की तस्वीरें — बड़ी मूल से छोटी न हो, बहुत भारी न हो, सिर्फ़ अपने पेज पर उतरे; काल 1958 से पहले का
+_NP = json.load(open(ROOT / "assets/purani/naap.json", encoding="utf-8")); _TS = json.load(open(_S / "tasveer.json", encoding="utf-8"))["तस्वीर"]
+for t in _TS:
+    u = f'/samaj/tasveer/{t["id"]}/'; h = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8") if exists(u) else ""
+    y = [int(x) for x in re.findall(r"(?<!\d)1[5-9]\d\d(?!\d)", t["काल"].split("(")[0]) if "संवत " + x not in t["काल"]]
+    if t["वर्ग"] != "panna" and y and max(y) >= 1958 and not t.get("अनुमति"): bad.append(f'तस्वीर: {t["नाम"]} का काल 1958 से पहले का नहीं')
+    for j in [t["id"]] + [a["id"] for a in t.get("और", [])]:
+        w, hh, _, mw, mh = _NP[j]; kb = (OUT / f"img/purani/{j}.webp").stat().st_size // 1024
+        if w < 740 or w * hh < .75 * mw * mh or kb > 420: bad.append(f"तस्वीर {j}: {w}×{hh}, मूल {mw}×{mh}, {kb} KB")
+        if f'data-bada="' not in h or f'src="/img/purani/{j}.webp"' not in h: bad.append(f"तस्वीर {j} अपने पेज {u} पर नहीं")
+for f in OUT.rglob("index.html"):  # बड़ी तस्वीर सूची, कवि, शाखा या मुख्य पेज पर न चढ़े
+    if f.parent.parent != OUT / "samaj/tasveer" and re.search(r'src="/img/purani/(?![^"]*-(?:s|chehra)\.webp)', f.read_text(encoding="utf-8")): bad.append(f"बड़ी तस्वीर ग़लत पेज पर: {f.parent.relative_to(OUT)}")
+print(f"संग्रह: {len(_K)} कवि, {len(_RN)} रचनाएँ, {len(_V)} विषय, {len(_TS)} पुरखों की {len(_NP)} तस्वीरें जाँची")
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):  # फ़ोल्डर के पते पर "/" न हो तो 301 — Firebase जैसा

@@ -36,6 +36,10 @@
     if (ovSync.skip) { ovSync.skip = 0; e.stopImmediatePropagation(); var g = ovSync.go; ovSync.go = null; if (g) goTo(g); return; }
     if (OV.length) { e.stopImmediatePropagation(); OV.pop()(); ovSync(); }
   }, true);
+  // पुरखों की तस्वीर पूरी स्क्रीन पर: कोड /tasveer.js छूते ही उतरता है, पहले नहीं (v71); न उतरे तो तस्वीर सीधी खुलती है
+  function badaJS(cb, no) { if (window.__kcBada) return cb(); var o = document.getElementById("bdjs"); if (!o) { o = document.createElement("script"); o.id = "bdjs"; o.src = "/tasveer.js?v=" + VER; document.head.appendChild(o); } o.addEventListener("load", cb, { once: true }); o.addEventListener("error", function () { o.remove(); no(); }, { once: true }); }
+  docOn("pointerdown", function (e) { if (e.target.closest && e.target.closest("[data-bada]")) badaJS(function () {}, function () {}); }, { passive: true });
+  docOn("click", function (e) { var a = e.target.closest && e.target.closest("[data-bada]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); badaJS(function () { window.__kcBada(a, { open: ovOpen, shut: ovShut }); }, function () { location.href = a.href; }); });
   function seen(el, f) { // f(true/false): स्क्रीन पर दिख रहा है या नहीं
     if (!window.IntersectionObserver) return f(true);
     new IntersectionObserver(function (L) { f(L[L.length - 1].isIntersecting && !document.hidden); }).observe(el);
