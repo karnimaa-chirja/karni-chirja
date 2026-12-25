@@ -2188,9 +2188,13 @@
       var h = find(G, qk(v)), n = h.length;
       out.innerHTML = '<div class="box kbx"><div class="khead">' + (n ? n + (n > 1 ? " गाँव मिले" : " गाँव मिला") : "यह नाम सूची में नहीं मिला। दूसरी वर्तनी से देखिए।") + '</div><ul class="list">' + h.slice(0, 60).map(function (r) {
         var g = r.e.x, k = KG[r.e.o] || [];
-        return '<li><a href="https://charans.org/villages/?DistrictID=' + (J[g[2]] || "") + '" target="_blank" rel="noopener"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1] && g[1] !== g[2] ? "तहसील " + g[1] : "", (g[2] === "पाकिस्तान" ? "" : "जिला ") + g[2]].filter(Boolean).join(", ")) + '</span></span><i class="ext">↗</i></a></li>' + k.map(function (z) { return '<li><a href="/sahitya/' + z[0] + '/"><span class="n">' + ic("pen") + '</span><span><span class="t">' + esc(z[1]) + '</span><span class="tags">' + esc(g[0]) + ' के कवि, पूरा पाठ यहाँ</span></span><i class="cv">›</i></a></li>'; }).join("");
+        return '<li><a href="#j' + (J[g[2]] || "") + '"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1] && g[1] !== g[2] ? "तहसील " + g[1] : "", (g[2] === "पाकिस्तान" ? "" : "जिला ") + g[2]].filter(Boolean).join(", ")) + '</span></span><i class="cv">›</i></a></li>' + k.map(function (z) { return '<li><a href="/sahitya/' + z[0] + '/"><span class="n">' + ic("pen") + '</span><span><span class="t">' + esc(z[1]) + '</span><span class="tags">' + esc(g[0]) + ' के कवि, पूरा पाठ यहाँ</span></span><i class="cv">›</i></a></li>'; }).join("");
       }).join("") + '</ul></div>';
     }
+    out.addEventListener("click", function (e) { // v72: गाँव दबाओ तो उसका जिला यहीं खुले
+      var a = e.target.closest('a[href^="#j"]'), d = a && document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
+      e.preventDefault(); for (var p = d; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true; d.scrollIntoView({ block: "center" });
+    });
     q.addEventListener("input", function () {
       clearTimeout(t); t = setTimeout(function () {
         if (G) return run();

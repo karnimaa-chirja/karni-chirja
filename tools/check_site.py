@@ -84,7 +84,7 @@ for t_, m_ in (("जय जय आव\u095c रूप जयो", "aavad"), ("�
 # v70: संग्रह — सिर्फ़ उन पुराने कवियों का पाठ जिनका देहांत 1965 से पहले; हर पेज पर स्रोत; विषय, समाज और पुराने पते सही
 _S = ROOT / "data/sangrah"; _K = {k["id"]: k for k in json.load(open(_S / "kavi.json", encoding="utf-8"))["कवि"]}; _RN = [json.load(open(f, encoding="utf-8")) for f in sorted((_S / "rachna").glob("*/*.json"))]
 _V = {v["id"] for v in json.load(open(_S / "vishay.json", encoding="utf-8"))["विषय"]}
-_GJ = {html.unescape(j): c for j, c in re.findall(r'<span class="t">([^<]+)</span><span class="tags">कवि: ([^<]+)</span>', (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8"))}
+_GJ = {html.unescape(j): c for j, c in re.findall(r'<summary>([^<]+) <small>[^<]*</small></summary><p class="jl">कवि: ([^<]+)</p>', (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8"))}
 for k in _K.values():
     y = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", k["काल"])]
     if not k.get("अनुमति") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
@@ -102,6 +102,11 @@ for r in _RN:
     t = f.read_text(encoding="utf-8") if f.exists() else ""
     for nd in ('class="gsrc"', 'href="https://charans.org/', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
+_gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
+if "charans.org/villages" in _gh: bad.append("गाँव-पेज से बाहर का लिंक")
+for g in json.load(open(ROOT / "data/kosh/gaon.json", encoding="utf-8"))["गाँव"]:
+    if g[0] != "—" and html.escape(unicodedata.normalize("NFC", g[0])) not in _gh: bad.append(f"गाँव-पेज पर नहीं: {g[0]}")
+if "/img/samuh/indra-baisa.webp" not in (OUT / "mata/indra-baisa/index.html").read_text(encoding="utf-8"): bad.append("इंद्र बाईसा की समूह-फ़ोटो नहीं")
 _fb = json.load(open(ROOT / "firebase.json", encoding="utf-8"))["hosting"]["redirects"]
 for x in _fb:
     if x.get("source", "").startswith("/kosh/kavi/"):

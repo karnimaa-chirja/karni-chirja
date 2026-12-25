@@ -31,7 +31,12 @@ LOC = {}   # v70: charans.org का पता → हमारा अपना 
 LINK = {}  # v70: कवि का नाम → उनका पेज (/sahitya/<id>/ या /kosh/kavi/N/)
 VT, _D = {}, {}
 NOTE = (f'<p class="knote">📌 ये रचनाएँ <a href="{SRC}" target="_blank" rel="noopener">charans.org</a> पर हैं और उनके कवियों की अपनी हैं। '
-        'दबाते ही पूरा पाठ वहीं खुलेगा। जिन पर "पूरा पाठ यहीं" लिखा है, वे इसी साइट पर हैं।</p>')
+        'दबाने पर वही साइट खुलेगी। जिन पर "पूरा पाठ यहीं" लिखा है, वे इसी साइट पर हैं।</p>')
+
+
+def bahar(rs, inner, note=True):
+    """v72: जिन रचनाओं का पाठ अभी यहाँ नहीं — मुड़ी हुई सूची, ताकि कोई अनजाने में साइट से बाहर न जाए"""
+    return (f'<details class="kdx kdb bhr"><summary>दूसरी साइट पर {len(rs)} और</summary>' + (NOTE if note else "") + f'{inner}</details>') if rs else ""
 
 
 def load(ROOT):

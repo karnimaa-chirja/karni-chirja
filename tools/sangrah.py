@@ -221,8 +221,8 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         sm = [q for q in KV.values() if q["सदी"] == k["सदी"] and q["id"] != k["id"]]; x = rishte(k)
         return (vpatti(kbase(k["id"])) + purkhe.kavi_foto(k) + (f'<h2 class="sec">परिवार, गुरु और साथी</h2>{x}' if x else "")
                 + (f'<h2 class="sec">इनकी रचनाओं के विषय</h2><div class="chips wrapc">{"".join(map(mchip, ms))}{"".join(map(vchip, vs))}</div>' if vs or ms else "")
-                + (f'<h2 class="sec">इनकी और रचनाएँ <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(own, False, 6)}</div>' if own else "")
-                + (f'<h2 class="sec">इन पर लेख <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(about, True, 6)}</div>' if about else "")
+                + kosh.bahar(own, kosh.rlist(own, False), False).replace("और</summary>", "रचनाएँ</summary>")
+                + kosh.bahar(about, kosh.rlist(about), False).replace("और</summary>", "लेख</summary>")
                 + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
 
     for k in KV.values():
@@ -288,11 +288,11 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             f'<div class="santhero vhr">{ring(V["चिह्न"], "bd")}<div><h2>{e(V["नाम"])}</h2><p>{e(V["पंक्ति"])}</p></div></div>'
             + (f'<h2 class="sec">माँ के पेज पर पढ़ें और सुनें</h2><div class="chips wrapc">{"".join(mchip(*x) for x in ms)}</div>' if ms else "")
             + (f'<h2 class="sec">यहाँ पूरा पाठ <small class="cnt">{len(R_)}</small></h2>{cards(R_, 6)}' if R_ else "")
-            + (f'<h2 class="sec">charans.org पर <small class="cnt">{len(L)}</small></h2>{kosh.NOTE}{kosh.by_vidha(L, True, 8)}' if L else "")
+            + kosh.bahar(L, kosh.by_vidha(L, True, 8))
             + f'<h2 class="sec">साथ में देखें</h2><div class="prr vsr">{"".join(map(vgol, V["साथी"]))}</div>', "/vishay/", V["नाम"], f"{n} रचनाएँ", ld=[bc(("विषय", "/vishay/"), (V["नाम"], f"/vishay/{v}/"))])
         ENT.append(["page", f"/vishay/{v}/", V["नाम"], f"विषय · {n} रचनाएँ", "विषय " + V["पंक्ति"]])
     put("/vishay/", "विषय — चारण साहित्य किस-किस पर", "पाबूजी, महाराणा प्रताप, आऊवा का धरणा, जमर, नीति, बेटी, बरसात: हर विषय की रचनाएँ एक जगह।",
-        '<p class="intro">जिस बात पर पढ़ना हो, वही दबाइए। हर विषय में पुराने कवियों का पूरा पाठ पहले, फिर charans.org की रचनाएँ।</p>'
+        '<p class="intro">जिस बात पर पढ़ना हो, वही दबाइए। हर विषय में पुराने कवियों का पूरा पाठ पहले, फिर दूसरी साइट की सूची।</p>'
         + "".join(f'<h2 class="sec">{e(g)}</h2><div class="prr vsr">' + "".join(vgol(v) for v in vk if VS[v]["समूह"] == g) + '</div>' for g in VS["समूह"]), "/sahitya/", "विषय", f"{len(vk)} विषय")
     VSTRIP = '<div class="prr vsr">' + "".join(map(vgol, ("pabuji", "maharana-pratap", "aauwa-dharna", "jamar", "krantikari", "niti", "nari", "ritu"))) + f'</div><p><a class="btn go" href="/vishay/">सभी {len(vk)} विषय</a></p>'
     kosh.VISHAY = VSTRIP
@@ -348,7 +348,7 @@ def samaj(put, crumbs, K):
         + dwar("/samaj/tasveer/", ikon("foto"), "पुरखों की तस्वीरें", f"{purkhe.ginti()[1]} तस्वीरें और पोथियाँ") + dwar("/vishay/", ui.ic("list"), "विषय", f"{len(VS) - 1} विषय") + dwar("/mata/", ui.ic("temple"), "माँ का गुणगान", f"{len(MAA)} शक्तियाँ") + '</div>'
         '<div class="sech"><h2>पुरखों की तस्वीरें</h2><a href="/samaj/tasveer/">सभी ›</a></div>' + purkhe.patti() +
         '<h2 class="sec">समाज के अपने शब्द</h2><div class="box shbd"><dl>' + "".join(f'<div><dt><a href="/vishay/{v}/">{e(a)}</a></dt><dd>{e(b)}</dd></div>' for a, b, v in SHB) + '</dl></div>'
-        f'<h2 class="sec">इतिहास के लेख <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(IT, True, 8)}</div>', "/sahitya/", "चारण समाज", "शाखाएँ, गाँव, कवि और इतिहास")
+        + kosh.bahar(IT, kosh.rlist(IT), False).replace("और</summary>", "इतिहास के लेख</summary>"), "/sahitya/", "चारण समाज", "शाखाएँ, गाँव, कवि और इतिहास")
     ENT.append(["page", "/samaj/", "चारण समाज", "शाखाएँ, गाँव, कवि, इतिहास", "charan samaj जाति गोत्र बारहठ इतिहास"])
 
     def sk(s):
@@ -367,15 +367,21 @@ def samaj(put, crumbs, K):
     for k in KV.values():
         for z in dict.fromkeys([GN["गाँव"][i][2] for i in GKI.get(k["id"], [])] + ([_nk(k["जिला"])] if k.get("जिला") else [])): KJ[z].append(k["छोटा"])
     for j in GN["जिले"]: st[j[1]].append(j)
-    jl = lambda j: (f'<li><a href="{kosh.SRC}/villages/?DistrictID={j[3]}" target="_blank" rel="noopener"><span class="n">{j[2]}</span><span><span class="t">{e(j[0])}</span>' + (f'<span class="tags">कवि: {e(", ".join(KJ[j[0]]))}</span>' if KJ.get(j[0]) else "") + '</span><i class="ext">↗</i></a></li>')
+    GJ = defaultdict(list)
+    for g in GN["गाँव"]: GJ[g[2]].append(g)
+    def jl(j):  # v72: जिला दबाते ही उसके गाँव यहीं, तहसील के हिसाब से
+        T = defaultdict(list)
+        for g in GJ[j[0]]: T[g[1] if g[1] != g[2] else ""].append(g[0])
+        return (f'<details class="kdx jld" id="j{j[3]}"><summary>{e(j[0])} <small>{j[2]} गाँव</small></summary>' + (f'<p class="jl">कवि: {e(", ".join(KJ[j[0]]))}</p>' if KJ.get(j[0]) else "")
+                + "".join(f'<p>' + (f'<b>{e(t)}</b> ' if t else "") + e(", ".join(sorted(L))) + '</p>' for t, L in sorted(T.items())) + '</details>')
     def rajya(s, L):
-        L = sorted(L, key=lambda j: -j[2]); return (f'<h2 class="sec">{e(s)} <small class="cnt">{sum(j[2] for j in L)} गाँव</small></h2><div class="box kbx"><ul class="list">{"".join(map(jl, L[:10]))}</ul>'
-            + (f'<details class="kdx"><summary>बाकी {len(L) - 10} जिले</summary><ul class="list">{"".join(map(jl, L[10:]))}</ul></details>' if len(L) > 10 else "") + '</div>')
+        L = sorted(L, key=lambda j: -j[2]); return (f'<h2 class="sec">{e(s)} <small class="cnt">{sum(j[2] for j in L)} गाँव</small></h2><div class="box kbx">{"".join(map(jl, L[:10]))}'
+            + (f'<details class="kdx"><summary>बाकी {len(L) - 10} जिले</summary>{"".join(map(jl, L[10:]))}</details>' if len(L) > 10 else "") + '</div>')
     put("/samaj/gaon/", "चारणों के गाँव — अपना गाँव खोजें", f"{ngaon:,} चारण गाँव, {njila} जिलों में: राजस्थान, गुजरात, मध्य प्रदेश, हरियाणा और सिंध। नाम लिखते ही जिला और तहसील मिले।",
         crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<input class="kf" id="gaonq" type="search" enterkeyhint="search" autocomplete="off" placeholder="गाँव या जिले का नाम लिखें…" aria-label="गाँव खोजें"><div id="gaonr" aria-live="polite"></div>'
-        '<p class="intro">गाँव की शाखा और दूसरी जानकारी charans.org की गाँव-निर्देशिका में है। जिला दबाते ही वहाँ खुलेगी।</p>'
+        '<p class="intro">जिला दबाइए, उसके सब गाँव तहसील के हिसाब से यहीं खुलेंगे।</p>'
         + "".join(rajya(s, L) for s, L in sorted(st.items(), key=lambda x: -sum(j[2] for j in x[1])))
-        + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{kbase(k["id"])}">{e(re.split(r"[,(]", k["गाँव"])[0].strip())} <small>{e(k["छोटा"])}</small></a>' for k in KV.values() if k.get("गाँव")) + '</div>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
+        + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{kbase(k["id"])}">{e(re.split(r"[,(]", k["गाँव"])[0].strip())} <small>{e(k["छोटा"])}</small></a>' for k in KV.values() if k.get("गाँव")) + f'</div><p class="gsrc">गाँवों की सूची का स्रोत: {ext}</p>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
     ENT.append(["page", "/samaj/gaon/", "अपना गाँव खोजें", f"{ngaon:,} चारण गाँव", "गांव गाव village जिला तहसील"])
 
 

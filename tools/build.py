@@ -761,7 +761,12 @@ for (nm, sl), l in MATA.items():
     if path_:
         top += f'<h2 class="sec" id="padhen">पढ़ें और साथ गाएँ <small class="cnt">{gin(len(path_))}</small></h2>' + dukan("", [_row(c) for c in path_], 8)
     top += '<h2 class="sec" id="kalakar">🎤 इस माँ के कलाकार</h2><div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{_ka[k]} वीडियो</small></a>' for k in _kk) + '</div><span id="sunen"></span>'
-    sah_ = (sangrah.maa_box(sl) + '<h2 class="sec" id="sahitya">📚 साहित्य व ज्ञान-कोश</h2><div class="duo">'
+    _sf = ROOT / f"assets/img/samuh/{sl}.webp"  # v72: पुरानी समूह-फ़ोटो (विक्रम जी की हाँ 25-12-2026), छूते ही पूरी स्क्रीन
+    foto_ = ""
+    if _sf.exists():
+        _w, _h = Image.open(_sf).size; _c = f"{MDN(nm)} की पुरानी समूह-फ़ोटो"
+        foto_ = f'<h2 class="sec" id="samuh">पुरानी तस्वीर</h2><figure class="tau"><a class="bada" href="/img/samuh/{sl}.webp" data-bada="{_c}"><img src="/img/samuh/{sl}.webp" alt="{_c}" width="{_w}" height="{_h}" loading="lazy" decoding="async"></a><figcaption>{_c}. छूकर पूरी स्क्रीन पर देखें।</figcaption></figure>'
+    sah_ = (foto_ + sangrah.maa_box(sl) + '<h2 class="sec" id="sahitya">📚 साहित्य व ज्ञान-कोश</h2><div class="duo">'
             '<a class="dcard" href="/sahitya/isardas-ji/deviyaan/"><b>📜 देवियांण</b><small>महात्मा ईसरदास जी</small></a>'
             + (f'<a class="dcard" href="/chirja/?d={nm}#kdevi"><b>📚 और रचनाएँ</b><small>{MDN(nm)} — गीत, छंद, लेख</small></a><a class="dcard" href="/kosh/maa/"><b>📚 ज्ञान-कोश</b><small>कवियों की स्तुतियाँ</small></a><a class="dcard" href="/chirja/"><b>🪔 सभी {len(D)} चिरजाएँ</b><small>नंबर से खोलें</small></a>' if nm in TAGSET else '<a class="dcard" href="/kosh/"><b>📚 ज्ञान-कोश</b><small>कवि, ग्रंथ, गीत, छंद</small></a>') + '</div>')
     if any("वर्ग" in x[0] for x in l):

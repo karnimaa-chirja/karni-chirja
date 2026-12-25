@@ -1,5 +1,5 @@
-const V = "kc-e6ddbdbb50", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=ad1686aa", "/app.js?v=ad1686aa", "/data.json?v=ad1686aa-a994a86b", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"];
+const V = "kc-8ac9bf9c9b", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=e3d9ca6a", "/app.js?v=e3d9ca6a", "/data.json?v=e3d9ca6a-727258f9", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"];
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 self.addEventListener("install", e => {
 e.waitUntil((async () => {

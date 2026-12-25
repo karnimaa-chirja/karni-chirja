@@ -117,7 +117,7 @@ def build(S, put, crumbs, bc, K, site):
             + (f'<h2 class="sec">{"जिनसे जुड़ा है" if panna else "परिवार और साथी"}</h2>{nate}' if nate else "")
             + (f'<h2 class="sec">इनकी रचनाएँ</h2>{S.krow(k, f"{len(S.KRC[k['id']])} रचना{'एँ' if len(S.KRC[k['id']]) > 1 else ''}, पूरे पाठ के साथ")}' if k else "")
             + (f'<div class="chips wrapc vjd">{"".join(map(S.vchip, t["विषय"]))}</div>' if t.get("विषय") else "")
-            + (f'<h2 class="sec">{"इस पर" if panna else "इन पर"} लेख <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(L, True, 5)}</div>' if L else "")
+            + kosh.bahar(L, kosh.rlist(L), False).replace("और</summary>", "लेख</summary>")
             + '<div class="nav">' + (f'<a href="{patA(pb)}">← पिछली</a>' if pb else "") + f'<a href="{B}#{i}">सभी तस्वीरें</a>' + (f'<a href="{patA(ab)}">अगली →</a>' if ab else "") + '</div>'
             + bhejo(f"जय माता जी री सा। मेरे पास {naam} की और साफ़ तस्वीर है:", u), B, naam, "" if panna else t["काल"],
             [{"@context": "https://schema.org", "@type": "ImageObject", "name": naam, "description": t["पंक्ति"], "contentUrl": f"{SITE}/img/purani/{i}.webp", "width": w, "height": h, "inLanguage": "hi", "url": SITE + u}, bc(("चारण समाज", "/samaj/"), ("पुरखों की तस्वीरें", B), (naam, u))])
