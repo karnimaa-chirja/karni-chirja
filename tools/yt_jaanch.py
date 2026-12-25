@@ -1,12 +1,13 @@
-"""साइट के साहित्य वाले वीडियो आज भी चलते हैं या नहीं (v75). Action "YouTube सूची" में gali=jaanch देने पर; 50 वीडियो = 1 इकाई.
+"""साइट के वीडियो आज भी साइट के अंदर चलते हैं या नहीं (v75). Action "YouTube सूची" में gali=jaanch (साहित्य) या gali=jaanch-chirja (चिरजाएँ) देने पर; 50 वीडियो = 1 इकाई.
 पहले सिर्फ़ वे जो कभी नहीं जाँचे; ऐसा कोई न हो तो सब (views ताज़ा).
-data/sahitya-video.json → data/gherav/sahitya-jaanch.csv: id, चलेगा (1/0), कारण, views, अवधि. sahitya_milan.py न चलने वाले हटा देता है और views ताज़ा करता है."""
+data/sahitya-video.json → data/gherav/sahitya-jaanch.csv: id, चलेगा (1/0), कारण, views, अवधि. sahitya_milan.py न चलने वाले हटा देता है और views ताज़ा करता है.
+data/bhajan.json → data/gherav/chirja-jaanch.csv: सिर्फ़ सूची; साइट पर क्या करना है, यह build और विक्रम जी के फ़ैसले से."""
 import csv, json, sys
 import yt_api as Y
-F = Y.ROOT / "data/gherav/sahitya-jaanch.csv"
+CH = sys.argv[1:] == ["chirja"]; F = Y.ROOT / ("data/gherav/chirja-jaanch.csv" if CH else "data/gherav/sahitya-jaanch.csv")
 if __name__ == "__main__":
     if not Y.KEY: sys.exit("YT_API_KEY नहीं मिली")
-    ids = [r[0] for r in json.load(open(Y.ROOT / "data/sahitya-video.json", encoding="utf-8"))]; O = {}
+    ids = list(dict.fromkeys(b["यूट्यूब"][-11:] for b in json.load(open(Y.ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"])) if CH else [r[0] for r in json.load(open(Y.ROOT / "data/sahitya-video.json", encoding="utf-8"))]; O = {}
     purana = {r["id"]: r for r in csv.DictReader(open(F, encoding="utf-8"))} if F.exists() else {}
     ids = [v for v in ids if v not in purana] or ids
     try:
