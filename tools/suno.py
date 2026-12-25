@@ -22,7 +22,7 @@ AAWAZ = [("dula-kag", "दुला भाया “काग” (मूल आ�
          ("girdhardan-dasodi", "गिरधरदान जी रतनू दासोड़ी", ("q6ECZvnLFfg", 248, 132, 124), "गिरधरदान रतनू “दासोड़ी”"), ("ridmaldan-bhiyad", "रिड़मलदान जी बारहठ (भियाड़)", ("F9dGT0b6eiE", 300, 160, 200), ""),
          ("vishandan-bor", "विशनदान जी खिड़िया (बोर चारणान)", ("x5hqcaSBheI", 200, 132, 160), ""), ("gajadan-charan", "डॉ. गजादान चारण “शक्तिसुत”", ("0_Gdewjdd6Q", 246, 166, 176), "डॉ. गजादान चारण “शक्तिसुत”"),
          ("chandidan-lalas", "चण्डीदान जी लाळस “भंवर”", ("86vHZpF5Dw4", 280, 142, 138), ""), ("satyendra-jhorda", "सत्येंद्रसिंह चारण झोरड़ा", ("AeYMQ9NspkI", 426, 134, 84), ""),
-         ("hardayaldan-ratnu", "हरदयाल दान रतनू", None, ""), ("deshaldan-koda", "देशलदान जी कोडा", None, ""), ("kailashdan-jhampli", "कैलाशदान जी झांपली", None, ""), ("narhardan-gadhvi", "नरहरदान गढवी", None, ""), ("prakash-amrawat", "डॉ. प्रकाश अमरावत", None, ""),
+         ("hardayaldan-ratnu", "हरदयाल दान रतनू", None, ""), ("deshaldan-koda", "देशलदान जी कोडा", None, ""), ("kailashdan-jhampli", "कैलाशदान जी झांपली", None, ""), ("ambadan-sumalyai", "अंबादान जी घूवड़ (सूमलयाई)", None, ""), ("narhardan-gadhvi", "नरहरदान गढवी", None, ""), ("prakash-amrawat", "डॉ. प्रकाश अमरावत", None, ""),
          ("dingal-rasawal", "डिंगल रसावल", None, ""), ("deepsingh-bhati", "दीपसिंह जी भाटी", ("KJ4lKUJ-XYY", 396, 112, 140), "")]
 SADA = lambda n: re.sub(r"^(?:डॉ\.|पद्मश्री|महाकवि)\s+", "", n)
 

@@ -169,6 +169,7 @@ def banao():
         if not pk and c in VIVP:  # विवरण का वह हिस्सा जो इसी वीडियो का है (आगे चैनल का प्रचार होता है)
             y = nz(KAAT.split(TAG.sub(" ", vv))[0]); pk = [a for a, x in (("बात", "बातपो|कहानी|कथा|कहाणी"), ("गीत", "गायक|भजन"), ("छंद", "छंद|छन्द|स्तुति"), ("कविता", "रचयिता|रचना|कविता|कवीता")) if re.search(nz(x), y)]
         pk = [N["किस्म"][v]] if v in N["किस्म"] else pk; gu = bool(re.search("[\u0a80-\u0aff]{4}", t)) or not apna and any(GUJ(i) for i in kaam); pr = "गुजराती" if gu and not apna else pk[0] if pk else "गुजराती" if gu else CHP.get(c, "गीत"); kv, vs = list(dict.fromkeys(([JODO[v]] if v in JODO else []) + kavi(T, c)))[:3], [a for a, x in VISHAY if x.search(nz(TAG.sub(" ", t)))][:3]
+        if v in N["सिर्फ़_यह_कवि"]: kv = [N["सिर्फ़_यह_कवि"][v]]
         if not kaam and v not in RAKHO and v not in JODO:
             if n < (50 if any(k[:2] != "k:" for k in kv) else N["कम_से_कम_सुना"]) or c in SIRFP and not (pk or vs or len(kv) > (c in CHK)): continue  # जिन चैनलों पर और बातें भी होती हैं, वहाँ से सिर्फ़ पहचाने हुए
             if pr in ("बात", "चर्चा") and MAAB.search(T): continue  # माँ का इतिहास और परचे इंटरनेट से नहीं (विक्रम जी का नियम); छंद और स्तुति आ सकते हैं
