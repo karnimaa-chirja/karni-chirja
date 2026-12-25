@@ -2431,6 +2431,20 @@ else if (m0 && document.querySelector('#flow > article[data-n="' + m0[1] + '"]')
 else if (/^\/chirja\/?$/.test(P0) && document.getElementById("res")) { chirjaList(); dpBaad(); }
 else if (document.querySelector("[data-offline]") && !m0) { offlinePage(); DP().catch(function () {}); }
 else DP().then(route).catch(function () { /* पहले से बना पेज ही रहे */ });
+(function () {
+if (!/[?&]jaanch=1/.test(location.search)) return; var J = {}, b = document.createElement("pre"); b.id = "jaanch"; b.style.cssText = "white-space:pre-wrap;font:13px/1.6 monospace;margin:14px;padding:12px;border:2px dashed #8C2F1B;border-radius:10px;background:#fff;color:#111"; app.appendChild(b);
+function likho(k, v) { J[k] = v; b.textContent = "जाँच\n" + Object.keys(J).map(function (k) { return k + ": " + J[k]; }).join("\n"); }
+likho("app", VER + " / " + CSSV); likho("बिना नेट वाला काम", navigator.serviceWorker && navigator.serviceWorker.controller ? "चालू" : "अभी नहीं");
+likho("टुकड़ों में आवाज़", window.MediaSource && MediaSource.isTypeSupported('audio/webm; codecs="opus"') ? "यह फ़ोन चला सकता है" : "यह फ़ोन नहीं चला सकता, सीधे चलेगी"); likho("GitHub वाली प्रति", "देख रहे हैं…"); store.set("ght", "0");
+ghOk().then(function (x) { likho("GitHub वाली प्रति", x ? "खुलती है" : "नहीं खुलती (Firebase से चल रहा है)"); });
+fetch("/audio/deviyaan-narayandan.webm", { headers: { Range: "bytes=0-499" } }).then(function (r) { likho("आवाज़ का छोटा टुकड़ा", r.status === 206 ? "मिलता है (" + r.headers.get("content-range") + ")" : "नहीं, जवाब " + r.status); });
+if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) { likho("फ़ोन में रखा", (e.usage / 1e6).toFixed(1) + " MB"); });
+setInterval(function () {
+var F = 0, G = 0, S = window.__kcSA, A = S && S.A; performance.getEntriesByType("resource").forEach(function (r) { var n = r.transferSize || 0; if (PGH && r.name.indexOf(PGH) === 0) G++; else if (r.name.indexOf(location.origin) === 0) F += n; });
+likho("इस पेज पर उतरा", "Firebase से " + Math.round(F / 1024) + " KB, GitHub से " + G + " चीज़ें"); if (bachat()) likho("बचत", "चालू");
+if (A) likho("आवाज़", (/^blob/.test(A.currentSrc) ? "टुकड़ों में" : "सीधे") + ", " + Math.round(A.currentTime) + " सेकंड पर" + (A.buffered.length ? ", " + Math.round(A.buffered.end(A.buffered.length - 1)) + " तक उतरी" : ""));
+}, 1000);
+})();
 function swChalu() {
 if (swChalu.h || !("serviceWorker" in navigator)) return; swChalu.h = 1;
 navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {

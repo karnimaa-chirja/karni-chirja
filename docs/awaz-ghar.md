@@ -18,3 +18,6 @@
 
 ## Firebase की जगह (storage)
 पुराने संस्करण भी 10 GB में गिने जाते हैं; भर जाए तो नया लाइव नहीं हो पाता (साइट चलती रहती है)। Firebase Console → Hosting → Release History की तीन बिंदी → **Release storage settings** → 5।
+
+## जाँच
+किसी भी पेज के पते के अंत में `?jaanch=1` लगाएँ (जैसे `https://karni-chirja.web.app/?jaanch=1`): सबसे नीचे दिखता है कि वह फ़ोन चीज़ें Firebase से ले रहा है या GitHub से, और कितनी। विक्रम जी से एक स्क्रीनशॉट मँगाना काफ़ी है।
