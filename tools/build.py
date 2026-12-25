@@ -198,7 +198,7 @@ def _spkram():
     return out + G[""]
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
-(OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
+(OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
 ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes() + (OUT / "tasveer.js").read_bytes()).hexdigest()[:8]
 def _extra(c):
@@ -405,6 +405,7 @@ sant_img, book_img = img("sant/isardas-ji"), img("granth/isardas-battisi")
 # मुख पेज का साहित्य-भाग: data/sahitya से अपने आप (नई किताब डालते ही यहाँ भी दिखेगी)
 sys.path.insert(0, str(ROOT / "tools"))
 import sahitya, kosh, sangrah
+import paath as kpaath  # v73: ज्ञान-कोश का पूरा पाठ
 sahitya.BAN = pban("sahitya")
 kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT)  # v70: पुराने कवि, विषय, समाज
 KOSHK = {k_: (kosh.LINK[n_], sum(x_["p"] == n_ for x_ in kosh.load(ROOT)["rows"])) for n_, k_ in json.load(open(ROOT / "data/kosh/kavi-id.json", encoding="utf-8"))["कलाकार"].items()}  # कलाकार ⇄ कोश का कवि
@@ -431,7 +432,7 @@ SBAR = ('<div class="sbar"><div class="srch"><span class="si">' + ui.ic("search"
         + (f'<button class="chip spc" type="button" data-t="★">★ स्पेशल <small>{len(SY)}</small></button>' if SY else "") + "".join(f'<button class="chip" type="button" data-t="{t}">{nm} <small>{cnt[t]}</small></button>' for t, _, nm in DEVI + DEVI2 if cnt.get(t)) + '</div></div>')
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — नंबर, पहले अक्षर या English से खोजें, बोल पढ़ें और साथ गाएँ।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header>{SBAR}<div class="wrap"><div id="mtop"></div><div class="duo d2"><a class="dcard" href="/bhav/"><b>भाव से चुनें</b><small>बुलावा, संकट हरण, ओलूँ…</small></a><a class="dcard" href="/jagran/"><b>जागरण की सूची</b><small>सबके फ़ोन में एक क्रम</small></a></div><ul class="list card" id="res">{rows}</ul><div id="kdevi"></div>' + (f'<a class="card srow" href="{SLSU}"><span class="n">📖</span><span class="ax"><b>शक्ति लीला सागर — 107 चिरजाएँ</b><small>पुस्तक के क्रम से · सोहनदान जी सिंहढायच</small></span><i class="cv">›</i></a>' if SLS else "") +
-     f'<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>{ui.ic("pdf")} पूरी पुस्तक PDF</a><button class="act" id="off" type="button">{ui.ic("phone")} बिना नेट के लिए रखें</button></div>{FOOT}</div>',
+     f'<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>{ui.ic("pdf")} पूरी पुस्तक PDF</a><button class="act" id="off" type="button">{ui.ic("phone")} पूरी साइट फ़ोन में रखें</button></div>{FOOT}</div>',
      crumb_ld(("चिरजाएँ", "/chirja/")))
 
 def gal(cards, key, first=36):
@@ -999,7 +1000,7 @@ SANG = sangrah.build(ROOT, OUT, page, JAI, FOOT, img, SITE, {sl: MDN(nm) for nm,
 for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.card(r_, False) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
 _sr = [r_ for r_ in kosh.load(ROOT)["rows"] if "सोहनदान जी सिढायच" in r_["p"] and sangrah.nahi(r_)]
 for k_ in ("chand-bardai", "mahadan-ji", "sohandan-ji"): sahitya.NICHE[k_] = vpatti(f"/sahitya/{k_}/")
-if _sr: sahitya.NICHE["sohandan-ji"] += f'<h2 class="sec">इनकी और रचनाएँ <small class="cnt">charans.org पर</small></h2><div class="box kbx">{kosh.rlist(_sr, False)}</div>'
+sahitya.NICHE["sohandan-ji"] += kosh.hissa(_sr, "इनकी और रचनाएँ", 6, False)
 _nk, _nr, _nc = len(sangrah.KV) - len(sangrah.PEHLE) + len(sahitya.load(ROOT)), len(sangrah.RC) + len(_books), sum(r_["छंद"] for r_ in sangrah.RC.values()) + sum(len(b_.chh) for b_ in _books)
 sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रचनाएँ, {_nc:,} छंद, पूरे मूल पाठ में। हरिरस और देवियांण जैसे ग्रंथ अर्थ के साथ।</p>'
     '<nav class="hub" aria-label="इस पेज पर"><a href="#granth">ग्रंथ</a><a href="#stuti">माँ की स्तुतियाँ</a><a href="#kavi">कवि</a><a href="#vishay">विषय</a><a href="/samaj/">समाज</a><a href="#kosh">ज्ञान-कोश</a></nav>')
@@ -1016,6 +1017,7 @@ for _s in sahitya.load(ROOT):
             _si.append([_b.chh_url(_n), _b.d["शीर्षक"], sahitya.chhand_label(_c), " / ".join(sahitya.plain(l) for l in _c.get("मूल_पाठ", []))])
 (OUT / "search-sahitya.json").write_text(json.dumps(_si, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)
+KOSH += kpaath.build(ROOT, OUT, page, JAI, FOOT, SITE, sangrah)  # v73: हर रचना और लेख का पूरा पाठ: /kosh/r/<पोस्ट>/
 # v43: सर्व-खोज में सबसे ऊपर: माँ, ग्रंथ, संत, कवि, खास पेज — [प्रकार, पता, नाम, छोटी पंक्ति, खोज के और शब्द]
 _ent = [["maa", f"/mata/{sl}/", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो · कलाकार",
          SHABD.get(sl, "")] for nm, sl in MORDER]
@@ -1032,8 +1034,8 @@ _ent += [["page", "/karni-chirja.pdf", "पूरी पुस्तक PDF", f"
 _sp = OUT / "sahitya/index.html"
 if _sp.exists() and kosh.TILES:
     _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">चारण समाज</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
-        + '</div><h2 class="sec" id="kosh">📚 ज्ञान-कोश</h2><p class="intro">charans.org की पूरी सूची: कवि, ग्रंथ, विधा और वीडियो।</p>'
-        + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>'), 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
+        + '</div><h2 class="sec" id="kosh">📚 ज्ञान-कोश</h2><p class="intro">आज के और पुराने कवियों की रचनाएँ, इतिहास के लेख और जीवनियाँ, सब पूरे पाठ के साथ।</p>'
+        + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>' + ui.pack_btn()), 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव
 for _sid, _rx in {"isardas-ji": "ईसरदास|इसरदास|ईशरदास|इशरदास"}.items():
     _f = OUT / "sahitya" / _sid / "index.html"
@@ -1050,6 +1052,7 @@ _mx = '<h2 class="sec">माँ का गुणगान — सुनें �
 _cards = lambda *c: '<div class="duo">' + "".join(f'<a class="dcard" href="{u}"><b>{t}</b><small>{x}</small></a>' for u, t, x in c) + '</div>'
 _cz = ("/chirja/", f"🪔 {len(D)} चिरजाएँ", "पाठ और वीडियो साथ"); _sz = ("/sahitya/", "📜 हरिरस · देवियांण", "मूल पाठ और अर्थ"); _kz = ("/kalakar/", "🎤 कलाकार", f"{len(ALLB):,} वीडियो"); _oz = ("/kosh/", "📚 ज्ञान-कोश", "कवि, गीत, छंद")
 for _f in (OUT / "kosh").rglob("index.html"):
+    if "/kosh/r/" in _f.as_posix(): continue  # रचना के पेज हल्के रहें
     _h1 = _re.search(r"<h1>([^<]*)", _f.read_text(encoding="utf-8")).group(1)
     _is = '<a class="card srow" href="/sahitya/isardas-ji/"><span class="n">📜</span><span class="ax"><b>महात्मा ईसरदास जी के ग्रंथ — पूरा पाठ</b><small>हरिरस · देवियांण, अर्थ सहित</small></span><i class="cv">›</i></a>' if "ईसरदास" in _h1 else ""
     _before_foot(_f, _is + _mx + _cards(_cz, _sz))
@@ -1283,6 +1286,15 @@ for _f in OUT.rglob("*.html"):
     _h2 = _re.sub(r'(href="[^"?]+\.pdf)"', rf'\1?v={_pv}"', _h)
     if _h2 != _h:
         _f.write_text(_h2, encoding="utf-8")
+# v73: पूरे पाठ की खोज (/khoj/) और फ़ोन में रखने के बंडल (/pack/)
+import khoj as _khoj
+_khoj.khoj(OUT, kpaath.KHOJ)
+_pt = lambda d_: sorted("/" + f_.parent.relative_to(OUT).as_posix() + "/" for f_ in (OUT / d_).rglob("index.html"))
+_kr = sorted((u_ for u_ in _pt("kosh") if u_.startswith("/kosh/r/")), key=lambda u_: (kpaath.ROW[int(u_.split("/")[3])]["p"] or "~", int(u_.split("/")[3]), u_))
+PACK_V, PACK_B = _khoj.pack(OUT, [("मुख्य", ["/", "/chirja/", "/mata/", "/sahitya/", "/samaj/", "/vishay/", "/about/", "/bhav/", "/special/", "/jagran/", "/pasand/"] + [f"/c/{c['n']}/" for c in D] + _pt("mata") + _pt("samaj") + _pt("vishay") + _pt("bhav")),
+    ("साहित्य", _pt("sahitya")), ("सूचियाँ", [u_ for u_ in _pt("kosh") if not u_.startswith("/kosh/r/")]), ("ज्ञान-कोश", _kr)],
+    [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "search-sangrah.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json"))
+assert 8.4e6 < PACK_B < 11.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 10 MB' बदलें"
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 (OUT / "version.json").write_text(json.dumps({"v": ASSET_V, "d": DATA_V}), encoding="utf-8")
 

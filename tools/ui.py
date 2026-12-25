@@ -42,6 +42,7 @@ ICONS = {
 }
 # सिर्फ़ app.js में लगने वाले चिह्न — app.js खुद पेज में जोड़ता है, हर पेज में दोहराते नहीं
 ICONS_JS = {
+    "ok": '<path d="M4.500 12.500 10 18 20 6.500"/>',
     "prev": '<path fill="currentColor" d="M18 6v12l-9-6z"/><path d="M6.500 6v12"/>', "next": '<path fill="currentColor" d="M6 6v12l9-6z"/><path d="M17.500 6v12"/>',
     "back10": '<path d="M5 4.500V10h5.500M5.500 10a7.500 7.500 0 1 1-.9 4"/>', "fwd10": '<path d="M19 4.500V10h-5.500M18.500 10a7.500 7.500 0 1 0 .9 4"/>',
     "grip": '<path stroke-width="3" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
@@ -127,3 +128,8 @@ def min_js(j):
             continue
         out.append(t)
     return "\n".join(out) + "\n"
+
+
+def pack_btn():
+    """v73: पूरी साइट फ़ोन में रखने का खाना (काम app.js saveOffline करता है; बंडल tools/khoj.py)"""
+    return (f'<button class="pkb noprint" type="button" data-pack>{ic("save")}<span><b>पूरी साइट फ़ोन में रखें</b><small>एक बार दबाइए, क़रीब 10 MB। फिर बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।</small></span></button>')

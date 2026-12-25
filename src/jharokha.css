@@ -377,3 +377,32 @@ html.bw .gr{border:2px solid #000;box-shadow:none}html.bw .gr .gc+.gc{border-top
 
 /* v72: गाँव यहीं खुलें, बाहर की सूची मुड़ी हुई */
 .jld>summary{text-align:left}.jld>summary small{color:var(--mute);font-family:inherit}.jld>p{margin:0;padding:6px 16px;line-height:1.75}.jld>p:last-child{padding-bottom:14px}.jld b{color:var(--mar)}.bhr{margin:18px 0}
+
+/* ---------- v73: पूरा संग्रह — हर रचना, लेख और अर्थ (tools/paath.py, tools/sangrah.py) ---------- */
+/* गद्य आराम से पढ़ा जाए; अर्थ अपने छंद के ठीक नीचे, हल्दी की पट्टी के साथ */
+.pth p{margin:12px 0;line-height:1.78;overflow-wrap:break-word}.pth>p:first-child,.pth>.gh:first-child{margin-top:6px}
+.gr .mtl{margin:0 0 12px;padding:9px 12px 10px;background:var(--tek);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;font-size:.93em;line-height:1.72;overflow-wrap:break-word}.gr .gc+.mtl{margin-top:-2px}.gr .mtl+.mtl{margin-top:-6px}.gr .mtl+.gc{border-top:0}
+html.noar .gr .mtl{display:none}html.noar .gr .mtl+.gc{border-top:1px solid var(--line)}
+.artg{display:flex;justify-content:flex-end;margin:12px 0 -4px}.artg button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--mar);font:600 15px/1 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.artg .ic{width:18px;height:18px}
+.pth .cc{text-align:center}.pth .rr{text-align:right}.pth .in{padding-left:1.4em}
+.pth .ls{margin:10px 0;text-align:right;color:var(--mute);font-size:.9em;line-height:1.6}
+.gr .ln.lb{padding:3px 0 1px;text-indent:0;color:var(--mar);font-size:.9em}.gr .ln.lb u{text-decoration:none}
+.pth .pg{margin:14px 0 6px;text-align:center;color:var(--mute);font-size:13px;line-height:1}
+.pth blockquote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--mar)}.pth blockquote p{margin:8px 0}.pth blockquote .gc{padding:6px 26px 6px 0}
+.pth .gh{line-height:1.45}.pth .g1{font-size:1.14em;margin-top:26px}.pth .g2{font-size:1.06em;margin-top:24px}.pth .gh a{color:inherit}.pth [id^=h]{scroll-margin-top:calc(var(--hd) + 14px)}
+.pth .ghr{width:56px;margin:22px auto;border:0;border-top:2px solid var(--gold)}
+.pth a:not(.gn):not(.btn){color:var(--mar);text-underline-offset:3px}.pth a[target=_blank]::after{content:"↗";margin-left:3px;font-size:.8em}
+.gul{list-style:none;margin:10px 0;padding:0}.gul li{position:relative;padding:4px 0 4px 1.7em;line-height:1.65;overflow-wrap:break-word}.gul li::before{content:attr(data-m);position:absolute;left:.2em;color:var(--mar)}.gul .s1{margin-left:1.3em}.gul .s2{margin-left:2.6em}
+.gfg{margin:14px 0;text-align:center}.gfg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;background:var(--tek)}.gfg figcaption{margin-top:7px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.fpt{margin:12px -14px;padding:0 14px 6px;align-items:flex-start}.fpt .gfg{flex:none;margin:0;max-width:84vw;scroll-snap-align:start}.fpt .gfg img{width:auto;height:236px;max-width:84vw;object-fit:cover}.fpt figcaption{max-width:300px;margin:7px auto 0}
+.gyt{margin:14px 0}.gyt .yt{width:100%}
+.pth .gtb{margin:12px -4px}.gtb th{border:1px solid var(--line);padding:6px 8px;background:var(--tek);text-align:left;font-weight:700}.gtb img{max-width:220px;height:auto}
+.gsu{margin:12px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.gsl{list-style:none;margin:0;padding:0 14px 10px}.gsl a{display:block;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:15.5px;line-height:1.45}.gsl a::after{content:none!important}.gsl .s3 a{padding-left:14px;color:var(--mute)}
+.bhd{margin:12px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.bhd .gr{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.pbi .prg{flex:none;width:58px;height:58px}.pbi .prg .ic{width:28px;height:28px}.nav span{color:var(--mute);align-self:center;font-size:15px}
+.mila{background:var(--haldi)!important;color:#2E1108!important;border-radius:8px;box-shadow:0 0 0 6px var(--haldi);scroll-margin-top:calc(var(--hd) + 20px)}
+.pkb{display:flex;align-items:center;gap:13px;width:100%;margin:14px 0;padding:13px 14px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);color:inherit;text-align:left;font:inherit;cursor:pointer}.pkb>.ic{flex:none;width:34px;height:34px;color:var(--mar)}.pkb b{display:block;font:400 18px/1.35 Yatra,"Noto Sans Devanagari",sans-serif}.pkb small{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--mute)}.pkb.on>.ic{color:var(--oran)}
+.jld i{font-style:normal;color:var(--mute);font-size:.9em}.jld .gtp{margin:8px 0 0;padding:8px 11px;background:var(--tek);border-radius:10px;font-size:15px;line-height:1.6}.jld .gtp a{color:var(--mar);font-weight:600}.jld img{display:block;width:100%;max-width:420px;height:auto;margin:8px 0;border-radius:8px}
+html.bw .gr .mtl,html.bw .jld .gtp{background:#fff;border:2px solid #000;border-left-width:6px}
+@media print{.artg,.gsu,.gyt,.fpt{display:none}.gr .mtl{background:none;border-left:2pt solid #999}}
+.gbi .kby{max-width:calc(100% - 150px)}.gbi .fvb.on .ic{fill:var(--haldi);stroke:var(--haldi)}

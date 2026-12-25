@@ -100,7 +100,7 @@ for r in _RN:
     if r["कवि"] not in _K: bad.append(f"संग्रह: अनजान कवि {u}"); continue
     if set(r["विषय"]) - _V: bad.append(f'संग्रह: अनजान विषय {set(r["विषय"]) - _V} — {u}')
     t = f.read_text(encoding="utf-8") if f.exists() else ""
-    for nd in ('class="gsrc"', 'href="https://charans.org/', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
+    for nd in ('class="gsrc"', 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
 _gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
 if "charans.org/villages" in _gh: bad.append("गाँव-पेज से बाहर का लिंक")
@@ -127,6 +127,53 @@ for t in _TS:
 for f in OUT.rglob("index.html"):  # बड़ी तस्वीर सूची, कवि, शाखा या मुख्य पेज पर न चढ़े
     if f.parent.parent != OUT / "samaj/tasveer" and re.search(r'src="/img/purani/(?![^"]*-(?:s|chehra)\.webp)', f.read_text(encoding="utf-8")): bad.append(f"बड़ी तस्वीर ग़लत पेज पर: {f.parent.relative_to(OUT)}")
 print(f"संग्रह: {len(_K)} कवि, {len(_RN)} रचनाएँ, {len(_V)} विषय, {len(_TS)} पुरखों की {len(_NP)} तस्वीरें जाँची")
+# v73: पूरा संग्रह साइट के अंदर — हर पंक्ति अपने पेज पर, कोई सूची बाहर नहीं भेजती, किसी का फ़ोन नंबर नहीं
+_sd = lambda h: html.unescape(re.sub(r"<[^>]+>", "", h)); _nz = lambda s: re.sub(r"[\s\u200b-\u200f\u202a-\u202e\ufeff]+", "", s)
+def _pn(P):  # डेटा के खंड → सादी पंक्तियाँ (paath.py से अलग, अपनी तरह से)
+    for b in P:
+        for h in [b.get("x", "")] + b.get("l", []) + [q[2] for q in b.get("u", [])] + [c[0] for r in b.get("t", []) for c in r]:
+            for l in h.split("<br>"):
+                if _nz(_sd(l)): yield _nz(_sd(l))
+def _hai(us, L, nm):  # सब पंक्तियाँ इन पेजों पर इसी क्रम में?
+    s = "".join(_nz(_sd(re.sub(r"<(script|style|svg).*?</\1>", "", (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8"), flags=re.S))) for u in us); p = k = 0
+    for l in L:
+        i = s.find(l, p)
+        if i < 0: bad.append(f"कोश {nm}: पंक्ति नहीं मिली या क्रम टूटा: {l[:60]}"); return
+        p = i + len(l); k += 1
+    return k
+_KR = json.load(open(ROOT / "data/kosh/charans-org.json", encoding="utf-8"))["rows"]; _NY = json.load(open(ROOT / "data/kosh/paath-niyam.json", encoding="utf-8")); _HT = json.load(open(ROOT / "data/kosh/hatao.json", encoding="utf-8")); _np = 0
+_KJ = {r[3]: r[5] for r in json.load(open(OUT / "kosh.json", encoding="utf-8"))}
+for r in _KR:
+    i = str(r["id"]); hata = i in _HT["पोस्ट"] or r["p"] in _HT["लेखक"]; f = ROOT / f"data/kosh/paath/{i}.json"; u = r["u"].replace("https://charans.org", "")
+    if i in _NY["छोड़ी_पोस्ट"] or i in _NY["और_पेज"] or hata:
+        if exists(f"/kosh/r/{i}/"): bad.append(f"कोश: {i} हटनी थी, पेज बना है")
+        continue
+    if not _KJ.get(u, "").startswith("/") or not exists(_KJ[u]): bad.append(f"कोश: {i} का अपना पेज नहीं ({_KJ.get(u)})"); continue
+    if f.exists():
+        d = OUT / f"kosh/r/{i}"; us = [f"/kosh/r/{i}/"] + [f"/kosh/r/{i}/{n}/" for n in range(2, 40) if (d / str(n)).is_dir()]; _np += _hai(us, _pn(json.load(open(f, encoding="utf-8"))["p"]), i) or 0
+for f in sorted((_S / "arth").glob("*/*.json")):  # पुरानी रचनाओं के अर्थ और टिप्पणी
+    A = json.load(open(f, encoding="utf-8"))["p"]; u = f"/sahitya/{f.parent.name}/{f.stem}/"; n = len(json.load(open(_S / "rachna" / f.parent.name / f.name, encoding="utf-8"))["खंड"])
+    for k in range(n): _np += _hai([f"{u}k/{k + 1}/" if n > 1 else u], list(_pn([b for x, _, b in sorted((a for a in A if a[0] == k), key=lambda a: a[1])])), f"{f.stem} खंड {k + 1}") or 0
+_FN = re.compile(r"(?<![\d./=_-])(?:\+?91[\s-]?|0)?([6-9]\d{4}[\s-]?\d{5})(?![\d])"); _DM = re.compile(r'<a[^>]+href="https?://(?:www\.)?([^/"]+)'); _OK = tuple(_NY["बाहर_रहे"]) + ("wa.me", "facebook.com", "karni-chirja.web.app")
+for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.html"), *(OUT / "vishay").rglob("index.html"), *(OUT / "samaj").rglob("index.html"), *(OUT / "mata").rglob("index.html")]:
+    h = f.read_text(encoding="utf-8"); b = h[h.find('<div id="app">'):h.rfind('<nav class="tabbar')]; w = f.parent.relative_to(OUT)
+    if w.as_posix().startswith(("sahitya/isardas-ji/isardas-battisi/", "sahitya/isardas-ji/karan-battisi/")): continue  # पुस्तिका में छपा संपर्क, v73 से पहले से
+    for m in _FN.findall(_sd(re.sub(r"<(script|style|svg).*?</\1>", "", b, flags=re.S))):
+        if re.sub(r"\D", "", m) != "9509553600": bad.append(f"फ़ोन नंबर दिख रहा है: {w} {m[:4]}…")
+    for d in _DM.findall(b):
+        if "charans.org" in d or (w.parts[0] == "kosh" and not d.endswith(_OK) and "youtube" not in d): bad.append(f"बाहर का लिंक {d} — {w}")
+for f in (OUT / "app.js", OUT / "kosh-rel.json"):
+    if re.search(r"https://charans\.org(?!\\)", f.read_text(encoding="utf-8")): bad.append(f"{f.name} में charans.org का लिंक")
+_PK = json.load(open(OUT / "pack/suchi.json", encoding="utf-8")); _pk = {u for p in _PK["p"] for u in p[2]}
+for p in _PK["p"]:
+    if not (OUT / "pack" / p[0]).exists() or (OUT / "pack" / p[0]).stat().st_size != p[1]: bad.append(f"बंडल {p[0]} नहीं या अलग")
+for u in G:
+    if kind(u) in ("चिरजा", "माँ", "साहित्य", "कोश") or u.startswith(("/samaj/", "/vishay/")):
+        if u not in _pk and u != "/": bad.append(f"फ़ोन वाले बंडल में नहीं: {u}")
+import khoj as _kj
+for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"})):  # app.js rk() जैसी ही चाबी
+    if not set(_kj.shabd(a)) & z: bad.append(f"खोज की चाबी अलग: {a} → {set(_kj.shabd(a))}")
+print(f"कोश: {_np:,} पंक्तियाँ अपने पेज पर उसी क्रम में; {len(_KJ)} रचनाएँ साइट के अंदर; बंडल {len(_PK['p'])} ({_PK['b'] / 1e6:.1f} MB, {len(_pk)} पते)")
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):  # फ़ोल्डर के पते पर "/" न हो तो 301 — Firebase जैसा
@@ -134,6 +181,7 @@ if "--quick" not in sys.argv:
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
     P = ["/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
+         "/kosh/r/580/", "/kosh/r/4428/", "/kosh/r/11121/", "/kosh/r/11121/3/", "/kosh/r/9687/", "/kosh/r/14685/", "/kosh/r/2528/", "/kosh/r/6689/", "/kosh/r/1786/", "/kosh/r/13195/", "/kosh/r/12494/", "/kosh/r/14259/", "/kosh/r/7/", "/kosh/r/1029/", "/kosh/granth/", "/kosh/video/", "/sahitya/hinglajdan-kaviya/salgirah-shatak/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/2/",
          "/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
          "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in list(range(1, 66)) + list(range(66, len(D) + 1, 6))]
     JS = """()=>{const W=innerWidth,o=[];for(const x of document.querySelectorAll('#app *,.tabbar *')){const r=x.getBoundingClientRect();if(!r.width||r.right<=W+1)continue;let c=0;for(let q=x.parentElement;q;q=q.parentElement)if(getComputedStyle(q).overflowX!='visible'){c=1;break}if(!c)o.push(x.className||x.tagName)}return [document.documentElement.scrollWidth-W,o.slice(0,3)]}"""
@@ -183,6 +231,22 @@ if "--quick" not in sys.argv:
             except Exception as x: k = -1; er.append(str(x)[:80])
             if k < need or er: bad.append(f"बिना नेट {u}: {k} (चाहिए {need}) {er}")
             g.close()
+        c.close()
+        # v73: "पूरी साइट फ़ोन में रखें" दबाओ, नेट बंद करो: हर हिस्सा खुले, पूरे पाठ की खोज चले
+        c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
+        try:
+            g.goto(base + "/kosh/"); g.wait_for_timeout(2500); g.click("[data-pack]"); g.wait_for_function("localStorage.getItem('pack')", timeout=120000); g.wait_for_timeout(400); c.set_offline(True)
+            for u, nd in (("/kosh/r/580/", "दासोड़ी"), ("/kosh/r/11121/4/", "करणी"), ("/sahitya/hinglajdan-kaviya/salgirah-shatak/", "भावार्थ"), ("/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/9/", "युधिष्ठिर"), ("/vishay/jamar/", "जमर"), ("/samaj/gaon/", "गाँव"), ("/kosh/kavi/1/", "गीत"), ("/c/120/", "")):
+                g.goto(base + u, timeout=15000); g.wait_for_timeout(350); x = g.evaluate("document.getElementById('app').textContent")
+                if len(x) < 400 or nd not in x or g.query_selector("[data-offline]"): bad.append(f"फ़ोन में रखी साइट, नेट बंद: {u} नहीं खुला ({len(x)})")
+            g.goto(base + "/kosh/", timeout=15000); g.wait_for_timeout(500); g.click(".usb"); g.fill("#uq", "बीकाणा राठौड़ां ऊजल़ै इतियास"); g.wait_for_timeout(1500); g.click("[data-gkh]"); g.wait_for_selector("#us6", timeout=15000); g.wait_for_timeout(500)
+            a = g.query_selector('#us6 + ul a[href^="/kosh/r/6242/"]')
+            if not a: bad.append("पूरे पाठ की खोज: /kosh/r/6242/ नहीं मिला")
+            else:
+                a.click(); g.wait_for_timeout(1500)
+                if not g.query_selector(".mila"): bad.append("खोज से खुले पेज पर पंक्ति नहीं चमकी")
+        except Exception as x: bad.append(f"फ़ोन में रखी साइट: {str(x)[:140]}")
+        if er: bad.append(f"फ़ोन में रखी साइट: JS {er[:2]}")
         c.close()
         # फ़ोन का "वापस" बटन: खुली खिड़की बंद हो, पेज वही रहे
         c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True, service_workers="block"); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())

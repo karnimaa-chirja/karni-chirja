@@ -71,7 +71,7 @@ def shakha(w, nk):
 
 def dhaancha(ROOT, S):
     """डेटा की जाँच: फ़ाइल, रिश्ते, कवि, रचना, गाँव; कुछ न मिले तो build रुके"""
-    P = ROOT / "assets/purani"; G = {tuple(g) for g in S.GN["गाँव"]}; V = {v[0] for v in VARG}
+    P = ROOT / "assets/purani"; G = {tuple(g[:3]) for g in S.GN["गाँव"]}; V = {v[0] for v in VARG}
     for t in T.values():
         i = t["id"]; assert (P / f"{i}-s.webp").exists() and t["वर्ग"] in V, f"तस्वीर: {i}"
         for j in [i] + [a["id"] for a in t.get("और", [])]: assert (P / f"{j}.webp").exists() and j in NAAP, f"तस्वीर की फ़ाइल: {j}"
@@ -86,7 +86,7 @@ def dhaancha(ROOT, S):
 def build(S, put, crumbs, bc, K, site):
     """S = sangrah module. सूची-पेज और हर पुरखे का पेज"""
     global SITE; SITE = site
-    n, nf = ginti(); ext = f'<a href="{kosh.SRC}" target="_blank" rel="noopener">charans.org ↗</a>'
+    n, nf = ginti(); ext = "charans.org"
     def khana(v):
         L = [t for t in T.values() if t["वर्ग"] == v[0]]; adha = lambda j: " mid" if (v[0] == "barhath" and j in (0, len(L) - 1)) or (v[0] != "barhath" and len(L) % 2 and j == len(L) - 1) else ""
         return (f'<section class="tdw"><h2>{e(v[1])}</h2><p>{e(v[2])}</p><div class="tgr">' + "".join(frem(t, adha(j), t.get("नाता", "") if v[0] == "barhath" else "") for j, t in enumerate(L)) + '</div></section>')
@@ -117,7 +117,7 @@ def build(S, put, crumbs, bc, K, site):
             + (f'<h2 class="sec">{"जिनसे जुड़ा है" if panna else "परिवार और साथी"}</h2>{nate}' if nate else "")
             + (f'<h2 class="sec">इनकी रचनाएँ</h2>{S.krow(k, f"{len(S.KRC[k['id']])} रचना{'एँ' if len(S.KRC[k['id']]) > 1 else ''}, पूरे पाठ के साथ")}' if k else "")
             + (f'<div class="chips wrapc vjd">{"".join(map(S.vchip, t["विषय"]))}</div>' if t.get("विषय") else "")
-            + kosh.bahar(L, kosh.rlist(L), False).replace("और</summary>", "लेख</summary>")
+            + kosh.hissa(L, "इन पर लेख और रचनाएँ", 6)
             + '<div class="nav">' + (f'<a href="{patA(pb)}">← पिछली</a>' if pb else "") + f'<a href="{B}#{i}">सभी तस्वीरें</a>' + (f'<a href="{patA(ab)}">अगली →</a>' if ab else "") + '</div>'
             + bhejo(f"जय माता जी री सा। मेरे पास {naam} की और साफ़ तस्वीर है:", u), B, naam, "" if panna else t["काल"],
             [{"@context": "https://schema.org", "@type": "ImageObject", "name": naam, "description": t["पंक्ति"], "contentUrl": f"{SITE}/img/purani/{i}.webp", "width": w, "height": h, "inLanguage": "hi", "url": SITE + u}, bc(("चारण समाज", "/samaj/"), ("पुरखों की तस्वीरें", B), (naam, u))])

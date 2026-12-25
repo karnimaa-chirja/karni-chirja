@@ -18,3 +18,14 @@
 1. `data/kosh/permissions.md` में दर्ज करें (किसने, कब, किस माध्यम से, किन रचनाओं के लिए)।
 2. कवि को `data/sangrah/kavi.json` में जोड़ें। जीवित कवि हो तो `"अनुमति": "तारीख"` भी लिखें, नहीं तो `check_site.py` रोकेगा।
 3. `banao.py` की सूची `W` में रचनाएँ जोड़ें, चलाएँ, फिर `python3 tools/build.py`। पेज, विषय, माँ, कोश और खोज के जोड़ अपने-आप बनते हैं।
+
+## v73: पूरा संग्रह, अर्थ और चित्र समेत
+ZIP को repo के बाहर खोलें (मान लें `Z=/home/claude/sangrah-zip/CHARANS_ORG_COMPLETE_ARCHIVE`), फिर इसी क्रम से:
+
+1. `python3 -I tools/sangrah-nikalo/paath_lao.py $Z` — 1,537 Word फ़ाइलों का पूरा पाठ → `data/kosh/paath/`
+2. `python3 tools/sangrah-nikalo/arth_lao.py --pakka` — पुरानी 108 रचनाओं के अर्थ और टिप्पणी → `data/sangrah/arth/` (और उन 129 पोस्ट की paath फ़ाइल हटाता है, ताकि पाठ दो जगह न रहे)
+3. `python3 -I tools/sangrah-nikalo/paath_milan.py $Z` — **स्वतंत्र जाँच**: Word की हर पंक्ति साइट के डेटा में? अंत में "बिना कारण: 0" आना ज़रूरी
+4. `python3 -I tools/sangrah-nikalo/chitra_lao.py $Z <dhako.json>` — चित्र → `assets/kosh/`। `dhako.json` repo के बाहर: किस चित्र में किस जगह फ़ोन नंबर ढकना है
+
+क्या छोड़ना है और क्यों, सब `data/kosh/paath-niyam.json` में।
+
