@@ -2,17 +2,19 @@
   kaam(काम)   : एक रचना या ज्ञान-कोश की पोस्ट के पेज पर "सुनिए" पट्टी
   kavi(पता)   : कवि के पेज पर · vishay(id): विषय के पेज पर · dwar(): /sahitya/ का दरवाज़ा
   build()     : /sahitya/suno/ और उसके अंदर हर तरह (बातां, छंद, गीत…) और हर बड़ी आवाज़ का पेज
+v76 — माँ की कथाएँ और परचे: /sahitya/suno/maa/ और हर माँ का अपना कथा-पेज /sahitya/suno/maa-<माँ>/. कई दिन की कथा (data/maa-katha.json की "माला") एक कार्ड में, दिन के क्रम से
+  maa_row(माँ): माँ के पेज पर सिर्फ़ एक पंक्ति का दरवाज़ा
 ये वीडियो चिरजाओं की गिनती, कलाकार-पेज या माँ के पेज में नहीं जाते; वे data/bhajan.json से ही चलते हैं.
 किसकी आवाज़ है, यह शीर्षक में लिखे नाम या चैनल के मालिक से ही लिखा है, अंदाज़े से नहीं."""
 import html, json, re, unicodedata
 from collections import defaultdict
-import chitra, kosh, ui
+import band, chitra, kosh, ui
 
 e = html.escape
 B = "/sahitya/suno/"
 R, KAAM, KAVI, VISHAY, SWAR, PRAK = [], defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
 C = {}  # build.py से: yt = ytcard, purana = साइट पर पहले से मौजूद वीडियो का कार्ड, gin = vfmt, more = gal
-TARAH = [("batan", "बात", "बातां और कथाएँ", "chat", "मारवाड़ की रात वाली बैठक: राजा, वीर, प्रेम और हँसी की बातां"), ("chhand", "छंद", "छंद और स्तुति", "mala", "डिंगल का असली नाद: रेणकी, त्रिभंगी, नाराच, भुजंगी"),
+TARAH = [("maa", "माँ", "माँ की कथाएँ और परचे", "diya", "जन्म, परचे, धाम और इतिहास, कथावाचकों और बातपोशों की ज़ुबानी"), ("batan", "बात", "बातां और कथाएँ", "chat", "मारवाड़ की रात वाली बैठक: राजा, वीर, प्रेम और हँसी की बातां"), ("chhand", "छंद", "छंद और स्तुति", "mala", "डिंगल का असली नाद: रेणकी, त्रिभंगी, नाराच, भुजंगी"),
          ("geet", "गीत", "गीत और हरजस", "note", "त्रिकुटबंध, सुपंखरो, वीरों के गीत और हरजस"), ("duha", "दूहा", "दूहा और नीति", "pen", "राजिया, चकरिया और सीख के सोरठे"),
          ("kavita", "कविता", "कविता और काव्यपाठ", "flower", "मंच से राजस्थानी और हिंदी कविता"), ("gujarati", "गुजराती", "गुजराती चारणी साहित्य", "books", "कागवाणी, चारण-कन्या और डायरो"),
          ("seekho", "चर्चा", "सीखिए और समझिए", "book", "छंद-पाठ की कार्यशाला, अलंकार, अर्थ और कवियों पर व्याख्यान")]
@@ -24,6 +26,8 @@ AAWAZ = [("dula-kag", "दुला भाया “काग” (मूल आ�
          ("chandidan-lalas", "चण्डीदान जी लाळस “भंवर”", ("86vHZpF5Dw4", 280, 142, 138), ""), ("satyendra-jhorda", "सत्येंद्रसिंह चारण झोरड़ा", ("AeYMQ9NspkI", 426, 134, 84), ""),
          ("hardayaldan-ratnu", "हरदयाल दान रतनू", None, ""), ("deshaldan-koda", "देशलदान जी कोडा", None, ""), ("kailashdan-jhampli", "कैलाशदान जी झांपली", None, ""), ("ambadan-sumalyai", "अंबादान जी घूवड़ (सूमलयाई)", None, ""), ("narhardan-gadhvi", "नरहरदान गढवी", None, ""), ("prakash-amrawat", "डॉ. प्रकाश अमरावत", None, ""),
          ("dingal-rasawal", "डिंगल रसावल", None, ""), ("deepsingh-bhati", "दीपसिंह जी भाटी", ("KJ4lKUJ-XYY", 396, 112, 140), "")]
+MALA, KATAR, MAAG = [], [], {}  # कथा-मालाएँ · कड़ियाँ · माँ → [मालाएँ, अकेले वीडियो]
+MAA = [("karni", "करणी"), ("aavad", "आवड़"), ("hinglaj", "हिंगलाज"), ("indra-baisa", "इंद्र बाईसा"), ("deval", "देवल"), ("rajal", "राजल"), ("chandu", "चंदू"), ("sonal", "सोनल"), ("mogal", "मोगल"), ("khodiyar", "खोडियार"), ("aur", "दूसरी देवियाँ"), ("jamar", "जमर के प्रसंग")]
 SADA = lambda n: re.sub(r"^(?:डॉ\.|पद्मश्री|महाकवि)\s+", "", n)
 
 
@@ -31,7 +35,7 @@ def load(ROOT, OUT, **kw):
     global GN
     C.update(kw); C["out"] = OUT
     if R: return
-    R.extend(json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8")))
+    R.extend(r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8")) if r[0] not in band.BAND); maa_load(ROOT)
     # क्रम (विक्रम जी): चारण कवि और बातपोश → चैनल → दूसरे; हर समूह में ज़्यादा सुना हुआ पहले. "सबसे ज़्यादा सुनी गई" पट्टी अलग है
     chl = {"डिंगल रसावल", "charans.org", "झणकली रा झाड़"}; darja = lambda n: 1 if n in chl or n.endswith("चैनल") else 0 if re.search(r"दान(?: |$)|गढवी|चारण|बारहठ|रतनू|अमरावत|कविया|दुला भाया", n) else 2
     kram = lambda L: sorted(L, key=lambda r: (darja(r[2]), -r[4]))
@@ -44,7 +48,25 @@ def load(ROOT, OUT, **kw):
     VISHAY["gujarati"] = PRAK["गुजराती"]
     for D in (KAAM, KAVI, VISHAY, PRAK): D.update({k: kram(L) for k, L in D.items()})
     for k in KAAM: KAAM[k].sort(key=lambda r: r[5] in ("चर्चा", "बात"))  # पाठ के पेज पर पहले गायन और पाठ, फिर उस पर बात
-    GN = sum(bool(r[1]) for r in R)
+    GN = sum(bool(r[1]) for r in R) + sum(len(x[4]) for x in MALA)
+
+
+def maa_load(ROOT):
+    """माँ के पेज build में पहले बनते हैं, इसलिए यह अलग"""
+    if MAAG: return MAAG
+    M = json.loads((ROOT / "data/maa-katha.json").read_text(encoding="utf-8")); RW = [r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8")) if len(r) > 9 and r[0] not in band.BAND]
+    for x in M["माला"]:
+        x[4] = [d for d in x[4] if d[1] not in band.BAND]
+        if len(x[4]) > 1: MALA.append(x)
+    KATAR.extend(M["कतार"])
+    for sl, _ in MAA: MAAG[sl] = [[x for x in MALA if x[0] == sl], [r for r in RW if r[9] == sl]]
+    return MAAG
+def maa_n(sl): return sum(len(x[4]) for x in MAAG[sl][0]) + len(MAAG[sl][1])
+def maa_row(ROOT, sl, nm):
+    """/mata/<माँ>/ पर एक पंक्ति: इनकी कथाएँ और परचे सुनने का दरवाज़ा"""
+    maa_load(ROOT)
+    if sl not in MAAG or not maa_n(sl): return ""
+    return f'<a class="card srow adcard" href="{B}maa-{sl}/"><span class="n">{ui.ic("chat")}</span><span class="ax"><b>{nm} की कथाएँ और परचे सुनिए</b><small>{maa_n(sl)} वीडियो · कथावाचक और बातपोश</small></span><i class="cv">›</i></a>'
 
 
 def bar(n): return f"{C['gin'](n)} बार" if n >= 1000 else ""
@@ -102,7 +124,37 @@ def gol(s): return f'<a class="kvg" href="{B}{s[0]}/">{chehra(s)}<b>{e(chhota(s[
 def aawazen(): return [s for s in AAWAZ if len(SWAR[s[1]]) >= (2 if "मूल" in s[1] else 4)]
 
 
-def tarah_tile(t): return f'<a class="kt" href="{B}{t[0]}/"><span class="ki">{ui.ic(t[3])}</span><b>{t[2]}</b><small>{len(PRAK[t[1]]):,} वीडियो</small></a>'
+def tn(t): return len(PRAK[t[1]]) + (sum(len(x[4]) for x in MALA) if t[0] == "maa" else 0)
+def tarah_tile(t): return f'<a class="kt" href="{B}{t[0]}/"><span class="ki">{ui.ic(t[3])}</span><b>{t[2]}</b><small>{tn(t):,} वीडियो</small></a>'
+def ghante(D):
+    m = sum(sum(int(x) * 60 ** i for i, x in enumerate(reversed(d[2].split(":")))) for d in D) // 60
+    return f"{round(m / 60)} घंटे" if m >= 90 else f"{m} मिनट"
+def mala(x, naam=False):
+    """कई दिन की कथा, एक कार्ड: तस्वीर दबाओ तो पहला दिन, नीचे के अंक से वही दिन. naam=True: कथावाचक का नाम भी"""
+    m, n, k, w, D, _ = x; n = n or "करणी महिमा"; l = "दिन" if k else "भाग"; g = len({d[0].split()[0] for d in D})  # "3 (आगे)" = उसी दिन का दूसरा हिस्सा
+    ek = C["yt"](D[0][1], "", w, " · ".join(y for y in (w if naam else "", k, f"{g} {l}" if g > 1 else "", ghante(D)) if y), f"{n} · {l} {D[0][0]}", "", n)
+    return (f'<div class="kc km">{ek}<div class="kmd">' + "".join(f'<button class="bj bjs" type="button" data-v="{v}" data-a="{e(w)}" data-t="{e(f"{n} · {l} {d}")}" aria-label="{l} {d}">{d}</button>' for d, v, _ in D) + '</div></div>')
+def malayen(L, key, n=6):
+    """कथावाचक के हिसाब से मालाएँ; पहली छह सामने, बाकी एक दबाने पर (एक ही टुकड़ा)"""
+    W, o = defaultdict(list), ""
+    for x in L: W[x[3]].append(x)
+    ek = [X[0] for X in W.values() if len(X) == 1]
+    for j, (w, X) in enumerate([(w, X) for w, X in W.items() if len(X) > 1] + ([("", ek)] if ek else [])):
+        cards = [mala(x, not w) for x in X]; s = n if len(X) > n + 2 else len(X)
+        o += f'<h3 class="sdh">{e(w or ("और कथावाचक" if o else "कथावाचक"))} <small>{len(X)} {"कथाएँ" if len(X) > 1 else "कथा"}</small></h3><div class="kgal">{"".join(cards[:s])}</div>'
+        if cards[s:]:
+            (C["out"] / "more").mkdir(exist_ok=True); (C["out"] / "more" / f"suno-{key}-{j}-p0.json").write_text(json.dumps([ui.emo(c) for c in cards[s:]], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            o += f'<button class="more" type="button" data-more="/more/suno-{key}-{j}-p" data-np="1" data-left="{len(X) - s}">▼ और {len(X) - s} कथाएँ दिखाएँ</button>'
+    return o
+def maa_naam(sl): n = dict(MAA)[sl]; return n if sl in ("aur", "jamar") else C["maa"](n)
+def maa_tile(sl):
+    if sl not in ("aur", "jamar"): return C["mj"](maa_naam(sl), sl, f"{maa_n(sl)} वीडियो", f"{B}maa-{sl}/")
+    return f'<a class="mj" href="{"/vishay/jamar/#suno" if sl == "jamar" else B + "maa-aur/"}"><span class="ar"><span class="mph">{C["svg"]("aag" if sl == "jamar" else "mukut")}</span></span><b>{maa_naam(sl)}</b><small>{maa_n(sl)} वीडियो</small></a>'
+def maa_tiles(skip=""): return "".join(maa_tile(sl) for sl, _ in MAA if maa_n(sl) and sl != skip)
+def maa_hissa(t): return f'<h2 class="sec" id="maa">{t[2]} <small class="cnt">{tn(t):,}</small></h2><div class="hs">{maa_tiles()}</div><p class="sbk"><a class="btn go" href="{B}maa/">सब कथाएँ सुनिए</a></p>'
+def katar(k, key):
+    RI = {r[0]: r for r in R}
+    return patti(k[1], [RI[v] for v in k[3] if v in RI], key, 12).replace("</h2>", f'</h2><p class="intro">{e(k[2])}</p>', 1)
 def dwar():
     """/sahitya/ पर: साहित्य सुनने का दरवाज़ा"""
     if not R: return ""
@@ -129,11 +181,29 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
         '<nav class="hub" aria-label="इस पेज पर"><a href="#aawaz">आवाज़ें</a><a href="#paath">पाठ के साथ</a>' + "".join(f'<a href="#{t[0]}">{t[2].split(":")[0].split(" और ")[0]}</a>' for t in V) + '<a href="#vishay">विषय</a></nav>'
         f'<h2 class="sec" id="aawaz">किसकी आवाज़ में?</h2><div class="kvs k4">{"".join(map(gol, A))}</div>'
         f'<h2 class="sec" id="paath">सुनो भी, पढ़ो भी <small class="cnt">{len(ekc)}</small></h2><p class="intro">जिन रचनाओं का पूरा पाठ साइट पर है, उनकी आवाज़।</p>{C["more"](ekc, "suno-paath", 12)}'
-        + patti("सबसे ज़्यादा सुनी गई", [r for r in R if r[1]][:10]).replace(' <small class="cnt">10</small>', "", 1)
-        + "".join(patti(t[2], PRAK[t[1]], sab=B + t[0] + "/", n=10, ids=f' id="{t[0]}"') for t in V)
+        + patti("सबसे ज़्यादा सुनी गई", [r for r in R if r[1] and len(r) < 10][:10]).replace(' <small class="cnt">10</small>', "", 1)
+        + "".join(maa_hissa(t) if t[0] == "maa" else patti(t[2], PRAK[t[1]], sab=B + t[0] + "/", n=10, ids=f' id="{t[0]}"') for t in V)
         + f'<h2 class="sec" id="vishay">विषय से सुनिए</h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="/vishay/{v}/#suno">{e(C["vishay"](v))} <small>{len(L)}</small></a>""" for v, L in vs)}</div>',
         "/sahitya/", "साहित्य सुनिए", f"{GN:,} वीडियो")
-    for t in V:
+    # v76: माँ की कथाएँ
+    T0 = V[0]; GET = {v for k in KATAR if k[1] == "कथा के गीत" for v in k[3]}; upar = sorted((r for r in PRAK["माँ"] if r[0] not in GET), key=lambda r: -r[4])[:12]; W = {}
+    for x in MALA: W.setdefault(x[3], x)  # हर कथावाचक की सबसे ज़्यादा सुनी एक माला
+    put(f"{B}maa/", "माँ की कथाएँ और परचे — साहित्य सुनिए", f"करणी, आवड़, हिंगलाज, इंद्र बाईसा और दूसरी देवियों की कथा, इतिहास और परचे: {tn(T0):,} वीडियो, कई दिन की कथाएँ क्रम से।",
+        crumbs((B, "सुनिए"), (None, T0[2])) + f'<p class="intro">{T0[4]}। जो सुनाता है, उसका नाम साथ लिखा है।</p><div class="mjg">{maa_tiles()}</div>'
+        f'<h2 class="sec">पूरी कथा, दिन के क्रम से <small class="cnt">{len(MALA)}</small></h2><p class="intro">तस्वीर दबाइए तो पहला दिन, अंक दबाइए तो वही दिन। सब कथाएँ उसी माँ के पेज पर हैं।</p><div class="hs gvs">{"".join(mala(x, True) for x in list(W.values())[:10])}</div>'
+        + patti("सबसे ज़्यादा सुनी गई", upar).replace(f' <small class="cnt">{len(upar)}</small>', "", 1)
+        + f'<h2 class="sec">और सुनिए</h2><div class="ktiles">{"".join(tarah_tile(x) for x in V if x is not T0)}</div>', B, T0[2], f"{tn(T0):,} वीडियो")
+    for sl, _ in MAA:
+        if sl == "jamar" or not maa_n(sl): continue
+        ML, nm = MAAG[sl][0], maa_naam(sl); KT = [k for k in KATAR if k[0] == sl]; kv = {v for k in KT for v in k[3]}; chh = [r for r in PRAK["माँ"] if r[9] == sl and r[0] not in kv]
+        h1 = "दूसरी देवियों की कथाएँ" if sl == "aur" else f"{nm} की कथाएँ और परचे"
+        put(f"{B}maa-{sl}/", f"{h1} — सुनिए", f"{h1}: {maa_n(sl)} वीडियो" + (f", {len(ML)} पूरी कथाएँ दिन के क्रम से" if len(ML) > 1 else "") + "।", crumbs((B, "सुनिए"), (f"{B}maa/", "माँ की कथाएँ"), (None, nm))
+            + ("" if sl == "aur" else f'<a class="card srow" href="/mata/{sl}/"><span class="n">{ui.ic("diya")}</span><span class="ax"><b>{nm} की चिरजाएँ</b><small>पढ़ें, साथ गाएँ और सुनें</small></span><i class="cv">›</i></a>')
+            + (f'<h2 class="sec" id="puri">पूरी कथा, दिन के क्रम से <small class="cnt">{len(ML)}</small></h2><p class="intro">तस्वीर दबाइए तो पहला दिन, अंक दबाइए तो वही दिन।</p>{malayen(ML, "maa-" + sl)}' if ML else "")
+            + "".join(katar(k, f"maa-{sl}-k{i}") for i, k in enumerate(KT))
+            + (f'<h2 class="sec" id="parche">परचे, प्रसंग और इतिहास <small class="cnt">{len(chh)}</small></h2>{C["more"]([card(r) for r in chh], f"suno-maa-{sl}", 24)}' if chh else "")
+            + f'<h2 class="sec">और माँ की कथाएँ</h2><div class="hs">{maa_tiles(sl)}</div>', f"{B}maa/", h1.replace(" और परचे", ""), f"{maa_n(sl)} वीडियो")
+    for t in V[1:]:
         L = PRAK[t[1]]; ax = [s for s in A if sum(r[5] == t[1] for r in SWAR[s[1]]) >= 4][:10]
         put(f"{B}{t[0]}/", f"{t[2]} — साहित्य सुनिए", f"{t[2]}: {t[4]}। {len(L):,} वीडियो।", crumbs((B, "सुनिए"), (None, t[2])) + f'<p class="intro">{t[4]}।</p>'
             + (f'<div class="hs kvs">{"".join(map(gol, ax))}</div>' if len(ax) > 1 else "") + C["more"]([card(r) for r in L], f"suno-{t[0]}", 24)
@@ -154,8 +224,8 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
 
 
 def khoj_rows():
-    """साइट की खोज में हर वीडियो का नाम: [id, नाम, "", 0, "", ""] जैसा build.py का _sb"""
-    return [[r[0], f"{r[1]} · {r[2]}"[:110], "", 0, "", ""] for r in R if r[1]]
+    """साइट की खोज में हर वीडियो का नाम: [id, नाम, "", 0, "", ""] जैसा build.py का _sb. कई दिन की कथा की एक ही पंक्ति; जो चिरजाओं में पहले से है वह दोबारा नहीं"""
+    return [[r[0], f"{r[1]} · {r[2]}"[:110], "", 0, "", ""] for r in R if r[1] and len(r) < 11] + [[x[4][0][1], f'{x[1] or "करणी महिमा"} · {"" if x[0] == "aur" else maa_naam(x[0]) + " की "}कथा · {x[3]}'[:110], "", 0, "", ""] for x in MALA]
 def ent():
-    return [["page", B, "साहित्य सुनिए", f"{GN:,} वीडियो: छंद, गीत, बातां", "डिंगल सुनिए बातपोश audio video suno dingal batposh कहानी"]] + [["page", f"{B}{t[0]}/", t[2], f"{len(PRAK[t[1]]):,} वीडियो", t[4]] for t in TARAH if PRAK[t[1]]] \
+    return [["page", B, "साहित्य सुनिए", f"{GN:,} वीडियो: छंद, गीत, बातां", "डिंगल सुनिए बातपोश audio video suno dingal batposh कहानी"]] + [["page", f"{B}{t[0]}/", t[2], f"{tn(t):,} वीडियो", t[4]] for t in TARAH if PRAK[t[1]]] + [["page", f"{B}maa-{sl}/", f"{maa_naam(sl)} की कथाएँ और परचे", f"{maa_n(sl)} वीडियो", "कथा परचा परचे इतिहास चमत्कार वार्ता katha parcha itihas"] for sl, _ in MAA if sl not in ("aur", "jamar") and maa_n(sl)] \
         + [["page", f"{B}{s[0]}/", s[1], f"{len(SWAR[s[1]])} वीडियो · साहित्य सुनिए", "बातपोश कवि आवाज़"] for s in aawazen()]

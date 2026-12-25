@@ -8,7 +8,7 @@
 import functools, html, json, re, shutil, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import kosh, paath as kpaath, parche, purkhe, suno, ui
+import band, kosh, paath as kpaath, parche, purkhe, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -95,7 +95,7 @@ def load(ROOT):
             assert len(GKI[k["id"]]) == 1, f'गाँव-निर्देशिका में नहीं मिला: {k["id"]} {k["सूची"]}'
         elif k.get("गाँव"): GKI[k["id"]] = gx.get((_nk(re.split(r"[,(]", k["गाँव"])[0].strip()), _nk(k.get("जिला", ""))), [])
     for x, L in _j(ROOT, "data/sangrah/video.json")["वीडियो"].items():
-        r = RC[tuple(x.split("/"))]; r["वीडियो"] = list(L)
+        r = RC[tuple(x.split("/"))]; L = [v for v in L if v not in band.BAND]; r["वीडियो"] = L[:]
         for v in L: VID[v] = r
     for r in kosh.load(ROOT)["rows"]:  # कोश की पोस्ट में लगे वीडियो
         lo = LOC.get(r["u"].replace(kosh.SRC, ""), "").strip("/").split("/")
@@ -272,7 +272,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         A = defaultdict(list)
         upar = {x[0] for x in suno.KAAM.get(f'{r["कवि"]}/{r["id"]}', [])}  # v75: ये वीडियो पेज के ऊपर वाली पट्टी में हैं, टिप्पणी में दोबारा नहीं
         for k_, j_, b_ in ARTH.get((r["कवि"], r["id"]), []):
-            if b_.get("y") not in upar: A[k_].append((j_, b_))
+            if b_.get("y") not in upar and b_.get("y") not in band.BAND: A[k_].append((j_, b_))
         su_ = {u.split("#")[0] for u, _ in r["स्रोत"]}; gn_ = {x["g"] for x in K if x["u"] in su_ and x["g"]}  # इसी ग्रंथ का परिचय, सूची, दूसरे भाग
         saathi = [x for x in K if x["g"] in gn_ and x["u"] not in su_] + [x for x in K if x["u"] in su_ and nahi(x)]
         niche = (kosh.hissa(saathi, "इस रचना पर और", 6) + f'<h2 class="sec">इसी से जुड़ा</h2><div class="chips wrapc vjd">{"".join(mchip(sl) for sl in r["माँ"] if sl in MAA)}{"".join(map(vchip, r["विषय"]))}</div>'

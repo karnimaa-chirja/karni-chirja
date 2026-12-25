@@ -322,6 +322,9 @@ a.gn::before{content:"";position:absolute;inset:9px;background:currentColor;-web
 .sp.xs{width:44px;height:44px;font-size:19px;box-shadow:0 0 0 2px var(--gold)}.srow .sp.xs{width:44px;height:44px}
 .rst{margin:0 0 8px}.gsrc{font-size:13.5px;line-height:1.6;color:var(--mute);margin:14px 2px}.gsrc a{color:var(--mar)}
 .gvs .kc{flex:none;width:200px;scroll-snap-align:start}
+/* v76 कई दिन की कथा: एक कार्ड, नीचे दिन */
+.ar>.mph{display:grid;place-items:center;color:var(--haldi)}.ar>.mph .ic{width:46px;height:46px;stroke-width:1.2}
+.kmd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}.kmd button{min-width:38px;height:38px;padding:0 9px;border:0;border-radius:19px;background:var(--card);box-shadow:var(--sh);color:var(--mar);font:600 15px/1 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}html.bw .kmd button{border:2px solid #000;box-shadow:none;color:#000}
 /* कवि: गोल चेहरे */
 .kvg{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;min-width:0;scroll-snap-align:start}
 .kvg .sp{margin:4px 0 9px}.kvg b{font:400 14.5px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.kvg small{font-size:12px;line-height:1.35;color:var(--mute)}

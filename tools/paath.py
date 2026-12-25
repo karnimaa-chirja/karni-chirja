@@ -6,6 +6,7 @@
 import html, json, re, shutil
 from collections import Counter, defaultdict
 from pathlib import Path
+import band
 import kosh, suno, ui
 
 e = html.escape
@@ -223,7 +224,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
     bc = lambda *L: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(L, 1)]}
     for i in sorted(HAI):
         r = ROW[i]; J = khand(ROOT, i); P = J["p"]; t = r["t"]; nm = r["p"]; ku = kosh.LINK.get(nm, "/kosh/kavi/"); u0 = pata(i)
-        P = [dict(b, a=ku if b["a"] == "कवि" else b["a"]) if "a" in b else b for b in P]
+        P = [dict(b, a=ku if b["a"] == "कवि" else b["a"]) if "a" in b else b for b in P if b.get("y") not in band.BAND]
         kul = json.dumps(P, ensure_ascii=False)
         if sum(len(sada(x)) for x in re.findall(r"<b>(.*?)</b>", kul)) > .5 * sum(map(len, panktiyan(P))): P = json.loads(re.sub(r"</?b>", "", kul))  # पूरी पोस्ट ही मोटे अक्षर में हो तो सादे में, ताकि आँख न थके
         M = baanto(P)

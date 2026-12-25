@@ -722,6 +722,106 @@
         "source": "/kosh/kavi/220/",
         "destination": "/kosh/kavi/",
         "type": 301
+      },
+      {
+        "source": "/kalakar/bhagatkhetaram{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bhaktiamrut{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bharadangadhavi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bhawanidancharan{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/chiranjivivlogs{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/dadbharajjaiya{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hakabhagadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jagmalbarotbhogat{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jivanbhaigadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k13106{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k44420{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k57481{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k65376{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k82915{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k89165{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/karancharan{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/lalitaghodadramathurkanjariya{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/manidharmogalofficial{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rohitsaaratnuchopasani{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/sureshparekhnavnisha{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
       }
     ]
   }

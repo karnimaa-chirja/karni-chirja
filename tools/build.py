@@ -121,6 +121,8 @@ BHJ = json.load(open(ROOT / "data/bhajan.json", encoding="utf-8")) if (ROOT / "d
 KAL = BHJ["कलाकार"]
 sys.path.insert(0, str(ROOT / "tools"))
 import naam  # v43: दिखाने के लिए साफ़ नाम (data/ नहीं बदलता)
+import band  # v76: जो वीडियो साइट के अंदर नहीं चलते, वे कहीं नहीं (data/ नहीं बदलता)
+_kp = {_b["कलाकार"] for _b in BHJ["भजन"]}; BHJ["भजन"] = [_b for _b in BHJ["भजन"] if _b["यूट्यूब"][-11:] not in band.BAND]; KHALI = sorted(_kp - {_b["कलाकार"] for _b in BHJ["भजन"]})  # KHALI: जिन कलाकारों का एक भी वीडियो नहीं बचा; उनका पुराना पता सब कलाकारों पर
 for _v in KAL.values():
     _v["नाम"] = naam.gayak(_v["नाम"], _v.get("समूह") == "चैनल")
 def _ytid(x):
@@ -446,6 +448,7 @@ def gal(cards, key, first=36):
     for i_ in range(0, len(rest), P):
         (OUT / "more" / f"{key}-p{i_ // P}.json").write_text(json.dumps(rest[i_:i_ + P], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return f'<div class="kgal">{"".join(cards[:first])}</div><button class="more" type="button" data-more="/more/{key}-p" data-np="{(len(rest) + P - 1) // P}" data-left="{len(rest)}">▼ और {len(rest)} वीडियो दिखाएँ</button>'
+import suno  # v75: साहित्य के वीडियो (छंद, गीत, बातां): data/sahitya-video.json; v76: माँ की कथाएँ
 MATA_RX = [("करणी", "karni", r"करणी|करनी|करनल|करन्नल|किनियाण|मेहाई|आईनाथ|डाढाळी|डाढाली|देशनोक|देशाण"), ("आवड़", "aavad", r"आवड|आवड़|तेमड|तनोट|स्वांगिया|सांगिया"),
            ("हिंगलाज", "hinglaj", r"हिंगलाज|हिंगळाज|हिंगऴाज"), ("राजल", "rajal", r"राजल"), ("देवल", "deval", r"देवल"), ("बायण", "bayan", r"बायण"),
            ("इंद्र बाईसा", "indra-baisa", r"इंद्र|इन्द्र"), ("चंदू", "chandu", r"चंदू|चन्दू"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने"), ("सोनल", "sonal", r"सोनल"),
@@ -479,7 +482,7 @@ MORDER = sorted(MATA, key=lambda m: ([x[1] for x in PRIM] + ["mataji"]).index(m[
 import naksha as _nk; NAK = _nk.Naksha(ROOT, MATA_RX)  # v39: YouTube नक्शा
 # v42.1: लाइव आरती दर्शन — माँ के हिसाब से (विक्रम जी: "माता के अनुसार एक अच्छा बटन")
 import unicodedata as _ud
-AD = json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if (ROOT / "data" / "aarti-darshan.json").exists() else []
+_kth = {r_[0] for g_ in suno.maa_load(ROOT).values() for r_ in g_[1]}; AD = [x for x in json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if x["v"] not in band.BAND and x["v"] not in _kth]  # v76: जो असल में परचा या कथा है, वह कथाओं में
 def _adm(x):
     t = _ud.normalize("NFC", (x.get("t") or "") + " " + (x.get("dham") or ""))
     if x.get("dham") == "मानासी धाम" or "मानासी" in t: return ("राजल", SLUG.get("राजल", "rajal"))
@@ -497,7 +500,6 @@ _ord = [m[1] for m in MORDER]
 ADG = collections.OrderedDict(sorted(ADG.items(), key=lambda kv: (kv[0][1] == "anya", _ord.index(kv[0][1]) if kv[0][1] in _ord else 50, -len(kv[1]))))
 ADSL = {sl for (_, sl) in ADG}
 
-AD = json.load(open(ROOT / "data" / "aarti-darshan.json", encoding="utf-8")) if (ROOT / "data" / "aarti-darshan.json").exists() else []
 def mcard(b_, r_, show_artist=True):
     lab = ("चिरजा " + str(b_["चिरजा"])) if b_.get("चिरजा") else (b_.get("रचना") or r_[4] or r_[2])[:60]
     links = []
@@ -791,7 +793,7 @@ for (nm, sl), l in MATA.items():
             + f'<button class="ib wa" type="button" data-sh="wa" aria-label="यह पेज WhatsApp पर भेजें">{ui.ic("wa")}</button><button class="ib" type="button" data-sh="sheet" aria-label="QR, लिंक और दूसरे ऐप">{ui.ic("share")}</button></section>')
     page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{maa_jh(sl, MDN(nm))}{msh_}{hub}{"" if neeche else katha_box(nm, sl)}{top}{vids_}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{anya_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{maa_jh(sl, MDN(nm))}{msh_}{hub}{"" if neeche else katha_box(nm, sl)}{top}{vids_}{suno.maa_row(ROOT, sl, MDN(nm))}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{anya_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -828,8 +830,7 @@ if _yn:
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>📺 YouTube पर चिरजा चैनल</h1></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>{_yb}{FOOT}</div>')
     KURLS.append("/youtube/")
-import suno  # v75: साहित्य के वीडियो (छंद, गीत, बातां): data/sahitya-video.json
-suno.load(ROOT, OUT, yt=ytcard, gin=vfmt, more=gal, purana=lambda v: vsun(v), chehra=lambda k, c: sangrah.chehra(sangrah.kavi_dict(k), c), vishay=lambda v: sangrah.VS[v]["नाम"] if v in sangrah.VS else "",
+suno.load(ROOT, OUT, mj=mj, maa=MDN, svg=lambda k: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{sangrah.IK[k]}</svg>', yt=ytcard, gin=vfmt, more=gal, purana=lambda v: vsun(v), chehra=lambda k, c: sangrah.chehra(sangrah.kavi_dict(k), c), vishay=lambda v: sangrah.VS[v]["नाम"] if v in sangrah.VS else "",
           kosh_pata=lambda i: kosh.LOC.get(kpaath.ROW[i]["u"].replace(kosh.SRC, ""), "") if i in kpaath.ROW else "", naam=lambda i: kpaath.ROW[int(i[2:])]["t"].split(" – ")[0] if i[1] == "/" and i[0] == "k" else sangrah.RC[tuple(i.split("/"))]["शीर्षक"] if tuple(i.split("/")) in sangrah.RC else {"g/hariras": "हरिरस", "g/deviyaan": "देवियांण"}.get(i, ""))
 _sb = []
 for b_, r_ in ALLB:
@@ -1173,7 +1174,7 @@ for t_ in sangrah.purkhe.T.values(): _ogcard(f"og/t-{t_['id']}.jpg", f"purani/{t
 for k_, sl, a_, b_, c_, st_ in OGAUR: _ogcard(f"og/{k_}.jpg", sl, a_, b_, c_, st_)
 
 # v70: कोश के पुराने कवि-पते → नए पेज (301)
-_fb = json.load(open(ROOT / "firebase.json", encoding="utf-8")); _rd = [x for x in _fb["hosting"]["redirects"] if not x.get("source", "").startswith("/kosh/kavi/")] + [{"source": a_, "destination": b_, "type": 301} for a_, b_ in kosh.MOD.items()]
+_fb = json.load(open(ROOT / "firebase.json", encoding="utf-8")); _rd = [x for x in _fb["hosting"]["redirects"] if not x.get("source", "").startswith("/kosh/kavi/") and x["destination"] != "/kalakar/"] + [{"source": a_, "destination": b_, "type": 301} for a_, b_ in kosh.MOD.items()] + [{"source": f"/kalakar/{k_}{{,/**}}", "destination": "/kalakar/", "type": 301} for k_ in KHALI]
 if _rd != _fb["hosting"]["redirects"]: _fb["hosting"]["redirects"] = _rd; (ROOT / "firebase.json").write_text(json.dumps(_fb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"); print("  firebase.json: कोश के", len(kosh.MOD), "पुराने पते नए पेज पर")
 
 # sitemap, robots, llms.txt
