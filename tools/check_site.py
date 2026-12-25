@@ -197,7 +197,8 @@ def _pothi(nm, want, khoje):
             for x in S[k[:2]].get(k, "").split("."): n += int(x or "0", 36); ids.add(n)
             if i not in ids: bad.append(f"/{nm}/: पंक्ति {i} शब्द {k} से नहीं मिलती"); break
     return len(T)
-_nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))), lambda r: r[1])
+_SV = json.load(open(ROOT / "data/sahitya-video.json", encoding="utf-8")); _NAY = {r[0] for r in _SV if r[1]}  # v75: साहित्य के वीडियो
+_nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))) + len(_NAY), lambda r: r[1])
 _nc = _pothi("chh", sum("l" in x for f in (_S / "rachna").glob("*/*.json") for m in json.load(open(f, encoding="utf-8"))["खंड"] for x in m["p"]), lambda r: r[4][:100].rsplit(" ", 1)[0])
 for f in ("hariras", "deviyaan"):
     J = json.load(open(OUT / f"samay/{f}.json", encoding="utf-8")); w = OUT / J["srcs"][0][0].split("?")[0].strip("/")
@@ -211,6 +212,28 @@ for f in [*OUT.rglob("*.html"), *OUT.rglob("*.json")]:
         if (v or q) if p.startswith("/img/j/") else v != _IH[p]: bad.append(f"चित्र की मुहर ग़लत या नहीं: {p}{q} — {f.relative_to(OUT)}")
 if not re.fullmatch("[0-9a-f]{8}", _VJ.get("m", "")): bad.append("version.json में m (चित्र, आवाज़, PDF की मुहर) नहीं")
 print(f"मुहरें {len(_VJ['j']) + 2}; वीडियो-खोज {_nv:,} नाम, छंद-खोज {_nc:,} छंद; आवाज़ के टुकड़े ठीक")
+# v75: साहित्य के वीडियो — हर जोड़ सही पेज पर दिखे, कोई दोहरा नहीं, चिरजा/माँ/कलाकार/मुख्य पेज पर नहीं, नाम और आवाज़ खाली नहीं, मना किए हुए नहीं
+_SN = json.load(open(ROOT / "data/gherav/sahitya-niyam.json", encoding="utf-8")); _BH = {b["यूट्यूब"][-11:] for b in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"]}; _KU = {f"k/{r['id']}": r["u"].replace("https://charans.org", "") for r in _KR}
+if len({r[0] for r in _SV}) != len(_SV): bad.append("sahitya-video.json: एक वीडियो दो बार")
+for v in sorted(_NAY & _BH): bad.append(f"sahitya-video.json: {v} पहले से चिरजाओं में है")
+for v in sorted(_NAY & set(_SN["हटाओ"])): bad.append(f"sahitya-video.json: {v} हटाया हुआ है")
+_VID = re.compile(r'data-v="([\w-]{11})"'); _jd = 0
+for r in _SV:
+    if r[1] and (not r[2] or r[5] not in {"बात", "छंद", "गीत", "दूहा", "कविता", "गुजराती", "चर्चा"}): bad.append(f"साहित्य वीडियो {r[0]}: आवाज़ या प्रकार नहीं")
+    for i in r[6]:
+        u = {"g/hariras": "/sahitya/isardas-ji/hariras/", "g/deviyaan": "/sahitya/isardas-ji/deviyaan/", "g/gaon": "/samaj/gaon/"}.get(i) or (_KJ.get(_KU.get(i, ""), "") if i.startswith("k/") else f"/sahitya/{i}/"); f = OUT / u.strip("/") / "index.html"; _jd += 1
+        if not u or not f.exists() or r[0] not in f.read_text(encoding="utf-8"): bad.append(f"साहित्य वीडियो {r[0]} अपने पाठ पर नहीं दिखता: {i} → {u or 'पेज नहीं'}")
+for f in [*OUT.rglob("index.html")]:
+    w = f.parent.relative_to(OUT).as_posix(); L = _VID.findall(f.read_text(encoding="utf-8"))
+    if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _NAY & set(L): bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_NAY & set(L))[:2]}")
+    if w.startswith(("sahitya", "kosh", "vishay", "samaj")) and w != "sahitya/suno":
+        d = [v for v in set(L) if L.count(v) > 1 and v in _NAY]
+        if d: bad.append(f"एक पेज पर वही वीडियो दो बार: /{w}/ {d[:2]}")
+if not all((OUT / f"sahitya/suno/{x}index.html").exists() for x in ("", "batan/", "chhand/", "geet/", "duha/", "kavita/", "gujarati/", "seekho/")): bad.append("/sahitya/suno/ के पेज पूरे नहीं")
+_gz = lambda x: len(__import__("gzip").compress((OUT / x).read_bytes(), 9)) / 1024  # मुख्य पेज और चिरजा-पेज पर साहित्य का बोझ न आए
+for x, m in (("index.html", 19), ("chirja/index.html", 18), ("c/1/index.html", 10), ("app.js", 82), ("app.css", 39), ("sahitya/suno/index.html", 18), ("sahitya/index.html", 12)):
+    if _gz(x) > m: bad.append(f"वज़न बढ़ा: /{x} {_gz(x):.0f} KB (हद {m})")
+print(f"साहित्य सुनिए: {len(_NAY):,} वीडियो, {_jd} जोड़ अपने पाठ पर जाँचे")
 for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"}), ("liveआरती", {"live", "liv", "rti"})):  # app.js rk() जैसी ही चाबी
     if not set(_kj.shabd(a)) & z: bad.append(f"खोज की चाबी अलग: {a} → {set(_kj.shabd(a))}")
 print(f"कोश: {_np:,} पंक्तियाँ अपने पेज पर उसी क्रम में; {len(_KJ)} रचनाएँ साइट के अंदर; बंडल {len(_PK['p'])} ({_PK['b'] / 1e6:.1f} MB, {len(_pk)} पते)")
@@ -223,7 +246,7 @@ if "--quick" not in sys.argv:
             super().do_GET()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
-    P = ["/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
+    P = ["/sahitya/suno/", "/sahitya/suno/batan/", "/sahitya/suno/gujarati/", "/sahitya/suno/dula-kag/", "/sahitya/suno/girdhardan-dasodi/", "/sahitya/kriparam-khidiya/rajiya-ra-duha/", "/kosh/r/2148/", "/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
          "/kosh/r/580/", "/kosh/r/4428/", "/kosh/r/11121/", "/kosh/r/11121/3/", "/kosh/r/9687/", "/kosh/r/14685/", "/kosh/r/2528/", "/kosh/r/6689/", "/kosh/r/1786/", "/kosh/r/13195/", "/kosh/r/12494/", "/kosh/r/14259/", "/kosh/r/7/", "/kosh/r/1029/", "/kosh/granth/", "/kosh/video/", "/sahitya/hinglajdan-kaviya/salgirah-shatak/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/2/",
          "/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
          "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in list(range(1, 66)) + list(range(66, len(D) + 1, 6))]

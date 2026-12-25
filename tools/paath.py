@@ -6,7 +6,7 @@
 import html, json, re, shutil
 from collections import Counter, defaultdict
 from pathlib import Path
-import kosh, ui
+import kosh, suno, ui
 
 e = html.escape
 B = "/kosh/r/"
@@ -237,6 +237,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         crm = crumbs(("/sahitya/", "साहित्य"), ("/kosh/", "ज्ञान-कोश"), *([(ku, nm)] if nm else [(f"/kosh/vidha/{vg}/", r["v"])]), (None, t))
         # यही रचना साइट पर दूसरे रूप में भी
         yh = YAHAN.get(r["u"].replace(kosh.SRC, "")); yh = f'<a class="card srow" href="{yh}"><span class="n">{ui.ic("diya" if yh.startswith("/c/") else "book")}</span><span class="ax"><b>{"इस चिरजा का गाने वाला पाठ" if yh.startswith("/c/") else "इस ग्रंथ का मुख्य पाठ"}</b><small>{"वीडियो के साथ" if yh.startswith("/c/") else "अर्थ और आवाज़ के साथ"}</small></span><i class="cv">›</i></a>' if yh else ""
+        yh += suno.kaam_patti(f"k/{i}", {b["y"] for b in P if "y" in b})  # v75: इसी रचना की आवाज़ (जो वीडियो पोस्ट में पहले से है, वह नहीं)
         # विषय-सूची
         H = [(n, j, b) for n, m in enumerate(M, 1) for j, b in enumerate(m) if b.get("h", 9) <= 3 and len(sada(b["x"])) < 140]
         hid = {(n, j): z for z, (n, j, b) in enumerate(H, 1)}

@@ -8,7 +8,7 @@
 import functools, html, json, re, shutil, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import kosh, paath as kpaath, parche, purkhe, ui
+import kosh, paath as kpaath, parche, purkhe, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -270,7 +270,9 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]
         A = defaultdict(list)
-        for k_, j_, b_ in ARTH.get((r["कवि"], r["id"]), []): A[k_].append((j_, b_))
+        upar = {x[0] for x in suno.KAAM.get(f'{r["कवि"]}/{r["id"]}', [])}  # v75: ये वीडियो पेज के ऊपर वाली पट्टी में हैं, टिप्पणी में दोबारा नहीं
+        for k_, j_, b_ in ARTH.get((r["कवि"], r["id"]), []):
+            if b_.get("y") not in upar: A[k_].append((j_, b_))
         su_ = {u.split("#")[0] for u, _ in r["स्रोत"]}; gn_ = {x["g"] for x in K if x["u"] in su_ and x["g"]}  # इसी ग्रंथ का परिचय, सूची, दूसरे भाग
         saathi = [x for x in K if x["g"] in gn_ and x["u"] not in su_] + [x for x in K if x["u"] in su_ and nahi(x)]
         niche = (kosh.hissa(saathi, "इस रचना पर और", 6) + f'<h2 class="sec">इसी से जुड़ा</h2><div class="chips wrapc vjd">{"".join(mchip(sl) for sl in r["माँ"] if sl in MAA)}{"".join(map(vchip, r["विषय"]))}</div>'
@@ -284,7 +286,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
             return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छुपाएँ</button></div>' if na > 1 else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
-        vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x)
+        vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         def sir(h2, sub, su, st, bhag_=None):
             return (f'<div class="box binfo gbi"><div class="bhead">{cov(r, "cov sm")}<div><h2>{e(h2)}</h2>' + (f'<p class="sub">{e(sub)}</p>' if sub else "") + f'<small class="bcount">{f"{bhag_} छंद" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r)}</small></div></div>'
@@ -314,7 +316,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         put(f"/vishay/{v}/", f'{V["नाम"]} — चारण साहित्य में', f'{V["नाम"]}: {V["पंक्ति"]} {n} रचनाएँ और लेख, सब पूरे पाठ के साथ।',
             f'<div class="santhero vhr">{ring(V["चिह्न"], "bd")}<div><h2>{e(V["नाम"])}</h2><p>{e(V["पंक्ति"])}</p></div></div>'
             + (f'<h2 class="sec">माँ के पेज पर पढ़ें और सुनें</h2><div class="chips wrapc">{"".join(mchip(*x) for x in ms)}</div>' if ms else "")
-            + (f'<h2 class="sec">पुराने कवियों की <small class="cnt">{len(R_)}</small></h2>{cards(R_, 6)}' if R_ else "")
+            + suno.vishay(v) + (f'<h2 class="sec">पुराने कवियों की <small class="cnt">{len(R_)}</small></h2>{cards(R_, 6)}' if R_ else "")
             + kosh.by_vidha(L, True, 8)
             + f'<h2 class="sec">साथ में देखें</h2><div class="prr vsr">{"".join(map(vgol, V["साथी"]))}</div>', "/vishay/", V["नाम"], f"{n} रचनाएँ", ld=[bc(("विषय", "/vishay/"), (V["नाम"], f"/vishay/{v}/"))])
         ENT.append(["page", f"/vishay/{v}/", V["नाम"], f"विषय · {n} रचनाएँ", "विषय " + V["पंक्ति"]])
@@ -410,7 +412,7 @@ def samaj(put, crumbs, K):
             + (f'<details class="kdx"><summary>बाकी {len(L) - 10} जिले</summary>{"".join(map(jl, L[10:]))}</details>' if len(L) > 10 else "") + '</div>')
     put("/samaj/gaon/", "चारणों के गाँव — अपना गाँव खोजें", f"{ngaon:,} चारण गाँव, {njila} जिलों में: राजस्थान, गुजरात, मध्य प्रदेश, हरियाणा और सिंध। नाम लिखते ही जिला, तहसील और शाखा मिले।",
         crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<input class="kf" id="gaonq" type="search" enterkeyhint="search" autocomplete="off" placeholder="गाँव या जिले का नाम लिखें…" aria-label="गाँव खोजें"><div id="gaonr" aria-live="polite"></div>'
-        '<p class="intro">जिला दबाइए, उसके सब गाँव तहसील के हिसाब से खुलेंगे। गाँव के साथ वहाँ की शाखा लिखी है।</p>'
+        '<p class="intro">जिला दबाइए, उसके सब गाँव तहसील के हिसाब से खुलेंगे। गाँव के साथ वहाँ की शाखा लिखी है।</p>' + suno.kaam_patti("g/gaon", h="मोतीसर की ज़ुबानी: चारणों के गाँव")
         + "".join(rajya(s, L) for s, L in sorted(st.items(), key=lambda x: -sum(j[2] for j in x[1])))
         + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{kbase(k["id"])}">{e(re.split(r"[,(]", k["गाँव"])[0].strip())} <small>{e(k["छोटा"])}</small></a>' for k in KV.values() if k.get("गाँव")) + '</div><p class="gsrc">गाँवों की सूची पहले charans.org पर छपी थी। किसी गाँव की शाखा या जानकारी में सुधार हो तो नीचे के नंबर पर बताएँ।</p>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
     ENT.append(["page", "/samaj/gaon/", "अपना गाँव खोजें", f"{ngaon:,} चारण गाँव", "गांव गाव village जिला तहसील"])

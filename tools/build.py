@@ -828,11 +828,15 @@ if _yn:
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>📺 YouTube पर चिरजा चैनल</h1></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>{_yb}{FOOT}</div>')
     KURLS.append("/youtube/")
+import suno  # v75: साहित्य के वीडियो (छंद, गीत, बातां): data/sahitya-video.json
+suno.load(ROOT, OUT, yt=ytcard, gin=vfmt, more=gal, purana=lambda v: vsun(v), chehra=lambda k, c: sangrah.chehra(sangrah.kavi_dict(k), c), vishay=lambda v: sangrah.VS[v]["नाम"] if v in sangrah.VS else "",
+          kosh_pata=lambda i: kosh.LOC.get(kpaath.ROW[i]["u"].replace(kosh.SRC, ""), "") if i in kpaath.ROW else "", naam=lambda i: kpaath.ROW[int(i[2:])]["t"].split(" – ")[0] if i[1] == "/" and i[0] == "k" else sangrah.RC[tuple(i.split("/"))]["शीर्षक"] if tuple(i.split("/")) in sangrah.RC else {"g/hariras": "हरिरस", "g/deviyaan": "देवियांण"}.get(i, ""))
 _sb = []
 for b_, r_ in ALLB:
     _m = bprim(b_)
     _lab = ("चिरजा " + str(b_["चिरजा"]) + ": " + CT.get(b_["चिरजा"], "")) if b_.get("चिरजा") else (b_.get("रचना") or r_[4])
     _sb.append([r_[0], _lab[:80], r_[1], r_[7], b_.get("चिरजा", ""), _m[1] if _m else ""])
+_sb += suno.khoj_rows()
 import khoj as _khoj  # v74: वीडियो के नाम की खोज टुकड़ों में (पहले एक ही 625 KB की फ़ाइल थी)
 _khoj.pothi(OUT, "vid", _sb, [r_[1] + " " + KAL[r_[2]]["नाम"] if r_[2] in KAL else r_[1] for r_ in _sb])
 def _foto(sl):
@@ -995,6 +999,12 @@ for b_, r_ in ALLB:
 def vpatti(u, m=16):
     L = sorted(KAVI_V.get(u, []), key=lambda x: -(x[1][5] or 0))
     return f'<h2 class="sec">इनकी रचनाएँ, गायकों की आवाज़ में <small class="cnt">{len(L)}</small></h2><div class="hs gvs">' + "".join(f'<div class="kc">{vtile(b_, r_, (CT.get(b_["चिरजा"]) if b_.get("चिरजा") else b_.get("रचना") or r_[4] or r_[2])[:60])}<span class="kmeta"><a href="/kalakar/{r_[1]}/">🎤 {e(r_[2])}</a></span></div>' for b_, r_ in L[:m]) + '</div>' if L else ""
+_vp0, _ULT = vpatti, {}
+def vpatti(u, m=16):
+    """v75: गायकों की पट्टी के साथ साहित्य वाली पट्टी भी (उसी कवि की और उन पर)"""
+    if not _ULT: _ULT.update({l_: n_ for n_, l_ in kosh.LINK.items() if l_.startswith("/kosh/")})
+    k_ = u.split("/")[2] if u.startswith("/sahitya/") else "k:" + _ULT.get(u, "-")
+    return _vp0(u, m) + suno.kavi(k_, u.strip("/").replace("/", "-"))
 def vsun(v):
     """एक पाठ की एक रिकॉर्डिंग: गायक का नाम, और उनके पेज का लिंक"""
     if v not in _vb: return f'<div class="kc">{kosh.ytbtn(v)}</div>'
@@ -1009,8 +1019,10 @@ sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रच�
     '<nav class="hub" aria-label="इस पेज पर"><a href="#granth">ग्रंथ</a><a href="#stuti">माँ की स्तुतियाँ</a><a href="#kavi">कवि</a><a href="#vishay">विषय</a><a href="/samaj/">समाज</a><a href="#kosh">ज्ञान-कोश</a></nav>')
 sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.shelf() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
+sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">'); sahitya.BEECH += suno.dwar()
 sahitya.KAVI = sangrah.kavi_sec()
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
+SANG += suno.build(OUT, page, JAI, FOOT, SITE, sahitya.crumbs)
 kosh.BAN = pban("kosh")
 # सर्व-खोज के लिए साहित्य का हल्का सूचकांक: [पता, ग्रंथ, छंद-नाम, मूल पाठ]
 _si = []
@@ -1029,7 +1041,7 @@ _ent += [["sant", f"/sahitya/{st_.id}/", st_.name, "ग्रंथ और र�
 if SLS: _ent += [["book", SLSU, "शक्ति लीला सागर", "107 चिरजाएँ · सोहनदान जी", "ग्रंथ shakti leela sagar"]]
 if 0: _ent += [["page", slsu(x["n"]), x["टेर"], f'शक्ति लीला सागर · {x["n"]} · {x["कवि"]}', x.get("विषय", "")] for x in SLS if "साइट" not in x]
 if CHARIT: _ent += [["page", "/mata/karni/charitra/", "करणी माँ का जीवन और परचे", "जन्म, देशनोक, चमत्कार", "कथा कहानी चमत्कार इतिहास परचा karni mata history"]]
-_ent += sangrah.ENT + [["kavi", u_, n_, f"{c_} रचनाएँ · ज्ञान-कोश", "कवि"] for n_, u_, c_ in kosh.KAVI]
+_ent += sangrah.ENT + suno.ent() + [["kavi", u_, n_, f"{c_} रचनाएँ · ज्ञान-कोश", "कवि"] for n_, u_, c_ in kosh.KAVI]
 _ent += [["page", "/karni-chirja.pdf", "पूरी पुस्तक PDF", f"सभी {len(D)} चिरजाएँ, छापने लायक", "pdf किताब book डाउनलोड"], ["page", "/pasand/", "मेरी पसंद", "पसंद के वीडियो और पाठ", "playlist प्लेलिस्ट favourite"],
          ["page", "/khata/", "मेरा खाता", "नाम, गाँव, PIN", "account login लॉगिन"], ["page", "/about/", "साइट के बारे में और संपर्क", "विक्रम चारण", "contact परिचय संकलन"], ["page", "/kosh/", "ज्ञान-कोश", "कवि, गीत, छंद, लेख", ""], ["page", "/mata/", "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ", ""]]
 (OUT / "search-ent.json").write_text(json.dumps(_ent, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -1280,8 +1292,9 @@ for _base, _pu in SAH_PDF.items():
             _h = _h.replace(_ps, _ps[:-6] + ui.emo(f'<a class="pdfb" href="{_pu}" download>📕 PDF</a>{_btn}</div>'), 1)
         if _tv and _f.parent == OUT / _base.strip("/") and '<nav class="rtoc' in _h:  # ग्रंथ-पेज: सबसे ऊपर चिरजा
             _tl = sorted(_tv[0], key=lambda br: (bool(br[0].get("शायद")), _grp(br[1][1]), -br[1][5], -_AV[br[1][1]]))  # v42.2: ⭐ → चारण → बाकी, हर में ज़्यादा सुने पहले
-            _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">सुनें <small>{len(_tl)} वीडियो</small></div><div class="bjr">'
-                    + "".join(ytcard(r_[0], r_[1], r_[2], (f"{vfmt(r_[5])} बार सुना गया" if r_[5] else r_[3]), r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tl) + "</div></div>")
+            _row = (f'<div class="bhj vtop" id="bhj"><div class="bhh">सुनें <small>{len(_tl) + len(suno.KAAM.get("g/" + _base.strip("/").split("/")[-1], []))} वीडियो</small></div><div class="bjr">'
+                    + "".join(ytcard(r_[0], r_[1], r_[2], (f"{vfmt(r_[5])} बार सुना गया" if r_[5] else r_[3]), r_[4], "", (r_[2]), r_[7]) for b_, r_ in _tl)
+                    + "".join(ytcard(x_[0], "", x_[2], f"{vfmt(x_[4])} बार सुना गया", x_[1], "", x_[2]) for x_ in suno.KAAM.get("g/" + _base.strip("/").split("/")[-1], [])) + "</div></div>")
             _h = _h.replace('<nav class="rtoc', ui.emo(_row) + '<nav class="rtoc', 1)
         _f.write_text(_h, encoding="utf-8")
 
