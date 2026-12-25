@@ -1684,6 +1684,7 @@
     function put() {
       var x = L[k], u = "/c/" + x[0] + "/", h = g.querySelector(".gah"), a = g.querySelector(".gap"), P = g.querySelectorAll(".gal p");
       h.href = a.href = u; a.setAttribute("data-sp", x[0]); a.classList.remove("going"); h.querySelector(".kav").outerHTML = J[1][x[3]]; h.querySelector("b").textContent = x[1]; h.querySelector("small").textContent = x[2]; h.querySelector(".n").textContent = x[0];
+      g.querySelector(".gal").classList.toggle("z1", !!x[6]);
       [].forEach.call(P, function (p, j) { p.textContent = x[4][j]; p.classList.toggle("on", !j); }); i = 0;
     }
     function step() {

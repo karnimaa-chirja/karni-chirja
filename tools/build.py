@@ -896,10 +896,14 @@ def _gaa(n):
             ids.append(a_)
         seq.append([ids.index(a_), round(min(3.4, max(1.3, (z - t0) * .55)), 1)])
     return [n, CN[n]["t"], SPV[n][0][2], SPV[n][0][1], [CN[n]["s"][a_]["l"][b_].strip() for a_, b_ in ids], seq[:9]]
-GAA = [g for g in map(_gaa, SPR) if len(g[4]) == 3 and max(map(len, g[4])) <= 36 and len(g[1]) <= 34][:14]
+from PIL import ImageFont as _IF
+_GF = _IF.truetype(str(ROOT / "fonts/mb.ttf"), 100, layout_engine=_IF.Layout.RAQM)
+def _gch(L): return max(map(_GF.getlength, L)) * .185  # 18.5px पर सबसे चौड़ी पंक्ति
+# मुख्य पेज पर रोज़ किसी भजन-सम्राट की (विक्रम जी: सम्राट मुख्य रहें); वही जिनकी पंक्तियाँ छोटे फ़ोन में भी पूरी आएँ
+GAA = [g + [int(_gch(g[4]) > 250)] for g in map(_gaa, SPR) if g[3] in SPK and len(g[4]) == 3 and _gch(g[4]) <= 315]
 def gaa_html(g):
-    n, t, a, k, L, _ = g
-    return (f'<a class="gah" href="/c/{n}/">{kav(k)}<span><b>{e(t)}</b><small>{e(a)}</small></span><i class="n">{n}</i></a><div class="gal">' + "".join(f'<p{" class=on" if i == 0 else ""}>{e(l)}</p>' for i, l in enumerate(L)) + '</div>'
+    n, t, a, k, L, _, z = g
+    return (f'<a class="gah" href="/c/{n}/">{kav(k)}<span><b>{e(t)}</b><small>{e(a)}</small></span><i class="n">{n}</i></a><div class="gal{" z1" if z else ""}">' + "".join(f'<p{" class=on" if i == 0 else ""}>{e(l)}</p>' for i, l in enumerate(L)) + '</div>'
             f'<div class="gab"><a class="gap" href="/c/{n}/" data-sp="{n}">{ui.ic("play")} साथ गाएँ</a><button class="gan" type="button">दूसरी चिरजा</button></div>')
 GAAS = ('<section class="gaa" id="gaa" aria-label="गायक के साथ गाएँ">' + gaa_html(GAA[0]) + '</section><script id="gaad" type="application/json">' + json.dumps([GAA, {k: kav(k) for k in {g[3] for g in GAA}}], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>') if GAA else ""
 ACCB = ('<button id="accbar" type="button" class="accbar noprint" data-acc=""><span class="ai">' + ui.ic("user") + '</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i></button>') if FB_HEAD else ""

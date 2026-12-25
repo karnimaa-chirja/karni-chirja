@@ -76,6 +76,7 @@ html.bw .jh,html.bw .jhb{display:none}
 .gah .n{background:rgba(255,255,255,.16)!important;color:#fff!important;font:400 17px/34px Yatra,sans-serif;overflow:visible}
 .gal{margin:9px -2px 11px;height:108px;overflow:hidden}
 .gal p{margin:0;height:36px;padding:0 10px;border-radius:9px;font-size:18.5px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#EADDF8;transition:background .2s,color .2s}
+.gal.z1 p{font-size:min(18.5px,4.38vw)}
 .gal p.on{background:var(--haldi);color:var(--hink);font-weight:600}
 .gab{display:flex;gap:8px;margin:0 2px 2px}
 .gap{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:14px;background:var(--haldi);color:var(--hink);text-decoration:none;font:400 20px/1 Yatra,"Noto Sans Devanagari",sans-serif}.gap .ic{width:20px;height:20px;fill:currentColor;stroke:none}
