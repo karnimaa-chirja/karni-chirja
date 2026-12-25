@@ -1,10 +1,31 @@
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: SeekportBot
+User-agent: serpstatbot
+User-agent: Barkrowler
+User-agent: ZoominfoBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: ImagesiftBot
+Disallow: /
+
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: *
 Allow: /
+Disallow: /audio/
+Disallow: /pack/
+Disallow: /khoj/
+Disallow: /vid/
+Disallow: /chh/
+Disallow: /more/
+Disallow: /samay/
+Disallow: /*-b.webp$
 
 Sitemap: https://karni-chirja.web.app/sitemap.xml

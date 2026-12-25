@@ -1,18 +1,32 @@
-name: हमारी आवाज़ GitHub Pages पर (सिर्फ़ हाथ से चलाने पर)
-# हरिरस और देवियांण की आवाज़ बड़ी है (22 MB)। भीड़ बढ़े तो वह Firebase (महीने का 10 GB) की जगह GitHub Pages (महीने का 100 GB) से जाए।
-# v73: "पूरी साइट फ़ोन में रखें" वाले बंडल (public/pack, क़रीब 10 MB) भी यहीं से जा सकते हैं.
-# पूरा तरीका: docs/awaz-ghar.md
-on: { workflow_dispatch: {} }
+name: दूसरा घर — पूरी साइट की प्रति GitHub Pages पर
+# v74: Firebase का मुफ़्त हिस्सा महीने का 10 GB है, GitHub Pages का 100 GB. आवाज़, चित्र, PDF और "पूरी साइट फ़ोन में" के बंडल फ़ोन पहले यहीं से लेते हैं
+# (src/sw.js, src/app.js ghOk). Firebase कभी बंद हो जाए तो पेज भी यहीं से. लोग यह पता सीधे खोलें तो असली साइट पर पहुँचते हैं.
+# चालू करने के लिए एक बार: Settings → Pages → Source = GitHub Actions. तब तक यह काम अपने-आप छूट जाता है, गलती नहीं देता. ब्योरा: docs/awaz-ghar.md
+on:
+  push: { branches: [main], paths: ["public/**", ".github/workflows/awaz.yml"] }
+  workflow_dispatch: {}
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
+  dekho:
+    runs-on: ubuntu-latest
+    outputs: { chalu: "${{ steps.d.outputs.chalu }}" }
+    steps:
+      - id: d
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          if gh api "repos/$R/pages" > /dev/null 2>&1; then echo "chalu=ha" >> "$GITHUB_OUTPUT"
+          else echo "chalu=nahi" >> "$GITHUB_OUTPUT"; echo "::notice::Pages अभी चालू नहीं. Settings → Pages → Source में GitHub Actions चुनें"; fi
   awaz:
+    needs: dekho
+    if: needs.dekho.outputs.chalu == 'ha'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "assets/audio\npublic/pack" }
-      - run: mkdir -p _site/audio _site/pack && cp assets/audio/*.webm assets/audio/*.m4a _site/audio/ && cp public/pack/* _site/pack/ && du -sh _site/*
+        with: { sparse-checkout: public }
+      - run: du -sh public && touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
       - id: d
         uses: actions/deploy-pages@v4

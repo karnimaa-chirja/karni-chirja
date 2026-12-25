@@ -1,10 +1,31 @@
-const V = "kc-5cd05f0878", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=86fa6157", "/app.js?v=86fa6157", "/tasveer.js?v=86fa6157", "/data.json?v=86fa6157-aad9e20d", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"];
+const V = "kc-cb9e27cf8d", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=0931d7ed", "/app.js?v=70e3664b", "/tasveer.js?v=d08bdeb7", "/data.json?v=95b04b35", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"], JV = {"/data.json": "95b04b35", "/gaon.json": "72ef5419", "/kalakar.json": "92fe5a77", "/kosh-pata.json": "6b0a71d0", "/kosh-rel.json": "1b312c75", "/kosh.json": "0d910b7e", "/mata.json": "7ee349e7", "/search-ent.json": "6fc0b497", "/search-sahitya.json": "6220349d", "/khoj/": "cba90f6b", "/vid/": "23647550", "/chh/": "41e425ae", "/more/": "f4fa9119", "/tasveer.js": "d08bdeb7", "/qr.js": "bdab803f", "/fb.js": "dc2cb4e2", "/img/jharokha.svg": "26b46f9d"}, GHR = "https://karnimaa-chirja.github.io/karni-chirja";
+const PURANA = k => /^kc-[0-9a-f]{10}$/.test(k) && k !== V; // पिछले संस्करण का भंडार
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
+const mohar = p => JV[p] || JV[p.replace(/[^/]*$/, "")]; // इस फ़ाइल या इसके फ़ोल्डर की आज की मुहर
+let GH = null; // app.js दिन में एक बार देखकर बताता है कि वहाँ पहुँच है या नहीं
+const ghPadho = async () => { if (GH === null) { const m = await (await caches.open(KEEP)).match("/__gh"); GH = !!m && (await m.text()) === "1"; } return GH; };
+const dusra = (p, ms) => new Promise((ok, no) => { // वहाँ की फ़ाइल; न मिले तो मना (404), अटके या पहुँच न हो तो मना (0)
+if (!GHR || navigator.onLine === false) return no(0);
+const t = setTimeout(() => no(0), ms || 5000);
+fetch(GHR + p, { mode: "cors", credentials: "omit" }).then(r => r.ok ? r.blob().then(b => { clearTimeout(t); ok(new Response(b, { headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream" } })); }) : no(r.status)).catch(() => no(0));
+});
+const ghLikho = x => { GH = x; return caches.open(KEEP).then(c => c.put("/__gh", new Response(x ? "1" : ""))); };
+const ghBand = async () => { if (!GH) return; await ghLikho(false); for (const c of await self.clients.matchAll()) c.postMessage({ gh: 0 }); }; // वहाँ अटका: कुछ घंटे सब अपनी जगह से (app.js दोबारा देखेगा)
+const hamara = async r => r.ok || (r.status === 404 && (await r.clone().text()).includes('id="app"')); // हमारी अपनी साइट का जवाब ("पेज नहीं मिला" समेत), या Firebase की गलती?
 self.addEventListener("install", e => {
 e.waitUntil((async () => {
-const c = await caches.open(V);
-await Promise.all(CORE.map(u => one(c, u)));
+const c = await caches.open(V), P = [];
+for (const k of await caches.keys()) if (PURANA(k)) P.push(await caches.open(k));
+for (const o of P) for (const r of await o.keys()) { // जो पहले से फ़ोन में है और बदला नहीं, वह वहीं से
+const u = new URL(r.url), q = u.pathname + u.search;
+if (u.search && (CORE.includes(q) || u.pathname.startsWith("/samay/") || (mohar(u.pathname) && u.search === "?v=" + mohar(u.pathname)))) { const m = await o.match(r); if (m && !(await c.match(q))) await c.put(q, m); }
+}
+await Promise.all(CORE.map(async u => {
+if (u.includes("?") && await c.match(u)) return;
+await one(c, u);
+if (!(await c.match(u))) for (const o of P) { const m = await o.match(u); if (m) { await c.put(u, m); break; } } // अभी नहीं उतरा तो पुरानी प्रति ही सही
+}));
 await self.skipWaiting();
 })());
 });
@@ -15,14 +36,19 @@ await self.clients.claim();
 const c = await caches.open(PG), ks = await c.keys();
 for (const r of ks.slice(0, Math.max(0, ks.length - 120))) await c.delete(r); // पुराने देखे पेज, ताकि फ़ोन न भरे
 const ci = await caches.open(CHI), kc = await ci.keys(); for (const r of kc.slice(0, Math.max(0, kc.length - 700))) await ci.delete(r);
-const sd = self.navigator.connection && self.navigator.connection.saveData;
-if (!sd) for (const u of PAGES) await one(c, u, { cache: "no-cache" });
 })());
+});
+const granth = async () => { const c = await caches.open(PG); for (const u of PAGES) await one(c, u, { cache: "no-cache" }); };
+self.addEventListener("message", e => {
+const d = e.data || {};
+if (d.aw) e.waitUntil(awPadho());
+if (d.pk) PK = PKL = null;
+if (d.gr) e.waitUntil(granth());
+if (d.gh !== undefined) e.waitUntil(ghLikho(!!d.gh));
 });
 let AW = null;
 const awPadho = () => caches.open(AWZ).then(c => c.keys()).then(k => { AW = new Set(k.map(r => { const u = new URL(r.url); return u.pathname + u.search; })); }).catch(() => { AW = new Set(); });
 const awReady = awPadho();
-self.addEventListener("message", e => { if (e.data && e.data.aw) e.waitUntil(awPadho()); if (e.data && e.data.pk) { PK = PKL = null; } });
 async function awaz(r, k) {
 await awReady; const m = AW.has(k) && await (await caches.open(AWZ)).match(k);
 if (!m) return fetch(r);
@@ -48,29 +74,44 @@ return new Response((s.slice(0, a) + x[2] + "</div>" + s.slice(b)).replace(/<tit
 }
 const packFile = async p => { const x = await pkRow(p).catch(() => null); return x && new Response(x[2], { headers: { "Content-Type": "application/json; charset=utf-8" } }); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function page(e, r, u) {
-const hit = (await caches.match(r, { ignoreSearch: true })) || (u.pathname.endsWith("/") ? null : await caches.match(u.pathname + "/", { ignoreSearch: true }));
-const net = fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then(res => {
+async function page(e, r, u) { // पेज: नेट से ताज़ा, नहीं तो फ़ोन से, नहीं तो GitHub से
+const pata = u.pathname.endsWith("/") ? u.pathname : u.pathname + "/";
+const hit = (await caches.match(r, { ignoreSearch: true })) || (pata === u.pathname ? null : await caches.match(pata, { ignoreSearch: true }));
+const bacha = async () => (hit && hit.clone()) || (await packPage(u)) || (await dusra(pata).catch(() => null));
+const net = fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then(async res => {
 if (res.redirected) return Response.redirect(res.url, 302); // /c/6 → /c/6/ : पुराने पते भी खुलें
-if (res.ok) { const c = res.clone(); e.waitUntil(caches.open(PG).then(x => x.put(u.pathname, c)).catch(() => {})); }
-return res;
+if (res.ok) { // फ़ोन में वही रखो जो सचमुच हमारा पेज है (होटल के Wi-Fi या Firebase का संदेश नहीं)
+const c = res.clone(); e.waitUntil(c.text().then(t => t.includes('<div id="app">') && caches.open(PG).then(x => x.put(u.pathname, new Response(t, { headers: { "Content-Type": "text/html; charset=utf-8" } })))).catch(() => {})); return res;
+}
+return (await hamara(res)) ? res : (await bacha()) || (await caches.match("/offline/")) || res; // Firebase बंद: साइट फिर भी चले
 });
 if (hit) { // कमज़ोर नेट: 3.5 सेकंड में न आए तो सेव की हुई प्रति
 net.catch(() => {});
 return Promise.race([net.catch(() => hit), wait(3500).then(() => hit)]);
 }
-const res = net.catch(async () => (await packPage(u)) || (await caches.match("/offline/")) || (await caches.match("/")) || Response.error());
+const res = net.catch(async () => (await bacha()) || (await caches.match("/offline/")) || (await caches.match("/")) || Response.error());
 return Promise.race([res, wait(3500).then(() => packPage(u)).then(x => x || res)]);
+}
+async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का चित्र, वह फ़ोन में नहीं रखते; pakka = पते में मुहर है या चित्र/अक्षर: फ़ोन में हो तो वही; बाकी पहले नेट से
+const h = pakka && await caches.match(r); if (h) return h;
+const chi = /^\/img\//.test(u.pathname);
+const rakho = res => { if (/-b\.webp$/.test(u.pathname)) return res; const c = res.clone(); e.waitUntil(caches.open(chi ? CHI : V).then(x => x.put(r, c)).catch(() => {})); return res; };
+if (chi && await ghPadho()) { const g = await dusra(u.pathname, 4000).catch(x => { if (x !== 404) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
+try {
+const res = await fetch(r);
+if (res.ok) return res.redirected ? res : rakho(res);
+if (await hamara(res)) return res;
+return (await caches.match(r, { ignoreSearch: true })) || (await packFile(u.pathname)) || (await dusra(u.pathname).catch(() => null)) || res;
+} catch (x) {
+const z = (await caches.match(r, { ignoreSearch: true })) || (await packFile(u.pathname)) || (await dusra(u.pathname).catch(() => null)); if (z) return z; throw x;
+}
 }
 self.addEventListener("fetch", e => {
 const r = e.request; if (r.method !== "GET") return;
 const u = new URL(r.url); if (u.origin !== location.origin) return;
 if (u.pathname.startsWith("/audio/")) { const k = u.pathname + u.search; if (!AW || AW.has(k)) e.respondWith(awaz(r, k)); return; }
-if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || /-b\.webp$/.test(u.pathname) || r.headers.has("range")) return; // -b = पूरे नाप का चित्र, फ़ोन में नहीं रखते
+if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || r.headers.has("range")) return;
 if (r.mode === "navigate") { if (!/\.[a-z0-9]+$/i.test(u.pathname)) e.respondWith(page(e, r, u)); return; }
-if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
-e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-if (res.ok && !res.redirected) { const c = res.clone(); e.waitUntil(caches.open(u.pathname.startsWith("/img/") ? CHI : V).then(x => x.put(r, c)).catch(() => {})); }
-return res;
-}).catch(async x => (await caches.match(r, { ignoreSearch: true })) || (await packFile(u.pathname)) || Promise.reject(x))));
+if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(async m => m || (await ghPadho() && await dusra(u.pathname, 20000).catch(() => null)) || fetch(r))); return; }
+e.respondWith(file(e, r, u, u.searchParams.has("v") || /\.(webp|png|jpg|svg|woff2)$/.test(u.pathname)));
 });

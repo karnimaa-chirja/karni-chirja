@@ -109,6 +109,13 @@ def aawazen(ROOT, f):
     return ([[AWAZ_GHAR + u, t] for u, t in L] if AWAZ_GHAR else []) + L
 
 
+def tukde(ROOT, f):
+    """v74: हल्की आवाज़ (webm) की विषय-सूची, ताकि जितना सुनें उतना ही उतरे"""
+    w = ROOT / "assets/audio" / (f.rsplit(".", 1)[0] + ".webm")
+    if not w.exists(): return {}
+    import webm_suchi; return {"tk": webm_suchi.suchi(w)}
+
+
 def samay_jodo(ROOT, d):
     """v56: सेव किए समय को आज के पाठ से जोड़ना — पंक्ति के **पाठ** से, नंबर से नहीं. वर्तनी सुधरे, पंक्ति जुड़े/हटे तो भी क्रम वही."""
     sp = d["साथ_पाठ"]; J = json.load(open(ROOT / sp["समय_फ़ाइल"], encoding="utf-8")); A = J["पंक्तियाँ"]  # [शुरू, अंत, पाठ]
@@ -140,7 +147,7 @@ def samay_jodo(ROOT, d):
     out.reverse()
     print(f"  🟡 साथ-साथ पाठ — {d['शीर्षक']}: रिकॉर्डिंग की {N} में से {len(out)} पंक्तियाँ जुड़ीं")
     assert len(out) >= 0.9 * N and all(x[0] < y[0] and (x[1], x[2]) < (y[1], y[2]) for x, y in zip(out, out[1:])), "साथ-पाठ का क्रम टूटा"
-    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out, **({"w": 1} if J.get("खिड़की") else {}), **({"src": aawaz(ROOT, sp["src"]), "srcs": aawazen(ROOT, sp["src"]), "mb": round((ROOT / "assets/audio" / aawazen(ROOT, sp["src"])[-2 if (ROOT / "assets/audio" / (sp["src"].rsplit(".", 1)[0] + ".webm")).exists() else -1][0].split("/")[-1].split("?")[0]).stat().st_size / 1e6)} if sp.get("src") else {})}  # v60: w = ऊपर-नीचे दोनों पंक्तियाँ हरी
+    return {"v": J["यूट्यूब"], "d": J["लंबाई"], "a": J["स्वर"], "T": out, **({"w": 1} if J.get("खिड़की") else {}), **({"src": aawaz(ROOT, sp["src"]), "srcs": aawazen(ROOT, sp["src"]), **tukde(ROOT, sp["src"]), "mb": round((ROOT / "assets/audio" / aawazen(ROOT, sp["src"])[-2 if (ROOT / "assets/audio" / (sp["src"].rsplit(".", 1)[0] + ".webm")).exists() else -1][0].split("/")[-1].split("?")[0]).stat().st_size / 1e6)} if sp.get("src") else {})}  # v60: w = ऊपर-नीचे दोनों पंक्तियाँ हरी
 
 
 def sbtn(book, n=0):

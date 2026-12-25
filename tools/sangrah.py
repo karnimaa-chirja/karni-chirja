@@ -327,14 +327,14 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     samaj(put, crumbs, K)
     purkhe.build(__import__("sys").modules[__name__], put, crumbs, bc, K, SITE)
     jaanch(OUT, JA)
-    # पाठ के अंदर की खोज: सिर्फ़ माँगने पर खुलने वाली फ़ाइल {p: [[पता, रचना, कवि]], x: [[पेज, छंद, पाठ]]}
+    # पाठ के अंदर की खोज: P = [पता, रचना, कवि], X = [पेज, छंद, पाठ]
     P, X = [], []
     for r in KRAM():
         for i, m in enumerate(r["खंड"], 1):
             P.append([murl(r, i), r["शीर्षक"] + (f' — {m["t"]}' if len(r["खंड"]) > 1 else ""), KV[r["कवि"]]["छोटा"]]); n = 0
             for x in m["p"]:
                 if "l" in x: n += 1; X.append([len(P) - 1, n, " / ".join(x["l"])])
-    (OUT / "search-sangrah.json").write_text(json.dumps({"p": P, "x": X}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    import khoj; khoj.pothi(OUT, "chh", [[*P[a], n, l[:110]] for a, n, l in X], [l for _, _, l in X])  # v74: छंद-छंद की खोज टुकड़ों में (पहले 431 KB की एक फ़ाइल)
     gk = defaultdict(list)
     for k in KV.values():
         for i in GKI.get(k["id"], []): gk[i].append([k["id"], k["छोटा"]])  # पंक्ति-संख्या से: एक नाम के कई गाँव हैं

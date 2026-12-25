@@ -147,8 +147,8 @@ def build(ROOT, OUT, page, JAI, FOOT):
             parts.append(f'<h2 class="sec" id="d{i}">{ui.ic("temple")} {e(dname)} <small class="cnt">{len(rs)}</small></h2><div class="box kbx">{rlist(rs)}</div>')
     # देवी-वार (हमारी चिरजाओं के tag के हिसाब से): पूरे कोश में जहाँ भी उस देवी का नाम आया — public/kosh-rel.json
     PRI = ["चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल", "बात", "लेख", "जीवनी", "वीडियो", "ग्रंथ-सूची", "अन्य"]
-    def hal(r):  # [शीर्षक, कवि, विधा, charans.org का पुराना पता (पुरानी "पसंद" जोड़ने के लिए), वीडियो?, हमारा पेज]
-        u = r["u"].replace(SRC, ""); return [r["t"], r["p"], r["v"], u, 1 if r["yt"] else 0, LOC[u]]
+    def hal(r):  # [शीर्षक, कवि, विधा, 0, वीडियो?, हमारा पेज]; charans.org वाले पुराने पते अलग (kosh-pata.json), वे सिर्फ़ पुरानी "पसंद" जोड़ने में लगते हैं
+        return [r["t"], r["p"], r["v"], 0, 1 if r["yt"] else 0, LOC[r["u"].replace(SRC, "")]]
     REL, taken = {}, set()
     def pack(rs, vs, n):
         rs.sort(key=lambda r: (PRI.index(r["v"]) if r["v"] in PRI else 99, -len(r["yt"])))
@@ -287,4 +287,5 @@ def build(ROOT, OUT, page, JAI, FOOT):
 
     # खोज के लिए हल्की सूची
     (OUT / "kosh.json").write_text(json.dumps([hal(r) for r in R], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "kosh-pata.json").write_text(json.dumps({r["u"].replace(SRC, ""): LOC[r["u"].replace(SRC, "")] for r in R}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return urls

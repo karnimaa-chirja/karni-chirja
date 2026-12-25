@@ -2,6 +2,7 @@
 
 khoj(): हर रचना, लेख और अर्थ का हर शब्द → किस पेज पर है. टुकड़े /khoj/<दो अक्षर>.json में, ताकि खोजने पर सिर्फ़ ज़रूरत का टुकड़ा आए.
         शब्द की चाबी वही जो src/app.js के rk() की है (हिंदी, गुजराती, English एक रूप में); check_site.py दोनों को मिलाता है.
+pothi(): (v74) लंबी सूची की खोज टुकड़ों में: /vid/ = हर वीडियो का नाम, /chh/ = पुराने कवियों का हर छंद. app.js Pothi() पढ़ता है.
 pack(): पेजों का पाठ gzip बंडलों में, /pack/<नाम>.bin (नाम = अंदर की चीज़ का hash, इसलिए बदले तो ही दोबारा आए) और /pack/suchi.json.
         फ़ोन में रखने का काम app.js (saveOffline), बिना नेट पेज बनाने का काम sw.js (packPage)."""
 import gzip, hashlib, html, json, re, unicodedata
@@ -33,8 +34,9 @@ _GU = {c: c - 0x180 for c in range(0x0a80, 0x0b00)}; _DG = {c: c - 0x936 for c i
 def shabd(s):
     """पाठ → शब्दों की चाबियाँ (app.js rk जैसी)"""
     s = unicodedata.normalize("NFD", s.lower()).translate(_GU).translate(_DG).replace("ज\u094dञ", "गय"); s = re.sub(r"\u0902(?![\u0900-\u097f])", "", s)
+    s = re.sub(r"([a-z])(?=[\u0900-\u0963\u0970-\u097f])|([\u0900-\u0963\u0970-\u097f])(?=[a-z])", lambda m: m[0] + " ", s)  # "liveआरती" = दो शब्द
     for w in re.sub(r"[^\u0900-\u0963\u0970-\u097fa-z0-9]+", " ", s).split():
-        yield from (rkL(w) if re.search("[a-z]", w) else rkD(w))
+        yield from (k for k in (rkL(w) if re.search("[a-z]", w) else rkD(w)) if k.isascii())  # अजीब मिले-जुले अक्षर वाले शब्द छोड़े
 
 
 def _b36(n):
@@ -58,6 +60,26 @@ def khoj(OUT, L):
     for a, m in S.items(): (d / f"{a}.json").write_text(json.dumps(dict(sorted(m.items())), separators=(",", ":")), encoding="utf-8")
     (d / "p.json").write_text(json.dumps([[u, t, k] for u, t, k, _ in L], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = sum(f.stat().st_size for f in d.glob("*")); print(f"  🔎 पूरे पाठ की खोज: {len(L)} पेज, {len(W):,} शब्द, {len(S)} टुकड़े, {n // 1024} KB")
+
+
+def _ant(v):
+    o, p = [], 0
+    for x in v: o.append(_b36(x - p)); p = x
+    return ".".join(o)
+
+
+def pothi(OUT, nm, rows, paath, N=40):
+    """rows = दिखाने लायक पंक्तियाँ (सबसे काम की पहले), paath = हर पंक्ति का वह पाठ जिसमें खोजना है.
+    /<nm>/<दो अक्षर>.json: {चाबी: "पंक्ति-नंबर"} · /<nm>/t<n>.json: N पंक्तियों की एक पोथी. खोज में एक-दो टुकड़े और कुछ पोथियाँ ही उतरती हैं."""
+    d = OUT / nm; d.mkdir(exist_ok=True); W, S = defaultdict(list), defaultdict(dict)
+    for i, t in enumerate(paath):
+        for k in sorted({k for k in shabd(t) if len(k) > 1}): W[k].append(i)
+    for k, v in W.items():
+        if len(k) < 3 and len(v) > .2 * len(rows): continue  # "री", "है" जैसे शब्द
+        S[k[:2]][k] = _ant(v)
+    for a, m in S.items(): (d / f"{a}.json").write_text(json.dumps(dict(sorted(m.items())), separators=(",", ":")), encoding="utf-8")
+    for i in range(0, len(rows), N): (d / f"t{i // N}.json").write_text(json.dumps(rows[i:i + N], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    n = sum(f.stat().st_size for f in d.glob("*")); print(f"  🔎 /{nm}/: {len(rows):,} पंक्तियाँ, {len(W):,} शब्द, {len(S)} टुकड़े, {n // 1024} KB")
 
 
 SHURU, ANT = '<div id="app">', '<nav class="tabbar'

@@ -200,7 +200,9 @@ SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
-ASSET_V = hashlib.sha1((OUT / "app.css").read_bytes() + (OUT / "app.js").read_bytes() + (OUT / "tasveer.js").read_bytes()).hexdigest()[:8]
+# v74: हर चीज़ की अपनी मुहर (पहले एक ही थी, तो एक पंक्ति बदलने पर सब कुछ दोबारा उतरता था). JSON की मुहरें version.json में
+_mh = lambda *f_: hashlib.sha1(b"".join((OUT / x_).read_bytes() for x_ in f_)).hexdigest()[:8]
+CSS_V, JS_V = _mh("app.css"), _mh("app.js"); ASSET_V = hashlib.sha1((CSS_V + JS_V).encode()).hexdigest()[:8]
 def _extra(c):
     x = {}
     if c["n"] in SY: x["sy"] = SY[c["n"]]
@@ -321,16 +323,16 @@ def page(path, title, desc, body, extra_head="", og=None):
     tabs = (TABS.replace('class="tsp"', 'class="tsp on" aria-current="page"') if tk == "/special/" else TABS.replace(f'data-tab="{tk}"', f'data-tab="{tk}" class="on" aria-current="page"', 1)) if tk else TABS
     pre = '<link rel="preconnect" href="https://i.ytimg.com">' if "i.ytimg.com" in body else ""
     doc = f"""<!DOCTYPE html>
-<html lang="hi" data-dv="{DATA_V}"><head><meta charset="utf-8">
+<html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#8C2F1B">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
-<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={ASSET_V}">{pre}{GA_HEAD}{extra_head}
-<script>try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
-</head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={ASSET_V}" defer></script></body></html>"""
+<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{pre}{GA_HEAD}{extra_head}
+<script>if(/github\.io$/.test(location.hostname))location.replace("{SITE}"+location.pathname.replace(/^\/[^\/]+/,"")+location.search+location.hash);try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
+</head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={JS_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc, encoding="utf-8")
@@ -831,7 +833,8 @@ for b_, r_ in ALLB:
     _m = bprim(b_)
     _lab = ("चिरजा " + str(b_["चिरजा"]) + ": " + CT.get(b_["चिरजा"], "")) if b_.get("चिरजा") else (b_.get("रचना") or r_[4])
     _sb.append([r_[0], _lab[:80], r_[1], r_[7], b_.get("चिरजा", ""), _m[1] if _m else ""])
-(OUT / "search-bhajan.json").write_text(json.dumps(_sb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+import khoj as _khoj  # v74: वीडियो के नाम की खोज टुकड़ों में (पहले एक ही 625 KB की फ़ाइल थी)
+_khoj.pothi(OUT, "vid", _sb, [r_[1] + " " + KAL[r_[2]]["नाम"] if r_[2] in KAL else r_[1] for r_ in _sb])
 def _foto(sl):
     """स्टेटस-फ़ोटो के झरोखे में: अपनी जगह की तस्वीर (YouTube की नहीं — canvas में नहीं आ सकती) और श्रेय"""
     if img(f"asli/{sl}-1"): return [chhota(f"asli/{sl}-1", 640, 460, None, 56), "फ़ोटो: " + " · ".join(dict.fromkeys(_by(z) + " (" + z["lic"] + ")" for z in ASLI[sl][0]["src"]))]
@@ -906,7 +909,7 @@ def gaa_html(g):
     n, t, a, k, L, _, z = g
     return (f'<a class="gah" href="/c/{n}/">{kav(k)}<span><b>{e(t)}</b><small>{e(a)}</small></span><i class="n">{n}</i></a><div class="gal{" z1" if z else ""}">' + "".join(f'<p{" class=on" if i == 0 else ""}>{e(l)}</p>' for i, l in enumerate(L)) + '</div>'
             f'<div class="gab"><a class="gap" href="/c/{n}/" data-sp="{n}">{ui.ic("play")} साथ गाएँ</a><button class="gan" type="button">दूसरी चिरजा</button></div>')
-GAAS = ('<section class="gaa" id="gaa" aria-label="गायक के साथ गाएँ">' + gaa_html(GAA[0]) + '</section><script id="gaad" type="application/json">' + json.dumps([GAA, {k: kav(k) for k in {g[3] for g in GAA}}], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>') if GAA else ""
+GAAS = ('<section class="gaa" id="gaa" aria-label="गायक के साथ गाएँ">' + gaa_html(GAA[0]) + '</section><script id="gaad" type="application/json">' + json.dumps([GAA, {k: kav(k) for k in sorted({g[3] for g in GAA})}], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>') if GAA else ""
 ACCB = ('<button id="accbar" type="button" class="accbar noprint" data-acc=""><span class="ai">' + ui.ic("user") + '</span><span><b>अपना खाता बनाइए</b><small>आपकी पसंद और प्लेलिस्ट हमेशा सुरक्षित रहे</small></span><i>›</i></button>') if FB_HEAD else ""
 APPSV = '<button class="appsv noprint" type="button" data-inst><span class="n">' + ui.ic("save") + '</span><span><small>ऐप के रूप में</small><b>सेव करें</b></span></button>'  # v64: सेव होते ही html.noinst से हटता है
 KHOJ = ('<div class="khoj"><button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><button class="kmic" type="button" aria-label="बोलकर खोजें">' + ui.ic("mic") + '</button>'
@@ -941,7 +944,7 @@ if SY:  # ★ स्पेशल: एक टैप में चालू, स�
          f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div>{_sec("महात्मा ईसरदास जी की वाणी")}{GRANTH2}{FOOT}</div>')
     KURLS.append("/special/")
 page("/", f"{NAME} — जागरण में सब साथ गाएँ 🙏", f"जागरण में चिरजा के बोल अब हर भक्त के मोबाइल में — {len(D)} चिरजाएँ, {len(ALLB):,} वीडियो, हर माँ की चिरजाएँ अलग, महात्मा ईसरदास जी का साहित्य। नंबर बोलिए, सब साथ गाइए। बिना नेट भी चले।",
-     HOME, f'<script type="application/ld+json">{home_ld}</script>')
+     _re0.sub(r'<img ([^>]*?)src="(/img/[^"]+)"([^>]*?) loading="lazy"', r'<img \1src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lz="\2"\3', HOME), f'<script type="application/ld+json">{home_ld}</script>')  # v74: नीचे के चित्र पास पहुँचने पर (app.js duurKi)
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
 page("/khata/", f"मेरा खाता | {NAME}", "अपना खाता — पसंद के वीडियो, प्लेलिस्ट और रचनाएँ हमेशा सुरक्षित।",
@@ -979,7 +982,7 @@ page("/about/", f"इस साइट के बारे में | {NAME}", "
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
     OGMAP[_b.base] = f"/og/g-{_b.id}.jpg"
-sahitya.FEATX = GRANTH2; sahitya.AWAZ_GHAR = ((json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "") if (ROOT / "data/site.json").exists() else "").rstrip("/")
+sahitya.FEATX = GRANTH2; sahitya.AWAZ_GHAR = ""  # v74: GitHub वाला पता अब app.js खुद जोड़ता है (awSuchi), पहुँच देखकर
 # v70: पुराने कवि, उनका पूरा पाठ, विषय और चारण समाज — sahitya से पहले, ताकि दोनों पुराने संत-पेज में नई रचनाएँ जुड़ें
 _vb = {r_[0]: (b_, r_) for b_, r_ in reversed(ALLB)}
 sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon")}, sangrah.purkhe.B: "/og/p-tasveer.jpg", **{sangrah.purkhe.patA(i_): f"/og/t-{i_}.jpg" for i_ in sangrah.purkhe.T}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
@@ -1180,7 +1183,10 @@ def lastmod(u):
         return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else gdate("data/sahitya")
     return d_site
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + f"<url><loc>{SITE}/karni-chirja.pdf</loc></url></urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+# v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी
+_BB = "AhrefsBot SemrushBot MJ12bot DotBot BLEXBot DataForSeoBot PetalBot Bytespider SeekportBot serpstatbot Barkrowler ZoominfoBot Amazonbot meta-externalagent ImagesiftBot".split()
+(OUT / "robots.txt").write_text("".join(f"User-agent: {x_}\n" for x_ in _BB) + "Disallow: /\n\n" + "".join(f"User-agent: {x_}\n" for x_ in ("OAI-SearchBot", "PerplexityBot", "*")) + "Allow: /\n"
+    + "".join(f"Disallow: {x_}\n" for x_ in ("/audio/", "/pack/", "/khoj/", "/vid/", "/chh/", "/more/", "/samay/", "/*-b.webp$")) + f"\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + (f"\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)\n" + "\n".join(f"- [{t}]({SITE}{u})" for t, u in sahitya.LLMS) + "\n" + "\n".join(f"- [{r_['शीर्षक']} ({sangrah.KV[r_['कवि']]['नाम']})]({SITE}{sangrah.base(r_)})" for r_ in sangrah.KRAM()) + f"\n- [चारण समाज: शाखाएँ, गाँव, इतिहास]({SITE}/samaj/)\n- [विषय-सूची]({SITE}/vishay/)" if SAH else "") + "\n", encoding="utf-8")
 
 # PDF — ऐतिहासिक किनारे वाले पेज (assets/pdf/frame.svg): पूरी पुस्तक, हर चिरजा अलग, हर ग्रंथ अलग
@@ -1287,19 +1293,23 @@ for _f in OUT.rglob("*.html"):
     if _h2 != _h:
         _f.write_text(_h2, encoding="utf-8")
 # v73: पूरे पाठ की खोज (/khoj/) और फ़ोन में रखने के बंडल (/pack/)
-import khoj as _khoj
 _khoj.khoj(OUT, kpaath.KHOJ)
 _pt = lambda d_: sorted("/" + f_.parent.relative_to(OUT).as_posix() + "/" for f_ in (OUT / d_).rglob("index.html"))
 _kr = sorted((u_ for u_ in _pt("kosh") if u_.startswith("/kosh/r/")), key=lambda u_: (kpaath.ROW[int(u_.split("/")[3])]["p"] or "~", int(u_.split("/")[3]), u_))
 PACK_V, PACK_B = _khoj.pack(OUT, [("मुख्य", ["/", "/chirja/", "/mata/", "/sahitya/", "/samaj/", "/vishay/", "/about/", "/bhav/", "/special/", "/jagran/", "/pasand/"] + [f"/c/{c['n']}/" for c in D] + _pt("mata") + _pt("samaj") + _pt("vishay") + _pt("bhav")),
     ("साहित्य", _pt("sahitya")), ("सूचियाँ", [u_ for u_ in _pt("kosh") if not u_.startswith("/kosh/r/")]), ("ज्ञान-कोश", _kr)],
-    [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "search-sangrah.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json"))
+    [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json") + sorted((OUT / "chh").glob("*.json")))
 assert 8.4e6 < PACK_B < 11.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 10 MB' बदलें"
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
-(OUT / "version.json").write_text(json.dumps({"v": ASSET_V, "d": DATA_V}), encoding="utf-8")
+# v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
+_SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
+_fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
+JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
+PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
+(OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")
 
 # service worker (src/sw.js): बिना नेट भी 65 चिरजाएँ + मुख्य ग्रंथ
-CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={ASSET_V}", f"/app.js?v={ASSET_V}", f"/tasveer.js?v={ASSET_V}", f"/data.json?v={ASSET_V}-{DATA_V}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
+CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={CSS_V}", f"/app.js?v={JS_V}", f"/tasveer.js?v={JV['/tasveer.js']}", f"/data.json?v={JV['/data.json']}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
 KEEPP = [b_.base for b_ in _books if b_.id in ("hariras", "deviyaan", "isardas-aarti", "isardas-vani")] + ["/jagran/"]
 h = hashlib.sha1()
 for u in CORE:
@@ -1307,7 +1317,7 @@ for u in CORE:
     h.update((q_ / "index.html" if q_.is_dir() else q_).read_bytes())
 ver = h.hexdigest()[:10]
 _sw = (ROOT / "src/sw.js").read_text(encoding="utf-8")
-_sw = _sw.replace('const V = "__V__"', f'const V = "kc-{ver}"').replace("const CORE = __CORE__, PAGES = __PAGES__;", f"const CORE = {json.dumps(CORE)}, PAGES = {json.dumps(KEEPP)};")
+_sw = _sw.replace('const V = "__V__"', f'const V = "kc-{ver}"').replace('const CORE = __CORE__, PAGES = __PAGES__, JV = __JV__, GHR = "__GHAR__";', f"const CORE = {json.dumps(CORE)}, PAGES = {json.dumps(KEEPP)}, JV = {json.dumps(JV)}, GHR = {json.dumps((_SITE.get('awaz') or '').rstrip('/'))};")
 assert "__V__\"" not in _sw and "= __" not in _sw
 (OUT / "sw.js").write_text(ui.min_js(_sw), encoding="utf-8")
 total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())

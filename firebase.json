@@ -63,7 +63,7 @@
         ]
       },
       {
-        "source": "@(app.css|app.js|data.json|qr.js|fb.js|search-bhajan.json|search-sahitya.json|search-ent.json|search-sangrah.json|gaon.json|kalakar.json|kosh.json|kosh-rel.json|mata.json)",
+        "source": "@(app.css|app.js|tasveer.js|data.json|qr.js|fb.js|search-sahitya.json|search-ent.json|gaon.json|kalakar.json|kosh.json|kosh-pata.json|kosh-rel.json|mata.json)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "source": "@(samay|more|khoj)/**",
+        "source": "@(samay|more|khoj|vid|chh)/**",
         "headers": [
           {
             "key": "Cache-Control",
