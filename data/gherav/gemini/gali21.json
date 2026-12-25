@@ -156,27 +156,15 @@
 },
 "v0T3TOridbQ": {
 "id": "v0T3TOridbQ",
-"rakho": true,
-"karan": "सुंधा माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सुंधा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सुंधा माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "lqHDTcdA5HI": {
 "id": "lqHDTcdA5HI",
-"rakho": true,
-"karan": "आशापुरा माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "भर दे झोली आशापुरा माँ",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माता (चौहान कुलदेवी)",
+"m": "gemini-3-flash-preview"
 },
 "9XHZT0n6zRE": {
 "id": "9XHZT0n6zRE",

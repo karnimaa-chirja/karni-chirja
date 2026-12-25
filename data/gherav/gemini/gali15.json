@@ -181,15 +181,9 @@
 },
 "9c34aj9WyVs": {
 "id": "9c34aj9WyVs",
-"rakho": true,
-"karan": "राजल करणी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3-flash-preview"
 },
 "5ZcB8zQBX6k": {
 "id": "5ZcB8zQBX6k",

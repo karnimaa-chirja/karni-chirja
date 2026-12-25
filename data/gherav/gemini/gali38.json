@@ -312,14 +312,14 @@
 "ku6mjQhGmSI": {
 "id": "ku6mjQhGmSI",
 "rakho": true,
-"karan": "राजल करणी माता आशीर्वाद",
+"karan": "राजल माता व करणी माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल करणी माता",
+"devi": "राजल माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "vrNd2f3y6VE": {
 "id": "vrNd2f3y6VE",
@@ -327,11 +327,11 @@
 "karan": "राजल बाईसा भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "कन्हैया अच्छी बजायी रे बांसुरी",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "VfdkslXFfg4": {
 "id": "VfdkslXFfg4",

@@ -642,63 +642,45 @@
 },
 "s2qscUABO9o": {
 "id": "s2qscUABO9o",
-"rakho": true,
-"karan": "बागोरी माता (चारण-शक्ति) भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "बागोरी माता भजन",
-"devi": "बागोरी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बागोरी माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "EjCpX5Zmfd4": {
 "id": "EjCpX5Zmfd4",
 "rakho": true,
 "karan": "करणी माता कीर्तन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "डॉ. गुलाब सिंह जी",
+"artist_english": "Dr. Gulab Singh",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "msaz-LHcaXo": {
 "id": "msaz-LHcaXo",
 "rakho": true,
-"karan": "गात्रड़ माता डेरो",
-"kalakar": "",
-"artist_english": "",
+"karan": "गात्रड़ माता भजन",
+"kalakar": "मित्तल रबारी जी",
+"artist_english": "Mital Rabari",
 "tek": "आवो ने गात्रड़ माँ",
 "devi": "गात्रड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "mLF98AWc0LY": {
 "id": "mLF98AWc0LY",
-"rakho": true,
-"karan": "मोगल धाम",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "समाचार/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "M-4YLQhX3P4": {
 "id": "M-4YLQhX3P4",
-"rakho": true,
-"karan": "मोगल धाम व्लॉग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "ewrm0BzWGEM": {
 "id": "ewrm0BzWGEM",

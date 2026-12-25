@@ -199,15 +199,9 @@
 },
 "lpI_E1ATL9w": {
 "id": "lpI_E1ATL9w",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जानकारी/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "Nigrf4zzWaQ": {
 "id": "Nigrf4zzWaQ",
@@ -225,7 +219,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "pNlS0Bk4OCw": {
 "id": "pNlS0Bk4OCw",

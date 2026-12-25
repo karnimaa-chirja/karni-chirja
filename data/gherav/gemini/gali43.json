@@ -175,15 +175,9 @@
 },
 "ZjPYaTXwaDA": {
 "id": "ZjPYaTXwaDA",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "म्हाने अबके बचाले म्हारी माँ",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य भजन",
+"m": "gemini-3-flash-preview"
 },
 "LFShU1gbiIg": {
 "id": "LFShU1gbiIg",

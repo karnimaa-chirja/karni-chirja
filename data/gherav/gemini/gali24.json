@@ -1443,27 +1443,15 @@
 },
 "c_pZ5BgKgYU": {
 "id": "c_pZ5BgKgYU",
-"rakho": true,
-"karan": "रूपल माता गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "માં રૂપલ નો નેહ જોઈ હૈયું મારૂ હરખે",
-"devi": "रूपल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रूपल माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "nvkd0f_UJMg": {
 "id": "nvkd0f_UJMg",
-"rakho": true,
-"karan": "नागबाई स्तुति",
-"kalakar": "पूनमबेन गढवी जी",
-"artist_english": "Poonamben Gadhvi Ji",
-"tek": "ચાલ છે ચટ કાળી તારી",
-"devi": "नागबाई",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3-flash-preview"
 },
 "H95UojItGp0": {
 "id": "H95UojItGp0",
@@ -1474,14 +1462,14 @@
 "-4LQUyDUGiw": {
 "id": "-4LQUyDUGiw",
 "rakho": true,
-"karan": "आवड़ माता लोक दायरो",
-"kalakar": "देवराज गढ़वी जी",
-"artist_english": "Devraj Gadhvi Ji",
+"karan": "आसबाई माता भजन",
+"kalakar": "देवराज गढवी जी",
+"artist_english": "Devraj Gadhavi",
 "tek": "",
-"devi": "आवड़ माता",
+"devi": "आसबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Dp5zOW8cm5k": {
 "id": "Dp5zOW8cm5k",
@@ -1500,12 +1488,12 @@
 "rakho": true,
 "karan": "तेजल माता आरती",
 "kalakar": "इसरदान गढ़वी जी",
-"artist_english": "Eshardan Gadhavi",
+"artist_english": "Isardan Gadhvi",
 "tek": "તેજલ માંની આરતી",
 "devi": "तेजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "i2mDCWPwO1A": {
 "id": "i2mDCWPwO1A",
@@ -1517,13 +1505,13 @@
 "id": "33JgRO2s8uQ",
 "rakho": true,
 "karan": "मोगल माता भजन",
-"kalakar": "अभयदान गढवी जी",
-"artist_english": "Abhaydan Gadhvi",
-"tek": "મોગલ માં વરે વેલી આવશે",
+"kalakar": "Abhaydan Gadhvi जी व Shivubha Manek जी",
+"artist_english": "Abhaydan Gadhvi and Shivubha Manek",
+"tek": "mogal ma vare veli aavse",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "0vlVOKTVr-Q": {
 "id": "0vlVOKTVr-Q",
@@ -1553,13 +1541,13 @@
 "id": "qnVH0PU7cTw",
 "rakho": true,
 "karan": "मोगल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ghanshyam Zula",
+"tek": "Mogal aave navrat Ramva ta",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dlmetBr3hZc": {
 "id": "dlmetBr3hZc",

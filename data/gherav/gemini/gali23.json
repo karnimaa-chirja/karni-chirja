@@ -480,15 +480,9 @@
 },
 "6DbdHHf6zb8": {
 "id": "6DbdHHf6zb8",
-"rakho": true,
-"karan": "माजीसा चिरजा",
-"kalakar": "उर्मिला बाईसा रतनू हरमाड़ा (जयपुर) जी",
-"artist_english": "Urmila Baisa Ratanu Harmada (Jaipur) Ji",
-"tek": "प्यारो लागे माजीसा महारानी वालो वेश",
-"devi": "माजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "qbTRgdKU6mY": {
 "id": "qbTRgdKU6mY",

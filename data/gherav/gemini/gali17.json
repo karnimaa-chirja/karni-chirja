@@ -1495,15 +1495,9 @@
 },
 "TnZ3wUBCky0": {
 "id": "TnZ3wUBCky0",
-"rakho": true,
-"karan": "भटियाणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "घुमर रमता पधारो जसोल माजीसा",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा (भटियाणी माता)",
+"m": "gemini-3-flash-preview"
 },
 "-IKL4ykO5Xk": {
 "id": "-IKL4ykO5Xk",

@@ -457,63 +457,51 @@
 },
 "8MDlCZdITFA": {
 "id": "8MDlCZdITFA",
-"rakho": true,
-"karan": "डोली वाली माताजी जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "डोली वाली माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "डोली वाली माताजी (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "NxxOflGiXPI": {
 "id": "NxxOflGiXPI",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "मधुबाला राव जी",
+"artist_english": "Madhubala Rao",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "pEZmdds2qQo": {
 "id": "pEZmdds2qQo",
-"rakho": true,
-"karan": "माताजी लूर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोक गीत (लूर)",
+"m": "gemini-3-flash-preview"
 },
 "o13GOyTeccw": {
 "id": "o13GOyTeccw",
 "rakho": true,
 "karan": "बोसण माता भजन",
-"kalakar": "उदयदान जी",
+"kalakar": "Udai Singh जी",
 "artist_english": "Udai Singh",
 "tek": "दोलजी री भागल में बोसण माँ बिराजे",
 "devi": "बोसण माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "adCVz1YyVf8": {
 "id": "adCVz1YyVf8",
 "rakho": true,
 "karan": "हिंगलाज माता भजन",
-"kalakar": "सोनू सिसोदिया जी",
+"kalakar": "sonu sisodiya जी",
 "artist_english": "Sonu Sisodiya",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_RA_mTNNROU": {
 "id": "_RA_mTNNROU",
@@ -536,14 +524,14 @@
 "ymj8K7ux-iA": {
 "id": "ymj8K7ux-iA",
 "rakho": true,
-"karan": "हिंगलाज माता गीत",
-"kalakar": "",
-"artist_english": "",
+"karan": "हिंगलाज माता फागण",
+"kalakar": "Ganesh Devasi जी",
+"artist_english": "Ganesh Devasi",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "mn_E7PxsEeY": {
 "id": "mn_E7PxsEeY",
@@ -559,15 +547,9 @@
 },
 "s5jQIE6rDAM": {
 "id": "s5jQIE6rDAM",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "पिंकी गहलोत जी",
-"artist_english": "Pinky Gehlot Ji",
-"tek": "माता जी रा मंदिर में गालियों हिंडोलों",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "TzMcHMUsa0U": {
 "id": "TzMcHMUsa0U",

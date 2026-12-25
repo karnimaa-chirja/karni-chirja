@@ -687,36 +687,36 @@
 "rakho": true,
 "karan": "हरिरस पाठ",
 "kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "करणी माता",
+"artist_english": "Deepsingh Bhati Deep",
+"tek": "हरिरस नमो",
+"devi": "भगवान",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "6mq8b3VdKX4": {
 "id": "6mq8b3VdKX4",
 "rakho": true,
 "karan": "हरिरस पाठ",
 "kalakar": "दीपसिंह भाटी 'दीप' जी",
-"artist_english": "Deep Singh Bhati 'Deep' Ji",
-"tek": "",
-"devi": "करणी माता",
+"artist_english": "Deepsingh Bhati Deep",
+"tek": "हरिरस सार",
+"devi": "भगवान",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "HLS1QYezQas": {
 "id": "HLS1QYezQas",
 "rakho": true,
-"karan": "माताजी चिरजा",
+"karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "अब सुध लिज्यो म्हारी मात भवानी",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "rsC1hWD-5qE": {
 "id": "rsC1hWD-5qE",
@@ -735,12 +735,12 @@
 "rakho": true,
 "karan": "करणी माता चिरजा",
 "kalakar": "उदयदान जी",
-"artist_english": "Udaydan Ji",
+"artist_english": "Udaydan",
 "tek": "आव रे आव बीठे रा भेरू",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "pTMq3VQ0a34": {
 "id": "pTMq3VQ0a34",

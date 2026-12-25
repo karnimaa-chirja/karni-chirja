@@ -344,26 +344,20 @@
 "B-mjvUE5760": {
 "id": "B-mjvUE5760",
 "rakho": true,
-"karan": "कुलदेवी माँ भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण शक्ति छावली",
+"kalakar": "Madan Rana Udat जी",
+"artist_english": "Madan Rana Udat",
 "tek": "बोल आडो खोल मईया",
-"devi": "कुलदेवी",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "NRdmKS6cVXI": {
 "id": "NRdmKS6cVXI",
-"rakho": true,
-"karan": "सच्चियाय माता भजन",
-"kalakar": "सोनू सिसोदिया जी व हेमराज गोयल जी",
-"artist_english": "Sonu Sisodiya, Hemraj Goyal",
-"tek": "",
-"devi": "सच्चियाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सच्चियाय माता व खेतलाजी",
+"m": "gemini-3-flash-preview"
 },
 "jIxUkfXWrxI": {
 "id": "jIxUkfXWrxI",

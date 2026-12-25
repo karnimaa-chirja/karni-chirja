@@ -1297,15 +1297,9 @@
 },
 "waEtbyBI0IE": {
 "id": "waEtbyBI0IE",
-"rakho": true,
-"karan": "हरषद माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Harshad Maa Sambhaljo Jagdusha No Pokar",
-"devi": "हरषद माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "हर्षद माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "5vL0PyxmheM": {
 "id": "5vL0PyxmheM",
@@ -1316,26 +1310,26 @@
 "qWLX_hgLJIg": {
 "id": "qWLX_hgLJIg",
 "rakho": true,
-"karan": "पिठड़ माता गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "Evi Gandi Re Gir Ma Pithad Mavdi",
-"devi": "पिठड़ माता",
+"karan": "पीथड़ माता भजन",
+"kalakar": "इंदुबेन गढवी जी",
+"artist_english": "Induben Gadhvi",
+"tek": "एवी गांडी रे गीर माँ पीथड़ मावड़ी",
+"devi": "पीथड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "uQe74cOgxWk": {
 "id": "uQe74cOgxWk",
 "rakho": true,
-"karan": "खोडियार माता गरबा",
-"kalakar": "",
-"artist_english": "",
+"karan": "खोड़ियार माता गरबा",
+"kalakar": "Vijya Vaghela जी",
+"artist_english": "Vijya Vaghela",
 "tek": "ગળધરે થી માજી નિસરીયા",
-"devi": "खोडियार माता",
+"devi": "खोड़ियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "nhKqvaN-AmM": {
 "id": "nhKqvaN-AmM",
