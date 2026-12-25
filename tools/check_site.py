@@ -274,6 +274,8 @@ if "--quick" not in sys.argv:
                     except Exception as x: bad.append(f"{u} {w}px: पाठ नहीं खुला {str(x)[:60]}")
                 sw, off = g.evaluate(JS)
                 if sw > 0 or off: bad.append(f"{u} {w}px: बाहर निकला {sw}px {off}")
+                if w == 390 and g.query_selector("nav.hub"):  # v75: "इस पेज पर" के बटन से शीर्षक ऊपर की पट्टी के नीचे न छिपे
+                    for x in g.evaluate("""()=>{const o=[],n=document.querySelector('nav.hub');document.querySelectorAll('nav.hub a[href^="#"]').forEach(a=>{const h=document.querySelector(a.getAttribute('href'));if(!h)return;h.scrollIntoView();if(scrollY+innerHeight<document.documentElement.scrollHeight-2&&h.getBoundingClientRect().top<n.getBoundingClientRect().bottom-1)o.push(a.getAttribute('href'))});scrollTo(0,0);return o}"""): bad.append(f"{u}: {x} दबाने पर शीर्षक छिपता है")
                 dh = g.evaluate(DHK)
                 if dh: bad.append(f"{u} {w}px: ♡ ने अक्षर ढके {dh}")
                 if er: bad.append(f"{u} {w}px: JS {er}")
