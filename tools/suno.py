@@ -99,7 +99,7 @@ def chehra(s, cls="sp"):
     return f'<span class="{cls} pf">{e(re.sub("^(?:डॉ. |डिंगल )", "", n)[0])}</span>'
 def chhota(n): return re.sub(r"\s*\(.*\)$|\s*[“\"].*$", "", n) if n != "दुला भाया “काग” (मूल आवाज़)" else "दुला भाया काग"
 def gol(s): return f'<a class="kvg" href="{B}{s[0]}/">{chehra(s)}<b>{e(chhota(s[1]))}</b><small>{"मूल आवाज़ · " if "मूल" in s[1] else ""}{len(SWAR[s[1]])} वीडियो</small></a>'
-def aawazen(): return [s for s in AAWAZ if len(SWAR[s[1]]) >= 4]
+def aawazen(): return [s for s in AAWAZ if len(SWAR[s[1]]) >= (2 if "मूल" in s[1] else 4)]
 
 
 def tarah_tile(t): return f'<a class="kt" href="{B}{t[0]}/"><span class="ki">{ui.ic(t[3])}</span><b>{t[2]}</b><small>{len(PRAK[t[1]]):,} वीडियो</small></a>'
@@ -148,6 +148,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
             + f'<div class="santhero">{chehra(s, "sp big")}<div><h2>{e(s[1])}</h2><small>{len(L)} वीडियो</small></div></div>'
             + (f'<a class="card srow" href="{ku}"><span class="n">{ui.ic("book")}</span><span class="ax"><b>इनकी रचनाएँ पढ़िए</b><small>पूरा पाठ, परिचय और लेख</small></span><i class="cv">›</i></a>' if ku else "")
             + hiss + ((f'<h2 class="sec">और भी</h2>' if hiss else "") + C["more"]([card(r) for r in chh], f"suno-{s[0]}", 24) if chh else "")
+            + (patti("इनकी रचनाएँ और इन पर, दूसरों की आवाज़ में", [r for r in KAVI.get("k:" + s[3], []) if r[2] != s[1]], s[0] + "-aur", 10) if s[3] else "")
             + f'<h2 class="sec">दूसरी आवाज़ें</h2><div class="hs kvs">{"".join(gol(x) for x in A if x is not s)}</div>', B, chhota(s[1]), f"{len(L)} वीडियो")
     return urls
 

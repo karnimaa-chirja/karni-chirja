@@ -26,12 +26,12 @@ def keys(s):
         if len(_M[w]) > 1: o.append(_M[w])
     return o
 def kachchi():
-    V = {}
+    V = {}; f = ROOT / "data/gherav/sahitya-jaanch.csv"; JC = {r["id"]: r for r in csv.DictReader(open(f, encoding="utf-8"))} if f.exists() else {}  # tools/yt_jaanch.py: जो साइट पर नहीं चलते, वे बाहर; views ताज़ा
     for f in [*sorted(glob.glob(str(ROOT / "data/gherav/sahitya/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/geet/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/api/*.csv"))), *sorted(glob.glob(str(ROOT / "data/gherav/gali*/all.csv")))]:
         for r in csv.DictReader(open(f, encoding="utf-8-sig")):
             m = re.search(r"(?:v=|youtu\.be/|^)([\w-]{11})(?:$|[&?])", r.get("youtube_link") or r.get("id") or "")
-            if m and m[1] not in V and r.get("embed", "") not in ("False", "false"):
-                V[m[1]] = ((r.get("वीडियो_शीर्षक") or r.get("शीर्षक") or "").strip(), nz(r.get("चैनल")).strip(), int(re.sub(r"\D", "", r.get("views") or "") or 0), r.get("अवधि") or "", r.get("अपलोड_तारीख") or r.get("तारीख") or "", r.get("विवरण") or "")
+            if m and m[1] not in V and r.get("embed", "") not in ("False", "false") and JC.get(m[1], {}).get("चलेगा") != "0":
+                V[m[1]] = ((r.get("वीडियो_शीर्षक") or r.get("शीर्षक") or "").strip(), nz(r.get("चैनल")).strip(), int(re.sub(r"\D", "", JC.get(m[1], r).get("views") or r.get("views") or "") or 0), r.get("अवधि") or "", r.get("अपलोड_तारीख") or r.get("तारीख") or "", r.get("विवरण") or "")
     return V
 def rachnayen():
     """हर रचना की पंक्तियाँ: "कवि/रचना" (data/sangrah) और "k/पोस्ट" (ज्ञान-कोश)"""
