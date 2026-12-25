@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       gali:
-        description: "गली नंबर (जैसे 6), दायरा (जैसे 7-12), khoj (नए चैनल), या geet (एक रचना के वीडियो)"
+        description: "गली नंबर (जैसे 6), दायरा (जैसे 7-12), khoj (नए चैनल), geet (एक रचना के वीडियो), या sahitya (कवि, ग्रंथ, छंद)"
         required: true
         default: "6"
       gemini:
@@ -31,9 +31,9 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
-          if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; elif [ "${{ github.event.inputs.gali }}" = "geet" ]; then python3 tools/yt_geet.py; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
+          if [ "${{ github.event.inputs.gali }}" = "khoj" ]; then python3 tools/yt_khoj.py; elif [ "${{ github.event.inputs.gali }}" = "geet" ]; then python3 tools/yt_geet.py; elif [ "${{ github.event.inputs.gali }}" = "sahitya" ]; then python3 tools/yt_sahitya.py; else python3 tools/yt_api.py "${{ github.event.inputs.gali }}"; fi
       - name: Gemini से पढ़वाना (गायक, टेर, माँ)
-        if: always() && github.event.inputs.gali != 'khoj' && github.event.inputs.gali != 'geet' && github.event.inputs.gemini != 'nahi'
+        if: always() && github.event.inputs.gali != 'khoj' && github.event.inputs.gali != 'geet' && github.event.inputs.gali != 'sahitya' && github.event.inputs.gemini != 'nahi'
         timeout-minutes: 150
         continue-on-error: true
         env:
