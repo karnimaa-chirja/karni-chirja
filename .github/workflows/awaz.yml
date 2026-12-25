@@ -2,8 +2,9 @@ name: दूसरा घर — पूरी साइट की प्रत�
 # v74: Firebase का मुफ़्त हिस्सा महीने का 10 GB है, GitHub Pages का 100 GB. आवाज़, चित्र, PDF और "पूरी साइट फ़ोन में" के बंडल फ़ोन पहले यहीं से लेते हैं
 # (src/sw.js, src/app.js ghOk). Firebase कभी बंद हो जाए तो पेज भी यहीं से. लोग यह पता सीधे खोलें तो असली साइट पर पहुँचते हैं.
 # चालू करने के लिए एक बार: Settings → Pages → Source = GitHub Actions. तब तक यह काम अपने-आप छूट जाता है, गलती नहीं देता. ब्योरा: docs/awaz-ghar.md
+# push में "paths" जान-बूझकर नहीं: GitHub सिर्फ़ पहली 300 बदली फ़ाइलें देखता है और हमारे push में हज़ारों होती हैं, तो यह काम चुपचाप छूट जाता. बदला या नहीं, यह version.json से देखते हैं.
 on:
-  push: { branches: [main], paths: ["public/**", ".github/workflows/awaz.yml"] }
+  push: { branches: [main] }
   workflow_dispatch: {}
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -13,10 +14,19 @@ jobs:
     outputs: { chalu: "${{ steps.d.outputs.chalu }}" }
     steps:
       - id: d
-        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", S: "${{ github.sha }}", E: "${{ github.event_name }}" }
         run: |
-          if gh api "repos/$R/pages" > /dev/null 2>&1; then echo "chalu=ha" >> "$GITHUB_OUTPUT"
-          else echo "chalu=nahi" >> "$GITHUB_OUTPUT"; echo "::notice::Pages अभी चालू नहीं. Settings → Pages → Source में GitHub Actions चुनें"; fi
+          P=$(gh api "repos/$R/pages" -q .html_url 2>/dev/null) || P=""
+          if [ -z "$P" ]; then
+            echo "chalu=nahi" >> "$GITHUB_OUTPUT"; echo "::notice::Pages अभी चालू नहीं. Settings → Pages → Source में GitHub Actions चुनें"; exit 0
+          fi
+          gh api "repos/$R/contents/public/version.json?ref=$S" -H "Accept: application/vnd.github.raw" > naya.json
+          curl -fsSL --max-time 30 "${P%/}/version.json?t=$S" > purana.json || true
+          if [ "$E" = push ] && cmp -s naya.json purana.json; then
+            echo "chalu=nahi" >> "$GITHUB_OUTPUT"; echo "::notice::वहाँ वाली प्रति पहले से ठीक आज वाली है"
+          else
+            echo "chalu=ha" >> "$GITHUB_OUTPUT"
+          fi
   awaz:
     needs: dekho
     if: needs.dekho.outputs.chalu == 'ha'

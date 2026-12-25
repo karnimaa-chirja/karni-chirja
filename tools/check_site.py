@@ -123,7 +123,7 @@ for t in _TS:
     for j in [t["id"]] + [a["id"] for a in t.get("और", [])]:
         w, hh, _, mw, mh = _NP[j]; kb = (OUT / f"img/purani/{j}.webp").stat().st_size // 1024
         if w < 740 or w * hh < .75 * mw * mh or kb > 420: bad.append(f"तस्वीर {j}: {w}×{hh}, मूल {mw}×{mh}, {kb} KB")
-        if f'data-bada="' not in h or f'src="/img/purani/{j}.webp"' not in h: bad.append(f"तस्वीर {j} अपने पेज {u} पर नहीं")
+        if f'data-bada="' not in h or f'src="/img/purani/{j}.webp?v=' not in h: bad.append(f"तस्वीर {j} अपने पेज {u} पर नहीं")
 for f in OUT.rglob("index.html"):  # बड़ी तस्वीर सूची, कवि, शाखा या मुख्य पेज पर न चढ़े
     if f.parent.parent != OUT / "samaj/tasveer" and re.search(r'src="/img/purani/(?![^"]*-(?:s|chehra)\.webp)', f.read_text(encoding="utf-8")): bad.append(f"बड़ी तस्वीर ग़लत पेज पर: {f.parent.relative_to(OUT)}")
 print(f"संग्रह: {len(_K)} कवि, {len(_RN)} रचनाएँ, {len(_V)} विषय, {len(_TS)} पुरखों की {len(_NP)} तस्वीरें जाँची")
@@ -167,7 +167,7 @@ for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.h
     if "/img/kosh/" not in h: continue
     n = h.count('<img src="/img/kosh/'); L = re.findall(r'<a class="gbd" href="(/img/kosh/[^"]+)" data-bada="[^"]+"><img src="/img/kosh/', h)
     if len(L) != n: bad.append(f"चित्र बड़ा नहीं खुलता या बिना नाम: {f.parent.relative_to(OUT)} ({len(L)}/{n})")
-    bad.extend(f"चित्र की फ़ाइल नहीं: {x}" for x in L if not (OUT / x[1:]).exists())
+    bad.extend(f"चित्र की फ़ाइल नहीं: {x}" for x in L if not exists(x))
 for f in (OUT / "app.js", OUT / "kosh-rel.json"):
     if re.search(r"https://charans\.org(?!\\)", f.read_text(encoding="utf-8")): bad.append(f"{f.name} में charans.org का लिंक")
 _PK = json.load(open(OUT / "pack/suchi.json", encoding="utf-8")); _pk = {u for p in _PK["p"] for u in p[2]}
@@ -203,7 +203,13 @@ for f in ("hariras", "deviyaan"):
     J = json.load(open(OUT / f"samay/{f}.json", encoding="utf-8")); w = OUT / J["srcs"][0][0].split("?")[0].strip("/")
     if J.get("tk") != _ws.suchi(w) or J["tk"][1] != w.stat().st_size or w.read_bytes()[J["tk"][3][5]:J["tk"][3][5] + 4] != b"\x1fC\xb6u": bad.append(f"{f}: आवाज़ की विषय-सूची फ़ाइल से नहीं मिलती")
 for x in re.findall(r'data-lz="([^"]+)"', _H0):
-    if not (OUT / x.strip("/")).exists(): bad.append(f"मुख्य पेज का चित्र नहीं: {x}")
+    if not exists(x): bad.append(f"मुख्य पेज का चित्र नहीं: {x}")
+_IH = {}; _IR = re.compile(r"""["'(](/img/[\w./-]+\.(?:webp|png|jpe?g))(\?v=([0-9a-f]{8}))?["')\\]""")  # हर चित्र के पते में उसी फ़ाइल की मुहर
+for f in [*OUT.rglob("*.html"), *OUT.rglob("*.json")]:
+    for p, q, v in _IR.findall(f.read_text(encoding="utf-8")):
+        if p not in _IH: _IH[p] = _h8((OUT / p[1:]).read_bytes()) if (OUT / p[1:]).exists() else "?"
+        if (v or q) if p.startswith("/img/j/") else v != _IH[p]: bad.append(f"चित्र की मुहर ग़लत या नहीं: {p}{q} — {f.relative_to(OUT)}")
+if not re.fullmatch("[0-9a-f]{8}", _VJ.get("m", "")): bad.append("version.json में m (चित्र, आवाज़, PDF की मुहर) नहीं")
 print(f"मुहरें {len(_VJ['j']) + 2}; वीडियो-खोज {_nv:,} नाम, छंद-खोज {_nc:,} छंद; आवाज़ के टुकड़े ठीक")
 for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"}), ("liveआरती", {"live", "liv", "rti"})):  # app.js rk() जैसी ही चाबी
     if not set(_kj.shabd(a)) & z: bad.append(f"खोज की चाबी अलग: {a} → {set(_kj.shabd(a))}")
@@ -229,6 +235,7 @@ if "--quick" not in sys.argv:
         bad.append(f"{sec} सेकंड में नहीं हुआ: {js[:70]}")
     with sync_playwright() as p:
         b = p.chromium.launch()
+        DHK = """()=>{const o=[];document.querySelectorAll('.vfh').forEach(h=>{const a=h.getBoundingClientRect(),w=document.createTreeWalker(h.parentElement,4);let n;if(a.width)while(n=w.nextNode()){if(h.contains(n)||!n.data.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const b of r.getClientRects())if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>6){o.push(n.data.trim().slice(0,30));break}}});return o.slice(0,3)}"""
         for w in (360, 390):
             c = b.new_context(viewport={"width": w, "height": 780}, is_mobile=True, has_touch=True, service_workers="block")
             c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
@@ -244,6 +251,8 @@ if "--quick" not in sys.argv:
                     except Exception as x: bad.append(f"{u} {w}px: पाठ नहीं खुला {str(x)[:60]}")
                 sw, off = g.evaluate(JS)
                 if sw > 0 or off: bad.append(f"{u} {w}px: बाहर निकला {sw}px {off}")
+                dh = g.evaluate(DHK)
+                if dh: bad.append(f"{u} {w}px: ♡ ने अक्षर ढके {dh}")
                 if er: bad.append(f"{u} {w}px: JS {er}")
                 g.close()
             c.close()

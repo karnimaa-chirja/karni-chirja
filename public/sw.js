@@ -1,14 +1,18 @@
-const V = "kc-f3972a9c6d", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=0931d7ed", "/app.js?v=b9e8747a", "/tasveer.js?v=d08bdeb7", "/data.json?v=95b04b35", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"], JV = {"/data.json": "95b04b35", "/gaon.json": "72ef5419", "/kalakar.json": "92fe5a77", "/kosh-pata.json": "6b0a71d0", "/kosh-rel.json": "1b312c75", "/kosh.json": "0d910b7e", "/mata.json": "7ee349e7", "/search-ent.json": "6fc0b497", "/search-sahitya.json": "6220349d", "/khoj/": "cba90f6b", "/vid/": "23647550", "/chh/": "41e425ae", "/more/": "f4fa9119", "/tasveer.js": "d08bdeb7", "/qr.js": "bdab803f", "/fb.js": "dc2cb4e2", "/img/jharokha.svg": "26b46f9d"}, GHR = "https://karnimaa-chirja.github.io/karni-chirja";
+const V = "kc-62294e699b", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=0931d7ed", "/app.js?v=35080557", "/tasveer.js?v=d08bdeb7", "/data.json?v=95b04b35", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"], JV = {"/data.json": "95b04b35", "/gaon.json": "72ef5419", "/kalakar.json": "92fe5a77", "/kosh-pata.json": "6b0a71d0", "/kosh-rel.json": "1b312c75", "/kosh.json": "0d910b7e", "/mata.json": "7ee349e7", "/search-ent.json": "6fc0b497", "/search-sahitya.json": "6220349d", "/khoj/": "cba90f6b", "/vid/": "23647550", "/chh/": "41e425ae", "/more/": "f4fa9119", "/tasveer.js": "d08bdeb7", "/qr.js": "bdab803f", "/fb.js": "dc2cb4e2", "/img/jharokha.svg": "26b46f9d"}, GHR = "https://karnimaa-chirja.github.io/karni-chirja";
 const PURANA = k => /^kc-[0-9a-f]{10}$/.test(k) && k !== V; // पिछले संस्करण का भंडार
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 const mohar = p => JV[p] || JV[p.replace(/[^/]*$/, "")]; // इस फ़ाइल या इसके फ़ोल्डर की आज की मुहर
 let GH = null; // app.js दिन में एक बार देखकर बताता है कि वहाँ पहुँच है या नहीं
 const ghPadho = async () => { if (GH === null) { const m = await (await caches.open(KEEP)).match("/__gh"); GH = !!m && (await m.text()) === "1"; } return GH; };
-const dusra = (p, ms) => new Promise((ok, no) => { // वहाँ की फ़ाइल; न मिले तो मना (404), अटके या पहुँच न हो तो मना (0)
+const chhap = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-1", await b.arrayBuffer())).slice(0, 4)].map(x => x.toString(16).padStart(2, "0")).join("");
+const dusra = (p, ms, v) => new Promise((ok, no) => { // वहाँ की फ़ाइल; न मिले तो मना (404), मुहर v से अलग निकले यानी वह प्रति पुरानी है तो मना (409), अटके या पहुँच न हो तो मना (0)
 if (!GHR || navigator.onLine === false) return no(0);
 const t = setTimeout(() => no(0), ms || 5000);
-fetch(GHR + p, { mode: "cors", credentials: "omit" }).then(r => r.ok ? r.blob().then(b => { clearTimeout(t); ok(new Response(b, { headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream" } })); }) : no(r.status)).catch(() => no(0));
+fetch(GHR + p, { mode: "cors", credentials: "omit" }).then(async r => {
+if (!r.ok) return no(r.status); const b = await r.blob(); if (v && await chhap(b) !== v) return no(409);
+clearTimeout(t); ok(new Response(b, { headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream" } }));
+}).catch(() => no(0));
 });
 const ghLikho = x => { GH = x; return caches.open(KEEP).then(c => c.put("/__gh", new Response(x ? "1" : ""))); };
 const ghBand = async () => { if (!GH) return; await ghLikho(false); for (const c of await self.clients.matchAll()) c.postMessage({ gh: 0 }); }; // वहाँ अटका: कुछ घंटे सब अपनी जगह से (app.js दोबारा देखेगा)
@@ -96,7 +100,7 @@ async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का
 const h = pakka && await caches.match(r); if (h) return h;
 const chi = /^\/img\//.test(u.pathname);
 const rakho = res => { if (/-b\.webp$/.test(u.pathname)) return res; const c = res.clone(); e.waitUntil(caches.open(chi ? CHI : V).then(x => x.put(r, c)).catch(() => {})); return res; };
-if (chi && await ghPadho()) { const g = await dusra(u.pathname, 4000).catch(x => { if (x !== 404) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
+if (chi && await ghPadho()) { const g = await dusra(u.pathname, 4000, u.searchParams.get("v")).catch(x => { if (x !== 404 && x !== 409) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
 try {
 const res = await fetch(r);
 if (res.ok) return res.redirected ? res : rakho(res);

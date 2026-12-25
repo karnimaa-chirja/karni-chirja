@@ -1292,6 +1292,15 @@ for _f in OUT.rglob("*.html"):
     _h2 = _re.sub(r'(href="[^"?]+\.pdf)"', rf'\1?v={_pv}"', _h)
     if _h2 != _h:
         _f.write_text(_h2, encoding="utf-8")
+# v74: हर चित्र के पते में उसकी अपनी मुहर (फ़ाइल का sha1). तस्वीर बदले तो पता बदले (फ़ोन एक पते का चित्र साल भर रखता है), और GitHub वाली प्रति से आया चित्र
+# sw.js इसी मुहर से परखता है. /img/j/ के नाम में छाप पहले से है. बंडल और version.json इसके बाद ही बनें
+_IMR, _IMH = _re.compile(r"""(["'(])(/img/(?!j/)[\w./-]+\.(?:webp|png|jpe?g))(?=["')\\])"""), {}
+def _im(m):
+    if m[2] not in _IMH: _IMH[m[2]] = _mh(m[2][1:])
+    return f"{m[1]}{m[2]}?v={_IMH[m[2]]}"
+for _f in [*OUT.rglob("*.html"), *OUT.rglob("*.json")]:
+    _h = _f.read_text(encoding="utf-8")
+    if "/img/" in _h and (_h2 := _IMR.sub(_im, _h)) != _h: _f.write_text(_h2, encoding="utf-8")
 # v73: पूरे पाठ की खोज (/khoj/) और फ़ोन में रखने के बंडल (/pack/)
 _khoj.khoj(OUT, kpaath.KHOJ)
 _pt = lambda d_: sorted("/" + f_.parent.relative_to(OUT).as_posix() + "/" for f_ in (OUT / d_).rglob("index.html"))
@@ -1301,15 +1310,16 @@ PACK_V, PACK_B = _khoj.pack(OUT, [("मुख्य", ["/", "/chirja/", "/mata/"
     [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json") + sorted((OUT / "chh").glob("*.json")))
 assert 8.4e6 < PACK_B < 11.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 10 MB' बदलें"
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
-# v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
+# v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
 _fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
 JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
 PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
-(OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")
+BHARI_V = hashlib.sha1(b"".join(f_.relative_to(OUT).as_posix().encode() + hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("*")) if f_.is_file() and f_.suffix != ".html" and f_.name not in ("version.json", "sw.js"))).hexdigest()[:8]
+(OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "m": BHARI_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")
 
 # service worker (src/sw.js): बिना नेट भी 65 चिरजाएँ + मुख्य ग्रंथ
-CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={CSS_V}", f"/app.js?v={JS_V}", f"/tasveer.js?v={JV['/tasveer.js']}", f"/data.json?v={JV['/data.json']}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
+CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={CSS_V}", f"/app.js?v={JS_V}", f"/tasveer.js?v={JV['/tasveer.js']}", f"/data.json?v={JV['/data.json']}", "/fonts/yatra.woff2", _IMR.sub(_im, f'"{SLIDES[0][0]}"')[1:-1] if SLIDES else "/icon-192.png", "/chirja/"]
 KEEPP = [b_.base for b_ in _books if b_.id in ("hariras", "deviyaan", "isardas-aarti", "isardas-vani")] + ["/jagran/"]
 h = hashlib.sha1()
 for u in CORE:

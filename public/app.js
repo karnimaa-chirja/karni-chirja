@@ -22,20 +22,27 @@ if (!j || !j.j) throw 0; VJ = j; window.__kcVJ = { j: j, t: Date.now() }; store.
 function uv(u) { var j = (VJ && VJ.j) || {}; return u + "?v=" + (j[u] || j[u.replace(/[^\/]*$/, "")] || VER); }
 function getJ(u) { return verLao().then(function () { return fetch(uv(u)); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
 function bachat() { return !!(VJ && VJ.b); } // data/site.json "bachat": महीने का हिस्सा खत्म होने को हो तब
-var PGH = "https://karnimaa-chirja.github.io/karni-chirja", GHP = null;
+var PGH = "https://karnimaa-chirja.github.io/karni-chirja", GHP = null, GHS = "";
+function sanskaran(j) { return j && j.d ? [j.v, j.c, j.d, j.m].join("-") : ""; }
+function ghHai() { if (!PGH || store.get("gh", "") !== "1") return false; var j = VJ; if (!j) try { j = JSON.parse(store.get("vj", "null")); } catch (e) {} return store.get("ghv", "") === sanskaran(j); }
 try { navigator.serviceWorker.addEventListener("message", function (e) { if (live() && e.data && e.data.gh === 0) { store.set("gh", "0"); store.set("ght", String(Date.now())); } }); } catch (e) {}
 docOn("click", function (e) { // PDF (पूरी पुस्तक 5 MB) भी वहाँ से
-var a = e.target.closest && e.target.closest('a[href*=".pdf"]'), u = a && a.getAttribute("href"); if (!u || u[0] !== "/" || !PGH || store.get("gh", "") !== "1") return; a.href = PGH + u.split("?")[0]; a.target = "_blank"; a.rel = "noopener";
+var a = e.target.closest && e.target.closest('a[href*=".pdf"]'), u = a && a.getAttribute("href"); if (!u || u[0] !== "/" || !ghHai()) return; a.href = PGH + u.split("?")[0]; a.target = "_blank"; a.rel = "noopener";
 }, true);
 function swKaho(m) { try { var S = navigator.serviceWorker; if (S && S.controller) S.controller.postMessage(m); } catch (e) {} }
 function ghOk() {
-var v = store.get("gh", ""), t = Date.now() - +store.get("ght", "0"); if (!PGH || navigator.onLine === false) return Promise.resolve(0);
-if (v !== "" && t < (v === "1" ? 864e5 : 108e5)) return Promise.resolve(+v);
+if (!PGH || navigator.onLine === false) return Promise.resolve(0);
+return verLao().then(function (V0) {
+var me = sanskaran(V0), v = store.get("gh", ""), t = Date.now() - +store.get("ght", "0");
+if (v !== "" && store.get("ghv", "") === me && t < (v === "1" ? 864e5 : 108e5)) return +v;
 return GHP || (GHP = new Promise(function (ok) {
-var d = 0; function end(x) { if (d) return; d = 1; GHP = null; store.set("gh", String(x)); store.set("ght", String(Date.now())); swKaho({ gh: x }); ok(x); }
-setTimeout(function () { end(0); }, 6000);
-fetch(PGH + "/version.json?t=" + Math.floor(Date.now() / 36e5), { cache: "no-store", credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { end(j && j.v ? 1 : 0); }, function () { end(0); });
+var d = 0; function end(x, s, der) { if (d) return; d = 1; GHP = null; GHS = s; store.set("gh", String(x)); store.set("ghv", me); store.set("ght", String(Date.now() - (der || 0))); swKaho({ gh: x }); ok(x); }
+setTimeout(function () { end(0, "नहीं खुलती"); }, 6000);
+fetch(PGH + "/version.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store", credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+if (me && sanskaran(j) === me) end(1, "खुलती है और आज वाली ही है"); else end(0, "खुलती है, पर अभी पिछली वाली है", 96e5); // नया संस्करण वहाँ पहुँचने में कुछ मिनट: 20 मिनट बाद फिर देखेंगे
+}, function () { end(0, "नहीं खुलती"); });
 }));
+});
 }
 var DPp = null;
 function DP() { return D ? Promise.resolve(D) : DPp || (DPp = getJ("/data.json").then(function (d) { D = d; return d; }, function (e) { DPp = null; throw e; })); }
@@ -100,7 +107,7 @@ return i < 0;
 }
 function paintVfav() { // v43: कुछ बदला हो तभी DOM छुओ (पहले यह काम हर 0.12 सेकंड बेवजह दोहराता था)
 var l = vfavs(), set = {}; l.forEach(function (f) { set[f.v] = 1; });
-[].forEach.call(document.querySelectorAll("button.bj:not(.kplay):not(.lp):not(.cth)"), function (b) {
+[].forEach.call(document.querySelectorAll("button.bj:not(.kplay):not(.lp):not(.cth):not(.bjs)"), function (b) { // .bjs = ग्रंथ के पेज का छोटा "सुनें" बटन: उस पर ♡ अक्षर ढकता था
 var h = b.querySelector(".vfh");
 if (!h) { h = document.createElement("span"); h.className = "vfh"; h.setAttribute("role", "button"); h.setAttribute("aria-label", "पसंद के वीडियो में जोड़ें"); h.innerHTML = ic("heart"); b.appendChild(h); }
 var on = !!set[b.getAttribute("data-v")]; if (h.classList.contains("on") !== on) h.classList.toggle("on", on);
@@ -1353,7 +1360,7 @@ var src = b.getAttribute("data-src"), A = window.__kcAU;
 ga("audio_play", { item_id: b.getAttribute("data-u"), title: b.getAttribute("data-ti") });
 if (!A || A.__src !== src) {
 if (A) A.pause();
-var gh = !!PGH && store.get("gh", "") === "1"; A = new Audio(gh ? PGH + src : src); A.preload = "auto"; A.__src = src; A.__do = gh ? src : PGH && PGH + src; window.__kcAU = A; // v74: एक जगह न खुले तो दूसरी से
+var gh = ghHai(); A = new Audio(gh ? PGH + src : src); A.preload = "auto"; A.__src = src; A.__do = gh ? src : PGH && PGH + src; window.__kcAU = A; // v74: एक जगह न खुले तो दूसरी से
 ["timeupdate", "play", "pause", "loadedmetadata", "seeked"].forEach(function (ev) { A.addEventListener(ev, function () { audPaint(A); }); });
 A.addEventListener("ended", function () { audPaint(A); toast("🙏 वांणी पूरी हुई"); });
 A.addEventListener("error", function () { var u = A.__do, t = A.currentTime; if (!u) { toast("ऑडियो नहीं चला — नेट जाँचें"); return; } A.__do = ""; A.src = u; if (t) A.currentTime = t; A.play().catch(function () {}); });
@@ -1569,7 +1576,7 @@ if (!on) { S.A.pause(); return; }
 var p = S.A.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === "NotAllowedError") { S.want = false; if (window.__kcSA === S) saPaint(S, true); } });
 }
 function awSuchi(J) { // इस फ़ोन में जो बजे, हल्की पहले. v74: GitHub पहुँच में हो तो पहले वहाँ से; न हो तो अपनी, और वह भी न खुले तो आख़िर में GitHub
-var A = document.createElement("audio"), L = (J.srcs || [[J.src, "audio/mp4"]]).filter(function (x) { return A.canPlayType(x[1]); }), gh = store.get("gh", "") === "1", G; if (!L.length) L = [[J.src, "audio/mp4"]];
+var A = document.createElement("audio"), L = (J.srcs || [[J.src, "audio/mp4"]]).filter(function (x) { return A.canPlayType(x[1]); }), gh = ghHai(), G; if (!L.length) L = [[J.src, "audio/mp4"]];
 G = PGH ? L.map(function (x) { return [PGH + x[0].split("?")[0], x[1]]; }) : [];
 return J._fon ? L : bachat() ? (gh ? G : []) : gh ? G.concat(L) : L.concat(G);
 }
@@ -1607,7 +1614,7 @@ var L = awSuchi(J), A = S.A = new Audio(); kr = kr || 0; A.preload = "auto"; A.d
 if (J.tk && !J._fon && !S.sidha && /webm/.test(L[kr][1]) && window.MediaSource && MediaSource.isTypeSupported && MediaSource.isTypeSupported(L[kr][1])) saTukde(S, A, L[kr][0], J.tk, function () { S.sidha = 1; var t = saNow(S); if (t > 0.5) S.sk = t; saAwaz(S, J, kr); });
 else A.src = L[kr][0];
 var on = function (k, f) { A.addEventListener(k, function () { if (window.__kcSA === S && S.A === A) f(); }); };
-var wahan = !!PGH && L[kr][0].indexOf(PGH) === 0 && store.get("gh", "") === "1" && !bachat(); // GitHub से चल रही है; वहाँ न खुले या अटके तो अपनी जगह से, शुरू की हल्की फ़ाइल से
+var wahan = !!PGH && L[kr][0].indexOf(PGH) === 0 && ghHai() && !bachat(); // GitHub से चल रही है; वहाँ न खुले या अटके तो अपनी जगह से, शुरू की हल्की फ़ाइल से
 function idhar() { store.set("gh", "0"); store.set("ght", String(Date.now())); swKaho({ gh: 0 }); S.A = null; A.removeAttribute("src"); A.load(); saAwaz(S, J, 0); }
 if (wahan) setTimeout(function () { if (window.__kcSA === S && S.A === A && A.readyState < 1) idhar(); }, 7000);
 on("loadedmetadata", function () { A.playbackRate = S.rate; if (S.sk !== null) A.currentTime = S.sk; });
@@ -2436,7 +2443,7 @@ if (!/[?&]jaanch=1/.test(location.search)) return; var J = {}, b = document.crea
 function likho(k, v) { J[k] = v; b.textContent = "जाँच\n" + Object.keys(J).map(function (k) { return k + ": " + J[k]; }).join("\n"); }
 likho("app", VER + " / " + CSSV); likho("बिना नेट वाला काम", navigator.serviceWorker && navigator.serviceWorker.controller ? "चालू" : "अभी नहीं");
 likho("टुकड़ों में आवाज़", window.MediaSource && MediaSource.isTypeSupported('audio/webm; codecs="opus"') ? "यह फ़ोन चला सकता है" : "यह फ़ोन नहीं चला सकता, सीधे चलेगी"); likho("GitHub वाली प्रति", "देख रहे हैं…"); store.set("ght", "0");
-ghOk().then(function (x) { likho("GitHub वाली प्रति", x ? "खुलती है" : "नहीं खुलती (Firebase से चल रहा है)"); });
+ghOk().then(function (x) { likho("GitHub वाली प्रति", GHS + (x ? "" : " (सब Firebase से चल रहा है)")); });
 fetch("/audio/deviyaan-narayandan.webm", { headers: { Range: "bytes=0-499" } }).then(function (r) { likho("आवाज़ का छोटा टुकड़ा", r.status === 206 ? "मिलता है (" + r.headers.get("content-range") + ")" : "नहीं, जवाब " + r.status); });
 if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) { likho("फ़ोन में रखा", (e.usage / 1e6).toFixed(1) + " MB"); });
 setInterval(function () {
@@ -2448,7 +2455,7 @@ if (A) likho("आवाज़", (/^blob/.test(A.currentSrc) ? "टुकड़�
 function swChalu() {
 if (swChalu.h || !("serviceWorker" in navigator)) return; swChalu.h = 1;
 navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
-var gh = store.get("gh", ""); if (gh !== "" && r.active) r.active.postMessage({ gh: +gh });
+var gh = store.get("gh", ""); if (gh !== "" && r.active) r.active.postMessage({ gh: ghHai() ? 1 : 0 });
 setTimeout(function () { if (live() && !document.hidden) { ghOk(); granthRakho(r); } }, 7000);
 }).catch(function () { swChalu.h = 0; });
 }
