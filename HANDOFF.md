@@ -69,7 +69,7 @@ data/bhajan.json में:
 - पूरी योजना/इतिहास: PLAN.md (v12–v23)। हर बदलाव से पहले PLAN.md में लिखो, फिर काम।
 - चिरजा-वीडियो: data/bhajan.json (2,525) ← CSV data/bhajan-csv/*.csv, जोड़ो: `python3 tools/bhajan_import.py data/bhajan-csv/<file>.csv`
 - क्रम: ⭐ (नारायणदान जी, रतनदान जी, गोविंददान जी) → चारण → चैनल → अन्य; "शायद" हमेशा बाद में; बराबरी में views।
-- माँ की पहचान: build.py PRIM/prim_of/bprim — एक भजन = एक मुख्य माँ, टेर में सबसे पहले आई माँ; अंदाज़े से नहीं।
+- माँ की पहचान: tools/maa.py (PRIM, NAAM0, prim_of) और build.py bprim — एक भजन = एक मुख्य माँ, टेर में सबसे पहले आई माँ; अंदाज़े से नहीं।
 - UI में "भजन" नहीं, "चिरजा" लिखो।
 - तस्वीरें: `python3 tools/add_img.py <फ़ाइल> devi/<slug>` (Gemini ✦ हटाता है) — नाम docs/chhote-photo-prompts.md में।
 - बिल्ड: `python3 tools/build.py`; push → GitHub Action → Firebase (karni-chirja.web.app)। पाठ verbatim जाँच हर बिल्ड में।

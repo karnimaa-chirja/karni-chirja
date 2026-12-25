@@ -2183,8 +2183,8 @@
       var v = q.value.trim(); if (v.length < 2) { out.innerHTML = ""; return; }
       var h = find(G, qk(v)), n = h.length;
       out.innerHTML = '<div class="box kbx"><div class="khead">' + (n ? n + (n > 1 ? " गाँव मिले" : " गाँव मिला") : "यह नाम सूची में नहीं मिला। दूसरी वर्तनी से देखिए।") + '</div><ul class="list">' + h.slice(0, 60).map(function (r) {
-        var g = r.e.x, k = KG[g[0]] || [];
-        return '<li><a href="https://charans.org/villages/?DistrictID=' + (J[g[2]] || "") + '" target="_blank" rel="noopener"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1] && g[1] !== g[2] ? "तहसील " + g[1] : "", "जिला " + g[2]].filter(Boolean).join(", ")) + '</span></span><i class="ext">↗</i></a></li>' + k.map(function (z) { return '<li><a href="/sahitya/' + z[0] + '/"><span class="n">' + ic("pen") + '</span><span><span class="t">' + esc(z[1]) + '</span><span class="tags">' + esc(g[0]) + ' के कवि, पूरा पाठ यहाँ</span></span><i class="cv">›</i></a></li>'; }).join("");
+        var g = r.e.x, k = KG[r.e.o] || [];
+        return '<li><a href="https://charans.org/villages/?DistrictID=' + (J[g[2]] || "") + '" target="_blank" rel="noopener"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1] && g[1] !== g[2] ? "तहसील " + g[1] : "", (g[2] === "पाकिस्तान" ? "" : "जिला ") + g[2]].filter(Boolean).join(", ")) + '</span></span><i class="ext">↗</i></a></li>' + k.map(function (z) { return '<li><a href="/sahitya/' + z[0] + '/"><span class="n">' + ic("pen") + '</span><span><span class="t">' + esc(z[1]) + '</span><span class="tags">' + esc(g[0]) + ' के कवि, पूरा पाठ यहाँ</span></span><i class="cv">›</i></a></li>'; }).join("");
       }).join("") + '</ul></div>';
     }
     q.addEventListener("input", function () {

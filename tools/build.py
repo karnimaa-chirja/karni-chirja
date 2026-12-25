@@ -8,28 +8,12 @@ SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://karni-chirja.web.app").rs
 OUT = ROOT / "public"
 D = json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))
 # v21: हर चिरजा/भजन की एक ही "मुख्य माँ" — टेर में जो माँ सबसे पहले आए (करणी माँ की चिरजा में "देवल" = माँ की माता, तो करणी)
-import re as _re0
-PRIM = [("करणी", "karni", r"करणी|करनी|करनल|करन्नल|करनला|करणला|किनियाण|मेहाई|देशनोक|देशाण|आईनाथ|डाढाळी|डाढाली|કરણી|કરની|\bkarni|deshnok"),
-        ("आवड़", "aavad", r"आवड़|आवड|तेमड|तनोट|स्वांगिया|આવડ|\baa?wa?d\b|aavad|aawad|temde|tanot"), ("हिंगलाज", "hinglaj", r"हिंगलाज|हिंगळाज|હિંગળાજ|હિંગલાજ|hinglaj"),
-        ("राजल", "rajal", r"राजल(?![^\s।,|\-])|રાજલ|\brajal"), ("देवल", "deval", r"(?<!चो )(?<!चों )(?<!चौ )(?<!रे )(?<!री )देवल ?(?:मां|माँ|मॉं|मॉँ|माता|मात|मैया|मईया|भलियाई|दाता|आई)(?![\u0900-\u0903\u0905-\u094F])|દેવલ ?(?:માં|માઁ|માતા|આઈ)|\bde[vw]al (?:maa?|mata(?:ji)?|aai)\b"),
-        ("बायण", "bayan", r"बायण|બાયણ|\bbayan|biyan"), ("इंद्र बाईसा", "indra-baisa", r"(?:इंद्र|इन्द्र)(?! ?(?:दान|सिंह|सिह|कुमार))|ઈન્દ્ર|\bindra(?! ?(?:dan|singh|kumar))|\binder\b"),
-        ("चंदू", "chandu", r"चंदू|चन्दू|ચંદુ|chandu"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने|chalkan"),
-        ("सोनल", "sonal", r"सोनल|સોનલ|\bsonal"), ("मोगल", "mogal", r"मोगल|મોગલ|\bmogal"), ("खोडियार", "khodiyar", r"खोडियार|खोडल|ખોડિયાર|ખોડલ|khodiyar"),
-        ("सैणी", "saini", r"सैणी|सेणी|\bsaini")]
-WARTA = r"वार्ता|વાર્તા|વાર્તા|लोकवार्ता|डायरो|ડાયરો|वक्तव्य|વક્તવ્ય|आशीर्वचन|આર્શિવચન|આશીર્વચન|ashirvachan|प्रवचन|પ્રવચન|ફરજો|कथा|કથા|speech|interview|इंटरव्यू|समाचार|news"
-def prim_of(t):
-    best = None
-    for nm, sl, rx in PRIM:
-        m = _re0.search(rx, t or "", _re0.I)
-        if m and (best is None or m.start() < best[0]):
-            best = (m.start(), nm, sl)
-    if best and best[1] == "देवल" and _re0.search(PRIM[0][2], t, _re0.I):
-        return ("करणी", "karni")
-    return best and (best[1], best[2])
+import re as _re0, unicodedata as _uc0
+from maa import PAKKI, PRIM, SHABD, WARTA, prim_of  # v70: माँ की पहचान एक जगह (tools/maa.py)
 for c in D:
     c["tags_all"] = c["tags"]
     if c.get("पुस्तक"): continue  # पढ़कर लिखी माँ
-    p_ = prim_of(c["t"])
+    p_ = None if c["n"] in PAKKI else prim_of(c["t"])
     c["tags"] = [p_[0] if p_ else c["tags"][0]]
 # v52: पुस्तक का पाठ मुख्य, पहले वाला पाठ दूसरे रूप में (data/pustak/roop.json; chirja.json नहीं बदलती)
 _PU = ROOT / "data/pustak"
@@ -463,6 +447,7 @@ MATA_RX = [("करणी", "karni", r"करणी|करनी|करनल|�
            ("इंद्र बाईसा", "indra-baisa", r"इंद्र|इन्द्र"), ("चंदू", "chandu", r"चंदू|चन्दू"), ("चाळकनेची", "chalkanechi", r"चा[ळल]कने"), ("सोनल", "sonal", r"सोनल"),
            ("मोगल", "mogal", r"मोगल|मोगल"), ("खोडियार", "khodiyar", r"खोडियार|खोडल"), ("सैणी", "saini", r"सैणी|सेणी"), ("माताजी", "mataji", r"माताजी|जगदम्बा|भवानी|अम्बे")]
 def mata_of(x):
+    x = _uc0.normalize("NFC", x)
     for nm, sl, rx in MATA_RX:
         if _re.search(rx, x):
             return nm, sl
@@ -1027,7 +1012,7 @@ for _s in sahitya.load(ROOT):
 KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)
 # v43: सर्व-खोज में सबसे ऊपर: माँ, ग्रंथ, संत, कवि, खास पेज — [प्रकार, पता, नाम, छोटी पंक्ति, खोज के और शब्द]
 _ent = [["maa", f"/mata/{sl}/", MDN(nm), (f"{gin(_npath[nm])} · " if _npath.get(nm) else "") + f"{len(MATA[(nm, sl)])} वीडियो · कलाकार",
-         " ".join(x_ for rx_ in [rx for n2, s2, rx in PRIM if s2 == sl] for x_ in rx_.split("|") if _re0.fullmatch(r"[\u0900-\u097f ]+", x_))] for nm, sl in MORDER]
+         SHABD.get(sl, "")] for nm, sl in MORDER]
 _ent += [["book", b_.base, b_.d["शीर्षक"], b_.sant.name + (" · " + b_.d["उपशीर्षक"] if b_.d.get("उपशीर्षक") else ""), "ग्रंथ" + (" नमस्ते भवानी ज्वालामुखी स्तुति छंद भगवती स्तुति namaste bhavani bhawani jwalamukhi stuti chand bardai" if b_.id == "bhagwati-stuti" else "")] for b_ in _books]
 _ent += [["sant", f"/sahitya/{st_.id}/", st_.name, "ग्रंथ और रचनाएँ", ""] for st_ in sahitya.load(ROOT)]
 if SLS: _ent += [["book", SLSU, "शक्ति लीला सागर", "107 चिरजाएँ · सोहनदान जी", "ग्रंथ shakti leela sagar"]]

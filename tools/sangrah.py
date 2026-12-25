@@ -53,7 +53,8 @@ NBX = re.compile(r"(\S{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,2})$"
 
 KV, RC, VS, LOC, TAG, VID = {}, {}, {}, {}, {}, {}  # कवि · रचना · विषय · charans.org पता → हमारा पता · विषय-टैग · वीडियो → रचना
 KRC = defaultdict(list)                              # कवि → रचनाएँ
-SH, TS, GN = [], [], {}
+SH, TS, GN, GKI = [], [], {}, {}                      # शाखाएँ · तस्वीरें · गाँव-निर्देशिका · कवि → उसकी पंक्ति
+_nk = lambda s: unicodedata.normalize("NFC", s)      # ड़/ढ़ दो तरह से लिखे होते हैं (एक अक्षर या दो); मिलान से पहले एक जैसे
 RX, MAA, ENT, TUK, OG = [], {}, [], {}, {}                   # {माँ-slug: नाम} · सर्व-खोज · कवि-पेज के जुड़ाव · {पता: शेयर-चित्र}
 PUR, IMG = Path("."), (lambda s: None)
 VSTRIP = ""
@@ -81,6 +82,14 @@ def load(ROOT):
     for v in J["विषय"]: VS[v["id"]] = v
     TAG.update({u: (t.split(), l, m) for u, (t, l, m) in _j(ROOT, "data/kosh/vishay-tag.json")["रचना"].items()})
     SH.extend(_j(ROOT, "data/sangrah/shakha.json")["शाखा"]); TS.extend(_j(ROOT, "data/sangrah/tasveer.json")["तस्वीर"]); GN.update(_j(ROOT, "data/kosh/gaon.json"))
+    GN["जिले"] = [[_nk(j[0]), _nk(j[1]), *j[2:]] for j in GN["जिले"]]; GN["गाँव"] = [["" if x == "—" else _nk(x) for x in g] for g in GN["गाँव"]]
+    gx = defaultdict(list)
+    for i, g in enumerate(GN["गाँव"]): gx[g[0], g[2]].append(i)
+    for k in KV.values():  # कवि का गाँव निर्देशिका की ठीक किस पंक्ति में है: "सूची" लिखी हो तो वही, नहीं तो नाम और जिला मिलने पर
+        if k.get("सूची"):
+            GKI[k["id"]] = [i for i, g in enumerate(GN["गाँव"]) if g == [_nk(x) for x in k["सूची"]]]
+            assert len(GKI[k["id"]]) == 1, f'गाँव-निर्देशिका में नहीं मिला: {k["id"]} {k["सूची"]}'
+        elif k.get("गाँव"): GKI[k["id"]] = gx.get((_nk(re.split(r"[,(]", k["गाँव"])[0].strip()), _nk(k.get("जिला", ""))), [])
     for x, L in _j(ROOT, "data/sangrah/video.json")["वीडियो"].items():
         r = RC[tuple(x.split("/"))]; r["वीडियो"] = list(L)
         for v in L: VID[v] = r
@@ -300,7 +309,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     (OUT / "search-sangrah.json").write_text(json.dumps({"p": P, "x": X}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gk = defaultdict(list)
     for k in KV.values():
-        if k.get("गाँव"): gk[re.split(r"[,(]", k["गाँव"])[0].strip()].append([k["id"], k["छोटा"]])
+        for i in GKI.get(k["id"], []): gk[i].append([k["id"], k["छोटा"]])  # पंक्ति-संख्या से: एक नाम के कई गाँव हैं
     (OUT / "gaon.json").write_text(json.dumps({"j": GN["जिले"], "g": GN["गाँव"], "k": gk}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return urls
 
@@ -341,7 +350,7 @@ def samaj(put, crumbs, K):
     ENT.append(["page", "/samaj/", "चारण समाज", "शाखाएँ, गाँव, कवि, इतिहास", "charan samaj जाति गोत्र बारहठ इतिहास"])
 
     def sk(s):
-        w = s["नाम"].split()[0]; L = [kgol(k) for k in KV.values() if (k.get("शाखा") or "").split()[:1] == [w]]
+        w = s["नाम"].split()[0]; L = [kgol(k) for k in KV.values() if _nk(k.get("शाखा") or "").split()[:1] == [_nk(w)]]
         if w == "सिंहढायच": L.append(kgol(dict(id="sohandan-ji", नाम="सोहनदान जी सिंहढायच", छोटा="सोहनदान जी", काल="शक्ति लीला सागर")))
         return (f'<div class="box shk" id="{sid(s)}"><h3>{e(s["नाम"])} <small>{s["गाँव"]} गाँवों में</small></h3>' + (f'<p>{e(s["पंक्ति"])}</p>' if s.get("पंक्ति") else "")
                 + f'<p class="jl">सबसे ज़्यादा: {e(", ".join(s["जिले"]))}</p>' + (f'<div class="hs kvs">{"".join(L)}</div>' if L else "") + ('<a class="chip" href="/mata/karni/charitra/">करणी माँ का जीवन और परचे ›</a>' if w == "किनिया" else "") + '</div>')
@@ -353,7 +362,7 @@ def samaj(put, crumbs, K):
 
     KJ, st = defaultdict(list), defaultdict(list)
     for k in KV.values():
-        if k.get("जिला"): KJ[k["जिला"]].append(k["छोटा"])
+        for z in dict.fromkeys([GN["गाँव"][i][2] for i in GKI.get(k["id"], [])] + ([_nk(k["जिला"])] if k.get("जिला") else [])): KJ[z].append(k["छोटा"])
     for j in GN["जिले"]: st[j[1]].append(j)
     jl = lambda j: (f'<li><a href="{kosh.SRC}/villages/?DistrictID={j[3]}" target="_blank" rel="noopener"><span class="n">{j[2]}</span><span><span class="t">{e(j[0])}</span>' + (f'<span class="tags">कवि: {e(", ".join(KJ[j[0]]))}</span>' if KJ.get(j[0]) else "") + '</span><i class="ext">↗</i></a></li>')
     def rajya(s, L):

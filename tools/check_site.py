@@ -1,7 +1,7 @@
 """टूट-जाँच (v40): python3 tools/check_site.py [--quick]
 public/ के हर पेज के अंदरूनी लिंक, 65 /c/N/ पते, चिरजा-पाठ, और हर तरह के पेज पर 360/390 px में JS error व बाहर निकलता हिस्सा.
 v43: build का बना चिरजा-पेज = app.js का बनाया पेज; नेट बंद करके मुख्य पेज, चिरजाएँ, हरिरस; /c/6 (बिना "/"); फ़ोन का "वापस" बटन."""
-import functools, html, http.server, json, re, sys, threading
+import functools, html, http.server, json, re, sys, threading, unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "public"; bad = []
@@ -73,13 +73,23 @@ K5 = ["चिरजा", "माँ", "कलाकार", "साहित्�
 for a in K5:
     us = [u for u in G if kind(u) == a]
     print(f"  {a} ({len(us)}): " + " · ".join(f"{b} {sum(any(kind(v) == b and v != u for v in G[u]) for u in us)}" for b in K5))
+# v70: वीडियो किस माँ का — नाम की हर वर्तनी पहचानी जाए, गायक/गाँव/स्टूडियो के नाम से नहीं (tools/maa.py)
+sys.path.insert(0, str(ROOT / "tools"))
+import maa
+for t_, m_ in (("जय जय आव\u095c रूप जयो", "aavad"), ("जय जय आवड़ रूप जयो", "aavad"), ("आवङ मां री चिरजा", "aavad"), ("श्री ईन्द्र बाईसा चिरजा", "indra-baisa"), ("indar baisa ki chirja", "indra-baisa"),
+               ("करणादे बेगा आवो", "karni"), ("दुबारै छकी आज्यो जी डाढाळ", "karni"), ("सैणल माता चिरजा", "saini"), ("जगाऊँ मढ़ जोत बेगा आव चालराय", "chalkanechi"), ("हिगलाज माता", "hinglaj"), ("खोड़ीयार माता जी का छंद", "khodiyar"),
+               ("दुगाय मां चिरजा | कल्याण सिंह पालावत | Karni Music", None), ("भगती रा मार्ग और है, स्वर: आवड़ दान जुडिया", None), ("हिंगलाज दान बारहठ की याद में", None), ("अरज सुन किंकर की | रतन बारहठ करणीसर", None),
+               ("शेणी दान नेड़ान | मन मे बसो चालराय", "chalkanechi"), ("मां रा दर्शन | आवड़दान जी, इन्दर बाईसा री चिरजा", "indra-baisa")):
+    if (maa.prim_of(t_) or (0, None))[1] != m_: bad.append(f"माँ की पहचान गलत: {t_} → {maa.prim_of(t_)}, चाहिए {m_}")
 # v70: संग्रह — सिर्फ़ उन पुराने कवियों का पाठ जिनका देहांत 1965 से पहले; हर पेज पर स्रोत; विषय, समाज और पुराने पते सही
 _S = ROOT / "data/sangrah"; _K = {k["id"]: k for k in json.load(open(_S / "kavi.json", encoding="utf-8"))["कवि"]}; _RN = [json.load(open(f, encoding="utf-8")) for f in sorted((_S / "rachna").glob("*/*.json"))]
 _V = {v["id"] for v in json.load(open(_S / "vishay.json", encoding="utf-8"))["विषय"]}
+_GJ = {html.unescape(j): c for j, c in re.findall(r'<span class="t">([^<]+)</span><span class="tags">कवि: ([^<]+)</span>', (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8"))}
 for k in _K.values():
     y = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", k["काल"])]
     if not k.get("अनुमति") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
     if not exists(f'/sahitya/{k["id"]}/'): bad.append(f'संग्रह: कवि-पेज नहीं {k["id"]}')
+    if k.get("जिला") and k["छोटा"] not in _GJ.get(unicodedata.normalize("NFC", k["जिला"]), ""): bad.append(f'संग्रह: गाँव-पेज पर {k["जिला"]} में {k["छोटा"]} नहीं')
 # कवि का मूल पाठ ही: अर्थ, टिप्पणी, भेजने वाले की पंक्ति या आज की हिंदी का वाक्य न आ जाए
 _AAJ = re.compile(r"^[(\s—–*•-]*(भावार्थ|टिप्पणी|शब्दार्थ|प्रेषक|प्रेषित|संकलन|साभार|सन्दर्भ|संदर्भ|टंकण|प्रकाशक|संपादक|सम्पादन)|(कहते हैं|जाते हैं|जाता है|होता है|करना चाहिए|किया गया|गए हैं|गया है|रहा हूं|रहे हैं|किया है|कहलाता है|बनते हैं)[।\s]*$")
 for r in _RN:

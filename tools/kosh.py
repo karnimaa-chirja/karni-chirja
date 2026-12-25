@@ -1,7 +1,7 @@
 """ज्ञान-कोश: data/kosh/charans-org.json से /kosh/ के static पेज बनाता है।
 सिर्फ़ सूची + लिंक + वीडियो — रचनाओं का पूरा पाठ यहाँ नहीं छपता (docs/kosh-prompt.md देखें)।"""
 import ui
-import html, json, re
+import html, json, re, unicodedata
 from collections import Counter, defaultdict
 
 e = html.escape
@@ -39,7 +39,8 @@ def load(ROOT):
     if not _D:
         _D.update(json.loads((ROOT / "data/kosh/charans-org.json").read_text(encoding="utf-8")))
         VT.update({v["v"]: v for v in _D["videos"]})
-        for r in _D["rows"]: r["t"] = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]+", " ", r["t"]).strip()  # शीर्षक के सजावटी 🌹 सूची में नहीं
+        for v in _D["videos"]: v["t"], v["on"] = (unicodedata.normalize("NFC", v[a]) for a in ("t", "on"))  # "ड़" हर जगह एक ही तरह, ताकि माँ और विषय का मिलान न छूटे
+        for r in _D["rows"]: r["t"] = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]+", " ", unicodedata.normalize("NFC", r["t"])).strip()  # शीर्षक के सजावटी 🌹 सूची में नहीं
     return _D
 
 
