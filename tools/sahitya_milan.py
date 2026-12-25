@@ -118,7 +118,7 @@ def saaf(t):
     k = re.sub(rf"(?<=[{IND}\u093e-\u094d\u0902\u0903\u0abe-\u0acd\u0a82.)।!?0-9])[\s\-–:,।]*[A-Za-z][A-Za-z0-9 .,'’&()/\-–…!?]*$", "", o)  # हिंदी के बाद वही बात अंग्रेज़ी में
     if len(re.findall(f"[{IND}]", k)) >= 9 and len(re.findall("[A-Za-z]{2,}", o[len(k):])) > 1: o = k
     k = re.sub(rf"^[A-Za-z][A-Za-z0-9 .,'’&()/\-–!?]*[।:\-–, ]+(?=[{IND}])", "", o)
-    if len(re.findall(f"[{IND}]", k)) >= 9 and len(re.findall("[A-Za-z]{2,}", o[:len(o) - len(k)])) > 1: o = k
+    if len(re.findall(f"[{IND}]", k)) >= 9 and len(re.findall("[A-Za-z]{2,}", o[:len(o) - len(k)])) > 1 and not re.match(r"(?:की|का|के|को|द्वारा|री|रा|रो|रै|से|में|और|व)\s", k): o = k
     o = re.sub(r"\s*,(?:\s*,)+", ",", re.sub(r"!{2,}", "!", re.sub(r"\s+([,।!?)])", r"\1", o))); o = re.sub(r"([,।!?])(?=[^\s\d,।!?.)\"”’'])", r"\1 ", o); o = re.sub(r"\(\s+", "(", o)
     if o.count("(") > o.count(")"): o = o[:o.rindex("(")] if len(o) - o.rindex("(") < 24 else o + ")"
     if o.count(")") > o.count("("): o = re.sub(r"^([^()]{1,24})\)", r"(\1)", o)
