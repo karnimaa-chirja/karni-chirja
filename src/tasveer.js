@@ -1,4 +1,5 @@
-/* पुरखों की तस्वीर पूरी स्क्रीन पर (v71). app.js तस्वीर छूने पर ही यह फ़ाइल उतारता है.
+/* पुरखों की तस्वीर (v71) और लेखों के चित्र (v73) पूरी स्क्रीन पर. app.js तस्वीर छूने पर ही यह फ़ाइल चलाता है.
+   पहले पेज वाला छोटा रूप तुरंत, फिर पूरे नाप का; नेट न हो तो छोटा ही रहता है.
    दो उँगलियाँ या दो बार छूना = बड़ी · उँगली = खिसकाओ · दाएँ-बाएँ = पेज की अगली तस्वीर · नीचे खींचो, ✕ या "वापस" = बंद */
 window.__kcBada = function (a, ov) {
   var L = [].slice.call(document.querySelectorAll("[data-bada]")), i = Math.max(0, L.indexOf(a)), F = document.activeElement, H = document.documentElement;
@@ -8,7 +9,8 @@ window.__kcBada = function (a, ov) {
   function put(anim) { m.style.transition = anim && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "transform .2s" : "none"; m.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; w.classList.toggle("zoo", s > 1.02); }
   function had() { var W = w.clientWidth, h = w.clientHeight, r = Math.min(W / m.naturalWidth, h / m.naturalHeight) || 1, a = Math.max(0, (m.naturalWidth * r * s - W) / 2), b = Math.max(0, (m.naturalHeight * r * s - h) / 2); x = Math.max(-a, Math.min(a, x)); y = Math.max(-b, Math.min(b, y)); }
   function zoom(k, cx, cy, anim) { var z = Math.max(1, Math.min(7, s * k)), q = z / s; cx -= w.clientWidth / 2; cy -= w.clientHeight / 2; x = cx - (cx - x) * q; y = cy - (cy - y) * q; s = z; had(); put(anim); }
-  function show(j) { i = (j + L.length) % L.length; s = 1; x = y = 0; put(); var t = L[i].getAttribute("data-bada"); m.src = L[i].href; m.alt = t; w.setAttribute("aria-label", t); cap.textContent = t + (L.length > 1 ? "  " + (i + 1) + "/" + L.length : ""); w.classList.remove("zhi"); clearTimeout(tt); tt = setTimeout(function () { w.classList.add("zhi"); }, 3500); }
+  function show(j) { i = (j + L.length) % L.length; s = 1; x = y = 0; put(); var t = L[i].getAttribute("data-bada"); lao(); m.alt = t; w.setAttribute("aria-label", t); cap.textContent = t + (L.length > 1 ? "  " + (i + 1) + "/" + L.length : ""); w.classList.remove("zhi"); clearTimeout(tt); tt = setTimeout(function () { w.classList.add("zhi"); }, 3500); }
+  function lao() { var g = L[i].querySelector("img"), q = L[i].href, k = i, b, z = L.length > 1 && L[(i + 1) % L.length].querySelector("img"); if (!g || g.src === q) m.src = q; else { m.src = g.src; b = new Image(); b.onload = function () { if (k === i) m.src = q; }; b.src = q; } if (z) new Image().src = z.src; }
   function band() { if (!w.parentNode) return; clearTimeout(tt); w.remove(); H.style.overflow = ""; document.removeEventListener("keydown", key); ov.shut(band); if (F && F.focus) F.focus({ preventScroll: true }); }
   function key(e) { var k = e.key; if (k === "Escape") band(); else if (k === "ArrowRight" && L.length > 1) show(i + 1); else if (k === "ArrowLeft" && L.length > 1) show(i - 1); else if (k === "+" || k === "=") zoom(1.5, w.clientWidth / 2, w.clientHeight / 2, 1); else if (k === "-") zoom(1 / 1.5, w.clientWidth / 2, w.clientHeight / 2, 1); else if (k === "Tab") { var B = w.querySelectorAll("button"), z = [].indexOf.call(B, document.activeElement); B[(z + (e.shiftKey ? -1 : 1) + B.length) % B.length].focus(); } else return; e.preventDefault(); }
   function two() { var k = Object.keys(P); return [P[k[0]], P[k[1]]]; }

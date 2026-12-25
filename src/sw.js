@@ -73,7 +73,7 @@ self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;
   if (u.pathname.startsWith("/audio/")) { const k = u.pathname + u.search; if (!AW || AW.has(k)) e.respondWith(awaz(r, k)); return; }
-  if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || r.headers.has("range")) return;
+  if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || /-b\.webp$/.test(u.pathname) || r.headers.has("range")) return; // -b = पूरे नाप का चित्र, फ़ोन में नहीं रखते
   if (r.mode === "navigate") { if (!/\.[a-z0-9]+$/i.test(u.pathname)) e.respondWith(page(e, r, u)); return; }
   if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {

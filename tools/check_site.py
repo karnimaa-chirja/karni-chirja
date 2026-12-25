@@ -162,6 +162,12 @@ for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.h
         if re.sub(r"\D", "", m) != "9509553600": bad.append(f"फ़ोन नंबर दिख रहा है: {w} {m[:4]}…")
     for d in _DM.findall(b):
         if "charans.org" in d or (w.parts[0] == "kosh" and not d.endswith(_OK) and "youtube" not in d): bad.append(f"बाहर का लिंक {d} — {w}")
+for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.html"), OUT / "samaj/gaon/index.html"]:  # हर चित्र छूने पर बड़ा खुले, और उसका नाम हो
+    h = f.read_text(encoding="utf-8")
+    if "/img/kosh/" not in h: continue
+    n = h.count('<img src="/img/kosh/'); L = re.findall(r'<a class="gbd" href="(/img/kosh/[^"]+)" data-bada="[^"]+"><img src="/img/kosh/', h)
+    if len(L) != n: bad.append(f"चित्र बड़ा नहीं खुलता या बिना नाम: {f.parent.relative_to(OUT)} ({len(L)}/{n})")
+    bad.extend(f"चित्र की फ़ाइल नहीं: {x}" for x in L if not (OUT / x[1:]).exists())
 for f in (OUT / "app.js", OUT / "kosh-rel.json"):
     if re.search(r"https://charans\.org(?!\\)", f.read_text(encoding="utf-8")): bad.append(f"{f.name} में charans.org का लिंक")
 _PK = json.load(open(OUT / "pack/suchi.json", encoding="utf-8")); _pk = {u for p in _PK["p"] for u in p[2]}
@@ -250,6 +256,11 @@ if "--quick" not in sys.argv:
         c.close()
         # फ़ोन का "वापस" बटन: खुली खिड़की बंद हो, पेज वही रहे
         c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True, service_workers="block"); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        g = c.new_page(); g.goto(base + "/kosh/r/12787/"); g.wait_for_timeout(400); x = g.locator(".gbd").first; x.scroll_into_view_if_needed(); x.tap(); g.wait_for_timeout(900)  # लेख का चित्र बड़े पर्दे में, पूरे नाप में
+        if g.evaluate("(document.querySelector('.ptz img')||{}).naturalHeight||0") < 1200: bad.append("लेख का चित्र छूने पर पूरे नाप में नहीं खुला")
+        g.go_back(); g.wait_for_timeout(300)
+        if g.query_selector(".ptz") or not g.url.endswith("/kosh/r/12787/"): bad.append("वापस बटन: बड़ा चित्र बंद नहीं हुआ")
+        g.close()
         for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)
             for bt, sel in ((".usbig" if u == "/" else ".usb", ".usx"), (".tabbar .tsh", "#shs"), (".aab", "#aap")):

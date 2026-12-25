@@ -315,21 +315,22 @@ Promise.all(L).then(function () { cb(1); }, function () { cb(0); });
 }
 function khTak(k) { return !!KHP && [k].concat(k.alt || []).every(function (q) { return q.t.join(" ").split(" ").every(function (x) { return x.length < 2 || x.slice(0, 2) in KHS; }); }); } // इस खोज के सब टुकड़े आ चुके?
 function khPata(s) { var p = 0; return s.split(".").map(function (x) { return p += parseInt(x, 36); }); }
-function khMila(q) { // [[पेज, अंक]]: हर शब्द जिस पेज पर हो; पूरा शब्द = 3, शब्द की शुरुआत = 1; शीर्षक में हो तो और ऊपर
-var R = null, T = q.t.join(" ").split(" ").filter(function (x) { return x.length > 1; });
+function khMila(q) { // [[पेज, अंक, 1 = हर शब्द पूरा मिला]]: हर शब्द जिस पेज पर हो; पूरा शब्द = 3, शब्द की शुरुआत = 1; शीर्षक में हो तो और ऊपर
+var R = null, N = 0, T = q.t.join(" ").split(" ").filter(function (x) { return x.length > 1; });
 T.forEach(function (t) {
 var S = KHS[t.slice(0, 2)] || {}, m = {}, a, ek = S[t] !== undefined; if (ek) khPata(S[t]).forEach(function (i) { m[i] = 3; });
 if (t.length > 2) for (a in S) if (a !== t && a.indexOf(t) === 0) khPata(S[a]).forEach(function (i) { if (!m[i]) m[i] = 1; });
 if (!ek && t.length < 3 && !Object.keys(m).length) return; // बहुत आम छोटा शब्द, सूची में रखा ही नहीं
-if (!R) R = m; else { var n = {}; for (a in R) if (m[a]) n[a] = R[a] + m[a]; R = n; }
+N++; if (!R) R = m; else { var n = {}; for (a in R) if (m[a]) n[a] = R[a] + m[a]; R = n; }
 });
-return Object.keys(R || {}).map(function (i) { return [+i, R[i] + (sco(mk(KHP[i][1]), q) ? 4 : 0)]; });
+return Object.keys(R || {}).map(function (i) { return [+i, R[i] + (sco(mk(KHP[i][1]), q) ? 4 : 0), R[i] >= 3 * N ? 1 : 0]; });
 }
 function khHtml(k, q) {
-var B = {}; [k].concat(k.alt || []).forEach(function (x) { khMila(x).forEach(function (r) { B[r[0]] = Math.max(B[r[0]] || 0, r[1]); }); });
-var L = Object.keys(B).map(function (i) { return [+i, B[i]]; }).sort(function (a, b) { return b[1] - a[1] || a[0] - b[0]; }), n = L.length;
+var B = {}; [k].concat(k.alt || []).forEach(function (x) { khMila(x).forEach(function (r) { var o = B[r[0]] || [0, 0]; B[r[0]] = [Math.max(o[0], r[1]), Math.max(o[1], r[2])]; }); });
+var L = Object.keys(B).map(function (i) { return [+i, B[i][0], B[i][1]]; }).sort(function (a, b) { return b[2] - a[2] || b[1] - a[1] || a[0] - b[0]; }), P = L.filter(function (r) { return r[2]; }), J = P.length ? L.slice(P.length) : [], n; // J = मिलते-जुलते शब्द वाले, मुड़े हुए
+if (P.length) L = P; n = L.length;
 function li(r) { var p = KHP[r[0]]; return '<li><a href="' + esc(p[0]) + "?q=" + encodeURIComponent(q) + '"><span class="n">' + ic("book") + '</span><span><span class="t">' + esc(p[1]) + '</span><span class="tags">' + esc(p[2]) + '</span></span><i class="cv">›</i></a></li>'; }
-return '<h3 class="ugh" id="us6">रचनाओं और लेखों के पाठ में <small>' + n + '</small></h3>' + (n ? '<ul class="list card">' + L.slice(0, 25).map(li).join("") + '</ul>' + (n > 25 ? '<details class="kdx usk"><summary>और ' + (Math.min(n, 200) - 25) + ' देखें</summary><ul class="list card">' + L.slice(25, 200).map(li).join("") + '</ul></details>' : "") : '<p class="ush2">किसी पाठ में ये सब शब्द साथ नहीं मिले।</p>');
+return '<h3 class="ugh" id="us6">रचनाओं और लेखों के पाठ में <small>' + n + '</small></h3>' + (n ? '<ul class="list card">' + L.slice(0, 25).map(li).join("") + '</ul>' + (n > 25 ? '<details class="kdx usk"><summary>और ' + (Math.min(n, 200) - 25) + ' देखें</summary><ul class="list card">' + L.slice(25, 200).map(li).join("") + '</ul></details>' : "") + (J.length ? '<details class="kdx usk"><summary>मिलते-जुलते शब्द वाले ' + Math.min(J.length, 100) + ' पेज</summary><ul class="list card">' + J.slice(0, 100).map(li).join("") + '</ul></details>' : "") : '<p class="ush2">किसी पाठ में ये सब शब्द साथ नहीं मिले।</p>');
 }
 function khDikhao() { // खोज से आए हों (?q=) तो वही पंक्ति सामने, हल्दी के रंग में
 var q = new URLSearchParams(location.search).get("q"), g = document.querySelector(".ptx,article.gr"); if (!q || !g) return;
@@ -1989,7 +1990,7 @@ return Promise.all(Object.keys(have).filter(function (f) { return !ok[f]; }).map
 });
 });
 }
-function packBtn() { [].forEach.call(document.querySelectorAll("#off,[data-pack]"), function (b) { if (b.disabled) return; var h = store.get("pack", ""), s = b.querySelector("b") || b; b.classList.toggle("on", !!h); if (h && !b._t) { b._t = 1; s.innerHTML = (s === b ? ic("ok") + " " : "") + "पूरी साइट फ़ोन में है"; } }); }
+function packBtn() { [].forEach.call(document.querySelectorAll("#off,[data-pack]"), function (b) { if (b.disabled) return; var h = store.get("pack", ""), s = b.querySelector("b") || b; b.classList.toggle("on", !!h); if (h && !b._t) { b._t = 1; s.innerHTML = (s === b ? ic("ok") + " " : "") + "पूरी साइट फ़ोन में है"; var t = s !== b && b.querySelector("small"); if (t) t.textContent = "अब बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।"; } }); }
 function saveOffline(e) {
 if (!("caches" in window) || !window.DecompressionStream || !navigator.serviceWorker) { toast("इस फ़ोन में यह सुविधा नहीं है। जो पेज आप खोलेंगे, वे फिर भी बिना नेट खुलेंगे।"); return; }
 if (PKC) return; PKC = 1;
@@ -2002,7 +2003,7 @@ PKC = 0; if (!b) return; b.disabled = false; s.innerHTML = was; b._t = 0; if (ok
 });
 }
 docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-pack]"); if (b) saveOffline({ currentTarget: b }); });
-setTimeout(function () { // जिसने रखी है उसकी प्रति ताज़ा रहे: दिन में एक बार, सिर्फ़ बदले बंडल
+packBtn(); setTimeout(function () { // जिसने रखी है उसकी प्रति ताज़ा रहे: दिन में एक बार, सिर्फ़ बदले बंडल
 packBtn(); var C = navigator.connection || {};
 if (!store.get("pack", "") || navigator.onLine === false || C.saveData || /2g/.test(C.effectiveType || "") || Date.now() - +store.get("packt", "0") < 864e5) return;
 store.set("packt", String(Date.now())); fetch("/pack/suchi.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (J) { if (J.v !== store.get("pack", "")) return packLao(); }).catch(function () {});

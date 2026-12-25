@@ -1,5 +1,5 @@
-const V = "kc-228e7b6416", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=b2c9b26c", "/app.js?v=b2c9b26c", "/data.json?v=b2c9b26c-9703fc23", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"];
+const V = "kc-5cd05f0878", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=86fa6157", "/app.js?v=86fa6157", "/tasveer.js?v=86fa6157", "/data.json?v=86fa6157-aad9e20d", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x460-e90e2.webp", "/chirja/"], PAGES = ["/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/mahadan-ji/isardas-aarti/", "/sahitya/mahadan-ji/isardas-vani/", "/jagran/"];
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 self.addEventListener("install", e => {
 e.waitUntil((async () => {
@@ -66,7 +66,7 @@ self.addEventListener("fetch", e => {
 const r = e.request; if (r.method !== "GET") return;
 const u = new URL(r.url); if (u.origin !== location.origin) return;
 if (u.pathname.startsWith("/audio/")) { const k = u.pathname + u.search; if (!AW || AW.has(k)) e.respondWith(awaz(r, k)); return; }
-if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || r.headers.has("range")) return;
+if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || /-b\.webp$/.test(u.pathname) || r.headers.has("range")) return; // -b = पूरे नाप का चित्र, फ़ोन में नहीं रखते
 if (r.mode === "navigate") { if (!/\.[a-z0-9]+$/i.test(u.pathname)) e.respondWith(page(e, r, u)); return; }
 if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
 e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {

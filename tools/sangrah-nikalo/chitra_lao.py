@@ -11,7 +11,8 @@ import cv2, numpy as np
 from PIL import Image, ImageOps
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "assets/kosh"
-BADA = 1100  # लंबी तरफ़ ज़्यादा से ज़्यादा इतने px
+BADA = 1100  # पेज पर: लंबी तरफ़ ज़्यादा से ज़्यादा इतने px
+MOOL = 2600  # मूल इससे 10% से ज़्यादा बड़ा हो तो पूरे नाप का रूप भी (-b.webp): सिर्फ़ चित्र छूने पर उतरता है
 
 
 def padho(b):
@@ -36,7 +37,9 @@ def ek(a):
             bd = np.concatenate([g[max(0, y0 - 3):y0, x0:x1].reshape(-1, 3), g[y1:y1 + 3, x0:x1].reshape(-1, 3)])
             if len(bd): g[y0:y1, x0:x1] = np.median(bd, 0)
         im = Image.fromarray(cv2.inpaint(g, m, 3, cv2.INPAINT_TELEA)[:, :, ::-1])
-    im.thumbnail((BADA, BADA), Image.LANCZOS); f = OUT / f"{h[:10]}.webp"; im.save(f, "WEBP", quality=76, method=6); return h, [f.name, *im.size]
+    b = []
+    if max(im.size) > BADA * 1.1: z = im.copy(); z.thumbnail((MOOL, MOOL), Image.LANCZOS); b = [f"{h[:10]}-b.webp"]; z.save(OUT / b[0], "WEBP", quality=76, method=6)
+    im.thumbnail((BADA, BADA), Image.LANCZOS); f = OUT / f"{h[:10]}.webp"; im.save(f, "WEBP", quality=76, method=6); return h, [f.name, *im.size, *b]
 
 
 def main(root, dhako):
@@ -56,7 +59,7 @@ def main(root, dhako):
         J.append((h, s, D.get(h)))
     with Pool(2) as P: R = dict(P.imap_unordered(ek, J, 8))
     for f in OUT.glob("*.webp"):
-        if f.name not in {r[0] for r in R.values()}: f.unlink()
+        if f.name not in {n for r in R.values() for n in (r[0], *r[3:])}: f.unlink()
     (OUT / "chitra.json").write_text(json.dumps(dict(sorted(R.items())), separators=(",", ":")), encoding="utf-8")
     print(len(R), "चित्र,", round(sum(f.stat().st_size for f in OUT.glob("*.webp")) / 1e6, 1), "MB; मूल फ़ोल्डर से बड़े", bada, "; ढके", len(D))
     assert set(D) <= set(R), set(D) - set(R)

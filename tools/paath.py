@@ -12,7 +12,7 @@ e = html.escape
 B = "/kosh/r/"
 HAI, ROW, NIYAM, SRC_ID = {}, {}, {}, {}   # पोस्ट → खंड · पोस्ट → कोश की पंक्ति · नियम · charans.org पता → पोस्ट
 LAMBA, BHAG = 45000, 30000              # इतने अक्षर से लंबा लेख भागों में; एक भाग लगभग इतना
-IMG = {}                                # चित्र → (फ़ाइल, चौड़ाई, ऊँचाई)
+IMG = {}                                # चित्र → (फ़ाइल, चौड़ाई, ऊँचाई[, पूरे नाप की फ़ाइल])
 KHOJ = []                               # [(पता, शीर्षक, कवि, पाठ)] पूरे पाठ की खोज के लिए (tools/khoj.py)
 _tag = re.compile(r"<[^>]+>")
 sada = lambda h: html.unescape(_tag.sub("", h.replace("<br>", "\n")))
@@ -51,7 +51,9 @@ def link(h):
     def f(m):
         a, x = html.unescape(m[1]), m[2]
         if a.startswith("k:"): u = kosh.LOC.get(ROW[int(a[2:])]["u"].replace(kosh.SRC, "")) if int(a[2:]) in ROW else kosh.LOC.get(kosh.HATE_ID.get(int(a[2:]), ""))
-        elif a.startswith("c:"): u = kosh.LOC.get(a[2:]) or (("/samaj/gaon/") if re.match(r"/(cv_|states|districts)", a[2:]) else None)
+        elif a.startswith("c:"):
+            u = kosh.LOC.get(a[2:]) or NIYAM["और_पता"].get(a[2:]) or (("/samaj/gaon/") if re.match(r"/(cv_|states|districts)", a[2:]) else None)
+            if not u and a[2:] in NIYAM["अब_नहीं"]: return f'<span class="nhi">{x}</span>'
         else: return f'<a href="{e(a)}" target="_blank" rel="noopener nofollow">{x}</a>'
         return f'<a href="{u}">{x}</a>' if u else x
     return re.sub(r'<a href="([^"]*)">(.*?)</a>', f, h) if "<a " in h else h
@@ -63,7 +65,18 @@ def surakshit(h):
 
 
 def chitra(k, alt=""):
-    f, w, h = IMG[k]; return f'<img src="/img/kosh/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async">'
+    """छूने पर बड़े पर्दे में (src/tasveer.js); पूरे नाप का रूप हो (-b) तो वहाँ वही उतरता है"""
+    f, w, h, *b = IMG[k]; return f'<a class="gbd" href="/img/kosh/{b[0] if b else f}" data-bada="{e(alt)}"><img src="/img/kosh/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
+
+
+def chitra_naam(h, t):
+    """जिस चित्र का नाम नहीं: नीचे की पंक्ति हो तो वही, वरना रचना का शीर्षक और चित्र का नंबर"""
+    n = iter(range(1, 999))
+    def f(m):
+        c = re.match(r"</a><figcaption>(.*?)</figcaption>", h[m.end():m.end() + 900], re.S); i = next(n)
+        if m[2]: return m[0]
+        z = e(" ".join(sada(c[1]).split())[:90]) if c else e(f"{t}, चित्र {i}"); return f'{m[1]}{z}{m[3]}{z}{m[5]}'
+    return re.sub(r'(<a class="gbd" href="[^"]*" data-bada=")([^"]*)("><img [^>]*?alt=")([^"]*)("[^>]*>)', f, h)
 
 
 # ---------- पद्य, अर्थ, गद्य की पहचान (सिर्फ़ रूप के लिए) ----------
@@ -254,7 +267,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             ld = [{"@context": "https://schema.org", "@type": "Article" if r["v"] in ("लेख", "बात", "जीवनी") else "CreativeWork", "headline" if r["v"] in ("लेख", "बात", "जीवनी") else "name": tt, "inLanguage": "en" if re.match(r"^[\x00-\x7f–]+$", t) else "gu" if re.search("[\u0a80-\u0aff]{3}", t) else "hi", "url": SITE + u, **({"author": {"@type": "Person", "name": nm}} if nm else {}), **({"datePublished": r["d"]} if r["d"] else {})}, bc(("साहित्य", "/sahitya/"), ("ज्ञान-कोश", "/kosh/"), (t, u0))]
             body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(tt)}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
-                    + f'<article class="gr lyr pth">{"".join(h)}</article>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
+                    + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: {q}", body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
             urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1]])))
     jaanch(OUT, JA)

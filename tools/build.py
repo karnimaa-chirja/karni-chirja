@@ -1299,7 +1299,7 @@ assert 8.4e6 < PACK_B < 11.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.
 (OUT / "version.json").write_text(json.dumps({"v": ASSET_V, "d": DATA_V}), encoding="utf-8")
 
 # service worker (src/sw.js): बिना नेट भी 65 चिरजाएँ + मुख्य ग्रंथ
-CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={ASSET_V}", f"/app.js?v={ASSET_V}", f"/data.json?v={ASSET_V}-{DATA_V}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
+CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", f"/app.css?v={ASSET_V}", f"/app.js?v={ASSET_V}", f"/tasveer.js?v={ASSET_V}", f"/data.json?v={ASSET_V}-{DATA_V}", "/fonts/yatra.woff2", SLIDES[0][0] if SLIDES else "/icon-192.png", "/chirja/"]
 KEEPP = [b_.base for b_ in _books if b_.id in ("hariras", "deviyaan", "isardas-aarti", "isardas-vani")] + ["/jagran/"]
 h = hashlib.sha1()
 for u in CORE:

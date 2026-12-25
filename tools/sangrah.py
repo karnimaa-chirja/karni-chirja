@@ -283,7 +283,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1]); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छुपाएँ</button></div>' if na > 1 else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>'
+            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छुपाएँ</button></div>' if na > 1 else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x)
         vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         def sir(h2, sub, su, st, bhag_=None):
@@ -402,7 +402,7 @@ def samaj(put, crumbs, K):
             T[g[1] if g[1] != g[2] else ""].append((g[0], g[3])); l = g[5] if len(g) > 5 else ""
             if len(g) > 4:
                 lk = f' <a href="{kpaath.link(f"""<a href="{l}">x</a>""").split(chr(34))[1]}">पूरा लेख ›</a>' if l.startswith("k:") else ""
-                tip.append(f'<p class="gtp"><b>{e(g[0])}</b> {e(g[4]) if g[4] not in ("इतिहास",) else "का इतिहास:"}{lk}</p>' + (f'<img src="/img/kosh/{l[2:]}.webp" alt="{e(g[0])} का ताम्रपत्र" loading="lazy">' if l.startswith("i:") else ""))
+                tip.append(f'<p class="gtp"><b>{e(g[0])}</b> {e(g[4]) if g[4] not in ("इतिहास",) else "का इतिहास:"}{lk}</p>' + (f'<a class="gbd" href="/img/kosh/{l[2:]}.webp" data-bada="{e(g[0])} का ताम्रपत्र"><img src="/img/kosh/{l[2:]}.webp" alt="{e(g[0])} का ताम्रपत्र" loading="lazy"></a>' if l.startswith("i:") else ""))
         return (f'<details class="kdx jld" id="j{j[3]}"><summary>{e(j[0])} <small>{j[2]} गाँव</small></summary>' + (f'<p class="jl">कवि: {e(", ".join(KJ[j[0]]))}</p>' if KJ.get(j[0]) else "")
                 + "".join(f'<p>' + (f'<b>{e(t)}</b> ' if t else "") + ", ".join(e(g) + (f' <i>{e(s)}</i>' if s else "") for g, s in sorted(L)) + '</p>' for t, L in sorted(T.items())) + "".join(tip) + '</details>')
     def rajya(s, L):
