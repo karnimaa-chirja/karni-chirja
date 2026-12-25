@@ -1,6 +1,6 @@
 {
  "_": "v75: tools/yt_sahitya.py पढ़ता है. नया सवाल सूची के अंत में जोड़ें; जो पूछे जा चुके वे \"पूछे\" में. \"खाली_निकले\": 25-12-2026 को इन शब्दों से YouTube ने एक भी वीडियो नहीं दिया, दोबारा न पूछें, शब्द बदलें",
- "हद": 1090,
+ "हद": 390,
  "सवाल": [
   "डिंगल काव्य पाठ",
   "डिंगल छंद गायन",
@@ -82,10 +82,70 @@
   "પ્રવીણ સાગર છંદ",
   "બ્રહ્માનંદ સ્વામી છંદ રેણકી",
   "પાંડવ યશેન્દુ ચંદ્રિકા",
-  "चेतावणी रा चूंगट्या केसरीसिंह बारहठ",
-  "भंवरदान झणकली कविता"
+  "चेतावणी रा चूंगट्या केसरीसिंह बारहठ"
  ],
- "चैनल": [],
+ "चैनल": [
+  [
+   "गिरधरदान रतनू दासोड़ी",
+   "https://www.youtube.com/channel/UCgRQIKdkXq5Zs33nofkUiug",
+   1000
+  ],
+  [
+   "www.charans.org",
+   "https://www.youtube.com/channel/UC7j3bhAhkGfmwIctdVaOrrg",
+   600
+  ],
+  [
+   "Lakhansi Gadhvi",
+   "https://www.youtube.com/channel/UC_GQqkn2lKLFo3n9BUv0-2Q",
+   1000
+  ],
+  [
+   "Ridmal Dan",
+   "https://www.youtube.com/channel/UCgkIDeh0xzl9etbycrJMf3g",
+   800
+  ],
+  [
+   "डिंगल साहित्य",
+   "https://www.youtube.com/channel/UCAyiwb5yXPRn7sIXjtzDglQ",
+   300
+  ],
+  [
+   "Om Joshi Barmer",
+   "https://www.youtube.com/channel/UCS2L2UikqzCoriAKuZfWqIw",
+   200
+  ],
+  [
+   "MADHUKAR MANCH",
+   "https://www.youtube.com/channel/UCucfplxchDOyllI9n8e5wmA",
+   300
+  ],
+  [
+   "हरदयाल दान रतनू घोड़ारण",
+   "https://www.youtube.com/channel/UCELkxG9EVQYr9keopHH1i2A",
+   200
+  ],
+  [
+   "mehtabsingh behcharnan",
+   "https://www.youtube.com/channel/UC7OyWjlv8y10rBdcvwQVK6g",
+   200
+  ],
+  [
+   "Kavi Sohandan Charan Official",
+   "https://www.youtube.com/channel/UCDi790waEY-u0bX5ugoOHXQ",
+   200
+  ],
+  [
+   "Voice Of Jaisalmer",
+   "https://www.youtube.com/channel/UC74Mw4zCb4SZbTj_K-iyguA",
+   300
+  ],
+  [
+   "Sri Karni Yuva Sangh",
+   "https://www.youtube.com/channel/UC-vaVNuV8U25TgwXFO-pkOQ",
+   500
+  ]
+ ],
  "हुए_चैनल": [],
  "खाली_निकले": [
   "नागदमण सांयाजी झूला",

@@ -25,12 +25,6 @@ if __name__ == "__main__":
     def kharch(): return kh + Y.used  # Y.used = कितनी बार पूछा; खोज के 99 अलग से
     R = padho("khoj.csv"); mile = {r["id"] for r in R}
     try:
-        for q in K.get("सवाल", []):
-            if q in hua: continue
-            if kharch() + 101 > HAD: print("आज की हद:", kharch()); break
-            j = Y.get("search", part="id", q=q, type="video", maxResults=50, regionCode="IN", relevanceLanguage="hi"); kh += 99
-            L = [x["id"]["videoId"] for x in j.get("items", []) if x["id"].get("videoId")]; n = [v for v in L if v not in mile]; mile.update(n)
-            R += byora(n, q); hua.add(q); likho("khoj.csv", R); print(f"{q} → {len(L)}, नए {len(n)}", flush=True)
         C = padho("chainal.csv"); hc = set(K.get("हुए_चैनल", [])); cm = {r["id"] for r in C}
         for nm, link, had in K.get("चैनल", []):
             if link in hc: continue
@@ -43,6 +37,13 @@ if __name__ == "__main__":
                 ids += [x["contentDetails"]["videoId"] for x in j.get("items", [])]; tok = j.get("nextPageToken")
                 if not tok: break
             n = [v for v in ids if v not in cm]; cm.update(n); C += byora(n, "चैनल: " + nm); hc.add(link); likho("chainal.csv", C); print(f"चैनल {nm}: {len(ids)}", flush=True)
+        for q in K.get("सवाल", []):
+            if q in hua: continue
+            if kharch() + 101 > HAD: print("आज की हद:", kharch()); break
+            j = Y.get("search", part="id", q=q, type="video", maxResults=50, regionCode="IN", relevanceLanguage="hi"); kh += 99
+            if not j.get("items") and kharch() + 101 < HAD: j = Y.get("search", part="id", q=q, type="video", maxResults=50); kh += 99  # YouTube कभी-कभी खाली लौटाता है: एक बार और, बिना देश-भाषा
+            L = [x["id"]["videoId"] for x in j.get("items", []) if x["id"].get("videoId")]; n = [v for v in L if v not in mile]; mile.update(n)
+            R += byora(n, q); hua.add(q); likho("khoj.csv", R); print(f"{q} → {len(L)}, नए {len(n)}", flush=True)
         K["हुए_चैनल"] = sorted(hc)
     except SystemExit as e: print(e)  # आज की सीमा पूरी; जितना हुआ सहेजा जा चुका है
     K["पूछे"] = [q for q in K.get("सवाल", []) if q in hua]
