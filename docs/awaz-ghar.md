@@ -2,9 +2,8 @@
 
 **क्यों:** साइट Firebase के मुफ़्त खाते पर है। वहाँ से महीने में 10 GB ही जा सकता है; ऊपर गया तो थोड़ी मोहलत के बाद साइट अगला महीना लगने तक बंद हो जाती है (firebase.google.com/docs/hosting/usage-quotas-pricing, 25-12-2026 को देखा)। GitHub Pages से महीने का क़रीब 100 GB जा सकता है, वह भी मुफ़्त।
 
-## विक्रम जी का एक बार का काम
-1. यह पता खोलें (karnimaa-chirja वाले GitHub खाते से): `https://github.com/karnimaa-chirja/karni-chirja/settings/pages`
-2. **Build and deployment → Source** में **GitHub Actions** चुनें। बस। (Save का बटन नहीं आता, चुनते ही हो जाता है।)
+## विक्रम जी का एक बार का काम — ✅ हो गया (25-12-2026)
+`https://github.com/karnimaa-chirja/karni-chirja/settings/pages` → **Build and deployment → Source** = **GitHub Actions**। दोबारा नहीं करना।
 
 ## इसके बाद
 - हर बार `main` पर push होते ही `.github/workflows/awaz.yml` पूरी `public/` की प्रति वहाँ रख देता है। पहली बार तुरंत चलाना हो: Actions → "दूसरा घर" → Run workflow, या `gh workflow run awaz.yml`।
@@ -19,7 +18,9 @@
 महीने के बीच में Firebase Console → Hosting → Usage में 7–8 GB दिखे तो `data/site.json` में `"bachat": 1` करके build और push करें। सब फ़ोनों पर कुछ मिनट में: "पूरी साइट फ़ोन में रखें" रुकता है और हरिरस-देवियांण YouTube से चलते हैं (GitHub चालू हो तो वहीं से)। महीना बदलते ही फिर `0`।
 
 ## Firebase की जगह (storage)
-पुराने संस्करण भी 10 GB में गिने जाते हैं; भर जाए तो नया लाइव नहीं हो पाता (साइट चलती रहती है)। Firebase Console → Hosting → Release History की तीन बिंदी → **Release storage settings** → 5।
+पुराने संस्करण भी 10 GB जगह में गिने जाते हैं; भर जाए तो नया लाइव नहीं हो पाता (साइट चलती रहती है)। 25-12-2026 को विक्रम जी की हाँ पर असली साइट में **सिर्फ़ आख़िरी 10 संस्करण** रखने की सीमा लगी; उनसे पुराने Firebase खुद हटाता है। preview में भी 10।
+- गिनना: Actions → "Firebase की जगह" → Run workflow (खाली छोड़कर), या `gh workflow run firebase-jagah.yml`।
+- सीमा बदलना: वही, `rakho` में संख्या देकर। हटे हुए संस्करण वापस नहीं आते, इसलिए घटाने से पहले विक्रम जी से पूछें। पुराना रूप चाहिए तो GitHub के commit से।
 
 ## जाँच
 किसी भी पेज के पते के अंत में `?jaanch=1` लगाएँ (जैसे `https://karni-chirja.web.app/?jaanch=1`): सबसे नीचे दिखता है कि GitHub वाली प्रति खुलती है या नहीं और आज वाली है या पिछली, फ़ोन चीज़ें कहाँ से ले रहा है, और आवाज़ टुकड़ों में चल रही है या सीधे। विक्रम जी से एक स्क्रीनशॉट मँगाना काफ़ी है।
