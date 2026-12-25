@@ -1,0 +1,17 @@
+name: Firebase की जगह — पुराने संस्करण
+# हर लाइव का पुराना संस्करण Firebase में रहता है और मुफ़्त 10 GB जगह में गिना जाता है. यह काम अपने-आप कभी नहीं चलता, सिर्फ़ हाथ से:
+#   rakho खाली  = सिर्फ़ गिनकर दिखाना;  rakho = 10  = असली साइट के 10 पिछले संस्करण रखना, उनसे पुराने हमेशा के लिए हटें (विक्रम जी की हाँ, 25-12-2026)
+on:
+  workflow_dispatch:
+    inputs:
+      rakho: { description: "कितने पिछले संस्करण रखने हैं (खाली = सिर्फ़ देखना)", required: false, default: "" }
+permissions: { contents: read }
+jobs:
+  jagah:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools }
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip -q install google-auth requests
+      - env: { SA: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}", RAKHO: "${{ github.event.inputs.rakho }}" }
+        run: /tmp/v/bin/python tools/firebase_jagah.py "$RAKHO"
