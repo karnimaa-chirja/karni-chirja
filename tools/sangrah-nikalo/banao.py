@@ -76,7 +76,7 @@ W=[
 ('nathuram-lalas','shainal-geet','आई शैणल मां रो गीत','','गीत',['saini'],['shakti-stuti'],[(442,'',S,{})]),
 ('chainji-sandu','supankhro','माताजी रो गीत सुपंखरो','','गीत',['mataji'],['shakti-stuti'],[(418,'',S,{})]),
 ('bagsiram-ratnu','kushal-ratnu-geet','गीत कुशळजी रतनू री वीरता रो','','गीत',[],['charan-veer'],[(458,'',S,{})]),
-('modji-asiya','jehal-sujas-jadav','जेहल सुजस जड़ाव','','दूहा',[],['veer-ras'],[(527,'',S,{})]),
+('modji-asiya','jehal-sujas-jadav','जेखल सुजस जड़ाव','','दूहा',[],['veer-ras'],[(527,'',S,{})]),
 ('saman-bai','ish-mahima','ईश-महिमा सवैया','','सवैया',[],['bhakti'],[(1459,'',S,{})]),
 ('saman-bai','gajendra-moksha','गजेन्द्र मोक्ष रा सवैया','','सवैया',[],['bhakti'],[(1457,'',S,{})]),
 ('saman-bai','ghanshyam-mile','घनश्याम मिले तो बताओ हमें','','सवैया',[],['krishna'],[(1460,'',S,{})]),
