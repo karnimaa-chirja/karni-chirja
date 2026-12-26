@@ -1,5 +1,5 @@
 {
- "_": "v75: tools/sahitya_milan.py के नियम. चैनल = साहित्य वाले चैनल (इनके सब वीडियो छनकर आते हैं); बाकी चैनलों से सिर्फ़ वे जिनका पाठ या नाम किसी रचना से मिले. हटाओ = id, जो देखकर हटाए. हाथ_से = {रचना: [id]}. यह_जोड़_नहीं = [[रचना, id]]",
+ "_": "v75: tools/sahitya_milan.py के नियम. चैनल = साहित्य वाले चैनल (इनके सब वीडियो छनकर आते हैं); बाकी चैनलों से सिर्फ़ वे जिनका पाठ या नाम किसी रचना से मिले. हटाओ = id, जो देखकर हटाए. हाथ_से = {रचना: [id]}. यह_जोड़_नहीं = [[रचना, id]]. यह_कवि_नहीं = {id: कवि}, यह_विषय_नहीं = {id: विषय} (शीर्षक से ग़लत पहचान); जोड़ो में खाली कवि = सिर्फ़ विषय/प्रकार में",
  "चैनल": {
   "डिंगल रसावल": "डिंगल रसावल",
   "गिरधरदान रतनू दासोड़ी": "गिरधरदान जी रतनू दासोड़ी",
@@ -994,7 +994,8 @@
    "J1HCXXh033E"
   ],
   "suryamal-mishran/mahadev-stuti": [
-   "v62GQbhft7o"
+   "v62GQbhft7o",
+   "c39j-uBqGNA"
   ],
   "k/143": [
    "lWBJBqtN_IY"
@@ -1006,10 +1007,68 @@
    "zOAUNvShZ-Q"
   ],
   "brahmanand-swami/radha-raman-stuti": [
-   "14kXePDk9Tc"
+   "14kXePDk9Tc",
+   "B-0AZQt7yEg"
   ],
   "brahmanand-swami/rasashtak-charchari": [
-   "ZhZ2Bbg7lvU"
+   "ZhZ2Bbg7lvU",
+   "k5ujEhjB694",
+   "3NJD-9tBRqo"
+  ],
+  "bankidas-asiya/aayo-ingrej": [
+   "a91KKu6R4Oc"
+  ],
+  "brahmanand-swami/siddheshwar-stuti": [
+   "r_pqp6Md9Pg"
+  ],
+  "brahmanand-swami/ghanshyam-ashtak": [
+   "S5VoqMQXN2U"
+  ],
+  "swarupdas-swami/pandav-yashendu-chandrika": [
+   "maq3Oqm-c9s"
+  ],
+  "brahmdas-vithu/bhagatmal-tribhangi": [
+   "O4Oyx6tR6SY"
+  ],
+  "k/4880": [
+   "Qxz3dUFJBqc"
+  ],
+  "k/2417": [
+   "FE4Vswk7HZM"
+  ],
+  "k/185": [
+   "UqYJQC0q43s",
+   "z5co2-5RPsc",
+   "L-Hp7f2pAKQ"
+  ],
+  "k/9147": [
+   "VouZV8YYThk",
+   "hEqYGrf0O_E"
+  ],
+  "k/5760": [
+   "5liu8fc4iyk",
+   "_WoUA-i1sW4"
+  ],
+  "g/deviyaan": [
+   "0xOhNLdnvws",
+   "Cib1yCPJx_w",
+   "SJIDbRxZ_Hs"
+  ],
+  "g/hariras": [
+   "ZvqOza2o2ds",
+   "T_wu78Lnw60",
+   "i7AN1RBGZU8"
+  ],
+  "meghani-zaverchand/charan-kanya": [
+   "rZ_meKnaGpE",
+   "54qen4jbulM",
+   "6R_MDEdk02Y",
+   "tBNc1GI9UQI",
+   "4f6ibsVqYqc",
+   "8ZuPbBq3uKc",
+   "ibnmNOpAGBI",
+   "TcwJKwH51m0",
+   "zL1SFVO05fE"
   ]
  },
  "यह_जोड़_नहीं": [
@@ -1164,6 +1223,18 @@
   [
    "k/12879",
    "p1Zd6Aq8M9s"
+  ],
+  [
+   "k/687",
+   "KFUWMiDim5Y"
+  ],
+  [
+   "k/5174",
+   "a91KKu6R4Oc"
+  ],
+  [
+   "k/6528",
+   "Rdz4X8vWimA"
   ]
  ],
  "हटाओ": [
@@ -1214,7 +1285,63 @@
   "281wOwgxEAA",
   "ql3Ey3qnM0o",
   "Xm1SUK5cMwo",
-  "Qo6uClPpGhs"
+  "Qo6uClPpGhs",
+  "Q5l7NmRWOcw",
+  "0-SIh8NFeRo",
+  "CF5-uP-PGmE",
+  "VnagCZnjoFY",
+  "N_y0dOFmErU",
+  "_7D3ksGWljE",
+  "cdvNg98DiBQ",
+  "-ABKgTiTO84",
+  "end-m59oa30",
+  "Qryuu55UR8s",
+  "jXeYwz_6z2Q",
+  "JieyVN6M6A0",
+  "KdLJ7HuMXN0",
+  "NxLzsXD5Tkk",
+  "9su6kWq4b8A",
+  "AUq7xN3eBPo",
+  "cHcGqXQnJUg",
+  "y0nFBFKQj8Y",
+  "nmlqiwhxAr8",
+  "qTWngT1KbWE",
+  "noM-2q8U-7Y",
+  "fgNej7IPu5I",
+  "xVLaIVJhcTs",
+  "HrctNbWIoAA",
+  "pxnmznVcq-M",
+  "6ASIybwBvcY",
+  "xX7brrG2Nu0",
+  "GB-JQkf896M",
+  "WncrlvCva98",
+  "eV1YKzcCuaQ",
+  "FcmUBSCdsR4",
+  "CQpgpnXf-Y4",
+  "fM8LI8tFPWA",
+  "5G_IPiQhJD4",
+  "O6nBRO0U5Ac",
+  "FcYCmuLamdU",
+  "UeboIbAPFMk",
+  "el9UyJnM6i8",
+  "d0IzuKB8vjM",
+  "RJYD69bgYp8",
+  "iAOg6Ke3EHs",
+  "pbnVBk6RlUA",
+  "PlK0gG9Ia5g",
+  "kSE9f0Q-QCo",
+  "zLkJ6eEP3Rg",
+  "A537NMMS7nw",
+  "qR9Fz-SoELE",
+  "YLuvdfgSF9s",
+  "nWfAJ7G_J9Q",
+  "60G2MIdW1Fg",
+  "A8E0IOkpy9o",
+  "LGqC9b31hzk",
+  "yFt1MBdPIDE",
+  "PlXxWRERDQ8",
+  "DcA15vZPot0",
+  "ae9C1WwrFG8"
  ],
  "पराए_में_नहीं": "\\bGK\\b|reet|\\bRAS\\b|question|प्रश्न|कौन (?:थे|है|हैं)|किसे|academy|class|कक्षा|coaching|exam|परीक्षा|ptet|patwar|status|#?short(?:s|video)\\b.{0,40}viral|coming soon|notification|हिंदी साहित्य का इतिहास|coaching|classes|क्लासेज|study zone|\\bRHA\\b|iSAMU|history too",
  "नाम_न_मानें": [
@@ -1410,7 +1537,113 @@
   "Owx5hvvloDY": "umardan-lalas",
   "sEe5lNgiRys": "kriparam-khidiya",
   "Nnnh3RGfdqI": "sanyaji-jhula",
-  "MSsYFym75iw": "k:दुला भाया “काग”"
+  "MSsYFym75iw": "k:दुला भाया “काग”",
+  "ItK8jf8d35M": "k:दुला भाया “काग”",
+  "tHB0Q7cvx9M": "k:दुला भाया “काग”",
+  "6TmZl4RKXVU": "k:दुला भाया “काग”",
+  "wc0dM1tzIcg": "k:दुला भाया “काग”",
+  "Avaff1bsNa4": "k:दुला भाया “काग”",
+  "RP75WrXM0MU": "k:दुला भाया “काग”",
+  "okXKfsVRYVs": "k:दुला भाया “काग”",
+  "JmlA92wjP2w": "k:दुला भाया “काग”",
+  "8iM-6TPZDUo": "k:दुला भाया “काग”",
+  "j-3HpmF3LOc": "k:दुला भाया “काग”",
+  "uDP2PyhgykI": "k:दुला भाया “काग”",
+  "M4eMijva5aI": "k:दुला भाया “काग”",
+  "2TTdfOAIAOM": "k:दुला भाया “काग”",
+  "wpd1lJSfIds": "k:दुला भाया “काग”",
+  "1LS6qK0AojI": "k:दुला भाया “काग”",
+  "BQX_g1teVLw": "k:दुला भाया “काग”",
+  "KPpDanvsS0I": "k:दुला भाया “काग”",
+  "MF6eBMMmXbg": "k:दुला भाया “काग”",
+  "sEMxWbegb4w": "k:दुला भाया “काग”",
+  "NWeauKnQ9aI": "k:दुला भाया “काग”",
+  "OXHPWL8ccxY": "k:दुला भाया “काग”",
+  "xhPl64Dsrgs": "k:दुला भाया “काग”",
+  "QWGImDh6kr4": "k:दुला भाया “काग”",
+  "IB1AfbHByCQ": "umardan-lalas",
+  "IIxkRaOtfL0": "k:गिरधरदान रतनू “दासोड़ी”",
+  "QhxXl8LDEr4": "k:गिरधरदान रतनू “दासोड़ी”",
+  "UGfGLNmi4Tk": "k:गिरधरदान रतनू “दासोड़ी”",
+  "anvEgy4ykjc": "k:गिरधरदान रतनू “दासोड़ी”",
+  "LUPL28KTqK4": "k:गिरधरदान रतनू “दासोड़ी”",
+  "mLRSHmwA2HI": "k:डॉ. गजादान चारण “शक्तिसुत”",
+  "LLLSqSaiEAI": "k:डॉ. गजादान चारण “शक्तिसुत”",
+  "qyjIvOE4IxU": "k:रेवतदान जी चारण “कल्पित”",
+  "BTDSjN3IM5I": "k:रेवतदान जी चारण “कल्पित”",
+  "EktfjLqe9tM": "k:रेवतदान जी चारण “कल्पित”",
+  "ilIEl3Lf5ls": "k:रेवतदान जी चारण “कल्पित”",
+  "tVuZTQZhFeo": "k:रेवतदान जी चारण “कल्पित”",
+  "6hhEb0P1QGU": "k:रेवतदान जी चारण “कल्पित”",
+  "ZsJmIwttQFI": "k:शक्तिदान कविया",
+  "O0DpkdhAKP4": "",
+  "PjNmRrQlFHA": "k:भंवरदान जी माड़वा “मधुकर”",
+  "M5fShorCH-4": "k:भंवरदान जी माड़वा “मधुकर”",
+  "EAr896Z6BYQ": "k:भंवरदान जी माड़वा “मधुकर”",
+  "qnEs7XyxTDo": "k:भंवरदान जी माड़वा “मधुकर”",
+  "kHO_J6zYC_w": "k:भंवरदान जी माड़वा “मधुकर”",
+  "GQeeqEyvOB0": "",
+  "za8Uiu2QZTo": "k:भंवरदान जी माड़वा “मधुकर”",
+  "x6GI0UNCLQM": "k:भंवरदान जी माड़वा “मधुकर”",
+  "cYiYfxARF8A": "k:भंवरदान जी माड़वा “मधुकर”",
+  "D-DhGpxTB9c": "k:भंवरदान जी माड़वा “मधुकर”",
+  "HrrhnhNNmrA": "",
+  "wgTFGwK89xU": "k:भंवरदान जी बीठू “मधुकर” (झणकली)",
+  "2HH2ZsrQO_g": "isardas-ji",
+  "JwGkddg0x1E": "isardas-ji",
+  "WT7AbguBlS4": "isardas-ji",
+  "0x_KYPaD-og": "prithviraj-rathore",
+  "pknLeV6qiZs": "karnidan-kaviya",
+  "ZWGHJSVL8U0": "pingalshi-narela",
+  "jUBk0a-1xUo": "pingalshi-narela",
+  "PSBy5Ce87Xk": "hukmichand-khidiya",
+  "ExXqX7SrHSs": "brahmanand-swami",
+  "t_KPwd7mTl0": "k:जोगीदान गढवी (चडीया)",
+  "wCqxJvUs0jc": "k:जोगीदान गढवी (चडीया)",
+  "jDJ_spa5pVo": "",
+  "OYccsxfv8yk": "",
+  "IbEG5_yz4ss": "",
+  "yJo6cpQYs-8": "",
+  "BvVWgARaXbs": "",
+  "wMRqZVtWL6A": "",
+  "GoRW-xX4DF4": "",
+  "pEy9ahVoN70": "",
+  "t8X2gZ_-GfA": "",
+  "I1OsdPZXiJY": "",
+  "-LWdNG-_u38": "",
+  "IG0Luu02164": "",
+  "-Jui_-Ay-pU": "",
+  "BbjozlgzkMc": "",
+  "VYrYsx4s8u0": "",
+  "OLJ7CjyYHLM": "",
+  "5p_NRYyUiHI": "",
+  "aP3T2Ts3nAc": "",
+  "9CvUpqeEG2w": "",
+  "cLDiljlb_u8": "",
+  "8M_aM6kioRI": "",
+  "IumWo8fws_o": "",
+  "TW03PwdgXOc": "",
+  "m-wJwwn9GOM": "",
+  "-fCvY18slP0": "",
+  "IulGtKhtDFI": "",
+  "dmFGzFFaYBY": "",
+  "xFJtHTr8g_8": "",
+  "m5RLooJDrog": "",
+  "axydo8Cdy8M": "",
+  "wmDSBONbnyA": "",
+  "M2t52aSmmyQ": "",
+  "6uGbknnaLGk": "",
+  "QVM-GUTw9Gw": "",
+  "tqz4S-SealU": "",
+  "TQNyfsTrcUo": "",
+  "CZjJ2kqVRgc": "",
+  "zvXv0tNQCZM": "",
+  "wNeFCZKNu5E": "",
+  "Siq08ZY5qYQ": "",
+  "z7-VFQumjPk": "",
+  "ukUBuHrB5tQ": "",
+  "_a7KZAvS6x4": "",
+  "f6Bk-JXvjC0": ""
  },
  "आवाज़": {
   "KEosgYkvHIM": "घेवरराम जी भील (उण्डू)",
@@ -1525,7 +1758,36 @@
   "ZuQbTIpGZZs": "भंवरदान जी रतनू",
   "XaBXr2_orEY": "आवड़ माता चैनल",
   "OZhop5rMcYA": "ईशरदान गढवी",
-  "1Iyoxp8XDyo": "दर्शनम् स्टूडियो चैनल"
+  "1Iyoxp8XDyo": "दर्शनम् स्टूडियो चैनल",
+  "KLbnIi2nAl4": "मोहन सिंह जी रतनू",
+  "fgW4t-04a0o": "सत्येंद्रसिंह चारण झोरड़ा",
+  "P0-oXm2drGc": "डॉ. प्रेम सिंह राजपुरोहित",
+  "BY22F60Dsqw": "साँईराम दवे",
+  "gaB0uIWjMNU": "साँईराम दवे",
+  "Tu9cLEYEvoc": "आदित्य गढवी",
+  "_NWIMSQNvtU": "मेरामण गढवी",
+  "NTxGyGgOQN4": "योगेश गढवी",
+  "U2sTU9IiNvA": "हरिस्वरूपदासजी स्वामी",
+  "HqFqMlCuElk": "दुला भाया “काग” (मूल आवाज़)",
+  "tjuF76zU90M": "दुला भाया “काग” (मूल आवाज़)",
+  "ItK8jf8d35M": "दुला भाया “काग” (मूल आवाज़)",
+  "tHB0Q7cvx9M": "दुला भाया “काग” (मूल आवाज़)",
+  "FBNh-VzSbB8": "चंडीदान जी",
+  "C_ZxzXmpm-Q": "महिपाल सिंह सुराणा",
+  "FxuoJGXNiDo": "राव ईश्वर सिंह जी",
+  "nsSTOy7rPUA": "श्री मूळ जी मोतीसर",
+  "61kKe2Jb4XY": "डॉ. गौरीशंकर प्रजापत",
+  "KFUWMiDim5Y": "डॉ. शक्तिदान जी कविया",
+  "aInlf-OwGq0": "दिलीपसिंह चारण चैनल",
+  "6TmZl4RKXVU": "दुला भाया “काग” (मूल आवाज़)",
+  "wc0dM1tzIcg": "दुला भाया “काग” (मूल आवाज़)",
+  "RP75WrXM0MU": "दुला भाया “काग” (मूल आवाज़)",
+  "Avaff1bsNa4": "दुला भाया “काग” (मूल आवाज़)",
+  "JmlA92wjP2w": "दुला भाया “काग” (मूल आवाज़)",
+  "8iM-6TPZDUo": "दुला भाया “काग” (मूल आवाज़)",
+  "O0DpkdhAKP4": "डॉ. शक्तिदान जी कविया",
+  "EktfjLqe9tM": "THE KABILAI चैनल",
+  "M2t52aSmmyQ": "गोरखदान झणकली"
  },
  "साफ़_शीर्षक": {
   "qUb2pzUf5I4": "वीर सतसई के दोहे · दूसरा भाग",
@@ -1801,7 +2063,8 @@
   "HywkU-1CB_A": "માં બહુચર નું પ્રાગટ્ય અને પરચા",
   "ALSYWj9tCqQ": "આઈ શ્રી જેતબાઈ માંનું પ્રાગટ્ય અને પરચા",
   "BoJjyLJTTBI": "ગળધરાવાળી માં ખોડલનો ચમત્કાર",
-  "BDeWWLa0xeo": "करणी माता सम्पूर्ण कथा"
+  "BDeWWLa0xeo": "करणी माता सम्पूर्ण कथा",
+  "M2t52aSmmyQ": "आप रूप आवड़ा · आवड़ माता का छंद"
  },
  "प्रकार_और": [
   [
@@ -2025,7 +2288,32 @@
   "XFGkxllRQJc": "बात",
   "f64AixDcGiM": "कविता",
   "4a97AS5VsVY": "दूहा",
-  "9cMX4xWeUIM": "कविता"
+  "9cMX4xWeUIM": "कविता",
+  "KLbnIi2nAl4": "दूहा",
+  "fgW4t-04a0o": "दूहा",
+  "P0-oXm2drGc": "दूहा",
+  "NSXglt0uGW4": "कविता",
+  "aInlf-OwGq0": "कविता",
+  "NJvhQAO6cZ0": "कविता",
+  "61kKe2Jb4XY": "चर्चा",
+  "JJT1BHrZMSE": "चर्चा",
+  "fzrZcGd7z_I": "चर्चा",
+  "L1_oLeCCsU8": "छंद",
+  "ynIeyQLUOdo": "बात",
+  "wNeFCZKNu5E": "चर्चा",
+  "LUPL28KTqK4": "चर्चा",
+  "QhxXl8LDEr4": "चर्चा",
+  "mLRSHmwA2HI": "चर्चा",
+  "LLLSqSaiEAI": "चर्चा",
+  "ZsJmIwttQFI": "चर्चा",
+  "tVuZTQZhFeo": "चर्चा",
+  "IB1AfbHByCQ": "चर्चा",
+  "dmFGzFFaYBY": "चर्चा",
+  "-LWdNG-_u38": "कविता",
+  "UGfGLNmi4Tk": "कविता",
+  "wmDSBONbnyA": "छंद",
+  "ExXqX7SrHSs": "बात",
+  "EktfjLqe9tM": "कविता"
  },
  "बदलो": [
   [
@@ -2086,6 +2374,17 @@
    "3EqJEFYMHqE",
    "XTAZ3oMEIA8",
    "vgovSoEwU2s"
+  ],
+  "krishna": [
+   "TWCmZkAiGC8"
   ]
+ },
+ "यह_कवि_नहीं": {
+  "2Vpz_yD9f6A": "k:डा. आईदान सिंह जी भाटी"
+ },
+ "यह_विषय_नहीं": {
+  "O0DpkdhAKP4": "shiv",
+  "M2t52aSmmyQ": "nath",
+  "TWCmZkAiGC8": "shringar"
  }
 }
