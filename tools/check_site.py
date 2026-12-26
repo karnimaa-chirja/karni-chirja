@@ -100,7 +100,7 @@ for r in _RN:
     if r["कवि"] not in _K: bad.append(f"संग्रह: अनजान कवि {u}"); continue
     if set(r["विषय"]) - _V: bad.append(f'संग्रह: अनजान विषय {set(r["विषय"]) - _V} — {u}')
     t = f.read_text(encoding="utf-8") if f.exists() else ""
-    for nd in ('class="gsrc"', 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
+    for nd in ('class="gsrc"', f'इस पुस्तक से पढ़कर लिखा है: “{html.escape(r["पुस्तक"]["नाम"])}”' if r.get("पुस्तक") else 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
 _gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
 if "charans.org/villages" in _gh: bad.append("गाँव-पेज से बाहर का लिंक")

@@ -310,6 +310,8 @@ html.jagon .pos{display:none}html.safull #jagb{display:none}html.bw #jagb{backgr
 .gr{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:6px 14px 12px;margin:14px 0;font-size:calc(var(--fs)*.9);line-height:1.68}
 .gr .gc{position:relative;padding:11px 26px 11px 0;content-visibility:auto;contain-intrinsic-size:auto 150px;scroll-margin-top:calc(var(--hd) + 12px)}
 .gr .gc+.gc{border-top:1px solid var(--line)}
+/* v77 लंबी रचना: सीधे 51वें, 101वें छंद पर */
+.chj{margin-top:6px}.chj .chip{min-width:46px;justify-content:center;color:var(--mar)}.chj~.ptx .gc{scroll-margin-top:calc(var(--hd) + 72px)}
 .gr .ln{padding-left:1em;text-indent:-1em;overflow-wrap:break-word}.gr .gd .ln{padding:0;text-indent:0;font-size:.94em}.gr .gd .ln+.ln{margin-top:8px}
 .gr .gh{margin:20px 0 2px;color:var(--mar);font:400 1.02em/1.4 Yatra,"Noto Sans Devanagari",sans-serif}.gr>.gh:first-child{margin-top:8px}.gr .gh+.gc{border-top:0;padding-top:4px}
 .gr .gc:target{background:var(--tek);margin:0 -14px;padding-left:14px;padding-right:40px}

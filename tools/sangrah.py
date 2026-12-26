@@ -12,7 +12,7 @@ import band, kosh, paath as kpaath, parche, purkhe, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
-SHELF = ["veli", "pandav-yashendu-chandrika", "nagdaman", "rajiya-ra-duha", "mehai-mahima", "hala-jhala", "raghuvar-jas-prakas", "virud-chhihattari",
+SHELF = ["veli", "veer-satsai", "pandav-yashendu-chandrika", "nagdaman", "rajiya-ra-duha", "mehai-mahima", "hala-jhala", "raghuvar-jas-prakas", "virud-chhihattari",
          "draupadi-vinay", "chetavani-ra-chungatya", "durga-bahattari", "mrigaya-mrigendra", "salgirah-shatak", "gogade-rupak"]
 PEHLE = ("isardas-ji", "kesari-singh-ji")  # इनके पेज पहले से हैं (sahitya.py); यहाँ से सिर्फ़ नई रचनाएँ और जुड़ाव जाते हैं
 ULTA = {"काका": "भतीजे", "भतीजे": "काका", "छोटे भाई": "बड़े भाई", "बड़े भाई": "छोटे भाई", "पिता": "बेटी", "बेटी": "पिता", "गुरु": "शिष्य", "शिष्य": "गुरु",
@@ -145,6 +145,14 @@ def ginti(r):
 def samay(r):
     m = max(1, round(r["पंक्तियाँ"] / 14)); return f"{m} मिनट" if m < 90 else f"{round(m / 60)} घंटे"
 def kal(k): return k["काल"].split(" (")[0]
+def kitab(p):
+    """v77: छपी पुस्तक से पढ़ा हुआ पाठ — कौन-सी पुस्तक, किसकी. बाहर का लिंक नहीं"""
+    return f' यह पाठ इस पुस्तक से पढ़कर लिखा है: “{e(p["नाम"])}”' + (f', संपादक {e(p["संपादक"])}' if p.get("संपादक") else "") + f'; {e(p["प्रकाशक"])}, {e(p["साल"])}.' + (f' {e(p["नोट"])}' if p.get("नोट") else "")
+def parichay(r):
+    """v77: रचना का छोटा परिचय (हमारे शब्दों में) और लंबी रचना में सीधे किसी छंद पर जाने के बटन"""
+    P = "".join(f"<p>{e(x)}</p>" for x in r.get("परिचय", []))
+    J = "".join(f'<a class="chip" href="#c{n}">{n}</a>' for n in range(1, r["छंद"], 50)) if r.get("पुस्तक") and r["छंद"] > 150 and len(r["खंड"]) == 1 else ""
+    return (f'<div class="box kprc">{P}</div>' if P else "") + (f'<nav class="rtoc chj noprint" aria-label="सीधे इस छंद पर">{J}</nav>' if J else "")
 
 
 def card(r, kavi=True):
@@ -265,7 +273,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + ' पहले प्रकाशित: charans.org.' + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]
@@ -295,11 +303,11 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + " ".join(l for x in M[0]["p"] for l in x.get("l", []))[:150]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
-            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{c} छंद</span></span><i class="cv">›</i></a></li>'
-        put(b, f'{st0} | पूरा ग्रंथ', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
+        put(b, f'{st0} | पूरा ग्रंथ', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
             + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
             u = f"{b}k/{i}/"

@@ -846,6 +846,10 @@
  ],
  "रचना_नाम": [
   [
+   "suryamal-mishran/veer-satsai",
+   "वीर ?सतसई|veer ?satsai"
+  ],
+  [
    "kriparam-khidiya/rajiya-ra-duha",
    "राजि(?:या|ये|ए) रा (?:दू|सो|दो|दु)|राजिया रा"
   ],
@@ -975,6 +979,10 @@
   ]
  ],
  "हाथ_से": {
+  "suryamal-mishran/veer-satsai": [
+   "qUb2pzUf5I4",
+   "1tNB1BrB9lM"
+  ],
   "mahadan-mehdu/chalkanechi-jogan": [
    "IvMJsfp2fgU",
    "xTZw1zn5Dvw"
@@ -1349,6 +1357,7 @@
   "डॉ. करणी प्रताप सिंह जी आढ़ा"
  ],
  "जोड़ो": {
+  "1tNB1BrB9lM": "suryamal-mishran",
   "Wo_ZkzEedNM": "k:दुला भाया “काग”",
   "ZHe2j4V29PE": "k:दुला भाया “काग”",
   "YmSSsKvAXIk": "isardas-ji",
@@ -1519,6 +1528,8 @@
   "1Iyoxp8XDyo": "दर्शनम् स्टूडियो चैनल"
  },
  "साफ़_शीर्षक": {
+  "qUb2pzUf5I4": "वीर सतसई के दोहे · दूसरा भाग",
+  "1tNB1BrB9lM": "वीर सतसई के दोहे",
   "YmSSsKvAXIk": "अष्टपदवी, महात्मा ईसरदास जी कृत",
   "fOFQ7XhBPhI": "મહાત્મા ઇશરદાસજી અને પિતામ્બર મહારાજની સાવ અજાણી વાત",
   "-qPKcri-Krs": "ખોડિયાર રમવા ને આવે · ગરબો",
@@ -1812,6 +1823,8 @@
   "Dashrath Charan"
  ],
  "किस्म": {
+  "1tNB1BrB9lM": "दूहा",
+  "qUb2pzUf5I4": "दूहा",
   "536qIbF6K_U": "गीत",
   "-Nkqlel9sYw": "गीत",
   "OPI40C0sy7s": "गीत",
