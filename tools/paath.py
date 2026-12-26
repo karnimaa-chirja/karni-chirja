@@ -258,6 +258,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
                  + (f'<h2 class="sec">इसी विषय पर दूसरों की</h2><div class="box kbx">{kosh.rlist(sath)}</div>' if sath else ""))
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
+        mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार") else ""  # v81
         R = Rup()
         for n, m in enumerate(M, 1):
             h, run = [], []
@@ -268,7 +269,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             tt = t + (f" — भाग {n}" if n > 1 else ""); q = " ".join(" ".join(panktiyan(m)).split())[:150]
             ld = [{"@context": "https://schema.org", "@type": "Article" if r["v"] in ("लेख", "बात", "जीवनी") else "CreativeWork", "headline" if r["v"] in ("लेख", "बात", "जीवनी") else "name": tt, "inLanguage": "en" if re.match(r"^[\x00-\x7f–]+$", t) else "gu" if re.search("[\u0a80-\u0aff]{3}", t) else "hi", "url": SITE + u, **({"author": {"@type": "Person", "name": nm}} if nm else {}), **({"datePublished": r["d"]} if r["d"] else {})}, bc(("साहित्य", "/sahitya/"), ("ज्ञान-कोश", "/kosh/"), (t, u0))]
             body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(tt)}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
-                    f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
+                    f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{mv if n == 1 else ""}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
                     + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: {q}", body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
             urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1]])))

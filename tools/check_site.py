@@ -202,6 +202,10 @@ _SV = [r for r in json.load(open(ROOT / "data/sahitya-video.json", encoding="utf
 suno.maa_load(ROOT)
 _nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))) + len(_NAY) + len(suno.MALA), lambda r: r[1])
 import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT)  # v79, v80
+for r in _RN:  # v81: मूल रचना का कोई छंद नहीं रुका, और तीखी रचना पर संदर्भ की पंक्ति है (विक्रम जी, 26-12-2026)
+    t = (OUT / f'sahitya/{r["कवि"]}/{r["id"]}/index.html').read_text(encoding="utf-8")
+    if sangrah.mool(r) and sangrah.MOOL not in t: bad.append(f'मूल विचार की पंक्ति नहीं: {r["कवि"]}/{r["id"]}')
+    if "अभी नहीं लगा" in t: bad.append(f'रुका हुआ छंद: {r["कवि"]}/{r["id"]}')
 _nk79 = _pothi("kvk", len(kavi_kosh.L), lambda r: r[1])
 _nc = _pothi("chh", sum("l" in x for f in (_S / "rachna").glob("*/*.json") for m in json.load(open(f, encoding="utf-8"))["खंड"] for x in m["p"]), lambda r: r[4][:100].rsplit(" ", 1)[0])
 for f in ("hariras", "deviyaan"):
