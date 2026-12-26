@@ -1,0 +1,24 @@
+name: वीडियो जाँच ("jaanch" branch पर push करते ही)
+# v78 ख: नई सूची के बाद जाँच कि वीडियो साइट के अंदर चलते हैं (YouTube API, सिर्फ़ नए, 50 वीडियो = 1 इकाई).
+# चलाना: git push origin HEAD:refs/heads/jaanch → नतीजा उसी branch पर data/gherav/sahitya-jaanch.csv में → fetch करके मिलाओ → sahitya_milan.py दोबारा
+on:
+  push:
+    branches: [jaanch]
+permissions:
+  contents: write
+concurrency: jaanch
+jobs:
+  jaanch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python3 tools/yt_jaanch.py sahitya
+      - run: |
+          git config user.name "YouTube सूची बॉट"
+          git config user.email "noreply@github.com"
+          git add -A data/gherav
+          git diff --cached --quiet || git commit -qm "वीडियो जाँच का नतीजा [skip ci]"
+          git push origin HEAD:jaanch

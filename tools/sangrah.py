@@ -5,10 +5,10 @@
 पेज:  /sahitya/<कवि>/ · /sahitya/<कवि>/<रचना>/ (+ k/N/) · /vishay/ · /samaj/
 जुड़ाव हाथ से नहीं: कवि ⇄ रचना ⇄ वीडियो ⇄ विषय ⇄ माँ ⇄ कोश ⇄ शाखा ⇄ गाँव, सब यहीं डेटा से.
 पाठ का एक अक्षर नहीं बदलता: jaanch() हर पंक्ति को पेज में उसी क्रम में ढूँढती है; न मिले तो build रुकता है. नियम: PLAN.md v70, data/sangrah/README.md"""
-import functools, html, json, re, shutil, unicodedata
+import functools, html, json, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import band, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, suno, ui
+import band, chitra, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -130,6 +130,7 @@ def kavi_dict(nm):
 def chehra(k, cls="sp"):
     """कवि का गोल चेहरा: पुरानी तस्वीर, नहीं तो अक्षर"""
     f = k.get("फ़ोटो", "")
+    if k.get("चेहरा") and not f: return chitra.kata(tuple(k["चेहरा"]), cls)  # उनके अपने चैनल का थंबनेल
     if f and (PUR / f"{f}-chehra.webp").exists():
         return f'<img class="{cls}" src="/img/purani/{f}-chehra.webp" alt="{e(k["नाम"])}" width="240" height="240" loading="lazy" decoding="async">'
     u = IMG(f"sant/{k['id']}")
@@ -244,21 +245,23 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
                 if i == k["id"] and q["id"] not in have: L.append((q, ULTA.get(x, "जुड़े कवि"))); have.add(q["id"])
         return "".join(krow(q, x) for q, x in L) + purkhe.kavi_parivar(k, {q["id"] for q, _ in L})
 
+    own_ = lambda k: [r for r in K if r["p"] in {k["नाम"], *k.get("कोश", [])} and r["v"] != "जीवनी" and nahi(r)]
     def tukde(k):
         """कवि-पेज के जुड़ाव वाले हिस्से (पुराने संत-पेज पर भी यही)"""
         rx, names = k.get("कोश_खोज"), {k["नाम"], *k.get("कोश", [])}
-        own = [r for r in K if r["p"] in names and r["v"] != "जीवनी" and nahi(r)]; ou = {r["u"] for r in own}
+        own = own_(k); ou = {r["u"] for r in own}
         about = [r for r in K if r["u"] not in ou and nahi(r) and (r.get("b") in names or r["p"] in names or (rx and re.search(rx, r["t"])))]
         vs = Counter(v for r in KRC[k["id"]] for v in r["विषय"]); ms = [sl for sl in dict.fromkeys(sl for r in KRC[k["id"]] for sl in r["माँ"]) if sl in MAA]
         sm = [q for q in KV.values() if q["सदी"] == k["सदी"] and q["id"] != k["id"]]; x = rishte(k)
         return (vpatti(kbase(k["id"])) + purani.patti(kbase(k["id"])) + purkhe.kavi_foto(k) + (f'<h2 class="sec">परिवार, गुरु और साथी</h2>{x}' if x else "")
                 + (f'<h2 class="sec">इनकी रचनाओं के विषय</h2><div class="chips wrapc">{"".join(map(mchip, ms))}{"".join(map(vchip, vs))}</div>' if vs or ms else "")
-                + kosh.hissa(own, "इनकी और रचनाएँ", 6, False) + kosh.hissa(about, "इन पर लेख और दूसरे कवियों की रचनाएँ", 6)
+                + ("" if k.get("पेज") else kosh.hissa(own, "इनकी और रचनाएँ", 6, False)) + kosh.hissa(about, "इन पर लेख और दूसरे कवियों की रचनाएँ", 6)
                 + kavi_kosh.saathi(kbase(k["id"])) + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
 
     for k in KV.values():
         TUK[k["id"]] = tukde(k)
         if k["id"] in PEHLE: continue
+        if k.get("पेज") == "kag": kag.load(ROOT); ENT.append(kag.build(put, crumbs, bc, sys.modules[__name__], suno, k, TUK[k["id"]], own_(k))); continue
         L = KRC[k["id"]]; w = (k.get("शाखा") or " ").split()[:1]
         sh = next((s for s in SH if s["नाम"].split()[:1] == w), None)
         tathy = [("काल", e(k["काल"])), ("शाखा", (f'<a href="/samaj/shakha/#{sid(sh)}">{e(k["शाखा"])}</a>' if sh else e(k["शाखा"])) if k.get("शाखा") else ""),
@@ -355,6 +358,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     return urls
 
 
+def kginti(k): return ginr(len(KRC[k["id"]]) or sum(r["p"] in k.get("कोश", []) and r["v"] != "जीवनी" for r in kosh.load(None)["rows"]))  # जिनका मूल पाठ संग्रह में नहीं, उनकी ज्ञान-कोश वाली रचनाएँ
 def ginr(n): return f"{n} रचनाएँ" if n > 1 else "1 रचना"
 def sid(s): return "s-" + "".join(f"{ord(c):x}" for c in s["नाम"].split()[0] if "\u0900" <= c <= "\u097f")[:24]
 
@@ -364,7 +368,7 @@ def kavi_sec(pahle=""):
     o = []
     for s, nm in SADI.items():
         L = [k for k in KV.values() if k["सदी"] == s and k["id"] not in PEHLE]
-        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kvs k4">' + "".join(kgol(k, ginr(len(KRC[k["id"]]))) for k in L) + '</div>')
+        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kvs k4">' + "".join(kgol(k, kginti(k)) for k in L) + '</div>')
     return "".join(o) + kavi_kosh.door()
 
 

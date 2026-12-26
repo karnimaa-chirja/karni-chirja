@@ -629,6 +629,11 @@
         "type": 301
       },
       {
+        "source": "/kosh/kavi/7/",
+        "destination": "/sahitya/dula-kag/",
+        "type": 301
+      },
+      {
         "source": "/kosh/kavi/26/",
         "destination": "/kosh/kavi/8/",
         "type": 301
@@ -650,7 +655,7 @@
       },
       {
         "source": "/kosh/kavi/101/",
-        "destination": "/kosh/kavi/7/",
+        "destination": "/sahitya/dula-kag/",
         "type": 301
       },
       {
@@ -680,7 +685,7 @@
       },
       {
         "source": "/kosh/kavi/170/",
-        "destination": "/kosh/kavi/7/",
+        "destination": "/sahitya/dula-kag/",
         "type": 301
       },
       {

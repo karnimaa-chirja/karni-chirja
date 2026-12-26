@@ -322,6 +322,7 @@ class Sant:
 
 
 # विक्रम जी का स्थायी नियम: महात्मा ईसरदास जी हमेशा सबसे ऊपर, फिर महाकवि चंद बरदाई
+TEESRA = ""
 KRAM = ["isardas-ji", "chand-bardai", "sohandan-ji", "mahadan-ji", "kesari-singh-ji", "raja-man"]
 def aksh(n):
     """गोल चित्र का अक्षर: उपाधि छोड़कर नाम का"""
@@ -382,6 +383,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     for u_, n_, t_ in AUR:
         cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small></span></a>')
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
+    if TEESRA: cards.insert(3, TEESRA)  # v80: ईसरदास जी, चंद बरदाई और गुरुदेव सोहनदान जी के बाद काग बापू
     FEAT = ("hariras", "deviyaan")
     fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
     feat = f'<h2 class="sec">महात्मा ईसरदास जी के अमर ग्रंथ</h2>{FEATX}' if fb else ""

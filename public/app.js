@@ -2330,7 +2330,7 @@ var a = new URLSearchParams(location.search).get("q"); if (a) { q.value = a; run
 }
 docOn("click", function (e) { // v79: archive.org की रिकॉर्डिंग, दबाने पर ही
 var b = e.target.closest && e.target.closest("[data-ar]"); if (!b) return; var f = document.createElement("iframe"), v = b.hasAttribute("data-vd"), p = b.hasAttribute("data-pl");
-f.src = "https://archive.org/embed/" + b.getAttribute("data-ar") + "?autoplay=1" + (p ? "&playlist=1" : ""); // "?" ज़रूरी: बिना उसके archive.org "Page not found" देता है
+f.src = "https://archive.org/embed/" + b.getAttribute("data-ar") + "?" + (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "" : "autoplay=1&") + (p ? "playlist=1" : ""); // "?" ज़रूरी: बिना उसके archive.org "Page not found" देता है; iPhone पर अपने-आप चले तो आवाज़ बंद रहती है
 f.className = "arf" + (v ? " v" : p ? " p" : ""); f.title = "रिकॉर्डिंग"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; b.parentNode.replaceChild(f, b);
 });
 function gaon() { // v70: अपना गाँव खोजें — सूची पहला अक्षर लिखते ही आती है

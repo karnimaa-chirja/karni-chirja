@@ -1021,7 +1021,7 @@ sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रच�
 sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.shelf() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
 sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">'); sahitya.BEECH += suno.dwar()
-sahitya.KAVI = sangrah.kavi_sec()
+sahitya.KAVI = sangrah.kavi_sec(); sahitya.TEESRA = sangrah.kag.tile(sangrah, sangrah.KV["dula-kag"])  # v80
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 SANG += suno.build(OUT, page, JAI, FOOT, SITE, sahitya.crumbs)
 kosh.BAN = pban("kosh")
@@ -1167,7 +1167,7 @@ for b_ in _books:
     _aw = "साथ_पाठ" in b_.d; _ogcard(f"og/g-{b_.id}.jpg", "seg-sahitya", b_.sant.name, b_.d["शीर्षक"], "आवाज़ के साथ-साथ पढ़ें" if _aw else "मूल पाठ और अर्थ", _aw)
 _kp = lambda k_: f'purani/{k_["फ़ोटो"]}' if k_.get("फ़ोटो") and (OUT / "img/purani" / f'{k_["फ़ोटो"]}.webp').exists() else "seg-sahitya"
 for k_ in sangrah.KV.values():
-    if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.ginr(len(sangrah.KRC[k_['id']]))}, पूरा पाठ")
+    if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.kginti(k_)}, पूरा पाठ" if not k_.get("पेज") else "जीवन, मूल आवाज़ और रचनाएँ")
 for r_ in sangrah.RC.values():
     if r_["id"] in sangrah.SHELF: _ogcard(f"og/r-{r_['id']}.jpg", _kp(sangrah.KV[r_["कवि"]]), sangrah.KV[r_["कवि"]]["नाम"], r_["शीर्षक"], f"{sangrah.ginti(r_)}, पूरा मूल पाठ")
 for t_ in sangrah.purkhe.T.values(): _ogcard(f"og/t-{t_['id']}.jpg", f"purani/{t_['id']}", "पुरखों की तस्वीरें", t_["नाम"], t_["काल"])

@@ -87,7 +87,7 @@ _V = {v["id"] for v in json.load(open(_S / "vishay.json", encoding="utf-8"))["�
 _GJ = {html.unescape(j): c for j, c in re.findall(r'<summary>([^<]+) <small>[^<]*</small></summary><p class="jl">कवि: ([^<]+)</p>', (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8"))}
 for k in _K.values():
     y = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", k["काल"])]
-    if not k.get("अनुमति") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
+    if not k.get("अनुमति") and not k.get("पेज") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
     if not exists(f'/sahitya/{k["id"]}/'): bad.append(f'संग्रह: कवि-पेज नहीं {k["id"]}')
     if k.get("जिला") and k["छोटा"] not in _GJ.get(unicodedata.normalize("NFC", k["जिला"]), ""): bad.append(f'संग्रह: गाँव-पेज पर {k["जिला"]} में {k["छोटा"]} नहीं')
 # कवि का मूल पाठ ही: अर्थ, टिप्पणी, भेजने वाले की पंक्ति या आज की हिंदी का वाक्य न आ जाए
@@ -201,7 +201,7 @@ import band, suno  # v76: जो वीडियो साइट के अं�
 _SV = [r for r in json.load(open(ROOT / "data/sahitya-video.json", encoding="utf-8")) if r[0] not in band.BAND]; _NAY = {r[0] for r in _SV if r[1] and len(r) < 11}  # v75: साहित्य के वीडियो (11वाँ खाना = कथा जो चिरजाओं में पहले से है)
 suno.maa_load(ROOT)
 _nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))) + len(_NAY) + len(suno.MALA), lambda r: r[1])
-import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); bad += kavi_kosh.jaanch(OUT) + purani.jaanch(OUT)  # v79
+import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT)  # v79, v80
 _nk79 = _pothi("kvk", len(kavi_kosh.L), lambda r: r[1])
 _nc = _pothi("chh", sum("l" in x for f in (_S / "rachna").glob("*/*.json") for m in json.load(open(f, encoding="utf-8"))["खंड"] for x in m["p"]), lambda r: r[4][:100].rsplit(" ", 1)[0])
 for f in ("hariras", "deviyaan"):
@@ -234,6 +234,7 @@ for f in [*OUT.rglob("index.html")]:
     if set(L) & band.BAND: bad.append(f"बंद वीडियो पेज पर: /{w}/ {sorted(set(L) & band.BAND)[:2]}")
     if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _KAT & set(L): bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_KAT & set(L))[:2]}")
     if w.startswith(("sahitya", "kosh", "vishay", "samaj")) and w != "sahitya/suno":
+        L = _VID.findall(re.sub(r'<button class="yt bj kgs".*?</button>', "", f.read_text(encoding="utf-8"))) if w.startswith("sahitya/dula-kag") else L  # v80: नाम के नीचे का "यहीं सुनिए" ऊपर की पट्टी का ही इशारा है
         d = [v for v in set(L) if L.count(v) > 1 and v in _NAY]
         if d: bad.append(f"एक पेज पर वही वीडियो दो बार: /{w}/ {d[:2]}")
 if not all((OUT / f"sahitya/suno/{x}index.html").exists() for x in ("", "maa/", "batan/", "chhand/", "geet/", "duha/", "kavita/", "gujarati/", "seekho/")): bad.append("/sahitya/suno/ के पेज पूरे नहीं")
@@ -268,7 +269,7 @@ if "--quick" not in sys.argv:
             super().do_GET()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(OUT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f"http://127.0.0.1:{srv.server_port}"
-    P = ["/samaj/kavi/", "/samaj/kavi/barhath/", "/samaj/kavi/aur/", "/samaj/kavi/?q=बिराई", "/samaj/gaon/?q=भांडियावास", "/samaj/shakha/", "/samaj/", "/sahitya/suno/purani/", "/sahitya/suno/maa/", "/sahitya/suno/maa-karni/", "/sahitya/suno/maa-aur/", "/sahitya/suno/maa-indra-baisa/", "/vishay/jamar/", "/sahitya/suno/", "/sahitya/suno/batan/", "/sahitya/suno/gujarati/", "/sahitya/suno/dula-kag/", "/sahitya/suno/girdhardan-dasodi/", "/sahitya/kriparam-khidiya/rajiya-ra-duha/", "/kosh/r/2148/", "/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
+    P = ["/sahitya/dula-kag/", "/sahitya/dula-kag/awaz/", "/samaj/kavi/", "/samaj/kavi/barhath/", "/samaj/kavi/aur/", "/samaj/kavi/?q=बिराई", "/samaj/gaon/?q=भांडियावास", "/samaj/shakha/", "/samaj/", "/sahitya/suno/purani/", "/sahitya/suno/maa/", "/sahitya/suno/maa-karni/", "/sahitya/suno/maa-aur/", "/sahitya/suno/maa-indra-baisa/", "/vishay/jamar/", "/sahitya/suno/", "/sahitya/suno/batan/", "/sahitya/suno/gujarati/", "/sahitya/suno/dula-kag/", "/sahitya/suno/girdhardan-dasodi/", "/sahitya/kriparam-khidiya/rajiya-ra-duha/", "/kosh/r/2148/", "/sahitya/hinglajdan-kaviya/", "/sahitya/hinglajdan-kaviya/mehai-mahima/", "/sahitya/prithviraj-rathore/veli/", "/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/2/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/1/", "/sahitya/meghani-zaverchand/charan-kanya/", "/vishay/", "/vishay/pabuji/", "/samaj/", "/samaj/shakha/", "/samaj/gaon/", "/samaj/tasveer/", "/kosh/kavi/", "/kosh/kavi/1/",
          "/kosh/r/580/", "/kosh/r/4428/", "/kosh/r/11121/", "/kosh/r/11121/3/", "/kosh/r/9687/", "/kosh/r/14685/", "/kosh/r/2528/", "/kosh/r/6689/", "/kosh/r/1786/", "/kosh/r/13195/", "/kosh/r/12494/", "/kosh/r/14259/", "/kosh/r/7/", "/kosh/r/1029/", "/kosh/granth/", "/kosh/video/", "/sahitya/hinglajdan-kaviya/salgirah-shatak/", "/sahitya/kisnaji-adha/raghuvar-jas-prakas/k/2/",
          "/", "/chirja/", "/chirja/?d=करणी", "/sahitya/", "/sahitya/isardas-ji/", "/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/", "/sahitya/isardas-ji/hariras/9/", "/sahitya/mahadan-ji/isardas-vani/", "/sahitya/mahadan-ji/isardas-aarti/",
          "/mata/karni/charitra/", "/sahitya/sohandan-ji/", "/sahitya/sohandan-ji/shakti-leela-sagar/", "/sahitya/chand-bardai/bhagwati-stuti/", "/kosh/", "/kalakar/", "/kalakar/narayandan/", "/khata/", "/pasand/", "/about/", "/mata/", "/sankalankarta/"] + [f"/mata/{x.name}/" for x in sorted((OUT / "mata").iterdir()) if x.is_dir()] + [f"/c/{n}/" for n in list(range(1, 66)) + list(range(66, len(D) + 1, 6))]
