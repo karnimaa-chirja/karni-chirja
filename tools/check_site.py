@@ -201,7 +201,7 @@ import band, suno  # v76: जो वीडियो साइट के अं�
 _SV = [r for r in json.load(open(ROOT / "data/sahitya-video.json", encoding="utf-8")) if r[0] not in band.BAND]; _NAY = {r[0] for r in _SV if r[1] and len(r) < 11}  # v75: साहित्य के वीडियो (11वाँ खाना = कथा जो चिरजाओं में पहले से है)
 suno.maa_load(ROOT)
 _nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))) + len(_NAY) + len(suno.MALA), lambda r: r[1])
-import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT)  # v79, v80
+import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + sangrah.gujarat.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT)  # v79, v80
 for r in _RN:  # v81: मूल रचना का कोई छंद नहीं रुका, और तीखी रचना पर संदर्भ की पंक्ति है (विक्रम जी, 26-12-2026)
     t = (OUT / f'sahitya/{r["कवि"]}/{r["id"]}/index.html').read_text(encoding="utf-8")
     if sangrah.mool(r) and sangrah.MOOL not in t: bad.append(f'मूल विचार की पंक्ति नहीं: {r["कवि"]}/{r["id"]}')

@@ -16,6 +16,7 @@ AUR = {"kaviya": "कविया", "ratnu": "रतनूं?", "asiya": "आ�
        "barhath": "बारहठ|बारहट|बारठ|बारट|रोहडिया|रोहड़िया", "sandu": "सांदू|सान्दू", "adha": "आढ़ा", "dewal": "देवल$", "vansur": "वणसूर"}
 AURID = {"शहीद प्रताप सिंह बारहट": "saudaa", "ठाकुर जोरावर सिंह बारहट": "saudaa"}
 S, L, SN, SR, SL, GK, PN, AL = None, [], {}, {}, defaultdict(list), defaultdict(list), {}, defaultdict(list)
+GUJ, DWAR = set(), []  # v82: tools/gujarat.py भरता है
 _nk = lambda s: unicodedata.normalize("NFC", s or "")
 _ek = lambda w: next(iter(khoj.shabd(w)), "")
 AAM = set("फुटकर स्फुट कविता कविताएँ रचना रचनाएँ गीत छंद काव्य दोहे दोहा कवित्त अप्रकाशित प्रकाशित नहीं मिलता मिलती मिलते संपादन और का की के को पर से में रा री रो या अब यह वह कई अनेक कुछ थोड़ी सब एक दो आदि भाग राज्य परगना तहसील जिला पास".split())
@@ -46,7 +47,7 @@ def load(ROOT, s):
         if n in lage or u in PN or u.startswith("/sahitya/") or ", " in n or not (C[n] or n in BN): continue
         x = AURID.get(_nk(n)) or next((i for i, rx in AUR.items() if re.search(_nk(rx), _nk(n))), "")
         if x: AL[x].append((n, u, C[n]))
-    purani.load(ROOT)
+    purani.load(ROOT); __import__("gujarat").load(ROOT)
     for k in GK: GK[k].sort(key=lambda o: (kram(o), o["n"]))
 
 
@@ -76,7 +77,7 @@ def panna(o):
     return (f'<div class="kvk" id="k{o["n"]}"><h3>' + (f'<a href="{u}">{nm}</a>' if u else nm) + (f' <small>{e(o["काल"])}</small>' if o["काल"] else "") + "</h3>"
             + (f'<p class="kvp">{" · ".join(x)}</p>' if x else "") + (f'<p>{e(o["परिचय"])}</p>' if o.get("परिचय") else "")
             + (f'<p><b>रचनाएँ:</b> {e(o["रचना"].replace("; ", ", "))}</p>' if o.get("रचना") else "") + (f'<p class="kvp">स्रोत: {e(SR[s][0])}</p>' if s not in ("", "ji") else "")
-            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "</div>")
+            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "".join(f'<a class="kvl" href="{S.geet_u(g)}">{e(S.GEET[g][1])} ›</a>' for g in o.get("गीत", [])) + "</div>")
 
 
 def khane(M): return "".join(panna(o) for o in sorted(M, key=lambda o: (kram(o), o["n"])))
@@ -94,9 +95,9 @@ def build(put, crumbs, bc):
         crumbs(("/samaj/", "चारण समाज"), (None, "कवि कोश")) + f'<p class="intro">पुरानी छपी किताबों से एक-एक नाम मिलाकर बनी सूची: {n} कवि। अपने गाँव, शाखा या कवि का नाम लिखिए।</p>'
         '<input class="kf" id="kvq" type="search" enterkeyhint="search" autocomplete="off" placeholder="गाँव, कवि या रचना का नाम…" aria-label="कवि खोजें"><div id="kvr" aria-live="polite"></div>'
         f'<h2 class="sec" id="shakha">अपनी शाखा से</h2><div class="kkg">{"".join(khaana(i, M) for i, M in X)}</div>'
-        f'<h2 class="sec" id="gaon">जिन गाँवों ने सबसे ज़्यादा कवि दिए</h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="{B}?q={e(gbase(i))}">{e(gbase(i))} <small>{len(M)}</small></a>""" for i, M in gaon)}</div>'
+        + "".join(DWAR) + f'<h2 class="sec" id="gaon">जिन गाँवों ने सबसे ज़्यादा कवि दिए</h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="{B}?q={e(gbase(i))}">{e(gbase(i))} <small>{len(M)}</small></a>""" for i, M in gaon)}</div>'
         f'<h2 class="sec" id="stri">कवयित्रियाँ <small class="cnt">{len(nari)}</small></h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="{spata(o)}">{e(o["नाम"])}</a>""" for o in nari)}</div>'
-        f'<h2 class="sec">जिनकी वाणी यहीं पढ़ सकते हैं</h2><a class="card srow" href="/sahitya/#kavi"><span class="n">{ui.ic("book")}</span><span class="ax"><b>पुराने कवि और उनके ग्रंथ</b><small>{len(S.KV)} कवि, पूरा मूल पाठ</small></span><i class="cv">›</i></a>'
+        f'<h2 class="sec">जिनकी वाणी यहीं पढ़ सकते हैं</h2><a class="card srow" href="/sahitya/#kavi"><span class="n">{ui.ic("book")}</span><span class="ax"><b>पुराने कवि और उनके ग्रंथ</b><small>{len(S.log())} कवि, पूरा मूल पाठ</small></span><i class="cv">›</i></a>'
         f'<a class="card srow" href="/kosh/kavi/"><span class="n">{ui.ic("books")}</span><span class="ax"><b>ज्ञान-कोश के रचनाकार</b><small>आज के कवि और लेखक भी</small></span><i class="cv">›</i></a>'
         f'<h2 class="sec">यह सूची कहाँ से आई</h2><div class="box kprc">{srot}<p>गाँव और साल जैसे इन किताबों में छपे हैं। जिनकी पहचान पक्की नहीं थी, वे नाम रोककर रखे हैं।</p></div>'
         f'<p class="intro">आपके गाँव या परिवार के कोई कवि छूट गए हों तो नाम, गाँव और रचना लिख भेजिए।</p><p>{bhul("छूटा हुआ नाम भेजिए", "यह नाम छूट गया है")}</p>', "/samaj/", "कवि कोश", f"{n} चारण कवि", ld=[bc(("चारण समाज", "/samaj/"), ("कवि कोश", B))])
@@ -136,7 +137,7 @@ def saathi(u):
     o = PN.get(u)
     if not o: return ""
     i = o["शाखा"]; g = len(GK.get(o["gi"], [])) if o["gi"] is not None else 0
-    c = (f'<a class="chip" href="{B}{i}/">{e(SN[i].split(" (")[0])} शाखा के {len(SL[i])} कवि ›</a>' if i != "aur" else f'<a class="chip" href="{B}aur/">{e(o.get("लिखा") or "दूसरी")} और दूसरी शाखाओं के कवि ›</a>') + (f'<a class="chip" href="{B}?q={e(gbase(o["gi"]))}">{e(gbase(o["gi"]))} गाँव के {g} कवि ›</a>' if g > 1 else "")
+    c = (f'<a class="chip" href="{B}{i}/">{e(SN[i].split(" (")[0])} शाखा के {len(SL[i])} कवि ›</a>' if i != "aur" else f'<a class="chip" href="{B}aur/">{e(o.get("लिखा") or "दूसरी")} और दूसरी शाखाओं के कवि ›</a>') + (f'<a class="chip" href="{B}?q={e(gbase(o["gi"]))}">{e(gbase(o["gi"]))} गाँव के {g} कवि ›</a>' if g > 1 else "") + (f'<a class="chip" href="{B}gujarat/">गुजरात और कच्छ के {len(GUJ)} कवि ›</a>' if o["n"] in GUJ else "")
     return f'<h2 class="sec">कवि कोश में</h2><div class="chips wrapc">{c}</div>'
 def gaon_k(gk):
     """gaon.json के "k" में: पुराने कवियों के बाद ज्ञान-कोश वाले, फिर कोश के बाकी. [नंबर, नाम, शाखा] या [पता, नाम]"""

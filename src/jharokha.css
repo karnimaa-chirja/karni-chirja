@@ -334,7 +334,7 @@ a.gn::before{content:"";position:absolute;inset:9px;background:currentColor;-web
 .kvs.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;margin:4px 0 6px}.kvs.k4 .kvg{width:auto}
 .sdh{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar);margin:20px 0 10px}.sdh small{font:400 13px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute)}
 .kprc p{margin:0 0 10px;line-height:1.7}.kprc .mv{margin:0;color:var(--mute);font-size:15px}.kprc p+.mv{border-top:1px solid var(--line);padding-top:10px}.kprc dl,.shbd dl{margin:0}.kprc dl div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}.kprc dt{flex:none;width:52px;color:var(--mute)}.kprc dd{margin:0;min-width:0}.kprc dd a{color:var(--mar)}
-.kprc,.shbd{margin-top:12px}
+.kprc,.shbd{margin-top:12px}.kprc .bht dt{width:96px}.kvn{margin:14px 2px 0;font-size:16px;color:var(--mute)}.kvn a{color:var(--mar);font-weight:600}span.chip{display:inline-flex;align-items:center}
 /* v71 पुरखों की तस्वीरें (tools/purkhe.py): हवेली की गेरू दीवार पर कील और डोरी से टँगे चौखटे */
 .tdw{margin:16px -12px;padding:20px 12px 22px;background:var(--wall);color:var(--khadi);text-align:center}.tdw h2{margin:0;font-size:22px;line-height:1.3;color:var(--khadi)}.tdw>p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:#F6D7C2}
 .tdw+.tdw{margin-top:0;padding-top:4px;margin-block-start:-16px}

@@ -208,7 +208,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
     for t in V[1:]:
         L = PRAK[t[1]]; ax = [s for s in A if sum(r[5] == t[1] for r in SWAR[s[1]]) >= 4][:10]
         put(f"{B}{t[0]}/", f"{t[2]} — साहित्य सुनिए", f"{t[2]}: {t[4]}। {len(L):,} वीडियो।", crumbs((B, "सुनिए"), (None, t[2])) + f'<p class="intro">{t[4]}।</p>'
-            + (f'<div class="hs kvs">{"".join(map(gol, ax))}</div>' if len(ax) > 1 else "") + C["more"]([card(r) for r in L], f"suno-{t[0]}", 24)
+            + (f'<div class="hs kvs">{"".join(map(gol, ax))}</div>' if len(ax) > 1 else "") + (__import__("gujarat").door() if t[0] == "gujarati" else "") + C["more"]([card(r) for r in L], f"suno-{t[0]}", 24)
             + f'<h2 class="sec">और सुनिए</h2><div class="ktiles">{"".join(tarah_tile(x) for x in V if x is not t)}</div>', B, t[2], f"{len(L):,} वीडियो")
     for s in A:
         L = SWAR[s[1]]; ku = kosh.LINK.get(s[3], "") if s[3] else ""; P = defaultdict(list)
