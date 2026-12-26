@@ -8,7 +8,7 @@ v76 — माँ की कथाएँ और परचे: /sahitya/suno/maa/
 किसकी आवाज़ है, यह शीर्षक में लिखे नाम या चैनल के मालिक से ही लिखा है, अंदाज़े से नहीं."""
 import html, json, re, unicodedata
 from collections import defaultdict
-import band, chitra, kosh, ui
+import band, chitra, kosh, purani, ui
 
 e = html.escape
 B = "/sahitya/suno/"
@@ -179,7 +179,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
     put(B, "साहित्य सुनिए — डिंगल छंद, गीत, दूहे और मारवाड़ी बातां", f"चारण साहित्य {GN:,} वीडियो में: दुला भाया काग, शक्तिदान कविया, रेवंतदान कोडा, गिरधरदान रतनू और दूसरे कवि-बातपोशों की आवाज़।",
         '<p class="intro">तस्वीर दबाइए, वहीं बजने लगेगा। पढ़ते-पढ़ते भी चलता रहेगा।</p>'
         '<nav class="hub" aria-label="इस पेज पर"><a href="#aawaz">आवाज़ें</a><a href="#paath">पाठ के साथ</a>' + "".join(f'<a href="#{t[0]}">{t[2].split(":")[0].split(" और ")[0]}</a>' for t in V) + '<a href="#vishay">विषय</a></nav>'
-        f'<h2 class="sec" id="aawaz">किसकी आवाज़ में?</h2><div class="kvs k4">{"".join(map(gol, A))}</div>'
+        f'<h2 class="sec" id="aawaz">किसकी आवाज़ में?</h2><div class="kvs k4">{"".join(map(gol, A))}</div>{purani.door()}'
         f'<h2 class="sec" id="paath">सुनो भी, पढ़ो भी <small class="cnt">{len(ekc)}</small></h2><p class="intro">जिन रचनाओं का पूरा पाठ साइट पर है, उनकी आवाज़।</p>{C["more"](ekc, "suno-paath", 12)}'
         + patti("सबसे ज़्यादा सुनी गई", [r for r in R if r[1] and len(r) < 10][:10]).replace(' <small class="cnt">10</small>', "", 1)
         + "".join(maa_hissa(t) if t[0] == "maa" else patti(t[2], PRAK[t[1]], sab=B + t[0] + "/", n=10, ids=f' id="{t[0]}"') for t in V)
@@ -220,6 +220,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
             + hiss + ((f'<h2 class="sec">और भी</h2>' if hiss else "") + C["more"]([card(r) for r in chh], f"suno-{s[0]}", 24) if chh else "")
             + (patti("इनकी रचनाएँ और इन पर, दूसरों की आवाज़ में", [r for r in KAVI.get("k:" + s[3], []) if r[2] != s[1]], s[0] + "-aur", 10) if s[3] else "")
             + f'<h2 class="sec">दूसरी आवाज़ें</h2><div class="hs kvs">{"".join(gol(x) for x in A if x is not s)}</div>', B, chhota(s[1]), f"{len(L)} वीडियो")
+    purani.build(put, crumbs)
     return urls
 
 
@@ -228,4 +229,4 @@ def khoj_rows():
     return [[r[0], f"{r[1]} · {r[2]}"[:110], "", 0, "", ""] for r in R if r[1] and len(r) < 11] + [[x[4][0][1], f'{x[1] or "करणी महिमा"} · {"" if x[0] == "aur" else maa_naam(x[0]) + " की "}कथा · {x[3]}'[:110], "", 0, "", ""] for x in MALA]
 def ent():
     return [["page", B, "साहित्य सुनिए", f"{GN:,} वीडियो: छंद, गीत, बातां", "डिंगल सुनिए बातपोश audio video suno dingal batposh कहानी"]] + [["page", f"{B}{t[0]}/", t[2], f"{tn(t):,} वीडियो", t[4]] for t in TARAH if PRAK[t[1]]] + [["page", f"{B}maa-{sl}/", f"{maa_naam(sl)} की कथाएँ और परचे", f"{maa_n(sl)} वीडियो", "कथा परचा परचे इतिहास चमत्कार वार्ता katha parcha itihas"] for sl, _ in MAA if sl not in ("aur", "jamar") and maa_n(sl)] \
-        + [["page", f"{B}{s[0]}/", s[1], f"{len(SWAR[s[1]])} वीडियो · साहित्य सुनिए", "बातपोश कवि आवाज़"] for s in aawazen()]
+        + [["page", f"{B}{s[0]}/", s[1], f"{len(SWAR[s[1]])} वीडियो · साहित्य सुनिए", "बातपोश कवि आवाज़"] for s in aawazen()] + purani.ent()

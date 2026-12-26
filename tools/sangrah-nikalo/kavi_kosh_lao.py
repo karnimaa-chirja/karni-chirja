@@ -7,7 +7,7 @@ D = ROOT / "data/kavi-kosh"; Q = ROOT / "data/gherav/natija-1"
 if (D / "kavi.json").exists() and "--phir" not in sys.argv: sys.exit("data/kavi-kosh/kavi.json बन चुकी है: सुधार सीधे उसी में करें")
 nf = lambda s: unicodedata.normalize("NFC", s or "").strip(); J = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8")); one = lambda w: next(iter(khoj.shabd(w)), "")
 R = [{k: nf(v) for k, v in r.items()} for r in csv.DictReader(open(Q / "kavi-pakke.csv", encoding="utf-8-sig"))]
-KV = {k["id"]: k for k in J("data/sangrah/kavi.json")["कवि"]}; KN = {nf(k): k for k in J("data/kosh/kavi-id.json")["नंबर"]}; G = J("data/kosh/gaon.json")["गाँव"]
+KV = {k["id"]: k for k in J("data/sangrah/kavi.json")["कवि"]}; KN = {nf(k): str(v) for k, v in J("data/kosh/kavi-id.json")["नंबर"].items()}; G = J("data/kosh/gaon.json")["गाँव"]
 
 # शाखा: किताब में लिखा → (पता, नाम). बारहठ की उपशाखाएँ बारहठ के पेज पर, लिखी जैसी किताब में है
 SH = [("ujjwal", "उज्ज्वल", "उज्ज्वल"), ("saudaa", "सौदा बारहठ", "सौदा"), ("palhawat", "पाल्हावत", "पाल्हावत"), ("barhath", "बारहठ", "बारहठ|रोहड़िया|चाहड़ोत"), ("kaviya", "कविया", "कविया"), ("ratnu", "रतनू", "रतनू"), ("sandu", "सांदू", "सांदू"), ("asiya", "आसिया", "आसिया"),
