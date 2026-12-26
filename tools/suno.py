@@ -110,6 +110,7 @@ def kaam_patti(i, pehle=(), h="सुनिए"):
 
 def kkey(s): u = kosh.LINK.get(s[3], ""); return u.split("/")[2] if u.startswith("/sahitya/") else "k:" + s[3]
 def kavi(k, key):
+    if k == "dula-kag": return ""  # v80: उनके पेज पर सब वीडियो अपनी-अपनी पट्टी में (tools/kag.py)
     s = next((s for s in AAWAZ if k == kkey(s) and len(SWAR[s[1]]) >= 20), None)  # जिनकी अपनी आवाज़ का पेज है, बाकी वीडियो वहीं
     return patti("सुनिए: इनकी और इन पर", KAVI.get(k, []), "k-" + key, 10, sab=f"{B}{s[0]}/" if s else "")
 def vishay(v): return patti("सुनिए", VISHAY.get(v, []), "v-" + v, 10, ids=' id="suno"')

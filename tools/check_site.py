@@ -87,7 +87,7 @@ _V = {v["id"] for v in json.load(open(_S / "vishay.json", encoding="utf-8"))["�
 _GJ = {html.unescape(j): c for j, c in re.findall(r'<summary>([^<]+) <small>[^<]*</small></summary><p class="jl">कवि: ([^<]+)</p>', (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8"))}
 for k in _K.values():
     y = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", k["काल"])]
-    if not k.get("अनुमति") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
+    if not k.get("अनुमति") and not k.get("पेज") and (y and max(y) >= 1965 or not (y or k["सदी"] <= 19)): bad.append(f'संग्रह: {k["नाम"]} का काल 1965 से पहले का पक्का नहीं — पूरा पाठ नहीं लग सकता ({k["काल"]})')
     if not exists(f'/sahitya/{k["id"]}/'): bad.append(f'संग्रह: कवि-पेज नहीं {k["id"]}')
     if k.get("जिला") and k["छोटा"] not in _GJ.get(unicodedata.normalize("NFC", k["जिला"]), ""): bad.append(f'संग्रह: गाँव-पेज पर {k["जिला"]} में {k["छोटा"]} नहीं')
 # कवि का मूल पाठ ही: अर्थ, टिप्पणी, भेजने वाले की पंक्ति या आज की हिंदी का वाक्य न आ जाए
@@ -234,6 +234,7 @@ for f in [*OUT.rglob("index.html")]:
     if set(L) & band.BAND: bad.append(f"बंद वीडियो पेज पर: /{w}/ {sorted(set(L) & band.BAND)[:2]}")
     if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _KAT & set(L): bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_KAT & set(L))[:2]}")
     if w.startswith(("sahitya", "kosh", "vishay", "samaj")) and w != "sahitya/suno":
+        L = _VID.findall(re.sub(r'<button class="yt bj kgs".*?</button>', "", f.read_text(encoding="utf-8"))) if w.startswith("sahitya/dula-kag") else L  # v80: नाम के नीचे का "यहीं सुनिए" ऊपर की पट्टी का ही इशारा है
         d = [v for v in set(L) if L.count(v) > 1 and v in _NAY]
         if d: bad.append(f"एक पेज पर वही वीडियो दो बार: /{w}/ {d[:2]}")
 if not all((OUT / f"sahitya/suno/{x}index.html").exists() for x in ("", "maa/", "batan/", "chhand/", "geet/", "duha/", "kavita/", "gujarati/", "seekho/")): bad.append("/sahitya/suno/ के पेज पूरे नहीं")
