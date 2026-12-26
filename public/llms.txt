@@ -207,6 +207,7 @@
 - [गीत वांमणावतार रौ (नांदण जी बारहठ)](https://karni-chirja.web.app/sahitya/nandan-barhath/vaman-avtar/)
 - [देशाणराय रो गीत (चौथ बीठू)](https://karni-chirja.web.app/sahitya/chauth-vithu/deshanrai-geet/)
 - [गीत सांगा मैणा रो (कल्याणदास गाडण)](https://karni-chirja.web.app/sahitya/kalyandas-gadan/sanga-maina/)
+- [वचनिका राठौड़ रतनसिंघजी री (खिड़िया जगाजी)](https://karni-chirja.web.app/sahitya/jaga-khidiya/ratansingh-vachanika/)
 - [दुर्गादास राठौड़ रो गीत (तेजसी खिड़िया)](https://karni-chirja.web.app/sahitya/tejsi-khidiya/durgadas-geet/)
 - [प्राचीन डिंगळ गीत (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/dingal-geet/)
 - [मुकंददास दधवाड़िया री वीरता रो गीत (हिम्मता ढोली)](https://karni-chirja.web.app/sahitya/himmata-dholi/mukanddas-geet/)

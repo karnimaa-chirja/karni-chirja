@@ -27,14 +27,14 @@ def shreni(L):
 
 TS = {"रामायण के प्रसंग": "Ramayan Prasango", "महाभारत और धर्म": "Mahabharat Prasango", "दूसरे प्रसंग और छंद": "Anya Prasango", "लोकगीत": "Lokgeet", "लोककथाएँ": "Lokvarta", "दुहे और सवैये": "Duha"}
 def player(R):
-    """v83: आकाशवाणी की रिकॉर्डिंग. आवाज़ ट्रस्ट की साइट से ही बजती है (उन्हीं का पेज, दबाने पर अंदर खुलता है); हमारे पास नकल नहीं"""
+    """v83: आकाशवाणी की रिकॉर्डिंग. आवाज़ ट्रस्ट की साइट से ही बजती है (उनकी साइट अपना पेज हमारे पेज के अंदर नहीं खुलने देती, 26-12-2026 को जाँचा); हमारे पास नकल नहीं, इसलिए सीधा लिंक"""
     def bhag(x):
         P = x[2]; w = " · ".join((f"भाग {b}: " if b else "") + d for b, d, _ in P); y = [(b, v) for b, _, v in P if v in R]
         return f'<div class="kvk"><h3>{e(x[0])}</h3>{f"<p>{e(x[1])}</p>" if x[1] else ""}<p class="kvp">{w}</p>' + (f'<div class="kgx">{"".join(sun(v, x[0], f"भाग {b} यहीं सुनिए" if b else "यहीं सुनिए") for b, v in y)}</div>' if y else "") + "</div>"
     u = D["आवाज़_लिंक"]; sidha = lambda h: f'{u}#:~:text={TS[h].replace(" ", "%20")}'
-    return (f'<h2 class="sec" id="recording">आकाशवाणी की {n_awaz()} रिकॉर्डिंग</h2><p class="intro">रामायण, महाभारत, लोकगीत, लोककथाएँ और दुहे, काग बापू की अपनी आवाज़ में। ट्रस्ट ने इन्हें सँभालकर रखा है, आवाज़ सीधे वहीं से बजती है।</p>'
-            f'<p class="sbk"><button class="btn go" type="button" onclick="var f=document.createElement(\'iframe\');f.src=\'{u}\';f.title=\'काग बापू की रिकॉर्डिंग\';f.allow=\'autoplay\';f.className=\'kgfr\';this.parentNode.replaceWith(f)">{ui.ic("play")} यहीं सुनिए</button></p>'
-            + "".join(f'<details class="kdx kgd"><summary>{e(h)} <small class="cnt">{sum(len(x[2]) for x in L)}</small></summary><p class="kvp"><a class="kvl" href="{sidha(h)}" target="_blank" rel="noopener">ये रिकॉर्डिंग सीधे खोलें ›</a></p><div class="box kkb kgr">{"".join(map(bhag, L))}</div></details>' for h, L in D["A"].items()))
+    return (f'<h2 class="sec" id="recording">आकाशवाणी की {n_awaz()} रिकॉर्डिंग</h2><p class="intro">रामायण, महाभारत, लोकगीत, लोककथाएँ और दुहे, काग बापू की अपनी आवाज़ में। ट्रस्ट ने इन्हें सँभालकर रखा है और ये उन्हीं की साइट पर बजती हैं। नीचे हर समूह का सीधा लिंक है।</p>'
+            f'<p class="sbk"><a class="btn go" href="{u}" target="_blank" rel="noopener">{ui.ic("play")} ट्रस्ट की साइट पर सुनिए</a></p>'
+            + "".join(f'<details class="kdx kgd"><summary>{e(h)} <small class="cnt">{sum(len(x[2]) for x in L)}</small></summary><p class="kvp"><a class="btn go" href="{sidha(h)}" target="_blank" rel="noopener">ये रिकॉर्डिंग सुनिए ›</a></p><div class="box kkb kgr">{"".join(map(bhag, L))}</div></details>' for h, L in D["A"].items()))
 
 
 def build(put, crumbs, bc, S, suno, k, tuk, own):
