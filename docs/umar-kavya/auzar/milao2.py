@@ -11,7 +11,7 @@ def dh(s):
     return s
 def rows():
     R=[]
-    for t in sorted(glob.glob(B+'ocr/mcp*.tsv')):
+    for t in sorted(glob.glob(B+'ocr/n*.tsv'),key=lambda x:int(re.search(r'/n(\d+)\.tsv',x)[1])):
         img=os.path.basename(t)[:-4]; L=collections.OrderedDict()
         for ln in open(t,encoding='utf-8').read().split('\n')[1:]:
             c=ln.split('\t')
@@ -49,13 +49,15 @@ def milao(U,R,GI):
         for x in g:
             for r in GI.get(x,()): cnt[r]+=1
         best=None
-        for r,c in cnt.most_common(40):
+        q=re.match(r'n(\d+)',u['pg'] or ''); q=int(q[1]) if q else None
+        for r,c in cnt.most_common(60):
+            if q and not (q<=int(R[r]['img'][1:])<=q+2): continue
             m=difflib.SequenceMatcher(None,u['d'],R[r]['d'],autojunk=False)
             s=sum(b.size for b in m.get_matching_blocks() if b.size>1 or len(u['d'])<8)/max(1,len(u['d']))
             if prev is not None and R[r]['img']==R[prev]['img']:
                 s+=.12+(.06 if 0<=R[r]['i']-R[prev]['i']<=2 else 0)
             if best is None or s>best[0]: best=(s,r)
-        u['r'],u['s']=(best[1],best[0]) if best and best[0]>.45 else (None,0)
+        u['r'],u['s']=(best[1],best[0]) if best and best[0]>.42 else (None,0)
         if u['r'] is not None: prev=u['r']
     return U
 if __name__=='__main__':

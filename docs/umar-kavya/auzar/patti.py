@@ -3,7 +3,7 @@ import sys,os,json,pickle,html,base64,io
 sys.path.insert(0,'/home/claude/kaam/v78/uk')
 from milao2 import *
 from PIL import Image
-D='/tmp/claude-tool-results/ac53458b-19b9-5a9e-ac18-79a146e008be/'; O='/home/claude/kaam/v78/uk/patti/'; os.makedirs(O,exist_ok=True)
+D='/home/claude/kaam/v78/uk/img/'; O='/home/claude/kaam/v78/uk/patti/'; os.makedirs(O,exist_ok=True)
 nm=lambda s: saaf(s.replace('ल़','ळ'))
 _c={}
 def p2(img):

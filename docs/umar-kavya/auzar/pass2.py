@@ -3,7 +3,7 @@ import sys,os,subprocess,glob,json
 sys.path.insert(0,'/home/claude/kaam/v78/uk')
 from milao2 import *
 from PIL import Image,ImageOps
-D='/tmp/claude-tool-results/ac53458b-19b9-5a9e-ac18-79a146e008be/'
+D='/home/claude/kaam/v78/uk/img/'
 W='/tmp/patti/'; os.makedirs(W,exist_ok=True)
 R=rows()
 part,parts=int(sys.argv[1]),int(sys.argv[2])
