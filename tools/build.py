@@ -1021,7 +1021,7 @@ sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रच�
 sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.shelf() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
 sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">'); sahitya.BEECH += suno.dwar()
-sahitya.KAVI = sangrah.kavi_sec()
+sahitya.KAVI = sangrah.kavi_sec(); sahitya.TEESRA = sangrah.kag.tile(sangrah, sangrah.KV["dula-kag"])  # v80
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 SANG += suno.build(OUT, page, JAI, FOOT, SITE, sahitya.crumbs)
 kosh.BAN = pban("kosh")

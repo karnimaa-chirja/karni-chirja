@@ -184,7 +184,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     def kli(n, c):
         tg = "परिचय और रचनाएँ" if n in SAHT else " · ".join(v for v, _ in Counter(r["v"] for r in R if r["p"] == n).most_common(3))
         return f'<li{" class=yh" if n in SAHT else ""}><a href="{LINK[n]}"><span class="n">{c}</span><span><span class="t">{e(n)}</span><span class="tags">{e(tg)}</span></span><i class="cv">›</i></a></li>'
-    PL = sorted((x for x in BM if x not in pc and x in pid and x not in SAHT), key=lambda x: -len(BM[x])); KL = pc.most_common(); SL = [x for x in KL if x[0] in SAHT]; BL = [x for x in KL if x[0] not in SAHT]
+    PL = sorted((x for x in BM if x not in pc and x in pid and x not in SAHT), key=lambda x: -len(BM[x])); KL = pc.most_common(); SL = sorted((x for x in KL if x[0] in SAHT), key=lambda x: 0 if "ईसरदास" in x[0] else 1 if "बरदाई" in x[0] else 2); BL = [x for x in KL if x[0] not in SAHT]
     put("/kosh/kavi/", "कवि और लेखक", "कवि और लेखक",
         f'<p class="intro">{len(pc)} कवि और लेखक। नाम लिखें, सूची छँट जाएगी।</p>'
         '<input class="kf" type="search" placeholder="कवि का नाम…" aria-label="कवि खोजें">'

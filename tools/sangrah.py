@@ -261,7 +261,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     for k in KV.values():
         TUK[k["id"]] = tukde(k)
         if k["id"] in PEHLE: continue
-        if k.get("पेज") == "kag": ENT.append(kag.build(put, crumbs, bc, sys.modules[__name__], suno, k, TUK[k["id"]], own_(k))); continue
+        if k.get("पेज") == "kag": kag.load(ROOT); ENT.append(kag.build(put, crumbs, bc, sys.modules[__name__], suno, k, TUK[k["id"]], own_(k))); continue
         L = KRC[k["id"]]; w = (k.get("शाखा") or " ").split()[:1]
         sh = next((s for s in SH if s["नाम"].split()[:1] == w), None)
         tathy = [("काल", e(k["काल"])), ("शाखा", (f'<a href="/samaj/shakha/#{sid(sh)}">{e(k["शाखा"])}</a>' if sh else e(k["शाखा"])) if k.get("शाखा") else ""),

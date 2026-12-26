@@ -1,51 +1,86 @@
-"""v80 — भगत बापू दुला भाया काग का कोश: /sahitya/dula-kag/. जीवन और ग्रंथ data/kag/kag.json से; आवाज़ और वीडियो suno से; रचनाएँ और लेख ज्ञान-कोश से (जोड़ अपने-आप).
-कवि की बाकी बातें data/sangrah/kavi.json में ("पेज": "kag"). शर्त (विक्रम जी, 26-12-2026): आभार और kagsahitya.org का नाम हर हाल में रहे"""
+"""v80 — भगत बापू दुला भाया काग का कोश: /sahitya/dula-kag/ और /sahitya/dula-kag/awaz/ (मूल आवाज़).
+data/kag/kag.json = जीवन, ग्रंथ, रचनाएँ · data/kag/awaz.json = ट्रस्ट के पास रखी 64 रिकॉर्डिंग · data/kag/samuh.json = कौन-सा वीडियो किस पट्टी में · कवि की पहचान data/sangrah/kavi.json ("पेज": "kag").
+वीडियो suno की सूची से, रचनाएँ और लेख ज्ञान-कोश से, जोड़ अपने-आप. शर्त (विक्रम जी, 26-12-2026): साइट निःशुल्क, और आभार व kagsahitya.org हर हाल में रहे (जाँच में पकड़ा जाता है)"""
 import json, re
 import ui
 from html import escape as e
 D, B = {}, "/sahitya/dula-kag/"; SWAR = "दुला भाया “काग” (मूल आवाज़)"
+MEGH = '<a href="/sahitya/meghani-zaverchand/">झवेरचंद मेघाणी</a>'
 
 
 def load(ROOT):
-    if not D: D.update(json.loads((ROOT / "data/kag/kag.json").read_text(encoding="utf-8")))
+    if not D: D.update(json.loads((ROOT / "data/kag/kag.json").read_text(encoding="utf-8")), S=json.loads((ROOT / "data/kag/samuh.json").read_text(encoding="utf-8")), A=json.loads((ROOT / "data/kag/awaz.json").read_text(encoding="utf-8"))["सूची"])
     return D
 
 
-def abhar(cls="box"):
-    return (f'<div class="{cls} kgab"><p><b>आभार:</b> {e(D["आभार"])}</p><p class="kgl"><a class="btn go" href="{D["लिंक"]}" target="_blank" rel="noopener">kagsahitya.org खोलें</a></p>'
-            '<p>इस पेज पर कुछ जोड़ना या सुधारना हो तो विक्रम चारण से बात करें: <a href="https://wa.me/919509553600">9509553600</a></p></div>')
+def abhar():
+    return (f'<div class="box kgab"><p><b>आभार:</b> {e(D["आभार"])}</p><a class="btn go" href="{D["लिंक"]}" target="_blank" rel="noopener">kagsahitya.org खोलें</a>'
+            '<p>इस पेज पर कुछ जोड़ना या सुधारना हो तो विक्रम चारण को बताएँ: <a href="https://wa.me/919509553600">9509553600</a></p></div>')
+def n_awaz(): return sum(len(x[2]) for L in D["A"].values() for x in L)
+def sun(v, t, n="यहीं सुनिए"): return f'<button class="yt bj kgs" data-v="{v}" data-n="" data-k="" data-a="दुला भाया काग" data-t="{e(t)}" type="button">{ui.ic("play")} {n}</button>'
+def shreni(L):
+    """एक ही कार्यक्रम के भाग साथ और क्रम से; बाकी ज़्यादा सुने पहले"""
+    k = lambda r: re.sub(r"\s*·? ?भाग \d+$", "", r[1]); M = {}
+    for r in L: M[k(r)] = max(M.get(k(r), 0), r[4])
+    return sorted(L, key=lambda r: (-M[k(r)], k(r), int((re.search(r"भाग (\d+)$", r[1]) or [0, 0])[1])))
 
 
 def build(put, crumbs, bc, S, suno, k, tuk, own):
-    """S = sangrah, k = कवि, tuk = जुड़ाव वाले हिस्से, own = कोश में उनकी रचनाएँ"""
-    mool = suno.SWAR.get(SWAR, []); aur = [r for r in suno.KAVI.get(k["id"], []) if r[2] != SWAR]
+    """S = sangrah, k = कवि, tuk = जुड़ाव वाले हिस्से, own = ज्ञान-कोश में उनकी रचनाएँ"""
+    R = {r[0]: r for r in suno.R if r[1]}; G = {g: [R[v] for v in D["S"][g] if v in R] for g in ("mool", "rambhai", "dayro", "vandana")}; alag = {r[0] for L in G.values() for r in L}
+    gaai = [r for r in suno.KAVI.get(k["id"], []) if r[0] not in alag and r[1]]; kp = lambda i: suno.C["kosh_pata"](i)
     tathy = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in D["तथ्य"])
-    jivan = "".join(f'<h3>{e(t)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in P) for t, P in D["जीवन"])
-    jivan = jivan.replace("झवेरचंद मेघाणी", '<a href="/sahitya/meghani-zaverchand/">झवेरचंद मेघाणी</a>', 1)
-    gr = "".join(f'<li><b>{e(s) or "–"}</b><span>{e(n)}{f" <small>{e(x)}</small>" if x else ""}</span></li>' for s, n, x in D["ग्रंथ"])
-    nav = [("awaz", "आवाज़"), ("jivan", "जीवन"), ("granth", "ग्रंथ"), ("rachna", "रचनाएँ")]
-    put(B, "भगत बापू दुला भाया काग — जीवन, मूल आवाज़ और कागवाणी", "पद्मश्री लोककवि दुला भाया काग (काग बापू): उनकी अपनी आवाज़ की रिकॉर्डिंग, जीवन, कागवाणी के आठ भाग और रचनाएँ, हिंदी में।",
+    jivan = "".join(f'<h3>{e(t)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in P) for t, P in D["जीवन"]).replace("झवेरचंद मेघाणी", MEGH, 1)
+    kv = "".join(f'<li><b>{n}</b><span>{e(t.split(": ")[0]) if ": " in t else "कागवाणी, भाग " + n}<small>{e(t.split(": ", 1)[-1])}{f" · {s}" if s else ""}</small></span></li>' for n, s, t in D["कागवाणी"])
+    gr = "".join(f'<li><b>{s or "·"}</b><span>{e(n)}{f"<small>{e(t)}</small>" if t else ""}</span></li>' for n, s, t in D["ग्रंथ"])
+    def rch(n, bh, j):
+        x = f'<a class="kvl" href="{kp(j[1])}">पाठ पढ़ें ›</a>' if j[0] == "k" and kp(j[1]) else sun(j[1], n) if j[0] == "y" and j[1] in R else ""
+        sv = next((r[0] for r in suno.KAAM.get(f"k/{j[1]}", []) if r[0] in R), "") if j[0] == "k" else ""
+        return f'<div class="kvk"><h3>{e(n)}</h3>{f"<p>{e(bh)}</p>" if bh else ""}<div class="kgx">{x}{sun(sv, n, "सुनिए") if sv else ""}</div></div>'
+    lnk = {x[2][1] for x in D["रचनाएँ"] if x[2][0] == "k"}; aur = [r for r in own if r["id"] not in lnk]
+    nav = [("awaz", "मूल आवाज़"), ("jivan", "जीवन"), ("granth", "ग्रंथ"), ("rachna", "रचनाएँ"), ("suniye", "गायक")]
+    put(B, "भगत बापू दुला भाया काग — मूल आवाज़, जीवन और कागवाणी, हिंदी में", "पद्मश्री लोककवि दुला भाया काग (काग बापू): उनकी अपनी आवाज़ की रिकॉर्डिंग, जीवन, कागवाणी के आठ भाग और प्रसिद्ध रचनाओं का भाव, हिंदी में।",
         crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"]))
         + f'<div class="santhero">{S.chehra(k, "sp big")}<div><h2>{e(k["नाम"])}</h2><small>{e(k["काल"])} · लोककवि, पद्मश्री</small></div></div>'
-        + f'<nav class="hub" aria-label="इस पेज पर">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '</nav>'
+        + '<nav class="hub" aria-label="इस पेज पर">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '</nav>'
         + f'<div class="box kprc kgp"><p>{e(k["परिचय"])}</p><dl>{tathy}</dl></div>'
-        + suno.patti("दुला भाया काग की मूल आवाज़ में", mool, "kag-mool", 8, sab="/sahitya/suno/dula-kag/", ids=' id="awaz"')
+        + suno.patti("दुला भाया काग की मूल आवाज़ में", G["mool"], "kag-mool", 20, ids=' id="awaz"')
+        + f'<p class="sbk"><a class="btn go" href="{B}awaz/">उनकी {n_awaz()} रिकॉर्डिंग की पूरी सूची</a></p>'
         + f'<h2 class="sec" id="jivan">जीवन</h2><article class="box kjv">{jivan}</article>'
-        + f'<h2 class="sec" id="granth">कागवाणी और दूसरे ग्रंथ</h2><div class="box kjv"><h3>कागवाणी</h3><p>{e(D["कागवाणी"])}</p></div><ul class="box rkh">{gr}</ul>'
-        + suno.kosh.hissa(own, "रचनाएँ पढ़िए", 8, False).replace('<h2 class="sec">', '<h2 class="sec" id="rachna">', 1)
-        + suno.patti("काग बापू की रचनाएँ और उन पर, दूसरों की आवाज़ में", aur, "kag-aur", 10)
-        + abhar() + tuk, "/sahitya/#kavi", "दुला भाया काग", "भगत बापू, पद्मश्री", ld=[{"@context": "https://schema.org", "@type": "Person", "name": "Dula Bhaya Kag", "alternateName": ["दुला भाया काग", "काग बापू", "भगत बापू", "દુલા ભાયા કાગ"], "birthPlace": "Sodvadari, Gujarat", "deathDate": "1977-02-22", "award": "Padma Shri (1962)", "sameAs": ["https://en.wikipedia.org/wiki/Dula_Bhaya_Kag", D["लिंक"]]},
-        bc(("साहित्य", "/sahitya/"), (k["नाम"], B))])
-    return ["sant", B, k["नाम"], f'{e(k["काल"])} · जीवन, मूल आवाज़ और रचनाएँ', "काग बापू भगत बापू कागवाणी kag bapu dula bhaya kag kagvani दुला भाई काग कागधाम मजादर દુલા ભાયા કાગ કાગબાપુ કાગવાણી"]
+        + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><ul class="box kagl">{kv}</ul><h2 class="sec">दूसरे ग्रंथ</h2><ul class="box kagl sl">{gr}</ul>'
+        + f'<h2 class="sec" id="rachna">प्रसिद्ध रचनाएँ और उनका भाव</h2><div class="box kkb kgr">{"".join(rch(*x) for x in D["रचनाएँ"])}</div>'
+        + f'<details class="kdx kgd"><summary>और {len(D["बिना_पाठ"])} जाने-माने गीत</summary><div class="box kkb kgr">' + "".join(f'<div class="kvk"><h3>{e(n)}</h3><p>{e(t)}</p></div>' for n, t in D["बिना_पाठ"]) + '</div></details>'
+        + suno.kosh.hissa(aur, "इनकी और रचनाएँ", 6, False)
+        + suno.patti("काग की वाणी, गायकों की आवाज़ में", gaai, "kag-gaai", 10, ids=' id="suniye"')
+        + suno.patti("पुत्र रामभाई काग की आवाज़ में", shreni(G["rambhai"]), "kag-ram", 10) + suno.patti("पुराने डायरे, 1985 से 1998", shreni(G["dayro"]), "kag-dayro", 10)
+        + suno.patti("काग वंदना, अवॉर्ड और व्याख्यान", G["vandana"], "kag-vandana", 10)
+        + abhar() + tuk, "/sahitya/#kavi", "दुला भाया काग", "भगत बापू, पद्मश्री",
+        ld=[{"@context": "https://schema.org", "@type": "Person", "name": "Dula Bhaya Kag", "alternateName": ["दुला भाया काग", "काग बापू", "भगत बापू", "દુલા ભાયા કાગ"], "deathDate": "1977-02-22", "award": "Padma Shri (1962)", "sameAs": ["https://en.wikipedia.org/wiki/Dula_Bhaya_Kag", D["लिंक"]]}, bc(("साहित्य", "/sahitya/"), (k["नाम"], B))])
+
+    def bhag(x):
+        """एक रिकॉर्डिंग: नाम, प्रसंग, भाग और अवधि; जो YouTube पर भी है वह यहीं"""
+        P = x[2]; w = " · ".join((f"भाग {b}: " if b else "") + d for b, d, _ in P); y = [(b, v) for b, _, v in P if v in R]
+        return f'<div class="kvk"><h3>{e(x[0])}</h3>{f"<p>{e(x[1])}</p>" if x[1] else ""}<p class="kvp">{w}</p>' + (f'<div class="kgx">{"".join(sun(v, x[0], f"भाग {b} यहीं सुनिए" if b else "यहीं सुनिए") for b, v in y)}</div>' if y else "") + "</div>"
+    put(B + "awaz/", "दुला भाया काग की मूल आवाज़ — आकाशवाणी की रिकॉर्डिंग", f"दुला भाया काग (काग बापू) की अपनी आवाज़: रामायण और महाभारत के प्रसंग, लोकगीत, लोककथाएँ और दुहे, {n_awaz()} रिकॉर्डिंग।",
+        crumbs(("/sahitya/", "साहित्य"), (B, "दुला भाया काग"), (None, "मूल आवाज़"))
+        + suno.patti("यहीं सुनिए", G["mool"], "kag-mool2", 20)
+        + f'<h2 class="sec">आकाशवाणी की {n_awaz()} रिकॉर्डिंग</h2><p class="intro">रामायण, महाभारत, लोकगीत, लोककथाएँ और दुहे, सब काग बापू की अपनी आवाज़ में। ट्रस्ट ने इन्हें अपनी साइट पर सँभालकर रखा है।</p>'
+          f'<p class="sbk"><a class="btn go" href="{D["आवाज़_लिंक"]}" target="_blank" rel="noopener">सब रिकॉर्डिंग ट्रस्ट की साइट पर सुनिए</a></p>'
+        + "".join(f'<h2 class="sec">{e(h)} <small class="cnt">{sum(len(x[2]) for x in L)}</small></h2><div class="box kkb kgr">{"".join(map(bhag, L))}</div>' for h, L in D["A"].items())
+        + abhar(), B, "मूल आवाज़", "दुला भाया काग")
+    return ["sant", B, k["नाम"], f'{k["काल"]} · मूल आवाज़, जीवन और रचनाएँ', "काग बापू भगत बापू कागवाणी kag bapu dula bhaya kag kagvani kagbapu दुला भाई काग दूला काग कागधाम मजादर પદ્મશ્રી દુલા ભાયા કાગ કાગબાપુ કાગવાણી"]
 
 
-def tile(S, k, n):
+def tile(S, k):
     """/sahitya/ पर संतों के साथ"""
-    return f'<a class="card srow rst" href="{B}">{S.chehra(k, "sp xs")}<span class="ax"><b>{e(k["नाम"])}</b><small>जीवन, {n} रिकॉर्डिंग मूल आवाज़ में, कागवाणी</small></span><i class="cv">›</i></a>'
+    return f'<a class="sant" href="{B}">{S.chehra(k, "sp")}<span class="sx"><b>{e(k["नाम"])}</b><small>मूल आवाज़, जीवन और कागवाणी</small></span></a>'
 
 
 def jaanch(OUT):
-    t = (OUT / B.strip("/") / "index.html").read_text(encoding="utf-8"); g = []
-    for x in ("kagsahitya.org", "आभार", "9509553600", *[p for _, P in D["जीवन"] for p in P[:1]]):
-        if e(x) not in t and re.sub("झवेरचंद मेघाणी.*", "", e(x)) not in t: g.append(f"काग के पेज पर नहीं: {x[:60]}")
+    g = []
+    for u in (B, B + "awaz/"):
+        t = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8")
+        g += [f"{u} पर नहीं: {x}" for x in ("https://kagsahitya.org/", "आभार:", "कवि श्री दुला काग मेमोरियल ट्रस्ट", "9509553600") if x not in t]
+        if u == B: g += [f"काग के जीवन की पंक्ति छूटी: {p[:50]}" for _, P in D["जीवन"] for p in P if e(p).replace("झवेरचंद मेघाणी", MEGH) not in t and e(p) not in t]
+        else: g += [f"काग की रिकॉर्डिंग छूटी: {x[0]}" for L in D["A"].values() for x in L if e(x[0]) not in t]
     return g
