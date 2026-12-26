@@ -1058,7 +1058,7 @@
 "devi": "माताजी",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "6djsGeD8S1A": {
 "id": "6djsGeD8S1A",
@@ -1086,27 +1086,15 @@
 },
 "m5ipUpumF5k": {
 "id": "m5ipUpumF5k",
-"rakho": true,
-"karan": "आशापुरा माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माताजी यात्रा",
+"m": "gemini-3.8-flash"
 },
 "s7ryvTyMAAA": {
 "id": "s7ryvTyMAAA",
-"rakho": true,
-"karan": "आशापुरा माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माताजी गीत",
+"m": "gemini-3.8-flash"
 },
 "1H2bWtVYtrU": {
 "id": "1H2bWtVYtrU",

@@ -266,25 +266,20 @@
 "8qg0MPXxJiw": {
 "id": "8qg0MPXxJiw",
 "rakho": true,
-"kalakar": "डाહ્યાભાઈ ગઢવી जी",
-"artist_english": "Dahyabhai Gadhvi Ji",
+"karan": "हरिरस पाठ",
+"kalakar": "डाह्याभाई गढवी (डाह्या भगत) जी",
+"artist_english": "Dayabhai Gadhvi (Daya Bhagat)",
 "tek": "",
 "devi": "माताजी",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "6BH7R3xTJew": {
 "id": "6BH7R3xTJew",
-"rakho": true,
-"karan": "जयश्री माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "लगन कઠिन मेरे भाई",
-"devi": "जयश्री माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "संतवाणी/सत्संग भजन",
+"m": "gemini-flash-latest"
 },
 "jpE1ehkDHbg": {
 "id": "jpE1ehkDHbg",
@@ -300,38 +295,21 @@
 },
 "Ez_WLRMDD04": {
 "id": "Ez_WLRMDD04",
-"rakho": true,
-"karan": "भैरूंनाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "आसोजी तेरस नैं आवौ कौड घणा कैरियौ करसी",
-"devi": "भैरूंनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी की चिरजा (सूची अनुसार वर्जित)",
+"m": "gemini-3-flash-preview"
 },
 "AxunQlsCX1o": {
 "id": "AxunQlsCX1o",
-"rakho": true,
-"karan": "सोनल माता सत्संग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग",
+"m": "gemini-3.8-flash"
 },
 "FBmkCKxZefA": {
 "id": "FBmkCKxZefA",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण कथा/रामकथा",
+"m": "gemini-3.8-flash"
 },
 "-aj5WP_7tDo": {
 "id": "-aj5WP_7tDo",

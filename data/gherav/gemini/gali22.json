@@ -1921,14 +1921,9 @@
 },
 "9kpl4Tt_Fp8": {
 "id": "9kpl4Tt_Fp8",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-flash-latest"
 },
 "7vnz2kpmYMc": {
 "id": "7vnz2kpmYMc",
@@ -1938,15 +1933,9 @@
 },
 "yc-d9WacmAk": {
 "id": "yc-d9WacmAk",
-"rakho": true,
-"karan": "कूबड़ माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "सूंदर बणियो म्हारी कूबड़ माताजी रो धाम",
-"devi": "कूबड़ माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "y9G7wqEwlEs": {
 "id": "y9G7wqEwlEs",
@@ -1956,63 +1945,39 @@
 },
 "__dkHK-_JRk": {
 "id": "__dkHK-_JRk",
-"rakho": true,
-"karan": "हिंगलाज माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणपति भजन",
+"m": "gemini-flash-latest"
 },
 "o_3XPftOSdU": {
 "id": "o_3XPftOSdU",
-"rakho": true,
-"karan": "भटियाणी माता भजन",
-"kalakar": "महावीर सांखला जी व प्रकाश माली जी",
-"artist_english": "Mahaveer Sankhla Ji va Prakash Mali Ji",
-"tek": "",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रानी भटियाणी भजन",
+"m": "gemini-flash-latest"
 },
 "Zn3iv6Zm3Iw": {
 "id": "Zn3iv6Zm3Iw",
-"rakho": true,
-"karan": "चारण साहित्य",
-"kalakar": "गिरधरदान रतनू (दासोड़ी) जी",
-"artist_english": "Girdhardan Ratanu (Dasodi) Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकसाहित्य/कथा",
+"m": "gemini-3.6-flash"
 },
 "0ncJp5jR9eg": {
 "id": "0ncJp5jR9eg",
 "rakho": true,
 "karan": "वांकल माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "मगराम प्रजापत जी",
+"artist_english": "Magaram Prajapat Ji",
 "tek": "वांकल माता जाऊ वारी वारी",
-"devi": "वांकल माता",
+"devi": "चाळकनेची माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "2HxXapmFqQg": {
 "id": "2HxXapmFqQg",
-"rakho": true,
-"karan": "रवेशी माताजी का प्रसंग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "रवेशी माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रसंग",
+"m": "gemini-3.6-flash"
 },
 "7GYewfCcIYo": {
 "id": "7GYewfCcIYo",
@@ -2047,14 +2012,14 @@
 "kbcj25tzzDs": {
 "id": "kbcj25tzzDs",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "अमृत राजस्थानी जी",
-"artist_english": "Amrit Rajasthani Ji",
+"karan": "",
+"kalakar": "डॉ. करणी प्रताप सिंह आढा़ किन्नू बन्ना जी, रामावतार मारवाड़ी जी व कल्याण सिंह पलावत जी",
+"artist_english": "Dr. Karni Pratap Singh Adha Kinnu Banna Ji, Ramavtar Marwadi Ji & Kalyan Singh Palawat Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "SZO26lxozqQ": {
 "id": "SZO26lxozqQ",
@@ -2135,14 +2100,9 @@
 },
 "YTk2T0j46MM": {
 "id": "YTk2T0j46MM",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "काली माता/डरूं जागरण",
+"m": "gemini-3.8-flash"
 },
 "spqAm6lbHWE": {
 "id": "spqAm6lbHWE",
@@ -2152,14 +2112,9 @@
 },
 "XRzY-5u_eJE": {
 "id": "XRzY-5u_eJE",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "गाजण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गाजण माता गैर-चारण शक्ति",
+"m": "gemini-3.8-flash"
 },
 "XVdgM60FsEE": {
 "id": "XVdgM60FsEE",

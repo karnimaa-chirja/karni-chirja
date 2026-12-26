@@ -411,7 +411,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import sahitya, kosh, sangrah
 import paath as kpaath  # v73: ज्ञान-कोश का पूरा पाठ
 sahitya.BAN = pban("sahitya")
-kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT)  # v70: पुराने कवि, विषय, समाज
+kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); sangrah.kavi_kosh.load(ROOT, sangrah)  # v70: पुराने कवि, विषय, समाज
 KOSHK = {k_: (kosh.LINK[n_], sum(x_["p"] == n_ for x_ in kosh.load(ROOT)["rows"])) for n_, k_ in json.load(open(ROOT / "data/kosh/kavi-id.json", encoding="utf-8"))["कलाकार"].items()}  # कलाकार ⇄ कोश का कवि
 sahitya.GVIDS = [b_["ग्रंथ"].replace(" ", "") for b_, _ in ALLB if b_.get("ग्रंथ")]
 HOME_SAH = ""
@@ -990,7 +990,7 @@ for _b in _books:
 sahitya.FEATX = GRANTH2; sahitya.AWAZ_GHAR = ""  # v74: GitHub वाला पता अब app.js खुद जोड़ता है (awSuchi), पहुँच देखकर
 # v70: पुराने कवि, उनका पूरा पाठ, विषय और चारण समाज — sahitya से पहले, ताकि दोनों पुराने संत-पेज में नई रचनाएँ जुड़ें
 _vb = {r_[0]: (b_, r_) for b_, r_ in reversed(ALLB)}
-sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon")}, sangrah.purkhe.B: "/og/p-tasveer.jpg", **{sangrah.purkhe.patA(i_): f"/og/t-{i_}.jpg" for i_ in sangrah.purkhe.T}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
+sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon", "kavi", *(f"kavi/{i_}" for i_ in sangrah.kavi_kosh.SL))}, sangrah.purkhe.B: "/og/p-tasveer.jpg", **{sangrah.purkhe.patA(i_): f"/og/t-{i_}.jpg" for i_ in sangrah.purkhe.T}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
 for r_ in sangrah.RC.values():
     for u_ in [sangrah.base(r_)] + [sangrah.murl(r_, i_) for i_ in range(1, len(r_["खंड"]) + 1)]:
         sangrah.OG[u_] = f"/og/r-{r_['id']}.jpg" if r_["id"] in sangrah.SHELF else None if r_["कवि"] in sangrah.PEHLE else f"/og/k-{r_['कवि']}.jpg"
@@ -1321,13 +1321,13 @@ _pt = lambda d_: sorted("/" + f_.parent.relative_to(OUT).as_posix() + "/" for f_
 _kr = sorted((u_ for u_ in _pt("kosh") if u_.startswith("/kosh/r/")), key=lambda u_: (kpaath.ROW[int(u_.split("/")[3])]["p"] or "~", int(u_.split("/")[3]), u_))
 PACK_V, PACK_B = _khoj.pack(OUT, [("मुख्य", ["/", "/chirja/", "/mata/", "/sahitya/", "/samaj/", "/vishay/", "/about/", "/bhav/", "/special/", "/jagran/", "/pasand/"] + [f"/c/{c['n']}/" for c in D] + _pt("mata") + _pt("samaj") + _pt("vishay") + _pt("bhav")),
     ("साहित्य", _pt("sahitya")), ("सूचियाँ", [u_ for u_ in _pt("kosh") if not u_.startswith("/kosh/r/")]), ("ज्ञान-कोश", _kr)],
-    [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json") + sorted((OUT / "chh").glob("*.json")))
+    [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json") + sorted((OUT / "chh").glob("*.json")) + sorted((OUT / "kvk").glob("*.json")))
 assert 8.4e6 < PACK_B < 11.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 10 MB' बदलें"
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 # v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
 _fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
-JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
+JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
 PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
 BHARI_V = hashlib.sha1(b"".join(f_.relative_to(OUT).as_posix().encode() + hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("*")) if f_.is_file() and f_.suffix != ".html" and f_.name not in ("version.json", "sw.js"))).hexdigest()[:8]
 (OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "m": BHARI_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")

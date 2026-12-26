@@ -2310,27 +2310,21 @@
 },
 "4hpweoEtpdw": {
 "id": "4hpweoEtpdw",
-"rakho": true,
-"karan": "इन्द्रा ढावसी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "पेली केवता म्हाने बनसा बम्बई दिखाउला",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना-बन्नी गीत",
+"m": "gemini-3.6-flash"
 },
 "u7pGa3YCM4Q": {
 "id": "u7pGa3YCM4Q",
 "rakho": true,
-"karan": "आवड़ माता/भैरूजी भजन",
+"karan": "आवड़ माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "भैरू जी बेगा आइज्यो जी म्हारे आवड़ माँ रे सागे",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "oq05T37rmOU": {
 "id": "oq05T37rmOU",
@@ -2358,51 +2352,33 @@
 },
 "XqXZNC4Jd9E": {
 "id": "XqXZNC4Jd9E",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भाषण एवं व्लॉग",
+"m": "gemini-3.6-flash"
 },
 "WG29wJ0qCEk": {
 "id": "WG29wJ0qCEk",
 "rakho": true,
-"karan": "तेमड़ाराय माता मंदिर",
+"karan": "तेमड़ाराय माता (आवड़ माता) दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "आवड़ माता",
+"devi": "तेमड़ाराय माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "TBzgL5K8ZSg": {
 "id": "TBzgL5K8ZSg",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नृत्य वीडियो",
+"m": "gemini-3-flash-preview"
 },
 "4rQaug5fD-8": {
 "id": "4rQaug5fD-8",
-"rakho": true,
-"karan": "तेमड़ाराय माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/भक्त भाव",
+"m": "gemini-3.8-flash"
 },
 "5EPrmCsOTLU": {
 "id": "5EPrmCsOTLU",

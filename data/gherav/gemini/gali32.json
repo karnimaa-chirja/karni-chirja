@@ -2017,15 +2017,9 @@
 },
 "wWoL3nzHagA": {
 "id": "wWoL3nzHagA",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "नरहरदान गढवी जी",
-"artist_english": "Narhardan Gadhvi Ji",
-"tek": "माताजीयु मઢડે રાસ રમે",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य गरबा/रास",
+"m": "gemini-3.6-flash"
 },
 "aGg_OjMP4pQ": {
 "id": "aGg_OjMP4pQ",
@@ -2041,26 +2035,21 @@
 },
 "UuEgLKve6O0": {
 "id": "UuEgLKve6O0",
-"rakho": true,
-"karan": "चालराय माता चिरजा",
-"kalakar": "उदयदान बोगसा (सरवड़ी) जी",
-"artist_english": "Udaydan Bogsa (Sarvadi) Ji",
-"tek": "chando ugyo chwk maa ghayal",
-"devi": "चालराय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा भजन",
+"m": "gemini-3.6-flash"
 },
 "OgPZZ-HwSBA": {
 "id": "OgPZZ-HwSBA",
 "rakho": true,
-"kalakar": "नरहरदान गढवी जी",
-"artist_english": "Narhardan Gadhvi Ji",
+"karan": "माताजी की चिरजा",
+"kalakar": "नरिहरदान गढवी जी",
+"artist_english": "Narhardan Gadhavi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "bPiMJg5E9_8": {
 "id": "bPiMJg5E9_8",

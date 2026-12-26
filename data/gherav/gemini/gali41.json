@@ -208,50 +208,44 @@
 "XlC5Ernevmg": {
 "id": "XlC5Ernevmg",
 "rakho": true,
-"karan": "नभू माता (चारण शक्ति) ओलग",
-"kalakar": "हाकम खान (निम्बला) जी व खेता खान बिशाला जी",
-"artist_english": "Hakam Khan (Nimbla) Ji & Kheta Khan Bishala Ji",
-"tek": "",
+"karan": "मां नभू की ओलग",
+"kalakar": "हाकम खान (निम्बला) जी व खेता खान (बिशाला) जी",
+"artist_english": "Hakam Khan (Nimbla) & Kheta Khan (Bishala)",
+"tek": "मां नभू गुनसार की ओलग",
 "devi": "नभू माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "F42qU_pHNiA": {
 "id": "F42qU_pHNiA",
 "rakho": true,
-"karan": "मोगल माता भजन",
-"kalakar": "हर्षदान गढ़वी जी",
-"artist_english": "Harshdan Gadhvi Ji",
-"tek": "MOGAL RAMVA AVE",
+"karan": "मोगल माँ डायरो चिरजा",
+"kalakar": "",
+"artist_english": "",
+"tek": "Mogal chhedta kalo naag",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "-HKEBHihuKo": {
 "id": "-HKEBHihuKo",
-"rakho": true,
-"karan": "कमला माता (चारण शक्ति) ओलग",
-"kalakar": "हाकम खान (निम्बला) जी",
-"artist_english": "Hakam Khan (Nimbla) Ji",
-"tek": "श्रीमति कमला माता जी री ओलग",
-"devi": "कमला माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण शक्ति",
+"m": "gemini-3.6-flash"
 },
 "gbu86Rd4fcI": {
 "id": "gbu86Rd4fcI",
 "rakho": true,
 "karan": "जेटबाई माता चिरजा",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "दिशा गढवी जी",
+"artist_english": "Disha Gadhavi",
 "tek": "",
 "devi": "जेटबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "hbMLxjX-njw": {
 "id": "hbMLxjX-njw",

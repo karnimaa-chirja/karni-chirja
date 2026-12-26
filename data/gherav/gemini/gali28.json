@@ -1536,14 +1536,9 @@
 },
 "Pmwyxe7lhQA": {
 "id": "Pmwyxe7lhQA",
-"rakho": true,
-"kalakar": "Bhupat Aata Gadhvi जी",
-"artist_english": "Bhupat Aata Gadhvi Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "hfM2_kGy8AE": {
 "id": "hfM2_kGy8AE",
@@ -1553,26 +1548,15 @@
 },
 "1wsmyHmMdf4": {
 "id": "1wsmyHmMdf4",
-"rakho": true,
-"kalakar": "Het Vaghani जी",
-"artist_english": "Het Vaghani Ji",
-"tek": "आवजे राजल",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोक वार्ता",
+"m": "gemini-flash-latest"
 },
 "uuV0e0qeAlo": {
 "id": "uuV0e0qeAlo",
-"rakho": true,
-"karan": "करणी माता इतिहास",
-"kalakar": "ब्रजराजदान ईसरदान गढ़वी जी",
-"artist_english": "Brijrajdan Ishardan Gadhavi Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/इतिहास वार्ता",
+"m": "gemini-flash-latest"
 },
 "nd-G_Nrir7Y": {
 "id": "nd-G_Nrir7Y",
@@ -1584,49 +1568,43 @@
 "id": "nZbgBfGZndg",
 "rakho": true,
 "karan": "सोनल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "जिज्ञा शेख व धवल पटेल जी",
+"artist_english": "Jigna Sekh & Dhaval Patel Ji",
+"tek": "Maghdama Sonal ma",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5H1vOpG1eV8": {
 "id": "5H1vOpG1eV8",
-"rakho": true,
-"karan": "गदानी माताजी संतवाणी",
-"kalakar": "महेश गढ़वी जी व भूरा भगत जी",
-"artist_english": "Mahesh Gadhvi Ji va Bhura Bhagat Ji",
-"tek": "",
-"devi": "गदानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य संतवाणी",
+"m": "gemini-3.6-flash"
 },
 "6c8XNqTLdhg": {
 "id": "6c8XNqTLdhg",
 "rakho": true,
-"karan": "सोनल माता संतवाणी",
-"kalakar": "श्याम गढ़वी जी",
-"artist_english": "Shyam Gadhvi Ji",
-"tek": "",
+"karan": "सोनल माता उत्सव भजन",
+"kalakar": "Shyam Gadhavi जी",
+"artist_english": "Shyam Gadhavi Ji",
+"tek": "કેવલ આનંદ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "kgMgqckaPq4": {
 "id": "kgMgqckaPq4",
 "rakho": true,
-"karan": "सोनल माता संतवाणी",
-"kalakar": "श्याम गढ़वी जी",
-"artist_english": "Shyam Gadhvi Ji",
-"tek": "सोनाला वाटकडी",
+"karan": "सोनल माता भजन",
+"kalakar": "Shyam Gadhavi जी",
+"artist_english": "Shyam Gadhavi Ji",
+"tek": "સોનલા વાટકડી",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "mRaoEBM1VuY": {
 "id": "mRaoEBM1VuY",
@@ -1636,15 +1614,9 @@
 },
 "Gt7pYyZg5mY": {
 "id": "Gt7pYyZg5mY",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता आरती",
-"kalakar": "परेशदान गढ़वी जी",
-"artist_english": "Pareshdan Gadhvi Ji",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "MfH8xoSU-JE": {
 "id": "MfH8xoSU-JE",
@@ -1673,38 +1645,32 @@
 "09mKRAMIHLk": {
 "id": "09mKRAMIHLk",
 "rakho": true,
-"karan": "सोनल माता जन्मशताब्दी",
-"kalakar": "श्याम गढवी जी",
-"artist_english": "Shyam Gadhvi Ji",
+"karan": "",
+"kalakar": "Shyam Gadhavi जी",
+"artist_english": "Shyam Gadhavi Ji",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "GasugYV_dpE": {
 "id": "GasugYV_dpE",
-"rakho": true,
-"karan": "माताजी आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आम माताजी आरती",
+"m": "gemini-3.6-flash"
 },
 "7UQ12CTgF50": {
 "id": "7UQ12CTgF50",
 "rakho": true,
-"karan": "सोनल माता स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "नવલાખાય લોબડીયાળીયુ",
+"karan": "",
+"kalakar": "अल्पा पटेल जी",
+"artist_english": "Alpa Patel Ji",
+"tek": "Navlakhay lobdiyaliyu",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "MECXfMb366g": {
 "id": "MECXfMb366g",
@@ -1714,27 +1680,21 @@
 },
 "mnsVkdGoYls": {
 "id": "mnsVkdGoYls",
-"rakho": true,
-"karan": "माताजी आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी आरती",
+"m": "gemini-3.8-flash"
 },
 "qzj_LJCm9m8": {
 "id": "qzj_LJCm9m8",
 "rakho": true,
 "karan": "देवियांण स्तुति",
-"kalakar": "Pareshdan Gadhvi जी",
-"artist_english": "Pareshdan Gadhvi Ji",
+"kalakar": "प्रतिमा पी. गढवी जी",
+"artist_english": "Pratima P. Gadhvi Ji",
 "tek": "",
-"devi": "माताजी",
+"devi": "जोगमाया",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "KN-6Pl5E-zI": {
 "id": "KN-6Pl5E-zI",

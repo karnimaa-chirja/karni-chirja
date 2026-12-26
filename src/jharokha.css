@@ -412,3 +412,10 @@ html.noar .gr .mtl{display:none}html.noar .gr .mtl+.gc{border-top:1px solid var(
 html.bw .gr .mtl,html.bw .jld .gtp{background:#fff;border:2px solid #000;border-left-width:6px}
 @media print{.artg,.gsu,.gyt,.fpt{display:none}.gr .mtl{background:none;border-left:2pt solid #999}}
 .gbi .kby{max-width:calc(100% - 150px)}.gbi .fvb.on .ic{fill:var(--haldi);stroke:var(--haldi)}
+
+/* v79 कवि कोश (tools/kavi_kosh.py) और पुरानी रिकॉर्डिंग (tools/purani.py) */
+.kkg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kkc{display:block;margin:0;padding:12px 13px;text-decoration:none;color:inherit;min-width:0}.kkc b{display:block;font:400 19px/1.25 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar)}.kkc small{font-size:14px;font-weight:600}.kkc em{display:block;margin-top:2px;font-style:normal;font-size:13px;line-height:1.4;color:var(--mute)}
+.kkb{padding:2px 16px}.kvk{padding:13px 0 12px;scroll-margin-top:calc(var(--hd) + 56px)}.kvk+.kvk{border-top:1px solid var(--line)}.kvk h3,.arc h3{margin:0;font:400 19px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}.kvk h3 small{font:400 14px/1.3 "Noto Sans Devanagari",sans-serif;color:var(--mute);white-space:nowrap}.kvk h3 a,.kvl{color:var(--mar);text-decoration:none}
+.kvk p,.arc p{margin:4px 0 0;font-size:15.5px;line-height:1.6}.kvk .kvp,.arc .kvp{font-size:14.5px;color:var(--mute)}.kvk .kvp a{display:inline;padding:0;margin:0;min-height:0;color:inherit;text-underline-offset:3px;text-decoration-color:var(--gold)}.kvl{display:inline-block;margin-right:16px;padding:8px 0 4px;font-size:15px;font-weight:600}
+#kvr .box{margin-top:10px}#kvr .khead{padding:12px 16px 2px}.shk>.chip+.chip{margin-left:6px}
+.arc{margin:0 0 12px;scroll-margin-top:calc(var(--hd) + 56px)}.arc p b{font-weight:600}.arb{margin:12px 8px 0 0;border:0;cursor:pointer;font:inherit;font-weight:600}.arf{display:block;width:100%;height:60px;margin-top:12px;border:0;background:#000;border-radius:4px}.arf.p{height:230px}.arf.v{height:auto;aspect-ratio:4/3}

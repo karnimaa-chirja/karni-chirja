@@ -155,15 +155,9 @@
 },
 "kZQKCZfEtpI": {
 "id": "kZQKCZfEtpI",
-"rakho": true,
-"karan": "करणी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/लघु क्लिप",
+"m": "gemini-3.6-flash"
 },
 "QvGn-HEzKpw": {
 "id": "QvGn-HEzKpw",
@@ -191,27 +185,15 @@
 },
 "8fgwANdrVjQ": {
 "id": "8fgwANdrVjQ",
-"rakho": true,
-"karan": "भैरू जी चिरजा",
-"kalakar": "रतनदान बारहठ (धारवी) जी",
-"artist_english": "Ratandan Barhath (Dharvi) Ji",
-"tek": "सेवकों रो आद रूखाळो",
-"devi": "भैरूनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भेरूजी चिरजा",
+"m": "gemini-3.8-flash"
 },
 "-2J9rI07ekE": {
 "id": "-2J9rI07ekE",
-"rakho": true,
-"karan": "करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "oANQkwoVves": {
 "id": "oANQkwoVves",
@@ -227,15 +209,9 @@
 },
 "N4p1I6QQh5I": {
 "id": "N4p1I6QQh5I",
-"rakho": true,
-"karan": "देवल आई प्रवचन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "r2TeTf8RLjc": {
 "id": "r2TeTf8RLjc",

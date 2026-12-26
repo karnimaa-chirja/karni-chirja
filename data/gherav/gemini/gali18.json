@@ -3171,13 +3171,14 @@
 "AVqyXWqfhQ4": {
 "id": "AVqyXWqfhQ4",
 "rakho": true,
+"karan": "करणी माता जागरण",
 "kalakar": "वेदप्रकाश जी",
-"artist_english": "Vedprakash Ji",
+"artist_english": "Vedprakash",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "cOWOh7sn1sc": {
 "id": "cOWOh7sn1sc",
@@ -3189,37 +3190,37 @@
 "id": "uESfPAKZ5Os",
 "rakho": true,
 "karan": "करणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "वेदप्रकाश जी",
+"artist_english": "Vedprakash",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "sRt8uop-Z9c": {
 "id": "sRt8uop-Z9c",
 "rakho": true,
-"karan": "देवियांण पाठ",
-"kalakar": "",
-"artist_english": "",
+"karan": "ईसरदास जी कृत देवियांण पाठ",
+"kalakar": "जितुदान भाई गुजराती जी",
+"artist_english": "Jitudan Bhai Gujarati",
 "tek": "",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "hgdmYZDe2TY": {
 "id": "hgdmYZDe2TY",
 "rakho": true,
-"karan": "देगराय/आईनाथ माता दर्शन",
+"karan": "देगराय माता भजन लाइव",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-flash-latest"
 },
 "HDgGTOn7S5Y": {
 "id": "HDgGTOn7S5Y",
@@ -3230,14 +3231,14 @@
 "c0mMpYL1jhI": {
 "id": "c0mMpYL1jhI",
 "rakho": true,
-"karan": "आईनाथ माताजी",
+"karan": "देगराय माता भजन लाइव",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "आईनाथ माता",
+"devi": "देगराय माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-flash-latest"
 },
 "K0bVEpIyURc": {
 "id": "K0bVEpIyURc",
@@ -3273,37 +3274,31 @@
 "id": "_LZvxNb2PeU",
 "rakho": true,
 "karan": "करणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"XqOHcjQHM8g": {
-"id": "XqOHcjQHM8g",
-"rakho": true,
-"karan": "भटियाणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"1pa_P-rOt9E": {
-"id": "1pa_P-rOt9E",
-"rakho": true,
-"karan": "करणी माता मंदिर",
 "kalakar": "वेदप्रकाश जी",
 "artist_english": "Vedprakash Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
+},
+"XqOHcjQHM8g": {
+"id": "XqOHcjQHM8g",
+"rakho": false,
+"karan": "रानी भटियाणी भजन",
+"m": "gemini-3.6-flash"
+},
+"1pa_P-rOt9E": {
+"id": "1pa_P-rOt9E",
+"rakho": true,
+"karan": "करणी माता भजन",
+"kalakar": "वेदप्रकाश जी",
+"artist_english": "Vedprakash Ji",
+"tek": "",
+"devi": "करणी माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "IBOD6SZ05TI": {
 "id": "IBOD6SZ05TI",
@@ -3320,50 +3315,38 @@
 "LUM1X1Qc0xk": {
 "id": "LUM1X1Qc0xk",
 "rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "सायर खा डांगरी जी",
-"artist_english": "Sayar Kha Dangri Ji",
-"tek": "करणी माता न्यू सॉन्ग",
+"karan": "",
+"kalakar": "सायर खा (डांगरी) जी",
+"artist_english": "Sayar Kha (Dangri) Ji",
+"tek": "काली नागण",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "8lS-SUeYlf0": {
 "id": "8lS-SUeYlf0",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/शॉर्ट",
+"m": "gemini-3.6-flash"
 },
 "C02n4n_dCRg": {
 "id": "C02n4n_dCRg",
-"rakho": true,
-"karan": "बृहमाणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बृहमाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.6-flash"
 },
 "WgDE3kfIHDk": {
 "id": "WgDE3kfIHDk",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "वेदप्रकाश जी",
+"artist_english": "Vedprakash Ji",
 "tek": "आंनद करो मां",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "0tLMvj4oc8E": {
 "id": "0tLMvj4oc8E",
@@ -3379,51 +3362,39 @@
 },
 "HntAv7_7IVs": {
 "id": "HntAv7_7IVs",
-"rakho": true,
-"karan": "ब्रमाणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "ब्रमाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ब्रह्माणी माता जागरण",
+"m": "gemini-3.8-flash"
 },
 "RBfjgWu3hnY": {
 "id": "RBfjgWu3hnY",
-"rakho": true,
-"karan": "माताजी सावन गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सावन/तीज गीत",
+"m": "gemini-3.8-flash"
 },
 "ZhayzljfK8k": {
 "id": "ZhayzljfK8k",
 "rakho": true,
-"karan": "करणी माता आरती",
-"kalakar": "",
-"artist_english": "",
+"karan": "करणी माता भोग आरती",
+"kalakar": "वेदप्रकाश जी",
+"artist_english": "Vedprakash Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.8-flash"
 },
 "IqVmoxI_GtA": {
 "id": "IqVmoxI_GtA",
 "rakho": true,
-"karan": "आईनाथ माता",
+"karan": "आईनाथ (आवड़) माता विनती",
 "kalakar": "",
 "artist_english": "",
-"tek": "Baar baar karu vinati mhari aainath maa",
-"devi": "आईनाथ माता",
+"tek": "",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "5aVqyrNeaNM": {
 "id": "5aVqyrNeaNM",
@@ -3433,26 +3404,15 @@
 },
 "lpDly5tWZ0Y": {
 "id": "lpDly5tWZ0Y",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भाषण/संबोधन",
+"m": "gemini-3.8-flash"
 },
 "mxCMImETGsI": {
 "id": "mxCMImETGsI",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "मां तू चहुद भुवन मां रेती",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट लोकगीत",
+"m": "gemini-3.8-flash"
 },
 "o_KgmadVyHM": {
 "id": "o_KgmadVyHM",

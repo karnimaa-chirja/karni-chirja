@@ -1090,14 +1090,9 @@
 },
 "dd10R0JdVo8": {
 "id": "dd10R0JdVo8",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माणिक कंवर",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ऐतिहासिक रचना",
+"m": "gemini-flash-latest"
 },
 "s_k5fVCSzuM": {
 "id": "s_k5fVCSzuM",
@@ -1131,15 +1126,9 @@
 },
 "3grKQPnE2Cc": {
 "id": "3grKQPnE2Cc",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "गणपतदान सांगड़ जी",
-"artist_english": "Ganpatdan Sangad Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट विवरण",
+"m": "gemini-3.6-flash"
 },
 "QZgwupo3uDc": {
 "id": "QZgwupo3uDc",
@@ -1219,14 +1208,9 @@
 },
 "jWOvExCdKBE": {
 "id": "jWOvExCdKBE",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट विवरण",
+"m": "gemini-3.8-flash"
 },
 "_6LXTWLUjXE": {
 "id": "_6LXTWLUjXE",

@@ -668,25 +668,19 @@
 "id": "5pbHRqCKb40",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "विकास राठी जी",
+"artist_english": "Vikas Rathi Ji",
 "tek": "चारवेद मुख चार कहिजे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "za9emvqoVZY": {
 "id": "za9emvqoVZY",
-"rakho": true,
-"karan": "खिमज माता भजन",
-"kalakar": "मोक्ष राजपुरोहित जी",
-"artist_english": "Moksh Rajpurohit Ji",
-"tek": "",
-"devi": "खिमज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (खीमज माता)",
+"m": "gemini-3.6-flash"
 },
 "IJ-opaWPt3g": {
 "id": "IJ-opaWPt3g",
@@ -702,39 +696,27 @@
 },
 "8FXMP1VHso4": {
 "id": "8FXMP1VHso4",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "rRJxhqW7cVc": {
 "id": "rRJxhqW7cVc",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "63ARMKxiWWM": {
 "id": "63ARMKxiWWM",
 "rakho": true,
-"karan": "ईन्द्रबाईसा कीर्तन",
+"karan": "इंद्र बाईसा कीर्तन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "ईन्द्रबाईसा",
+"devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "_2bZHLGQetI": {
 "id": "_2bZHLGQetI",
@@ -763,14 +745,14 @@
 "dU0mYqnpGa4": {
 "id": "dU0mYqnpGa4",
 "rakho": true,
-"karan": "इंद्र बाईसा आरती",
-"kalakar": "इन्द्रेश दरबार जी",
-"artist_english": "Indresh Darbar Ji",
+"karan": "आवड़/इंद्र बाईसा आरती दर्शन",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
-"devi": "इंद्र बाईसा",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Jx2gR__9uy0": {
 "id": "Jx2gR__9uy0",
@@ -792,15 +774,9 @@
 },
 "pfaXvJyRUcE": {
 "id": "pfaXvJyRUcE",
-"rakho": true,
-"karan": "करणी माता चमत्कार",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3.6-flash"
 },
 "e7xmv1sb_Fs": {
 "id": "e7xmv1sb_Fs",
@@ -816,15 +792,9 @@
 },
 "RRk41j5Vyww": {
 "id": "RRk41j5Vyww",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Nv1b4Xn9CZk": {
 "id": "Nv1b4Xn9CZk",
@@ -871,13 +841,14 @@
 "qzeMoRDSkMc": {
 "id": "qzeMoRDSkMc",
 "rakho": true,
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "JT4BFxK31Hw": {
 "id": "JT4BFxK31Hw",
@@ -891,11 +862,11 @@
 "karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "त्रिदेव निरखने को धरती पर आये है",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "j2l7SxsrPaA": {
 "id": "j2l7SxsrPaA",
@@ -947,15 +918,9 @@
 },
 "rIvJ-D8ncDo": {
 "id": "rIvJ-D8ncDo",
-"rakho": true,
-"karan": "तनोटराय/तेमड़ाराय यात्रा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "यात्रा समाचार/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "mapfEq_eBNM": {
 "id": "mapfEq_eBNM",
@@ -966,14 +931,14 @@
 "7J4ewF5Jt2U": {
 "id": "7J4ewF5Jt2U",
 "rakho": true,
-"karan": "देवल माता",
+"karan": "करणी इंद्रेश भजन",
 "kalakar": "विकास राठी जी",
 "artist_english": "Vikash Rathi Ji",
-"tek": "चौसठ जोगनी है माँ",
-"devi": "देवल माता",
+"tek": "चौसठ जोगनी है माँ , देवालिये रमजाय",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "82bq-NmSL58": {
 "id": "82bq-NmSL58",
@@ -1018,15 +983,9 @@
 },
 "8BS9OyoZwdc": {
 "id": "8BS9OyoZwdc",
-"rakho": true,
-"karan": "जुगताम्बे माता भजन",
-"kalakar": "भंवर सिंह जी व लक्ष्मी खण्डेलवाल जी",
-"artist_english": "Bhanwar Singh ji va Lakshmi Khandelwal ji",
-"tek": "",
-"devi": "जुगताम्बे माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य जगदम्बा भजन",
+"m": "gemini-3.8-flash"
 },
 "b_ASjcFirSU": {
 "id": "b_ASjcFirSU",

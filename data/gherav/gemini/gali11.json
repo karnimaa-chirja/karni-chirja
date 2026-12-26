@@ -288,37 +288,27 @@
 },
 "ihGlWCwDhvA": {
 "id": "ihGlWCwDhvA",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "भैरव आवजो काशी का वासी कोड़ छै घणो",
-"devi": "भैरवनाथ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-flash-latest"
 },
 "jXlicwvuJh4": {
 "id": "jXlicwvuJh4",
 "rakho": true,
-"kalakar": "Rajbha Gadhvi जी",
-"artist_english": "Rajbha Gadhvi Ji",
+"karan": "माताजी का सपखरु छंद",
+"kalakar": "राजभा गढवी जी",
+"artist_english": "Rajbha Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "DNQA8c1sfQA": {
 "id": "DNQA8c1sfQA",
-"rakho": true,
+"rakho": false,
 "karan": "केवाय माता भजन",
-"kalakar": "सुख देव सा जी",
-"artist_english": "Sukh Dev Sa Ji",
-"tek": "",
-"devi": "केवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "TatsKNczfMk": {
 "id": "TatsKNczfMk",
@@ -328,15 +318,9 @@
 },
 "K7hvKKeb16s": {
 "id": "K7hvKKeb16s",
-"rakho": true,
-"karan": "तेमड़ाराय दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "यात्रा व्लॉग",
+"m": "gemini-3.6-flash"
 },
 "_7Gmo5nSoGs": {
 "id": "_7Gmo5nSoGs",
@@ -365,26 +349,20 @@
 "KzyoIQDHNdI": {
 "id": "KzyoIQDHNdI",
 "rakho": true,
-"karan": "चिरजा",
+"karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "दर्शन देवो करणी कृपाल",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "uJNyIAtcTc0": {
 "id": "uJNyIAtcTc0",
-"rakho": true,
-"karan": "बामणी मैय्या भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "बामणी मैय्या पलमे सुणोनी पुकार",
-"devi": "बामणी मैय्या",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण शक्ति",
+"m": "gemini-3.6-flash"
 },
 "qjJ6KPBxRVY": {
 "id": "qjJ6KPBxRVY",
@@ -413,14 +391,14 @@
 "O7SB_N2lHLY": {
 "id": "O7SB_N2lHLY",
 "rakho": true,
-"karan": "माताजी स्तुति",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "माताजी",
+"tek": "मे जय माता जी जोर करू",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "LR_7nS2IGmE": {
 "id": "LR_7nS2IGmE",
@@ -447,27 +425,15 @@
 },
 "W43No6suDmU": {
 "id": "W43No6suDmU",
-"rakho": true,
-"karan": "भटीयल माता",
-"kalakar": "बुगे खांन जी",
-"artist_english": "Buge Khan Ji",
-"tek": "माजीसा घुमर रो ढोल गेरो बाजे",
-"devi": "भटीयल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "माजीसा भजन",
+"m": "gemini-3.8-flash"
 },
 "jzEP79DDjSA": {
 "id": "jzEP79DDjSA",
-"rakho": true,
-"karan": "करणीदान जी",
-"kalakar": "नसीर खांन जी",
-"artist_english": "Naseer Khan Ji",
-"tek": "",
-"devi": "करणीदान जी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भोमिया जी भजन",
+"m": "gemini-3.8-flash"
 },
 "hWv6d3O1I6k": {
 "id": "hWv6d3O1I6k",

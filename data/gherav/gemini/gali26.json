@@ -2513,15 +2513,9 @@
 },
 "CDNcSGFrB6w": {
 "id": "CDNcSGFrB6w",
-"rakho": true,
-"karan": "चारण आत्मीय महोत्सव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "दायरो/सम्मेलन",
+"m": "gemini-flash-latest"
 },
 "VKVXXGmNbkg": {
 "id": "VKVXXGmNbkg",
@@ -2628,26 +2622,26 @@
 "UIMU1y6FN9c": {
 "id": "UIMU1y6FN9c",
 "rakho": true,
-"karan": "आई माता भजन",
+"karan": "चांपल माता भजन",
 "kalakar": "इला प्रजापति जी",
 "artist_english": "Ela Prajapati Ji",
-"tek": "वाला लागे मने आई चांपल मां",
-"devi": "आई माता",
+"tek": "Vala Lage mane Aai Capal maa.",
+"devi": "चांपल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "nKNhNqIH0EI": {
 "id": "nKNhNqIH0EI",
 "rakho": true,
-"karan": "आई माता भजन",
-"kalakar": "अनुभा गढ़वी जी",
-"artist_english": "Anu Bha Gadhavi Ji",
+"karan": "चांपल माता भजन",
+"kalakar": "अनू भा गढ़वी जी",
+"artist_english": "Anu Bha Gadhvi Ji",
 "tek": "",
-"devi": "आई माता",
+"devi": "चांपल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "1hgQ8fBI9yg": {
 "id": "1hgQ8fBI9yg",
@@ -2681,15 +2675,9 @@
 },
 "F9sneQFDhYk": {
 "id": "F9sneQFDhYk",
-"rakho": true,
-"karan": "चारण-राजपूत संबंध",
-"kalakar": "इसरदान गढ़वी जी",
-"artist_english": "Isrdan Gadhvi Ji",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन/भाषण",
+"m": "gemini-3.6-flash"
 },
 "rFMYxhmJn58": {
 "id": "rFMYxhmJn58",
@@ -2717,15 +2705,9 @@
 },
 "o8vJNgXoOwo": {
 "id": "o8vJNgXoOwo",
-"rakho": true,
-"karan": "देवियांण कथा",
-"kalakar": "अनुभा गढवी जी",
-"artist_english": "Anubha Gadhvi Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "देवियांण",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/कार्यक्रम क्लिप",
+"m": "gemini-3.6-flash"
 },
 "WgWHeXOzoU8": {
 "id": "WgWHeXOzoU8",
@@ -2765,15 +2747,9 @@
 },
 "H9tjPHt6cyo": {
 "id": "H9tjPHt6cyo",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "ભૂલો ભલે બીજું બધું નાગણેચી માઁને ભુલશો નહીં",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "3vMkqHlj27s": {
 "id": "3vMkqHlj27s",
@@ -2963,14 +2939,9 @@
 },
 "OdYtnKZS_t0": {
 "id": "OdYtnKZS_t0",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "Sune Maa Araj",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारणी साहित्य डायरो",
+"m": "gemini-3.8-flash"
 },
 "KT3FwNrmYK0": {
 "id": "KT3FwNrmYK0",

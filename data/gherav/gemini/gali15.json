@@ -525,49 +525,33 @@
 },
 "kBbhBFUWHeE": {
 "id": "kBbhBFUWHeE",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "भरोसे आप रे चाले जी सतगुरु म्हारी नाव",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सतगुरु भजन",
+"m": "gemini-flash-latest"
 },
 "6arfF5-58Dc": {
 "id": "6arfF5-58Dc",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जीण माता भजन",
+"m": "gemini-flash-latest"
 },
 "IV9drjeHUVY": {
 "id": "IV9drjeHUVY",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "ocgQl5HiR5I": {
 "id": "ocgQl5HiR5I",
-"rakho": true,
-"karan": "राजल/करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-flash-latest"
 },
 "fcAigtYKHto": {
 "id": "fcAigtYKHto",
@@ -583,75 +567,45 @@
 },
 "i8YTKQNJdiA": {
 "id": "i8YTKQNJdiA",
-"rakho": true,
-"karan": "करणी माता मंदिर भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-flash-latest"
 },
 "kaVBTAB3oys": {
 "id": "kaVBTAB3oys",
-"rakho": true,
-"karan": "राजल बाईसा",
-"kalakar": "",
-"artist_english": "",
-"tek": "म्हें तो अर्ज करा गुरु थाने",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु भजन",
+"m": "gemini-flash-latest"
 },
 "MXVu-bSStCg": {
 "id": "MXVu-bSStCg",
-"rakho": true,
-"karan": "राजल माताजी का भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "देख तस्वीर सतगुरु की",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सतगुरु भजन",
+"m": "gemini-flash-latest"
 },
 "DYWmbG8yIKU": {
 "id": "DYWmbG8yIKU",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा जोत आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल माता",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "XUellrsZq8A": {
 "id": "XUellrsZq8A",
-"rakho": true,
-"karan": "जीण बाई सा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "लाडकडी लाडेसर म्हारी जीण बाई सा",
-"devi": "जीण बाई",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जीण माता भजन",
+"m": "gemini-flash-latest"
 },
 "GI-KXmfXdOg": {
 "id": "GI-KXmfXdOg",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण गाड़ी भजन",
+"m": "gemini-flash-latest"
 },
 "LQ-aPE2fdnk": {
 "id": "LQ-aPE2fdnk",
@@ -661,99 +615,57 @@
 },
 "vIwmW9Lf1N0": {
 "id": "vIwmW9Lf1N0",
-"rakho": true,
-"karan": "राजल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु महिमा भजन",
+"m": "gemini-3.6-flash"
 },
 "V4SVTErPr3I": {
 "id": "V4SVTErPr3I",
-"rakho": true,
-"karan": "करणी कथा",
-"kalakar": "डॉ. गुलाब सिंह चारण जी",
-"artist_english": "Dr. Gulab Singh Charan Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.6-flash"
 },
 "hBg1EqOgw_Y": {
 "id": "hBg1EqOgw_Y",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मीराबाई भजन",
+"m": "gemini-3.6-flash"
 },
 "oRih8wZVcwg": {
 "id": "oRih8wZVcwg",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "उड़ता कागलिया संदेशों म्हारो लेजे",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवजी भजन",
+"m": "gemini-3.6-flash"
 },
 "WZE4EPyFToI": {
 "id": "WZE4EPyFToI",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.6-flash"
 },
 "jbLvAJKIaWc": {
 "id": "jbLvAJKIaWc",
 "rakho": true,
-"karan": "राजल बाईसा दर्शन",
+"karan": "राजल बाईसा मानासी धाम आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "qGhcdgGNxdw": {
 "id": "qGhcdgGNxdw",
-"rakho": true,
-"karan": "राजस्थानी कविता",
-"kalakar": "लीला रतनू हरलाया जी",
-"artist_english": "Leela Ratnu Harlaya Ji",
-"tek": "आसमां आपको आ जमीं आपणी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कविता",
+"m": "gemini-3.6-flash"
 },
 "wAO7YlAc2rg": {
 "id": "wAO7YlAc2rg",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "डॉक्टर गुलाब सिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.6-flash"
 },
 "I5a465o5tkM": {
 "id": "I5a465o5tkM",
@@ -770,86 +682,62 @@
 "M5d5nkOtlxs": {
 "id": "M5d5nkOtlxs",
 "rakho": true,
-"karan": "आरती दर्शन",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "vKRt5JRzvS4": {
 "id": "vKRt5JRzvS4",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "M-47atnWqww": {
 "id": "M-47atnWqww",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "qAsVvxDzU70": {
 "id": "qAsVvxDzU70",
-"rakho": true,
-"karan": "राजल बाईसा बन्ना-बन्नी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना बन्नी गीत",
+"m": "gemini-3.6-flash"
 },
 "xTNOW5IkZnw": {
 "id": "xTNOW5IkZnw",
-"rakho": true,
-"karan": "राजल बाईसा बन्ना-बन्नी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना बन्नी गीत",
+"m": "gemini-3.6-flash"
 },
 "-yz4VMa7vIQ": {
 "id": "-yz4VMa7vIQ",
-"rakho": true,
-"karan": "राजल बाईसा बन्ना-बन्नी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना बन्नी गीत",
+"m": "gemini-3.6-flash"
 },
 "YILI3hCCVdI": {
 "id": "YILI3hCCVdI",
-"rakho": true,
-"karan": "काली कंकाली भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "काली कंकाली",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "काली माता भजन",
+"m": "gemini-3.6-flash"
 },
 "ryLapFCmzDk": {
 "id": "ryLapFCmzDk",
@@ -861,7 +749,7 @@
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "SI4jLP2R058": {
 "id": "SI4jLP2R058",
@@ -877,51 +765,33 @@
 },
 "F7in1nIjqig": {
 "id": "F7in1nIjqig",
-"rakho": true,
-"karan": "राजल-करणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "थारा सु मनड़ो मोयो रे रंगीला म्हारा श्याम मां",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3.6-flash"
 },
 "YH4HYaczrQk": {
 "id": "YH4HYaczrQk",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल माता",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "EGNoPIcD1GI": {
 "id": "EGNoPIcD1GI",
-"rakho": true,
-"karan": "राजल करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवजी भजन",
+"m": "gemini-3.6-flash"
 },
 "D7qQjnTwwxs": {
 "id": "D7qQjnTwwxs",
-"rakho": true,
-"karan": "राजल करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जीण माता भजन",
+"m": "gemini-3.6-flash"
 },
 "A9ij7zZr-RM": {
 "id": "A9ij7zZr-RM",
@@ -937,99 +807,69 @@
 },
 "4vF2FEbOtFs": {
 "id": "4vF2FEbOtFs",
-"rakho": true,
-"karan": "राजल बाईसा बन्ना गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना बन्नी गीत",
+"m": "gemini-3.6-flash"
 },
 "jYIDQPpHqZA": {
 "id": "jYIDQPpHqZA",
-"rakho": true,
-"karan": "राजल करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "भवन में जागो महाकाली",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "महाकाली भजन",
+"m": "gemini-3.6-flash"
 },
 "814yBgXQQac": {
 "id": "814yBgXQQac",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल माता",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "kYRQ4x6DFZE": {
 "id": "kYRQ4x6DFZE",
 "rakho": true,
-"karan": "करणी कथा",
-"kalakar": "शंकरदान सांदू (बीकानेर) जी",
-"artist_english": "Shankardan Sandu (Bikaner) Ji",
+"karan": "",
+"kalakar": "डॉ. गुलाब सिंह चारण (जयपुर) जी",
+"artist_english": "Dr. Gulab Singh Charan (Jaipur) Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "WxXTr9mZ32o": {
 "id": "WxXTr9mZ32o",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवजी भजन",
+"m": "gemini-3.6-flash"
 },
 "X0ov-JbO9e8": {
 "id": "X0ov-JbO9e8",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मीरां बाई भजन",
+"m": "gemini-3.6-flash"
 },
 "0ksmhd86A4E": {
 "id": "0ksmhd86A4E",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "अपने पिया की मीराँ बनी रे जोगनिया",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मीरां बाई भजन",
+"m": "gemini-3.6-flash"
 },
 "beTw2B6iu6g": {
 "id": "beTw2B6iu6g",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल माता",
+"devi": "राजल",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "lTXETb4rFr4": {
 "id": "lTXETb4rFr4",
@@ -1045,27 +885,21 @@
 },
 "Z4_YO_uYwtU": {
 "id": "Z4_YO_uYwtU",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3.6-flash"
 },
 "jZdu9cG7nwc": {
 "id": "jZdu9cG7nwc",
 "rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "डॉ. गुलाब सिंह जी",
+"artist_english": "Dr. Gulab Singh Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "EEuSjfN3YqM": {
 "id": "EEuSjfN3YqM",
@@ -1076,26 +910,20 @@
 "cTC0SQgNypo": {
 "id": "cTC0SQgNypo",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल बाईसा",
+"devi": "राजल",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "3UqRJyW-OTw": {
 "id": "3UqRJyW-OTw",
-"rakho": true,
-"karan": "राजल करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "भवन में जागो महाकाली",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "महाकाली भजन",
+"m": "gemini-3.6-flash"
 },
 "ThdxAvRpO2c": {
 "id": "ThdxAvRpO2c",
@@ -1111,70 +939,51 @@
 },
 "t4_BdBrR5cE": {
 "id": "t4_BdBrR5cE",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "सतगुरु देवदाता अरज हमारी",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु महिमा भजन",
+"m": "gemini-3.6-flash"
 },
 "GKvxh9uqVgw": {
 "id": "GKvxh9uqVgw",
 "rakho": true,
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "डॉ. गुलाब सिंह जी",
+"artist_english": "Dr. Gulab Singh Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "AVlYp5LvQvU": {
 "id": "AVlYp5LvQvU",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "हनुमान भजन",
+"m": "gemini-3.6-flash"
 },
 "z700agRiUoA": {
 "id": "z700agRiUoA",
 "rakho": true,
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल बाईसा",
+"devi": "राजल",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "U7S2WytAp7w": {
 "id": "U7S2WytAp7w",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "हनुमान जी का भजन",
+"m": "gemini-3-flash-preview"
 },
 "0wwgokk3b50": {
 "id": "0wwgokk3b50",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3-flash-preview"
 },
 "QTzr_IEHccQ": {
 "id": "QTzr_IEHccQ",
@@ -1185,26 +994,26 @@
 "vugyTSMCqB0": {
 "id": "vugyTSMCqB0",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_1eP-vqLWN0": {
 "id": "_1eP-vqLWN0",
 "rakho": true,
-"karan": "करणी कथा",
+"karan": "करणी माता कथा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "u2FIi3P9saY": {
 "id": "u2FIi3P9saY",
@@ -1216,29 +1025,19 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3uivVcdDCf0": {
 "id": "3uivVcdDCf0",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "हनुमान जी का भजन",
+"m": "gemini-3-flash-preview"
 },
 "-_u7FswDjPg": {
 "id": "-_u7FswDjPg",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3-flash-preview"
 },
 "usH-wYRXPLc": {
 "id": "usH-wYRXPLc",
@@ -1248,49 +1047,39 @@
 },
 "NOMpRIXD4nI": {
 "id": "NOMpRIXD4nI",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3-flash-preview"
 },
 "DNcnAky--t8": {
 "id": "DNcnAky--t8",
 "rakho": true,
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल माता",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "fYZJovEAYyI": {
 "id": "fYZJovEAYyI",
-"rakho": true,
-"karan": "राजल बाईसा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना बन्नी गीत",
+"m": "gemini-3-flash-preview"
 },
 "lkMV9sAq9mA": {
 "id": "lkMV9sAq9mA",
 "rakho": true,
-"karan": "राजल करणी माता दर्शन",
+"karan": "राजल करणी माता जोत दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "राजल करणी माता",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "P8Mg-mbvj_w": {
 "id": "P8Mg-mbvj_w",
@@ -1298,11 +1087,11 @@
 "karan": "राजल करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
+"tek": "दुर्गा रूप दिखा म्हारी माँ",
+"devi": "राजल बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "rQpLHKVdkx4": {
 "id": "rQpLHKVdkx4",
@@ -1318,39 +1107,27 @@
 },
 "Bc9Tw3QlmkY": {
 "id": "Bc9Tw3QlmkY",
-"rakho": true,
-"karan": "राजल बाईसा",
-"kalakar": "",
-"artist_english": "",
-"tek": "कोनी भूलूंगा गुण थारो रे सतगुरु सा",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सतगुरु भजन",
+"m": "gemini-3.8-flash"
 },
 "d8AWpNzVL3g": {
 "id": "d8AWpNzVL3g",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "डॉक्टर गुलाब सिंह जी",
-"artist_english": "Dr. Gulab Singh Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "dwdPDVcqQm0": {
 "id": "dwdPDVcqQm0",
 "rakho": true,
-"karan": "राजल बाईसा",
+"karan": "राजल बाईसा भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "दुर्गा रूप दिखा मेरी मैया",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "ppjpqnXWWSE": {
 "id": "ppjpqnXWWSE",
@@ -1378,36 +1155,21 @@
 },
 "buH2Nufh3jc": {
 "id": "buH2Nufh3jc",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकगीत",
+"m": "gemini-3.8-flash"
 },
 "Ci3tXHFXOaI": {
 "id": "Ci3tXHFXOaI",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3.8-flash"
 },
 "s_7OB4Mw4k8": {
 "id": "s_7OB4Mw4k8",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/वार्ता",
+"m": "gemini-3.8-flash"
 },
 "Imrv2fsSzZI": {
 "id": "Imrv2fsSzZI",
@@ -1417,51 +1179,33 @@
 },
 "xLZtK-HfG6c": {
 "id": "xLZtK-HfG6c",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "काली भजन",
+"m": "gemini-3.8-flash"
 },
 "X4ctJnxS2wo": {
 "id": "X4ctJnxS2wo",
-"rakho": true,
-"karan": "करणी माता लोकगीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लोकगीत",
+"m": "gemini-3.8-flash"
 },
 "P-qUEbFcPaM": {
 "id": "P-qUEbFcPaM",
 "rakho": true,
-"karan": "करणी माता पूजन",
+"karan": "करणी माता देशनोक दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "zsups9AUsDQ": {
 "id": "zsups9AUsDQ",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "म्हे तो अरज करूं गुरु थाने",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु वंदना भजन",
+"m": "gemini-3.8-flash"
 },
 "LU_hyCJirC0": {
 "id": "LU_hyCJirC0",

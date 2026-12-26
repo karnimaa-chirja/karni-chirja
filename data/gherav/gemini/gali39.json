@@ -469,15 +469,9 @@
 },
 "l6QqPSShegk": {
 "id": "l6QqPSShegk",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कॉमेडी वीडियो",
+"m": "gemini-3.6-flash"
 },
 "KP---7VJiIk": {
 "id": "KP---7VJiIk",
@@ -492,15 +486,9 @@
 },
 "fkA_rq2BzK0": {
 "id": "fkA_rq2BzK0",
-"rakho": true,
-"karan": "आशापुरा माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "aai ashapura aai madhvadi mari maa",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माता (सूची अनुसार वर्जित)",
+"m": "gemini-3-flash-preview"
 },
 "MOCCgTqBPDM": {
 "id": "MOCCgTqBPDM",
