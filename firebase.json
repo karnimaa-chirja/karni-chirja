@@ -109,6 +109,11 @@
     ],
     "redirects": [
       {
+        "source": "/sahitya/shodh/",
+        "destination": "/sahitya/",
+        "type": 301
+      },
+      {
         "source": "/sahitya/suno/dula-kag/",
         "destination": "/sahitya/dula-kag/",
         "type": 301

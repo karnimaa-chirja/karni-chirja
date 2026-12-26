@@ -1,17 +1,19 @@
 """v83 — चारण साहित्य पर शोध-प्रबंध: /sahitya/shodh/. डेटा data/shodh.json (शोधगंगा); शोध का पाठ यहाँ नहीं, सिर्फ़ सूची और उनका लिंक.
-patti(कवि-id): उस कवि के पेज पर "इन पर शोध". sangrah.py बुलाता है."""
+patti(कवि-id): उस कवि के पेज पर "इन पर शोध". sangrah.py बुलाता है.
+v86: BAND = विक्रम जी को बाहर के लिंक की सूची नहीं चाहिए, मूल साहित्य साइट के अंदर चाहिए. पेज और सब लिंक बंद; data/shodh.json अब सिर्फ़ काम की सूची है (क्या पढ़कर लाना है)."""
 import html, json
 import kavi_kosh as KK, ui
 
 e = html.escape
+BAND = True
 B, G, P = "/sahitya/shodh/", [], []  # P = पत्रिकाओं के लेख (v85): [क्रम, नाम, लेखक, पत्रिका, साल, लिंक, [कवि], पन्ना]
 
 
 def load(ROOT):
-    if G: return
+    if G or BAND: return
     d = json.loads((ROOT / "data/shodh.json").read_text(encoding="utf-8")); G.extend(d["समूह"]); P.extend(d["पत्रिकाएँ"]); KK.DWAR.append(door())
 def n(): return sum(len(L) for _, L in G)
-def door(): return f'<a class="card srow" href="{B}"><span class="n">{ui.ic("book")}</span><span class="ax"><b>चारण साहित्य पर शोध और लेख</b><small>{n()} शोध-प्रबंध, {len(lk())} पत्रिका-लेख</small></span><i class="cv">›</i></a>'
+def door(): return "" if BAND else f'<a class="card srow" href="{B}"><span class="n">{ui.ic("book")}</span><span class="ax"><b>चारण साहित्य पर शोध और लेख</b><small>{n()} शोध-प्रबंध, {len(lk())} पत्रिका-लेख</small></span><i class="cv">›</i></a>'
 def pata(i):
     """S:id = कवि का पेज; K:/n: = कवि कोश की प्रविष्टि"""
     if i.startswith("S:"): return f"/sahitya/{i[2:]}/"
@@ -38,6 +40,7 @@ def patti(k):
 
 
 def build(put, crumbs, bc, S):
+    if BAND: return
     h = "".join(f'<details class="kdx kgd"><summary>{e(g)} <small class="cnt">{len(L)}</small></summary><div class="box kkb kgr">{"".join(map(ek, L))}</div></details>' if len(L) > 10 else
                 f'<h2 class="sec">{e(g)} <small class="cnt">{len(L)}</small></h2><div class="box kkb kgr">{"".join(map(ek, L))}</div>' for g, L in G)
     put(B, f"चारण साहित्य पर शोध और लेख — {n()} पीएच.डी., {len(lk())} पत्रिका-लेख", "करणी माता की चिरजाओं, डिंगल काव्य, बांकीदास, शक्तिदान कविया और विजयदान देथा पर विश्वविद्यालयों में हुए शोध, हिंदी में सूची और लिंक।",

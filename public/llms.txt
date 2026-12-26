@@ -215,6 +215,7 @@
 - [रूपग गोगादेजी रो (पहाड़खान आढ़ा)](https://karni-chirja.web.app/sahitya/pahadkhan-adha/gogade-rupak/)
 - [राव इंद्रसिंह री झमाळ (सबळजी सांदू)](https://karni-chirja.web.app/sahitya/sabalji-sandu/indrasingh-jhamal/)
 - [चाळकनेची चामुंडा (हमीरदान जी रतनू)](https://karni-chirja.web.app/sahitya/hamirdan-ratnu/chalkanechi-chamunda/)
+- [हमीर नांम-माला (हमीरदान जी रतनू)](https://karni-chirja.web.app/sahitya/hamirdan-ratnu/hamir-nammala/)
 - [देवां दातारां जूझारां री स्तुति (हमीरदान जी रतनू)](https://karni-chirja.web.app/sahitya/hamirdan-ratnu/dev-datar-stuti/)
 - [करणीजी रो गीत (हुकमीचंद जी खिड़िया)](https://karni-chirja.web.app/sahitya/hukmichand-khidiya/karni-geet/)
 - [गीत घोड़ा रै ओळभा रौ (ओपा जी आढ़ा)](https://karni-chirja.web.app/sahitya/opa-adha/ghoda-olbho/)
