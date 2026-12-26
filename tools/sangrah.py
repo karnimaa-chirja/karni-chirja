@@ -208,7 +208,7 @@ def paath(kh, pg, nichod=(), adha=False):
     nb_ = lambda l: NBX.sub(lambda m: f"""<span class="nb">{m[1]}</span>""", e(l))
     def ln(l):
         a, z, b = l.partition(", ")  # v77: दोहे की पंक्ति छोटे फ़ोन पर टूटे तो बीच के विराम पर ही टूटे
-        return f'<div class="ln"><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b else f'<div class="ln">{nb_(l)}</div>'
+        return f'<div class="ln"><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b and len(l) < 90 else f'<div class="ln">{nb_(l)}</div>'
     def tip(b, chhand):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
         P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
