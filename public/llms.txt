@@ -218,6 +218,7 @@
 - [देवां दातारां जूझारां री स्तुति (हमीरदान जी रतनू)](https://karni-chirja.web.app/sahitya/hamirdan-ratnu/dev-datar-stuti/)
 - [करणीजी रो गीत (हुकमीचंद जी खिड़िया)](https://karni-chirja.web.app/sahitya/hukmichand-khidiya/karni-geet/)
 - [गीत घोड़ा रै ओळभा रौ (ओपा जी आढ़ा)](https://karni-chirja.web.app/sahitya/opa-adha/ghoda-olbho/)
+- [देवी चरित (कविराजा बुधसिंह जी सिंढायच)](https://karni-chirja.web.app/sahitya/budhsingh-sindhayach/devi-charit/)
 - [पांतरिया बाट नपीरां पीहर (ओपा जी आढ़ा)](https://karni-chirja.web.app/sahitya/opa-adha/pantariya-baat/)
 - [भगतमाळ — छंद त्रिभंगी (ब्रह्मदास जी बीठू)](https://karni-chirja.web.app/sahitya/brahmdas-vithu/bhagatmal-tribhangi/)
 - [भगतमाळ — गीत चित्त इलोळ (ब्रह्मदास जी बीठू)](https://karni-chirja.web.app/sahitya/brahmdas-vithu/bhagatmal-ilol/)
