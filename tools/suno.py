@@ -19,7 +19,7 @@ TARAH = [("maa", "माँ", "माँ की कथाएँ और परच
          ("kavita", "कविता", "कविता और काव्यपाठ", "flower", "मंच से राजस्थानी और हिंदी कविता"), ("gujarati", "गुजराती", "गुजराती चारणी साहित्य", "books", "कागवाणी, चारण-कन्या और डायरो"),
          ("seekho", "चर्चा", "सीखिए और समझिए", "book", "छंद-पाठ की कार्यशाला, अलंकार, अर्थ और कवियों पर व्याख्यान")]
 # बड़ी आवाज़ें: (पता, नाम, चेहरा: chitra.kata वाला चुना हिस्सा या None, कोश के कवि का नाम). चेहरा वही, जिस थंबनेल पर या वीडियो के नाम में उनका नाम लिखा है
-AAWAZ = [("dula-kag", "दुला भाया “काग” (मूल आवाज़)", None, "दुला भाया “काग”"), ("shaktidan-kaviya", "डॉ. शक्तिदान जी कविया", ("hHWXSbIZZPg", 92, 168, 150), "शक्तिदान कविया"),
+AAWAZ = [("dula-kag", "दुला भाया “काग” (मूल आवाज़)", ("ItK8jf8d35M", 338, 47, 134), "दुला भाया “काग”"), ("shaktidan-kaviya", "डॉ. शक्तिदान जी कविया", ("hHWXSbIZZPg", 92, 168, 150), "शक्तिदान कविया"),
          ("vishandan-bhadresh", "विशनदान जी बारहठ (भादरेश)", None, ""), ("revantdan-koda", "रेवंतदान जी रतनू कोडा", ("iObMS-azoFo", 155, 146, 156), ""),
          ("girdhardan-dasodi", "गिरधरदान जी रतनू दासोड़ी", ("q6ECZvnLFfg", 248, 132, 124), "गिरधरदान रतनू “दासोड़ी”"), ("ridmaldan-bhiyad", "रिड़मलदान जी बारहठ (भियाड़)", ("F9dGT0b6eiE", 300, 160, 200), ""),
          ("vishandan-bor", "विशनदान जी खिड़िया (बोर चारणान)", ("x5hqcaSBheI", 200, 132, 160), ""), ("gajadan-charan", "डॉ. गजादान चारण “शक्तिसुत”", ("0_Gdewjdd6Q", 246, 166, 176), "डॉ. गजादान चारण “शक्तिसुत”"),
@@ -108,8 +108,9 @@ def kaam_patti(i, pehle=(), h="सुनिए"):
     x = kaam(i, pehle); return f'<h2 class="sec">{h}</h2><div class="hs gvs">{x}</div>' if x else ""
 
 
+def kkey(s): u = kosh.LINK.get(s[3], ""); return u.split("/")[2] if u.startswith("/sahitya/") else "k:" + s[3]
 def kavi(k, key):
-    s = next((s for s in AAWAZ if k == "k:" + s[3] and len(SWAR[s[1]]) >= 20), None)  # जिनकी अपनी आवाज़ का पेज है, बाकी वीडियो वहीं
+    s = next((s for s in AAWAZ if k == kkey(s) and len(SWAR[s[1]]) >= 20), None)  # जिनकी अपनी आवाज़ का पेज है, बाकी वीडियो वहीं
     return patti("सुनिए: इनकी और इन पर", KAVI.get(k, []), "k-" + key, 10, sab=f"{B}{s[0]}/" if s else "")
 def vishay(v): return patti("सुनिए", VISHAY.get(v, []), "v-" + v, 10, ids=' id="suno"')
 
@@ -218,7 +219,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
             + f'<div class="santhero">{chehra(s, "sp big")}<div><h2>{e(s[1])}</h2><small>{len(L)} वीडियो</small></div></div>'
             + (f'<a class="card srow" href="{ku}"><span class="n">{ui.ic("book")}</span><span class="ax"><b>इनकी रचनाएँ पढ़िए</b><small>पूरा पाठ, परिचय और लेख</small></span><i class="cv">›</i></a>' if ku else "")
             + hiss + ((f'<h2 class="sec">और भी</h2>' if hiss else "") + C["more"]([card(r) for r in chh], f"suno-{s[0]}", 24) if chh else "")
-            + (patti("इनकी रचनाएँ और इन पर, दूसरों की आवाज़ में", [r for r in KAVI.get("k:" + s[3], []) if r[2] != s[1]], s[0] + "-aur", 10) if s[3] else "")
+            + (patti("इनकी रचनाएँ और इन पर, दूसरों की आवाज़ में", [r for r in KAVI.get(kkey(s), []) if r[2] != s[1]], s[0] + "-aur", 10) if s[3] else "")
             + f'<h2 class="sec">दूसरी आवाज़ें</h2><div class="hs kvs">{"".join(gol(x) for x in A if x is not s)}</div>', B, chhota(s[1]), f"{len(L)} वीडियो")
     purani.build(put, crumbs)
     return urls

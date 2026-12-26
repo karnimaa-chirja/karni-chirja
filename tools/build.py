@@ -1167,7 +1167,7 @@ for b_ in _books:
     _aw = "साथ_पाठ" in b_.d; _ogcard(f"og/g-{b_.id}.jpg", "seg-sahitya", b_.sant.name, b_.d["शीर्षक"], "आवाज़ के साथ-साथ पढ़ें" if _aw else "मूल पाठ और अर्थ", _aw)
 _kp = lambda k_: f'purani/{k_["फ़ोटो"]}' if k_.get("फ़ोटो") and (OUT / "img/purani" / f'{k_["फ़ोटो"]}.webp').exists() else "seg-sahitya"
 for k_ in sangrah.KV.values():
-    if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.ginr(len(sangrah.KRC[k_['id']]))}, पूरा पाठ")
+    if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.kginti(k_)}, पूरा पाठ" if not k_.get("पेज") else "जीवन, मूल आवाज़ और रचनाएँ")
 for r_ in sangrah.RC.values():
     if r_["id"] in sangrah.SHELF: _ogcard(f"og/r-{r_['id']}.jpg", _kp(sangrah.KV[r_["कवि"]]), sangrah.KV[r_["कवि"]]["नाम"], r_["शीर्षक"], f"{sangrah.ginti(r_)}, पूरा मूल पाठ")
 for t_ in sangrah.purkhe.T.values(): _ogcard(f"og/t-{t_['id']}.jpg", f"purani/{t_['id']}", "पुरखों की तस्वीरें", t_["नाम"], t_["काल"])
