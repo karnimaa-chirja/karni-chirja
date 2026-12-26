@@ -485,7 +485,7 @@ if (kh.length) h += '<h3 class="ugh" id="us4">' + ic("books") + ' ज्ञा�
 if (kc.length) var kh7 = '<h3 class="ugh" id="us7">कवि कोश <small>' + kv.n + '</small></h3><ul class="list card">' + kc.slice(0, 6).map(kvLi).join("") + (kv.n > 6 ? '<li><a href="/samaj/kavi/?q=' + encodeURIComponent(q) + '"><span class="n">' + ic("list") + '</span><span><span class="t">सब ' + kv.n + ' कवि देखें</span></span><i class="cv">›</i></a></li>' : "") + "</ul>";
 if (kh7) h = kv.n < 6 ? kh7 + h : h + kh7; // ठीक वही कवि मिला तो सबसे ऊपर
 if (long && !only && KHO && !khTak(k)) khLao(k, function (z) { if (z && q === last && document.body.contains(o)) run(); });
-if (long && !only) h += KHO && khTak(k) ? khHtml(k, q) + (GR ? grHtml(k, sure) : "") : KHO ? '<p class="ush2">पूरे पाठ में खोज रहे हैं…</p>' : '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>1,543 रचनाओं, लेखों और अर्थों के हर शब्द में</small></span><i class="cv">›</i></button>';
+if (long && !only) h += KHO && khTak(k) ? khHtml(k, q) + (GR ? grHtml(k, sure) : "") : KHO ? '<p class="ush2">पूरे पाठ में खोज रहे हैं…</p>' : '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>1,571 रचनाओं, लेखों और अर्थों के हर शब्द में</small></span><i class="cv">›</i></button>';
 if (!h) h = !ready ? '<p class="ush2">खोज रहे हैं…</p>' : '<div class="pempty"><b>"' + esc(q) + '" नहीं मिला</b><p>कम अक्षर लिखकर या दूसरी वर्तनी से देखिए।' + (SX.bad ? "<br>नेट कमज़ोर है, इसलिए पूरी खोज नहीं हो पाई।" : "") + '</p><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/919509553600?text=' + encodeURIComponent("जय माता जी री सा, साइट पर यह नहीं मिला: " + q) + '">' + ic("chat") + ' विक्रम जी को बताइए</a></div>';
 else if (!ready) h += '<p class="ush2">और खोज रहे हैं…</p>';
 var tabs = [["चिरजाएँ", ch.length, 1], ["वीडियो", bh.n, 2], ["साहित्य", sh.length, 3], ["कोश", kh.length, 4], ["कवि", kc.length && kv.n, 7]].filter(function (x) { return x[1]; });
@@ -2330,7 +2330,7 @@ var a = new URLSearchParams(location.search).get("q"); if (a) { q.value = a; run
 }
 docOn("click", function (e) { // v79: archive.org की रिकॉर्डिंग, दबाने पर ही
 var b = e.target.closest && e.target.closest("[data-ar]"); if (!b) return; var f = document.createElement("iframe"), v = b.hasAttribute("data-vd"), p = b.hasAttribute("data-pl");
-f.src = "https://archive.org/embed/" + b.getAttribute("data-ar") + "?autoplay=1" + (p ? "&playlist=1" : ""); // "?" ज़रूरी: बिना उसके archive.org "Page not found" देता है
+f.src = "https://archive.org/embed/" + b.getAttribute("data-ar") + "?" + (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "" : "autoplay=1&") + (p ? "playlist=1" : ""); // "?" ज़रूरी: बिना उसके archive.org "Page not found" देता है; iPhone पर अपने-आप चले तो आवाज़ बंद रहती है
 f.className = "arf" + (v ? " v" : p ? " p" : ""); f.title = "रिकॉर्डिंग"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; b.parentNode.replaceChild(f, b);
 });
 function gaon() { // v70: अपना गाँव खोजें — सूची पहला अक्षर लिखते ही आती है
