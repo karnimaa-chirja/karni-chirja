@@ -27,7 +27,7 @@
 | खाता | काम | आएगी |
 |---|---|---|
 | Claude Duet | राव इंद्रसिंह री झमाल, अचळदास खीची री वचनिका, लावारासा, डिंगल गीत | `path-indrasingh-jhamal.txt`, `path-achaldas-vachanika.txt`, `path-lavarasa.txt`, `path-dingal-geet.txt` |
-| Claude Duet | दुला भाया काग की सामग्री (v80) | `NATIJA-kag.zip` |
+| Claude Duet (दूसरा) | ~~दुला भाया काग की सामग्री~~ आ गई, v80 में लग गई। **अब:** गुजरात, सौराष्ट्र, कच्छ के चारण कवि; भुज की ब्रजभाषा पाठशाला; उनके वीडियो | `NATIJA-4-gujarat.zip`; संदेश `khata-7-gujarat-ke-kavi.txt` |
 | खाता 1 | रुखमणी-हरण, पीरदान लालस ग्रंथावली (पहला नतीजा, कवि कोश और रिकॉर्डिंग, v79 में लग चुका) | `NATIJA-2-charan-sahitya.zip` |
 | तीसरा खाता | छंद राउ जइतसी रउ (तैस्सितोरी 1920), बांकीदास जी की हाथ की पोथी, archive.org की गहरी खोज | `NATIJA-3.zip`; संदेश `khata-6-jaitsi-chhand-aur-pothi.txt` |
 
