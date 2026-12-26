@@ -77,7 +77,7 @@ def panna(o):
     return (f'<div class="kvk" id="k{o["n"]}"><h3>' + (f'<a href="{u}">{nm}</a>' if u else nm) + (f' <small>{e(o["काल"])}</small>' if o["काल"] else "") + "</h3>"
             + (f'<p class="kvp">{" · ".join(x)}</p>' if x else "") + (f'<p>{e(o["परिचय"])}</p>' if o.get("परिचय") else "")
             + (f'<p><b>रचनाएँ:</b> {e(o["रचना"].replace("; ", ", "))}</p>' if o.get("रचना") else "") + (f'<p class="kvp">स्रोत: {e(SR[s][0])}</p>' if s not in ("", "ji") else "")
-            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "".join(f'<a class="kvl" href="{S.geet_u(g)}">{e(S.GEET[g][1])} ›</a>' for g in o.get("गीत", [])) + "</div>")
+            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "".join(f'<a class="kvl" href="{S.geet_u(g)}">{e(S.GEET[g][1])} ›</a>' for g in o.get("गीत", [])) + __import__("shodh").kosh_link(o) + "</div>")
 
 
 def khane(M): return "".join(panna(o) for o in sorted(M, key=lambda o: (kram(o), o["n"])))
