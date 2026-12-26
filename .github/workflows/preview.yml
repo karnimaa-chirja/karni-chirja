@@ -1,17 +1,27 @@
 name: Preview (redesign branch — live साइट नहीं बदलती)
+# preview का पता commit के status में लिखा जाता है: https://api.github.com/repos/karnimaa-chirja/karni-chirja/commits/redesign/status → target_url
 on:
   push:
     branches: [redesign]
   workflow_dispatch:
+permissions:
+  contents: read
+  checks: write
+  statuses: write
+  pull-requests: write
 jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: FirebaseExtended/action-hosting-deploy@v0
+        id: d
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: redesign
           expires: 30d
           projectId: karni-chirja
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context=preview -f target_url="${{ steps.d.outputs.details_url }}"
