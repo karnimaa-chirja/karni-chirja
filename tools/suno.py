@@ -122,7 +122,8 @@ def chehra(s, cls="sp"):
     if k: return C["chehra"](k, cls)
     return f'<span class="{cls} pf">{e(re.sub("^(?:डॉ. |डिंगल )", "", n)[0])}</span>'
 def chhota(n): return re.sub(r"\s*\(.*\)$|\s*[“\"].*$", "", n) if n != "दुला भाया “काग” (मूल आवाज़)" else "दुला भाया काग"
-def gol(s): return f'<a class="kvg" href="{B}{s[0]}/">{chehra(s)}<b>{e(chhota(s[1]))}</b><small>{"मूल आवाज़ · " if "मूल" in s[1] else ""}{len(SWAR[s[1]])} वीडियो</small></a>'
+def spata(s): return "/sahitya/dula-kag/" if s[0] == "dula-kag" else f"{B}{s[0]}/"  # v83: काग बापू का एक ही पेज
+def gol(s): return f'<a class="kvg" href="{spata(s)}">{chehra(s)}<b>{e(chhota(s[1]))}</b><small>{"मूल आवाज़ · " if "मूल" in s[1] else ""}{len(SWAR[s[1]])} वीडियो</small></a>'
 def aawazen(): return [s for s in AAWAZ if len(SWAR[s[1]]) >= (2 if "मूल" in s[1] else 4)]
 
 
@@ -211,6 +212,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
             + (f'<div class="hs kvs">{"".join(map(gol, ax))}</div>' if len(ax) > 1 else "") + (__import__("gujarat").door() if t[0] == "gujarati" else "") + C["more"]([card(r) for r in L], f"suno-{t[0]}", 24)
             + f'<h2 class="sec">और सुनिए</h2><div class="ktiles">{"".join(tarah_tile(x) for x in V if x is not t)}</div>', B, t[2], f"{len(L):,} वीडियो")
     for s in A:
+        if s[0] == "dula-kag": continue  # v83
         L = SWAR[s[1]]; ku = kosh.LINK.get(s[3], "") if s[3] else ""; P = defaultdict(list)
         for r in L: P[r[5]].append(r)
         bada = [t for t in TARAH if len(P[t[1]]) >= 6]
@@ -231,4 +233,4 @@ def khoj_rows():
     return [[r[0], f"{r[1]} · {r[2]}"[:110], "", 0, "", ""] for r in R if r[1] and len(r) < 11] + [[x[4][0][1], f'{x[1] or "करणी महिमा"} · {"" if x[0] == "aur" else maa_naam(x[0]) + " की "}कथा · {x[3]}'[:110], "", 0, "", ""] for x in MALA]
 def ent():
     return [["page", B, "साहित्य सुनिए", f"{GN:,} वीडियो: छंद, गीत, बातां", "डिंगल सुनिए बातपोश audio video suno dingal batposh कहानी"]] + [["page", f"{B}{t[0]}/", t[2], f"{tn(t):,} वीडियो", t[4]] for t in TARAH if PRAK[t[1]]] + [["page", f"{B}maa-{sl}/", f"{maa_naam(sl)} की कथाएँ और परचे", f"{maa_n(sl)} वीडियो", "कथा परचा परचे इतिहास चमत्कार वार्ता katha parcha itihas"] for sl, _ in MAA if sl not in ("aur", "jamar") and maa_n(sl)] \
-        + [["page", f"{B}{s[0]}/", s[1], f"{len(SWAR[s[1]])} वीडियो · साहित्य सुनिए", "बातपोश कवि आवाज़"] for s in aawazen()] + purani.ent()
+        + [["page", f"{B}{s[0]}/", s[1], f"{len(SWAR[s[1]])} वीडियो · साहित्य सुनिए", "बातपोश कवि आवाज़"] for s in aawazen() if s[0] != "dula-kag"] + purani.ent()

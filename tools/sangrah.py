@@ -8,7 +8,7 @@
 import functools, html, json, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, suno, ui
+import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, shodh, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -267,7 +267,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         return (vpatti(kbase(k["id"])) + purani.patti(kbase(k["id"])) + purkhe.kavi_foto(k) + (f'<h2 class="sec">परिवार, गुरु और साथी</h2>{x}' if x else "")
                 + (f'<h2 class="sec">इनकी रचनाओं के विषय</h2><div class="chips wrapc">{"".join(map(mchip, ms))}{"".join(map(vchip, vs))}</div>' if vs or ms else "")
                 + ("" if k.get("पेज") else kosh.hissa(own, "इनकी और रचनाएँ", 6, False)) + kosh.hissa(about, "इन पर लेख और दूसरे कवियों की रचनाएँ", 6)
-                + kavi_kosh.saathi(kbase(k["id"])) + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
+                + shodh.patti(k["id"]) + kavi_kosh.saathi(kbase(k["id"])) + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
 
     for k in KV.values():
         TUK[k["id"]] = tukde(k)
@@ -351,7 +351,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     VSTRIP = '<div class="prr vsr">' + "".join(map(vgol, ("pabuji", "maharana-pratap", "aauwa-dharna", "jamar", "krantikari", "niti", "nari", "ritu"))) + f'</div><p><a class="btn go" href="/vishay/">सभी {len(vk)} विषय</a></p>'
     kosh.VISHAY = VSTRIP
 
-    samaj(put, crumbs, K); kavi_kosh.build(put, crumbs, bc); gujarat.build(put, crumbs, bc, sys.modules[__name__])
+    samaj(put, crumbs, K); kavi_kosh.build(put, crumbs, bc); gujarat.build(put, crumbs, bc, sys.modules[__name__]); shodh.build(put, crumbs, bc, sys.modules[__name__])
     purkhe.build(__import__("sys").modules[__name__], put, crumbs, bc, K, SITE)
     jaanch(OUT, JA)
     # पाठ के अंदर की खोज: P = [पता, रचना, कवि], X = [पेज, छंद, पाठ]
@@ -382,7 +382,7 @@ def kavi_sec(pahle=""):
         if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kvs k4">' + "".join(kgol(k, kginti(k)) for k in L) + '</div>')
     for k in KV.values():  # v82: कई कवियों का संग्रह
         if k.get("संकलन"): o.append(f'<h3 class="sdh">कई कवियों के संग्रह</h3>{cards(KRC[k["id"]], 5, False)}')
-    return "".join(o) + kavi_kosh.door()
+    return "".join(o) + kavi_kosh.door() + shodh.door()
 
 
 def shelf(L=SHELF): return '<div class="hs hbk shf">' + "".join(hb(r) for i in L for r in RC.values() if r["id"] == i) + '</div>'

@@ -47,7 +47,7 @@ def load(ROOT, s):
         if n in lage or u in PN or u.startswith("/sahitya/") or ", " in n or not (C[n] or n in BN): continue
         x = AURID.get(_nk(n)) or next((i for i, rx in AUR.items() if re.search(_nk(rx), _nk(n))), "")
         if x: AL[x].append((n, u, C[n]))
-    purani.load(ROOT); __import__("gujarat").load(ROOT)
+    purani.load(ROOT); __import__("gujarat").load(ROOT); __import__("shodh").load(ROOT)
     for k in GK: GK[k].sort(key=lambda o: (kram(o), o["n"]))
 
 
