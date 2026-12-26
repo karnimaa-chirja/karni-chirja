@@ -45,7 +45,7 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
         + '<nav class="hub" aria-label="इस पेज पर">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '</nav>'
         + f'<div class="box kprc kgp"><p>{e(k["परिचय"])}</p><dl>{tathy}</dl></div>'
         + suno.patti("दुला भाया काग की मूल आवाज़ में", G["mool"], "kag-mool", 20, ids=' id="awaz"')
-        + f'<p class="sbk"><a class="btn go" href="{B}awaz/">उनकी {n_awaz()} रिकॉर्डिंग की पूरी सूची</a></p>'
+        + f'<p class="gsrc"><b>आभार:</b> कवि श्री दुला काग मेमोरियल ट्रस्ट, <a href="{D["लिंक"]}" target="_blank" rel="noopener">kagsahitya.org</a></p><p class="sbk"><a class="btn go" href="{B}awaz/">उनकी {n_awaz()} रिकॉर्डिंग की पूरी सूची</a></p>'
         + f'<h2 class="sec" id="jivan">जीवन</h2><article class="box kjv">{jivan}</article>'
         + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><ul class="box kagl">{kv}</ul><h2 class="sec">दूसरे ग्रंथ</h2><ul class="box kagl sl">{gr}</ul>'
         + f'<h2 class="sec" id="rachna">प्रसिद्ध रचनाएँ और उनका भाव</h2><div class="box kkb kgr">{"".join(rch(*x) for x in D["रचनाएँ"])}</div>'
