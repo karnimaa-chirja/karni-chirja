@@ -188,12 +188,15 @@ def kavi_x(n, rs):
 
 
 # ---------- पाठ ----------
-def paath(kh, pg, nichod=()):
+def paath(kh, pg, nichod=(), adha=False):
     """एक भाग का पाठ → HTML; pg में जाँच के लिए क्रमवार पंक्तियाँ. nichod: [(किस टुकड़े के बाद, खंड)] — अर्थ, टिप्पणी, चित्र (v73).
     लौटाता है: (भूमिका का html, उसके अक्षर), पाठ का html, अर्थ की गिनती"""
     h, n = [], 0; N = defaultdict(list); R = kpaath.Rup(pre="t")
     for j, b in nichod: N[j].append(b)
-    ln = lambda l: f'<div class="ln">{NBX.sub(lambda m: f"""<span class="nb">{m[1]}</span>""", e(l))}</div>'
+    nb_ = lambda l: NBX.sub(lambda m: f"""<span class="nb">{m[1]}</span>""", e(l))
+    def ln(l):
+        a, z, b = l.partition(", ")  # v77: दोहे की पंक्ति छोटे फ़ोन पर टूटे तो बीच के विराम पर ही टूटे
+        return f'<div class="ln"><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b else f'<div class="ln">{nb_(l)}</div>'
     def tip(b, chhand):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
         P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
@@ -290,7 +293,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
                  + srot + ' पाठ में सुधार हो, या कवि का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>')
         def lagao(b, u, m, i):
             """भूमिका + पाठ + अर्थ का बटन"""
-            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1]); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
+            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
             return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छुपाएँ</button></div>' if na > 1 else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
@@ -430,7 +433,7 @@ def jaanch(OUT, JA):
     """अक्षरशः जाँच: मूल पाठ की हर पंक्ति अपने पेज में, उसी क्रम में; और अर्थ-टिप्पणी समेत सब कुछ पोस्ट वाले क्रम में"""
     bad = n = na = ak = 0
     for u, L in JA:
-        d = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8"); d = d[d.find('<div class="ptx">'):d.find("</article>")]; x = re.sub(r'<span class="nb">(.*?)</span>', r"\1", d); p = 0
+        d = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8"); d = d[d.find('<div class="ptx">'):d.find("</article>")]; x = re.sub(r'</?span[^>]*>', "", d); p = 0
         s = kpaath._nz(html.unescape(kpaath._tag.sub("", d))); q = 0
         for kind, l in L:
             if kind == "m":
