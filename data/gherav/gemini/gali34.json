@@ -1571,27 +1571,21 @@
 },
 "QpTK1twz4eo": {
 "id": "QpTK1twz4eo",
-"rakho": true,
-"karan": "इंद्र बाईसा",
-"kalakar": "गजेंद्र अजमेरा जी",
-"artist_english": "Gajendra Ajmera Ji",
-"tek": "",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "डागड़ी रात शोक भजन",
+"m": "gemini-flash-latest"
 },
 "fYxx6bysp3I": {
 "id": "fYxx6bysp3I",
 "rakho": true,
 "karan": "करणी चालीसा",
 "kalakar": "राधेश्याम चौहान जी",
-"artist_english": "Radheyshyam Chouhan Ji",
+"artist_english": "Radheyshyam Chouhan",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "Gba2BnCvXqo": {
 "id": "Gba2BnCvXqo",
@@ -1601,27 +1595,15 @@
 },
 "zXLnz1rQmrQ": {
 "id": "zXLnz1rQmrQ",
-"rakho": true,
-"karan": "स्वांगिया माता",
-"kalakar": "डॉक्टर गुलाब सिंह जी",
-"artist_english": "Dr. Gulab Singh Ji",
-"tek": "",
-"devi": "स्वांगिया माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ख़बर/न्यूज़ क्लिप",
+"m": "gemini-flash-latest"
 },
 "0xhpsP1H8eg": {
 "id": "0xhpsP1H8eg",
-"rakho": true,
-"karan": "मोगल माता धाम",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/न्यूज़",
+"m": "gemini-flash-latest"
 },
 "xnk9zmv0l1w": {
 "id": "xnk9zmv0l1w",
@@ -1668,14 +1650,14 @@
 "u4YnFNF5JJA": {
 "id": "u4YnFNF5JJA",
 "rakho": true,
-"karan": "गात्रड़ माता भजन",
-"kalakar": "परेशदान गढ़वी जी",
+"karan": "गातरड माता भजन",
+"kalakar": "Pareshdan Gadhvi जी",
 "artist_english": "Pareshdan Gadhvi Ji",
-"tek": "",
-"devi": "गात्रड़ माता",
+"tek": "મારુ રે પીયરીયું માધવપુર",
+"devi": "गातरड माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "6T3huDhvyyk": {
 "id": "6T3huDhvyyk",
@@ -1716,26 +1698,26 @@
 "Kw_1NFa2DOI": {
 "id": "Kw_1NFa2DOI",
 "rakho": true,
-"karan": "करणी माता आरती",
-"kalakar": "शंकरदान सांदू (बीकानेर) जी",
-"artist_english": "Shankardan Sandu (Bikaner) Ji",
+"karan": "",
+"kalakar": "डॉ. गुलाब सिंह जी",
+"artist_english": "Dr. Gulab Singh Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "X_6lPdjZpKc": {
 "id": "X_6lPdjZpKc",
 "rakho": true,
-"karan": "करणी माता कथा",
+"karan": "",
 "kalakar": "प्रकाश माली जी",
 "artist_english": "Prakash Mali Ji",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "VpujOpm6Mdc": {
 "id": "VpujOpm6Mdc",
@@ -1764,14 +1746,14 @@
 "lyFeRSyLahY": {
 "id": "lyFeRSyLahY",
 "rakho": true,
-"karan": "चौसठ जोगनी भजन",
+"karan": "जोगमाया (जोगनी) भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "चौसठ जोगनी रे",
-"devi": "माताजी",
+"tek": "चौसठ जोगनी रे, माय रे देवलीय रम जाए",
+"devi": "जोगमाया",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3RG6KF-XB-4": {
 "id": "3RG6KF-XB-4",
@@ -1799,27 +1781,21 @@
 },
 "HF2dIfxRbSU": {
 "id": "HF2dIfxRbSU",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण भजन",
+"m": "gemini-3.8-flash"
 },
 "mtIwI2XFXhU": {
 "id": "mtIwI2XFXhU",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "सुरेन्द्र भानीसर जी",
+"artist_english": "Surendra Bhanisar Ji",
+"tek": "ओरण वाली परिक्रमा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "9O7QpHQMZqA": {
 "id": "9O7QpHQMZqA",

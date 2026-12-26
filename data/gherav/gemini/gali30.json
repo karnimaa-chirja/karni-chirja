@@ -486,14 +486,9 @@
 },
 "sGNkSYyGU9Q": {
 "id": "sGNkSYyGU9Q",
-"rakho": true,
-"kalakar": "राजુભાઈ ગઢવી जी",
-"artist_english": "Raju Gadhvi Ji",
-"tek": "",
-"devi": "आई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-flash-latest"
 },
 "-hgdhY1pM2E": {
 "id": "-hgdhY1pM2E",
@@ -551,39 +546,21 @@
 },
 "Dd2VdqvQ-N0": {
 "id": "Dd2VdqvQ-N0",
-"rakho": true,
-"karan": "माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट/क्लिप",
+"m": "gemini-3.8-flash"
 },
 "UBuifD4Qjxk": {
 "id": "UBuifD4Qjxk",
-"rakho": true,
-"karan": "माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट/क्लिप",
+"m": "gemini-3.8-flash"
 },
 "slcKyyefh8o": {
 "id": "slcKyyefh8o",
-"rakho": true,
-"karan": "आवड़ माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट/डायरो",
+"m": "gemini-3.8-flash"
 },
 "5yf2Qy_cT4s": {
 "id": "5yf2Qy_cT4s",
@@ -593,15 +570,9 @@
 },
 "dQYaBd-YDMs": {
 "id": "dQYaBd-YDMs",
-"rakho": true,
-"karan": "जीવણી माता",
-"kalakar": "राजूभाई गढवी जी",
-"artist_english": "Rajubhai Gadhvi Ji",
-"tek": "",
-"devi": "जीવણી माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3.8-flash"
 },
 "rByEtD8wSyY": {
 "id": "rByEtD8wSyY",

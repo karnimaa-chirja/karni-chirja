@@ -558,14 +558,9 @@
 },
 "i_hVYwvatJU": {
 "id": "i_hVYwvatJU",
-"rakho": true,
-"kalakar": "punam jajra जी व raju jajra जी व laxman jajra जी",
-"artist_english": "Punam Jajra Ji & Raju Jajra Ji & Laxman Jajra Ji",
-"tek": "",
-"devi": "गुंगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "SQboUSqgMUs": {
 "id": "SQboUSqgMUs",
@@ -575,27 +570,15 @@
 },
 "QSQ7gLlp6ZQ": {
 "id": "QSQ7gLlp6ZQ",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-flash-latest"
 },
 "j0kHO6z_Dvk": {
 "id": "j0kHO6z_Dvk",
-"rakho": true,
-"karan": "गुंगल माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "गुंगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "cy4X4VbQB4k": {
 "id": "cy4X4VbQB4k",
@@ -605,15 +588,9 @@
 },
 "5rwcAZktzh4": {
 "id": "5rwcAZktzh4",
-"rakho": true,
+"rakho": false,
 "karan": "गुंगल माता भजन",
-"kalakar": "राजु जाजड़ा जी",
-"artist_english": "Raju Jajra Ji",
-"tek": "ऐकर दर्शन देवो",
-"devi": "गुंगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "HEM3YvmJkIU": {
 "id": "HEM3YvmJkIU",
@@ -629,27 +606,21 @@
 },
 "f7IhfPBfvi4": {
 "id": "f7IhfPBfvi4",
-"rakho": true,
-"karan": "भटियाणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "भटियाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रानी भटियाणी भजन",
+"m": "gemini-flash-latest"
 },
 "RjJzw2TCNqQ": {
 "id": "RjJzw2TCNqQ",
 "rakho": true,
-"karan": "गुंगल माता जागरण",
-"kalakar": "",
-"artist_english": "",
+"karan": "गीगाई माता जागरण",
+"kalakar": "पूनम जाजड़ा जी, राजू जाजड़ा जी व लक्ष्मण जाजड़ा जी",
+"artist_english": "Punam Jajra Ji, Raju Jajra Ji & Laxman Jajra Ji",
 "tek": "",
-"devi": "गुंगल माता",
+"devi": "गीगाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "QaLcoKKWGdI": {
 "id": "QaLcoKKWGdI",
@@ -665,15 +636,9 @@
 },
 "I59Ss3AD4H4": {
 "id": "I59Ss3AD4H4",
-"rakho": true,
-"karan": "करणी माता आश्रम लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कार्यक्रम/अभिषेक",
+"m": "gemini-3.6-flash"
 },
 "4RAzQbwHhPE": {
 "id": "4RAzQbwHhPE",
@@ -689,15 +654,9 @@
 },
 "XothDT2uxFU": {
 "id": "XothDT2uxFU",
-"rakho": true,
+"rakho": false,
 "karan": "खिंवल माता भजन",
-"kalakar": "सम्पत लाल उपाध्याय जी",
-"artist_english": "Sampat Lal Upadhyay Ji",
-"tek": "",
-"devi": "खिंवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "TiI9KeGrr4I": {
 "id": "TiI9KeGrr4I",
@@ -761,27 +720,21 @@
 },
 "ZVQr69bxmT0": {
 "id": "ZVQr69bxmT0",
-"rakho": true,
-"karan": "करणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणपति वंदना",
+"m": "gemini-3-flash-preview"
 },
 "geU10nrBHUY": {
 "id": "geU10nrBHUY",
 "rakho": true,
-"karan": "कल्लू माता जयंती",
+"karan": "कल्लू माता भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "कल्लू माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "CcSp4ck7RsE": {
 "id": "CcSp4ck7RsE",
@@ -798,14 +751,14 @@
 "ssPpsd_T3oU": {
 "id": "ssPpsd_T3oU",
 "rakho": true,
-"karan": "करणी माता जयंती",
-"kalakar": "शंकरदान बिठू (बासनी, जोधपुर) जी",
-"artist_english": "Shankardan Bithu (Basni, Jodhpur) Ji",
+"karan": "कल्लू माता भजन",
+"kalakar": "शंकरदान बिठू (बासनी, जोधपुर) जी व रतनदान बारहठ (धारवी) जी",
+"artist_english": "Shankardan Bithu and Ratandan Barhat",
 "tek": "",
-"devi": "करणी माता",
+"devi": "कल्लू माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "6g8j-QPz5uY": {
 "id": "6g8j-QPz5uY",
@@ -815,27 +768,21 @@
 },
 "j9hYgli-pPY": {
 "id": "j9hYgli-pPY",
-"rakho": true,
-"karan": "कल्लू माता जयंती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "कल्लू माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.8-flash"
 },
 "cV56p4v9Yhw": {
 "id": "cV56p4v9Yhw",
 "rakho": true,
-"karan": "कल्लू माता जयंती",
-"kalakar": "चंदन चारण जी",
-"artist_english": "Chandan Charan ji",
+"karan": "कल्लू माता (चारण-शक्ति) चिरजा कार्यक्रम",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
-"devi": "कल्लू माता",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "4FdwpMyzkg4": {
 "id": "4FdwpMyzkg4",

@@ -629,86 +629,63 @@
 },
 "adnT4jGKwqM": {
 "id": "adnT4jGKwqM",
-"rakho": true,
-"karan": "राजल/करणी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग",
+"m": "gemini-flash-latest"
 },
 "h7JG2chIAcA": {
 "id": "h7JG2chIAcA",
 "rakho": true,
-"karan": "देवियांण पाठ",
-"kalakar": "चण्डीदान गढ़वी जी",
-"artist_english": "Chandidan Gadhvi Ji",
+"karan": "ईसरदास जी कृत देवियांण पाठ",
+"kalakar": "",
+"artist_english": "",
 "tek": "",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "MimUEIBy-Bo": {
 "id": "MimUEIBy-Bo",
-"rakho": true,
-"karan": "राजल करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "छोटे वीडियो/स्टेटस",
+"m": "gemini-3.6-flash"
 },
 "tiZk2ehouuU": {
 "id": "tiZk2ehouuU",
 "rakho": true,
-"karan": "राजल माता दर्शन",
+"karan": "राजल माता जोत दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5qKr48BKDuQ": {
 "id": "5qKr48BKDuQ",
-"rakho": true,
-"karan": "राजल करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/शॉर्ट",
+"m": "gemini-3.6-flash"
 },
 "7mr6J6-1pGw": {
 "id": "7mr6J6-1pGw",
-"rakho": true,
-"karan": "राजल करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/शॉर्ट",
+"m": "gemini-3.6-flash"
 },
 "aAoRmDR-h24": {
 "id": "aAoRmDR-h24",
 "rakho": true,
+"karan": "करणी/आवड़ माता चिरजा",
 "kalakar": "हिमांशी चारण (ढाणी चारण, झुंझुनूं) जी",
 "artist_english": "Himanshi Charan (Dhani Charan, Jhunjhunu) Ji",
-"tek": "करनल संग भैरव आज्यो जी हे आवड़ करनादे",
-"devi": "आवड़ माता",
+"tek": "करनल संग भैरव आज्यो जी हे आवड़ करनादे नेहड़ी हरी कराज्यो जी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.8-flash"
 },
 "4SbfKZpI7vQ": {
 "id": "4SbfKZpI7vQ",

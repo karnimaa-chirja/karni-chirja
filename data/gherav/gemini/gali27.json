@@ -3658,15 +3658,9 @@
 },
 "nyX17f7u-3E": {
 "id": "nyX17f7u-3E",
-"rakho": true,
-"karan": "हिंगलाज माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-flash-latest"
 },
 "s3C6m5edwtw": {
 "id": "s3C6m5edwtw",
@@ -3724,15 +3718,9 @@
 },
 "DYwgnmeZUME": {
 "id": "DYwgnmeZUME",
-"rakho": true,
-"karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवजी/मिक्स ज्यूकबॉक्स",
+"m": "gemini-3.6-flash"
 },
 "xyWJwq_gRRA": {
 "id": "xyWJwq_gRRA",
@@ -3868,15 +3856,9 @@
 },
 "7FQxu-uEucw": {
 "id": "7FQxu-uEucw",
-"rakho": true,
-"karan": "सोनल माता गरबा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.6-flash"
 },
 "g9PPzDZohyA": {
 "id": "g9PPzDZohyA",
@@ -3886,15 +3868,9 @@
 },
 "_m8EGJI409M": {
 "id": "_m8EGJI409M",
-"rakho": true,
-"karan": "बृहमाणी माता आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बृहमाणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.6-flash"
 },
 "CZ_4KoSCJ9s": {
 "id": "CZ_4KoSCJ9s",
@@ -3917,24 +3893,20 @@
 "KNZHo5_QxLI": {
 "id": "KNZHo5_QxLI",
 "rakho": true,
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "TpaXlTeKIfo": {
 "id": "TpaXlTeKIfo",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जोगमाया",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य गुजराती भजन",
+"m": "gemini-3-flash-preview"
 },
 "5zLf_qrvRNk": {
 "id": "5zLf_qrvRNk",
@@ -4190,15 +4162,9 @@
 },
 "6mMsIdjHw4A": {
 "id": "6mMsIdjHw4A",
-"rakho": true,
-"karan": "जोगमाया आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "जोगमाया",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जोगणी माता आरती (गैर-चारण)",
+"m": "gemini-3.8-flash"
 },
 "JLA_q_YClSo": {
 "id": "JLA_q_YClSo",

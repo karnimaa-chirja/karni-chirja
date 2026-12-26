@@ -1541,14 +1541,9 @@
 },
 "BAAsnJ1Epc4": {
 "id": "BAAsnJ1Epc4",
-"rakho": true,
-"kalakar": "सोनू जी जोशी जी",
-"artist_english": "Sonu Ji Joshi Ji",
-"tek": "चम चम चमके चुनरी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "iMcmdJTaGlQ": {
 "id": "iMcmdJTaGlQ",
@@ -1581,14 +1576,9 @@
 },
 "U7LCRZwxdQ0": {
 "id": "U7LCRZwxdQ0",
-"rakho": true,
-"kalakar": "Anil ji Sen जी",
-"artist_english": "Anil ji Sen Ji",
-"tek": "जसोल री धनियानी मोटो देव रोए मां",
-"devi": "मांजिसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "OI5shCY7g1c": {
 "id": "OI5shCY7g1c",
@@ -1633,15 +1623,9 @@
 },
 "_-KeG3M8-ZY": {
 "id": "_-KeG3M8-ZY",
-"rakho": true,
-"karan": "बिरामी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "बिरामी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शॉर्ट्स/रील",
+"m": "gemini-flash-latest"
 },
 "J7Nfggaeb1k": {
 "id": "J7Nfggaeb1k",
@@ -1652,14 +1636,14 @@
 "7w-2agQKL0s": {
 "id": "7w-2agQKL0s",
 "rakho": true,
-"karan": "आवड़/स्वांगिया माता भजन",
+"karan": "भादरिया राय (आवड़ माता) परवाड़ा भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "माजीसा माँ सुनो सुनो सेवक री पुकार",
-"devi": "आवड़ माता",
+"devi": "भादरिया राय",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "FZlreoSZQsU": {
 "id": "FZlreoSZQsU",
@@ -1694,14 +1678,14 @@
 "_4oBUuLQehE": {
 "id": "_4oBUuLQehE",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "थाने विनती करूं मैं बारंबार",
+"karan": "करणी माता चिरजा",
+"kalakar": "हनुमान भोपा जी",
+"artist_english": "Hanuman Bhopa Ji",
+"tek": "थाने विनती करूं मैं बारंबार करणी माता अब मारी अरज सुनो मां",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "5z0PHe3_rKE": {
 "id": "5z0PHe3_rKE",
@@ -1712,14 +1696,14 @@
 "6lS4H3VtV1g": {
 "id": "6lS4H3VtV1g",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "करणी माता डेरू भजन",
 "kalakar": "हनुमान भोपा जी",
 "artist_english": "Hanuman Bhopa Ji",
 "tek": "करणी माता अर्जी सुनो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "wj-7OIk0lzA": {
 "id": "wj-7OIk0lzA",
@@ -1771,27 +1755,15 @@
 },
 "8opa5jbsbZo": {
 "id": "8opa5jbsbZo",
-"rakho": true,
-"karan": "राजल बाईसा छावली",
-"kalakar": "",
-"artist_english": "",
-"tek": "राज सिंह भोमिया जी छावली",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भोमिया जी भजन",
+"m": "gemini-3.6-flash"
 },
 "u7Qz1Vq_mzA": {
 "id": "u7Qz1Vq_mzA",
-"rakho": true,
-"karan": "भवानी माता चिरजा",
-"kalakar": "विष्णु सागर जी",
-"artist_english": "Vishnu Sagar Ji",
-"tek": "राखो म्हारी माण भवानी माता",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आम माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "HogC_HGrVbU": {
 "id": "HogC_HGrVbU",
@@ -1814,24 +1786,20 @@
 "wVw4rfAnZbA": {
 "id": "wVw4rfAnZbA",
 "rakho": true,
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "दिनेश हिंदुस्तानी जी",
+"artist_english": "Dinesh Hindustani Ji",
 "tek": "deshane ri dharti mata ji",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "gvtRwLbKbrc": {
 "id": "gvtRwLbKbrc",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "प्यारी लागे माता जी चुनरी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "FwNBzhZSLjA": {
 "id": "FwNBzhZSLjA",
@@ -1843,7 +1811,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "olIcWZbEx0M": {
 "id": "olIcWZbEx0M",
@@ -1855,7 +1823,7 @@
 "devi": "आई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "MSFw8VKliXM": {
 "id": "MSFw8VKliXM",
@@ -1865,15 +1833,9 @@
 },
 "V2QOgXxH-1c": {
 "id": "V2QOgXxH-1c",
-"rakho": true,
-"karan": "करणी माता जुगलबंदी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट जुगलबंदी",
+"m": "gemini-3.8-flash"
 },
 "ZoU7PEoV2NM": {
 "id": "ZoU7PEoV2NM",
@@ -1889,15 +1851,9 @@
 },
 "TBIgi0InjG8": {
 "id": "TBIgi0InjG8",
-"rakho": true,
-"karan": "ओसिया माता",
-"kalakar": "विजय सोनी जी",
-"artist_english": "Vijay Soni Ji",
-"tek": "म्हारे आंगने में सुख बरसाती मां",
-"devi": "ओसिया माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ओसियां माता भजन",
+"m": "gemini-3.8-flash"
 },
 "pUW_nMQGp2g": {
 "id": "pUW_nMQGp2g",
@@ -1907,27 +1863,15 @@
 },
 "zVzH9oxlcfk": {
 "id": "zVzH9oxlcfk",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.8-flash"
 },
 "GToCVxb7Yrc": {
 "id": "GToCVxb7Yrc",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "आशा वैष्णव जी",
-"artist_english": "Asha Vaishnav ji",
-"tek": "ठुमक ठुमक चाल भवानी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "डीजे/सामान्य भवानी भजन",
+"m": "gemini-3.8-flash"
 },
 "Z791Ma5x18M": {
 "id": "Z791Ma5x18M",

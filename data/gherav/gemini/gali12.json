@@ -451,25 +451,15 @@
 },
 "3hGZgqTGphE": {
 "id": "3hGZgqTGphE",
-"rakho": true,
-"kalakar": "सुनीता स्वामी जी",
-"artist_english": "Sunita Swami Ji",
-"tek": "अब सुध लिज्यो म्हारी मात भवानी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "QuhkuJpiczM": {
 "id": "QuhkuJpiczM",
-"rakho": true,
-"kalakar": "भगवत सुथार जी",
-"artist_english": "Bhagwat Suthar Ji",
-"tek": "बेगा बेगा आवो वो जी माताजी मारे पावणा",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "mnsPy9g44Qk": {
 "id": "mnsPy9g44Qk",
@@ -479,14 +469,9 @@
 },
 "4Dfa4uhBVxY": {
 "id": "4Dfa4uhBVxY",
-"rakho": true,
-"kalakar": "Gajendra Rao जी",
-"artist_english": "Gajendra Rao Ji",
-"tek": "ठुमक ठुमक कर चाल भवानी",
-"devi": "केवाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "mVtc1wA4i48": {
 "id": "mVtc1wA4i48",
@@ -508,15 +493,9 @@
 },
 "oCShK8vhRTQ": {
 "id": "oCShK8vhRTQ",
-"rakho": true,
-"karan": "माजीसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "रमता रमता आवो माजीसा",
-"devi": "माजीसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-flash-latest"
 },
 "_TifS2OvJxw": {
 "id": "_TifS2OvJxw",
@@ -538,27 +517,15 @@
 },
 "sQ-g1FOU0ks": {
 "id": "sQ-g1FOU0ks",
-"rakho": true,
-"karan": "देऊ माता भजन",
-"kalakar": "भगवत सुथार जी",
-"artist_english": "Bhagwat Suthar Ji",
-"tek": "हेला पे हेलो देऊ मारी माँ",
-"devi": "देऊ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण सामान्य देवी भजन",
+"m": "gemini-flash-latest"
 },
 "LhRLrSZNoTU": {
 "id": "LhRLrSZNoTU",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "अनीता जांगिड़ जी",
-"artist_english": "Anita Jangid Ji",
-"tek": "खोल भ्रम रो तालो माँ देवल में उज्वालो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण सामान्य देवी भजन",
+"m": "gemini-flash-latest"
 },
 "AZIzkX43Sbw": {
 "id": "AZIzkX43Sbw",
@@ -574,15 +541,9 @@
 },
 "1nF5-312JaY": {
 "id": "1nF5-312JaY",
-"rakho": true,
-"karan": "कैवाय माता भजन",
-"kalakar": "गजेन्द्र राव जी",
-"artist_english": "Gajendra Rao Ji",
-"tek": "थाने विनती करु में बारम्बार",
-"devi": "कैवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अन्य देवी (कैवाय माता)",
+"m": "gemini-3.6-flash"
 },
 "mBGJLROKXWY": {
 "id": "mBGJLROKXWY",
@@ -592,15 +553,9 @@
 },
 "-xD93bif11M": {
 "id": "-xD93bif11M",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "घड़ी ना आवड़े रे सांवरा",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन/कॉमेडी",
+"m": "gemini-3.6-flash"
 },
 "bQPTBGXPHKM": {
 "id": "bQPTBGXPHKM",
@@ -616,27 +571,15 @@
 },
 "1LgYy9lPKXg": {
 "id": "1LgYy9lPKXg",
-"rakho": true,
-"karan": "आई श्री कंकु केशर माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आई श्री कंकु केशर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "वार्ता/संबोधन",
+"m": "gemini-3.6-flash"
 },
 "R1iD7FAQO8w": {
 "id": "R1iD7FAQO8w",
-"rakho": true,
-"karan": "भेरूजी चिरजा",
-"kalakar": "नारायणदान रतनू जी",
-"artist_english": "Narayan Dan Ratanu Ji",
-"tek": "भेरू जी चिरजा म्हारे",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भेरूजी भजन",
+"m": "gemini-3.6-flash"
 },
 "-m8qXIKNTP0": {
 "id": "-m8qXIKNTP0",
@@ -670,15 +613,9 @@
 },
 "C40HRzkzmBc": {
 "id": "C40HRzkzmBc",
-"rakho": true,
+"rakho": false,
 "karan": "भेरूजी चिरजा",
-"kalakar": "नारायणदान रतनू जी",
-"artist_english": "Narayan Dan Ratanu Ji",
-"tek": "म्हारे मलाह बणों मिणधार भरोसे थारे नॉव पड़ी",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Pd05P6dHuDY": {
 "id": "Pd05P6dHuDY",
@@ -723,14 +660,9 @@
 },
 "C1R4-vc2Am0": {
 "id": "C1R4-vc2Am0",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्पष्ट चिरजा/भजन नहीं",
+"m": "gemini-3.8-flash"
 },
 "1vLlVkANVTE": {
 "id": "1vLlVkANVTE",

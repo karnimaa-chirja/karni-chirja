@@ -1675,15 +1675,9 @@
 },
 "bD8gXKMPNyI": {
 "id": "bD8gXKMPNyI",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "vrBk8rBaDrg": {
 "id": "vrBk8rBaDrg",
@@ -1693,15 +1687,9 @@
 },
 "wU3pS9a3OUI": {
 "id": "wU3pS9a3OUI",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3.6-flash"
 },
 "-2lUCKLv-D4": {
 "id": "-2lUCKLv-D4",
@@ -1735,39 +1723,27 @@
 },
 "35EoCdflueU": {
 "id": "35EoCdflueU",
-"rakho": true,
+"rakho": false,
 "karan": "नागणेची माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेची माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "JFGDpRh4kIE": {
 "id": "JFGDpRh4kIE",
 "rakho": true,
-"karan": "करणी माता ओरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "मेलो भरयो ये जगदम्बा थारा ओरण में",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "W_1gC3hSM6Q": {
 "id": "W_1gC3hSM6Q",
-"rakho": true,
-"karan": "चावण्ड माता स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "मा म्हारी चावंड आद भवानी",
-"devi": "चावण्ड माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चामुंडा माता भजन",
+"m": "gemini-3.6-flash"
 },
 "IxLzAnauRCY": {
 "id": "IxLzAnauRCY",
@@ -1797,7 +1773,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "nz-H3JHVGxE": {
 "id": "nz-H3JHVGxE",
@@ -1824,15 +1800,9 @@
 },
 "kSjw2iKUOyw": {
 "id": "kSjw2iKUOyw",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Maa Karni Tharo Naam",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा/डीजे गीत",
+"m": "gemini-3.8-flash"
 },
 "nIRBd4D5KAE": {
 "id": "nIRBd4D5KAE",

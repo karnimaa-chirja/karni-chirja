@@ -1460,26 +1460,26 @@
 "sUHhdbBlkSY": {
 "id": "sUHhdbBlkSY",
 "rakho": true,
-"karan": "भेरूजी-करणी माता चिरजा",
+"karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
-"tek": "याद करे साथ आवो भेरवा भोपाल",
+"tek": "याद करे साथ आवो भैरवा भोपाल",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "7C83ceIwFKk": {
 "id": "7C83ceIwFKk",
 "rakho": true,
 "karan": "इंद्र बाईसा चिरजा",
-"kalakar": "कालू दर्जी",
-"artist_english": "Kalu Darji",
-"tek": "",
+"kalakar": "कालू दर्जी जी",
+"artist_english": "Kalu Darji Ji",
+"tek": "बाईसा ने भेरू नाथ जगावे",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "lOVnxwB0zTI": {
 "id": "lOVnxwB0zTI",
@@ -1507,15 +1507,9 @@
 },
 "OhrR-jPDdxE": {
 "id": "OhrR-jPDdxE",
-"rakho": true,
-"karan": "करणी माता/भैरूजी भजन",
-"kalakar": "भरतदान जी मुंझासर",
-"artist_english": "Bharatdan Ji Munjasar",
-"tek": "भैरू थारी लहवर गाऊ म्हारी देवी रो अगवान",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी भजन",
+"m": "gemini-3.6-flash"
 },
 "6ept9VxD1No": {
 "id": "6ept9VxD1No",

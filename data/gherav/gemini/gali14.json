@@ -64,27 +64,15 @@
 },
 "xe6-vOT4U0I": {
 "id": "xe6-vOT4U0I",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravna Ji",
-"tek": "खोल आडो खोल",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "gMIws9nyJZo": {
 "id": "gMIws9nyJZo",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "छोटू सिंह रावणा जी",
-"artist_english": "Chotu Singh Ravna Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "r4YrCL5zKoM": {
 "id": "r4YrCL5zKoM",
@@ -99,26 +87,15 @@
 },
 "f6-ZlrQY-60": {
 "id": "f6-ZlrQY-60",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "जागी जागी जोत दिवला री जोत जागी मां",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "cZtoLV7TFBc": {
 "id": "cZtoLV7TFBc",
-"rakho": true,
-"karan": "बाण माता आरती",
-"kalakar": "रतनदान बारहठ (धारवी) जी",
-"artist_english": "Ratan Dan Barath (Dharvi) Ji",
-"tek": "बाण माताजी आरती",
-"devi": "बाण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बाण माता (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "AEYGQh5OLjU": {
 "id": "AEYGQh5OLjU",
@@ -164,15 +141,9 @@
 },
 "rH3-BayCg48": {
 "id": "rH3-BayCg48",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "खींयाराम बाघसरा जी व पुसाराम बाघसरा जी",
-"artist_english": "Khiyaram Baghsara ji va Pusaram Baghsara ji",
-"tek": "सावण उतर लागो भादवो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवरा/भादवा लोकभजन",
+"m": "gemini-3.8-flash"
 },
 "ng1ht6ZuzJE": {
 "id": "ng1ht6ZuzJE",

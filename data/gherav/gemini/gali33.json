@@ -787,14 +787,14 @@
 "Or7KSHp5vHk": {
 "id": "Or7KSHp5vHk",
 "rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "MATAJI NO BHEDIYO",
+"karan": "",
+"kalakar": "किशोर वाघेला व बलवंत हरियाणी जी",
+"artist_english": "Kishor Vaghela & Balvant Hariyani Ji",
+"tek": "માતાજી નો ભેળીયો",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "2h8xPOhOlwA": {
 "id": "2h8xPOhOlwA",
@@ -810,14 +810,9 @@
 },
 "_OZZLXpQjPg": {
 "id": "_OZZLXpQjPg",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "કુવા કાંઠે બેઠા રૂપામા",
-"devi": "रूपा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गैर-चारण देवी",
+"m": "gemini-3.6-flash"
 },
 "N9CgpLSQhCc": {
 "id": "N9CgpLSQhCc",
@@ -839,15 +834,9 @@
 },
 "_VdUPfzG28s": {
 "id": "_VdUPfzG28s",
-"rakho": true,
-"karan": "रूपा माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "રૂપામા તારા દર્શને આવું છું",
-"devi": "रूपा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रूपा माँ (चारण-शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "kzuKDGArHmM": {
 "id": "kzuKDGArHmM",
@@ -869,15 +858,9 @@
 },
 "LYwFi2wayRc": {
 "id": "LYwFi2wayRc",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "आंगण तલાવડી પાળે જાંબુડો",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.8-flash"
 },
 "TOCgnf1nETo": {
 "id": "TOCgnf1nETo",

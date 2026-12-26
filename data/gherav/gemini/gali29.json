@@ -1781,14 +1781,9 @@
 },
 "24rFndO8ZD0": {
 "id": "24rFndO8ZD0",
-"rakho": true,
-"kalakar": "Pareshdan Gadhvi जी",
-"artist_english": "Pareshdan Gadhvi Ji",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु-महिमा",
+"m": "gemini-flash-latest"
 },
 "ewhfUP8Mvy0": {
 "id": "ewhfUP8Mvy0",
@@ -1806,13 +1801,13 @@
 "id": "69P9_yG_-2o",
 "rakho": true,
 "karan": "सोनल माता रचना",
-"kalakar": "श्याम गढवी जी",
-"artist_english": "Shyam Gadhvi Ji",
+"kalakar": "Shyam Gadhavi जी",
+"artist_english": "Shyam Gadhavi Ji",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "9vJLSTf8D7k": {
 "id": "9vJLSTf8D7k",
