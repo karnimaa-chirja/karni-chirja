@@ -1,6 +1,6 @@
 > ## 👉 सबसे पहले यह (26-12-2026, 21:45)
 
-**Perplexity का चालू काम (27-12, 12:25):** `docs/gherav-sahitya/perplexity-10-granth.txt` विक्रम जी को दिया; नतीजा आना बाकी। (perplexity-9 इसी में समा गया।)
+**Perplexity का चालू काम (27-12, 12:50):** `docs/gherav-sahitya/perplexity-11-sab-ek-saath.txt`, नए खाते में एक ही बार की गहरी खोज; नतीजा आना बाकी। 10 और 9 इसी में समा गए, अलग से नहीं देने।
 
 **v91 (27-12-2026):** Perplexity-9 की तीन सूचियाँ (`data/gherav/natija-perplexity-9/`) देख लीं। नया कवि-पेज रायसिंह जी सांदू + "मोतिया रा सोरठा" (`auzar/motiya.py`); केसरीसिंह जी के "तब और अब", "बिदा" (`auzar/charan_patrika.py`)। लाइव (विक्रम जी की हाँ, 27-12, 12:20)। बाकी PLAN.md v91 में।
 
