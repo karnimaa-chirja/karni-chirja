@@ -17,4 +17,6 @@ jobs:
           channelId: live
           projectId: karni-chirja
       - run: python3 tools/suchna.py baad
+        env:
+          SANDESH: ${{ github.event.head_commit.message }}
         continue-on-error: true

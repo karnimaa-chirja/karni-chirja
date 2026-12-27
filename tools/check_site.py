@@ -294,6 +294,9 @@ if "--quick" not in sys.argv:
             for u in P:
                 g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
                 g.goto(base + u, wait_until="load"); g.wait_for_timeout(250)
+                if not u.startswith("/?"):  # v89: खोज वाला शीर्षक app.js के चलने के बाद भी वही (Google यही देखता है)
+                    m_ = re.search(r"<title>(.*?)</title>", (OUT / u.split("?")[0].split("#")[0].strip("/") / "index.html").read_text(encoding="utf-8")) if (OUT / u.split("?")[0].split("#")[0].strip("/") / "index.html").exists() else None
+                    if m_ and "?" not in u and " ".join(__import__("html").unescape(m_[1]).split()) != " ".join(g.title().split()): bad.append(f"शीर्षक बदल गया: {u} → {g.title()}")
                 m = re.match(r"/c/(\d+)/", u)
                 if m:
                     try:

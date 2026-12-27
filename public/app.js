@@ -1058,7 +1058,7 @@ stopReader();
 var qs = new URLSearchParams(location.search), had = document.getElementById("res"), n0 = +qs.get("n");
 st.tag = qs.get("d") || "";
 if (n0 >= 1 && n0 <= 165) { location.replace("/c/" + n0 + "/"); return; }
-document.title = (st.tag === "★" ? "★ स्पेशल चिरजाएँ" : st.tag ? dn(st.tag) + " की चिरजाएँ" : "सभी 165 चिरजाएँ") + " | करणी माँ की चिरजाएँ";
+if (st.tag || !had) document.title = (st.tag === "★" ? "★ स्पेशल चिरजाएँ" : st.tag ? dn(st.tag) + " की चिरजाएँ" : "सभी 165 चिरजाएँ") + " | करणी माँ की चिरजाएँ";
 if (!had) { // दूसरी चिरजा से लौटे: build.py के SBAR जैसा ही रूप
 var tg = tagsOf(), keys = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split(" ");
 app.innerHTML =
@@ -1993,7 +1993,7 @@ return a;
 var RDOFF = null;
 function reader(n, hl) {
 stopReader();
-var flow = document.getElementById("flow"), first = flow && flow.children.length === 1 ? flow.querySelector('article[data-n="' + n + '"]') : null, tot = D ? D.length : +((flow && flow.getAttribute("data-total")) || 65), keys = [];
+var flow = document.getElementById("flow"), first = flow && flow.children.length === 1 ? flow.querySelector('article[data-n="' + n + '"]') : null, T0 = first ? document.title : "", tot = D ? D.length : +((flow && flow.getAttribute("data-total")) || 65), keys = [];
 for (var i0 = 1; i0 <= tot; i0++) keys.push("/c/" + i0 + "/");
 if (!first) {
 app.innerHTML = hdr('href="/chirja/" data-go aria-label="सूची"', "चिरजा " + n) +
@@ -2009,7 +2009,7 @@ label: function (i) { return '<b>चिरजा ' + (i + 1) + '</b><small>' + (
 text: function (i) { return "चिरजा " + (i + 1); },
 onCur: function (i, el) { // नाम और टेर पेज से ही — data आने का इंतज़ार नहीं
 var t = el.querySelector(".ctitle").textContent, ls = el.querySelectorAll(".st.tek .ln");
-h1.textContent = "चिरजा " + (i + 1); document.title = "चिरजा " + (i + 1) + " — " + t + " | करणी माँ की चिरजाएँ";
+h1.textContent = "चिरजा " + (i + 1); document.title = T0 && i === n - 1 ? T0 : "चिरजा " + (i + 1) + " — " + t + " | करणी माता चिरजा लिरिक्स";
 tm.innerHTML = ls.length ? [].map.call(ls, function (x) { return esc(x.textContent); }).join("<br>") : esc(t);
 },
 ready: function () {
@@ -2190,7 +2190,7 @@ fetch(box.getAttribute("data-flow")).then(function (r) { return r.json(); }).the
 var keys = F.items.map(function (x) { return x.u; }), start = keys.indexOf(box.getAttribute("data-cur"));
 if (start < 0) return;
 document.body.classList.add("flowing");
-var h1 = document.querySelector(".top h1"), hs = document.querySelector(".top .hsub");
+var h1 = document.querySelector(".top h1"), hs = document.querySelector(".top .hsub"), T0 = document.title;
 FL = Flow({
 box: box, keys: keys, start: start, name: "lasts", initialEl: box.firstElementChild,
 added: function (el) { applyArth(el); decorateSah(el.parentNode || el); },
@@ -2206,7 +2206,7 @@ text: function (i) { return F.items[i].t; },
 onCur: function (i) {
 if (h1) h1.textContent = F.items[i].t;
 if (hs) hs.textContent = F.book;
-document.title = F.items[i].t + " — " + F.book + " | साहित्य";
+document.title = i === start ? T0 : F.items[i].t + " — " + F.book + " | साहित्य";
 [].forEach.call(document.querySelectorAll(".grid a"), function (a) { a.classList.toggle("on", a.getAttribute("href") === keys[i]); });
 }
 });

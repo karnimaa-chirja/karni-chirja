@@ -156,3 +156,4 @@
 - `tools/sitemap.py`: sitemap पाँच भागों में; हर पेज की तारीख़ `data/naksha-tarikh.json` से, जो पाठ बदलने पर ही बदलती है (हाथ से नहीं)। `tools/naksha.py` अलग चीज़ है (YouTube)।
 - `tools/suchna.py`: deploy के बाद बदले हुए पेज Bing आदि को अपने-आप (IndexNow)। Google इससे नहीं जुड़ता, उसके लिए Search Console: कोड `data/site.json` के `google` में।
 - "पहले नंबर की गारंटी" कभी न कहें। ख़रीदे हुए लिंक, नकली रेटिंग, छुपे शब्द कभी नहीं।
+- `<title>` app.js भी लिखता है (चिरजा और साहित्य का लगातार पढ़ना): जो पेज खुला है उसका build वाला शीर्षक ही रहे, `check_site.py` खुले पेज पर मिलाता है। IndexNow का जवाब Action के लॉग में; 403 आए तो अगले commit में `[sab-pej]`।
