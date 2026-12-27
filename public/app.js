@@ -1480,7 +1480,7 @@ p.querySelector(".trep").onclick = function () { if (!A || !i) return; var k = L
 p.querySelector(".tun").onclick = function () { var r = rec.pop(); if (!r) return; var last = rec.length ? rec[rec.length - 1] : null; var same = last && last[1] === r[1] && last[2] === r[2]; if (!same && i > 0) i--; mark(); };
 p.querySelector(".tdone").onclick = function () {
 var t = "🎯 समय-तालिका: " + (document.querySelector(".binfo h2") || {}).textContent + "\n" + JSON.stringify(rec);
-copyText(t).then(function () { toast("📋 कॉपी हो गया — Claude को भेज दें"); });
+copyText(t).then(function () { toast("📋 कॉपी हो गया"); });
 if (confirm("सूची कॉपी हो गई। WhatsApp खोलें?")) location.href = "https://wa.me/?text=" + encodeURIComponent(t);
 };
 mark();

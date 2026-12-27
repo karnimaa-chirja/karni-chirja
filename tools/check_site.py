@@ -410,4 +410,8 @@ if "--quick" not in sys.argv:
         c.close()
         b.close()
     print(f"स्क्रीन: {len(P)} पेज × 360/390 px जाँचे")
+# पेज पर "Claude"/"एआई" शब्द नहीं (विक्रम जी, 27-12-2026, 20:03); YouTube के शीर्षक में आया "AI" अलग बात है
+for f in OUT.rglob("*.html"):
+    _t = f.read_text("utf-8")
+    if re.search("Claude|एआई(?!आर)", _t): bad.append(f"पेज पर Claude/एआई लिखा है: {f.relative_to(OUT)}")
 print("\n".join(bad[:40]) or "✓ सब ठीक"); sys.exit(1 if bad else 0)

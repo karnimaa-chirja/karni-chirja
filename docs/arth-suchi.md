@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 3792 छंदों के नीचे है, **6201 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 4176 छंदों के नीचे है, **5817 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -19,14 +19,11 @@
 | राव इंद्रसिंह री झमाळ | sabalji-sandu/indrasingh-jhamal | 104 | 0 | 104 |
 | मावड़िया मिजाज | bankidas-asiya/mavadiya-mijaj | 88 | 0 | 88 |
 | वैस वार्ता | bankidas-asiya/vais-varta | 77 | 0 | 77 |
-| जेहल जस जड़ाव | bankidas-asiya/jehal-jas-jadav | 74 | 0 | 74 |
 | भुरजाल भूषण | bankidas-asiya/bhurjal-bhushan | 70 | 0 | 70 |
 | दयानन्द री दया | umardan-lalas/dayanand-ri-daya | 62 | 0 | 62 |
 | अमल रा ओगण | umardan-lalas/amal-ra-ogan | 60 | 0 | 60 |
 | वैसक वार्ता | bankidas-asiya/vaisak-varta | 59 | 0 | 59 |
 | हर समर, हर समर | opa-adha/charan-vani-geet | 59 | 0 | 59 |
-| संतोष बावनी | bankidas-asiya/santosh-bavani | 55 | 0 | 55 |
-| कायर बावनी | bankidas-asiya/kayar-bavani | 54 | 0 | 54 |
 | चुगल मुख चपेटिका | bankidas-asiya/chugal-mukh-chapetika | 52 | 0 | 52 |
 | सन्तां री महिमां | umardan-lalas/santan-ri-mahima | 52 | 0 | 52 |
 | विलाप बावनी | umardan-lalas/vilap-bavani | 52 | 0 | 52 |
@@ -39,19 +36,13 @@
 | गंगालहरी | bankidas-asiya/gangalahari | 44 | 0 | 44 |
 | श्री हरिरामदासजी रो सुजस | umardan-lalas/hariramdas-ro-sujas | 44 | 0 | 44 |
 | प्रताप-प्रशंसा | umardan-lalas/pratap-prashansa | 43 | 0 | 43 |
-| हमरोट छत्तीसी | bankidas-asiya/hamrot-chhattisi | 40 | 0 | 40 |
 | कुकवि बत्तीसी | bankidas-asiya/kukavi-battisi | 39 | 0 | 39 |
 | मोह मर्दन | bankidas-asiya/moh-mardan | 39 | 0 | 39 |
-| सिधराव छतीसी | bankidas-asiya/sidhrav-chhatisi | 39 | 0 | 39 |
-| सुजस छतीसी | bankidas-asiya/sujas-chhatisi | 38 | 0 | 38 |
 | विदुर बत्तीसी | bankidas-asiya/vidur-battisi | 36 | 0 | 36 |
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
 | तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
-| कृपण पच्चीसी | bankidas-asiya/kripan-pachisi | 29 | 0 | 29 |
 | महाराजा मानसिंह रा गीत अर छंद | bankidas-asiya/mansingh-ra-geet | 29 | 0 | 29 |
-| वचन विवेक पच्चीसी | bankidas-asiya/vachan-vivek-pachisi | 28 | 0 | 28 |
-| झमाल राधिका सिख-नख | bankidas-asiya/jhamal-radhika-sikh-nakh | 27 | 0 | 27 |
 | दयानन्द-दर्शन | umardan-lalas/dayanand-darshan | 27 | 0 | 27 |
 | नवरस रा डिंगळ गीत | anek-kavi/navras-geet | 25 | 0 | 25 |
 | श्रीकृष्ण रा गीत | bankidas-asiya/krishna-ra-geet | 24 | 0 | 24 |

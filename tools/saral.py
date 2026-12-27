@@ -4,15 +4,16 @@
 import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; S = ROOT / "data/sangrah"
-VICHAR = False  # विक्रम जी, 27-12-2026, 16:17: "विचार (AI)" अभी साइट पर नहीं; डेटा रखा है, आगे बेहतर लिखकर उनकी हाँ पर True
+# विचार: विक्रम जी, 27-12-2026: 16:17 पर पुराने छिपवाए ("लो लेवल"), 20:03 पर नए लिखने को कहा। जिस फ़ाइल में "!विचार" पंक्ति हो, उसी के दिखते हैं। पेज पर "AI" कहीं नहीं।
 _D = str.maketrans("०१२३४५६७८९", "0123456789"); ank = lambda n: str(n or "").translate(_D).strip()
 def padho(k, i):
     """→ [[खंड, टुकड़ा, {"x": …}]], उसी ढाँचे में जो arth/ का है. गलत अंक मिले तो रुक जाता है."""
     f = S / f"bhav/{k}/{i}.txt"
     if not f.exists(): return []
-    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set(); shrey = ""
+    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set(); shrey = ""; VICHAR = False
     for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or re.match(r"#(?!\d)", l): continue
+        if l.strip() == "!विचार": VICHAR = True; continue
         if l[0] == "@": z = int(l[1:]) - 1; continue
         if l[0] == "%": shrey = l[1:].strip(); continue  # आगे के अर्थ किस संपादक/टीकाकार के अर्थ पर हैं; "%" अकेला = हमारा अपना
         n, bh, *sh = l.split("|"); C = [j for j, x in enumerate(M[z]["p"]) if "l" in x]; J = [C[int(n[1:]) - 1]] if n[:1] == "#" else [j for j in C if ank(M[z]["p"][j].get("n")) == ank(n)]  # "#5" = भाग का पाँचवाँ छंद (जहाँ अंक दोहराए हों)
@@ -23,7 +24,7 @@ def padho(k, i):
             W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
             R.append([z, J[0], {"sr": "s", "x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
         if len(sh) > 2 and sh[2].strip(): R.append([z, J[0], {"sr": "p", "x": "प्रसंग: " + sh[2].strip()}])
-        if VICHAR and len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार (AI): " + sh[1].strip()}])
+        if VICHAR and len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार: " + sh[1].strip()}])
     return R
 def ginti():
     """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते"""

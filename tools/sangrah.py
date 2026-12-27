@@ -180,11 +180,11 @@ def shrey(r):
     a = r.get("अर्थकार") or ARTHK.get(y, ""); n = sum(j != -1 and bool(set(b) & {"x", "l"}) and "sr" not in b for _, j, b in ARTH.get(y, []))
     if a: L.append(("अर्थ और टिप्पणी", a))
     elif n > 2 and not p: L.append(("अर्थ और टिप्पणी", "लिखने वाले का नाम स्रोत में नहीं मिला। आपको पता हो तो 9509553600 पर बताएँ, नाम जोड़ेंगे।"))
-    if y in SARAL: L.append(("सरल भावार्थ", "Claude (AI) ने इस साइट के लिए लिखा"))
+    if y in SARAL: L.append(("सरल भावार्थ", (r["अर्थ_आधार"] + " के छपे अर्थ को पढ़कर, " if r.get("अर्थ_आधार") else "") + "इस साइट के लिए तैयार"))
     if p: L.append(("पुस्तक", f'{p["नाम"]}, {p["साल"]}')); L += [("संपादक", p["संपादक"])] if p.get("संपादक") else []
     if r.get("श्रेय"): L.append(("पाठ", r["श्रेय"]))
     elif r.get("भेजा"): L.append(("भेजने वाले", ", ".join(r["भेजा"][:2])))
-    return '<dl class="box shry">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in L) + "</dl>" if len(L) > 1 else ""
+    return '<dl class="box shry">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in L) + "<div><dt>उद्देश्य</dt><dd>मूल रचना ऊपर लिखे कवि और विद्वानों की मेहनत है, उन्हीं का श्रेय है। यहाँ ज्ञान संवर्धन के लिए दी गई है।</dd></div></dl>" if len(L) > 1 else ""
 def parichay(r):
     """v77: रचना का छोटा परिचय (हमारे शब्दों में) और लंबी रचना में सीधे किसी छंद पर जाने के बटन"""
     P = "".join(f"<p>{e(x)}</p>" for x in r.get("परिचय", [])) + (f'<p class="mv">{MOOL}</p>' if mool(r) else "")
@@ -318,7 +318,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग Claude (AI) ने लिखे हैं, कवि के नहीं हैं; गलती दिखे तो बताएँ.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं; गलती दिखे तो बताएँ.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]
