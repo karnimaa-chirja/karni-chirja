@@ -287,11 +287,12 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         L = KRC[k["id"]]; w = (k.get("शाखा") or " ").split()[:1]
         sh = next((s for s in SH if s["नाम"].split()[:1] == w), None)
         tathy = [("काल", e(k["काल"])), ("शाखा", (f'<a href="/samaj/shakha/#{sid(sh)}">{e(k["शाखा"])}</a>' if sh else e(k["शाखा"])) if k.get("शाखा") else ""),
-                 ("गाँव", e(", ".join(dict.fromkeys(x for x in (k.get("गाँव"), k.get("जिला")) if x))))]
+                 ("गाँव", e(", ".join(dict.fromkeys(x for x in (k.get("गाँव"), k.get("जिला")) if x)))),
+                 ("परिवार", ", ".join(f'<a href="{u}">{e(n)}</a>' for n, u in k.get("परिवार", [])))]
         put(kbase(k["id"]), f'{k["नाम"]} — परिचय और रचनाएँ | साहित्य', f'{k["नाम"]} ({k["काल"]}): {k["परिचय"][:130]}',
             crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"])) +
             f'<div class="santhero">{chehra(k, "sp big")}<div><h2>{e(k["नाम"])}</h2><small>{len(L)} {"रचनाएँ" if len(L) > 1 else "रचना"}, पूरे पाठ के साथ</small></div></div>'
-            f'<div class="box kprc"><p>{e(k["परिचय"])}</p><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + '</dl></div>'
+            f'<div class="box kprc"><p>{e(k["परिचय"])}</p><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + '</dl>' + (f'<p class="gsrc">{e(k["जानकारी"])}</p>' if k.get("जानकारी") else "") + '</div>'
             f'<h2 class="sec">रचनाएँ</h2>{cards(L, 12, False)}' +
             TUK[k["id"]], "/sahitya/#kavi", k["नाम"], ld=[bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])))])
         ENT.append(["sant", kbase(k["id"]), k["नाम"], " · ".join(x for x in (kal(k), k.get("शाखा", ""), ginr(len(L))) if x), " ".join(["कवि", *k.get("कोश", []), k.get("गाँव", "")])])
@@ -335,7 +336,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} {"अनुच्छेद" if r.get("गद्य") else "छंद"}</span></span><i class="cv">›</i></a></li>'
-        put(b, f'{st0} | पूरा ग्रंथ', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
+        put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
             + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
             u = f"{b}k/{i}/"
