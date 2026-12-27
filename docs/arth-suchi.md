@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 5247 छंदों के नीचे है, **4746 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 5796 छंदों के नीचे है, **4197 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -14,24 +14,14 @@
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
-| मावड़िया मिजाज | bankidas-asiya/mavadiya-mijaj | 88 | 0 | 88 |
-| वैस वार्ता | bankidas-asiya/vais-varta | 77 | 0 | 77 |
-| भुरजाल भूषण | bankidas-asiya/bhurjal-bhushan | 70 | 0 | 70 |
 | दयानन्द री दया | umardan-lalas/dayanand-ri-daya | 62 | 0 | 62 |
-| वैसक वार्ता | bankidas-asiya/vaisak-varta | 59 | 0 | 59 |
-| चुगल मुख चपेटिका | bankidas-asiya/chugal-mukh-chapetika | 52 | 0 | 52 |
 | सन्तां री महिमां | umardan-lalas/santan-ri-mahima | 52 | 0 | 52 |
 | विलाप बावनी | umardan-lalas/vilap-bavani | 52 | 0 | 52 |
 | भजन महिमा | umardan-lalas/bhajan-mahima | 52 | 1 | 51 |
 | संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
-| कृपण दर्पण | bankidas-asiya/kripan-darpan | 45 | 0 | 45 |
 | ईश्वरोपासना | umardan-lalas/ishwaropasana | 45 | 0 | 45 |
-| गंगालहरी | bankidas-asiya/gangalahari | 44 | 0 | 44 |
 | श्री हरिरामदासजी रो सुजस | umardan-lalas/hariramdas-ro-sujas | 44 | 0 | 44 |
 | प्रताप-प्रशंसा | umardan-lalas/pratap-prashansa | 43 | 0 | 43 |
-| कुकवि बत्तीसी | bankidas-asiya/kukavi-battisi | 39 | 0 | 39 |
-| मोह मर्दन | bankidas-asiya/moh-mardan | 39 | 0 | 39 |
-| विदुर बत्तीसी | bankidas-asiya/vidur-battisi | 36 | 0 | 36 |
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
 | तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |

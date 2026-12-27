@@ -4,6 +4,8 @@ python3 tools/arth_madad.py dekho <कवि/रचना> [से] [तक]  �
 python3 tools/arth_madad.py jaanch <कवि/रचना>…          → छूटे छंद, क्रम, कठिन शब्द छंद में हैं या नहीं
 python3 tools/arth_madad.py paket <कवि/रचना>…           → एक साथ: छंद + पुराने नोट + छपी टीका (पोथीघर से) + सुझाव
 python3 tools/arth_madad.py bharo <कवि/रचना>…           → कठिन शब्दों में अकेला लिखा शब्द शब्दकोश से भरना (सिर्फ़ जिसका एक ही अर्थ हो; बाकी पर रुकता है)
+python3 tools/arth_madad.py sudharo <कवि/रचना>…         → कठिन शब्द की वर्तनी मूल छंद से मिलाना (v109)
+python3 tools/arth_madad.py pehle                         → बाकी रचनाएँ, सबसे पक्की पहले (v109)
 शब्दकोश = data/sangrah/bhav/ के अब तक के कठिन शब्द. सुझाव है, आदेश नहीं: एक शब्द के कई अर्थ होते हैं, छंद देखकर चुनो."""
 import json, re, sys, unicodedata as U, collections
 from pathlib import Path
@@ -93,4 +95,37 @@ def jaanch(*A):
             if q["sr"] != "s": continue
             t = N(" ".join(M[z]["p"][j]["l"])); W = [w.split(" = ")[0] for w in q["x"][len("कठिन शब्द: "):].split(" · ")]; B = [w for w in W if N(w) not in t and not all(N(p) in t for p in w.split())]
             if B: print("   #", C.index((z, j)) + 1, B)
-if __name__ == "__main__": {"dekho": dekho, "jaanch": jaanch, "paket": paket, "bharo": bharo}[sys.argv[1]](*sys.argv[2:])
+def sudharo(*A):
+    """कठिन शब्द की वर्तनी छंद से न मिले तो छंद का सबसे नज़दीकी शब्द लगाना (हर बदलाव छपता है; दूर का शब्द हो तो नहीं छूता)"""
+    import difflib
+    for r in A:
+        M, L = chhand(r); T = {}
+        for z, j, c, y in L:
+            if c: T[(z + 1, c)] = " ".join(y["l"])
+        f = S / f"bhav/{r}.txt"; o = []; z = 1
+        for l in f.read_text(encoding="utf-8").splitlines():
+            q = l.split("|"); m = re.match(r"@(\d+)", l); g = re.match(r"#(\d+)\|", l)
+            if m: z = int(m.group(1))
+            t = T.get((z, int(g.group(1)))) if g else None
+            if t and len(q) > 2 and q[2]:
+                W = []; D = [w for w in re.split(r"[\s।॥,;:!?“”\"'\d]+", t) if w]
+                for w in q[2].split(";"):
+                    w = w.strip(); a, _, b = w.partition("=")
+                    if a and N(a) not in N(t):
+                        n = len(a.split()); C = [" ".join(D[i:i + n]) for i in range(len(D) - n + 1)]
+                        k = max(C, key=lambda x: difflib.SequenceMatcher(None, N(a), N(x)).ratio()); s_ = difflib.SequenceMatcher(None, N(a), N(k)).ratio()
+                        print(f"{r.split('/')[1]} #{g.group(1)} {a} → {k} ({s_:.2f})" + ("" if s_ >= .6 else "  हाथ से देखो"))
+                        if s_ >= .6: w = f"{k}={b}"
+                    W.append(w)
+                q[2] = "; ".join(W); l = "|".join(q)
+            o.append(l)
+        f.write_text("\n".join(o) + "\n", encoding="utf-8")
+def pehle(*A):
+    """बाकी रचनाओं का क्रम: कितने छंद बाकी, कितनी टीका हाथ में, कितने % शब्द शब्दकोश में पहले से"""
+    K = kosh(); R = []; ab = json.loads((S / "bhav/purani-baki.json").read_text(encoding="utf-8"))
+    for r in ab:
+        M, L = chhand(r); h = {(x[0], x[1]) for x in saral.padho(*r.split("/")) if x[2]["sr"] == "a"}; n = sum(1 for z, j, c, y in L if c and (z, j) not in h)
+        w = {N(t) for z, j, c, y in L if c for t in re.split(r"[\s।॥,;:!?\-–“”‘’()\d]+", " ".join(y["l"])) if t}; R.append((n, r, len(tika(r)), round(100 * sum(x in K for x in w) / max(1, len(w)))))
+    print("छंद | रचना | टीका के अक्षर | जाने हुए शब्द %")
+    for x in sorted(R, key=lambda x: (-(x[2] > 1500), -x[3])): print(*x, sep=" | ")
+if __name__ == "__main__": {"dekho": dekho, "jaanch": jaanch, "paket": paket, "bharo": bharo, "sudharo": sudharo, "pehle": pehle}[sys.argv[1]](*sys.argv[2:])
