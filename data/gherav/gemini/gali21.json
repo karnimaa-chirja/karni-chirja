@@ -996,13 +996,14 @@
 "sK3sdfmc25k": {
 "id": "sK3sdfmc25k",
 "rakho": true,
-"kalakar": "",
-"artist_english": "",
+"karan": "हिंगलाज माता मंत्र",
+"kalakar": "अर्चना राजपुरोहित जी",
+"artist_english": "Archana Rajpurohit",
 "tek": "ॐ श्री माँ हिंगलाज नमः",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "BMsR33G-A-0": {
 "id": "BMsR33G-A-0",
@@ -1012,14 +1013,9 @@
 },
 "mGXOdc1qh3s": {
 "id": "mGXOdc1qh3s",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणेश जी भजन",
+"m": "gemini-3.6-flash"
 },
 "D2ZjNf3z1SA": {
 "id": "D2ZjNf3z1SA",
@@ -1047,15 +1043,9 @@
 },
 "-3I90epMKAc": {
 "id": "-3I90epMKAc",
-"rakho": true,
-"karan": "आशापुरा माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आशापुरा माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "3QN8FZ9FCy4": {
 "id": "3QN8FZ9FCy4",
@@ -1067,7 +1057,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "KFfwWbD-iiU": {
 "id": "KFfwWbD-iiU",
@@ -1090,14 +1080,14 @@
 "gW1Wk7V_Wv8": {
 "id": "gW1Wk7V_Wv8",
 "rakho": true,
-"karan": "माताजी चमत्कार",
+"karan": "करणी माता चमत्कार",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "hQvC1WaVGv0": {
 "id": "hQvC1WaVGv0",

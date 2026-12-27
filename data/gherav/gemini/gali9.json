@@ -1094,14 +1094,14 @@
 "wzZvNHjsMac": {
 "id": "wzZvNHjsMac",
 "rakho": true,
-"karan": "करणी माता आरती",
+"karan": "करणी माता आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
-"tek": "करणी माता नवदुर्गा विशेष आरती",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "FawJGoUkc1I": {
 "id": "FawJGoUkc1I",
@@ -1111,61 +1111,51 @@
 },
 "Ld8bGOdq6ng": {
 "id": "Ld8bGOdq6ng",
-"rakho": true,
-"karan": "भवानी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "भवानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "dqOXpvpYnbA": {
 "id": "dqOXpvpYnbA",
 "rakho": true,
-"karan": "करणी माता आरती",
+"karan": "करणी माता आरती लाइव",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "uBAjDya6N_0": {
 "id": "uBAjDya6N_0",
-"rakho": true,
-"kalakar": "पवन जी बेनीवाल जी",
-"artist_english": "Pawan Ji Beniwal Ji",
-"tek": "",
-"devi": "जीवण माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जीण माता",
+"m": "gemini-3.5-flash"
 },
 "ztz7d7TFufk": {
 "id": "ztz7d7TFufk",
 "rakho": true,
+"karan": "करणी माता आरती लाइव",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "WYb7-AzyA1w": {
 "id": "WYb7-AzyA1w",
 "rakho": true,
-"karan": "डिंगल काव्य",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "कवि मधुकर जी",
+"artist_english": "Kavi Madhukar",
 "tek": "कोरोना से विश्व रक्षा हेतु माँ से प्रार्थना",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "MMOLIXuIvhc": {
 "id": "MMOLIXuIvhc",
@@ -1176,26 +1166,20 @@
 "qh-Al5wqDWI": {
 "id": "qh-Al5wqDWI",
 "rakho": true,
-"karan": "करणी माता आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "tmJHXaz7Goo": {
 "id": "tmJHXaz7Goo",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "करणी सिंह भाटी जी",
-"artist_english": "Karni Singh Bhati Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.5-flash"
 },
 "m5lwBpwS20o": {
 "id": "m5lwBpwS20o",
@@ -1205,27 +1189,15 @@
 },
 "Dg-2-r4Dhso": {
 "id": "Dg-2-r4Dhso",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "a4un0_YyF2Y": {
 "id": "a4un0_YyF2Y",
-"rakho": true,
+"rakho": false,
 "karan": "खिवल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "खिवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "9e2dVvd82gA": {
 "id": "9e2dVvd82gA",
@@ -1235,27 +1207,15 @@
 },
 "R3MPQu0PCPM": {
 "id": "R3MPQu0PCPM",
-"rakho": true,
-"karan": "माँ भवानी भजन",
-"kalakar": "हरीराम जी सिहाग",
-"artist_english": "Hariram Ji Sihag",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "5Yz1Z9FjrA4": {
 "id": "5Yz1Z9FjrA4",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "मूकेश जी गोस्वामी",
-"artist_english": "Mukesh Ji Goswami",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "qspOjfN3I3Q": {
 "id": "qspOjfN3I3Q",

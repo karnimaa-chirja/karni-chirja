@@ -1695,24 +1695,26 @@
 "rD-GNabc-EE": {
 "id": "rD-GNabc-EE",
 "rakho": true,
+"karan": "करणी माता जन्मोत्सव चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "थारो जन्म दिवस माँ आयो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "TO6sz_qZnwY": {
 "id": "TO6sz_qZnwY",
 "rakho": true,
+"karan": "देवियांण पाठ",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "देवियांण भक्त कवि ईश्वर दास",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "gJFuOtIuXWU": {
 "id": "gJFuOtIuXWU",
@@ -1728,27 +1730,15 @@
 },
 "9AWlxkRJ3xc": {
 "id": "9AWlxkRJ3xc",
-"rakho": true,
-"karan": "आवड़ माता बन्ना गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड़ माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "बन्ना गीत",
+"m": "gemini-3.6-flash"
 },
 "tIDs-8mTw58": {
 "id": "tIDs-8mTw58",
-"rakho": true,
-"karan": "माता राणी भटियाणी मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माता राणी भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "ख़बर/समाचार",
+"m": "gemini-3.6-flash"
 },
 "CDAZZ5VTYxE": {
 "id": "CDAZZ5VTYxE",
@@ -1819,14 +1809,14 @@
 "jtC84vNRkLQ": {
 "id": "jtC84vNRkLQ",
 "rakho": true,
-"karan": "जोमा माता मंदिर",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "जोमा माता",
+"devi": "गोमां माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "3d-mROZQFGE": {
 "id": "3d-mROZQFGE",
@@ -1836,15 +1826,9 @@
 },
 "YvSmyq7c48I": {
 "id": "YvSmyq7c48I",
-"rakho": true,
-"karan": "सोनल माता",
-"kalakar": "हाकमदान जी",
-"artist_english": "Hakmadan Ji",
-"tek": "sona chamba gavagi mae",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सिंधी लोक गीत",
+"m": "gemini-3-flash-preview"
 },
 "FOVVq6Sjb2U": {
 "id": "FOVVq6Sjb2U",
@@ -1854,15 +1838,9 @@
 },
 "yVCJqVXQAYs": {
 "id": "yVCJqVXQAYs",
-"rakho": true,
-"karan": "सती हर कंवर माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सती हर कंवर माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सती माता मंदिर",
+"m": "gemini-3-flash-preview"
 },
 "_v5haPfx_JU": {
 "id": "_v5haPfx_JU",
@@ -1879,26 +1857,20 @@
 "l3E8Hn-2ERA": {
 "id": "l3E8Hn-2ERA",
 "rakho": true,
-"karan": "आवड़ माता छंद",
+"karan": "आवड माता छंद",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "आवड़ माता",
+"devi": "आवड माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "tUygT6uq_J0": {
 "id": "tUygT6uq_J0",
-"rakho": true,
-"karan": "सोनल माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "राजनीतिक भाषण",
+"m": "gemini-3-flash-preview"
 },
 "pwytAd0Zz9A": {
 "id": "pwytAd0Zz9A",
@@ -1908,27 +1880,21 @@
 },
 "Swssyxdk5Y0": {
 "id": "Swssyxdk5Y0",
-"rakho": true,
-"karan": "निम्बड़ी माता प्राण प्रतिष्ठा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "निम्बड़ी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शोभा यात्रा",
+"m": "gemini-3-flash-preview"
 },
 "3ssliPnfTeE": {
 "id": "3ssliPnfTeE",
 "rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
+"karan": "करणी माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "QljTTl5Nkl0": {
 "id": "QljTTl5Nkl0",
@@ -1939,14 +1905,14 @@
 "7Vdbrneu8yk": {
 "id": "7Vdbrneu8yk",
 "rakho": true,
-"karan": "गिगाई माता स्तुति",
+"karan": "गिगाई माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "गिगाई माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "PqR-6cmlrhw": {
 "id": "PqR-6cmlrhw",
@@ -1955,22 +1921,16 @@
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "नेहड़ी माता",
+"devi": "करणी माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "rN40r82FVw4": {
 "id": "rN40r82FVw4",
-"rakho": true,
-"karan": "गिगाई माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "गिगाई माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खेल/कबड्डी",
+"m": "gemini-3-flash-preview"
 },
 "E2QOvZQ1ha0": {
 "id": "E2QOvZQ1ha0",
@@ -1981,14 +1941,14 @@
 "NwP9sNUZjBQ": {
 "id": "NwP9sNUZjBQ",
 "rakho": true,
-"karan": "इंद्र-अम्बे चिरजा",
-"kalakar": "",
-"artist_english": "",
+"karan": "इंद्र बाईसा चिरजा",
+"kalakar": "श्याम राणा (दियातरा) जी",
+"artist_english": "Shyam Rana (Diyatara)",
 "tek": "इंद्र अम्बे खेलत रास अखाड़े",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "oYpY6iC20HI": {
 "id": "oYpY6iC20HI",
@@ -1999,26 +1959,20 @@
 "vnhfAE0TvrA": {
 "id": "vnhfAE0TvrA",
 "rakho": true,
-"karan": "आयल माता छावली",
-"kalakar": "शेरु खान जी",
-"artist_english": "Sheru Khan Ji",
-"tek": "",
+"karan": "चारण शक्ति (आयल माता) छावली",
+"kalakar": "शेरु खान (भाणेका) जी",
+"artist_english": "Sheru Khan (Bhaneka)",
+"tek": "आयल माता छावली",
 "devi": "आयल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "PvFfD-Qp9z0": {
 "id": "PvFfD-Qp9z0",
-"rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "ऐ माँ तू कितनी भोली है",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3-flash-preview"
 },
 "X45fUVNdtM4": {
 "id": "X45fUVNdtM4",
@@ -2076,15 +2030,9 @@
 },
 "6pkCtC53S2w": {
 "id": "6pkCtC53S2w",
-"rakho": true,
-"karan": "गिगाई माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "गीगाई",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खेल (कबड्डी)",
+"m": "gemini-3-flash-preview"
 },
 "-iHPvMqA0pA": {
 "id": "-iHPvMqA0pA",
@@ -2107,38 +2055,32 @@
 "W0OmJdP9Lms": {
 "id": "W0OmJdP9Lms",
 "rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "असकर खान भाणेरा जी",
-"artist_english": "Askar Khan Bhanera Ji",
+"karan": "",
+"kalakar": "असकर खान (भाणेरा) जी",
+"artist_english": "Askar Khan (Bhanera)",
 "tek": "बिके जी न वचन दियो माँ गढ़ ग नींव लगा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "uIslOJWCZqQ": {
 "id": "uIslOJWCZqQ",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "असकर खान भाणेरा जी",
-"artist_english": "Askar Khan Bhanera Ji",
-"tek": "पालणीयो मडवायो मारी माँ",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जसोल माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "1q6tO4U8Kcg": {
 "id": "1q6tO4U8Kcg",
 "rakho": true,
-"karan": "गिगाई माता आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "गीगाई",
+"devi": "गीगाई माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "GBTquj6ikAE": {
 "id": "GBTquj6ikAE",
@@ -2155,26 +2097,26 @@
 "u4qBbQS_s48": {
 "id": "u4qBbQS_s48",
 "rakho": true,
-"karan": "गिगाई माता भजन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "गीगाई",
+"devi": "गीगाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dwVL8P8PoxI": {
 "id": "dwVL8P8PoxI",
 "rakho": true,
-"karan": "गिगाई माता",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "गीगाई",
+"devi": "गीगाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "H5dt_aA1RVs": {
 "id": "H5dt_aA1RVs",
@@ -2197,38 +2139,38 @@
 "2MtgKu011ng": {
 "id": "2MtgKu011ng",
 "rakho": true,
-"karan": "गिगाई माता हवन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "गिगाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"rCmA9h3jNJk": {
-"id": "rCmA9h3jNJk",
-"rakho": true,
-"karan": "गिगाई माता आरती",
+"karan": "गिगाई माता (चारण-शक्ति) हवन दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "गिगाई माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
+},
+"rCmA9h3jNJk": {
+"id": "rCmA9h3jNJk",
+"rakho": true,
+"karan": "गिगाई माता आरती दर्शन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "गिगाई माता",
+"granth": "",
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "24165Sg_AFA": {
 "id": "24165Sg_AFA",
 "rakho": true,
-"karan": "गागर माता भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "गागर माता (चारण-शक्ति) भजन",
+"kalakar": "उत्तम राणा जी",
+"artist_english": "Uttam Rana",
 "tek": "ऊंचे ऊंचे भांखर गागर माता विराजे",
 "devi": "गागर माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "b9TvtAW7Ho0": {
 "id": "b9TvtAW7Ho0",
@@ -2245,13 +2187,13 @@
 "j2NIEkR2rgo": {
 "id": "j2NIEkR2rgo",
 "rakho": true,
-"karan": "तेमड़ाराय/करणी माता शोभायात्रा",
+"karan": "करणी माता शोभायात्रा दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "तेमड़ाराय",
+"devi": "करणी माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 }
 }

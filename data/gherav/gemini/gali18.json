@@ -3434,15 +3434,9 @@
 },
 "Ixvqx96vtDA": {
 "id": "Ixvqx96vtDA",
-"rakho": true,
+"rakho": false,
 "karan": "ब्रह्माणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "ब्रह्माणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "UryxB6TxE6M": {
 "id": "UryxB6TxE6M",
@@ -3450,11 +3444,11 @@
 "karan": "करणी माता आरती",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "करणी माता की आरती नए अंदाज में",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Dcijg0MNiUQ": {
 "id": "Dcijg0MNiUQ",
@@ -3471,38 +3465,38 @@
 "JfTXeDcJgp0": {
 "id": "JfTXeDcJgp0",
 "rakho": true,
-"karan": "करणी माता चिरजा",
+"karan": "",
 "kalakar": "छोटू सिंह रावणा जी व रामावतार मारवाड़ी जी",
-"artist_english": "Chotu Singh Rawnaji wa Ramavtar Marwadi Ji",
+"artist_english": "Chhotu Singh Rawna & Ramavatar Marwadi",
 "tek": "बेगी पधारो करणी कठिन घड़ी हे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "tU7yJ4P6qYQ": {
 "id": "tU7yJ4P6qYQ",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "OfhYkoBmDbM": {
 "id": "OfhYkoBmDbM",
 "rakho": true,
-"karan": "भैरवनाथ चिरजा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "भैरव नित रास रमो मिनधार",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "5uNcs-nS52Y": {
 "id": "5uNcs-nS52Y",
@@ -3524,15 +3518,9 @@
 },
 "fp4knT9rO6M": {
 "id": "fp4knT9rO6M",
-"rakho": true,
-"karan": "भटियानी माता ओलग",
-"kalakar": "कैलाश खान जी",
-"artist_english": "Kailash Khan Ji",
-"tek": "",
-"devi": "भटियानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भटियानी जी (सती माता) भजन",
+"m": "gemini-3-flash-preview"
 },
 "p9_h_910na4": {
 "id": "p9_h_910na4",
@@ -3548,15 +3536,9 @@
 },
 "Z5y6tlMHlYQ": {
 "id": "Z5y6tlMHlYQ",
-"rakho": true,
-"karan": "भैरवनाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "भैरव नित रास रमो मिनधार",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव जी का भजन",
+"m": "gemini-3-flash-preview"
 },
 "-wAeLBE7J9Y": {
 "id": "-wAeLBE7J9Y",
@@ -3567,14 +3549,14 @@
 "UJ3BHOozzCI": {
 "id": "UJ3BHOozzCI",
 "rakho": true,
-"karan": "गिगाई माता प्रतिष्ठा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "गिगाई माता",
+"devi": "गीगाई माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "HKMUCb06kq4": {
 "id": "HKMUCb06kq4",
@@ -3591,13 +3573,13 @@
 "zOvNFLVj2mg": {
 "id": "zOvNFLVj2mg",
 "rakho": true,
-"karan": "करणी माता चिरजा",
+"karan": "",
 "kalakar": "रामावतार मारवाड़ी जी",
-"artist_english": "Ramavtar Marwadi Ji",
-"tek": "माता रानी का भजन",
+"artist_english": "Ramavtar Marwadi",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 }
 }

@@ -444,26 +444,26 @@
 "3WsGDi2rosY": {
 "id": "3WsGDi2rosY",
 "rakho": true,
-"karan": "दुर्गा स्तुति",
-"kalakar": "जयदीप गढवी जी",
-"artist_english": "Jaydeep Gadhvi Ji",
+"karan": "दुर्गा स्तुति पाठ",
+"kalakar": "जयदीप गढ़वी जी",
+"artist_english": "Jaydeep Gadhvi",
 "tek": "",
-"devi": "माताजी",
+"devi": "दुर्गा माता",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "RR-rhPRjeUI": {
 "id": "RR-rhPRjeUI",
 "rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "गोपाल दानजी",
-"artist_english": "Gopal Danji",
-"tek": "",
+"karan": "करणी माता सवैया चिरजा",
+"kalakar": "गोपाल दान (छोटड़िया) जी",
+"artist_english": "Gopal Dan (Chhotadiya)",
+"tek": "श्री करणी माता स्वेया",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "NNYVMixpRfE": {
 "id": "NNYVMixpRfE",
@@ -473,14 +473,9 @@
 },
 "hNtmFHA9fGY": {
 "id": "hNtmFHA9fGY",
-"rakho": true,
-"kalakar": "वशु देव रतनू जी",
-"artist_english": "Vashu Dev Ratnu Ji",
-"tek": "हा र कट वा दे म्हारा श्याम",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण/होली धमाल भजन",
+"m": "gemini-3.6-flash"
 },
 "7L24N7npUcc": {
 "id": "7L24N7npUcc",
@@ -515,14 +510,14 @@
 "n7f66p-LENc": {
 "id": "n7f66p-LENc",
 "rakho": true,
-"karan": "करणी माता चिरजा",
+"karan": "करणी माता प्रभाती चिरजा",
 "kalakar": "गोविंददान देपावत जी",
 "artist_english": "Govinddan Depawat Ji",
-"tek": "मेहाई ने भैरूनाथ जगावे",
+"tek": "प्रभाती चिरजा:मेहाई ने भैरूनाथ जगावे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Y_c3kV6CJtM": {
 "id": "Y_c3kV6CJtM",
@@ -591,15 +586,9 @@
 },
 "Nf_jlL4nQ1c": {
 "id": "Nf_jlL4nQ1c",
-"rakho": true,
-"karan": "सती माता चिरजा",
-"kalakar": "रंजू पालावत जी",
-"artist_english": "Ranju Palawat Ji",
-"tek": "सोने हीरा रा , पाट बणाऊं",
-"devi": "सती माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सती माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "IXkZzBVaq_U": {
 "id": "IXkZzBVaq_U",

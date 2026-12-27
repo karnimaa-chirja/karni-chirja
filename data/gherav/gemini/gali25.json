@@ -4535,50 +4535,32 @@
 "5r0LvDnncho": {
 "id": "5r0LvDnncho",
 "rakho": true,
-"karan": "सोनल माताजी भजन",
-"kalakar": "परेशदान गढ़वी जी",
-"artist_english": "Pareshdan Gadhvi ji",
-"tek": "Mara Haya No Har Huto Hari Gayo",
+"karan": "सोनल माता भजन",
+"kalakar": "Pareshdan Gadhvi जी",
+"artist_english": "Pareshdan Gadhvi",
+"tek": "MARA HAYA NO HAR HUTO HARI GAYO",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "5riJtq9JXHc": {
 "id": "5riJtq9JXHc",
-"rakho": true,
-"karan": "सोनल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Taro Re Bharoso Amne Bhari",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य संतवाणी भजन",
+"m": "gemini-3.6-flash"
 },
 "BClwogPNo0c": {
 "id": "BClwogPNo0c",
-"rakho": true,
-"karan": "सोनल माताजी की संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शिव भजन संतवाणी",
+"m": "gemini-3.6-flash"
 },
 "bUl4Fiy2I4I": {
 "id": "bUl4Fiy2I4I",
-"rakho": true,
-"karan": "सोनल माताजी की संतवाणी",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य संतवाणी भजन",
+"m": "gemini-3.6-flash"
 },
 "rIBby0ZIPSY": {
 "id": "rIBby0ZIPSY",

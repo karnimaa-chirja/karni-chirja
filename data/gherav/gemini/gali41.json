@@ -252,47 +252,48 @@
 "rakho": true,
 "karan": "माताजी छंद",
 "kalakar": "दिशा गढ़वी जी",
-"artist_english": "Disha Gadhvi ji",
+"artist_english": "Disha Gadhavi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "-DDq32gXgak": {
 "id": "-DDq32gXgak",
 "rakho": true,
 "karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "दिशा गढ़वी जी",
+"artist_english": "Disha Gadhavi",
 "tek": "",
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ZmCeRGsUiak": {
 "id": "ZmCeRGsUiak",
 "rakho": true,
+"karan": "",
 "kalakar": "दिशा गढवी जी",
-"artist_english": "Disha Gadhvi Ji",
+"artist_english": "Disha Gadhavi",
 "tek": "",
-"devi": "माँ भवानी",
+"devi": "भवानी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "6KS4p_yGAZQ": {
 "id": "6KS4p_yGAZQ",
 "rakho": true,
-"karan": "सोनल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "आई सोनल मां का गीत",
+"kalakar": "देवायत खवड़ जी",
+"artist_english": "Devayat Khavad",
+"tek": "ઉગમણા ઓરડા વાળી",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "SHteOfacHI0": {
 "id": "SHteOfacHI0",

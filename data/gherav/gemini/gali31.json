@@ -1118,13 +1118,13 @@
 "id": "73Am2W0v174",
 "rakho": true,
 "karan": "हरिरस पाठ",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "दिल्लुभाई गढवी जी",
+"artist_english": "Dilubhai Gadhvi",
 "tek": "",
 "devi": "माताजी",
 "granth": "हरिरस",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "cTnA7fRtIjY": {
 "id": "cTnA7fRtIjY",
@@ -1147,74 +1147,74 @@
 "4c7045afuO0": {
 "id": "4c7045afuO0",
 "rakho": true,
-"karan": "खोडियार माताजी भजन",
+"karan": "खोडियार माता (चारण-शक्ति) भजन",
 "kalakar": "गोविंददान देपावत जी",
-"artist_english": "Govinddan Depavat ji",
+"artist_english": "Govinddan Depawat",
 "tek": "AAVE ANDHARI KHODAL",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "IzYqDjhR664": {
 "id": "IzYqDjhR664",
 "rakho": true,
-"karan": "खोडियार माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "થોભી જાવ ખોડલ માવડી",
+"karan": "खोडियार माता भजन",
+"kalakar": "लाभ भाई चौहान जी",
+"artist_english": "Labhu Chauhan",
+"tek": "थोक़ी जाव खोडल मावडी",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "KNS2BUNlfSU": {
 "id": "KNS2BUNlfSU",
 "rakho": true,
-"karan": "मोगल माताजी भजन",
+"karan": "मोगल माता भजन",
 "kalakar": "गोविंददान देपावत जी",
-"artist_english": "Govinddan Depavat ji",
+"artist_english": "Govinddan Depawat",
 "tek": "Madi Tane Sene Joyu Jay",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ludsVa1Fvmk": {
 "id": "ludsVa1Fvmk",
 "rakho": true,
-"karan": "खोडल माताजी का गीत",
-"kalakar": "भीखाराम जाजड़ा जी",
-"artist_english": "Bhikharam Jajda Ji",
-"tek": "",
-"devi": "खोडल माता",
+"karan": "खोडियार मां का गीत",
+"kalakar": "मीना पटेल जी व भीखूदान गढ़वी जी",
+"artist_english": "Meena Patel & Bhikhudan Gadhvi",
+"tek": "દુઃખીયા ની બેલી ખોડલમાં",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "H8rXEmJu2x0": {
 "id": "H8rXEmJu2x0",
 "rakho": true,
-"karan": "मोगल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल मां का गीत",
+"kalakar": "गोविंद गढ़वी जी",
+"artist_english": "Govind Gadhvi",
+"tek": "Mogal Macharali",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "xGKsJOpOyEI": {
 "id": "xGKsJOpOyEI",
 "rakho": true,
-"karan": "खोडल माताजी का मांडवा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "खोडल माता",
+"karan": "खोडियार मां का मांडवो",
+"kalakar": "सोंडाभाई रावल जी",
+"artist_english": "Sonda Bhai Ravad",
+"tek": "ખોડિયાર માં નો માંડવો",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "7xsw-MtE2ZI": {
 "id": "7xsw-MtE2ZI",

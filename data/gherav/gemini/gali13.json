@@ -241,13 +241,13 @@
 "id": "e_BL8oacNOM",
 "rakho": true,
 "karan": "देवल माता आरती",
-"kalakar": "देऊ खां जी व थारपाल खान जी",
-"artist_english": "Deu Khan Ji va Tharpal Khan Ji",
-"tek": "",
+"kalakar": "थिरपाल देऊ (निम्बला) जी",
+"artist_english": "Thirpal Deu (Nimbla)",
+"tek": "मां देवलजी खारोङाराय की आरती",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "48KkNdbbnxQ": {
 "id": "48KkNdbbnxQ",
@@ -277,25 +277,25 @@
 "id": "at5sSLfH78k",
 "rakho": true,
 "karan": "करणी माता चिरजा",
-"kalakar": "सज्जन सिंह रतनु जी",
-"artist_english": "Sajjan Singh Ratanu Ji",
+"kalakar": "सज्जन सिंह रतनू जी",
+"artist_english": "Sajjan Singh Ratnu",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "IbA_ML6Z4LA": {
 "id": "IbA_ML6Z4LA",
 "rakho": true,
-"karan": "गीगाई माता परिक्रमा",
+"karan": "गीगाई माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "गीगाई माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "DsGIevgZTYQ": {
 "id": "DsGIevgZTYQ",
@@ -342,38 +342,32 @@
 "UT_Y3RKD1_g": {
 "id": "UT_Y3RKD1_g",
 "rakho": true,
-"karan": "गिरवर राय आरती",
+"karan": "",
 "kalakar": "शंकरदान जी",
-"artist_english": "Shankardan Ji",
+"artist_english": "Shankardan",
 "tek": "",
-"devi": "गिरवर राय",
+"devi": "गिरवरराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "RNMHNayuzjM": {
 "id": "RNMHNayuzjM",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "शेरनी दान जी",
-"artist_english": "Sherni Dan Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणेश वंदना",
+"m": "gemini-3-flash-preview"
 },
 "KlnfXunehZM": {
 "id": "KlnfXunehZM",
 "rakho": true,
-"karan": "इंद्र बाईसा कथा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "arFGC0t7FaE": {
 "id": "arFGC0t7FaE",
@@ -384,14 +378,14 @@
 "bcSPMvdCiF8": {
 "id": "bcSPMvdCiF8",
 "rakho": true,
-"karan": "इंद्र बाईसा कथा",
+"karan": "इंद्र बाईसा (चारण-शक्ति) कथा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "4ZcoFvbQJLY": {
 "id": "4ZcoFvbQJLY",
@@ -403,7 +397,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "EtQDgjkTPzQ": {
 "id": "EtQDgjkTPzQ",
@@ -420,13 +414,13 @@
 "VaJR_4ADx8g": {
 "id": "VaJR_4ADx8g",
 "rakho": true,
-"karan": "आयल माता स्तुति",
+"karan": "आयल माता (आवड़ माता) भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "आयल माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 }
 }

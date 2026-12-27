@@ -332,36 +332,26 @@
 "-YVdDVMiqDY": {
 "id": "-YVdDVMiqDY",
 "rakho": true,
-"karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "सोनल माता बीज उत्सव भजन",
+"kalakar": "घनश्याम झुला जी",
+"artist_english": "Ghanshyam Zhula",
+"tek": "મોટી ખાખર સોનલ બીજ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "BWtMS2ql008": {
 "id": "BWtMS2ql008",
-"rakho": true,
-"kalakar": "डायाभाई गढवी जी",
-"artist_english": "Dayabhai Gadhvi Ji",
-"tek": "जगत ईश मळे तडे जींध छोटे",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-3.5-flash"
 },
 "_OND_CtpF10": {
 "id": "_OND_CtpF10",
-"rakho": true,
-"kalakar": "डाया भगत जी",
-"artist_english": "Daya Bhagat Ji",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "YUavdH0kxd8": {
 "id": "YUavdH0kxd8",
@@ -377,15 +367,9 @@
 },
 "pvUEp3J8MsI": {
 "id": "pvUEp3J8MsI",
-"rakho": true,
-"karan": "भैरव नाथ चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "अर्जी सुन ले मेहरखा",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव जी भजन",
+"m": "gemini-3-flash-preview"
 },
 "mQyKnvXUIkM": {
 "id": "mQyKnvXUIkM",
