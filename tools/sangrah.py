@@ -156,9 +156,9 @@ def cov(r, cls="cov"):
     return f'<span class="{cls} cf{" lng" if len(t) > 15 or w > 9 else ""}{" xl" if w > 11 else ""}"><span>{e(t)}</span></span>'
 def ginti(r):
     n, k = r["छंद"], len(r["खंड"])
-    return (f"{k} भाग · " if k > 1 else "") + (f"{n} छंद" if n > 3 else f"{r['पंक्तियाँ']} पंक्तियाँ")
+    return (f"{k} भाग · " if k > 1 else "") + (f"{n} अनुच्छेद" if r.get("गद्य") else f"{n} छंद" if n > 3 else f"{r['पंक्तियाँ']} पंक्तियाँ")
 def samay(r):
-    m = max(1, round(r["पंक्तियाँ"] / 14)); return f"{m} मिनट" if m < 90 else f"{round(m / 60)} घंटे"
+    m = max(1, round(sum(len(l.split()) for k in r["खंड"] for x in k["p"] for l in x.get("l", [])) / 160) if r.get("गद्य") else round(r["पंक्तियाँ"] / 14)); return f"{m} मिनट" if m < 90 else f"{round(m / 60)} घंटे"
 def kal(k): return k["काल"].split(" (")[0]
 def kitab(p):
     """v77: छपी पुस्तक से पढ़ा हुआ पाठ — कौन-सी पुस्तक, किसकी. बाहर का लिंक नहीं"""
@@ -320,7 +320,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         def sir(h2, sub, su, st, bhag_=None):
-            return (f'<div class="box binfo gbi"><div class="bhead">{cov(r, "cov sm")}<div><h2>{e(h2)}</h2>' + (f'<p class="sub">{e(sub)}</p>' if sub else "") + f'<small class="bcount">{f"{bhag_} छंद" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r)}</small></div></div>'
+            return (f'<div class="box binfo gbi"><div class="bhead">{cov(r, "cov sm")}<div><h2>{e(h2)}</h2>' + (f'<p class="sub">{e(sub)}</p>' if sub else "") + f'<small class="bcount">{f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r)}</small></div></div>'
                     f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a><div class="shr noprint" data-su="{su}" data-st="{e(st)}"></div></div>')
         ld = lambda u, nm: [{"@context": "https://schema.org", "@type": "Book" if u == b else "Chapter", "name": nm, "inLanguage": "gu" if re.search("[\u0a80-\u0aff]{3}", r["शीर्षक"]) else "raj", "author": {"@type": "Person", "name": k["नाम"]}, "url": SITE + u}, bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])), (r["शीर्षक"], b))]
         desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + " ".join(l for x in M[0]["p"] for l in x.get("l", []))[:150]
@@ -329,7 +329,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
-            c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} छंद</span></span><i class="cv">›</i></a></li>'
+            c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} {"अनुच्छेद" if r.get("गद्य") else "छंद"}</span></span><i class="cv">›</i></a></li>'
         put(b, f'{st0} | पूरा ग्रंथ', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
             + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
