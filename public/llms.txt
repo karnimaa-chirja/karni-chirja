@@ -197,6 +197,7 @@
 - [गीत अकबर बादसाह रो (दुरसा जी आढ़ा)](https://karni-chirja.web.app/sahitya/dursa-adha/akbar-ro-geet/)
 - [गुरु जांभोजी रा छप्पय (महात्मा अलूनाथ जी कविया)](https://karni-chirja.web.app/sahitya/alunath-kaviya/jambhoji-chhappay/)
 - [नागदमण (सांयाजी झूला)](https://karni-chirja.web.app/sahitya/sanyaji-jhula/nagdaman/)
+- [छन्द राउ जइतसी रउ (वीठू सूजाजी)](https://karni-chirja.web.app/sahitya/suja-vithu/jaitsi-chhand/)
 - [ध्रुव स्तुति (महात्मा नरहरिदास बारहठ)](https://karni-chirja.web.app/sahitya/narharidas-barhath/dhruv-stuti/)
 - [शिव स्तुति (महात्मा नरहरिदास बारहठ)](https://karni-chirja.web.app/sahitya/narharidas-barhath/shiv-stuti/)
 - [जयो रंग करन्नल मात रमै (मेहाजी वीठू)](https://karni-chirja.web.app/sahitya/mehaji-vithu/rang-karnal/)
