@@ -132,4 +132,4 @@ def min_js(j):
 
 def pack_btn():
     """v73: पूरी साइट फ़ोन में रखने का खाना (काम app.js saveOffline करता है; बंडल tools/khoj.py)"""
-    return (f'<button class="pkb noprint" type="button" data-pack>{ic("save")}<span><b>पूरी साइट फ़ोन में रखें</b><small>एक बार दबाइए, क़रीब 10 MB। फिर बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।</small></span></button>')
+    return (f'<button class="pkb noprint" type="button" data-pack>{ic("save")}<span><b>पूरी साइट फ़ोन में रखें</b><small>एक बार दबाइए, क़रीब 12 MB। फिर बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।</small></span></button>')

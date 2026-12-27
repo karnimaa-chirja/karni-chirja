@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""सरल अर्थ और कठिन शब्द (v96): data/sangrah/bhav/<कवि>/<रचना>.txt → हर छंद के ठीक नीचे, खुले हुए.
+नियम docs/arth-niyam.md में. यह फ़ाइल चलाने पर: गिनती, docs/arth-suchi.md (क्या बाकी है)."""
+import json, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent; S = ROOT / "data/sangrah"
+_D = str.maketrans("०१२३४५६७८९", "0123456789"); ank = lambda n: str(n or "").translate(_D).strip()
+def padho(k, i):
+    """→ [[खंड, टुकड़ा, {"x": …}]], उसी ढाँचे में जो arth/ का है. गलत अंक मिले तो रुक जाता है."""
+    f = S / f"bhav/{k}/{i}.txt"
+    if not f.exists(): return []
+    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set()
+    for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if not l.strip() or l[0] == "#": continue
+        if l[0] == "@": z = int(l[1:]) - 1; continue
+        n, bh, *sh = l.split("|"); J = [j for j, x in enumerate(M[z]["p"]) if "l" in x and ank(x.get("n")) == ank(n)]
+        assert len(J) == 1 and (z, n) not in dekha and bh.strip(), f"{f.name} पंक्ति {no}: अंक {n} के {len(J)} छंद"
+        dekha.add((z, n)); R.append([z, J[0], {"x": "भावार्थ: " + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])
+        if sh and sh[0].strip():
+            W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
+            R.append([z, J[0], {"x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
+    return R
+def ginti():
+    """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते"""
+    L = []
+    for f in sorted((S / "rachna").glob("*/*.json")):
+        d = json.loads(f.read_text(encoding="utf-8")); k = f.parent.name, f.stem
+        if d.get("गद्य"): continue
+        T = {(z, j) for z, x in enumerate(d["खंड"]) for j, y in enumerate(x["p"]) if "l" in y}; H = {(a, b) for a, b, _ in padho(*k)}
+        a = S / f"arth/{k[0]}/{k[1]}.json"
+        if a.exists() and not d.get("पुस्तक"): H |= {(q[0], q[1]) for q in json.loads(a.read_text(encoding="utf-8"))["p"] if set(q[2]) & {"x", "l"}}
+        L.append(("/".join(k), d["शीर्षक"], len(T), len(T & H)))
+    return L
+if __name__ == "__main__":
+    L = ginti(); n = sum(x[2] for x in L); h = sum(x[3] for x in L); B = [x for x in L if x[3] < x[2]]
+    o = [f"# किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)", "", f"कुल {len(L)} रचनाएँ, {n} छंद। अर्थ {h} छंदों के नीचे है, **{n - h} में बाकी**। नियम: docs/arth-niyam.md", "", "| रचना | फ़ाइल | छंद | अर्थ है | बाकी |", "|---|---|---|---|---|"]
+    o += [f"| {t} | {k} | {a} | {b} | {a - b} |" for k, t, a, b in sorted(B, key=lambda x: x[3] - x[2])]
+    (ROOT / "docs/arth-suchi.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+    if "--purani" in sys.argv: (S / "bhav/purani-baki.json").write_text(json.dumps(sorted(x[0] for x in B), ensure_ascii=False, indent=0), encoding="utf-8")
+    print(o[2], len(B), "रचनाएँ अधूरी")

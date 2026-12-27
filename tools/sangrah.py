@@ -8,7 +8,7 @@
 import functools, html, json, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, shodh, suno, ui
+import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, saral, shodh, suno, ui
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -57,6 +57,7 @@ KRC = defaultdict(list)                              # कवि → रचन�
 SH, GN, GKI = [], {}, {}                              # शाखाएँ · गाँव-निर्देशिका · कवि → उसकी पंक्ति
 _nk = lambda s: unicodedata.normalize("NFC", s)      # ड़/ढ़ दो तरह से लिखे होते हैं (एक अक्षर या दो); मिलान से पहले एक जैसे
 RX, MAA, ENT, TUK, OG = [], {}, [], {}, {}                   # {माँ-slug: नाम} · सर्व-खोज · कवि-पेज के जुड़ाव · {पता: शेयर-चित्र}
+SARAL = set()  # जिन रचनाओं के सरल अर्थ हमने लिखे (tools/saral.py)
 ARTHK = {}  # किसका लिखा अर्थ (data/sangrah/arth/_arthkar.json)
 PUR, IMG = Path("."), (lambda s: None)
 VSTRIP = ""
@@ -94,6 +95,8 @@ def load(ROOT):
     for r in RC.values():
         for i, (u, _) in enumerate(r["स्रोत"], 1): LOC.setdefault(u.replace(kosh.SRC, ""), murl(r, i) if len(r["स्रोत"]) > 1 else base(r))
     for f in (ROOT / "data/sangrah/arth").glob("*/*.json"): ARTH[f.parent.name, f.stem] = json.loads(f.read_text(encoding="utf-8"))["p"]
+    for k in RC:  # v96: सरल अर्थ और कठिन शब्द, हमारे शब्दों में (docs/arth-niyam.md)
+        if L := saral.padho(*k): SARAL.add(k); ARTH[k] = ARTH.get(k, []) + L
     ARTHK.update({tuple(x.split("/")): v for x, v in _j(ROOT, "data/sangrah/arth/_arthkar.json")["किसका"].items()})  # v73: अर्थ, टिप्पणी, भूमिका, चित्र
     kosh.load(ROOT); kosh.LOC = LOC; kpaath.load(ROOT, LOC)  # बाकी हर रचना का अपना पेज /kosh/r/<पोस्ट>/
     J = _j(ROOT, "data/sangrah/vishay.json"); VS["समूह"] = J["समूह"]
@@ -302,7 +305,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' सरल भावार्थ और कठिन शब्द: इस साइट के संकलन की ओर से, अपने शब्दों में.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]

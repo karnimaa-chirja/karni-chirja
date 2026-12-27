@@ -160,6 +160,13 @@ for r in _KR:
 for f in sorted((_S / "arth").glob("*/*.json")):  # पुरानी रचनाओं के अर्थ और टिप्पणी
     A = json.load(open(f, encoding="utf-8"))["p"]; u = f"/sahitya/{f.parent.name}/{f.stem}/"; n = len(json.load(open(_S / "rachna" / f.parent.name / f.name, encoding="utf-8"))["खंड"])
     for k in range(n): _np += _hai([f"{u}k/{k + 1}/" if n > 1 else u], list(_pn([b for x, _, b in sorted((a for a in A if a[0] == k), key=lambda a: a[1])])), f"{f.stem} खंड {k + 1}") or 0
+import saral  # v96: सरल अर्थ पेज पर हैं, और कोई नई रचना बिना अर्थ के न जाए
+for f in sorted((_S / "bhav").glob("*/*.txt")):
+    B = saral.padho(f.parent.name, f.stem); u = f"/sahitya/{f.parent.name}/{f.stem}/"; n = len(json.load(open(_S / "rachna" / f.parent.name / (f.stem + ".json"), encoding="utf-8"))["खंड"])
+    for k in range(n): _np += _hai([f"{u}k/{k + 1}/" if n > 1 else u], list(_pn([b for x, _, b in sorted((a for a in B if a[0] == k), key=lambda a: a[1])])), f"{f.stem} सरल अर्थ {k + 1}") or 0
+_PB = set(json.load(open(_S / "bhav/purani-baki.json", encoding="utf-8")))
+for k, _, a, b in saral.ginti():
+    if b < a and k not in _PB: bad.append(f"बिना अर्थ की नई रचना: {k} ({b}/{a})")
 _FN = re.compile(r"(?<![\d./=_-])(?:\+?91[\s-]?|0)?([6-9]\d{4}[\s-]?\d{5})(?![\d])"); _DM = re.compile(r'<a[^>]+href="https?://(?:www\.)?([^/"]+)'); _OK = tuple(_NY["बाहर_रहे"]) + ("wa.me", "facebook.com", "karni-chirja.web.app")
 for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.html"), *(OUT / "vishay").rglob("index.html"), *(OUT / "samaj").rglob("index.html"), *(OUT / "mata").rglob("index.html")]:
     h = f.read_text(encoding="utf-8"); b = h[h.find('<div id="app">'):h.rfind('<nav class="tabbar')]; w = f.parent.relative_to(OUT)
