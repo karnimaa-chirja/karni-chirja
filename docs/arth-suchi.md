@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 4592 छंदों के नीचे है, **5401 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 4855 छंदों के नीचे है, **5138 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -21,13 +21,11 @@
 | भुरजाल भूषण | bankidas-asiya/bhurjal-bhushan | 70 | 0 | 70 |
 | दयानन्द री दया | umardan-lalas/dayanand-ri-daya | 62 | 0 | 62 |
 | वैसक वार्ता | bankidas-asiya/vaisak-varta | 59 | 0 | 59 |
-| हर समर, हर समर | opa-adha/charan-vani-geet | 59 | 0 | 59 |
 | चुगल मुख चपेटिका | bankidas-asiya/chugal-mukh-chapetika | 52 | 0 | 52 |
 | सन्तां री महिमां | umardan-lalas/santan-ri-mahima | 52 | 0 | 52 |
 | विलाप बावनी | umardan-lalas/vilap-bavani | 52 | 0 | 52 |
 | भजन महिमा | umardan-lalas/bhajan-mahima | 52 | 1 | 51 |
 | संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
-| हमीर नांम-माला | hamirdan-ratnu/hamir-nammala | 50 | 0 | 50 |
 | कृपण दर्पण | bankidas-asiya/kripan-darpan | 45 | 0 | 45 |
 | ईश्वरोपासना | umardan-lalas/ishwaropasana | 45 | 0 | 45 |
 | गंगालहरी | bankidas-asiya/gangalahari | 44 | 0 | 44 |
@@ -40,15 +38,11 @@
 | तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
 | दयानन्द-दर्शन | umardan-lalas/dayanand-darshan | 27 | 0 | 27 |
-| नवरस रा डिंगळ गीत | anek-kavi/navras-geet | 25 | 0 | 25 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
 | रूपग गोगादेजी रो | pahadkhan-adha/gogade-rupak | 25 | 1 | 24 |
-| चारण पत्रिका के कवि | anek-kavi/charan-patrika-kavi | 23 | 0 | 23 |
-| शुभेच्छु चाबुक-स्पर्श | kesari-singh-ji/chabuk-sparsh | 23 | 0 | 23 |
 | दयानन्द वन्दना | umardan-lalas/dayanand-vandana | 19 | 0 | 19 |
-| मोतिया रा सोरठा | raysingh-sandu/motiya-sortha | 18 | 0 | 18 |
 | महाराणा भीमसिंघ रा गीत | kisnaji-adha/bhimsingh-ra-geet | 16 | 0 | 16 |
 | गीत कोठारियां री अनीति रौ | umardan-lalas/kothari-geet | 16 | 1 | 15 |
 | रंगभर सुंदर श्याम रमै | brahmanand-swami/rang-bhar-sundar | 16 | 2 | 14 |
@@ -57,15 +51,11 @@
 | विभचार री बुराई | umardan-lalas/vibhchar-ri-burai | 14 | 0 | 14 |
 | दशावतार स्तुति | brahmanand-swami/dashavtar-stuti | 14 | 1 | 13 |
 | राधा रमण देव स्तुति | brahmanand-swami/radha-raman-stuti | 14 | 1 | 13 |
-| चारणों की प्राचीन दशा का दिग्दर्शन | kishorsingh-barhaspatya/charan-digdarshan | 13 | 0 | 13 |
 | छंद खेतरपाळजी रौ | mehaji-vithu/khetarpal-chhand | 14 | 1 | 13 |
 | हेत हु की न करो तुम हांसी | pravin-sagar/het-hu-ki | 16 | 3 | 13 |
 | हनुमान वंदना | kandas-mehdu/hanuman-vandana | 13 | 1 | 12 |
 | दासी द्वादशी | umardan-lalas/dasi-dwadashi | 12 | 0 | 12 |
-| जगदम्बा से अरज | akshaysingh-ratnu/jagdamba-se-araj | 11 | 0 | 11 |
-| रजपूताणी: तब और अब | kesari-singh-ji/rajputani-tab-ab | 11 | 0 | 11 |
 | बारहमासा | pingalshi-narela/barahmasa | 12 | 1 | 11 |
-| वेदना | anek-kavi/krishnasingh-vedna | 10 | 0 | 10 |
 | रासाष्टक — छंद रेणकी | brahmanand-swami/rasashtak-renki | 11 | 1 | 10 |
 | महाराजा रायसिंघ रा गीत | dursa-adha/raisingh-ra-geet | 10 | 0 | 10 |
 | सोमनाथ महादेव स्तुति | gangaram-bogsa/somnath-stuti | 11 | 1 | 10 |
@@ -86,7 +76,6 @@
 | मसकरी की मां | umardan-lalas/maskari-ki-maan | 8 | 0 | 8 |
 | रासाष्टक — छंद चर्चरी | brahmanand-swami/rasashtak-charchari | 8 | 1 | 7 |
 | ચારણ દેવો આવો! | dula-kag/charan-devo-aavo | 7 | 0 | 7 |
-| लाडकड़ो वर | dula-kag/ladkado-var | 7 | 0 | 7 |
 | भूरजी-बलजी रो गीत | hinglajdan-kaviya/bhurji-balji-geet | 8 | 1 | 7 |
 | पांतरिया बाट नपीरां पीहर | opa-adha/pantariya-baat | 7 | 0 | 7 |
 | दुर्गादास राठौड़ रो गीत | tejsi-khidiya/durgadas-geet | 8 | 1 | 7 |
@@ -94,7 +83,6 @@
 | श्रीमद्भागवत महिमा | saman-bai/bhagwat-mahima | 7 | 1 | 6 |
 | घनश्याम मिले तो बताओ हमें | saman-bai/ghanshyam-mile | 7 | 1 | 6 |
 | भ्रमरावली | suryamal-mishran/bhramravali | 7 | 1 | 6 |
-| समागत स्वागत चारण-पत्र | akshaysingh-ratnu/swagat-charan-patra | 5 | 0 | 5 |
 | काफी — संत-संगत के पद | brahmanand-swami/kafi | 8 | 3 | 5 |
 | લાગો મને નટવરથી નેડો | brahmanand-swami/natwar-nedo | 6 | 1 | 5 |
 | शब्दालंकार सवैया | brahmanand-swami/shabdalankar-savaiya | 6 | 1 | 5 |
@@ -108,7 +96,6 @@
 | शिव वंदना | pravin-sagar/shiv-vandana | 5 | 1 | 4 |
 | गीत सांदू रामै रो | prithviraj-rathore/ramaji-sandu-ro-geet | 4 | 0 | 4 |
 | बनासा री मदील मिजाज करे छै | saman-bai/banasa-madeel | 5 | 1 | 4 |
-| मनहर: सेवक, राजा और पंजाब-केसरी | anek-kavi/jawansingh-manhar | 3 | 0 | 3 |
 | गीत हंसावळो | isardas-ji/hansavalo-geet | 4 | 1 | 3 |
 | शाहपुरा रै राजा उम्मेदसिंह नै कह्यो गीत | karnidan-kaviya/shahpura-geet | 4 | 1 | 3 |
 | ध्रुव स्तुति | narharidas-barhath/dhruv-stuti | 4 | 1 | 3 |
@@ -118,11 +105,8 @@
 | गजेन्द्र मोक्ष रा सवैया | saman-bai/gajendra-moksha | 4 | 1 | 3 |
 | कवित्त — रतलाम के बलवंतसिंह | suryamal-mishran/balwant-kavitt | 4 | 1 | 3 |
 | त्रिकूटबंध गीत | suryamal-mishran/trikutbandh-geet | 4 | 1 | 3 |
-| क्षत्रिय वही है, चारण वही है | kesari-singh-ji/kshatriya-charan-vahi | 2 | 0 | 2 |
-| विधि-वैपरीत्य | kesari-singh-ji/vidhi-vaiparitya | 2 | 0 | 2 |
 | शिव स्तुति | narharidas-barhath/shiv-stuti | 3 | 1 | 2 |
 | सूर्यमल्ल स्तुति | ganeshpuri-swami/suryamal-stuti | 2 | 1 | 1 |
 | भूरजी-बलजी रा कवित्त | hinglajdan-kaviya/bhurji-balji-kavitt | 14 | 13 | 1 |
 | महाभारत का प्राकृतिक नीति-पाठ | kesari-singh-ji/mahabharat-niti-path | 1 | 0 | 1 |
-| मन को उपदेश | saman-bai/man-ko-updesh | 1 | 0 | 1 |
 | महादेव स्तुति | suryamal-mishran/mahadev-stuti | 2 | 1 | 1 |

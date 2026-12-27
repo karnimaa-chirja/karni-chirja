@@ -27,14 +27,14 @@ def padho(k, i):
         if VICHAR and len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार: " + sh[1].strip()}])
     return R
 def ginti():
-    """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते"""
+    """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते; पर "छपा_भावार्थ": true हो तो arth/ में हर छंद का छपा भावार्थ है, वही गिना जाता है (v107)"""
     L = []
     for f in sorted((S / "rachna").glob("*/*.json")):
         d = json.loads(f.read_text(encoding="utf-8")); k = f.parent.name, f.stem
         if d.get("गद्य"): continue
         T = {(z, j) for z, x in enumerate(d["खंड"]) for j, y in enumerate(x["p"]) if "l" in y}; H = {(a, b) for a, b, x in padho(*k) if x["sr"] == "a"}
         a = S / f"arth/{k[0]}/{k[1]}.json"
-        if a.exists() and not d.get("पुस्तक"): H |= {(q[0], q[1]) for q in json.loads(a.read_text(encoding="utf-8"))["p"] if set(q[2]) & {"x", "l"}}
+        if a.exists() and (not d.get("पुस्तक") or d.get("छपा_भावार्थ")): H |= {(q[0], q[1]) for q in json.loads(a.read_text(encoding="utf-8"))["p"] if set(q[2]) & {"x", "l"}}
         L.append(("/".join(k), d["शीर्षक"], len(T), len(T & H)))
     return L
 if __name__ == "__main__":
