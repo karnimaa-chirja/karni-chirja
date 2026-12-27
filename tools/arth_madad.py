@@ -135,4 +135,9 @@ def pehle(*A):
         w = {N(t) for z, j, c, y in L if c for t in re.split(r"[\s।॥,;:!?\-–“”‘’()\d]+", " ".join(y["l"])) if t}; R.append((n, r, len(tika(r)), round(100 * sum(x in K for x in w) / max(1, len(w)))))
     print("छंद | रचना | टीका के अक्षर | जाने हुए शब्द %")
     for x in sorted(R, key=lambda x: (-(x[2] > 1500), -x[3])): print(*x, sep=" | ")
-if __name__ == "__main__": {"dekho": dekho, "jaanch": jaanch, "paket": paket, "bharo": bharo, "sudharo": sudharo, "pehle": pehle}[sys.argv[1]](*sys.argv[2:])
+def panna(kitab, a, b):
+    """archive.org के छपे पन्ने देखने की कतार (cloud browser के browser_batch में सीधे चिपकाने लायक, 7-7 पन्ने): panna dli.ernet.536667 127 140"""
+    P = list(range(int(a), int(b) + 1))
+    for i in range(0, len(P), 7):
+        print(json.dumps([x for n in P[i:i + 7] for x in ({"name": "browser_navigate", "input": {"url": f"https://archive.org/download/{kitab}/page/n{n}_w700.jpg"}}, {"name": "browser_take_screenshot", "input": {"region": [80, 60, 620, 940], "scale": 1}})]), "\n")
+if __name__ == "__main__": {"panna": panna, "dekho": dekho, "jaanch": jaanch, "paket": paket, "bharo": bharo, "sudharo": sudharo, "pehle": pehle}[sys.argv[1]](*sys.argv[2:])

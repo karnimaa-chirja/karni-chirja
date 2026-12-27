@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 6132 छंदों के नीचे है, **3861 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 6267 छंदों के नीचे है, **3726 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -15,18 +15,14 @@
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
 | विलाप बावनी | umardan-lalas/vilap-bavani | 52 | 0 | 52 |
 | संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
-| ईश्वरोपासना | umardan-lalas/ishwaropasana | 45 | 0 | 45 |
-| श्री हरिरामदासजी रो सुजस | umardan-lalas/hariramdas-ro-sujas | 44 | 0 | 44 |
 | प्रताप-प्रशंसा | umardan-lalas/pratap-prashansa | 43 | 0 | 43 |
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
 | तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
-| दयानन्द-दर्शन | umardan-lalas/dayanand-darshan | 27 | 0 | 27 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
 | रूपग गोगादेजी रो | pahadkhan-adha/gogade-rupak | 25 | 1 | 24 |
-| दयानन्द वन्दना | umardan-lalas/dayanand-vandana | 19 | 0 | 19 |
 | महाराणा भीमसिंघ रा गीत | kisnaji-adha/bhimsingh-ra-geet | 16 | 0 | 16 |
 | गीत कोठारियां री अनीति रौ | umardan-lalas/kothari-geet | 16 | 1 | 15 |
 | रंगभर सुंदर श्याम रमै | brahmanand-swami/rang-bhar-sundar | 16 | 2 | 14 |
