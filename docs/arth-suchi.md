@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 6267 छंदों के नीचे है, **3726 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 6458 छंदों के नीचे है, **3535 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -13,28 +13,21 @@
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
-| विलाप बावनी | umardan-lalas/vilap-bavani | 52 | 0 | 52 |
 | संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
-| प्रताप-प्रशंसा | umardan-lalas/pratap-prashansa | 43 | 0 | 43 |
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
-| तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
 | रूपग गोगादेजी रो | pahadkhan-adha/gogade-rupak | 25 | 1 | 24 |
 | महाराणा भीमसिंघ रा गीत | kisnaji-adha/bhimsingh-ra-geet | 16 | 0 | 16 |
-| गीत कोठारियां री अनीति रौ | umardan-lalas/kothari-geet | 16 | 1 | 15 |
 | रंगभर सुंदर श्याम रमै | brahmanand-swami/rang-bhar-sundar | 16 | 2 | 14 |
 | सदगुरू का बंदा ब्रह्मानंदा | brahmanand-swami/sadguru-banda | 15 | 1 | 14 |
-| चेटक चतुर्दशी | umardan-lalas/chetak-chaturdashi | 14 | 0 | 14 |
-| विभचार री बुराई | umardan-lalas/vibhchar-ri-burai | 14 | 0 | 14 |
 | दशावतार स्तुति | brahmanand-swami/dashavtar-stuti | 14 | 1 | 13 |
 | राधा रमण देव स्तुति | brahmanand-swami/radha-raman-stuti | 14 | 1 | 13 |
 | छंद खेतरपाळजी रौ | mehaji-vithu/khetarpal-chhand | 14 | 1 | 13 |
 | हेत हु की न करो तुम हांसी | pravin-sagar/het-hu-ki | 16 | 3 | 13 |
 | हनुमान वंदना | kandas-mehdu/hanuman-vandana | 13 | 1 | 12 |
-| दासी द्वादशी | umardan-lalas/dasi-dwadashi | 12 | 0 | 12 |
 | बारहमासा | pingalshi-narela/barahmasa | 12 | 1 | 11 |
 | रासाष्टक — छंद रेणकी | brahmanand-swami/rasashtak-renki | 11 | 1 | 10 |
 | महाराजा रायसिंघ रा गीत | dursa-adha/raisingh-ra-geet | 10 | 0 | 10 |
@@ -53,7 +46,6 @@
 | ચારણ-કન્યા | meghani-zaverchand/charan-kanya | 9 | 1 | 8 |
 | जेखल सुजस जड़ाव | modji-asiya/jehal-sujas-jadav | 11 | 3 | 8 |
 | ईश-महिमा सवैया | saman-bai/ish-mahima | 9 | 1 | 8 |
-| मसकरी की मां | umardan-lalas/maskari-ki-maan | 8 | 0 | 8 |
 | रासाष्टक — छंद चर्चरी | brahmanand-swami/rasashtak-charchari | 8 | 1 | 7 |
 | ચારણ દેવો આવો! | dula-kag/charan-devo-aavo | 7 | 0 | 7 |
 | भूरजी-बलजी रो गीत | hinglajdan-kaviya/bhurji-balji-geet | 8 | 1 | 7 |

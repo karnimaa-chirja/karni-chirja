@@ -4,6 +4,7 @@ python3 tools/bhandar.py samanantar [कवि/रचना …]  → जिन 
 python3 tools/bhandar.py shabd <शब्द> …           → वह शब्द जहाँ-जहाँ आया: पंक्ति + उसका अर्थ (concordance)
 python3 tools/bhandar.py kosh                     → पूरे भंडार से शब्द=अर्थ के जोड़ निकालकर /tmp/bhandar-kosh.json (arth_madad इसे सुझाव में दिखाता है)
 python3 tools/bhandar.py anjan <कवि/रचना>         → जिन शब्दों का अर्थ कहीं नहीं मिला, और वे भंडार में कितनी बार आए
+python3 tools/bhandar.py takkar <कवि/रचना> …     → दोहरी जाँच: जिस शब्द का अर्थ हमने यहाँ कुछ और लिखा, दूसरी रचनाओं में कुछ और (v112)
 सब सुझाव हैं: अर्थ छंद देखकर ही चुनो. किसी लेखक का अर्थ मिले तो श्रेय उन्हीं का."""
 import json, re, sys, glob, collections, unicodedata as U
 from pathlib import Path
@@ -87,4 +88,22 @@ def anjan(r, kam=1):
                 m = N(t)
                 if len(m) > 2 and m not in K and not any(q in B or q in J for q in mool(m)): O.setdefault(t, [c, C[m]])
     print(len(O), "अनजान:", " ".join(f"{t}(#{a},{b})" for t, (a, b) in sorted(O.items(), key=lambda q: -q[1][1])))
-if __name__ == "__main__": {"samanantar": samanantar, "shabd": shabd, "kosh": kosh, "anjan": anjan}[sys.argv[1]](*sys.argv[2:])
+def takkar(*W):
+    """आर्काइव वाली दोहरी जाँच: एक ही शब्द के अलग-अलग अर्थ आमने-सामने; फ़ैसला छंद देखकर हाथ से"""
+    G = collections.defaultdict(list); w = lambda x: {V(t)[:3] for t in re.split(r"[\s,]+", x) if len(V(t)) > 1}
+    for f in (S / "bhav").glob("*/*.txt"):
+        r = f.parent.name + "/" + f.stem
+        for l in f.read_text(encoding="utf-8").split("\n"):
+            q = l.split("|")
+            if l.startswith("#") and len(q) > 2:
+                for j in q[2].split(";"):
+                    a, _, b = j.strip().partition("=")
+                    if b: G[N(a)].append((r, q[0], a, b.strip()))
+    n = 0
+    for m, L in G.items():
+        U1 = [x for x in L if x[0] in W]; D = [x for x in L if x[0] not in W]
+        for x in U1:
+            if D and not any(w(x[3]) & w(y[3]) or x[3] == y[3] for y in D):
+                n += 1; print(f"{x[0].split('/')[1]} {x[1]} {x[2]}={x[3]}  ⇄  " + " / ".join(f"{b}×{c}" for b, c in collections.Counter(y[3] for y in D).most_common(4)))
+    print(n, "शब्द देखने हैं")
+if __name__ == "__main__": {"takkar": takkar, "samanantar": samanantar, "shabd": shabd, "kosh": kosh, "anjan": anjan}[sys.argv[1]](*sys.argv[2:])
