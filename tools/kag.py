@@ -62,6 +62,7 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
         + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><ul class="box kagl">{kv}</ul><h2 class="sec">दूसरे ग्रंथ</h2><ul class="box kagl sl">{gr}</ul>'
         + f'<h2 class="sec" id="rachna">प्रसिद्ध रचनाएँ और उनका भाव</h2><div class="box kkb kgr">{"".join(rch(*x) for x in D["रचनाएँ"])}</div>'
         + f'<details class="kdx kgd"><summary>और {len(D["बिना_पाठ"])} जाने-माने गीत</summary><div class="box kkb kgr">' + "".join(f'<div class="kvk"><h3>{e(n)}</h3><p>{e(t)}</p></div>' for n, t in D["बिना_पाठ"]) + '</div></details>'
+        + (f'<h2 class="sec" id="mool">मूल पाठ पढ़ें</h2>{S.cards(S.KRC[k["id"]], 12, False)}' if S.KRC[k["id"]] else "")  # v92
         + suno.kosh.hissa(aur, "इनकी और रचनाएँ", 6, False)
         + suno.patti("काग की वाणी, गायकों की आवाज़ में", gaai, "kag-gaai", 10, ids=' id="suniye"')
         + suno.patti("पुत्र रामभाई काग की आवाज़ में", shreni(G["rambhai"]), "kag-ram", 10) + suno.patti("पुराने डायरे, 1985 से 1998", shreni(G["dayro"]), "kag-dayro", 10)

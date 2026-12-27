@@ -165,6 +165,11 @@ def kitab(p):
     return f' यह पाठ इस पुस्तक से पढ़कर लिखा है: “{e(p["नाम"])}”' + (f', संपादक {e(p["संपादक"])}' if p.get("संपादक") else "") + f'; {e(p["प्रकाशक"])}, {e(p["साल"])}.' + (f' {e(p["नोट"])}' if p.get("नोट") else "")
 # v81 (विक्रम जी, 26-12-2026): मूल रचना का कोई छंद नहीं रुकता; साथ में यह संदर्भ. डेटा: रचना या कवि में "मूल_विचार": true (रचना की बात कवि से ऊपर)
 MOOL = "यह कवि की मूल रचना है। इसमें कही बातें कवि के अपने मूल विचार हैं, उनके अपने ज़माने के। यहाँ यह सिर्फ़ साहित्य को पहुँचाने के लिए है।"
+def abhar(r):
+    """v92 (विक्रम जी, 27-12-2026): आज के या हाल के लेखक की रचना पर आभार, और कोई बात हो तो सीधे विक्रम जी को फ़ोन"""
+    if not r.get("आभार"): return ""
+    t = e(r["आभार"]).replace("kagsahitya.org", '<a href="https://kagsahitya.org/" target="_blank" rel="noopener">kagsahitya.org</a>')
+    return (f'<div class="box kgab"><p><b>आभार:</b> {t}</p><p>यह साइट निःशुल्क है। इस रचना के बारे में लेखक का परिवार या कोई भी कुछ कहना चाहे, तो सीधे विक्रम चारण को फ़ोन करें: <a href="tel:+919509553600">9509553600</a></p></div>')
 def mool(r): return bool(r.get("मूल_विचार", KV[r["कवि"]].get("मूल_विचार")))  # भगवान या संत की सीधी वंदना पर false
 def parichay(r):
     """v77: रचना का छोटा परिचय (हमारे शब्दों में) और लंबी रचना में सीधे किसी छंद पर जाने के बटन"""
@@ -296,7 +301,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]

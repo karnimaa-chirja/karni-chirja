@@ -101,6 +101,9 @@ for r in _RN:
     if r["कवि"] not in _K: bad.append(f"संग्रह: अनजान कवि {u}"); continue
     if set(r["विषय"]) - _V: bad.append(f'संग्रह: अनजान विषय {set(r["विषय"]) - _V} — {u}')
     t = f.read_text(encoding="utf-8") if f.exists() else ""
+    if _K[r["कवि"]].get("अनुमति") and not r.get("आभार"): bad.append(f"आभार नहीं लिखा: {u}")  # v92
+    for _p in ([f, *f.parent.glob("k/*/index.html")] if r.get("आभार") else []):
+        if not all(x in _p.read_text(encoding="utf-8") for x in ("<b>आभार:</b>", 'href="tel:+919509553600"')): bad.append(f"आभार या फ़ोन नहीं दिखता: {_p.relative_to(OUT)}")
     for nd in ('class="gsrc"', f'इस पुस्तक से पढ़कर लिखा है: “{html.escape(r["पुस्तक"]["नाम"])}”' if r.get("पुस्तक") else 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
 _gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
