@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 4176 छंदों के नीचे है, **5817 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 4292 छंदों के नीचे है, **5701 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -42,16 +42,13 @@
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
 | तोपां री तारीफ | umardan-lalas/topan-ri-tareef | 33 | 0 | 33 |
 | जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
-| महाराजा मानसिंह रा गीत अर छंद | bankidas-asiya/mansingh-ra-geet | 29 | 0 | 29 |
 | दयानन्द-दर्शन | umardan-lalas/dayanand-darshan | 27 | 0 | 27 |
 | नवरस रा डिंगळ गीत | anek-kavi/navras-geet | 25 | 0 | 25 |
-| श्रीकृष्ण रा गीत | bankidas-asiya/krishna-ra-geet | 24 | 0 | 24 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
 | रूपग गोगादेजी रो | pahadkhan-adha/gogade-rupak | 25 | 1 | 24 |
 | चारण पत्रिका के कवि | anek-kavi/charan-patrika-kavi | 23 | 0 | 23 |
-| वीरां अर दातारां रा गीत | bankidas-asiya/veeran-ra-geet | 23 | 0 | 23 |
 | शुभेच्छु चाबुक-स्पर्श | kesari-singh-ji/chabuk-sparsh | 23 | 0 | 23 |
 | तमाखू री ताड़ना | umardan-lalas/tamakhu-ri-tadna | 23 | 0 | 23 |
 | दयानन्द वन्दना | umardan-lalas/dayanand-vandana | 19 | 0 | 19 |
@@ -64,7 +61,6 @@
 | सदगुरू का बंदा ब्रह्मानंदा | brahmanand-swami/sadguru-banda | 15 | 1 | 14 |
 | चेटक चतुर्दशी | umardan-lalas/chetak-chaturdashi | 14 | 0 | 14 |
 | विभचार री बुराई | umardan-lalas/vibhchar-ri-burai | 14 | 0 | 14 |
-| थळवट बत्तीसी | bankidas-asiya/thalvat-battisi | 13 | 0 | 13 |
 | दशावतार स्तुति | brahmanand-swami/dashavtar-stuti | 14 | 1 | 13 |
 | राधा रमण देव स्तुति | brahmanand-swami/radha-raman-stuti | 14 | 1 | 13 |
 | चारणों की प्राचीन दशा का दिग्दर्शन | kishorsingh-barhaspatya/charan-digdarshan | 13 | 0 | 13 |
@@ -88,7 +84,6 @@
 | दुव सेन उदग्गन | suryamal-mishran/duv-sen-udaggan | 18 | 9 | 9 |
 | हित री बात | umardan-lalas/hit-ri-baat | 9 | 0 | 9 |
 | लखमणजी रा छंद | aasaji-rohadiya/lakhman-chhand | 9 | 1 | 8 |
-| नीति रा गीत | bankidas-asiya/niti-ra-geet | 8 | 0 | 8 |
 | ध्यान चिंतामणि घनश्यामाष्टक | brahmanand-swami/ghanshyam-ashtak | 8 | 0 | 8 |
 | श्री हरि काव्याष्टक | brahmanand-swami/hari-kavyashtak | 9 | 1 | 8 |
 | नरनारायण देव स्तुति | brahmanand-swami/narnarayan-stuti | 9 | 1 | 8 |
@@ -97,7 +92,6 @@
 | जेखल सुजस जड़ाव | modji-asiya/jehal-sujas-jadav | 11 | 3 | 8 |
 | ईश-महिमा सवैया | saman-bai/ish-mahima | 9 | 1 | 8 |
 | मसकरी की मां | umardan-lalas/maskari-ki-maan | 8 | 0 | 8 |
-| आयो इँगरेज मुलक रै ऊपर | bankidas-asiya/aayo-ingrej | 7 | 0 | 7 |
 | रासाष्टक — छंद चर्चरी | brahmanand-swami/rasashtak-charchari | 8 | 1 | 7 |
 | ચારણ દેવો આવો! | dula-kag/charan-devo-aavo | 7 | 0 | 7 |
 | लाडकड़ो वर | dula-kag/ladkado-var | 7 | 0 | 7 |
@@ -117,9 +111,6 @@
 | मुकंददास दधवाड़िया री वीरता रो गीत | himmata-dholi/mukanddas-geet | 7 | 2 | 5 |
 | गीत वांमणावतार रौ | nandan-barhath/vaman-avtar | 6 | 1 | 5 |
 | गुरु जांभोजी रा छप्पय | alunath-kaviya/jambhoji-chhappay | 10 | 6 | 4 |
-| गीत दुर्गादास राठौड़ रो | bankidas-asiya/durgadas-ra-geet | 4 | 0 | 4 |
-| घर रा धणियां रंग घणा | bankidas-asiya/ghar-ra-dhaniyan-geet | 4 | 0 | 4 |
-| गीत मूंजी रो | bankidas-asiya/munji-ro-geet | 4 | 0 | 4 |
 | माया पंचक | brahmanand-swami/maya-panchak | 5 | 1 | 4 |
 | गीत अकबर बादसाह रो | dursa-adha/akbar-ro-geet | 4 | 0 | 4 |
 | गीत: दळिद्र री पुकार | dursa-adha/daliddar-ri-pukar | 4 | 0 | 4 |
