@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 3395 छंदों के नीचे है, **6598 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 3792 छंदों के नीचे है, **6201 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -8,7 +8,6 @@
 | लावारासा | gopaldan-kaviya/lavarasa | 532 | 0 | 532 |
 | छन्द राउ जइतसी रउ | suja-vithu/jaitsi-chhand | 404 | 0 | 404 |
 | वचनिका राठौड़ रतनसिंघजी री | jaga-khidiya/ratansingh-vachanika | 302 | 0 | 302 |
-| वीर सतसई | suryamal-mishran/veer-satsai | 288 | 0 | 288 |
 | छपनां रो छन्द | umardan-lalas/chhapna-ro-chhand | 263 | 0 | 263 |
 | पांडव यशेन्दु चन्द्रिका | swarupdas-swami/pandav-yashendu-chandrika | 1644 | 1390 | 254 |
 | जसवंत जस जलद | umardan-lalas/jasvant-jas-jalad | 169 | 0 | 169 |
@@ -25,7 +24,6 @@
 | दयानन्द री दया | umardan-lalas/dayanand-ri-daya | 62 | 0 | 62 |
 | अमल रा ओगण | umardan-lalas/amal-ra-ogan | 60 | 0 | 60 |
 | वैसक वार्ता | bankidas-asiya/vaisak-varta | 59 | 0 | 59 |
-| विरुद छिहत्तरी | dursa-adha/virud-chhihattari | 76 | 17 | 59 |
 | हर समर, हर समर | opa-adha/charan-vani-geet | 59 | 0 | 59 |
 | संतोष बावनी | bankidas-asiya/santosh-bavani | 55 | 0 | 55 |
 | कायर बावनी | bankidas-asiya/kayar-bavani | 54 | 0 | 54 |
@@ -35,7 +33,6 @@
 | भजन महिमा | umardan-lalas/bhajan-mahima | 52 | 1 | 51 |
 | संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
 | हमीर नांम-माला | hamirdan-ratnu/hamir-nammala | 50 | 0 | 50 |
-| हालाँ झालाँ रा कुँडळिया | isardas-ji/hala-jhala | 50 | 1 | 49 |
 | कृपण दर्पण | bankidas-asiya/kripan-darpan | 45 | 0 | 45 |
 | दुरगदास री अर्जी | umardan-lalas/durgadas-ri-arji | 45 | 0 | 45 |
 | ईश्वरोपासना | umardan-lalas/ishwaropasana | 45 | 0 | 45 |
@@ -155,7 +152,6 @@
 | आपरी ओलखाण | umardan-lalas/aapri-olkhan | 2 | 0 | 2 |
 | सूर्यमल्ल स्तुति | ganeshpuri-swami/suryamal-stuti | 2 | 1 | 1 |
 | भूरजी-बलजी रा कवित्त | hinglajdan-kaviya/bhurji-balji-kavitt | 14 | 13 | 1 |
-| चेतावणी रा चूंगट्या | kesari-singh-ji/chetavani-ra-chungatya | 13 | 12 | 1 |
 | महाभारत का प्राकृतिक नीति-पाठ | kesari-singh-ji/mahabharat-niti-path | 1 | 0 | 1 |
 | मन को उपदेश | saman-bai/man-ko-updesh | 1 | 0 | 1 |
 | महादेव स्तुति | suryamal-mishran/mahadev-stuti | 2 | 1 | 1 |
