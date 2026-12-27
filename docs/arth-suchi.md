@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 2691 छंदों के नीचे है, **7302 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 3016 छंदों के नीचे है, **6977 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -16,7 +16,6 @@
 | प्राचीन डिंगळ गीत | anek-kavi/dingal-geet | 164 | 0 | 164 |
 | मेहाई-महिमा | hinglajdan-kaviya/mehai-mahima | 144 | 1 | 143 |
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
-| नागदमण | sanyaji-jhula/nagdaman | 133 | 1 | 132 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
 | धर्म-कसौटी | umardan-lalas/dharm-kasauti | 129 | 0 | 129 |
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
@@ -24,7 +23,6 @@
 | मावड़िया मिजाज | bankidas-asiya/mavadiya-mijaj | 88 | 0 | 88 |
 | वैस वार्ता | bankidas-asiya/vais-varta | 77 | 0 | 77 |
 | जेहल जस जड़ाव | bankidas-asiya/jehal-jas-jadav | 74 | 0 | 74 |
-| श्री दुर्गा-बहत्तरी | hinglajdan-kaviya/durga-bahattari | 72 | 1 | 71 |
 | भुरजाल भूषण | bankidas-asiya/bhurjal-bhushan | 70 | 0 | 70 |
 | दयानन्द री दया | umardan-lalas/dayanand-ri-daya | 62 | 0 | 62 |
 | अमल रा ओगण | umardan-lalas/amal-ra-ogan | 60 | 0 | 60 |
@@ -64,7 +62,6 @@
 | श्रीकृष्ण रा गीत | bankidas-asiya/krishna-ra-geet | 24 | 0 | 24 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
-| जोगण चाळकनेच जयो | mahadan-mehdu/chalkanechi-jogan | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
 | रूपग गोगादेजी रो | pahadkhan-adha/gogade-rupak | 25 | 1 | 24 |
 | चारण पत्रिका के कवि | anek-kavi/charan-patrika-kavi | 23 | 0 | 23 |
@@ -74,14 +71,11 @@
 | दयानन्द वन्दना | umardan-lalas/dayanand-vandana | 19 | 0 | 19 |
 | मोतिया रा सोरठा | raysingh-sandu/motiya-sortha | 18 | 0 | 18 |
 | ओलम्भा | umardan-lalas/olambha | 17 | 0 | 17 |
-| अवतरण अर प्रवाड़ां रो गीत | hinglajdan-kaviya/avataran-pravada | 17 | 1 | 16 |
 | महाराणा भीमसिंघ रा गीत | kisnaji-adha/bhimsingh-ra-geet | 16 | 0 | 16 |
 | कलदार करामात | umardan-lalas/kaldar-karamat | 16 | 0 | 16 |
-| करणीजी रा छंद | gangaram-bogsa/karniji-chhand | 16 | 1 | 15 |
 | गीत कोठारियां री अनीति रौ | umardan-lalas/kothari-geet | 16 | 1 | 15 |
 | रंगभर सुंदर श्याम रमै | brahmanand-swami/rang-bhar-sundar | 16 | 2 | 14 |
 | सदगुरू का बंदा ब्रह्मानंदा | brahmanand-swami/sadguru-banda | 15 | 1 | 14 |
-| आशापुरा देवी महिमा | isardas-ji/aashapura-mahima | 16 | 2 | 14 |
 | चेटक चतुर्दशी | umardan-lalas/chetak-chaturdashi | 14 | 0 | 14 |
 | विभचार री बुराई | umardan-lalas/vibhchar-ri-burai | 14 | 0 | 14 |
 | थळवट बत्तीसी | bankidas-asiya/thalvat-battisi | 13 | 0 | 13 |
@@ -90,11 +84,7 @@
 | चारणों की प्राचीन दशा का दिग्दर्शन | kishorsingh-barhaspatya/charan-digdarshan | 13 | 0 | 13 |
 | छंद खेतरपाळजी रौ | mehaji-vithu/khetarpal-chhand | 14 | 1 | 13 |
 | हेत हु की न करो तुम हांसी | pravin-sagar/het-hu-ki | 16 | 3 | 13 |
-| चाळकनेची चामुंडा | hamirdan-ratnu/chalkanechi-chamunda | 13 | 1 | 12 |
-| बिरवड़ीजी रा छंद | kandas-mehdu/birwadi-chhand | 13 | 1 | 12 |
 | हनुमान वंदना | kandas-mehdu/hanuman-vandana | 13 | 1 | 12 |
-| चाळकनेची रास रमण रा छप्पय | kriparam-khidiya/chalkanechi-raas | 13 | 1 | 12 |
-| शारदा स्तुति | pravin-sagar/sharda-stuti | 13 | 1 | 12 |
 | दासी द्वादशी | umardan-lalas/dasi-dwadashi | 12 | 0 | 12 |
 | जगदम्बा से अरज | akshaysingh-ratnu/jagdamba-se-araj | 11 | 0 | 11 |
 | रजपूताणी: तब और अब | kesari-singh-ji/rajputani-tab-ab | 11 | 0 | 11 |
@@ -140,7 +130,6 @@
 | शब्दालंकार सवैया | brahmanand-swami/shabdalankar-savaiya | 6 | 1 | 5 |
 | मुकंददास दधवाड़िया री वीरता रो गीत | himmata-dholi/mukanddas-geet | 7 | 2 | 5 |
 | गीत वांमणावतार रौ | nandan-barhath/vaman-avtar | 6 | 1 | 5 |
-| काली स्तवन | pravin-sagar/kali-stavan | 6 | 1 | 5 |
 | गुरु जांभोजी रा छप्पय | alunath-kaviya/jambhoji-chhappay | 10 | 6 | 4 |
 | गीत दुर्गादास राठौड़ रो | bankidas-asiya/durgadas-ra-geet | 4 | 0 | 4 |
 | घर रा धणियां रंग घणा | bankidas-asiya/ghar-ra-dhaniyan-geet | 4 | 0 | 4 |
