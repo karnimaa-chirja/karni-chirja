@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 3016 छंदों के नीचे है, **6977 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 3159 छंदों के नीचे है, **6834 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -14,7 +14,6 @@
 | देवी चरित | budhsingh-sindhayach/devi-charit | 235 | 0 | 235 |
 | जसवंत जस जलद | umardan-lalas/jasvant-jas-jalad | 169 | 0 | 169 |
 | प्राचीन डिंगळ गीत | anek-kavi/dingal-geet | 164 | 0 | 164 |
-| मेहाई-महिमा | hinglajdan-kaviya/mehai-mahima | 144 | 1 | 143 |
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
 | धर्म-कसौटी | umardan-lalas/dharm-kasauti | 129 | 0 | 129 |
