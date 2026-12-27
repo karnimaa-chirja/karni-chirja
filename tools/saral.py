@@ -9,16 +9,18 @@ def padho(k, i):
     """→ [[खंड, टुकड़ा, {"x": …}]], उसी ढाँचे में जो arth/ का है. गलत अंक मिले तो रुक जाता है."""
     f = S / f"bhav/{k}/{i}.txt"
     if not f.exists(): return []
-    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set()
+    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set(); shrey = ""
     for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or l[0] == "#": continue
         if l[0] == "@": z = int(l[1:]) - 1; continue
+        if l[0] == "%": shrey = l[1:].strip(); continue  # आगे के अर्थ किस संपादक/टीकाकार के अर्थ पर हैं; "%" अकेला = हमारा अपना
         n, bh, *sh = l.split("|"); J = [j for j, x in enumerate(M[z]["p"]) if "l" in x and ank(x.get("n")) == ank(n)]
         assert len(J) == 1 and (z, n) not in dekha and bh.strip(), f"{f.name} पंक्ति {no}: अंक {n} के {len(J)} छंद"
-        dekha.add((z, n)); R.append([z, J[0], {"x": "भावार्थ: " + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])
+        dekha.add((z, n)); R.append([z, J[0], {"sr": "a", "x": (f"भावार्थ ({shrey} के अर्थ के आधार पर): " if shrey else "भावार्थ: ") + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])
         if sh and sh[0].strip():
             W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
-            R.append([z, J[0], {"x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
+            R.append([z, J[0], {"sr": "s", "x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
+        if len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार (AI): " + sh[1].strip()}])
     return R
 def ginti():
     """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते"""

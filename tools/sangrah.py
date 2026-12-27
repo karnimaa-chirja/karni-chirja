@@ -226,6 +226,8 @@ def paath(kh, pg, nichod=(), adha=False):
     def tip(b, chhand):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
         P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
+        if "sr" in b:  # v96: भावार्थ, कठिन शब्द, विचार — तीनों अलग पहचान के साथ
+            l_, x_ = b["x"].split(": ", 1); R.arth += b["sr"] == "a"; return f'<p class="mtl sr-{b["sr"]}"><b>{e(l_)}:</b> {e(x_)}</p>'
         if chhand and ("x" in b and "h" not in b and "i" not in b or "l" in b) and not b.get("q"):
             L = [b["x"]] if "x" in b else b["l"]; S = [kpaath.sada(x) for x in L]
             if len(S) == 1 and re.fullmatch(r"[\W\d_०-९]{1,9}", S[0].strip()): return f'<p class="pg">{L[0]}</p>'
@@ -305,7 +307,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' सरल भावार्थ और कठिन शब्द: इस साइट के संकलन की ओर से, अपने शब्दों में.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और ‘विचार’ Claude (AI) ने लिखे हैं, कवि के नहीं हैं; गलती दिखे तो बताएँ.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]
