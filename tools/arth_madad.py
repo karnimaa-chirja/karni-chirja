@@ -30,17 +30,24 @@ def kosh():
                     if "=" in w: a, b = w.split("=", 1); K[N(a)][b.strip()] += 1
     return K
 def dekho(r, a=1, b=9999):
-    M, L = chhand(r); K = kosh(); H = {(x[0], x[1]) for x in saral.padho(*r.split("/")) if x[2]["sr"] == "a"}; z0 = None; n = 0; diya = set()
+    import bhandar as BH
+    M, L = chhand(r); K = kosh(); B = BH.suchi(K); J = BH.suchi(BH.jod()); H = {(x[0], x[1]) for x in saral.padho(*r.split("/")) if x[2]["sr"] == "a"}; z0 = None; n = 0; diya = set()
     for z, j, c, y in L:
         if c: n += 1
         if not int(a) <= max(n, 1) <= int(b): continue
         if z != z0: print("@", z + 1, M[z].get("t") or ""); z0 = z
         if not c: print("  --", str(y.get("s") or y)[:120]); continue
-        t = " / ".join(y["l"]); sj = []
+        t = " / ".join(y["l"]); sj = []; anj = []
         for w in re.split(r"[\s।॥,;:!?/\-–“”\"']+", t):
             m = N(w)
-            if len(m) > 2 and m in K and m not in diya: diya.add(m); sj.append(w + "=" + "/".join(x for x, _ in K[m].most_common(2)))
-        print(f"#{c}{'✓' if (z, j) in H else ''} {t}" + ("\n   ~ " + "; ".join(sj) if sj else ""))
+            if len(m) > 2 and m not in diya:
+                diya.add(m)
+                if m in K: sj.append(w + "=" + "/".join(x for x, _ in K[m].most_common(2)))
+                else:  # v110: मूल रूप से या भंडार से (~ = अंदाज़ा, छंद देखकर)
+                    q = next((q for q in BH.mool(m) if q in B), None); g = next((g for g in BH.mool(m) if g in J), None)
+                    if q or g: sj.append(w + "~" + (B[q] if q else J[g]).most_common(1)[0][0])
+                    else: anj.append(w)
+        print(f"#{c}{'✓' if (z, j) in H else ''} {t}" + ("\n   ~ " + "; ".join(sj) if sj else "") + ("\n   ? " + " ".join(anj) if anj else ""))
 def tika(r):
     f = Path("/home/claude/kaam/padhai") / f"note-{r.replace('/', '__')}.txt"
     return f.read_text(encoding="utf-8") if f.exists() else ""
