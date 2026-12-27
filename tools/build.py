@@ -1193,7 +1193,7 @@ def lastmod(u):
         return d_chirja
     if u.startswith("/sahitya/"):
         parts = u.strip("/").split("/")
-        return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else gdate("data/sahitya")
+        return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else max(gdate("data/sahitya"), d_sang)
     return d_site
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + f"<url><loc>{SITE}/karni-chirja.pdf</loc></url></urlset>\n", encoding="utf-8")
 # v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी

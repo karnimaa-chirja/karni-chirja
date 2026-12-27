@@ -75,6 +75,12 @@ def mkavi(m):
     """v82: संकलन के भाग का अपना कवि; कवि कोश में हों तो वहीं खुलता है"""
     o = next((o for o in kavi_kosh.L if o["n"] == m.get("kn")), None)
     return "" if not m.get("कवि") else f'<p class="kvn">कवि: ' + (f'<a href="{kavi_kosh.spata(o)}">{e(m["कवि"])}</a>' if o else e(m["कवि"])) + "</p>"
+def kn_rachna(n):
+    """v88: कवि कोश का नंबर → उनकी रचनाएँ [(पता, नाम)]; डिंगळ गीत "गीत" से पहले से जुड़े हैं"""
+    return [(murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"]) for r in RC.values() for i, m in enumerate(r["खंड"], 1) if m.get("kn") == n and not m.get("गीत")]
+def lekh_wapas(p):
+    """v88: ज्ञान-कोश की पोस्ट → वे मूल रचनाएँ, जिनके "लेख" में यह पोस्ट है"""
+    return sorted((r for r in RC.values() if p in r.get("लेख", [])), key=lambda r: r["क्रम"])
 def murl(r, i): return base(r) + (f"k/{i}/" if len(r["खंड"]) > 1 else "")
 
 
@@ -320,7 +326,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + " ".join(l for x in M[0]["p"] for l in x.get("l", []))[:150]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
-            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} छंद</span></span><i class="cv">›</i></a></li>'

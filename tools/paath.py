@@ -239,6 +239,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         # यही रचना साइट पर दूसरे रूप में भी
         yh = YAHAN.get(r["u"].replace(kosh.SRC, "")); yh = f'<a class="card srow" href="{yh}"><span class="n">{ui.ic("diya" if yh.startswith("/c/") else "book")}</span><span class="ax"><b>{"इस चिरजा का गाने वाला पाठ" if yh.startswith("/c/") else "इस ग्रंथ का मुख्य पाठ"}</b><small>{"वीडियो के साथ" if yh.startswith("/c/") else "अर्थ और आवाज़ के साथ"}</small></span><i class="cv">›</i></a>' if yh else ""
         yh += suno.kaam_patti(f"k/{i}", {b["y"] for b in P if "y" in b})  # v75: इसी रचना की आवाज़ (जो वीडियो पोस्ट में पहले से है, वह नहीं)
+        wp = S.lekh_wapas(i); wp = f'<h2 class="sec">इस लेख से जुड़ी मूल रचना</h2>{"".join(S.card(x) for x in wp)}' if wp else ""  # v88
         # विषय-सूची
         H = [(n, j, b) for n, m in enumerate(M, 1) for j, b in enumerate(m) if b.get("h", 9) <= 3 and len(sada(b["x"])) < 140]
         hid = {(n, j): z for z, (n, j, b) in enumerate(H, 1)}
@@ -254,7 +255,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         if nx > 1 and len(g) <= 1:
             L = KV[nm]; j = next(z for z, x in enumerate(L) if x is r); aur = (L[j + 1:] + L[:j])[:5]
         sath = [x for v in tg for x in VT[v] if x["p"] != nm and x not in g]; sath = list({x["id"]: x for x in sath}.values()); k0 = i % max(1, len(sath)); sath = (sath[k0:] + sath[:k0])[:4]
-        niche = (jd + (f'<h2 class="sec">{e(nm)} की और रचनाएँ</h2><div class="box kbx">{kosh.rlist(aur, False)}</div><p><a class="btn go" href="{ku}">सभी {nx} रचनाएँ</a></p>' if aur else "")
+        niche = (wp + jd + (f'<h2 class="sec">{e(nm)} की और रचनाएँ</h2><div class="box kbx">{kosh.rlist(aur, False)}</div><p><a class="btn go" href="{ku}">सभी {nx} रचनाएँ</a></p>' if aur else "")
                  + (f'<h2 class="sec">इसी विषय पर दूसरों की</h2><div class="box kbx">{kosh.rlist(sath)}</div>' if sath else ""))
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'

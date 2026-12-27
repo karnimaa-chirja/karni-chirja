@@ -77,7 +77,7 @@ def panna(o):
     return (f'<div class="kvk" id="k{o["n"]}"><h3>' + (f'<a href="{u}">{nm}</a>' if u else nm) + (f' <small>{e(o["काल"])}</small>' if o["काल"] else "") + "</h3>"
             + (f'<p class="kvp">{" · ".join(x)}</p>' if x else "") + (f'<p>{e(o["परिचय"])}</p>' if o.get("परिचय") else "")
             + (f'<p><b>रचनाएँ:</b> {e(o["रचना"].replace("; ", ", "))}</p>' if o.get("रचना") else "") + (f'<p class="kvp">स्रोत: {e(SR[s][0])}</p>' if s not in ("", "ji") else "")
-            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "".join(f'<a class="kvl" href="{S.geet_u(g)}">{e(S.GEET[g][1])} ›</a>' for g in o.get("गीत", [])) + __import__("shodh").kosh_link(o) + "</div>")
+            + (f'<a class="kvl" href="{u}">{f"{n} रचनाएँ यहीं पढ़ें" if n > 1 else "रचना यहीं पढ़ें" if n else "इनका पेज खोलें"} ›</a>' if u else "") + p + "".join(f'<a class="kvl" href="{S.geet_u(g)}">{e(S.GEET[g][1])} ›</a>' for g in o.get("गीत", [])) + "".join(f'<a class="kvl" href="{x}">{e(y)} ›</a>' for x, y in S.kn_rachna(o["n"])) + __import__("shodh").kosh_link(o) + "</div>")
 
 
 def khane(M): return "".join(panna(o) for o in sorted(M, key=lambda o: (kram(o), o["n"])))
@@ -163,5 +163,14 @@ def jaanch(OUT):
             if t.count(f'id="k{o["n"]}"') != 1 or e(o["नाम"]) not in t: bad.append(f'कवि कोश: {o["n"]} {o["नाम"]} अपनी शाखा के पेज पर नहीं')
             if o["u"] and not (OUT / o["u"].strip("/") / "index.html").exists(): bad.append(f'कवि कोश: {o["नाम"]} का पेज नहीं {o["u"]}')
         if re.search(r"(?<!\d)[6-9]\d{9}(?!\d)", re.sub(r"9195\d+|9509553600", "", re.sub(r"<script.*?</script>", "", t, flags=re.S))): bad.append(f"कवि कोश: फ़ोन नंबर {i}")
+    P = lambda u: (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8")  # v88: जोड़ दोनों ओर से
+    for r in S.RC.values():
+        for m, u in ((m, S.murl(r, i)) for i, m in enumerate(r["खंड"], 1) if m.get("kn")):
+            o = next(o for o in L if o["n"] == m["kn"])
+            if f'href="{spata(o)}"' not in P(u): bad.append(f"जोड़: {u} से कवि कोश नहीं")
+            if not m.get("गीत") and f'href="{u}"' not in P(f'{B}{o["शाखा"]}/'): bad.append(f"जोड़: कवि कोश से {u} नहीं")
+        for p in r.get("लेख", []):
+            f = [x.read_text(encoding="utf-8") for x in (OUT / f"kosh/r/{p}").rglob("index.html")]
+            if f and not any(f'href="{S.base(r)}"' in t for t in f): bad.append(f"जोड़: लेख {p} से {S.base(r)} नहीं")
     if len({o["n"] for o in L}) != len(L): bad.append("कवि कोश: एक नंबर दो बार")
     return bad

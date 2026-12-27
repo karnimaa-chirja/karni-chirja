@@ -116,6 +116,7 @@ def build(S, put, crumbs, bc, K, site):
             + (f'<h2 class="sec">{"और पन्ने" if panna else "और तस्वीरें"} <small class="cnt">{len(t["और"])}</small></h2>{aur}' if aur else "")
             + (f'<h2 class="sec">{"जिनसे जुड़ा है" if panna else "परिवार और साथी"}</h2>{nate}' if nate else "")
             + (f'<h2 class="sec">इनकी रचनाएँ</h2>{S.krow(k, f"{len(S.KRC[k['id']])} रचना{'एँ' if len(S.KRC[k['id']]) > 1 else ''}, पूरे पाठ के साथ")}' if k else "")
+            + (f'<h2 class="sec">इनकी रचना</h2><div class="books">{"".join(S.card(S.RC[tuple(x)], False) for x in t["रचनाएँ"])}</div>' if t.get("रचनाएँ") else "")  # v88: जिनका अपना कवि-पेज नहीं
             + (f'<div class="chips wrapc vjd">{"".join(map(S.vchip, t["विषय"]))}</div>' if t.get("विषय") else "")
             + kosh.hissa(L, "इन पर लेख और रचनाएँ", 6)
             + '<div class="nav">' + (f'<a href="{patA(pb)}">← पिछली</a>' if pb else "") + f'<a href="{B}#{i}">सभी तस्वीरें</a>' + (f'<a href="{patA(ab)}">अगली →</a>' if ab else "") + '</div>'
