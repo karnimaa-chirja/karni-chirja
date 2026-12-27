@@ -8,6 +8,9 @@ NK = {"क़": "q", "ख़": "kh", "ग़": "g", "ज़": "z", "ड़": "d"
 KHAS = {"माँ": "Maa", "मां": "Maa", "श्री": "Shri", "जी": "Ji", "सिंह": "Singh", "ज्ञान": "Gyan", "चारण": "Charan", "रतनू": "Ratnu", "बारहठ": "Barhath", "राव": "Rao", "में": "Me", "और": "Aur", "मात": "Maat", "करनला": "Karnala", "है": "Hai", "ए": "E"}
 
 
+KHAS_PEJ = {"/sahitya/isardas-ji/hariras/": " | हरिरस पाठ, सुनें और पढ़ें | Hariras Path Isardas Ji", "/sahitya/isardas-ji/deviyaan/": " | देवियांण पाठ, सुनें और पढ़ें | Deviyan Path Isardas Ji"}  # सबसे ज़्यादा पढ़े जाने वाले पाठ
+
+
 def shabd(w):
     """एक शब्द: करणी → karni, पधारो → padharo (बोलने जैसा, शब्द के अंत और बीच का मौन अ हटाकर)"""
     if w in KHAS: return KHAS[w]
@@ -50,5 +53,6 @@ def title(path, t, name, desc=""):
     if k == "mata" and len(p) == 2: m = maa(b.split(" — ")[0]); return f"{b} | {m} चिरजा लिरिक्स | {roman(m)} Chirja"
     if k == "kalakar" and len(p) == 2: m = b.split(" | ")[0].split(" — ")[0]; r = roman(m) if re.search("[\u0900-\u097f]", re.sub(r"\s*जी$", "", m)) else ""; return f'{b.split(" | ")[0]} की चिरजाएँ | करणी माता चिरजा' + (f" | {r} Chirja" if r else "")
     if k == "kalakar": return f"{b} | करणी माता चिरजा गायक | Karni Mata Chirja Singers"
+    if path in KHAS_PEJ: return b.split(" | ")[0] + KHAS_PEJ[path]
     if k == "sahitya" and len(p) >= 2 and p[1] != "suno" and re.search("[\u0900-\u097f]", b): return f'{b} | {roman(b.split(" | ")[0].split(" — ")[0])}'
     return t
