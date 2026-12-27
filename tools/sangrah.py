@@ -413,6 +413,18 @@ def kavi_sec(pahle=""):
     return "".join(o) + kavi_kosh.door() + shodh.door()
 
 
+# v99: विषय से पोथियाँ (मुख्य पेज और /sahitya/)। नई बड़ी रचना आए तो उसका id यहीं जोड़ें
+PATTI = [("कृष्ण, राम और महाभारत", "krishna", ["nagdaman", "veli", "pandav-yashendu-chandrika", "draupadi-vinay", "raghuvar-jas-prakas", "jhamal-radhika-sikh-nakh"]),
+         ("माँ की स्तुतियाँ", "shakti-stuti", ["durga-bahattari", "mehai-mahima", "devi-charit", "salgirah-shatak", "karniji-chhand", "chalkanechi-raas", "chalkanechi-jogan", "birwadi-chhand", "avataran-pravada", "chalkanechi-chamunda", "aashapura-mahima"]),
+         ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "gogade-rupak"]),
+         ("नीति और भक्ति", "niti", ["rajiya-ra-duha", "chetavani-ra-chungatya", "santosh-bavani", "moh-mardan", "gangalahari", "kripan-darpan", "vilap-bavani", "bhajan-mahima", "charan-vani-geet", "chhapna-ro-chhand"])]
+def po(r): return f'<a class="po" href="{base(r)}"><span class="pn ch"><b>{e(r["शीर्षक"])}</b></span><small>{e(KV[r["कवि"]]["छोटा"])}</small></a>'
+def pattiyan(n=99):
+    R = {r["id"]: r for r in RC.values()}; o = ""
+    for t, v, L in PATTI:
+        assert all(i in R for i in L), [i for i in L if i not in R]
+        o += f'<div class="ptt"><h3>{t}</h3><a href="/vishay/{v}/">सब ›</a></div><div class="hs hbk2">' + "".join(po(R[i]) for i in L[:n]) + '</div>'
+    return o
 def shelf(L=SHELF): return '<div class="hs hbk shf">' + "".join(hb(r) for i in L for r in RC.values() if r["id"] == i) + '</div>'
 
 

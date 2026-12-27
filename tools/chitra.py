@@ -6,6 +6,16 @@ KAL = {  # कलाकार का चेहरा (गोल)
     "govinddan": ("I-K1SEdbx78", 285, 118, 150),
     "kalyansinghpalawat": ("66C0_B9F-VA", 76, 164, 150),
     "ratandan": ("_U-IZBd0adw", 352, 118, 150),
+    # v99: बाकी भजन-सम्राट; हर थंबनेल पर गायक का नाम लिखा है या उनका अपना चैनल है
+    "vishalsinghkaviya": ("gJBqb6O8l_0", 46, 264, 88),
+    "kanchanvarshabithu": ("P_MYpY5pldM", 74, 182, 138),
+    "aavaddanjudiya": ("TWO7e1Ad7ZU", 358, 104, 112),
+    "shankardanbithu": ("as072dm48Vg", 76, 134, 146),
+    "leelaratnu": ("55nsq3jS1cc", 60, 184, 116),
+    "shrenicharan": ("gd7o_Af8msk", 378, 142, 156),
+    "ramavtarmarwadi": ("9VDFY6-XA4s", 390, 134, 128),
+    "amritrajasthani": ("wGPJnBNM1bc", 372, 150, 150),
+    "nishabhura": ("WCjuaj0UEhc", 372, 104, 112),
 }
 MAA = {  # जिन माँ की अपनी फ़ोटो संग्रह में नहीं: उन्हीं के वीडियो का थंबनेल, जिसमें माँ की मूरत या चित्र हो
     "rajal": ("9GVlHU9SwDU", 214, 118, 190, "मानासी धाम की आरती"),

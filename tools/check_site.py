@@ -394,6 +394,12 @@ if "--quick" not in sys.argv:
         g.go_back(); g.wait_for_timeout(300)
         if g.query_selector(".ptz") or not g.url.endswith("/kosh/r/12787/"): bad.append("वापस बटन: बड़ा चित्र बंद नहीं हुआ")
         g.close()
+        for u in ("/", "/c/6/", "/kosh/", "/samaj/", "/about/", "/jagran/", "/sahitya/sanyaji-jhula/nagdaman/"):  # v99: ऊपर के बटन हर पेज पर, पट्टी के अंदर, दबाने लायक
+            if not (OUT / u.strip("/") / "index.html").exists(): continue
+            g = c.new_page(); g.goto(base + u); g.wait_for_timeout(300)
+            x = g.evaluate("""()=>{const h=document.querySelector('.top').getBoundingClientRect(),o=[];for(const q of ['.hacc','.happ','.aab','.usb']){const n=document.querySelectorAll('.top '+q),r=n[0]&&n[0].getBoundingClientRect();if(n.length!==1||r.width<40||r.height<40||r.right>innerWidth||r.bottom>h.bottom)o.push(q+n.length)}return o}""")
+            if x: bad.append(f"ऊपर के बटन {u}: {x}")
+            g.close()
         for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)
             for bt, sel in ((".usbig" if u == "/" else ".usb", ".usx"), (".tabbar .tsh", "#shs"), (".aab", "#aap")):

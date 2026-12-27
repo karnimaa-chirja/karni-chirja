@@ -299,8 +299,12 @@ FB_HEAD = f'<script>window.KC_FB={json.dumps(FB_CONF)};</script>' if FB_CONF and
 GA_HEAD = GA_HEAD + FB_HEAD
 
 
-HZ = f'<div class="hz"><button class="usb" type="button" aria-label="सब में खोजें">{ui.ic("search")}</button><button class="aab" type="button" aria-label="अक्षर और रंग">Aa</button></div>'
-HZH = HZ.replace(f'<button class="usb" type="button" aria-label="सब में खोजें">{ui.ic("search")}</button>', f'<a href="/khata/" aria-label="मेरा खाता">{ui.ic("user")}</a>')  # मुख्य पेज: खोज नीचे बड़ी है, यहाँ खाता
+# v99: ऊपर के बटन। हर एक के नीचे छोटा नाम; खाते में नाम का पहला अक्षर app.js (paintTop) भरता है. app.js hdr() में यही रूप
+HACC = f'<a class="hb1 hacc" href="/khata/" aria-label="मेरा खाता"><i>{ui.ic("user")}</i><small>खाता</small></a>'
+HAPP = f'<button class="hb1 happ" type="button" data-app aria-label="ऐप के रूप में सेव करें"><i>{ui.ic("save")}</i><small>ऐप सेव</small></button>'
+HAAB = '<button class="hb1 aab" type="button" aria-label="अक्षर छोटे-बड़े और रंग"><i>अ<sup>±</sup></i><small>अक्षर</small></button>'
+HUSB = f'<button class="hb1 usb" type="button" aria-label="सब में खोजें"><i>{ui.ic("search")}</i><small>खोजें</small></button>'
+HZ, HZH = f'<div class="hz">{HUSB}{HAPP}{HAAB}</div>', f'<div class="hz">{HUSB}{HAAB}</div>'
 def tab_of(path):
     """नीचे की पट्टी में कौन-सा बटन चालू — app.js के markTab() जैसा ही"""
     k = path.strip("/").split("/")[0]
@@ -316,6 +320,9 @@ import khojnam; KHOJ_MAA = {f"/c/{c['n']}/": " और ".join(khojnam.maa(DN.get(
 def page(path, title, desc, body, extra_head="", og=None):
     body = _NB.sub(r'\1\2<span class="nb">\3</span>\4</span>', body)  # v54: "॥४॥" अपने आख़िरी शब्द के साथ ही रहे
     body = _re0.sub(r'<div class="hz">.*?</div>', lambda m: HZH if path == "/" else HZ, body, count=1)  # v40: हर पेज की ऊपर की पट्टी एक जैसी
+    if '<header class="top' in body:  # v99: जयकारा सबसे ऊपर बीच में; बाएँ दो बटन, बीच में नाम, दाएँ बटन
+        body = body.replace(JAI, '', 1); i_ = body.index('<header class="top'); j_ = body.index('>', i_) + 1; body = body[:j_] + JAI + body[j_:]
+        body = body.replace('<span class="logo">माँ</span>', HACC + HAPP, 1) if path == "/" else _re0.sub(r'(<a class="back"[^>]*>[^<]*</a>)', lambda m: m[1] + HACC, body, count=1)
     if _re0.search(r'class="?hsub', body):
         body = body.replace('<header class="top"', '<header class="top hs2"', 1)
     body = ui.emo(_re0.sub(r'<h1>[^\w<]+(?=\w)', '<h1>', body))
@@ -607,10 +614,14 @@ def _kgrp(i, g, ks):
     return f'<details class="box kbx kdg" id="kg{i}"><summary>{g} <small class="cnt">{len(ks)}</small></summary>{ul(li)}</details>'
 _klist = ('<div class="kfs"><input class="kf" id="kfind" type="search" autocomplete="off" placeholder="कलाकार या चैनल का नाम लिखें…" aria-label="कलाकार खोजें"><p class="khead" id="kfc" hidden></p></div>'
           + "".join(_kgrp(i, g, ks) for i, (g, ks) in enumerate(_kg) if ks))
-KSAM = "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].split(" (")[0].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in SPK if KCNT.get(k))
+# v99 भजन-सम्राट नियम से: चैनल नहीं, 40+ वीडियो और 20 लाख+ बार सुने गए; पहले विक्रम जी के चार, फिर चारण, फिर दूसरे; हर समूह में ज़्यादा सुने हुए पहले
+SAM_V, SAM_S = 40, 2000000
+SAMR = SPK + sorted([k for k in KAL if k not in SPK and KAL[k].get("समूह", "चारण") != "चैनल" and KCNT[k] >= SAM_V and KVIEWS[k] >= SAM_S], key=lambda k: (KAL[k].get("समूह", "चारण") != "चारण", -KVIEWS[k]))
+SAMN = f"जिनके {SAM_V} से ज़्यादा वीडियो हैं और जो {SAM_S // 100000} लाख से ज़्यादा बार सुने गए। गिनती पूरी होते ही नया नाम अपने-आप जुड़ता है।"
+KSAM = "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].split(" (")[0].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in SAMR if KCNT.get(k))
 page("/kalakar/", f"चिरजा गायक — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ और चारण साहित्य गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🎤 चिरजा गायक</h1></div>{HZ}</header>'
-     f'<div class="wrap" data-sahitya><section class="wal"><h2>भजन-सम्राट</h2><div class="ksam">{KSAM}</div></section>{_klist}{FOOT}</div>')
+     f'<div class="wrap" data-sahitya><section class="wal"><h2>भजन-सम्राट</h2><p>{SAMN}</p><div class="ksam">{KSAM}</div></section>{_klist}{FOOT}</div>')
 KURLS.append("/kalakar/")
 CT = {c["n"]: c["t"] for c in D}
 for k in KORDER:
@@ -867,10 +878,11 @@ def pothi(b_, x="", ch=False):
 _bk = {b_.id: b_ for b_ in _books}
 GRANTH2 = '<div class="pthr">' + "".join(pothi(_bk[i_], f'<span><i class="pb">{ui.ic("play")}</i><span><strong>सुनें और साथ पढ़ें</strong><span data-pr="{i_}">{x_}</span></span></span>').replace('<a class="po"', f'<a class="po" data-sun="{i_}"') for i_, x_ in (("hariras", "पूरा पाठ · 71 मिनट"), ("deviyaan", "पूरा पाठ · 17 मिनट")) if i_ in _bk) + '</div>'
 _SR = {r_["id"]: r_ for r_ in sangrah.RC.values()}
-HBOOKS = '<div class="hs hbk2">' + "".join(f'<a class="po" href="{sangrah.base(_SR[i_])}"><span class="pn ch"><b>{e(_SR[i_]["शीर्षक"])}</b></span></a>' for i_ in sangrah.SHELF[:8]) + "".join(pothi(b_, "", True) for b_ in _books if b_.id not in ("hariras", "deviyaan")) + '</div>'
+AMAR = '<div class="hs hbk2">' + "".join(pothi(b_, f'<small>{e(b_.d.get("कवि") or "")}</small>' if b_.d.get("कवि") else "", True) for b_ in _books if b_.id not in ("hariras", "deviyaan")) + '</div>'
+HBOOKS = sangrah.pattiyan(9)
 SAMRAT = '<div class="hs smr">' + "".join(
     f'<div class="smc"><a href="/kalakar/{k}/" aria-label="{e(KAL[k]["नाम"])}">{kav(k)}</a><div class="smx"><a href="/kalakar/{k}/"><b>{e(KAL[k]["नाम"])}</b><small>{KCNT[k]} वीडियो · {vfmt(KVIEWS[k])} बार सुने गए</small></a>'
-    f'<div class="smb"><a class="go" href="/kalakar/{k}/" data-plg="{k}">{ui.ic("play")} सब सुनें</a><a href="/special/?g={k}">★ साथ गाएँ</a></div></div></div>' for k in SPK if KCNT.get(k)) + '</div>'
+    f'<div class="smb"><a class="go" href="/kalakar/{k}/" data-plg="{k}">{ui.ic("play")} सब सुनें</a>' + (f'<a href="/special/?g={k}">★ साथ गाएँ</a>' if k in SPK else "") + '</div></div></div>' for k in SAMR if KCNT.get(k)) + '</div>'
 MAAS = '<div class="hs">' + "".join(mj(MDN(nm), sl, gin(_npath[nm]) if _npath.get(nm) else f'{len(MATA[(nm, sl)])} वीडियो') for nm, sl in MORDER if len(MATA[(nm, sl)]) >= 5) + '</div>'
 def _dwar(u, t, x, src): return f'<a href="{u}"><img src="{src}" alt="" loading="lazy" decoding="async"><span><b>{t}</b><small>{x}</small></span></a>'
 DOORS = '<nav class="dw" aria-label="मुख्य द्वार">' + "".join(_dwar(*x) for x in (
@@ -930,12 +942,12 @@ HOME = (
     '<div id="cont"></div>'
     + _sec("भजन-सम्राट", "/kalakar/", "सभी कलाकार") + SAMRAT
     + (_sec('<i class="st0">★</i>स्पेशल', "/special/", f"सभी {len(SY)}") + f'<div class="hs">{"".join(map(spt, SPR[:12]))}</div>' if SY else "")
-    + JAGC + _sec("महात्मा ईसरदास जी", "/sahitya/isardas-ji/", "सब ग्रंथ") + GRANTH2
+    + JAGC + _sec("महात्मा ईसरदास जी", "/sahitya/isardas-ji/", "सब ग्रंथ") + GRANTH2 + AMAR
     + _sec("भाव से चुनें", "/bhav/", "सब") + BHAVS
     + _sec("माँ का गुणगान", "/mata/", f"सभी {len(MORDER)}") + MAAS
     + (_sec("करणी माँ के परचे", "/mata/karni/charitra/", f"सभी {len(_KP)}") + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "")
     + '<div id="hfav"></div>' + hot_html() + DOORS
-    + _sec("चारण कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SPK), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:16])
+    + _sec("चारण कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:16])
     + _sec("पुराने कवियों की पोथियाँ", "/sahitya/", "सब") + HBOOKS
     + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>चारण समाज</b><small>शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
     + (f'<a class="card srow gdev" href="/sahitya/sohandan-ji/"><span class="n">{ui.ic("book")}</span><span class="ax"><b>शक्ति लीला सागर</b><small>गुरुदेव सोहनदान जी सिंहढायच · {len(SLS)} चिरजाएँ</small></span><i class="cv">›</i></a>' if SLS else "") +
@@ -1021,7 +1033,7 @@ sahitya.NICHE["sohandan-ji"] += kosh.hissa(_sr, "इनकी और रचन�
 _nk, _nr, _nc = len(sangrah.log()) - len(sangrah.PEHLE) + len(sahitya.load(ROOT)), len(sangrah.RC) + len(_books), sum(r_["छंद"] for r_ in sangrah.RC.values()) + sum(len(b_.chh) for b_ in _books)
 sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रचनाएँ, {_nc:,} छंद, पूरे मूल पाठ में। हरिरस और देवियांण जैसे ग्रंथ अर्थ के साथ।</p>'
     '<nav class="hub" aria-label="इस पेज पर"><a href="#granth">ग्रंथ</a><a href="#stuti">माँ की स्तुतियाँ</a><a href="#kavi">कवि</a><a href="#vishay">विषय</a><a href="/samaj/">समाज</a><a href="#kosh">ज्ञान-कोश</a></nav>')
-sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.shelf() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
+sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.pattiyan() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
 sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">'); sahitya.BEECH += suno.dwar()
 sahitya.KAVI = sangrah.kavi_sec(); sahitya.TEESRA = sangrah.kag.tile(sangrah, sangrah.KV["dula-kag"])  # v80

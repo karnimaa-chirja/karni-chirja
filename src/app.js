@@ -184,8 +184,8 @@
   /* ---------- settings ---------- */
   var fs = +store.get("fs", 21);
   function hdr(a, t) {
-    return '<header class="top"><a class="back" ' + a + '>‹</a><div class="tt">' + JAI + '<h1>' + esc(t) + '</h1></div>' +
-      '<div class="hz"><button class="usb" type="button" aria-label="सब में खोजें">' + ic("search") + '</button><button class="aab" type="button" aria-label="अक्षर और रंग">Aa</button></div></header>';
+    return '<header class="top">' + JAI + '<a class="back" ' + a + '>‹</a><a class="hb1 hacc" href="/khata/" aria-label="मेरा खाता"><i>' + ic("user") + '</i><small>खाता</small></a><div class="tt"><h1>' + esc(t) + '</h1></div>' + // v99: build.py HACC/HZ जैसा ही
+      '<div class="hz"><button class="hb1 usb" type="button" aria-label="सब में खोजें"><i>' + ic("search") + '</i><small>खोजें</small></button><button class="hb1 happ" type="button" data-app aria-label="ऐप के रूप में सेव करें"><i>' + ic("save") + '</i><small>ऐप सेव</small></button><button class="hb1 aab" type="button" aria-label="अक्षर छोटे-बड़े और रंग"><i>अ<sup>±</sup></i><small>अक्षर</small></button></div></header>';
   }
   /* v40: "Aa" — अक्षर और रंग एक जगह */
   docOn("click", function (e) {
@@ -195,7 +195,7 @@
     if (e.target.closest(".aab")) {
       if (p) { p._c(); return; }
       p = document.createElement("div"); p.id = "aap"; p.className = "aap noprint"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "अक्षर और रंग");
-      p.innerHTML = '<div class="aar"><span>अक्षर</span><button type="button" class="fsm" aria-label="अक्षर छोटे">A−</button><b id="aan"></b><button type="button" class="fsp" aria-label="अक्षर बड़े">A+</button></div><div class="aar aam"><button type="button" data-md="0">' + ic("sun") + ' दिन</button><button type="button" data-md="1">' + ic("moon") + ' रात</button><button type="button" data-md="2">' + ic("half") + ' काला-सफ़ेद</button></div><div class="aar aam hindi"><span>लिपि</span><button type="button" data-lp0=""' + (store.get("lipi", "") ? "" : ' class="on"') + '>हिंदी</button><button type="button" data-lp0="gu"' + (store.get("lipi", "") ? ' class="on"' : "") + '>ગુજરાતી</button></div><div class="aar aal"><a href="/khata/">' + ic("user") + ' मेरा खाता</a><a href="/pasand/">' + ic("heart") + ' मेरी पसंद</a></div>';
+      p.innerHTML = '<div class="aaf"><button type="button" class="fsm" aria-label="अक्षर छोटे करें"><i>−</i><small>छोटे</small></button><span><b>अ</b><i class="aas"><i id="aan"></i></i></span><button type="button" class="fsp" aria-label="अक्षर बड़े करें"><i>+</i><small>बड़े</small></button></div><div class="aar aam"><button type="button" data-md="0">' + ic("sun") + ' दिन</button><button type="button" data-md="1">' + ic("moon") + ' रात</button><button type="button" data-md="2">' + ic("half") + ' काला-सफ़ेद</button></div><div class="aar aam hindi"><span>लिपि</span><button type="button" data-lp0=""' + (store.get("lipi", "") ? "" : ' class="on"') + '>हिंदी</button><button type="button" data-lp0="gu"' + (store.get("lipi", "") ? ' class="on"' : "") + '>ગુજરાતી</button></div><div class="aar aal"><a href="/khata/">' + ic("user") + ' मेरा खाता</a><a href="/pasand/">' + ic("heart") + ' मेरी पसंद</a></div>';
       document.body.appendChild(p); applyPrefs(); p._c = function () { p.remove(); ovShut(p._c); }; ovOpen(p._c); return;
     }
     if (p && !p.contains(e.target)) p._c();
@@ -216,7 +216,8 @@
   docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-lp0]"); if (b) { store.set("lipi", b.getAttribute("data-lp0")); location.reload(); } });
   function applyPrefs() {
     document.documentElement.style.setProperty("--fs", fs + "px");
-    var md = store.get("dark", "0"), an = document.getElementById("aan"); if (an) an.textContent = fs;
+    var md = store.get("dark", "0"), an = document.getElementById("aan"), w = document.querySelector(".wrap"), z = document.querySelector(".lyr,.gr,.s-title,#flow") ? 1 : Math.min(1.2, Math.max(.9, 1 + (fs - 21) * .02)); if (an) an.style.width = Math.round((fs - 15) / 19 * 100) + "%";
+    if (w) { w.style.zoom = z === 1 ? "" : z; w.style.setProperty("--hd", z === 1 ? "" : "calc(71px / " + z + ")"); } // v99: जिस पेज पर लंबा पाठ नहीं, वहाँ पूरी सूची छोटी-बड़ी हो
     [].forEach.call(document.querySelectorAll("[data-md]"), function (b) { b.classList.toggle("on", b.getAttribute("data-md") === md); });
     document.documentElement.classList.toggle("dark", md === "1");
     document.documentElement.classList.toggle("bw", md === "2");
@@ -828,6 +829,7 @@
   }
   function paintAccBar() {
     paintTabAcc(); khataPage();
+    [].forEach.call(document.querySelectorAll(".hacc"), function (a) { var u = me(), nm = u && (u.name || "").trim(); a.classList.toggle("andar", !!u); a.firstChild.innerHTML = u ? '<b>' + esc((nm.match(/^.[\u0900-\u0903\u093a-\u094c\u094e\u094f\u0a81-\u0a83\u0abe-\u0acc]*/) || ["✓"])[0]) + '</b>' : ic("user"); a.lastChild.textContent = u ? (nm.split(" ")[0] || "खाता").slice(0, 8) : "खाता"; });
     var wrap = document.querySelector("[data-home], #pasand, #khata"); if (!wrap) return;
     var host = document.getElementById("khata") || (document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode);
     if (!host || !window.KC_FB) return;
@@ -856,7 +858,7 @@
     if (why === "fav" && n < 2) return;
     store.set("nudge", String(Date.now() + 7 * 864e5));
     setTimeout(function () {
-      if (document.getElementById("acc") || document.getElementById("shs")) return;
+      if (document.getElementById("acc") || document.getElementById("shs") || document.querySelector(".nudge")) return;
       var w = document.createElement("div"); w.className = "nudge noprint";
       w.innerHTML = '<b>🙏 हुकुम, अपना खाता बना लीजिए</b><span>आपकी पसंद, प्लेलिस्ट और रुचि हमेशा सुरक्षित रहेगी — फ़ोन बदलें तब भी।</span><div><button type="button" class="ny">✨ खाता बनाएँ</button><button type="button" class="nn">अभी नहीं</button></div>';
       document.body.appendChild(w);
@@ -1011,12 +1013,27 @@
     var no = standalone() || store.get("inst", "") === "done", hide = no || Date.now() < +store.get("instx", "0"), bs = document.querySelectorAll(".inst");
     document.documentElement.classList.toggle("noinst", no);
     [].forEach.call(document.querySelectorAll(".instbtn"), function (b) { b.hidden = no; });
+    [].forEach.call(document.querySelectorAll(".happ"), function (b) { b.lastChild.textContent = no ? "ऐप है ✓" : "ऐप सेव"; b.setAttribute("aria-label", no ? "ऐप फ़ोन में सेव है" : "ऐप के रूप में सेव करें"); });
+    if (!no) yaad();
     if (bs.length) { if (hide) [].forEach.call(bs, function (b) { b.remove(); }); return; }
     if (hide) return;
     var art = document.querySelector("#flow article .xb"); if (!art) return; // बाकी पेजों पर सिर्फ़ चिरजा के बाद — पढ़ने के बीच नहीं
     var b = document.createElement("div"); b.className = "inst noprint";
     b.innerHTML = '<span class="ii">माँ</span><span class="it"><b>इसे ऐप की तरह सेव करें</b><small>फ़ोन में रहेगा · बिना नेट भी खुलेगा</small></span><button class="go1" type="button" data-inst>सेव करें</button><button class="ix" type="button" aria-label="बंद करें">✕</button>';
     art.appendChild(b);
+  }
+  /* v99: ऐप सेव की याद. पहली बार 25 सेकंड या दूसरा पेज; "अभी नहीं" पर 1, 3, फिर हर 7 दिन. गाना बजे, कोई खिड़की खुली हो, लिख रहे हों या जागरण में: नहीं */
+  function vyast() { var A = window.__kcAU; return (A && !A.paused) || document.hidden || OV.length || document.querySelector("#acc,.sheet,.nudge,#jagran") || document.querySelector("iframe") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName); }
+  function yaad() {
+    if (window.__kcYD || Date.now() < +store.get("yaad", "0")) return; window.__kcYD = 1;
+    var pj = 0; try { pj = +(sessionStorage.getItem("pj") || 0) + 1; sessionStorage.setItem("pj", pj); } catch (e) {}
+    var bar = 0; (function dekho(ms) { setTimeout(function () {
+      if (!live() || standalone() || store.get("inst", "") === "done") return; if (vyast()) { if (++bar < 20) dekho(15000); return; }
+      var n = +store.get("yaadn", "0"), w = document.createElement("div"); w.className = "nudge yaad noprint"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "ऐप सेव करें");
+      w.innerHTML = '<img src="/icon-192.png" alt="" width="52" height="52"><span><b>इसे फ़ोन में ऐप बनाकर रखिए</b><small>अगली बार नाम ढूँढना नहीं पड़ेगा, एक टैप में माँ की चिरजाएँ। बिना नेट भी खुलेगा।</small></span><div><button type="button" class="ny">ऐप सेव करें</button><button type="button" class="nn">अभी नहीं</button></div>';
+      store.set("yaad", String(Date.now() + [1, 3, 7][Math.min(2, n)] * 864e5)); store.set("yaadn", String(n + 1)); document.body.appendChild(w); ga("app_yaad", { baar: n + 1 });
+      w.querySelector(".ny").onclick = function () { w.remove(); doInstall(); }; w.querySelector(".nn").onclick = function () { w.remove(); };
+    }, ms); })(pj > 1 ? 6000 : 25000);
   }
   function doInstall(k) { // पेज अभी-अभी खुला हो तो Chrome का मौक़ा आने तक 2 सेकंड रुको, फिर कदम
     if (!window.__kcDP && "onbeforeinstallprompt" in window && (k || performance.now() < 6000) && (k || 0) < 10) { setTimeout(function () { doInstall((k || 0) + 1); }, 200); return; }
@@ -1027,13 +1044,16 @@
     else if (ios) steps = ["नीचे बीच में <b>शेयर ⬆</b> बटन दबाएँ।", "सूची में <b>होम स्क्रीन पर जोड़ें</b> (Add to Home Screen) चुनें।", "ऊपर <b>जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
     else steps = ["ऊपर दाएँ Chrome का <b>⋮</b> मेन्यू दबाएँ।", "<b>ऐप इंस्टॉल करें</b> या <b>होम स्क्रीन में जोड़ें</b> चुनें।", "<b>इंस्टॉल / जोड़ें</b> दबाएँ — फ़ोन में ‘चिरजाएँ’ ऐप आ जाएगा।"];
     var sh = document.createElement("div"); sh.className = "sheet";
-    sh.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b>📲 फ़ोन में ऐप की तरह सेव करें</b><ol class="isteps">' + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>' + (inapp ? "" : '<button class="btn sm isdone" type="button">✓ मैंने सेव कर लिया</button>');
+    var kr = inapp && /Android/.test(ua) ? '<a class="btn krm" href="intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end">Chrome में खोलें</a>' : ""; // WhatsApp के अंदर से सीधे Chrome
+    sh.innerHTML = '<button class="sx" aria-label="बंद करें">✕</button><b>📲 फ़ोन में ऐप की तरह सेव करें</b>' + kr + '<ol class="isteps">' + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>' + (inapp ? "" : '<button class="btn sm isdone" type="button">✓ मैंने सेव कर लिया</button>');
     document.body.appendChild(sh);
     function shut() { sh.remove(); ovShut(shut); } ovOpen(shut);
     sh.onclick = function (e) { if (e.target.closest(".isdone")) { instDone(); shut(); } else if (e.target.closest(".sx")) shut(); };
   }
   docOn("click", function (e) {
     if (!e.target.closest) return;
+    if (e.target.closest("[data-app]")) { e.preventDefault(); if (document.documentElement.classList.contains("noinst")) toast(standalone() ? "आप ऐप में ही हैं" : "ऐप फ़ोन में सेव है, होम स्क्रीन पर ‘चिरजाएँ’ देखिए"); else doInstall(); return; }
+    if (e.target.closest(".hacc") && window.KC_FB) { e.preventDefault(); openAcc(); return; }
     if (e.target.closest("[data-inst],.instbtn")) { e.preventDefault(); doInstall(); return; }
     if (e.target.closest(".inst .ix")) { store.set("instx", String(Date.now() + 30 * 864e5)); var b = document.querySelector(".inst"); if (b) b.remove(); }
   });
