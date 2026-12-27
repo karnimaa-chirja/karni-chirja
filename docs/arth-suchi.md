@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 3159 छंदों के नीचे है, **6834 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 3395 छंदों के नीचे है, **6598 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -11,7 +11,6 @@
 | वीर सतसई | suryamal-mishran/veer-satsai | 288 | 0 | 288 |
 | छपनां रो छन्द | umardan-lalas/chhapna-ro-chhand | 263 | 0 | 263 |
 | पांडव यशेन्दु चन्द्रिका | swarupdas-swami/pandav-yashendu-chandrika | 1644 | 1390 | 254 |
-| देवी चरित | budhsingh-sindhayach/devi-charit | 235 | 0 | 235 |
 | जसवंत जस जलद | umardan-lalas/jasvant-jas-jalad | 169 | 0 | 169 |
 | प्राचीन डिंगळ गीत | anek-kavi/dingal-geet | 164 | 0 | 164 |
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
@@ -156,7 +155,6 @@
 | आपरी ओलखाण | umardan-lalas/aapri-olkhan | 2 | 0 | 2 |
 | सूर्यमल्ल स्तुति | ganeshpuri-swami/suryamal-stuti | 2 | 1 | 1 |
 | भूरजी-बलजी रा कवित्त | hinglajdan-kaviya/bhurji-balji-kavitt | 14 | 13 | 1 |
-| सालगिरह शतक | hinglajdan-kaviya/salgirah-shatak | 102 | 101 | 1 |
 | चेतावणी रा चूंगट्या | kesari-singh-ji/chetavani-ra-chungatya | 13 | 12 | 1 |
 | महाभारत का प्राकृतिक नीति-पाठ | kesari-singh-ji/mahabharat-niti-path | 1 | 0 | 1 |
 | मन को उपदेश | saman-bai/man-ko-updesh | 1 | 0 | 1 |

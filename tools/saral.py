@@ -16,8 +16,9 @@ def padho(k, i):
         if l[0] == "@": z = int(l[1:]) - 1; continue
         if l[0] == "%": shrey = l[1:].strip(); continue  # आगे के अर्थ किस संपादक/टीकाकार के अर्थ पर हैं; "%" अकेला = हमारा अपना
         n, bh, *sh = l.split("|"); C = [j for j, x in enumerate(M[z]["p"]) if "l" in x]; J = [C[int(n[1:]) - 1]] if n[:1] == "#" else [j for j in C if ank(M[z]["p"][j].get("n")) == ank(n)]  # "#5" = भाग का पाँचवाँ छंद (जहाँ अंक दोहराए हों)
-        assert len(J) == 1 and (z, n) not in dekha and bh.strip(), f"{f.name} पंक्ति {no}: अंक {n} के {len(J)} छंद"
-        dekha.add((z, n)); R.append([z, J[0], {"sr": "a", "x": (f"भावार्थ ({shrey} के अर्थ के आधार पर): " if shrey else "भावार्थ: ") + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])
+        assert len(J) == 1 and (z, n) not in dekha and (bh.strip() or (sh and sh[0].strip())), f"{f.name} पंक्ति {no}: अंक {n} के {len(J)} छंद"
+        dekha.add((z, n))
+        if bh.strip(): R.append([z, J[0], {"sr": "a", "x": (f"भावार्थ ({shrey} के अर्थ के आधार पर): " if shrey else "भावार्थ: ") + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])  # भावार्थ ख़ाली = टीकाकार का अर्थ पहले से है, हम सिर्फ़ कठिन शब्द जोड़ रहे हैं (v101)
         if sh and sh[0].strip():
             W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
             R.append([z, J[0], {"sr": "s", "x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
@@ -30,7 +31,7 @@ def ginti():
     for f in sorted((S / "rachna").glob("*/*.json")):
         d = json.loads(f.read_text(encoding="utf-8")); k = f.parent.name, f.stem
         if d.get("गद्य"): continue
-        T = {(z, j) for z, x in enumerate(d["खंड"]) for j, y in enumerate(x["p"]) if "l" in y}; H = {(a, b) for a, b, _ in padho(*k)}
+        T = {(z, j) for z, x in enumerate(d["खंड"]) for j, y in enumerate(x["p"]) if "l" in y}; H = {(a, b) for a, b, x in padho(*k) if x["sr"] == "a"}
         a = S / f"arth/{k[0]}/{k[1]}.json"
         if a.exists() and not d.get("पुस्तक"): H |= {(q[0], q[1]) for q in json.loads(a.read_text(encoding="utf-8"))["p"] if set(q[2]) & {"x", "l"}}
         L.append(("/".join(k), d["शीर्षक"], len(T), len(T & H)))
