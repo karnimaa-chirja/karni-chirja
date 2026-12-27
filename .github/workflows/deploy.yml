@@ -8,9 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/suchna.py pehle  # v89: IndexNow (docs/pahunch-prompt.md)
+        continue-on-error: true
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           projectId: karni-chirja
+      - run: python3 tools/suchna.py baad
+        continue-on-error: true

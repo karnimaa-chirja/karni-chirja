@@ -310,13 +310,16 @@ def crumb_ld(*items):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate((("मुख्य", "/"),) + items)]}, ensure_ascii=False) + "</script>"
 gin = lambda n: f"{n} चिरजा" if n == 1 else f"{n} चिरजाएँ"
+STT = {}
+GSC = "".join(f'<meta name="google-site-verification" content="{x_}">' for x_ in [json.loads((ROOT / "data/site.json").read_text(encoding="utf-8")).get("google", "")] if x_)  # v89: Search Console
+import khojnam; KHOJ_MAA = {f"/c/{c['n']}/": " और ".join(khojnam.maa(DN.get(t_, t_)) for t_ in c["tags"][:2]) for c in D}
 def page(path, title, desc, body, extra_head="", og=None):
     body = _NB.sub(r'\1\2<span class="nb">\3</span>\4</span>', body)  # v54: "॥४॥" अपने आख़िरी शब्द के साथ ही रहे
     body = _re0.sub(r'<div class="hz">.*?</div>', lambda m: HZH if path == "/" else HZ, body, count=1)  # v40: हर पेज की ऊपर की पट्टी एक जैसी
     if _re0.search(r'class="?hsub', body):
         body = body.replace('<header class="top"', '<header class="top hs2"', 1)
     body = ui.emo(_re0.sub(r'<h1>[^\w<]+(?=\w)', '<h1>', body))
-    canon = SITE + path
+    canon = SITE + path; stt = khojnam.title(path, title, NAME, KHOJ_MAA.get(path, "")); STT[stt] = STT.get(stt, 0) + 1; stt += f" · {STT[stt]}" if STT[stt] > 1 else ""; ot = title  # v89: <title> खोज के लिए, og:title वही पुराना
     og = og or OGMAP.get(path)
     ogt = (f'<meta property="og:image" content="{og}"><meta property="og:image:width" content="480"><meta property="og:image:height" content="360">' if og and og.startswith("http") else  # कलाकार: उनके वीडियो का YouTube थंबनेल
            f'<meta property="og:image" content="{SITE}{og}?v={ASSET_V}"><meta property="og:image:width" content="{OGW}"><meta property="og:image:height" content="{OGH}">' if og else
@@ -327,12 +330,12 @@ def page(path, title, desc, body, extra_head="", og=None):
     doc = f"""<!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<title>{e(stt)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#8C2F1B">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(ot)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large">
-<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{pre}{GA_HEAD}{extra_head}
+<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{pre}{GA_HEAD}{GSC if path == "/" else ""}{extra_head}
 <script>if(/github\.io$/.test(location.hostname))location.replace("{SITE}"+location.pathname.replace(/^\/[^\/]+/,"")+location.search+location.hash);try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
 </head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={JS_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
@@ -567,12 +570,12 @@ def xsum(c):
     return "कलाकार और जुड़ी चिरजाएँ"
 for c in D:
     n = c["n"]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": f"Karni Mata Chirja {n}", "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "MusicComposition", "name": f"चिरजा {n} — {c['t']}", "alternateName": [khojnam.roman(c["t"]), f"Karni Mata Chirja {n}"], "genre": "चिरजा", "inLanguage": "raj", "about": [{"@type": "Thing", "name": t + (" माता" if t != "माताजी" else "")} for t in c["tags"]], "lyrics": {"@type": "CreativeWork", "text": "\n".join(l for s_ in c["s"] for l in s_["l"])}, "url": f"{SITE}/c/{n}/", "isPartOf": {"@type": "Book", "name": NAME}}, ensure_ascii=False)
     nav = (f'<a href="/c/{n-1}/">← {n-1}</a>' if n > 1 else "") + '<a href="/chirja/">सूची</a>' + (f'<a href="/c/{n+1}/">{n+1} →</a>' if n < len(D) else "")
     body = (f'<header class="top"><a class="back" href="/chirja/" data-go aria-label="सूची">‹</a><div class="tt">{JAI}<h1>चिरजा {n}</h1></div>{HZ}</header>'
             f'<div class="terbar noprint" id="tb"><b>टेर</b><div class="tm" id="tm"></div></div>'
             f'<div class="wrap"><div id="flow" data-total="{len(D)}">{article(c)}</div><noscript><div class="nav">{nav}</div></noscript><div class="fend">जय माँ करणी · सभी {len(D)} चिरजाएँ पूरी 🙏</div>{FOOT}</div>')
-    page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"चिरजा {n}: {c['t']} — {' और '.join(DN.get(t_, t_) for t_ in c['tags'])} की चिरजा के बोल, वीडियो और PDF। Karni Mata chirja {n} lyrics in Hindi/Rajasthani.", body,
+    page(f"/c/{n}/", f"चिरजा {n} — {c['t']} | {NAME}", f"{' '.join(l for s_ in c['s'] for l in s_['l'])[:110].rsplit(' ', 1)[0]}… चिरजा {n}: {' और '.join(DN.get(t_, t_) for t_ in c['tags'])} की चिरजा के पूरे बोल (लिरिक्स), वीडियो और PDF। {khojnam.roman(c['t'])} — {khojnam.roman(KHOJ_MAA[f'/c/{n}/'])} chirja lyrics.", body,
          f'<script type="application/ld+json">{ld}</script>' + crumb_ld(("चिरजाएँ", "/chirja/"), (f"चिरजा {n}", f"/c/{n}/")))
 
 # 🎵 कलाकार पेज — क्रम: ⭐ → प्राथमिकता → सबसे ज़्यादा सुने गए
@@ -1195,7 +1198,7 @@ def lastmod(u):
         parts = u.strip("/").split("/")
         return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else max(gdate("data/sahitya"), d_sang)
     return d_site
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in urls) + f"<url><loc>{SITE}/karni-chirja.pdf</loc></url></urlset>\n", encoding="utf-8")
+import sitemap; sitemap.likho(OUT, ROOT, SITE, urls, lastmod)  # v89: भागों में, हर पेज की सच्ची तारीख़; और IndexNow की चाबी
 # v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी
 _BB = "AhrefsBot SemrushBot MJ12bot DotBot BLEXBot DataForSeoBot PetalBot Bytespider SeekportBot serpstatbot Barkrowler ZoominfoBot Amazonbot meta-externalagent ImagesiftBot".split()
 (OUT / "robots.txt").write_text("".join(f"User-agent: {x_}\n" for x_ in _BB) + "Disallow: /\n\n" + "".join(f"User-agent: {x_}\n" for x_ in ("OAI-SearchBot", "PerplexityBot", "*")) + "Allow: /\n"
