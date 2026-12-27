@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 4855 छंदों के नीचे है, **5138 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 5247 छंदों के नीचे है, **4746 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -8,13 +8,11 @@
 | लावारासा | gopaldan-kaviya/lavarasa | 532 | 0 | 532 |
 | छन्द राउ जइतसी रउ | suja-vithu/jaitsi-chhand | 404 | 0 | 404 |
 | वचनिका राठौड़ रतनसिंघजी री | jaga-khidiya/ratansingh-vachanika | 302 | 0 | 302 |
-| छपनां रो छन्द | umardan-lalas/chhapna-ro-chhand | 263 | 0 | 263 |
 | पांडव यशेन्दु चन्द्रिका | swarupdas-swami/pandav-yashendu-chandrika | 1644 | 1390 | 254 |
 | जसवंत जस जलद | umardan-lalas/jasvant-jas-jalad | 169 | 0 | 169 |
 | प्राचीन डिंगळ गीत | anek-kavi/dingal-geet | 164 | 0 | 164 |
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
-| धर्म-कसौटी | umardan-lalas/dharm-kasauti | 129 | 0 | 129 |
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
 | मावड़िया मिजाज | bankidas-asiya/mavadiya-mijaj | 88 | 0 | 88 |
 | वैस वार्ता | bankidas-asiya/vais-varta | 77 | 0 | 77 |
