@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 2537 छंदों के नीचे है, **7456 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 2691 छंदों के नीचे है, **7302 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -73,7 +73,6 @@
 | तमाखू री ताड़ना | umardan-lalas/tamakhu-ri-tadna | 23 | 0 | 23 |
 | दयानन्द वन्दना | umardan-lalas/dayanand-vandana | 19 | 0 | 19 |
 | मोतिया रा सोरठा | raysingh-sandu/motiya-sortha | 18 | 0 | 18 |
-| बीसहथ रा सोरठा | ramnath-kaviya/beeshath-sortha | 18 | 1 | 17 |
 | ओलम्भा | umardan-lalas/olambha | 17 | 0 | 17 |
 | अवतरण अर प्रवाड़ां रो गीत | hinglajdan-kaviya/avataran-pravada | 17 | 1 | 16 |
 | महाराणा भीमसिंघ रा गीत | kisnaji-adha/bhimsingh-ra-geet | 16 | 0 | 16 |
@@ -89,39 +88,29 @@
 | दशावतार स्तुति | brahmanand-swami/dashavtar-stuti | 14 | 1 | 13 |
 | राधा रमण देव स्तुति | brahmanand-swami/radha-raman-stuti | 14 | 1 | 13 |
 | चारणों की प्राचीन दशा का दिग्दर्शन | kishorsingh-barhaspatya/charan-digdarshan | 13 | 0 | 13 |
-| श्री डूंगरेचियां रौ छंद | mehaji-vithu/dungrechi-chhand | 14 | 1 | 13 |
 | छंद खेतरपाळजी रौ | mehaji-vithu/khetarpal-chhand | 14 | 1 | 13 |
 | हेत हु की न करो तुम हांसी | pravin-sagar/het-hu-ki | 16 | 3 | 13 |
-| करणी माता रा छप्पय | bankidas-asiya/karni-chhappay | 13 | 1 | 12 |
-| करणी माता रा गीत | bankidas-asiya/karni-mata-ra-geet | 12 | 0 | 12 |
 | चाळकनेची चामुंडा | hamirdan-ratnu/chalkanechi-chamunda | 13 | 1 | 12 |
 | बिरवड़ीजी रा छंद | kandas-mehdu/birwadi-chhand | 13 | 1 | 12 |
 | हनुमान वंदना | kandas-mehdu/hanuman-vandana | 13 | 1 | 12 |
 | चाळकनेची रास रमण रा छप्पय | kriparam-khidiya/chalkanechi-raas | 13 | 1 | 12 |
-| जयो रंग करन्नल मात रमै | mehaji-vithu/rang-karnal | 13 | 1 | 12 |
 | शारदा स्तुति | pravin-sagar/sharda-stuti | 13 | 1 | 12 |
 | दासी द्वादशी | umardan-lalas/dasi-dwadashi | 12 | 0 | 12 |
 | जगदम्बा से अरज | akshaysingh-ratnu/jagdamba-se-araj | 11 | 0 | 11 |
-| भवानी नमो | hinglajdan-kaviya/bhavani-namo | 12 | 1 | 11 |
 | रजपूताणी: तब और अब | kesari-singh-ji/rajputani-tab-ab | 11 | 0 | 11 |
 | बारहमासा | pingalshi-narela/barahmasa | 12 | 1 | 11 |
 | बैराग्य-बचन | umardan-lalas/vairagya-bachan | 11 | 0 | 11 |
 | वेदना | anek-kavi/krishnasingh-vedna | 10 | 0 | 10 |
 | रासाष्टक — छंद रेणकी | brahmanand-swami/rasashtak-renki | 11 | 1 | 10 |
 | महाराजा रायसिंघ रा गीत | dursa-adha/raisingh-ra-geet | 10 | 0 | 10 |
-| खूबड़जी री स्तुति | gangaram-bogsa/khoobad-stuti | 11 | 1 | 10 |
 | सोमनाथ महादेव स्तुति | gangaram-bogsa/somnath-stuti | 11 | 1 | 10 |
-| इंद्र बाईसा रो शिखरणी छंद | hinglajdan-kaviya/indra-baisa-shikharini | 11 | 1 | 10 |
 | गीत घोड़ी री तारीफ रो | mahadan-mehdu/ghodi-geet | 11 | 1 | 10 |
-| जगदंबा स्तवन | vajmal-mehdu/jagdamba-stavan | 11 | 1 | 10 |
 | श्री सिद्धेश्वर महादेव स्तुति | brahmanand-swami/siddheshwar-stuti | 10 | 1 | 9 |
-| देवां दातारां जूझारां री स्तुति | hamirdan-ratnu/dev-datar-stuti | 10 | 1 | 9 |
 | हरि बिन गयौ जमारौ हार | prithviraj-rathore/hari-bin-jamaro | 9 | 0 | 9 |
 | सूर्यमल्लजी मीसण रा मरसिया | ramnath-kaviya/suryamal-marsiya | 10 | 1 | 9 |
 | आउवा सत्याग्रह | suryamal-mishran/aauwa-satyagrah | 9 | 0 | 9 |
 | दुव सेन उदग्गन | suryamal-mishran/duv-sen-udaggan | 18 | 9 | 9 |
 | हित री बात | umardan-lalas/hit-ri-baat | 9 | 0 | 9 |
-| नमो चंडिका रूप चाळक्कनेची | vajmal-mehdu/chalkanechi-chandika | 10 | 1 | 9 |
 | लखमणजी रा छंद | aasaji-rohadiya/lakhman-chhand | 9 | 1 | 8 |
 | नीति रा गीत | bankidas-asiya/niti-ra-geet | 8 | 0 | 8 |
 | ध्यान चिंतामणि घनश्यामाष्टक | brahmanand-swami/ghanshyam-ashtak | 8 | 0 | 8 |
@@ -137,7 +126,6 @@
 | ચારણ દેવો આવો! | dula-kag/charan-devo-aavo | 7 | 0 | 7 |
 | लाडकड़ो वर | dula-kag/ladkado-var | 7 | 0 | 7 |
 | भूरजी-बलजी रो गीत | hinglajdan-kaviya/bhurji-balji-geet | 8 | 1 | 7 |
-| श्री करणी अष्टपदी | kishorsingh-barhaspatya/ashtapadi | 8 | 1 | 7 |
 | पांतरिया बाट नपीरां पीहर | opa-adha/pantariya-baat | 7 | 0 | 7 |
 | दुर्गादास राठौड़ रो गीत | tejsi-khidiya/durgadas-geet | 8 | 1 | 7 |
 | हनुमान अष्टक | umardan-lalas/hanuman-ashtak | 8 | 1 | 7 |
@@ -150,11 +138,8 @@
 | काफी — संत-संगत के पद | brahmanand-swami/kafi | 8 | 3 | 5 |
 | લાગો મને નટવરથી નેડો | brahmanand-swami/natwar-nedo | 6 | 1 | 5 |
 | शब्दालंकार सवैया | brahmanand-swami/shabdalankar-savaiya | 6 | 1 | 5 |
-| माताजी रो गीत सुपंखरो | chainji-sandu/supankhro | 6 | 1 | 5 |
-| देशाणराय रो गीत | chauth-vithu/deshanrai-geet | 6 | 1 | 5 |
 | मुकंददास दधवाड़िया री वीरता रो गीत | himmata-dholi/mukanddas-geet | 7 | 2 | 5 |
 | गीत वांमणावतार रौ | nandan-barhath/vaman-avtar | 6 | 1 | 5 |
-| खोडियार माताजी री स्तुति | pingalshi-narela/khodiyar-stuti | 6 | 1 | 5 |
 | काली स्तवन | pravin-sagar/kali-stavan | 6 | 1 | 5 |
 | गुरु जांभोजी रा छप्पय | alunath-kaviya/jambhoji-chhappay | 10 | 6 | 4 |
 | गीत दुर्गादास राठौड़ रो | bankidas-asiya/durgadas-ra-geet | 4 | 0 | 4 |
@@ -163,13 +148,11 @@
 | माया पंचक | brahmanand-swami/maya-panchak | 5 | 1 | 4 |
 | गीत अकबर बादसाह रो | dursa-adha/akbar-ro-geet | 4 | 0 | 4 |
 | गीत: दळिद्र री पुकार | dursa-adha/daliddar-ri-pukar | 4 | 0 | 4 |
-| आई शैणल मां रो गीत | nathuram-lalas/shainal-geet | 5 | 1 | 4 |
 | गीत: जोवन कारमो रे | opa-adha/joban-karmo | 4 | 0 | 4 |
 | शिव वंदना | pravin-sagar/shiv-vandana | 5 | 1 | 4 |
 | गीत सांदू रामै रो | prithviraj-rathore/ramaji-sandu-ro-geet | 4 | 0 | 4 |
 | बनासा री मदील मिजाज करे छै | saman-bai/banasa-madeel | 5 | 1 | 4 |
 | मनहर: सेवक, राजा और पंजाब-केसरी | anek-kavi/jawansingh-manhar | 3 | 0 | 3 |
-| करणीजी रो गीत | hukmichand-khidiya/karni-geet | 4 | 1 | 3 |
 | गीत हंसावळो | isardas-ji/hansavalo-geet | 4 | 1 | 3 |
 | शाहपुरा रै राजा उम्मेदसिंह नै कह्यो गीत | karnidan-kaviya/shahpura-geet | 4 | 1 | 3 |
 | ध्रुव स्तुति | narharidas-barhath/dhruv-stuti | 4 | 1 | 3 |

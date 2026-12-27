@@ -1341,6 +1341,28 @@
       box.innerHTML = (h || '<p class="ush2">इस छंद का अर्थ अभी उपलब्ध नहीं है।</p>') + '<a class="rcfull" href="' + u + '">पूरा छंद-पेज (भेजें · पसंद · PDF) ›</a>';
     }).catch(function () { location.href = u; });
   });
+  /* v97: पूरे ग्रंथ वाले पेज पर सारे अर्थ एक साथ. हरिरस और देवियांण (रोज़ का पाठ) में छिपे, बाकी में दिखते हैं */
+  var AJ = null;
+  function applyArtJ() {
+    var b = document.querySelector("[data-artj]"); if (!b) return;
+    var n = b.hasAttribute("data-nitya"), on = store.get(n ? "arth" : "arq", n ? "0" : "1") === "1";
+    b.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); b.setAttribute("aria-pressed", on ? "true" : "false");
+    [].forEach.call(document.querySelectorAll(".rca"), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll("a.rcn.on"), function (x) { x.classList.remove("on"); });
+    if (!on) return;
+    var u = b.getAttribute("data-artj"); if (!AJ || AJ.u !== u) AJ = { u: u, p: fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }) };
+    return AJ.p.then(function (J) {
+      [].forEach.call(document.querySelectorAll(".rc"), function (rc) {
+        var a = rc.querySelector("a.rcn"), h = a && J[a.getAttribute("href")], nx = rc.nextElementSibling; if (!h || nx && nx.classList.contains("rca")) return;
+        var d = document.createElement("div"); d.className = "rca"; d.innerHTML = h; rc.parentNode.insertBefore(d, nx); a.classList.add("on");
+      });
+    }).catch(function () { AJ = null; toast("अर्थ नहीं खुले, इंटरनेट देखकर फिर दबाइए"); });
+  }
+  docOn("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-artj]"); if (!b) return;
+    var k = b.hasAttribute("data-nitya") ? ["arth", "0"] : ["arq", "1"], G = document.querySelectorAll(".rc"), i = 0; while (i < G.length && G[i].getBoundingClientRect().bottom < 130) i++;
+    var el = i && G[i] ? G[i] : b, y = el.getBoundingClientRect().top, th = function () { scrollBy(0, el.getBoundingClientRect().top - y); };
+    store.set(k[0], store.get(k[0], k[1]) === "1" ? "0" : "1"); var p = applyArtJ(); if (p) p.then(th); else th();
+  });
   /* v28: प्लेयर को उठाकर कहीं भी ले जाओ — जगह फ़ोन में याद */
   function placeP(el, key) {
     var p = null; try { p = JSON.parse(store.get(key, "null")); } catch (e) {}
@@ -2252,23 +2274,24 @@
 
   /* ---------- साहित्य: पेज पहले से बने हैं, सिर्फ़ बटन चलाने हैं ---------- */
   /* ---------- साहित्य: अर्थ छुपे/दिखें (पाठक साहित्य की तरह पढ़े, चाहे तो अर्थ खोले) ---------- */
-  function arthOn() { return store.get("arth", "0") === "1"; }
+  function arthOn() { var b = document.getElementById("arb"), n = !b || b.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "1") === "1"; } // v97: हरिरस, देवियांण (रोज़ का पाठ) में अर्थ छिपा, बाकी सब में दिखता है
   function applyArth(root) {
     var on = arthOn();
     [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
-    var bt = document.getElementById("arb"); if (bt) { bt.innerHTML = ic("book") + (on ? " अर्थ: दिख रहे" : " अर्थ: छुपे"); bt.classList.toggle("on", on); }
+    var bt = document.getElementById("arb"); if (bt) { bt.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); bt.classList.toggle("on", on); bt.setAttribute("aria-pressed", on ? "true" : "false"); }
   }
   function applyArt2() { // v73: पुरानी रचनाओं और कोश में अर्थ छंद के नीचे खुला रहता है; चाहें तो छुपाएँ
     var on = store.get("arq", "1") === "1"; document.documentElement.classList.toggle("noar", !on);
-    [].forEach.call(document.querySelectorAll("[data-artg]"), function (b) { b.innerHTML = ic("book") + (on ? " अर्थ छुपाएँ" : " अर्थ दिखाएँ"); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    [].forEach.call(document.querySelectorAll("[data-artg]"), function (b) { b.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   }
   docOn("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-artg]"); if (!b) return;
-    var y = b.getBoundingClientRect().top; store.set("arq", store.get("arq", "1") === "1" ? "0" : "1"); applyArt2(); scrollBy(0, b.getBoundingClientRect().top - y);
+    var G = document.querySelectorAll(".gr .gc"), i = 0, el = b; while (i < G.length && G[i].getBoundingClientRect().bottom < 130) i++; if (i && G[i]) el = G[i]; // ऊपर दिख रहा छंद अपनी जगह रहे
+    var y = el.getBoundingClientRect().top; store.set("arq", store.get("arq", "1") === "1" ? "0" : "1"); applyArt2(); scrollBy(0, el.getBoundingClientRect().top - y);
   });
   docOn("click", function (e) {
     if (!e.target.closest || !document.querySelector("[data-sahitya]")) return;
-    if (e.target.closest("#arb")) { store.set("arth", arthOn() ? "0" : "1"); applyArth(); return; }
+    var ab = e.target.closest("#arb"); if (ab) { store.set(ab.hasAttribute("data-nitya") ? "arth" : "arq", arthOn() ? "0" : "1"); applyArth(); return; }
     var m = e.target.closest(".mool");
     if (m && !e.target.closest("a")) { var d = m.parentNode.querySelector("details.arth"); if (d) { d.open = !d.open; if (d.open) setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30); } }
   });
@@ -2301,7 +2324,7 @@
     }).catch(function () {});
   }
   function sahitya() {
-    var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); applyArt2(); decorateSah(); sahityaFlow();
+    var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); applyArt2(); applyArtJ(); decorateSah(); sahityaFlow();
     var sheet = null;
     function closeSheet() { if (sheet) { sheet.remove(); sheet = null; ovShut(closeSheet); } }
     docOn("click", function (e) {

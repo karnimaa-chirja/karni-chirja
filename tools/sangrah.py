@@ -338,7 +338,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छुपाएँ</button></div>' if na > 1 else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छिपाएँ</button></div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         def sir(h2, sub, su, st, bhag_=None):

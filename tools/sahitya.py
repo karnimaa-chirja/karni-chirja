@@ -270,7 +270,13 @@ def crumbs(*parts):
 
 
 SRCNOTE = '<small class="srcn">गुजराती स्रोत (पाठ ख) से · महादान जी का पाठ मिलने पर बदलेगा</small>'
-CTL = '<div class="ctl noprint"><button id="arb" aria-label="अर्थ दिखाएँ या छुपाएँ">📖 अर्थ: छुपे</button><button data-sh="sheet" type="button" aria-label="भेजें — WhatsApp, लिंक, QR">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
+CTL = '<div class="ctl noprint"><button data-sh="sheet" type="button" aria-label="भेजें — WhatsApp, लिंक, QR">📤 भेजें</button><button class="fvb" id="fvs" data-fu="" aria-label="पसंद">♡ पसंद</button></div>'
+NITYA = {"hariras", "deviyaan"}  # v97 (विक्रम जी, 27-12-2026): रोज़ के पाठ, इनमें अर्थ छिपा खुलता है; बाकी हर जगह अर्थ दिखता है
+def ctl(b):
+    """अर्थ का बटन सिर्फ़ उस ग्रंथ में, जिसमें अर्थ है"""
+    if not any(c.get("व्याख्या") or c.get("शब्दार्थ") for _, c, _ in b.chh): return CTL
+    n = b.base.strip("/").split("/")[-1] in NITYA
+    return CTL.replace('noprint">', f'noprint"><button id="arb" type="button"{" data-nitya" if n else ""}>{"अर्थ दिखाएँ" if n else "अर्थ छिपाएँ"}</button>', 1)
 
 
 def toc_block(book, open_=False, here=None):
@@ -475,7 +481,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 read.append("".join(sec_) + "</section>")
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
-                   f'<div class="rread lyr">{"".join(read)}</div>' + \
+                   (f'<div class="ptx"><div class="artg artn noprint"><button type="button" data-artj="{b.base}arth.json"{" data-nitya" if b.base.strip("/").split("/")[-1] in NITYA else ""}>{"अर्थ दिखाएँ" if b.base.strip("/").split("/")[-1] in NITYA else "अर्थ छिपाएँ"}</button></div>' if "अर्थ ▾" in "".join(read) else "<div>") + f'<div class="rread lyr">{"".join(read)}</div></div>' + \
                    ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
@@ -518,12 +524,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                         f'<li><a href="{b.chh_url(n_)}"><span class="n">{e(str(c_["संख्या"]))}</span><span><span class="t">{e(plain(c_["मूल_पाठ"][0] if is_lines(c_["मूल_पाठ"]) else c_["मूल_पाठ"]))}</span><span class="tags">{e(chhand_label(c_))}</span></span><i class="cv">›</i></a></li>' for n_, c_ in kids_) + '</ul>'
                 nav = ((f'<a href="{b.k_url(ki-1)}">← पिछला</a>' if ki > 1 else "") + f'<a href="{b.base}">सूची</a>' +
                        (f'<a href="{b.k_url(ki+1)}">अगला →</a>' if ki < len(K) else ""))
-                inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (None, k["शीर्षक"])) + toc_block(b) + CTL +
+                inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (None, k["शीर्षक"])) + toc_block(b) + ctl(b) +
                          FLOW(b.k_url(ki), ki) + f'<article class="sbody">{body}</article></div><div class="nav">{nav}</div>')
                 put(b.k_url(ki), f'{k["शीर्षक"]} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}: {k["शीर्षक"]}', inner, pg,
                     back=b.base, h1=k["शीर्षक"], sub=d["शीर्षक"])
 
             # छंद पेज
+            AJ = {}  # v97: पूरे ग्रंथ वाले पेज के "अर्थ दिखाएँ" के लिए, माँगने पर ही उतरता है
             for n, c, ki in b.chh:
                 pg = Page()
                 lab = chhand_label(c)
@@ -546,18 +553,20 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 prev = f'<a href="{b.chh_url(n-1)}">← {e(chhand_label(b.chh[n-2][1]))}</a>' if n > 1 else f'<a href="{b.k_url(ki)}">← {e(K[ki-1]["शीर्षक"])}</a>'
                 nxt = f'<a href="{b.chh_url(n+1)}">{e(chhand_label(b.chh[n][1]))} →</a>' if n < len(b.chh) else f'<a href="{b.base}">सूची →</a>'
                 inner = (crumbs((f"/sahitya/{s.id}/", s.name), (b.base, d["शीर्षक"]), (b.k_url(ki), K[ki-1]["शीर्षक"]), (None, lab)) +
-                         toc_block(b, here=n) + CTL + FLOW(b.chh_url(n)) +
+                         toc_block(b, here=n) + ctl(b) + FLOW(b.chh_url(n)) +
                          f'<article>{prs}<div class="ahead"><span class="n">{c["संख्या"]}</span><div class="at"><h2 class="ctitle">{e(lab)}</h2>{SRCNOTE if c.get("स्रोत") == "पाठ ख" else ""}</div></div>' +
                          abtn(b, next((t_ for t_, p_, l_ in (b.d.get("ऑडियो") or {}).get("समय", []) if p_ == n), 0)) +
                          sbtn(b, n) + CHX(b, c) + f'<div class="st mool lyr">{mool}</div>' +
-                         ((f'<details class="arth"><summary>अर्थ देखें</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
+                         ((f'<details class="arth"{"" if b.base.strip('/').split('/')[-1] in NITYA else " open"}><summary>अर्थ</summary>' + (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb + '</details>') if (vyh or vyb or shb) else "") + extra +
                          f'</article></div><div class="nav">{prev}<a href="{b.base}">सूची</a>{nxt}</div>')
+                if vyh or vyb or shb: AJ[b.chh_url(n)] = re.sub(r'(<sup><a) [^>]*>', r"\1>", re.sub(r' id="[^"]*"', "", (f'<div class="st vy">{vyh}{vyb}</div>' if vyh or vyb else "") + shb))
                 ek = sum(chhand_label(x[1]) == lab for x in b.chh) < 2; pahli = plain((mp if is_lines(mp) else [mp])[0])[:34].rsplit(" ", 1)[0].strip(" ,।॥|")  # v70: एक ही नाम के कई छंद हों तो शीर्षक में पहली पंक्ति भी
                 put(b.chh_url(n), f'{lab}{"" if ek else ": " + pahli} — {d["शीर्षक"]} | साहित्य', f'{d["शीर्षक"]}, {lab}: ' + " ".join(plain(l) for l in (mp if is_lines(mp) else [mp]))[:150],
                     inner, pg, back=b.base, h1=lab, sub=d["शीर्षक"],
                     ld=[{"@context": "https://schema.org", "@type": "Chapter", "name": f'{d["शीर्षक"]} — {lab}', "position": n, "inLanguage": "raj", "url": SITE_ + b.chh_url(n),
                          "isPartOf": {"@type": "Book", "name": d["शीर्षक"], "url": SITE_ + b.base}},
                         bc(("साहित्य", "/sahitya/"), (s.name, f"/sahitya/{s.id}/"), (d["शीर्षक"], b.base), (lab, b.chh_url(n)))])
+            if AJ: (OUT / b.base.strip("/") / "arth.json").write_text(json.dumps(AJ, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     check(OUT, sants, checks)
     return urls
