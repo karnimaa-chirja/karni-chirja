@@ -399,6 +399,7 @@ if "--quick" not in sys.argv:
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(300)
             x = g.evaluate("""()=>{const h=document.querySelector('.top').getBoundingClientRect(),o=[];for(const q of ['.hacc','.happ','.aab','.usb']){const n=document.querySelectorAll('.top '+q),r=n[0]&&n[0].getBoundingClientRect();if(n.length!==1||r.width<40||r.height<40||r.right>innerWidth||r.bottom>h.bottom)o.push(q+n.length)}return o}""")
             if x: bad.append(f"ऊपर के बटन {u}: {x}")
+            if u == "/" and g.evaluate("[...document.querySelectorAll('.isr a')].some(a=>!a.pathname.startsWith('/sahitya/isardas-ji/'))"): bad.append("मुख्य पेज: ईसरदास जी की पट्टी में दूसरे कवि की रचना")
             g.close()
         for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)

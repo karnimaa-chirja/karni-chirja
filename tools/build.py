@@ -878,8 +878,11 @@ def pothi(b_, x="", ch=False):
 _bk = {b_.id: b_ for b_ in _books}
 GRANTH2 = '<div class="pthr">' + "".join(pothi(_bk[i_], f'<span><i class="pb">{ui.ic("play")}</i><span><strong>सुनें और साथ पढ़ें</strong><span data-pr="{i_}">{x_}</span></span></span>').replace('<a class="po"', f'<a class="po" data-sun="{i_}"') for i_, x_ in (("hariras", "पूरा पाठ · 71 मिनट"), ("deviyaan", "पूरा पाठ · 17 मिनट")) if i_ in _bk) + '</div>'
 _SR = {r_["id"]: r_ for r_ in sangrah.RC.values()}
-AMAR = '<div class="hs hbk2">' + "".join(pothi(b_, f'<small>{e(b_.d.get("कवि") or "")}</small>' if b_.d.get("कवि") else "", True) for b_ in _books if b_.id not in ("hariras", "deviyaan")) + '</div>'
-HBOOKS = sangrah.pattiyan(9)
+_KN = {b_.base: st_.name for st_ in sahitya.load(ROOT) for b_ in st_.books}  # v99: हर पोथी अपने ही कवि के नीचे
+_IS = [b_ for b_ in _books if "/isardas-ji/" in b_.base and b_.id not in ("hariras", "deviyaan")]
+AMAR = '<div class="hs hbk2 isr">' + "".join(pothi(b_, "", True) for b_ in _IS) + "".join(sangrah.po(r_, False) for r_ in sangrah.KRC["isardas-ji"]) + '</div>'
+CHAL = '<div class="ptt"><h3>आरती, चालीसा और वाणी</h3><a href="/sahitya/">सब ›</a></div><div class="hs hbk2">' + "".join(pothi(b_, f'<small>{e(_KN[b_.base])}</small>', True) for b_ in _books if "/isardas-ji/" not in b_.base) + '</div>'
+HBOOKS = sangrah.pattiyan(9) + CHAL
 SAMRAT = '<div class="hs smr">' + "".join(
     f'<div class="smc"><a href="/kalakar/{k}/" aria-label="{e(KAL[k]["नाम"])}">{kav(k)}</a><div class="smx"><a href="/kalakar/{k}/"><b>{e(KAL[k]["नाम"])}</b><small>{KCNT[k]} वीडियो · {vfmt(KVIEWS[k])} बार सुने गए</small></a>'
     f'<div class="smb"><a class="go" href="/kalakar/{k}/" data-plg="{k}">{ui.ic("play")} सब सुनें</a>' + (f'<a href="/special/?g={k}">★ साथ गाएँ</a>' if k in SPK else "") + '</div></div></div>' for k in SAMR if KCNT.get(k)) + '</div>'

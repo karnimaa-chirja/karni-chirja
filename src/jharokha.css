@@ -480,3 +480,4 @@ html.bw .yaad{border:3px solid #000}
 html.dark .pn,html.dark .cov.cf{filter:brightness(.86)}
 html.bw .pn,html.bw .cov.cf{background:#fff!important;color:#000;box-shadow:0 0 0 2px #000!important}
 @media (max-height:480px) and (orientation:landscape){:root{--hd:46px}.top .jai,.top.hs2 .jai,.hb1 small{display:none}}
+.isr{margin-top:16px}
