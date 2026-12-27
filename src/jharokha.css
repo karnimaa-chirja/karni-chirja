@@ -427,3 +427,5 @@ html.bw .gr .mtl,html.bw .jld .gtp{background:#fff;border:2px solid #000;border-
 
 /* v96 छंद के नीचे: भावार्थ, कठिन शब्द, विचार (tools/saral.py) */
 .mtl.sr-s{background:none;border-left-color:var(--line);font-size:.94em;margin-top:0}.mtl.sr-v{background:none;border-left:3px dotted var(--mute);font-size:.94em;color:var(--mute);margin-top:0}
+.mtl.sr-p{background:none;border-left-color:var(--line);font-size:.94em;margin-top:0}
+.shry{margin-top:0;padding:10px 16px}.shry div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:4px 0;font-size:15px;line-height:1.55}.shry dt{color:var(--mute)}.shry dd{margin:0;font-weight:600}

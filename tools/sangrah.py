@@ -174,11 +174,22 @@ def abhar(r):
     t = e(r["आभार"]).replace("kagsahitya.org", '<a href="https://kagsahitya.org/" target="_blank" rel="noopener">kagsahitya.org</a>')
     return (f'<div class="box kgab"><p><b>आभार:</b> {t}</p><p>यह साइट निःशुल्क है। इस रचना के बारे में लेखक का परिवार या कोई भी कुछ कहना चाहे, तो सीधे विक्रम चारण को फ़ोन करें: <a href="tel:+919509553600">9509553600</a></p></div>')
 def mool(r): return bool(r.get("मूल_विचार", KV[r["कवि"]].get("मूल_विचार")))  # भगवान या संत की सीधी वंदना पर false
+def shrey(r):
+    """v96 (विक्रम जी): किसकी मेहनत है, वह सबसे ऊपर: मूल कवि, अर्थ लिखने वाले, पुस्तक और संपादक, भेजने वाले"""
+    y = r["कवि"], r["id"]; p = r.get("पुस्तक") or {}; L = [("मूल कवि", KV[r["कवि"]]["नाम"])] if r["कवि"] != "anek-kavi" else []
+    a = r.get("अर्थकार") or ARTHK.get(y, ""); n = sum(j != -1 and bool(set(b) & {"x", "l"}) and "sr" not in b for _, j, b in ARTH.get(y, []))
+    if a: L.append(("अर्थ और टिप्पणी", a))
+    elif n > 2 and not p: L.append(("अर्थ और टिप्पणी", "लिखने वाले का नाम स्रोत में नहीं मिला। आपको पता हो तो 9509553600 पर बताएँ, नाम जोड़ेंगे।"))
+    if y in SARAL: L.append(("सरल भावार्थ", "Claude (AI) ने इस साइट के लिए लिखा"))
+    if p: L.append(("पुस्तक", f'{p["नाम"]}, {p["साल"]}')); L += [("संपादक", p["संपादक"])] if p.get("संपादक") else []
+    if r.get("श्रेय"): L.append(("पाठ", r["श्रेय"]))
+    elif r.get("भेजा"): L.append(("भेजने वाले", ", ".join(r["भेजा"][:2])))
+    return '<dl class="box shry">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in L) + "</dl>" if len(L) > 1 else ""
 def parichay(r):
     """v77: रचना का छोटा परिचय (हमारे शब्दों में) और लंबी रचना में सीधे किसी छंद पर जाने के बटन"""
     P = "".join(f"<p>{e(x)}</p>" for x in r.get("परिचय", [])) + (f'<p class="mv">{MOOL}</p>' if mool(r) else "")
     J = "".join(f'<a class="chip" href="#c{n}">{n}</a>' for n in range(1, r["छंद"], 50)) if r.get("पुस्तक") and r["छंद"] > 150 and len(r["खंड"]) == 1 else ""
-    return (f'<div class="box kprc">{P}</div>' if P else "") + (f'<nav class="rtoc chj noprint" aria-label="सीधे इस छंद पर">{J}</nav>' if J else "")
+    return shrey(r) + (f'<div class="box kprc">{P}</div>' if P else "") + (f'<nav class="rtoc chj noprint" aria-label="सीधे इस छंद पर">{J}</nav>' if J else "")
 
 
 def card(r, kavi=True):
@@ -307,7 +318,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         k = KV[r["कवि"]]; b = base(r); M = r["खंड"]; bahu = len(M) > 1
         ENT.append(["book", b, r["शीर्षक"], f'{k["नाम"]} · {r["विधा"]}', " ".join([r.get("उपशीर्षक", ""), k["छोटा"], "ग्रंथ" if r["छंद"] > 60 else ""])])
         arthk = r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")
-        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और ‘विचार’ Claude (AI) ने लिखे हैं, कवि के नहीं हैं; गलती दिखे तो बताएँ.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
+        srot = abhar(r) + f'<p class="gsrc">मूल पाठ: {e(k["नाम"])}.' + (f' अर्थ और टिप्पणी: {e(arthk)}.' if arthk else "") + (' हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग Claude (AI) ने लिखे हैं, कवि के नहीं हैं; गलती दिखे तो बताएँ.' if (r["कवि"], r["id"]) in SARAL else "") + (kitab(r["पुस्तक"]) if r.get("पुस्तक") else ' पहले प्रकाशित: charans.org.') + (f' {e(r["श्रेय"])}.' if r.get("श्रेय") else f' भेजने वाले: {e(", ".join(r["भेजा"][:2]))}.' if r.get("भेजा") else "")
         bhai = [x for x in KRC[k["id"]] if x is not r]; dusre = lambda L: [x for x in L if x["कवि"] != k["id"]]
         saath = dusre(x for sl in r["माँ"] if sl != "mataji" for x in maa_rachna(sl)) or dusre(x for v in r["विषय"] if v != "shakti-stuti" for x in vrachna(v)) or dusre(x for v in r["विषय"] for x in vrachna(v))
         saath = list({id(x): x for x in saath}.values())[:10]

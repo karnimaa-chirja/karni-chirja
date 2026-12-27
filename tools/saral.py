@@ -4,6 +4,7 @@
 import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; S = ROOT / "data/sangrah"
+VICHAR = False  # विक्रम जी, 27-12-2026, 16:17: "विचार (AI)" अभी साइट पर नहीं; डेटा रखा है, आगे बेहतर लिखकर उनकी हाँ पर True
 _D = str.maketrans("०१२३४५६७८९", "0123456789"); ank = lambda n: str(n or "").translate(_D).strip()
 def padho(k, i):
     """→ [[खंड, टुकड़ा, {"x": …}]], उसी ढाँचे में जो arth/ का है. गलत अंक मिले तो रुक जाता है."""
@@ -20,7 +21,8 @@ def padho(k, i):
         if sh and sh[0].strip():
             W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
             R.append([z, J[0], {"sr": "s", "x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])
-        if len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार (AI): " + sh[1].strip()}])
+        if len(sh) > 2 and sh[2].strip(): R.append([z, J[0], {"sr": "p", "x": "प्रसंग: " + sh[2].strip()}])
+        if VICHAR and len(sh) > 1 and sh[1].strip(): R.append([z, J[0], {"sr": "v", "x": "विचार (AI): " + sh[1].strip()}])
     return R
 def ginti():
     """[(कवि/रचना, शीर्षक, छंद, अर्थ वाले छंद)] — किताब वाली रचना में हमारे छोटे नोट अर्थ नहीं गिने जाते"""
