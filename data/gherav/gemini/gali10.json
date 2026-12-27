@@ -792,15 +792,9 @@
 },
 "ISuNuQAq5kM": {
 "id": "ISuNuQAq5kM",
-"rakho": true,
-"karan": "माताजी जागरण",
-"kalakar": "पुखराज सेवग",
-"artist_english": "Pukhraj Sevag",
-"tek": "आसरो माताजी म्हाने थारो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "KV7NZ2MOQsM": {
 "id": "KV7NZ2MOQsM",
@@ -842,12 +836,12 @@
 "rakho": true,
 "karan": "कल्लू माता चिरजा",
 "kalakar": "रतनदान बारहठ (धारवी) जी",
-"artist_english": "Ratandan Barhath (Dharvi) Ji",
+"artist_english": "Ratandan Barhat (Dharvi)",
 "tek": "",
 "devi": "कल्लू माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "otuGS4Jbm68": {
 "id": "otuGS4Jbm68",
@@ -859,6 +853,6 @@
 "devi": "कल्लू माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 }
 }

@@ -952,15 +952,9 @@
 },
 "w-PeQGRacIc": {
 "id": "w-PeQGRacIc",
-"rakho": true,
+"rakho": false,
 "karan": "राजल बाईसा कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "G2GoNeJl-Vc": {
 "id": "G2GoNeJl-Vc",
@@ -994,15 +988,9 @@
 },
 "qt6DZBiFxq8": {
 "id": "qt6DZBiFxq8",
-"rakho": true,
-"karan": "भेरूजी चिरजा",
-"kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
-"tek": "",
-"devi": "भेरूजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरूजी",
+"m": "gemini-3.5-flash"
 },
 "OEe_2nawUNU": {
 "id": "OEe_2nawUNU",
@@ -1013,14 +1001,14 @@
 "ZwwzFrqLGvo": {
 "id": "ZwwzFrqLGvo",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
-"tek": "जय राजल माता",
+"tek": "जय राजल माता, मैया जय राजल माता",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "hDYjGAZtX0Q": {
 "id": "hDYjGAZtX0Q",
@@ -1036,51 +1024,33 @@
 },
 "oDTxMr4Gpic": {
 "id": "oDTxMr4Gpic",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "नेहा अमरावत जी",
-"artist_english": "Neha Amravat Ji",
-"tek": "सारी दुनिया माँ थारा गुण गावे",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "HtGg-Gmh1js": {
 "id": "HtGg-Gmh1js",
-"rakho": true,
-"karan": "माताजी का भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खोल भरम रो ताळो",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "O7IYMbSl70A": {
 "id": "O7IYMbSl70A",
-"rakho": true,
-"karan": "माताजी का भजन",
-"kalakar": "मुरली पारीक जी",
-"artist_english": "Murli Pareek Ji",
-"tek": "माताजी की चुनरी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3-flash-preview"
 },
 "te_E9r7JDOo": {
 "id": "te_E9r7JDOo",
 "rakho": true,
-"karan": "विशहत्थ माता भजन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "मा आज पूरी कर जो",
 "devi": "विशहत्थ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "GjvlxtiU2Lc": {
 "id": "GjvlxtiU2Lc",

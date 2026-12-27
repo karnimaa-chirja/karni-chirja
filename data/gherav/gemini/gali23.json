@@ -1881,14 +1881,9 @@
 },
 "kP9d8qAQ0-o": {
 "id": "kP9d8qAQ0-o",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "कथा श्री करणी माता री",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी माता कथा",
+"m": "gemini-3.6-flash"
 },
 "F69pioakMI0": {
 "id": "F69pioakMI0",
@@ -1904,27 +1899,15 @@
 },
 "CB9TgFc_ibU": {
 "id": "CB9TgFc_ibU",
-"rakho": true,
-"karan": "चामुंडा/डिंगारी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "चामुंडा माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चामुंडा माता भजन",
+"m": "gemini-3.6-flash"
 },
 "SR0xmDfGqzk": {
 "id": "SR0xmDfGqzk",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "ymweCoI-4hA": {
 "id": "ymweCoI-4hA",
@@ -1936,18 +1919,13 @@
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "qXnvd7iHCZI": {
 "id": "qXnvd7iHCZI",
-"rakho": true,
-"kalakar": "विजय सोनी जी",
-"artist_english": "Vijay Soni Ji",
-"tek": "माँ तेरी तस्वीर",
-"devi": "ओशिया माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "y1pYOC1JV7M": {
 "id": "y1pYOC1JV7M",
@@ -1958,14 +1936,14 @@
 "ubTGFZTn1Tg": {
 "id": "ubTGFZTn1Tg",
 "rakho": true,
-"karan": "हिंगलाज माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "dmTdJ9HLElo": {
 "id": "dmTdJ9HLElo",
@@ -1977,7 +1955,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "e-N-lLVZwc8": {
 "id": "e-N-lLVZwc8",
@@ -1994,8 +1972,8 @@
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 },
 "yj__7N74aV4": {
 "id": "yj__7N74aV4",
@@ -2007,7 +1985,7 @@
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "PdeZRtDX8Rw": {
 "id": "PdeZRtDX8Rw",
@@ -2018,14 +1996,14 @@
 "cNaW9y8geQA": {
 "id": "cNaW9y8geQA",
 "rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "xxizz3n5_yU": {
 "id": "xxizz3n5_yU",

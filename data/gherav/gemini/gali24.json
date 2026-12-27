@@ -2826,7 +2826,7 @@
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "8ElifsFvEs4": {
 "id": "8ElifsFvEs4",
@@ -2838,7 +2838,7 @@
 "devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "OnTGx6XHKYw": {
 "id": "OnTGx6XHKYw",
@@ -2848,15 +2848,9 @@
 },
 "iCj1eOJ6zZ4": {
 "id": "iCj1eOJ6zZ4",
-"rakho": true,
-"karan": "घाटा रानी माता भजन",
-"kalakar": "पंकज ब्रह्मभट्ट जी",
-"artist_english": "Pankaj Brahmbhatt Ji",
-"tek": "म्हरी घाटा रानी मां देबारी में बैठी",
-"devi": "घाटा रानी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "घाटा रानी (चारण शक्ति नहीं)",
+"m": "gemini-3-flash-preview"
 },
 "Bv4vVei8nY8": {
 "id": "Bv4vVei8nY8",
@@ -2872,15 +2866,9 @@
 },
 "PnDV8zpdUsY": {
 "id": "PnDV8zpdUsY",
-"rakho": true,
-"karan": "चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट शीर्षक",
+"m": "gemini-3-flash-preview"
 },
 "nTcehiIvWjo": {
 "id": "nTcehiIvWjo",
@@ -2898,25 +2886,19 @@
 "id": "_-tSCKpoGYQ",
 "rakho": true,
 "karan": "करणी माता भजन",
-"kalakar": "अनिल नागोरी जी व छोटू सिंह जी",
-"artist_english": "Anil Nagori Ji v Chotu Singh Ji",
-"tek": "जब तक सांसे चलेगी",
+"kalakar": "अनिल नागौरी जी व छोटू सिंह रावणा जी",
+"artist_english": "Anil Nagori and Chotu Singh Rawna",
+"tek": "जब तक सांसे चलेगी माता तुमको आना होगा",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "4TdotRwHw2w": {
 "id": "4TdotRwHw2w",
-"rakho": true,
-"karan": "सांचियाय माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "नवरात्रा भक्तो री मनोहार सुण लो मया",
-"devi": "सांचियाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सच्चियाय माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "RnSX1Q_e2NI": {
 "id": "RnSX1Q_e2NI",
@@ -2932,15 +2914,9 @@
 },
 "zvR75l-YFzI": {
 "id": "zvR75l-YFzI",
-"rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट शीर्षक",
+"m": "gemini-3-flash-preview"
 },
 "3yYX2AAAlX8": {
 "id": "3yYX2AAAlX8",
@@ -2975,50 +2951,50 @@
 "JaUmSdtmoxc": {
 "id": "JaUmSdtmoxc",
 "rakho": true,
-"karan": "मोगल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल माता भजन",
+"kalakar": "किर्तिदान गढवी जी",
+"artist_english": "Kirtidan Gadhvi",
 "tek": "લળી લળી પાઇ લાગુ",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "-LfGpasMI60": {
 "id": "-LfGpasMI60",
 "rakho": true,
-"karan": "मोगल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Ankh Ughde Mari Mogal Dekhai",
+"karan": "मोगल मां का गीत",
+"kalakar": "रवीना चौधरी जी",
+"artist_english": "Ravina Chaudhary",
+"tek": "આંખ ઉઘડે મારી મોગલ દેખાઈ",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "nUtgkRQeZkg": {
 "id": "nUtgkRQeZkg",
 "rakho": true,
-"karan": "मोगल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल मां का गीत",
+"kalakar": "शीतल बारोट जी",
+"artist_english": "Shital Barot",
 "tek": "મોગલ એક તું આધાર",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "siYQEml0zPw": {
 "id": "siYQEml0zPw",
 "rakho": true,
-"karan": "खोडियार माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "खोडियार मां का भजन/दायरो",
+"kalakar": "फरीदा मीर जी",
+"artist_english": "Farida Mir",
 "tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "vZ3yme75Mms": {
 "id": "vZ3yme75Mms",
@@ -3029,14 +3005,14 @@
 "pSHqFAqWAsU": {
 "id": "pSHqFAqWAsU",
 "rakho": true,
-"karan": "मोगल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल मां का गीत",
+"kalakar": "किર્તિદાન ગઢવી जी",
+"artist_english": "Kirtidan Gadhvi",
+"tek": "મોગલ આવે નવરાત રમવા",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "sLAYp8wwWB8": {
 "id": "sLAYp8wwWB8",
@@ -3046,15 +3022,9 @@
 },
 "knrDxBrhp14": {
 "id": "knrDxBrhp14",
-"rakho": true,
-"karan": "खोडल माताजी की वार्ता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "खोडल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "खोडियार मां की वार्ता",
+"m": "gemini-3.6-flash"
 },
 "dpWpG82lnnQ": {
 "id": "dpWpG82lnnQ",
@@ -3064,27 +3034,21 @@
 },
 "TVmyQ1sDfIg": {
 "id": "TVmyQ1sDfIg",
-"rakho": true,
-"karan": "मोगल माताजी का डायरो",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोक वक्तव्य वार्ता",
+"m": "gemini-3.6-flash"
 },
 "SISAkn7vpMw": {
 "id": "SISAkn7vpMw",
 "rakho": true,
-"karan": "मोगल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल मां का गीत",
+"kalakar": "जिग्नेश बारोट जी",
+"artist_english": "Jignesh Barot",
+"tek": "કડી ના કાંગરા",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ujM3AAvv-hA": {
 "id": "ujM3AAvv-hA",

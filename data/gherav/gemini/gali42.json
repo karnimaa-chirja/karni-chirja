@@ -316,39 +316,27 @@
 },
 "9To0BFVrQhM": {
 "id": "9To0BFVrQhM",
-"rakho": true,
-"karan": "जमवाय माता",
-"kalakar": "केसू राणा तांतवास जी",
-"artist_english": "Kesu Rana Tantwas Ji",
-"tek": "मां जमवाय माता की छावली",
-"devi": "जमवाय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "जमवाय माता भजन",
+"m": "gemini-3.5-flash"
 },
 "QEgYgzetUMk": {
 "id": "QEgYgzetUMk",
-"rakho": true,
-"karan": "कुलदेवी छावली",
-"kalakar": "अशोक डांगी जी",
-"artist_english": "Ashok Dangi Ji",
-"tek": "कुलदेवी मां की छावली",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लोक देवी भजन",
+"m": "gemini-3-flash-preview"
 },
 "ZzsqCyKdBrM": {
 "id": "ZzsqCyKdBrM",
 "rakho": true,
-"karan": "हरियां माता चिरजा",
+"karan": "चारण शक्ति (हरियां माता) चिरजा",
 "kalakar": "प्रवीण दान सांगड़ जी",
-"artist_english": "Praveen Dan Sangad Ji",
-"tek": "आप अरजी सुणो मात मेरी",
+"artist_english": "Praveen Dan Sangad",
+"tek": "आप अरजी सुणो मात मेरी, और कोई सहारा नहीं है",
 "devi": "हरियां माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "y2Vu5LwtxtA": {
 "id": "y2Vu5LwtxtA",
@@ -365,14 +353,14 @@
 "vemfpgyo6C8": {
 "id": "vemfpgyo6C8",
 "rakho": true,
-"karan": "जोमा माँ छंद",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "नाथू दान जी",
+"artist_english": "Nathu Dan",
 "tek": "",
-"devi": "जोगमाया",
+"devi": "जोमा माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "IO7eQW-dqRs": {
 "id": "IO7eQW-dqRs",

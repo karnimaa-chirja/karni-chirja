@@ -602,25 +602,25 @@
 "id": "PvHNcGpr8Ig",
 "rakho": true,
 "karan": "पीठड़ माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"kalakar": "राजू भाई गढ़वी जी",
+"artist_english": "Raju Bhai Gadhvi",
+"tek": "આઇ પીઠડ ભજન",
 "devi": "पीठड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "wevk9AyNSTk": {
 "id": "wevk9AyNSTk",
 "rakho": true,
-"karan": "पिठड़ माता (चारण शक्ति)",
+"karan": "पीथड़ माता स्तुति",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "पिठड़ माता",
+"tek": "Jay pithad maa",
+"devi": "पीथड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "EuoBucT3RzU": {
 "id": "EuoBucT3RzU",
@@ -631,26 +631,20 @@
 "8BCCR49sLjw": {
 "id": "8BCCR49sLjw",
 "rakho": true,
-"karan": "पिठड़ माता",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "पिठड़ माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "uE2b7cdLV4s": {
 "id": "uE2b7cdLV4s",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट सामग्री",
+"m": "gemini-3-flash-preview"
 },
 "Vy2Aw3f6cf4": {
 "id": "Vy2Aw3f6cf4",
@@ -672,51 +666,45 @@
 },
 "DtBKTOWwle8": {
 "id": "DtBKTOWwle8",
-"rakho": true,
-"karan": "माताजी दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट शीर्षक",
+"m": "gemini-3-flash-preview"
 },
 "OmYlNgnVhfc": {
 "id": "OmYlNgnVhfc",
 "rakho": true,
-"karan": "चारण-शक्ति नागबाई स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "Sire se Lobadi Charan Chu",
-"devi": "नागबाई",
+"karan": "नागबाई माता (चारण-शक्ति) भजन",
+"kalakar": "राजभा गढवी जी",
+"artist_english": "Rajbha Gadhvi",
+"tek": "Sire se Lobadi Charan Chu gadh Junala Ni nagbai Chu",
+"devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "V9vuv-IrD58": {
 "id": "V9vuv-IrD58",
 "rakho": true,
-"karan": "मोगल माताजी आरती",
-"kalakar": "",
-"artist_english": "",
+"karan": "आई मोगल मां की आरती",
+"kalakar": "किર્તિદાન ગઢવી जी",
+"artist_english": "Kirtidan Gadhvi",
 "tek": "AAI MOGAL NI AARATI",
 "devi": "मोगल माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "KjBBXOe6O68": {
 "id": "KjBBXOe6O68",
 "rakho": true,
-"karan": "नागबाई माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "नेजाळी नागबाई का गीत",
+"kalakar": "राजभा गढ़वी जी",
+"artist_english": "Rajbha Gadhvi",
+"tek": "નેજાળી નાગબાઈ",
 "devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "MdmKhANANrA": {
 "id": "MdmKhANANrA",

@@ -1215,39 +1215,27 @@
 },
 "89S968Y-ycw": {
 "id": "89S968Y-ycw",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "देख तस्वीर सतगुरु की",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु-महिमा भजन",
+"m": "gemini-3.6-flash"
 },
 "SBMnZKt7FLQ": {
 "id": "SBMnZKt7FLQ",
 "rakho": true,
-"karan": "राजल बाईसा आरती",
+"karan": "राजल बाईसा आरती दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल बाईसा",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "nw43N1s9jX0": {
 "id": "nw43N1s9jX0",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "माता जी री महेंदी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "6hGsilsGSIE": {
 "id": "6hGsilsGSIE",
@@ -1263,84 +1251,45 @@
 },
 "VL15bljvRmw": {
 "id": "VL15bljvRmw",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गोगा नवमी उत्सव",
+"m": "gemini-3.6-flash"
 },
 "euMv2dZTE1Q": {
 "id": "euMv2dZTE1Q",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी माता कथा",
+"m": "gemini-3.6-flash"
 },
 "QeAtsH1ngKI": {
 "id": "QeAtsH1ngKI",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "काली माता भजन",
+"m": "gemini-3.6-flash"
 },
 "Y4tqD1bCifc": {
 "id": "Y4tqD1bCifc",
-"rakho": true,
-"karan": "करणी माता लोकगीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकगीत",
+"m": "gemini-3.6-flash"
 },
 "W_pun0TSPcQ": {
 "id": "W_pun0TSPcQ",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रामदेवजी भजन",
+"m": "gemini-3.6-flash"
 },
 "gWrQwOc3DtI": {
 "id": "gWrQwOc3DtI",
-"rakho": true,
-"karan": "कल्लू माता जयंती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "कल्लू माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "dZQ8-QPJ7lM": {
 "id": "dZQ8-QPJ7lM",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "unBBThrK5BM": {
 "id": "unBBThrK5BM",
@@ -1348,165 +1297,119 @@
 "karan": "करणी माता लोकगीत",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "लोकगीत 7 श्री करणी माता मन्दिर मानासी धाम",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "jCtDuUUEcKc": {
 "id": "jCtDuUUEcKc",
-"rakho": true,
-"karan": "करणी माता महिमा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "gSrCq4dkdVk": {
 "id": "gSrCq4dkdVk",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सत्संग भजन",
+"m": "gemini-3.5-flash"
 },
 "e73SCBwAJNQ": {
 "id": "e73SCBwAJNQ",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु-महिमा/सत्संग",
+"m": "gemini-3.5-flash"
 },
 "MhIcixpQ-EU": {
 "id": "MhIcixpQ-EU",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु-महिमा/सत्संग",
+"m": "gemini-3.5-flash"
 },
 "8-DeMitx42U": {
 "id": "8-DeMitx42U",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "DWyPulvJ-zo": {
 "id": "DWyPulvJ-zo",
 "rakho": true,
+"karan": "करणी माता लोकगीत",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "लोकगीत 9 श्री करणी माता मन्दिर मानासी धाम",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "DLtRQM2CZ-0": {
 "id": "DLtRQM2CZ-0",
 "rakho": true,
-"karan": "करणी माता लोकगीत",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "GnKBekg8D-8": {
 "id": "GnKBekg8D-8",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "म्हारा सांवरिया रे भजन",
-"devi": "राजल",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3.5-flash"
 },
 "UAaJjyzf3R8": {
 "id": "UAaJjyzf3R8",
 "rakho": true,
-"karan": "देवियांण पाठ",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "kTPOVZ-UemI": {
 "id": "kTPOVZ-UemI",
 "rakho": true,
-"karan": "करणी माता लोकगीत",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "RJ07gYsqAeQ": {
 "id": "RJ07gYsqAeQ",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "PnkxNyxOgto": {
 "id": "PnkxNyxOgto",
 "rakho": true,
-"karan": "करणी माता लोकगीत",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "8QSxHIK_hp4": {
 "id": "8QSxHIK_hp4",
-"rakho": true,
-"karan": "राजल करणी भजन",
-"kalakar": "देवकरण जी",
-"artist_english": "Devkaran Ji",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "काली माता भजन",
+"m": "gemini-3.5-flash"
 },
 "9nqTCqFj3rk": {
 "id": "9nqTCqFj3rk",
@@ -1522,63 +1425,45 @@
 },
 "gKS_o6sG26M": {
 "id": "gKS_o6sG26M",
-"rakho": true,
-"karan": "करणी माता कावड़",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कावड़ यात्रा",
+"m": "gemini-3.5-flash"
 },
 "kACM18OcO1c": {
 "id": "kACM18OcO1c",
 "rakho": true,
-"karan": "राजल बाईसा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"jnW_prX4Xmw": {
-"id": "jnW_prX4Xmw",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"-J_gZCAvppg": {
-"id": "-J_gZCAvppg",
-"rakho": true,
-"karan": "राजल करणी मंदिर",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "राजल माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3.5-flash"
+},
+"jnW_prX4Xmw": {
+"id": "jnW_prX4Xmw",
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-3.5-flash"
+},
+"-J_gZCAvppg": {
+"id": "-J_gZCAvppg",
+"rakho": false,
+"karan": "सांवरिया भजन",
+"m": "gemini-3-flash-preview"
 },
 "k8JofurB_KU": {
 "id": "k8JofurB_KU",
 "rakho": true,
-"karan": "ईसरदास जी जयंती",
-"kalakar": "",
-"artist_english": "",
+"karan": "देवियांण पाठ",
+"kalakar": "जीतू दाद जी",
+"artist_english": "Jitu Dad",
 "tek": "",
 "devi": "माताजी",
 "granth": "देवियांण",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "zsdNtnYarfE": {
 "id": "zsdNtnYarfE",
@@ -1588,27 +1473,15 @@
 },
 "a4MaTMuyv80": {
 "id": "a4MaTMuyv80",
-"rakho": true,
-"karan": "राजल बाईसा भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "संयो सत गुरु मन भाया है",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु महिमा भजन",
+"m": "gemini-3-flash-preview"
 },
 "hSC80H3L3hA": {
 "id": "hSC80H3L3hA",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/शोभा यात्रा",
+"m": "gemini-3-flash-preview"
 },
 "RFgVpZab_XY": {
 "id": "RFgVpZab_XY",
@@ -1632,102 +1505,72 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "B5v7TIThJqo": {
 "id": "B5v7TIThJqo",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चर्चा/प्रवचन",
+"m": "gemini-3-flash-preview"
 },
 "gb2n_PfX37g": {
 "id": "gb2n_PfX37g",
 "rakho": true,
-"karan": "राजल करणी भजन",
+"karan": "राजल माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "अपने पिया की मीरा बनी रे जोगणिया माँ",
+"tek": "अपने पिया की मीरा बनी रे जोगणिया",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "BaLCHt-fyy4": {
 "id": "BaLCHt-fyy4",
-"rakho": true,
-"karan": "करणी माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "कर ले गुरु भक्ति का ज्ञान",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गुरु भक्ति/सत्संग भजन",
+"m": "gemini-3-flash-preview"
 },
 "0CM9qdAZ5I0": {
 "id": "0CM9qdAZ5I0",
-"rakho": true,
-"karan": "राजल बाईसा चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "भुवन में जागो महाकाली",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "महाकाली भजन",
+"m": "gemini-3-flash-preview"
 },
 "ELAmX3hzDV8": {
 "id": "ELAmX3hzDV8",
-"rakho": true,
-"karan": "करणी माता चर्चा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "प्रवचन/चर्चा",
+"m": "gemini-3-flash-preview"
 },
 "CyqHqo1hLrQ": {
 "id": "CyqHqo1hLrQ",
-"rakho": true,
-"karan": "करणी माता मंदिर",
-"kalakar": "हमीद खान जी",
-"artist_english": "Hamid Khan Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गणेश वंदना",
+"m": "gemini-3-flash-preview"
 },
 "TDJ0AcVW78Q": {
 "id": "TDJ0AcVW78Q",
 "rakho": true,
-"karan": "करणी माता कथा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "xg1gUzYi_ys": {
 "id": "xg1gUzYi_ys",
 "rakho": true,
-"karan": "करणी माता कथा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 }
 }

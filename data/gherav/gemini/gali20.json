@@ -3486,15 +3486,9 @@
 },
 "Ejwq2lqfEx8": {
 "id": "Ejwq2lqfEx8",
-"rakho": true,
-"karan": "करणी कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी माता प्रसंग/कथा",
+"m": "gemini-3.6-flash"
 },
 "mGOKpIBoEdo": {
 "id": "mGOKpIBoEdo",
@@ -3528,14 +3522,9 @@
 },
 "Nt-dkgAgEkU": {
 "id": "Nt-dkgAgEkU",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "इंद्र बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लघु स्टेटस वीडियो",
+"m": "gemini-3.6-flash"
 },
 "X3AUxGfd0pE": {
 "id": "X3AUxGfd0pE",
@@ -3551,15 +3540,9 @@
 },
 "0xJ5O1-gySA": {
 "id": "0xJ5O1-gySA",
-"rakho": true,
+"rakho": false,
 "karan": "जोगणिया माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "लाल लाल चुनड़ी मे मोती चमके",
-"devi": "जोगणिया माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "S9YurjFdu2k": {
 "id": "S9YurjFdu2k",
@@ -3567,11 +3550,11 @@
 "karan": "देगराय माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "मां देगराय का भजन",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "gQNRAZ-7ZW4": {
 "id": "gQNRAZ-7ZW4",
@@ -3587,15 +3570,9 @@
 },
 "pBTbgPmmkOE": {
 "id": "pBTbgPmmkOE",
-"rakho": true,
-"karan": "देगराय माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देगराय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "गरबा",
+"m": "gemini-3.5-flash"
 },
 "zYSF52ArX18": {
 "id": "zYSF52ArX18",
@@ -3618,25 +3595,26 @@
 "x5Rn6yDNN_s": {
 "id": "x5Rn6yDNN_s",
 "rakho": true,
-"karan": "देगराय माता",
+"karan": "देगराय माता मंदिर",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "देगराय माता",
+"devi": "आवड़ माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3.5-flash"
 },
 "XN8xi8e_tX0": {
 "id": "XN8xi8e_tX0",
 "rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माँ अष्टादश भुजा",
+"karan": "अष्टादश भुजा स्तुति",
+"kalakar": "डॉ. प्रकाश अमरावत जी",
+"artist_english": "Dr. Prakash Amrawat Ji",
+"tek": "माँ अष्टादश भुजा री स्तुति",
+"devi": "माताजी",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "IBxj-x5uNqM": {
 "id": "IBxj-x5uNqM",
@@ -3657,14 +3635,9 @@
 },
 "_GsfU0yWY1I": {
 "id": "_GsfU0yWY1I",
-"rakho": true,
-"kalakar": "सुरेश सेन जी",
-"artist_english": "Suresh Sen Ji",
-"tek": "",
-"devi": "देगराय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कॉमेडी/डायलॉग",
+"m": "gemini-3.5-flash"
 },
 "t6lYtW28BEA": {
 "id": "t6lYtW28BEA",
@@ -3687,14 +3660,14 @@
 "8tMxfn5leiQ": {
 "id": "8tMxfn5leiQ",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "सुरेश सेन जी",
-"artist_english": "Suresh Sen Ji",
+"artist_english": "Suresh Sen",
 "tek": "",
-"devi": "देगराय माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "VNtWECIarLw": {
 "id": "VNtWECIarLw",
@@ -3717,14 +3690,14 @@
 "jam7ItXjSGk": {
 "id": "jam7ItXjSGk",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "देगराय माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "rE9HFJctTl8": {
 "id": "rE9HFJctTl8",
@@ -3747,14 +3720,14 @@
 "KRQMU71A-_4": {
 "id": "KRQMU71A-_4",
 "rakho": true,
-"karan": "देगराय माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "देगराय माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "gY1ArYQ4qU8": {
 "id": "gY1ArYQ4qU8",
@@ -3765,14 +3738,14 @@
 "S_4KiNtFdzk": {
 "id": "S_4KiNtFdzk",
 "rakho": true,
-"karan": "आवड आईनाथ आरती",
+"karan": "",
 "kalakar": "घेवरदास जी",
-"artist_english": "Ghevardas Ji",
+"artist_english": "Ghevardas",
 "tek": "",
-"devi": "आवड माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "frTTg8LGm-k": {
 "id": "frTTg8LGm-k",
@@ -3795,14 +3768,14 @@
 "WLVELcaXj2E": {
 "id": "WLVELcaXj2E",
 "rakho": true,
-"karan": "देगराय माता",
+"karan": "",
 "kalakar": "घेवरदास जी",
-"artist_english": "Ghevardas Ji",
+"artist_english": "Ghevardas",
 "tek": "",
-"devi": "देगराय माता",
+"devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Ahlq0ypF1wg": {
 "id": "Ahlq0ypF1wg",
@@ -3819,14 +3792,14 @@
 "NpncfSDTh4Y": {
 "id": "NpncfSDTh4Y",
 "rakho": true,
-"karan": "आवड़ माता गरबा",
+"karan": "आवड माता गरबा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "आवड़ माता",
+"devi": "आवड माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "nCXAuN0aocg": {
 "id": "nCXAuN0aocg",
@@ -3873,14 +3846,14 @@
 "WY3eq9mOcj4": {
 "id": "WY3eq9mOcj4",
 "rakho": true,
-"karan": "संवागिया माता जागरण",
+"karan": "संवागिया माता भजन",
 "kalakar": "सुरता राम संत जी",
-"artist_english": "Surta Ram Sant Ji",
+"artist_english": "Surta Ram Sant",
 "tek": "",
 "devi": "संवागिया माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "a_1xtuhbXlQ": {
 "id": "a_1xtuhbXlQ",
@@ -3892,7 +3865,7 @@
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "AGGlrcblTOA": {
 "id": "AGGlrcblTOA",
@@ -3915,14 +3888,14 @@
 "b-M-oAQTl2o": {
 "id": "b-M-oAQTl2o",
 "rakho": true,
-"karan": "करणी इन्द्र कीर्तन",
+"karan": "करणी माता कीर्तन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "y6Xbiwd0UX8": {
 "id": "y6Xbiwd0UX8",
@@ -3934,7 +3907,7 @@
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "C-bObWzvl9s": {
 "id": "C-bObWzvl9s",
@@ -3958,7 +3931,7 @@
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "95APvefrpok": {
 "id": "95APvefrpok",
@@ -3987,14 +3960,14 @@
 "-5oPVNO8TAU": {
 "id": "-5oPVNO8TAU",
 "rakho": true,
-"karan": "इंद्र बाईसा स्तुति",
+"karan": "इंद्र बाईसा भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "nrnkcJUgr4k": {
 "id": "nrnkcJUgr4k",
@@ -4041,122 +4014,116 @@
 "XXzbhyQz9JI": {
 "id": "XXzbhyQz9JI",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "चारण शक्ति (देगराय माता) जागरण",
 "kalakar": "घेवरदास सन्त जी",
-"artist_english": "Ghevardas Sant Ji",
-"tek": "",
+"artist_english": "Ghevardas Sant",
+"tek": "देगराय माता रात्रि जागरण",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "LrwyBh1y8us": {
 "id": "LrwyBh1y8us",
-"rakho": true,
-"karan": "देगराय माता आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देगराय माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट शीर्षक",
+"m": "gemini-3-flash-preview"
 },
 "TfWkTNJB_hU": {
 "id": "TfWkTNJB_hU",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "चारण शक्ति (देगराय माता) जागरण",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "मां देगराय माता मंदिर रात्रि जागरण",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "iGjr_ZQviyc": {
 "id": "iGjr_ZQviyc",
 "rakho": true,
-"karan": "देगराय माता मंदिर",
+"karan": "चारण शक्ति (देगराय माता) मंदिर",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "देगराय माता मंदिर सुथारो की ढाणी पनावली",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Qj6Wcnok_rQ": {
 "id": "Qj6Wcnok_rQ",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "चारण शक्ति (देगराय माता) जागरण",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "मां देगराय माता मंदिर रात्रि जागरण",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "eOyF9QnLetg": {
 "id": "eOyF9QnLetg",
 "rakho": true,
-"karan": "देगराय माता जागरण",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "ईश्वर जी",
+"artist_english": "Ishwar",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_p2LkI4scu8": {
 "id": "_p2LkI4scu8",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "6Appuw-SRQo": {
 "id": "6Appuw-SRQo",
 "rakho": true,
-"karan": "आवड़ माता स्तुति",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "037cq1ssg3E": {
 "id": "037cq1ssg3E",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "jG2ZvPHIdlc": {
 "id": "jG2ZvPHIdlc",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "EHJ2tZvG8C8": {
 "id": "EHJ2tZvG8C8",
@@ -4167,85 +4134,85 @@
 "qQtFGcab5C0": {
 "id": "qQtFGcab5C0",
 "rakho": true,
-"karan": "देगराय माता",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Cc2siQarZuM": {
 "id": "Cc2siQarZuM",
 "rakho": true,
-"karan": "देगराय माता जागरण",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "7jO0LxKfw4k": {
 "id": "7jO0LxKfw4k",
 "rakho": true,
-"karan": "आवड़ माता स्तुति",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ylW6YXeTs88": {
 "id": "ylW6YXeTs88",
 "rakho": true,
-"karan": "देगराय माता यात्रा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "NxVRravixP0": {
 "id": "NxVRravixP0",
 "rakho": true,
-"karan": "देगराय माता मंदिर",
+"karan": "देगराय माता (आवड़ माता) मंदिर दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "FWisH5WPIbc": {
 "id": "FWisH5WPIbc",
 "rakho": true,
-"karan": "देगराय माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "देगराय माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"2hSFD4zEgbw": {
-"id": "2hSFD4zEgbw",
-"rakho": true,
-"karan": "देगराय माता मंदिर",
+"karan": "देगराय माता मंदिर जागरण लाइव",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देगराय माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
+},
+"2hSFD4zEgbw": {
+"id": "2hSFD4zEgbw",
+"rakho": true,
+"karan": "देगराय माता मंदिर दर्शन",
+"kalakar": "",
+"artist_english": "",
+"tek": "",
+"devi": "देगराय माता",
+"granth": "",
+"prakar": "दर्शन",
+"m": "gemini-3-flash-preview"
 }
 }

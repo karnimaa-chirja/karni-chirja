@@ -91,15 +91,9 @@
 },
 "-ai3yaoPtMk": {
 "id": "-ai3yaoPtMk",
-"rakho": true,
-"karan": "भटियानी माता भजन",
-"kalakar": "प्रकाश माली जी",
-"artist_english": "Prakash Mali Ji",
-"tek": "प्यारी लागे माताजी री चुनरी",
-"devi": "भटियानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भटियानी जी भजन",
+"m": "gemini-3-flash-preview"
 },
 "oAcLZJjKHaM": {
 "id": "oAcLZJjKHaM",

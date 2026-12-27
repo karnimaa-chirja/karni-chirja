@@ -888,14 +888,9 @@
 },
 "36Dcufr4sqE": {
 "id": "36Dcufr4sqE",
-"rakho": true,
-"kalakar": "विजय चौहान जी",
-"artist_english": "Vijay Chauhan Ji",
-"tek": "Kankai Maa Padharya",
-"devi": "कंकाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "चारण-शक्ति नहीं",
+"m": "gemini-3.5-flash"
 },
 "qcxngYZPwp8": {
 "id": "qcxngYZPwp8",
@@ -906,26 +901,26 @@
 "fH9GOAohNec": {
 "id": "fH9GOAohNec",
 "rakho": true,
-"karan": "खोडियार माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "खोडियार माता भजन",
+"kalakar": "सेजल गढवी जी",
+"artist_english": "Sejal Gadhvi",
 "tek": "Khodal Maa Khamkari",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dN6997Tm5Q4": {
 "id": "dN6997Tm5Q4",
 "rakho": true,
-"karan": "सोनल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "आई सोनल मां का गीत",
+"kalakar": "राज गढ़वी जी",
+"artist_english": "Raj Gadhvi",
 "tek": "જા મઢડા જા",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ExGTUKsY6KI": {
 "id": "ExGTUKsY6KI",

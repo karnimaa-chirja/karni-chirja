@@ -616,24 +616,18 @@
 "rakho": true,
 "karan": "करणी माता भजन",
 "kalakar": "घनश्याम सिंह खातोलाई जी",
-"artist_english": "Ghanshyam Singh Khatolai Ji",
-"tek": "",
+"artist_english": "Ghanshyam Singh Khatolai",
+"tek": "श्री अन्नदाता करनी जी महाराज देऊ धाम नागौर",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "_i-OcCa28S8": {
 "id": "_i-OcCa28S8",
-"rakho": true,
-"karan": "करणी कथा",
-"kalakar": "घनश्याम सिंह खातोलाई जी",
-"artist_english": "Ghanshyam Singh Khatolai Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी माता कथा",
+"m": "gemini-3.6-flash"
 },
 "bX9t-2bz3o8": {
 "id": "bX9t-2bz3o8",
@@ -644,25 +638,20 @@
 "8w6LpLNBX3k": {
 "id": "8w6LpLNBX3k",
 "rakho": true,
-"karan": "करणी माता महिमा",
-"kalakar": "घनश्याम सिंह खातोलाई जी",
-"artist_english": "Ghanshyam Singh Khatolai Ji",
-"tek": "",
+"karan": "करणी माता भजन",
+"kalakar": "घनश्याम सिंह चारण जी",
+"artist_english": "Ghanshyam Singh Charan Ji",
+"tek": "महाराजा गंगा सिंह की मदद करने गये इंग्लैंड मां करणी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "UEMl_d1eb8M": {
 "id": "UEMl_d1eb8M",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सुवा बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/व्लॉग",
+"m": "gemini-3.5-flash"
 },
 "Vlrq4vb54pE": {
 "id": "Vlrq4vb54pE",
@@ -678,26 +667,26 @@
 "jq9KRtvuRZU": {
 "id": "jq9KRtvuRZU",
 "rakho": true,
-"karan": "करणी माता कीर्तन",
-"kalakar": "संदीप सिंह मेवाडा जी",
-"artist_english": "Sandeep Singh Mewada Ji",
+"karan": "",
+"kalakar": "संदीप सिंह मेवाड़ा जी",
+"artist_english": "Sandeep Singh Mewada",
 "tek": "कीर्तन की हे रात करणी आज आप ने आणो हे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "zYZiw-FpcCU": {
 "id": "zYZiw-FpcCU",
 "rakho": true,
-"karan": "करणी माता कीर्तन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "LrD0Xp0nBCM": {
 "id": "LrD0Xp0nBCM",
@@ -707,27 +696,21 @@
 },
 "apmkzU31EO4": {
 "id": "apmkzU31EO4",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "किशोर जी रामायणी जी",
-"artist_english": "Kishor Ji Ramayani Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कृष्ण भजन",
+"m": "gemini-3.5-flash"
 },
 "P3b9XDlrR1A": {
 "id": "P3b9XDlrR1A",
 "rakho": true,
-"karan": "खुड़द (इंद्र बाईसा) चिरजा",
+"karan": "इंद्र बाईसा भजन",
 "kalakar": "घनश्याम सिंह खातोलाई जी",
-"artist_english": "Ghanshyam Singh Khatolai Ji",
+"artist_english": "Ghanshyam Singh Khatolai",
 "tek": "खुडद में जन्मी है",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "sHKudToR5TM": {
 "id": "sHKudToR5TM",
@@ -739,19 +722,13 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "YM2QPe7QgF8": {
 "id": "YM2QPe7QgF8",
-"rakho": true,
-"karan": "करणी माता मंदिर",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "पोस्टर विमोचन कार्यक्रम",
+"m": "gemini-3-flash-preview"
 },
 "zfZ2v1vcYb4": {
 "id": "zfZ2v1vcYb4",
@@ -770,24 +747,24 @@
 "rakho": true,
 "karan": "आवड़ माता चिरजा",
 "kalakar": "शांतनु सिंह किशनावत (केरिया खुर्द) जी",
-"artist_english": "Shantanu Singh Kishnavat (Keriya Khurd) Ji",
+"artist_english": "Shantanu Singh Kishnawat (Keria Khurd)",
 "tek": "कद आओ जी आवड़ माँ म्हारे देश",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Nv6xMjO_7-E": {
 "id": "Nv6xMjO_7-E",
 "rakho": true,
-"karan": "चारण-शक्ति चिरजा",
+"karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "सैणा रा बायरिया धीमो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "RE2w6Awq6Zo": {
 "id": "RE2w6Awq6Zo",

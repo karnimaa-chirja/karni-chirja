@@ -1488,62 +1488,44 @@
 "wpvObYzSfr4": {
 "id": "wpvObYzSfr4",
 "rakho": true,
-"karan": "करणी माता आरती",
-"kalakar": "नरपत दान जी",
-"artist_english": "Narpat Dan Ji",
+"karan": "करणी माता भोग आरती",
+"kalakar": "नरपत दान सुवाप जी",
+"artist_english": "Narpat Dan Suwap",
 "tek": "देवी सब नवदुर्गा माँ आय जीमो करणी माँ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "qNeCJ3NHcvw": {
 "id": "qNeCJ3NHcvw",
-"rakho": true,
-"karan": "करणी कथा आमंत्रण",
-"kalakar": "किशोर दान गढ़वी जी",
-"artist_english": "Kishor Dan Gadhvi Ji",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "आमंत्रण/सूचना",
+"m": "gemini-3.6-flash"
 },
 "ppUBo82scXA": {
 "id": "ppUBo82scXA",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव बातचीत",
+"m": "gemini-3.6-flash"
 },
 "IG-A-1XJBUw": {
 "id": "IG-A-1XJBUw",
 "rakho": true,
-"karan": "भवानी माता भजन",
+"karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "आओ मात भवानी काला गोरा सागे",
-"devi": "भवानी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"r5L1eFS0Xjw": {
-"id": "r5L1eFS0Xjw",
-"rakho": true,
-"karan": "करणी इंद्र पुराण कथा",
-"kalakar": "डॉ गुलाब सिंह जी",
-"artist_english": "Dr Gulab Singh Ji",
-"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
+},
+"r5L1eFS0Xjw": {
+"id": "r5L1eFS0Xjw",
+"rakho": false,
+"karan": "करणी माता कथा",
+"m": "gemini-3.6-flash"
 },
 "ojByEP-tvcI": {
 "id": "ojByEP-tvcI",
@@ -1551,46 +1533,29 @@
 "karan": "करणी माता मंत्र",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "करणी माता का चमत्कारी मंत्र",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "bWRtEXXZUEY": {
 "id": "bWRtEXXZUEY",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव बातचीत",
+"m": "gemini-3.6-flash"
 },
 "j3-4RP7Q4_o": {
 "id": "j3-4RP7Q4_o",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव बातचीत",
+"m": "gemini-3.6-flash"
 },
 "NmhLFoNnhBo": {
 "id": "NmhLFoNnhBo",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "करणी माता कथा",
+"m": "gemini-3.6-flash"
 },
 "34fJX1m_7ro": {
 "id": "34fJX1m_7ro",
@@ -1601,71 +1566,50 @@
 "jnmXhQ9vi9w": {
 "id": "jnmXhQ9vi9w",
 "rakho": true,
+"karan": "आवड़ माता आरती",
 "kalakar": "",
 "artist_english": "",
 "tek": "तैमडाराय , आवड़ माँ",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "MRbThF7lK2I": {
 "id": "MRbThF7lK2I",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "करूँ तेरी मैं पूजा मैया",
-"devi": "राजल बाईसा",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "lbcr-4rd1QE": {
 "id": "lbcr-4rd1QE",
 "rakho": true,
+"karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "थारे शिवा और कोई नहीं मेरो",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "bZF1BPk5xzk": {
 "id": "bZF1BPk5xzk",
-"rakho": true,
+"rakho": false,
 "karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "6oNGeyO3jus": {
 "id": "6oNGeyO3jus",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "शादी/बन्ना गीत",
+"m": "gemini-3.6-flash"
 },
 "ww7qkdMvFnY": {
 "id": "ww7qkdMvFnY",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "vCoiDJvpswc": {
 "id": "vCoiDJvpswc",
@@ -1687,120 +1631,63 @@
 },
 "cHjwBgy0e3U": {
 "id": "cHjwBgy0e3U",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "GpuvKrCCmbI": {
 "id": "GpuvKrCCmbI",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "y5hJhOWNvl8": {
 "id": "y5hJhOWNvl8",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "UG3zzWCqUz8": {
 "id": "UG3zzWCqUz8",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "xv3QnpHDB1E": {
 "id": "xv3QnpHDB1E",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "iQB_RH_8Y88": {
 "id": "iQB_RH_8Y88",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "j3vvUif3aUg": {
 "id": "j3vvUif3aUg",
-"rakho": true,
-"karan": "नागणेच्या माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "नागणेच्या माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "नागणेची माता",
+"m": "gemini-3.5-flash"
 },
 "3MNNVcIoenQ": {
 "id": "3MNNVcIoenQ",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "l19jDxjaYxc": {
 "id": "l19jDxjaYxc",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "z2A2lQ6DX0U": {
 "id": "z2A2lQ6DX0U",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "jFw-myqpd5A": {
 "id": "jFw-myqpd5A",
@@ -1810,14 +1697,9 @@
 },
 "6UjQMLBzT6E": {
 "id": "6UjQMLBzT6E",
-"rakho": true,
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "LLPZ57xCzeA": {
 "id": "LLPZ57xCzeA",
@@ -1827,39 +1709,21 @@
 },
 "tzdCAd91BRY": {
 "id": "tzdCAd91BRY",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "FBBT0FwW8SI": {
 "id": "FBBT0FwW8SI",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "BhM-XBfy32g": {
 "id": "BhM-XBfy32g",
-"rakho": true,
-"karan": "करणी इंद्र कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "xhqm9Goqv8E": {
 "id": "xhqm9Goqv8E",
@@ -1869,51 +1733,33 @@
 },
 "nu7nWFmv2ws": {
 "id": "nu7nWFmv2ws",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "JzWrcFxlIyA": {
 "id": "JzWrcFxlIyA",
 "rakho": true,
-"karan": "करणी माता कीर्तन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "कीर्तन की है रात",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Xurg118ip-w": {
 "id": "Xurg118ip-w",
-"rakho": true,
-"karan": "करणी माता मंदिर दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "I5B-IRRZkdw": {
 "id": "I5B-IRRZkdw",
-"rakho": true,
-"karan": "मंदिर लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "f6mQAi1nfzQ": {
 "id": "f6mQAi1nfzQ",
@@ -1924,62 +1770,38 @@
 "mGVUpP6JeEo": {
 "id": "mGVUpP6JeEo",
 "rakho": true,
-"karan": "करणी माता भजन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
-"tek": "खटे से आव भैरू",
+"tek": "खटे से आव भैरू, खटे से आव भवानी",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "GiOu5IfhkbM": {
 "id": "GiOu5IfhkbM",
-"rakho": true,
-"karan": "मंदिर लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "NG5ZtvknVKg": {
 "id": "NG5ZtvknVKg",
-"rakho": true,
-"karan": "मंदिर लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "cd9F1i_tZWM": {
 "id": "cd9F1i_tZWM",
-"rakho": true,
-"karan": "मंदिर लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव",
+"m": "gemini-3.5-flash"
 },
 "RRff6k3W8Rg": {
 "id": "RRff6k3W8Rg",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा प्रवचन",
+"m": "gemini-3.5-flash"
 },
 "k5WMi03sqtw": {
 "id": "k5WMi03sqtw",
@@ -1997,55 +1819,31 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "4gPNoMZqqcY": {
 "id": "4gPNoMZqqcY",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "Gk2wjZZR7fo": {
 "id": "Gk2wjZZR7fo",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "YTCpBJ9VyY8": {
 "id": "YTCpBJ9VyY8",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "f4vlbQdBlTg": {
 "id": "f4vlbQdBlTg",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "xBD-qmzZPXE": {
 "id": "xBD-qmzZPXE",
@@ -2055,15 +1853,9 @@
 },
 "s_Lya4i8iOw": {
 "id": "s_Lya4i8iOw",
-"rakho": true,
+"rakho": false,
 "karan": "आशापुरा माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आशापुरा माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "-8JMqfhLnt4": {
 "id": "-8JMqfhLnt4",
@@ -2073,15 +1865,9 @@
 },
 "2SwJb9uC-xw": {
 "id": "2SwJb9uC-xw",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "FRRXs_lWSa4": {
 "id": "FRRXs_lWSa4",
@@ -2091,99 +1877,57 @@
 },
 "fSmi34_Ri2Y": {
 "id": "fSmi34_Ri2Y",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "87i9D5WgJ-Y": {
 "id": "87i9D5WgJ-Y",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "mmyNpVKf1NI": {
 "id": "mmyNpVKf1NI",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "0Mv06J2N9p8": {
 "id": "0Mv06J2N9p8",
-"rakho": true,
-"karan": "करणी माता चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "UVWx0KYHEIQ": {
 "id": "UVWx0KYHEIQ",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "PMzJsKdYVB0": {
 "id": "PMzJsKdYVB0",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "vVZbV2xgwAk": {
 "id": "vVZbV2xgwAk",
 "rakho": true,
-"karan": "करणी माता जीवन परिचय",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
-},
-"qOPnFRFR2sw": {
-"id": "qOPnFRFR2sw",
-"rakho": true,
-"karan": "करणी माता लाइव",
+"karan": "करणी माता परिचय",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
+},
+"qOPnFRFR2sw": {
+"id": "qOPnFRFR2sw",
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "vGtYtILs5s8": {
 "id": "vGtYtILs5s8",
@@ -2193,255 +1937,129 @@
 },
 "Q_nZbkeDvRg": {
 "id": "Q_nZbkeDvRg",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "9ywwZeJU0JY": {
 "id": "9ywwZeJU0JY",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "VSLBX6TVXPU": {
 "id": "VSLBX6TVXPU",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "vVpKrmk0sSs": {
 "id": "vVpKrmk0sSs",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "09oR8INaLzc": {
 "id": "09oR8INaLzc",
-"rakho": true,
-"karan": "करणी माता जागरण",
-"kalakar": "",
-"artist_english": "",
-"tek": "मेरा काज सफल कर भैरवा",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भैरव भजन",
+"m": "gemini-3-flash-preview"
 },
 "LqjUI-0xw18": {
 "id": "LqjUI-0xw18",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "57yGohVPkAc": {
 "id": "57yGohVPkAc",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लाइव बातचीत",
+"m": "gemini-3-flash-preview"
 },
 "delqjqpCLwE": {
 "id": "delqjqpCLwE",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा का प्रचार",
+"m": "gemini-3-flash-preview"
 },
 "oRqm_Cs8XVc": {
 "id": "oRqm_Cs8XVc",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "sXrsnXoNU_Q": {
 "id": "sXrsnXoNU_Q",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "0PWQ28IS9Yo": {
 "id": "0PWQ28IS9Yo",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "a101TpWSD4g": {
 "id": "a101TpWSD4g",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "SeYT2ifK5LE": {
 "id": "SeYT2ifK5LE",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "ZNrcwAPTYsU": {
 "id": "ZNrcwAPTYsU",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "343or5hIM3s": {
 "id": "343or5hIM3s",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "8DIpOB_rqTk": {
 "id": "8DIpOB_rqTk",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "RAX9G8Y3QcU": {
 "id": "RAX9G8Y3QcU",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "tmuoYp3Qdqk": {
 "id": "tmuoYp3Qdqk",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "oCGn8omit5w": {
 "id": "oCGn8omit5w",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "8BMkHVcmtRg": {
 "id": "8BMkHVcmtRg",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "wKLFmym4k-E": {
 "id": "wKLFmym4k-E",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "DsgRYnCp6Fc": {
 "id": "DsgRYnCp6Fc",
@@ -2449,11 +2067,11 @@
 "karan": "करणी माता चिरजा",
 "kalakar": "",
 "artist_english": "",
-"tek": "कर ले गुरु भक्ति",
+"tek": "करणी माता हुकुम दिया शेखा जी बुलाया बिका संग",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "344EryJsm_E": {
 "id": "344EryJsm_E",
@@ -2469,51 +2087,27 @@
 },
 "PQFDb9-r_bs": {
 "id": "PQFDb9-r_bs",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "IySJqRZEco0": {
 "id": "IySJqRZEco0",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "hIIKUioa1vQ": {
 "id": "hIIKUioa1vQ",
-"rakho": true,
-"karan": "माताजी यात्रा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "यात्रा व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "zlxlygXWDF0": {
 "id": "zlxlygXWDF0",
-"rakho": true,
-"karan": "करणी माता लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "FRxXTVHrFec": {
 "id": "FRxXTVHrFec",
@@ -2589,99 +2183,51 @@
 },
 "oqOHcFal8R4": {
 "id": "oqOHcFal8R4",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य लाइव स्ट्रीम",
+"m": "gemini-3-flash-preview"
 },
 "A-mGGtyoN4A": {
 "id": "A-mGGtyoN4A",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "ZJ5KIof7NIg": {
 "id": "ZJ5KIof7NIg",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "t07mtKmPHqU": {
 "id": "t07mtKmPHqU",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "FacujtW13MQ": {
 "id": "FacujtW13MQ",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "bQYQSgcApQc": {
 "id": "bQYQSgcApQc",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "e502hz63Jsc": {
 "id": "e502hz63Jsc",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट/निजी लाइव",
+"m": "gemini-3-flash-preview"
 },
 "rLSwnonZ_1E": {
 "id": "rLSwnonZ_1E",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "sldmodxo_Fg": {
 "id": "sldmodxo_Fg",
@@ -2689,59 +2235,35 @@
 "karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "कीर्तन की है रात",
+"tek": "कीर्तन की है रात ।। करणी माता भजन",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "cppbzF26S8Y": {
 "id": "cppbzF26S8Y",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/पक्षी",
+"m": "gemini-3-flash-preview"
 },
 "n5kusNzwRVQ": {
 "id": "n5kusNzwRVQ",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "vBpzUgRcsSU": {
 "id": "vBpzUgRcsSU",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "OrHacyiUaSo": {
 "id": "OrHacyiUaSo",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "tdPj52Rvjpw": {
 "id": "tdPj52Rvjpw",
@@ -2757,147 +2279,81 @@
 },
 "lxJtseCU9XY": {
 "id": "lxJtseCU9XY",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "vnUdholpKJI": {
 "id": "vnUdholpKJI",
-"rakho": true,
-"karan": "करणी माता लाइव दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "XoPsacxGLaA": {
 "id": "XoPsacxGLaA",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "_henMLGq4f8": {
 "id": "_henMLGq4f8",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
-},
-"0uYHL7Y8XZQ": {
-"id": "0uYHL7Y8XZQ",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
-},
-"AUX99rl28W8": {
-"id": "AUX99rl28W8",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
-},
-"ec-lLxkuUdg": {
-"id": "ec-lLxkuUdg",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
-},
-"2DDAwE4hHbQ": {
-"id": "2DDAwE4hHbQ",
-"rakho": true,
-"karan": "करणी माता प्रार्थना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"tek": "चलो बुलावा आया है करणी माता ने बुलाया है",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
+},
+"0uYHL7Y8XZQ": {
+"id": "0uYHL7Y8XZQ",
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
+},
+"AUX99rl28W8": {
+"id": "AUX99rl28W8",
+"rakho": false,
+"karan": "व्लॉग/बरसात",
+"m": "gemini-3-flash-preview"
+},
+"ec-lLxkuUdg": {
+"id": "ec-lLxkuUdg",
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
+},
+"2DDAwE4hHbQ": {
+"id": "2DDAwE4hHbQ",
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "2zfe-UZD3U8": {
 "id": "2zfe-UZD3U8",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "ovs2qzjmLh8": {
 "id": "ovs2qzjmLh8",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "FMxCZXqi3ec": {
 "id": "FMxCZXqi3ec",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "hPQzpwYtu_E": {
 "id": "hPQzpwYtu_E",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "E_r_SUS7nPE": {
 "id": "E_r_SUS7nPE",
@@ -2907,123 +2363,87 @@
 },
 "SMLnN5B-2Y0": {
 "id": "SMLnN5B-2Y0",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्लॉग/खाना",
+"m": "gemini-3-flash-preview"
 },
 "dVj2XUsIyf8": {
 "id": "dVj2XUsIyf8",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "निजी लाइव स्ट्रीम/व्लॉग",
+"m": "gemini-3-flash-preview"
 },
 "7vr9IBIeedI": {
 "id": "7vr9IBIeedI",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3-flash-preview"
 },
 "l1Uk5aEMIck": {
 "id": "l1Uk5aEMIck",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "खोल दे खजाना मां निहाल कर दे",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3-flash-preview"
 },
 "BKZQJMjiwQM": {
 "id": "BKZQJMjiwQM",
 "rakho": true,
-"karan": "करणी माता रतिजोगा",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "भोमिया राणा जी",
+"artist_english": "Bhomiya Rana",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "1ba_AhWjGSg": {
 "id": "1ba_AhWjGSg",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "MbvoOJnB-Sc": {
 "id": "MbvoOJnB-Sc",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "iLSJLJP35Gc": {
 "id": "iLSJLJP35Gc",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "आजा मैया दर्शन दे दे",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "nFanpp6G3T8": {
 "id": "nFanpp6G3T8",
-"rakho": true,
-"karan": "माताजी चिरजा",
-"kalakar": "",
-"artist_english": "",
-"tek": "हिवडा में रेवो मावडी",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "mEU10Auln94": {
 "id": "mEU10Auln94",
 "rakho": true,
-"karan": "करणी माता रतिजोगा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "yUO62rlox7s": {
 "id": "yUO62rlox7s",
@@ -3057,15 +2477,9 @@
 },
 "CBEswLWBd5w": {
 "id": "CBEswLWBd5w",
-"rakho": true,
-"karan": "करणी माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "पक्षियों का वीडियो",
+"m": "gemini-3-flash-preview"
 },
 "UzlmV8taoNg": {
 "id": "UzlmV8taoNg",
@@ -3088,14 +2502,14 @@
 "7DFMb4hYXKI": {
 "id": "7DFMb4hYXKI",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "TYkyaJLY_vI": {
 "id": "TYkyaJLY_vI",
@@ -3106,26 +2520,26 @@
 "_RHLnZQirQo": {
 "id": "_RHLnZQirQo",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3WE68Sm0Aeg": {
 "id": "3WE68Sm0Aeg",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "H64uXuf6nbc": {
 "id": "H64uXuf6nbc",
@@ -3142,14 +2556,14 @@
 "PjUy1v1rph4": {
 "id": "PjUy1v1rph4",
 "rakho": true,
-"karan": "देवल माता कथा",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "देवल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "qFBVyROWJvs": {
 "id": "qFBVyROWJvs",
@@ -3160,14 +2574,14 @@
 "y2IE39asrIQ": {
 "id": "y2IE39asrIQ",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "1V_7Tmz6rd0": {
 "id": "1V_7Tmz6rd0",
@@ -3178,26 +2592,26 @@
 "79ACrG-NB44": {
 "id": "79ACrG-NB44",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "gsxlPKvuRfo": {
 "id": "gsxlPKvuRfo",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3w4AyswWy-k": {
 "id": "3w4AyswWy-k",
@@ -3214,14 +2628,14 @@
 "4zHnUotvCJI": {
 "id": "4zHnUotvCJI",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "BbF_igv_jMs": {
 "id": "BbF_igv_jMs",
@@ -3238,50 +2652,44 @@
 "nJkGwypHLhI": {
 "id": "nJkGwypHLhI",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "z_27xd4z0a8": {
 "id": "z_27xd4z0a8",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "0Znq3J53hBk": {
 "id": "0Znq3J53hBk",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dPftu6DcNm8": {
 "id": "dPftu6DcNm8",
 "rakho": true,
-"karan": "करणी माता दर्शन",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "7iVYFmRQ450": {
 "id": "7iVYFmRQ450",
@@ -3448,62 +2856,62 @@
 "ZYpDN-H_bec": {
 "id": "ZYpDN-H_bec",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "a3nY8sJKBTk": {
 "id": "a3nY8sJKBTk",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "1-8nsFyy-TI": {
 "id": "1-8nsFyy-TI",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "GpvTjVgh0S0": {
 "id": "GpvTjVgh0S0",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "1ta6sQHyDOM": {
 "id": "1ta6sQHyDOM",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "2A926K7LoFw": {
 "id": "2A926K7LoFw",
@@ -3511,11 +2919,11 @@
 "karan": "करणी माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "मंदिर से दौड़ी दौड़ी आऊंगी",
+"tek": "दौड़ी दौड़ी आऊंगी भगत बुलावे",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "KbYTpCVpuYE": {
 "id": "KbYTpCVpuYE",
@@ -3539,43 +2947,43 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "fD8OkrT4qC4": {
 "id": "fD8OkrT4qC4",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "onE63ldUIlU": {
 "id": "onE63ldUIlU",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "9oIejDuZ6Ik": {
 "id": "9oIejDuZ6Ik",
 "rakho": true,
-"karan": "करणी माता लाइव दर्शन",
+"karan": "करणी माता मंदिर लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "v0m0SJGdBsY": {
 "id": "v0m0SJGdBsY",
@@ -3599,7 +3007,7 @@
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "xTXz7iryD6c": {
 "id": "xTXz7iryD6c",

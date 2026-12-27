@@ -153,27 +153,15 @@
 },
 "dyzKvugvtX4": {
 "id": "dyzKvugvtX4",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "ऋषल सिंह भाटी",
-"artist_english": "Rishal Singh Bhati",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.6-flash"
 },
 "KNHKYXWRISM": {
 "id": "KNHKYXWRISM",
-"rakho": true,
+"rakho": false,
 "karan": "माता भटियाणी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माता भटियाणी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "b0NSp-3L0yM": {
 "id": "b0NSp-3L0yM",
@@ -189,15 +177,9 @@
 },
 "l3VFk9mTC-4": {
 "id": "l3VFk9mTC-4",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "मोहन जी व गणपत जी",
-"artist_english": "Mohan Ji va Ganpat Ji",
-"tek": "होली दीवाली राजा",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माताजी भजन",
+"m": "gemini-3.5-flash"
 },
 "t7zOstfFGxk": {
 "id": "t7zOstfFGxk",
@@ -207,27 +189,15 @@
 },
 "8UemWxeW8Q4": {
 "id": "8UemWxeW8Q4",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य देवी भजन",
+"m": "gemini-3-flash-preview"
 },
 "_ZTO6iTeLyU": {
 "id": "_ZTO6iTeLyU",
-"rakho": true,
-"karan": "माताजी भजन",
-"kalakar": "मोहन स्वामी बाघसरा जी",
-"artist_english": "Mohan Swami Baghsara Ji",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य माता भजन",
+"m": "gemini-3-flash-preview"
 },
 "ji4hYOBsGhI": {
 "id": "ji4hYOBsGhI",

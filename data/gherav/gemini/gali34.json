@@ -1937,15 +1937,9 @@
 },
 "g-J7TSeycQo": {
 "id": "g-J7TSeycQo",
-"rakho": true,
-"karan": "करणी माता कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भागवत कथा",
+"m": "gemini-3-flash-preview"
 },
 "6UYi6L59Gdk": {
 "id": "6UYi6L59Gdk",
@@ -1973,27 +1967,21 @@
 },
 "WmWEtOJh_5k": {
 "id": "WmWEtOJh_5k",
-"rakho": true,
-"karan": "करणी माता मंदिर लाइव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "भागवत कथा",
+"m": "gemini-3-flash-preview"
 },
 "uJ9O0gvSODI": {
 "id": "uJ9O0gvSODI",
 "rakho": true,
-"karan": "करणी माता जन्मस्थली दर्शन",
+"karan": "करणी माता जन्मस्थली लाइव दर्शन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "करणी माता की जन्मस्थली सुवाप से लाइव दर्शन",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "SjCC0MSKgQk": {
 "id": "SjCC0MSKgQk",
@@ -2004,38 +1992,38 @@
 "r5gYRDUTxI8": {
 "id": "r5gYRDUTxI8",
 "rakho": true,
-"karan": "मोगल माताजी भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल माता भजन",
+"kalakar": "नानकुदान गढवी जी",
+"artist_english": "Nankudan Gadhvi",
 "tek": "Aai Tane Khamma Khamma",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "dBnOa913r9Y": {
 "id": "dBnOa913r9Y",
 "rakho": true,
-"karan": "मोगल माताजी आरती",
+"karan": "मोगल मां की आरती/दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "yXyjC74EJOo": {
 "id": "yXyjC74EJOo",
 "rakho": true,
-"karan": "मोगल माताजी आरती",
+"karan": "मोगल धाम लाइव आरती व दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ap1He9HTzq8": {
 "id": "ap1He9HTzq8",

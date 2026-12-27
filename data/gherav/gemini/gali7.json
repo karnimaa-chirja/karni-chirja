@@ -1366,13 +1366,13 @@
 "id": "7GjTa4e2KaI",
 "rakho": true,
 "karan": "करणी माता आरती",
-"kalakar": "",
-"artist_english": "",
+"kalakar": "डॉ. करणी प्रताप सिंह आढा़ किन्नू बन्ना जी",
+"artist_english": "Dr. Karni Pratap Singh Adha Kinnu Banna",
 "tek": "करणी माँ री आरती",
 "devi": "करणी माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "Um5h3R-r6ro": {
 "id": "Um5h3R-r6ro",
@@ -1429,13 +1429,14 @@
 "zQCV0JBigAw": {
 "id": "zQCV0JBigAw",
 "rakho": true,
+"karan": "करणी माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"prakar": "दर्शन",
+"m": "gemini-3.5-flash"
 },
 "VsEbe7eOv-w": {
 "id": "VsEbe7eOv-w",
@@ -1446,14 +1447,14 @@
 "huPOSvRSy0A": {
 "id": "huPOSvRSy0A",
 "rakho": true,
-"karan": "हिंगलाज माता आरती",
+"karan": "",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "D8tnX3wznnM": {
 "id": "D8tnX3wznnM",
@@ -1470,26 +1471,26 @@
 "5ijSuIPRXdQ": {
 "id": "5ijSuIPRXdQ",
 "rakho": true,
-"karan": "इंद्र बाईसा चिरजा",
-"kalakar": "हाकम खान (निम्बला) जी",
-"artist_english": "Hakam Khan (Nimbla) Ji",
+"karan": "",
+"kalakar": "Hamid Khan जी",
+"artist_english": "Hamid Khan",
 "tek": "अंबा जी रा दरशण म्है करस्यां",
 "devi": "इंद्र बाईसा",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "iluwvRGNtE0": {
 "id": "iluwvRGNtE0",
 "rakho": true,
-"karan": "भेरूजी चिरजा",
+"karan": "",
 "kalakar": "विशाल सिंह कविया जी",
-"artist_english": "Vishal Singh Kaviya Ji",
+"artist_english": "Vishal Singh Kaviya",
 "tek": "भेरव नित रास रमो मिनधार",
-"devi": "भेरूजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "KHl2SD2cHH8": {
 "id": "KHl2SD2cHH8",
@@ -1519,13 +1520,13 @@
 "id": "bFtnOhGBe7Y",
 "rakho": true,
 "karan": "करणी माता स्तुति",
-"kalakar": "कैलाश सिंह जी जाड़ावत",
-"artist_english": "Kailash Singh Ji Jadavat",
+"kalakar": "कैलाशसिंह जी जाड़ावत जी",
+"artist_english": "Kailash Singh Jadawat",
 "tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "LSFO5gaF4Ec": {
 "id": "LSFO5gaF4Ec",
@@ -1548,14 +1549,14 @@
 "EJqOgvxD-pc": {
 "id": "EJqOgvxD-pc",
 "rakho": true,
-"karan": "माताजी दर्शन",
+"karan": "करणी माता दर्शन",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "माताजी",
+"devi": "करणी माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "EtFD-zoyFmM": {
 "id": "EtFD-zoyFmM",
@@ -1571,15 +1572,9 @@
 },
 "882p0-sq-4U": {
 "id": "882p0-sq-4U",
-"rakho": true,
-"karan": "माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "माताजी",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "अस्पष्ट शीर्षक",
+"m": "gemini-3-flash-preview"
 },
 "YR1EpfuxZbk": {
 "id": "YR1EpfuxZbk",
