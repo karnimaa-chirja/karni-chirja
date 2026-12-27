@@ -1,6 +1,6 @@
 # किस रचना में अर्थ बाकी है (अपने-आप बनती है: python3 tools/saral.py)
 
-कुल 200 रचनाएँ, 9993 छंद। अर्थ 6458 छंदों के नीचे है, **3535 में बाकी**। नियम: docs/arth-niyam.md
+कुल 200 रचनाएँ, 9993 छंद। अर्थ 6541 छंदों के नीचे है, **3452 में बाकी**। नियम: docs/arth-niyam.md
 
 | रचना | फ़ाइल | छंद | अर्थ है | बाकी |
 |---|---|---|---|---|
@@ -13,9 +13,7 @@
 | गज गुण रूपक-बंध | kesodas-gadan/gaj-gun-rupak | 134 | 0 | 134 |
 | मृगया-मृगेन्द्र | hinglajdan-kaviya/mrigaya-mrigendra | 201 | 72 | 129 |
 | अचळदास खीची री वचनिका | shivdas-gadan/achaldas-vachanika | 125 | 0 | 125 |
-| संत असंत सार | umardan-lalas/sant-asant-saar | 51 | 0 | 51 |
 | चारण पत्रिका के गुजराती कवि | anek-kavi/charan-patrika-gujarati | 33 | 0 | 33 |
-| जोधारां रो जस | umardan-lalas/veer-batisi | 32 | 0 | 32 |
 | भगतमाळ — गीत चित्त इलोळ | brahmdas-vithu/bhagatmal-ilol | 25 | 1 | 24 |
 | भगतमाळ — छंद त्रिभंगी | brahmdas-vithu/bhagatmal-tribhangi | 25 | 1 | 24 |
 | गोरखनाथजी रा छंद | mehaji-vithu/gorakhnath-chhand | 25 | 1 | 24 |
