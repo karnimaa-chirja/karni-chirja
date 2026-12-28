@@ -1,4 +1,5 @@
 """v89 — sitemap भागों में. तारीख़ तभी बदले जब पेज का पढ़ने वाला पाठ बदले (data/naksha-tarikh.json: पता → [पाठ की छाप, तारीख़]).
+v136: हर पते के साथ पाठ की छाप भी (<!--…-->, खोज-इंजन इसे नहीं पढ़ते): एक ही दिन दो बार deploy हो तब भी suchna.py बदले पेज पहचाने.
 CHABI = IndexNow की खुली चाबी (गुप्त नहीं, साइट पर /<चाबी>.txt में सबको दिखती है)."""
 import datetime, hashlib, html, json, re
 from collections import defaultdict
@@ -24,7 +25,7 @@ def likho(OUT, ROOT, SITE, urls, purani):
     X = '<?xml version="1.0" encoding="UTF-8"?>\n'; NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'; I = ""
     for b, _ in BHAG:
         L = B[b]; extra = f"<url><loc>{SITE}/karni-chirja.pdf</loc></url>" if b == "chirja" else ""
-        (OUT / f"sitemap-{b}.xml").write_text(f"{X}<urlset {NS}>" + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{N[u][1]}</lastmod></url>" for u in L) + f"{extra}</urlset>\n", encoding="utf-8")
+        (OUT / f"sitemap-{b}.xml").write_text(f"{X}<urlset {NS}>" + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{N[u][1]}</lastmod><!--{N[u][0]}--></url>" for u in L) + f"{extra}</urlset>\n", encoding="utf-8")
         I += f"<sitemap><loc>{SITE}/sitemap-{b}.xml</loc><lastmod>{max(N[u][1] for u in L)}</lastmod></sitemap>"
     (OUT / "sitemap.xml").write_text(f"{X}<sitemapindex {NS}>{I}</sitemapindex>\n", encoding="utf-8")
     (OUT / f"{CHABI}.txt").write_text(CHABI, encoding="utf-8")
