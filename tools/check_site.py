@@ -147,6 +147,8 @@ def _hai(us, L, nm):  # सब पंक्तियाँ इन पेजो�
         if i < 0: bad.append(f"कोश {nm}: पंक्ति नहीं मिली या क्रम टूटा: {l[:60]}"); return
         p = i + len(l); k += 1
     return k
+import auzar as _AZ; _az = (ROOT / "docs/AUZAR.md").read_text(encoding="utf-8")  # v118: हर औज़ार किताब में हो, ताकि दूसरा खाता उसे पाए
+bad += [f"औज़ार किताब में नहीं: {a} (python3 tools/auzar.py चलाओ)" for _, L in _AZ.suchi() for a, _ in L if f"`{a}`" not in _az]
 _KR = json.load(open(ROOT / "data/kosh/charans-org.json", encoding="utf-8"))["rows"]; _NY = json.load(open(ROOT / "data/kosh/paath-niyam.json", encoding="utf-8")); _HT = json.load(open(ROOT / "data/kosh/hatao.json", encoding="utf-8")); _np = 0
 _KJ = json.load(open(OUT / "kosh-pata.json", encoding="utf-8"))  # {पुराना पता: हमारा पेज}
 for r in _KR:

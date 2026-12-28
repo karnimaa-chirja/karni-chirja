@@ -143,7 +143,8 @@ def dikhao():
     print("""
 काम का चक्कर: shuru.py lo "<काम>" <पोस्ट…> → karkhana.py paket → 40-60 छंद लिखो → karkhana.py lo <फ़ाइल> (अपने-आप सहेजता है) → अगली किस्त
 पूरा होने पर: build.py → check_site.py ("✓ सब ठीक") → commit → git push origin HEAD:redesign → shuru.py ho-gaya "<बात>"
-नियम: main पर सिर्फ़ अर्थ की किस्तें, दिन में एक बार; बाकी सब पर विक्रम जी की साफ़ हाँ. पूरे नियम CLAUDE.md, योजना docs/YOJANA.md.""")
+औज़ार: docs/AUZAR.md पढ़ो (कौन-सा काम किस औज़ार से, अच्छा अर्थ कैसा, कौन-सी गलती हो चुकी); अपना नया तरीका मत बनाओ. ढूँढो: python3 tools/auzar.py <शब्द>
+नियम: main पर कुछ भी विक्रम जी की साफ़ हाँ के बिना नहीं (28-12, 08:26 की रोक). पूरे नियम CLAUDE.md, योजना docs/YOJANA.md.""")
 
 
 if __name__ == "__main__":

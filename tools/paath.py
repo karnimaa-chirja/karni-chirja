@@ -102,6 +102,20 @@ def ln(h):
 NBX = re.compile(r"([^\s<>]{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,2})$")
 
 
+ANK = re.compile(r"(?:^|[।॥|.\s\"”’])\s*[(\[]?([\d०-९]{1,3})[)\]]?\s*[।॥|.]*\s*$")
+
+
+def tukde(T):
+    """v118: कई दोहे एक साथ छपे हों तो हर अंक पर एक टुकड़ा → [[पंक्ति का अंक, …], …]; एक ही हो तो [[सब]]. पाठ नहीं बदलता, सिर्फ़ बीच में अर्थ रखने की जगह"""
+    O, c = [], []
+    for j, t in enumerate(T):
+        c.append(j)
+        if ANK.search(t) and len(re.sub(r"[\W\d_०-९]", "", t)) > 3: O.append(c); c = []
+    if c and O and (T[c[0]].lstrip().startswith("~") or all(len(re.sub(r"[\W\d_०-९]", "", T[j])) < 4 for j in c)): O[-1] += c; c = []
+    if c: O.append(c)
+    return O
+
+
 class Rup:
     """खंडों को html में बदलता है; छंदों का क्रमांक n आगे बढ़ता रहता है"""
     def __init__(s, n=0, pre="c"): s.n, s.pre, s.arth, s.pichhla = n, pre, 0, ""
@@ -113,6 +127,13 @@ class Rup:
         if b:
             assert _nz(sada(L[0])).startswith(b[0]), f"कोश का अर्थ ग़लत छंद पर: {i} पहरा {b[0]!r}, पंक्ति {sada(L[0])!r}"
             s.arth += 1; b.append(1)
+        if (s.n, 1) in s.bhav:  # v118: हर दोहे के ठीक नीचे उसका अर्थ
+            h = []
+            for k, J in enumerate(tukde([sada(x) for x in L]), 1):
+                b = s.bhav.get((s.n, k)); t = sada(L[J[0]]); d = i if k == 1 else f"{i}-{k}"
+                if b: assert _nz(t).startswith(b[0]), f"कोश का अर्थ ग़लत दोहे पर: {d} पहरा {b[0]!r}, पंक्ति {t!r}"; s.arth += 1; b.append(1)
+                h.append(f'<div class="gc" id="{d}">{"".join(ln(L[j]) for j in J)}<a class="gn" href="#{d}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else ""))
+            return "".join(h)
         return f'<div class="gc" id="{i}">{"".join(map(ln, L))}<a class="gn" href="#{i}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else "")
 
     def gadya(s, h, cls=""):
@@ -171,7 +192,7 @@ def bhav_padho(ROOT, i):
     if not f.exists(): return O
     for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or re.match(r"#(?!\d)", l): continue
-        q = (l.split("|") + [""] * 4)[:5]; n, _, g = q[0][1:].partition(":"); n = int(n); W = [w.strip().split("=", 1) for w in q[2].split(";") if w.strip()]
+        q = (l.split("|") + [""] * 4)[:5]; n, _, g = q[0][1:].partition(":"); n = tuple(map(int, n.split("."))) if "." in n else int(n); W = [w.strip().split("=", 1) for w in q[2].split(";") if w.strip()]
         assert l[0] == "#" and g.strip() and n not in O and q[1].strip() and all(len(w) == 2 for w in W) and l.count("|") <= 4, f"{f.name} पंक्ति {no}"
         X = [("a", "भावार्थ", q[1]), ("s", "कठिन शब्द", " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)), ("p", "प्रसंग", q[4]), ("v", "विचार", q[3])]
         O[n] = [_nz(g), "".join(f'<p class="mtl sr-{k}"><b>{t}:</b> {e(x.strip())}</p>' for k, t, x in X if x.strip())]

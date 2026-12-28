@@ -22,13 +22,26 @@ def chhand(i):
     return o
 
 
+IKATTHA = 6  # इतने या ज़्यादा दोहों पर एक इकट्ठा अर्थ पूरा नहीं माना जाता
+
+
+def dohe(i, C=None):
+    """v118: असली गिनती. → [(चाबी "3" या "3.12", [पंक्तियाँ], अर्थ है?)]: एक साथ छपे दोहे अलग-अलग"""
+    B = paath.bhav_padho(ROOT, i); o = []
+    for n, L, m in C or chhand(i):
+        T = paath.tukde(L)
+        if len(T) < 2 or m or (n in B and len(T) < IKATTHA): o += [(str(n), L, m or n in B)] if len(T) < 2 else [(f"{n}.{k}", [L[j] for j in J], True) for k, J in enumerate(T, 1)]
+        else: o += [(f"{n}.{k}", [L[j] for j in J], (n, k) in B) for k, J in enumerate(T, 1)]
+    return o
+
+
 def suchi():
     YH = json.loads((ROOT / "data/kosh/yahan.json").read_text(encoding="utf-8"))["यहाँ"]  # इनका अर्थ वाला पाठ साहित्य में है
     D = collections.defaultdict(list)
     for i in sorted(paath.HAI):
         r = paath.ROW[i]
         if r["v"] not in PADYA or r["u"].replace(kosh.SRC, "") in YH: continue
-        C = chhand(i); B = paath.bhav_padho(ROOT, i); D[r["p"] or "(नाम नहीं)"].append((i, r["t"], r["v"], len(C), sum(m or n in B for n, _, m in C)))
+        C = dohe(i); D[r["p"] or "(नाम नहीं)"].append((i, r["t"], r["v"], len(C), sum(x[2] for x in C)))
     n = sum(x[3] for L in D.values() for x in L); a = sum(x[4] for L in D.values() for x in L)
     o = ["# ज्ञान-कोश की कविताओं में अर्थ (अपने-आप बनती है: python3 tools/kosh_arth.py)", "", f"कुल {sum(map(len, D.values()))} रचनाएँ, {n} छंद। अर्थ {a} पर, **{n - a} बाकी**।", ""]
     for p, L in sorted(D.items(), key=lambda x: -sum(y[3] - y[4] for y in x[1])):
@@ -45,13 +58,4 @@ if __name__ == "__main__":
             r = paath.ROW[i]; print(f"\n=== {i} {r['t']} | {r['p']} | {r['v']}")
             for n, L, m in chhand(i): print(f"#{n}:{L[0].split()[0]}{' [अर्थ है]' if m else ''} " + " / ".join(L))
     else:
-        for i in map(int, K[1:]):
-            B = paath.bhav_padho(ROOT, i); C = chhand(i); T = paath._nz(" ".join(x for _, L, _ in C for x in L)); print(i, "छूटे", [n for n, _, m in C if n not in B and not m], "फ़ालतू", [n for n in B if n not in {c[0] for c in C}])
-            H = {n: unicodedata.normalize("NFD", paath._nz("".join(L))) for n, L, _ in C}
-            for l in (ROOT / f"data/kosh/bhav/{i}.txt").read_text(encoding="utf-8").splitlines():
-                q = l.split("|")
-                if l.startswith("#") and len(q) > 2:
-                    n = int(q[0][1:].split(":")[0])
-                    for w in q[2].split(";"):
-                        a = unicodedata.normalize("NFD", paath._nz(w.split("=")[0].split(",")[0]))
-                        if a and a not in H.get(n, ""): print("   शब्द छंद में नहीं:", n, w.split("=")[0])
+        import karkhana; karkhana.jaanch(*K[1:])

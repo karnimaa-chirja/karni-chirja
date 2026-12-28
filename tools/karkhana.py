@@ -7,6 +7,7 @@
   python3 tools/karkhana.py jaanch <पोस्ट> …         → छूटे छंद, शब्द छंद में नहीं, अर्थ आपस में टकराते, अर्थ बहुत छोटा, सिर्फ़ मूल दोहराया, टेर का अर्थ छूटा
   python3 tools/karkhana.py kachche [पोस्ट …]        → जहाँ "(पक्का नहीं)" है: छंद + सीताराम जी लाळस के सबदकोस में देखने का पता
   python3 tools/karkhana.py roopantar <पोस्ट> …      → वही रचना संग्रह में दूसरे रूप में (धुंधले शब्द का साफ़ पाठ)
+  python3 tools/karkhana.py todo <पोस्ट> …           → इकट्ठा लिखा "(1) … (2) …" अर्थ हर दोहे के नीचे अलग (v118)
   python3 tools/karkhana.py ginti                     → दोनों गिनतियाँ (मूल रचनाएँ और ज्ञान-कोश)
 सीताराम जी लाळस का राजस्थानी सबदकोस (dsal.uchicago.edu) सिर्फ़ शब्द देखने के लिए, cloud browser में; उसका पाठ सहेजना या साइट पर लगाना मना है (उनकी शर्त)."""
 import collections, json, re, subprocess, sys, unicodedata, urllib.parse
@@ -33,7 +34,7 @@ def apna():
 def paket(*W):
     G = apna(); J = B.jod(); S1, S2 = B.suchi(G), B.suchi(J); url_sab = []
     for i in map(int, W):
-        r = paath.ROW[i]; C = K.chhand(i); print(f"\n=== {i} {r['t']} | {r['p']} | {r['v']}")
+        r = paath.ROW[i]; C = K.dohe(i); print(f"\n=== {i} {r['t']} | {r['p']} | {r['v']}")
         ter = {l for l, n in collections.Counter(nf(l) for _, L, _ in C for l in set(L)).items() if n > 2}; dekhi = set(); mile, an = {}, collections.Counter()
         for n, L, m in C:
             o = []
@@ -55,11 +56,11 @@ def paket(*W):
 def jaanch(*W):
     G = apna(); w = lambda x: {B.V(t)[:3] for t in re.split(r"[\s,]+", x) if len(B.V(t)) > 1}; bura = 0
     for i in map(int, W):
-        C = {n: (L, m) for n, L, m in K.chhand(i)}; R = {}
+        A = K.chhand(i); C = {n: (L, m) for n, L, m in K.dohe(i, A)}; S = {str(n): (L, m) for n, L, m in A}; R = {}
         for l in (BH / f"{i}.txt").read_text(encoding="utf-8").splitlines():
             q = (l.split("|") + [""] * 4)[:5]
-            if re.match(r"#\d", l): R[int(q[0][1:].split(":")[0])] = q
-        E = [f"छूटा छंद {n}" for n, (L, m) in C.items() if n not in R and not m] + [f"फ़ालतू {n}" for n in R if n not in C]
+            if re.match(r"#\d", l): R[q[0][1:].split(":")[0]] = q
+        E = [f"छूटा छंद {n}" for n, (L, m) in C.items() if n not in R and not m] + [f"फ़ालतू {n}" for n in R if n not in C and n not in S]; C = S | C
         for n, q in R.items():
             if n not in C: continue
             L = C[n][0]; H = nf("".join(L)); mul = nf(" ".join(L)); b = q[1]
@@ -74,13 +75,29 @@ def jaanch(*W):
     print(bura, "बातें देखनी हैं")
 
 
+def todo(*W):
+    """इकट्ठा लिखा अर्थ "(1) … (2) …" → हर दोहे का अलग; कठिन शब्द उसी दोहे में जाते हैं जहाँ वे आए हैं"""
+    for i in map(int, W):
+        f = BH / f"{i}.txt"; o = [f"=== {i}"]; T = {n: L for n, L, _ in K.dohe(i, [(n, L, False) for n, L, _ in K.chhand(i)])}
+        for l in f.read_text(encoding="utf-8").splitlines():
+            q = (l.split("|") + [""] * 4)[:5]; A = re.split(r"\((\d+)\)\s*", q[1])
+            if not l.startswith("#") or len(A) < 5: continue
+            n = q[0][1:].split(":")[0]; D = dict(zip(A[1::2], A[2::2])); P = [k for k in T if k.split(".")[0] == n]; Wd = [w.strip() for w in q[2].split(";") if w.strip()]
+            assert len(D) == len(P), f"{i} #{n}: अर्थ {len(D)}, दोहे {len(P)}"
+            for k in P:
+                m = k.split(".")[1]; H = nf("".join(T[k])); w = [x for x in Wd if all(nf(y) in H for y in re.split(r"[\s,]+", x.split("=")[0].strip()))]; Wd = [x for x in Wd if x not in w]
+                o.append(f"{k}|{D[m].strip()}|{'; '.join(w)}|" + (q[3] if m == str(len(P)) else "") + "|" + (q[4] if m == "1" else ""))
+            if Wd: print("⚠ शब्द किसी दोहे में नहीं:", Wd)
+        g = f"/tmp/todo-{i}.txt"; Path(g).write_text("\n".join(o), encoding="utf-8"); print(g, len(o) - 1, "दोहे; देखकर: karkhana.py lo", g)
+
+
 def kachche(*W):
     for f in sorted(BH.glob("*.txt"), key=lambda f: int(f.stem)):
         if W and f.stem not in W: continue
-        C = {n: L for n, L, _ in K.chhand(int(f.stem))}
+        A = K.chhand(int(f.stem)); C = {str(n): L for n, L, _ in A} | {n: L for n, L, _ in K.dohe(int(f.stem), A)}
         for l in f.read_text(encoding="utf-8").splitlines():
             if "पक्का नहीं" in l:
-                n = int(l[1:].split(":")[0]); t = re.findall(r'[^।.]*पक्का नहीं', l)[0]; S = re.findall(r'"([^"]+)"', t) or []
+                n = l[1:].split(":")[0]; t = re.findall(r'[^।.]*पक्का नहीं', l)[0]; S = re.findall(r'"([^"]+)"', t) or []
                 print(f"{f.stem} #{n} {t.strip()}\n    " + " / ".join(C[n])[:300]); [print("    ", x, url(x)) for s in S for x in s.split()[:4]]
 
 
@@ -91,18 +108,18 @@ def katar(k=25):
     YH = json.loads((ROOT / "data/kosh/yahan.json").read_text(encoding="utf-8"))["यहाँ"]
     for i in P + [i for i in sorted(paath.HAI) if i not in P and paath.ROW[i]["v"] in K.PADYA and paath.ROW[i]["u"].replace(kosh.SRC, "") not in YH]:  # सूची पूरी हो तो आज के कवि
         if i in band: continue
-        C = K.chhand(i); H = paath.bhav_padho(ROOT, i); b = sum(not m and n not in H for n, _, m in C)
+        b = sum(not m for _, _, m in K.dohe(i))
         if b: print(i, paath.ROW[i]["t"][:60], "|", paath.ROW[i]["p"], "|", b); o += 1
         if o >= int(k): break
 
 
 def roopantar(*W):
     """पाठ-मिलान (collation): वही छंद संग्रह में और कहाँ, थोड़े फ़र्क़ से; धुंधला शब्द दूसरे रूप में अक्सर साफ़ मिलता है"""
-    I = collections.defaultdict(set); T = {}
+    I = collections.defaultdict(set); T = {}; DV = lambda t: "".join(chr(ord(x) - 0x180) if "\u0a80" <= x <= "\u0aef" else x for x in t)  # गुजराती लिपि भी देवनागरी में मिलाओ
     for q in sorted(paath.HAI):
         if paath.ROW[q]["v"] in K.PADYA:
             for n, L, _ in K.chhand(q):
-                v = B.V(" ".join(L)); T[(q, n)] = (v, L)
+                v = B.V(DV(" ".join(L))); T[(q, n)] = (v, L)
                 for k in range(0, len(v) - 8): I[v[k:k + 9]].add((q, n))
     for q in map(int, W):
         G = collections.defaultdict(list)
@@ -125,4 +142,4 @@ if __name__ == "__main__":
         if o.returncode: sys.exit(1)
         jaanch(*o.stdout.split("छंद")[-1].split()); K.suchi()
         p = subprocess.run([sys.executable, str(ROOT / "tools/shuru.py"), "rakho", o.stdout.split("\n")[0].strip()[:120], A[0]], capture_output=True, text=True); print(p.stdout.strip() or "⚠ GitHub पर सहेजा नहीं: " + p.stderr.strip()[-200:])  # v116
-    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "ginti": ginti}[c](*A)
+    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "ginti": ginti}[c](*A)
