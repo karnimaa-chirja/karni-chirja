@@ -20,3 +20,22 @@
 
 ## कभी नहीं
 "पहले नंबर की गारंटी", ख़रीदे हुए लिंक, छुपे शब्द, नकली पेज।
+
+## Search Console में किया (विक्रम जी, 28-12, 14:47 से 14:51)
+- karnimaachirja@gmail.com में साइट जुड़ी नहीं दिखी, इसलिए वहीं दोबारा जोड़ी; मालिकाना मान लिया गया। (27-12 वाला जोड़ शायद किसी और Gmail में है, पक्का नहीं।) **अब से यही खाता।**
+- `sitemap.xml` जमा: "submitted successfully", हालत "Couldn't fetch", Last read ख़ाली, यानी Google ने अभी पढ़ा नहीं। दोबारा जमा नहीं करना।
+- मुख्य पेज: "URL is unknown to Google", sitemap और referring page दोनों "None detected"। Request indexing पर "Quota exceeded" (रोज़ की सीमा)।
+- `/chirja/` का Live test: **"URL is available to Google", "Page can be indexed", Breadcrumbs ठीक।** यानी साइट में कोई रुकावट नहीं।
+
+## अगला कदम (विक्रम जी के हाथ से, 29-12 दोपहर 3 बजे के बाद)
+ऊपर "Inspect any URL" में एक-एक पता → Enter → REQUEST INDEXING। "Quota exceeded" आए तो बाकी अगले दिन। हो जाए तो यहाँ [x] लगाओ:
+- [ ] https://karni-chirja.web.app/
+- [ ] https://karni-chirja.web.app/chirja/
+- [ ] https://karni-chirja.web.app/mata/karni/
+- [ ] https://karni-chirja.web.app/mata/aavad/
+- [ ] https://karni-chirja.web.app/kalakar/
+- [ ] https://karni-chirja.web.app/sahitya/isardas-ji/hariras/
+- [ ] https://karni-chirja.web.app/sahitya/isardas-ji/deviyaan/
+
+साथ में: गायकों को YouTube में लिंक लगाने का संदेश (दिया जा चुका), charans.org से लिंक। 3-4 दिन बाद `site:karni-chirja.web.app` से देखना।
+**Claude के लिए:** विक्रम जी पूछें "Google वाला काम कहाँ है", तो यही फ़ाइल पढ़कर बताओ। अपने-आप याद मत दिलाओ।
