@@ -54,6 +54,8 @@ def lagao(F):
     P = json.loads(Path(F).read_text()); J = R / "data/bhajan.json"; B = json.loads(J.read_text()); L = B["भजन"]; K = B["कलाकार"]; S = {}; g = collections.Counter()
     for x in L: S.setdefault(x["यूट्यूब"][-11:], []).append(x)
     Y = {r["id"]: r for r in csv.DictReader(open(R / "data/gherav/yt-pakka.csv", encoding="utf-8"))}; T = {c["n"]: c for c in json.loads((R / "data/chirja.json").read_text())}
+    for x in csv.DictReader(open(R / "data/gherav/api/gali46.csv", encoding="utf-8")): Y.setdefault(x["youtube_link"][-11:], {"चलेगा": "?", "शीर्षक": x["वीडियो_शीर्षक"], "चैनल": x["चैनल"], "views": x["views"], "likes": x["likes"], "तारीख": x["अपलोड_तारीख"], "अवधि": x["अवधि"]})
+    K.update(P.get("नए_कलाकार", {}))
     for st in ("पक्का", "शायद"):
         for n, ids in P[st].items():
             n = int(n)
@@ -63,13 +65,18 @@ def lagao(F):
                 elif st == "शायद" and not x.get("शायद"): continue
                 if x is None and X: x = dict(X[0]); L.append(x); X.append(x); g["दूसरी चिरजा के लिए"] += 1
                 if x is None:
-                    r = Y[u]; assert r["चलेगा"] == "1", u + " साइट पर नहीं चलता"; k = P["गायक"][u]; assert k in K, k
+                    r = Y[u]; assert r["चलेगा"] in "1?", u + " साइट पर नहीं चलता"; k = P["गायक"][u]; assert k in K, k
                     x = {"यूट्यूब": f"https://youtu.be/{u}", "कलाकार": k, "शीर्षक": r["शीर्षक"], "प्रकार": "चिरजा", "चैनल": r["चैनल"], "views": int(r["views"] or 0), "likes": int(r["likes"] or 0), "तारीख": r["तारीख"], "अवधि": r["अवधि"]}
                     if (T[n].get("tags") or ["माताजी"])[0] != "माताजी": x["देवी"] = T[n]["tags"][:1]
                     L.append(x); S[u] = [x]; g["नया वीडियो"] += 1
                 x["चिरजा"] = n; g[st] += 1
                 if st == "शायद": x["शायद"] = True
                 elif x.pop("शायद", None): g["शायद से पक्का"] += 1
+    for u, dv in P.get("बिना_नंबर", {}).items():  # चिरजा हमारे संग्रह में नहीं, पर वीडियो अच्छा है
+        if u in S: continue
+        r = Y[u]
+        x = {"यूट्यूब": f"https://youtu.be/{u}", "कलाकार": P["गायक"][u], "शीर्षक": r["शीर्षक"], "प्रकार": "चिरजा", "चैनल": r["चैनल"], "views": int(r["views"] or 0), "likes": int(r["likes"] or 0), "तारीख": r["तारीख"], "अवधि": r["अवधि"], **({"देवी": dv} if dv else {})}
+        L.append(x); S[u] = [x]; g["बिना नंबर, नया"] += 1
     for u, k in P["गायक"].items():
         assert k in K, k
         for x in S.get(u, []):

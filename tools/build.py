@@ -1049,8 +1049,11 @@ for r_ in sangrah.RC.values():
     for u_ in [sangrah.base(r_)] + [sangrah.murl(r_, i_) for i_ in range(1, len(r_["खंड"]) + 1)]:
         sangrah.OG[u_] = f"/og/r-{r_['id']}.jpg" if r_["id"] in sangrah.SHELF else None if r_["कवि"] in sangrah.PEHLE else f"/og/k-{r_['कवि']}.jpg"
 KAVI_V = collections.defaultdict(list)  # कवि का पेज → उनकी रचनाओं के वीडियो
-for b_, r_ in ALLB:
-    if u_ := sangrah.rachnakar(naam.kavi(b_.get("रचनाकार"))): KAVI_V[u_].append((b_, r_))
+_ckv = {c_["n"]: c_.get("कवि") or "" for c_ in json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))}; _kvd = set()
+for b_, r_ in ALLB:  # v153: रचनाकार वीडियो में न लिखा हो, पर चिरजा का कवि पता हो, तो भी कवि के पेज पर
+    kn_ = b_.get("रचनाकार") or (_ckv.get(b_.get("चिरजा"), "") if not b_.get("शायद") else "")
+    u_ = "/sahitya/sohandan-ji/" if "सोहनदान जी सिंहढायच" in kn_ else sangrah.rachnakar(naam.kavi(kn_)) if kn_ else None
+    if u_ and (u_, r_[0]) not in _kvd: _kvd.add((u_, r_[0])); KAVI_V[u_].append((b_, r_))
 def vpatti(u, m=16):
     L = sorted(KAVI_V.get(u, []), key=lambda x: -(x[1][5] or 0))
     return f'<h2 class="sec">इनकी रचनाएँ, गायकों की आवाज़ में <small class="cnt">{len(L)}</small></h2><div class="hs gvs">' + "".join(f'<div class="kc">{vtile(b_, r_, (CT.get(b_["चिरजा"]) if b_.get("चिरजा") else b_.get("रचना") or r_[4] or r_[2])[:60])}<span class="kmeta"><a href="/kalakar/{r_[1]}/">🎤 {e(r_[2])}</a></span></div>' for b_, r_ in L[:m]) + '</div>' if L else ""
@@ -1068,6 +1071,8 @@ SANG = sangrah.build(ROOT, OUT, page, JAI, FOOT, img, SITE, {sl: MDN(nm) for nm,
 for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.po(r_, False, True) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
 _sr = [r_ for r_ in kosh.load(ROOT)["rows"] if "सोहनदान जी सिढायच" in r_["p"] and sangrah.nahi(r_)]
 for k_ in ("chand-bardai", "mahadan-ji", "sohandan-ji"): sahitya.NICHE[k_] = vpatti(f"/sahitya/{k_}/")
+_ga = [(b_, r_) for i_, (b_, r_) in _vb.items() if r_[1] == "sohandanratariya"]  # v153: गुरुदेव की अपनी आवाज़, उनके चैनल और एल्बम से
+sahitya.NICHE["sohandan-ji"] = f'<h2 class="sec">सोहनदान जी की अपनी आवाज़ में <small class="cnt">{len(_ga)}</small></h2><div class="hs gvs">' + "".join(f'<div class="kc">{vtile(b_, r_, (CT.get(b_["चिरजा"]) if b_.get("चिरजा") else b_.get("रचना") or r_[4])[:60])}</div>' for b_, r_ in sorted(_ga, key=lambda x: -(x[1][5] or 0))) + f'</div><a class="card srow" href="/kalakar/sohandanratariya/"><span class="n">🎤</span><span class="ax"><b>इनके सब वीडियो</b></span></a>' + sahitya.NICHE["sohandan-ji"]
 sahitya.NICHE["sohandan-ji"] += kosh.hissa(_sr, "इनकी और रचनाएँ", 6, False)
 _nk, _nr, _nc = len(sangrah.log()) - len(sangrah.PEHLE) + len(sahitya.load(ROOT)), len(sangrah.RC) + len(_books), sum(r_["छंद"] for r_ in sangrah.RC.values()) + sum(len(b_.chh) for b_ in _books)
 sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रचनाएँ, {_nc:,} छंद, पूरे मूल पाठ में। हरिरस और देवियांण जैसे ग्रंथ अर्थ के साथ।</p>'
