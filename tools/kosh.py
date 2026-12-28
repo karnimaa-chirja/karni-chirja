@@ -64,6 +64,12 @@ def row(r, show_poet=True):
             '</span><i class="cv">›</i></a></li>')
 
 
+def jh_patti(R):
+    """v144: ज्ञान-कोश के ऊपर तीस झलकियाँ: हर कवि की एक, जिनमें अपनी पंक्ति और अर्थ भी हो"""
+    import jhalak, paath; from pathlib import Path; D = Path(__file__).resolve().parent.parent / "data/kosh/bhav"; K, dk = [], set()
+    for r in sorted(R, key=lambda r: (not (D / f"{r['id']}.txt").exists(), (r["id"] * 7919) % 1009)):
+        if r["p"] and r["p"] not in dk and all(jhalak.ab(f"k/{r['id']}")): dk.add(r["p"]); K.append((f"k/{r['id']}", r["t"], paath.pata(r["id"]), r["p"]))
+    return jhalak.patte(K[:30], "पढ़िए, मज़ा आएगा")
 def rlist(rs, show_poet=True, first=0):
     li = [row(r, show_poet) for r in rs]
     if first and len(li) > first + 3:  # कुछ सामने, बाकी एक टैप पर
@@ -186,15 +192,16 @@ def build(ROOT, OUT, page, JAI, FOOT):
         if r.get("b"): BM[r["b"]].append(r)
     KAVI[:] = [(n, LINK[n], c) for n, c in pc.most_common() if n not in SAHT]
     def kli(n, c):
-        tg = "परिचय और रचनाएँ" if n in SAHT else " · ".join(v for v, _ in Counter(r["v"] for r in R if r["p"] == n).most_common(3))
-        return f'<li{" class=yh" if n in SAHT else ""}><a href="{LINK[n]}"><span class="n">{c}</span><span><span class="t">{e(n)}</span><span class="tags">{e(tg)}</span></span><i class="cv">›</i></a></li>'
+        tg = "परिचय" if n in SAHT else " · ".join(v for v, _ in Counter(r["v"] for r in R if r["p"] == n).most_common(3))
+        kaam = "" if n in SAHT else next((KR.saaf(x["t"], n) for x in KR.pramukh([r for r in R if r["p"] == n], 1)), tg)
+        return "<li>" + KR.patt(LINK[n], CHEHRA(n), n, "", "", [f"{c} रचनाएँ" if c > 1 else kaam or tg], cls="kh").replace("<b>", '<b class="t">') + "</li>"
     PL = sorted((x for x in BM if x not in pc and x in pid and x not in SAHT), key=lambda x: -len(BM[x])); KL = pc.most_common(); SL = sorted((x for x in KL if x[0] in SAHT), key=lambda x: 0 if "ईसरदास" in x[0] else 1 if "बरदाई" in x[0] else 2); BL = [x for x in KL if x[0] not in SAHT]
     put("/kosh/kavi/", "कवि और लेखक", "कवि और लेखक",
         f'<p class="intro">{len(pc)} कवि और लेखक। नाम लिखें, सूची छँट जाएगी।</p>'
         '<input class="kf" type="search" placeholder="कवि का नाम…" aria-label="कवि खोजें">'
-        f'<h2 class="sec">पुराने कवि</h2><div class="box kbx"><ul class="list kfl">{"".join(kli(*x) for x in SL)}</ul></div>'
-        f'<h2 class="sec">आज के कवि और लेखक</h2><div class="box kbx"><ul class="list kfl">{"".join(kli(*x) for x in BL)}</ul></div>'
-        + (f'<h2 class="sec">जिन पर लेख हैं <small class="cnt">{len(PL)}</small></h2><div class="box kbx"><ul class="list kfl">' + "".join(f'<li><a href="{LINK[n]}"><span class="n">{len(BM[n])}</span><span><span class="t">{e(n)}</span><span class="tags">जीवनी और लेख</span></span><i class="cv">›</i></a></li>' for n in PL) + '</ul></div>' if PL else ""),
+        f'<h2 class="sec">पुराने कवि</h2><ul class="kfl kpl do">{"".join(kli(*x) for x in SL)}</ul>'
+        f'<h2 class="sec">आज के कवि और लेखक</h2><ul class="kfl kpl do">{"".join(kli(*x) for x in BL)}</ul>'
+        + (f'<h2 class="sec">जिन पर लेख हैं <small class="cnt">{len(PL)}</small></h2><ul class="kfl kpl do">' + "".join("<li>" + KR.patt(LINK[n], CHEHRA(n), n, "", "", ["जीवनी और लेख"], cls="kh").replace("<b>", '<b class="t">') + "</li>" for n in PL) + '</ul>' if PL else ""),
         sub=f"{len(pc)} कवि")
     for n in [*pc, *PL]:
         if n in SAHT: continue  # इनका पेज साहित्य में है
@@ -273,7 +280,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         BAN + '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
         '<div id="kres"></div>'
         f'<div class="ktiles">{tiles}</div>'
-        + (f'<h2 class="sec">विषय के अनुसार</h2>{VISHAY}' if VISHAY else "") +
+        + jh_patti(R) + (f'<h2 class="sec">विषय के अनुसार</h2>{VISHAY}' if VISHAY else "") +
         f'<h2 class="sec">विधा के अनुसार</h2><div class="chips wrapc">{vchips}</div>'
         f'<h2 class="sec">संग्रह के भाग</h2><div class="box kbx"><ul class="list">{bl}</ul></div>'
         f'<p class="intro" style="margin-top:14px">कुल {len(R)} रचनाएँ और लेख, {len(pc)} कवि, {len(V)} वीडियो। सबका पूरा पाठ यहीं है।</p>',

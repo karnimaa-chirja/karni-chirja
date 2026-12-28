@@ -456,4 +456,10 @@ if 'href="/kosh/r/1421/"' not in (OUT / "sahitya/isardas-ji/index.html").read_te
 for f in OUT.rglob("*.html"):
     _t = f.read_text("utf-8")
     if re.search("Claude|एआई(?!आर)", _t): bad.append(f"पेज पर Claude/एआई लिखा है: {f.relative_to(OUT)}")
+import kosh_jhalak as _KJH  # v144: ज्ञान-कोश की कोई रचना बिना झलक चुपचाप न छूटे
+_o = json.loads(_KJH.OUT.read_text(encoding="utf-8")); _hk = {l.split("|")[0] for l in _KJH.HATH.read_text(encoding="utf-8").splitlines() if "||" in l}
+_ch = [i for i in _KJH.rows() if str(i) not in _o and str(i) not in _hk]
+if _ch: bad.append(f"ज्ञान-कोश की झलक छूटी (कारण jhalak-hath.txt में लिखो): {_ch[:8]}")
+_ch = [i for i, (b, _) in _o.items() if (OUT / f"kosh/r/{i}/index.html").exists() and html.escape(b) not in (OUT / f"kosh/r/{i}/index.html").read_text(encoding="utf-8")]
+if _ch: bad.append(f"झलक पेज पर नहीं: {_ch[:8]}")
 print("\n".join(bad[:40]) or "✓ सब ठीक"); sys.exit(1 if bad else 0)

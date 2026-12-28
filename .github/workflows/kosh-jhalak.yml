@@ -19,4 +19,4 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SAATH: "3"
-        run: python3 -u tools/kosh_jhalak.py bharo
+        run: python3 -u tools/kosh_jhalak.py pakka
