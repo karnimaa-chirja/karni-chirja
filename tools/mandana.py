@@ -109,7 +109,8 @@ def jharokha():
         for u, v in ((92, 16), (101, 13), (110, 10.5)): k.bindu(X(u), v, 1.1)
     khula = _mehrab_d(JL, JR, JS, JT, JH); bahar = _mehrab_d(JL - 13, JR + 13, JS, JT - 13, JH)
     return (f'<svg class="jhs" viewBox="0 0 {JW} {JH}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H{JW}V{JH}H0Z{khula}Z" fill="var(--wall)" fill-rule="evenodd"/>'
-            f'<path d="{khula}" fill="none" stroke="var(--khadi)" stroke-width="2.6"/><path d="{bahar}" fill="none" stroke="var(--khadi)" stroke-width="1.3" opacity=".9"/>'
+            f'<path d="{khula}" fill="none" stroke="var(--sona2,#E9C873)" stroke-width="7.5"/><path d="{khula}" fill="none" stroke="var(--sona,#B8862B)" stroke-width="4.6"/><path d="{khula}" fill="none" stroke="var(--khadi)" stroke-width="2"/>'  # v140: सोने की किनारी
+            f'<path d="{bahar}" fill="none" stroke="var(--sona2,#E9C873)" stroke-width="1.7"/>'
             f'<g opacity=".9">{k.svg(1.25)}</g></svg>')
 
 

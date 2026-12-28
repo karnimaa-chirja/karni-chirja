@@ -13,6 +13,29 @@ User-agent: ZoominfoBot
 User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: ImagesiftBot
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: FacebookBot
+User-agent: img2dataset
+User-agent: AI2Bot
+User-agent: Timpibot
+User-agent: HTTrack
+User-agent: WebCopier
+User-agent: WebZIP
+User-agent: SiteSnagger
+User-agent: TeleportPro
+User-agent: WebStripper
+User-agent: Offline
+User-agent: Scrapy
 Disallow: /
 
 User-agent: OAI-SearchBot
@@ -20,11 +43,11 @@ User-agent: PerplexityBot
 User-agent: *
 Allow: /
 Disallow: /audio/
-Disallow: /pack/
 Disallow: /khoj/
 Disallow: /vid/
 Disallow: /chh/
 Disallow: /more/
+Disallow: /patti/
 Disallow: /samay/
 Disallow: /*-b.webp$
 

@@ -2,6 +2,7 @@
 v136: हर पते के साथ पाठ की छाप भी (<!--…-->, खोज-इंजन इसे नहीं पढ़ते): एक ही दिन दो बार deploy हो तब भी suchna.py बदले पेज पहचाने.
 CHABI = IndexNow की खुली चाबी (गुप्त नहीं, साइट पर /<चाबी>.txt में सबको दिखती है)."""
 import datetime, hashlib, html, json, re
+import patti
 from collections import defaultdict
 CHABI = "7c1e5a94b2d84f6fa03c9be2d1785e60"
 BHAG = (("chirja", ("", "c", "chirja", "about", "bhav", "jagran", "special", "pasand", "youtube", "aarti-darshan")), ("maa", ("mata",)), ("gayak", ("kalakar",)), ("sahitya", ("sahitya", "vishay", "samaj")), ("kosh", ("kosh",)))
@@ -9,9 +10,16 @@ BHAG = (("chirja", ("", "c", "chirja", "about", "bhav", "jagran", "special", "pa
 
 def chhap(h):
     m = re.search(r'<div id="app">(.*)</div><nav|<div id="app">(.*)', h, re.S); h = m[1] or m[2] if m else h
+    # v140: ऊपर की पट्टी, बटन और खिसकने वाली पट्टियाँ रूप हैं, पाठ नहीं: उनके बदलने से हर पेज की तारीख़ न बदले. छाप के आगे "v" = यह नया तरीका
+    h = re.sub(r'<header class="top.*?</header>|<button\b.*?</button>', " ", h, flags=re.S); z = 0; o = []
+    for m in re.finditer(r'<div class="(?:[^"]* )?(?:hs|bjr)(?: [^"]*)?"[^>]*>', h):
+        if m.start() < z or "fpt" in m[0]: continue
+        j = patti.band_kahan(h, m.end())
+        if j: o.append(h[z:m.start()]); z = j
+    h = "".join(o) + h[z:]
     h = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", h, flags=re.S); h = html.unescape(re.sub(r"<[^>]+>", " ", h))
     h = re.sub(r"[\d.,]+ (?:करोड़|लाख|हज़ार)?\s*(?:बार|वीडियो)", " ", h)  # सुनने की गिनती बदलने से तारीख़ न बदले
-    return hashlib.md5(" ".join(h.split()).encode()).hexdigest()[:10]
+    return "v" + hashlib.md5(" ".join(h.split()).encode()).hexdigest()[:10]
 
 
 def likho(OUT, ROOT, SITE, urls, purani):
@@ -24,7 +32,7 @@ def likho(OUT, ROOT, SITE, urls, purani):
     f.write_text("{\n" + ",\n".join(f"{json.dumps(u, ensure_ascii=False)}:{json.dumps(x)}" for u, x in sorted(N.items())) + "\n}\n", encoding="utf-8")
     X = '<?xml version="1.0" encoding="UTF-8"?>\n'; NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'; I = ""
     for b, _ in BHAG:
-        L = B[b]; extra = f"<url><loc>{SITE}/karni-chirja.pdf</loc></url>" if b == "chirja" else ""
+        L = B[b]; extra = ""
         (OUT / f"sitemap-{b}.xml").write_text(f"{X}<urlset {NS}>" + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{N[u][1]}</lastmod><!--{N[u][0]}--></url>" for u in L) + f"{extra}</urlset>\n", encoding="utf-8")
         I += f"<sitemap><loc>{SITE}/sitemap-{b}.xml</loc><lastmod>{max(N[u][1] for u in L)}</lastmod></sitemap>"
     (OUT / "sitemap.xml").write_text(f"{X}<sitemapindex {NS}>{I}</sitemapindex>\n", encoding="utf-8")

@@ -9,6 +9,7 @@ docx / pdf / md कभी public/ में नहीं जाते.
 """
 import difflib, hashlib, html, json, re, shutil
 from pathlib import Path
+import ui
 
 e = html.escape
 LLMS = []  # build.py इसे llms.txt में लिखता है
@@ -276,7 +277,7 @@ def ctl(b):
     """अर्थ का बटन सिर्फ़ उस ग्रंथ में, जिसमें अर्थ है"""
     if not any(c.get("व्याख्या") or c.get("शब्दार्थ") for _, c, _ in b.chh): return CTL
     n = b.base.strip("/").split("/")[-1] in NITYA
-    return CTL.replace('noprint">', f'noprint"><button id="arb" type="button"{" data-nitya" if n else ""}>{"अर्थ दिखाएँ" if n else "अर्थ छिपाएँ"}</button>', 1)
+    return CTL.replace('noprint">', 'noprint">' + ui.arpt(False, n, ' id="arb"'), 1)
 
 
 def toc_block(book, open_=False, here=None):
@@ -481,7 +482,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 read.append("".join(sec_) + "</section>")
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
-                   (f'<div class="ptx"><div class="artg artn noprint"><button type="button" data-artj="{b.base}arth.json"{" data-nitya" if b.base.strip("/").split("/")[-1] in NITYA else ""}>{"अर्थ दिखाएँ" if b.base.strip("/").split("/")[-1] in NITYA else "अर्थ छिपाएँ"}</button></div>' if "अर्थ ▾" in "".join(read) else "<div>") + f'<div class="rread lyr">{"".join(read)}</div></div>' + \
+                   (f'<div class="ptx"><div class="artg artn noprint">{ui.arpt(False, b.base.strip("/").split("/")[-1] in NITYA, f' data-artj="{b.base}arth.json"')}</div>' if "अर्थ ▾" in "".join(read) else "<div>") + f'<div class="rread lyr">{"".join(read)}</div></div>' + \
                    ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +

@@ -18,7 +18,7 @@ def jodi(t): return {u: [d, c] for u, d, c in re.findall(r"<url><loc>([^<]+)</lo
 def badle(P, N):
     """छाप अलग तो पेज बदला. पुराने में छाप न हो (v136 से पहले की साइट): तारीख़ अलग हो, या पिछले deploy के दिन की या उसके बाद की हो."""
     akhri = max((d for d, _ in P.values()), default="")
-    return [u for u, (d, c) in N.items() if u not in P or (P[u][1] != c if P[u][1] else P[u][0] != d or d >= akhri)]
+    return [u for u, (d, c) in N.items() if u not in P or (P[u][1] != c if P[u][1] and P[u][1][0] == c[0] else P[u][0] != d if P[u][1] else P[u][0] != d or d >= akhri)]
 
 
 if __name__ != "__main__": pass

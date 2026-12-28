@@ -958,7 +958,7 @@ var a = ev.target.closest && ev.target.closest("a[data-go]");
 if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preventDefault(); go(a.getAttribute("href")); }
 });
 winOn("popstate", function () { if (keepP()) return; route(); });
-var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
+var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
 var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600"><svg class=ic aria-hidden=true><use href=#i-chat /></svg> सुझाव / संपर्क: 9509553600</a> · <a href="/about/" data-go>परिचय</a></div>';
 function standalone() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
 function canInst() { if (!standalone() && store.get("inst", "") === "done") store.set("inst", ""); } // Chrome यह तभी भेजता है जब ऐप फ़ोन में न हो → हटाया गया ऐप, बटन लौटे
@@ -1092,7 +1092,6 @@ hdr('href="/" aria-label="मुख्य"', "चिरजाएँ") +
 '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>' +
 '<div class="chips" id="chips"><button class="chip on" type="button" data-t="">सभी <small>' + D.length + '</small></button>' + (KSP.length ? '<button class="chip spc" type="button" data-t="★">★ स्पेशल <small>' + KSP.length + '</small></button>' : "") + tg.map(function (t) { return '<button class="chip" type="button" data-t="' + t + '">' + dn(t) + ' <small>' + D.filter(function (c) { return c.tags.indexOf(t) >= 0; }).length + '</small></button>'; }).join("") + '</div></div>' +
 '<div class="wrap"><div id="mtop"></div><ul class="list card" id="res"></ul><div id="kdevi"></div>' +
-'<div class="acts noprint"><a class="act" href="/karni-chirja.pdf" download>' + ic("pdf") + ' पूरी पुस्तक PDF</a><button class="act" id="off" type="button">' + ic("phone") + ' पूरी साइट फ़ोन में रखें</button></div>' +
 FOOT + '</div>';
 }
 [].forEach.call(document.getElementById("chips").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === st.tag); });
@@ -1111,7 +1110,6 @@ document.getElementById("chips").onclick = function (e) {
 var tb = e.target.closest("[data-t]"), t = tb && tb.getAttribute("data-t"); if (!tb) return;
 st.tag = t; history.replaceState({}, "", "/chirja/" + (t ? "?d=" + encodeURIComponent(t) : "")); navHere(); [].forEach.call(this.children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); }); DP().then(function () { list(); kdevi(); }, function () { toast("नेट जाँचें"); });
 };
-document.getElementById("off").onclick = saveOffline;
 if (!had || st.tag || st.q) DP().then(function () { list(); kdevi(); }, function () {});
 }
 function list() {
@@ -1308,9 +1306,7 @@ box.innerHTML = (h || '<p class="ush2">इस छंद का अर्थ अ�
 });
 var AJ = null;
 function applyArtJ() {
-var b = document.querySelector("[data-artj]"); if (!b) return;
-var n = b.hasAttribute("data-nitya"), on = store.get(n ? "arth" : "arq", n ? "0" : "1") === "1";
-b.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); b.setAttribute("aria-pressed", on ? "true" : "false");
+var b = document.querySelector("[data-artj]"); if (!b) return; var on = arVal(b) !== "0"; arRang();
 [].forEach.call(document.querySelectorAll(".rca"), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll("a.rcn.on"), function (x) { x.classList.remove("on"); });
 if (!on) return;
 var u = b.getAttribute("data-artj"); if (!AJ || AJ.u !== u) AJ = { u: u, p: fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }) };
@@ -1321,12 +1317,6 @@ var d = document.createElement("div"); d.className = "rca"; d.innerHTML = h; rc.
 });
 }).catch(function () { AJ = null; toast("अर्थ नहीं खुले, इंटरनेट देखकर फिर दबाइए"); });
 }
-docOn("click", function (e) {
-var b = e.target.closest && e.target.closest("[data-artj]"); if (!b) return;
-var k = b.hasAttribute("data-nitya") ? ["arth", "0"] : ["arq", "1"], G = document.querySelectorAll(".rc"), i = 0; while (i < G.length && G[i].getBoundingClientRect().bottom < 130) i++;
-var el = i && G[i] ? G[i] : b, y = el.getBoundingClientRect().top, th = function () { scrollBy(0, el.getBoundingClientRect().top - y); };
-store.set(k[0], store.get(k[0], k[1]) === "1" ? "0" : "1"); var p = applyArtJ(); if (p) p.then(th); else th();
-});
 function placeP(el, key) {
 var p = null; try { p = JSON.parse(store.get(key, "null")); } catch (e) {}
 if (!p) { el.style.left = el.style.top = ""; el.classList.remove("moved"); return; }
@@ -2070,7 +2060,7 @@ tb.classList.toggle("on", !!(tk && tk.getBoundingClientRect().bottom < hh + 4 &&
 }
 if (RDOFF) RDOFF(); RDOFF = winOn("scroll", function () { if (!tRaf) tRaf = requestAnimationFrame(terShow); }, { passive: true });
 flow.onclick = function (e) {
-var la = e.target.closest("a.lall"); if (la) { e.preventDefault(); var bt = document.getElementById(la.getAttribute("href").slice(1)), xt = la.closest("article").querySelector(".xtra"); if (xt && !xt.open) { xt.open = true; setTimeout(function () { la.click(); }, 120); return; } if (bt) window.scrollTo(0, bt.getBoundingClientRect().top + window.scrollY - 70); return; }
+var la = e.target.closest("a.lall"); if (la) { e.preventDefault(); var bt = document.getElementById(la.getAttribute("href").slice(1)), xt = la.closest("article").querySelector(".xtra"); if (xt && !xt.open) { xt.open = true; setTimeout(function () { la.click(); }, 120); return; } if (bt) window.scrollTo(0, bt.getBoundingClientRect().top + window.scrollY - 100); return; }
 var b = e.target.closest("[data-a]"); if (!b) return;
 var m = +b.closest("article").getAttribute("data-n"), act = b.getAttribute("data-a");
 if (act === "wa" && !D) { var wt = window.open("", "_blank"); } // data आने तक खिड़की रोककर रखो, ताकि फ़ोन उसे न रोके
@@ -2138,51 +2128,15 @@ var el = document.getElementById("about-tpl");
 if (el) return; /* static about page already rendered */
 location.href = "/about/";
 }
-var PKC = 0;
-function packLao(say) { return ghOk().then(function (gh) { return packUtaro(say, gh); }); } // say न हो = अपने-आप ताज़गी: सिर्फ़ GitHub से
-function packUtaro(say, gh) {
-if (!gh && (!say || bachat())) return Promise.reject(say ? "bachat" : 0);
-var own = function (f) { return fetch("/pack/" + f, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r; }); };
-return own("suchi.json").then(function (r) { return r.json(); }).then(function (J) {
-return caches.open("kc-pack").then(function (c) {
-return c.keys().then(function (K) {
-var have = {}, got = 0, i = 0, need; K.forEach(function (k) { have[new URL(k.url).pathname.slice(6)] = 1; });
-need = J.p.filter(function (x) { if (have[x[0]]) got += x[1]; return !have[x[0]]; });
-function ek() { // दो-दो साथ
-if (i >= need.length) return Promise.resolve(); var x = need[i++];
-return (gh ? fetch(PGH + "/pack/" + x[0], { credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r; }).catch(function (e) { if (!say || bachat()) throw e; return own(x[0]); }) : own(x[0]))
-.then(function (r) { return r.arrayBuffer(); }).then(function (b) { return c.put("/pack/" + x[0], new Response(b, { headers: { "Content-Type": "application/octet-stream" } })); })
-.then(function () { got += x[1]; if (say) say(got, J.b); return ek(); });
-}
-if (say) say(got, J.b);
-return Promise.all([ek(), ek()]).then(function () {
-return c.put("/pack/suchi.json", new Response(JSON.stringify(J), { headers: { "Content-Type": "application/json" } }));
-}).then(function () {
-var ok = {}; J.p.forEach(function (x) { ok[x[0]] = 1; }); ok["suchi.json"] = 1;
-return Promise.all(Object.keys(have).filter(function (f) { return !ok[f]; }).map(function (f) { return c.delete("/pack/" + f); }));
-}).then(function () { store.set("pack", J.v); store.set("packt", String(Date.now())); if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ pk: 1 }); return J; });
+if (store.get("pack", "")) { store.set("pack", ""); store.set("packt", ""); }
+document.addEventListener("scroll", function (e) {
+var p = e.target, k = p && p.getAttribute && p.getAttribute("data-pt"); if (!k || p.scrollLeft < 16) return;
+p.removeAttribute("data-pt"); fetch("/patti/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (L) { p.insertAdjacentHTML("beforeend", L.join("")); try { decorateSah(p); } catch (x) {} }).catch(function () { p.setAttribute("data-pt", k); });
+}, true);
+document.addEventListener("copy", function (e) {
+var t = String(getSelection()), n = e.target; if (t.length < 60 || !e.clipboardData || (n && n.closest && n.closest("input,textarea,[contenteditable]"))) return;
+e.clipboardData.setData("text/plain", t + "\n\nमूल पाठ: " + document.title.split(" | ")[0] + "\n" + location.origin + location.pathname); e.preventDefault();
 });
-});
-});
-}
-function packBtn() { [].forEach.call(document.querySelectorAll("#off,[data-pack]"), function (b) { if (b.disabled) return; var h = store.get("pack", ""), s = b.querySelector("b") || b; b.classList.toggle("on", !!h); if (h && !b._t) { b._t = 1; s.innerHTML = (s === b ? ic("ok") + " " : "") + "पूरी साइट फ़ोन में है"; var t = s !== b && b.querySelector("small"); if (t) t.textContent = "अब बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।"; } }); }
-function saveOffline(e) {
-if (!("caches" in window) || !window.DecompressionStream || !navigator.serviceWorker) { toast("इस फ़ोन में यह सुविधा नहीं है। जो पेज आप खोलेंगे, वे फिर भी बिना नेट खुलेंगे।"); return; }
-if (PKC) return; PKC = 1; swChalu();
-var b = (e && e.currentTarget && e.currentTarget.tagName === "BUTTON" && e.currentTarget) || document.getElementById("off") || document.querySelector("[data-pack]"), s = b && (b.querySelector("b") || b), p = 0, was = s && s.innerHTML;
-if (b) b.disabled = true; if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-packLao(function (a, k) { p = Math.floor(a / k * 100); if (s) s.textContent = "फ़ोन में आ रहा है… " + p + "%"; }).then(function () {
-toast("✓ पूरी साइट का पाठ फ़ोन में है। अब बिना नेट भी सब पढ़ें और खोजें।"); ga("save_offline", { ok: 1 }); return 1;
-}, function (e) { toast(e === "bachat" ? "यह सुविधा कुछ दिन रुकी है। चिरजाएँ फिर भी बिना नेट चलेंगी।" : p > 3 ? p + "% आ गया। नेट ठीक हो तब फिर दबाएँ, वहीं से आगे चलेगा।" : "नेट जाँचकर फिर दबाएँ"); return 0; }).then(function (ok) {
-PKC = 0; if (!b) return; b.disabled = false; s.innerHTML = was; b._t = 0; if (ok) packBtn();
-});
-}
-docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-pack]"); if (b) saveOffline({ currentTarget: b }); });
-packBtn(); setTimeout(function () { // जिसने रखी है उसकी प्रति ताज़ा रहे: सात दिन में एक बार, सिर्फ़ बदले बंडल, सिर्फ़ GitHub से
-packBtn(); var C = navigator.connection || {};
-if (!store.get("pack", "") || navigator.onLine === false || C.saveData || /2g/.test(C.effectiveType || "") || Date.now() - +store.get("packt", "0") < 6048e5) return;
-store.set("packt", String(Date.now())); fetch("/pack/suchi.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (J) { if (J.v !== store.get("pack", "")) return packLao(); }).catch(function () {});
-}, 9000);
 function offlinePage() { // service worker ने /offline/ दिया: नंबर, पहले देखे पेज, नेट लौटते ही असली पेज
 var f = document.getElementById("nf"), box = document.getElementById("offp");
 if (f) f.onsubmit = function (e) { e.preventDefault(); var n = parseInt(document.getElementById("ni").value, 10); if (n >= 1 && n <= 165) nav("/c/" + n + "/"); else toast("1 से 165 तक नंबर डालें"); };
@@ -2208,24 +2162,33 @@ else if (p === "/") landing();
 else if (document.querySelector("[data-offline]")) offlinePage();
 else chirjaList();
 }
-function arthOn() { var b = document.getElementById("arb"), n = !b || b.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "1") === "1"; } // v97: हरिरस, देवियांण (रोज़ का पाठ) में अर्थ छिपा, बाकी सब में दिखता है
+function arVal(p) { var n = !p || p.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "1"); }
+function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function (p) { var v = arVal(p), B = p.querySelectorAll("[data-arth]"); if (v === "b" && B.length < 3) v = "1"; [].forEach.call(B, function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-arth") === v ? "true" : "false"); }); }); }
+function arthOn() { return arVal(document.getElementById("arb")) !== "0"; }
 function applyArth(root) {
-var on = arthOn();
+var on = arthOn(); arRang();
 [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
-var bt = document.getElementById("arb"); if (bt) { bt.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); bt.classList.toggle("on", on); bt.setAttribute("aria-pressed", on ? "true" : "false"); }
 }
-function applyArt2() { // v73: पुरानी रचनाओं और कोश में अर्थ छंद के नीचे खुला रहता है; चाहें तो छुपाएँ
-var on = store.get("arq", "1") === "1"; document.documentElement.classList.toggle("noar", !on);
-[].forEach.call(document.querySelectorAll("[data-artg]"), function (b) { b.innerHTML = ic("book") + (on ? " अर्थ छिपाएँ" : " अर्थ दिखाएँ"); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+function applyArt2() { // कोश और पुरानी रचनाएँ: अर्थ छंद के नीचे; "सिर्फ़ मूल" में भी हर छंद के पास "अर्थ" का छोटा बटन
+var v = store.get("arq", "1"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); arRang();
+[].forEach.call(document.querySelectorAll(".gr .mtl.khul"), function (x) { x.classList.remove("khul"); });
+[].forEach.call(document.querySelectorAll(".gr .gc"), function (g) {
+var n = g.nextElementSibling, x = g.querySelector(".arx"); if (!n || !n.classList.contains("mtl")) return;
+var aur = n.nextElementSibling, chahiye = v === "0" || v === "b" && !!aur && aur.classList.contains("mtl");
+if (!chahiye) { if (x) x.remove(); return; }
+if (!x) { x = document.createElement("button"); x.type = "button"; x.className = "arx noprint"; g.appendChild(x); }
+x.setAttribute("aria-expanded", "false"); x.textContent = v === "0" ? "अर्थ" : "शब्द और प्रसंग";
+});
 }
 docOn("click", function (e) {
-var b = e.target.closest && e.target.closest("[data-artg]"); if (!b) return;
-var G = document.querySelectorAll(".gr .gc"), i = 0, el = b; while (i < G.length && G[i].getBoundingClientRect().bottom < 130) i++; if (i && G[i]) el = G[i]; // ऊपर दिख रहा छंद अपनी जगह रहे
-var y = el.getBoundingClientRect().top; store.set("arq", store.get("arq", "1") === "1" ? "0" : "1"); applyArt2(); scrollBy(0, el.getBoundingClientRect().top - y);
+var x = e.target.closest && e.target.closest(".arx"); if (x) { e.preventDefault(); e.stopPropagation(); var o = x.getAttribute("aria-expanded") !== "true", n = x.closest(".gc").nextElementSibling; x.setAttribute("aria-expanded", o ? "true" : "false"); while (n && n.classList.contains("mtl")) { n.classList.toggle("khul", o); n = n.nextElementSibling; } return; }
+var b = e.target.closest && e.target.closest("[data-arth]"), p = b && b.closest(".arp"); if (!p) return;
+var G = document.querySelectorAll(".gr .gc,.rc,.mool"), i = 0, el = p, U = p.getBoundingClientRect().bottom + 4; while (i < G.length && G[i].getBoundingClientRect().bottom < U) i++; if (i && G[i]) el = G[i]; // जो छंद सामने है, वह अपनी जगह रहे
+var y = el.getBoundingClientRect().top, th = function () { scrollBy(0, el.getBoundingClientRect().top - y); };
+store.set(p.hasAttribute("data-nitya") ? "arth" : "arq", b.getAttribute("data-arth")); applyArth(); applyArt2(); var P = applyArtJ(); if (P) P.then(th); th();
 });
 docOn("click", function (e) {
 if (!e.target.closest || !document.querySelector("[data-sahitya]")) return;
-var ab = e.target.closest("#arb"); if (ab) { store.set(ab.hasAttribute("data-nitya") ? "arth" : "arq", arthOn() ? "0" : "1"); applyArth(); return; }
 var m = e.target.closest(".mool");
 if (m && !e.target.closest("a")) { var d = m.parentNode.querySelector("details.arth"); if (d) { d.open = !d.open; if (d.open) setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30); } }
 });
@@ -2520,13 +2483,8 @@ function swChalu() {
 if (swChalu.h || !("serviceWorker" in navigator)) return; swChalu.h = 1;
 navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
 var gh = store.get("gh", ""); if (gh !== "" && r.active) r.active.postMessage({ gh: ghHai() ? 1 : 0 });
-setTimeout(function () { if (live() && !document.hidden) { ghOk(); granthRakho(r); } }, 7000);
+setTimeout(function () { if (live() && !document.hidden) { ghOk(); } }, 7000);
 }).catch(function () { swChalu.h = 0; });
-}
-function granthRakho(r) { // हरिरस, देवियांण जैसे ग्रंथ बिना नेट: जो साहित्य खोले या किसी और दिन लौटे; सात दिन में एक बार ताज़ा
-var aaj = new Date().toDateString(), p = store.get("din", ""), C = navigator.connection || {}; if (!p) store.set("din", aaj);
-if (!r.active || C.saveData || !(/^\/sahitya\//.test(location.pathname) || (p && p !== aaj)) || Date.now() - +store.get("grt", "0") < 6048e5) return;
-r.active.postMessage({ gr: 1 }); store.set("grt", String(Date.now()));
 }
 (function () {
 var bar = +store.get("aaya", "0"), s = 0, iv; store.set("aaya", String(Math.min(99, bar + 1)));

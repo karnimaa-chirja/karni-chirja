@@ -86,7 +86,7 @@ def pata(i):
     return {"g/hariras": "/sahitya/isardas-ji/hariras/", "g/deviyaan": "/sahitya/isardas-ji/deviyaan/", "g/gaon": "/samaj/gaon/"}.get(i) or f"/sahitya/{i}/"
 
 
-def patti(h, L, key="", n=12, sab="", ids="", **k):
+def patti(h, L, key="", n=32, sab="", ids="", **k):
     """आड़ी पट्टी: n कार्ड सामने; बाकी दबाने पर उसी पट्टी में (/more/…), या sab = पूरे पेज का पता"""
     if not L: return ""
     cards = [card(r, **k) for r in L]; aur = ""

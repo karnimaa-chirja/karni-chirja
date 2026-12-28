@@ -185,12 +185,23 @@ for f in [*(OUT / "kosh").rglob("index.html"), *(OUT / "sahitya").rglob("index.h
     bad.extend(f"चित्र की फ़ाइल नहीं: {x}" for x in L if not exists(x))
 for f in (OUT / "app.js", OUT / "kosh-rel.json"):
     if re.search(r"https://charans\.org(?!\\)", f.read_text(encoding="utf-8")): bad.append(f"{f.name} में charans.org का लिंक")
-_PK = json.load(open(OUT / "pack/suchi.json", encoding="utf-8")); _pk = {u for p in _PK["p"] for u in p[2]}
-for p in _PK["p"]:
-    if not (OUT / "pack" / p[0]).exists() or (OUT / "pack" / p[0]).stat().st_size != p[1]: bad.append(f"बंडल {p[0]} नहीं या अलग")
-for u in G:
-    if kind(u) in ("चिरजा", "माँ", "साहित्य", "कोश") or u.startswith(("/samaj/", "/vishay/")):
-        if u not in _pk and u != "/": bad.append(f"फ़ोन वाले बंडल में नहीं: {u}")
+# v140: थोक में कुछ न उतरे; मूल पाठ की मुहर; पट्टियाँ; Google की नज़र
+def _pr(f):  # पेज और उसकी पट्टियों के बाकी कार्ड (v140)
+    h = f.read_text(encoding="utf-8"); return h + "".join((OUT / "patti" / f"{k}.json").read_text(encoding="utf-8") for k in re.findall(r'data-pt="(\w{10})"', h))
+import mohar as _mo, pahunch_jaanch as _pj, patti as _pt
+for x in ("pack", "karni-chirja.pdf"):
+    if (OUT / x).exists(): bad.append(f"पूरी साइट या पूरी पुस्तक एक साथ उतर सकती है: /{x}")
+if re.search(r"data-pack|kc-pack", (OUT / "app.js").read_text(encoding="utf-8") + (OUT / "sw.js").read_text(encoding="utf-8")): bad.append("पुराना 'पूरी साइट फ़ोन में' कोड बचा है")
+_mb, _mn, _mg, _ma = _mo.milao()
+if _mb: bad.append(f"मूल पाठ बदल गया (सोचकर किया हो तो tools/mohar.py badla): {_mb[:8]}")
+if _mn: bad.append(f"नई रचना पर मुहर नहीं (tools/mohar.py naya): {_mn[:8]}")
+if _mg: bad.append(f"मुहर वाली रचना ग़ायब: {_mg[:8]}")
+_pb, _pn, _pg, _ = _pj.jaanch(); bad += _pb[:20]
+_kul = [int(x) for x in re.findall(r'data-pt="\w+" data-kul="(\d+)"', (OUT / "index.html").read_text(encoding="utf-8"))]
+for k in set(re.findall(r'data-pt="(\w+)"', "".join(f.read_text(encoding="utf-8") for f in (OUT / "index.html", OUT / "sahitya/index.html", OUT / "mata/karni/index.html")))):
+    if not (OUT / "patti" / f"{k}.json").exists(): bad.append(f"पट्टी की फ़ाइल नहीं: {k}")
+if sum(x >= 30 for x in _kul) < 6: bad.append(f"मुख्य पेज की पट्टियों में 30 से कम: {_kul}")
+print(f"मुहर: {len(_ma)} मूल रचनाएँ, बदली 0; Google: {_pn} पते, {dict((k, v) for k, v in _pg.items() if v and not k.startswith('schema'))}; मुख्य पेज की पट्टियाँ {_kul}")
 # v74: मुहरें, खोज की पोथियाँ, आवाज़ की विषय-सूची, देर से उतरने वाले चित्र
 import hashlib as _hl, khoj as _kj, webm_suchi as _ws
 _VJ = json.load(open(OUT / "version.json", encoding="utf-8")); _h8 = lambda b: _hl.sha1(b).hexdigest()[:8]; _SWT = (OUT / "sw.js").read_text(encoding="utf-8"); _H0 = (OUT / "index.html").read_text(encoding="utf-8")
@@ -245,7 +256,7 @@ for r in _SV:
     if r[1] and (not r[2] or r[5] not in {t[1] for t in suno.TARAH}): bad.append(f"साहित्य वीडियो {r[0]}: आवाज़ या प्रकार नहीं")
     for i in r[6]:
         u = {"g/hariras": "/sahitya/isardas-ji/hariras/", "g/deviyaan": "/sahitya/isardas-ji/deviyaan/", "g/gaon": "/samaj/gaon/"}.get(i) or (_KJ.get(_KU.get(i, ""), "") if i.startswith("k/") else f"/sahitya/{i}/"); f = OUT / u.strip("/") / "index.html"; _jd += 1
-        if not u or not f.exists() or r[0] not in f.read_text(encoding="utf-8"): bad.append(f"साहित्य वीडियो {r[0]} अपने पाठ पर नहीं दिखता: {i} → {u or 'पेज नहीं'}")
+        if not u or not f.exists() or r[0] not in f.read_text(encoding="utf-8") + "".join((OUT / "patti" / f"{k}.json").read_text(encoding="utf-8") for k in re.findall(r'data-pt="(\w{10})"', f.read_text(encoding="utf-8"))): bad.append(f"साहित्य वीडियो {r[0]} अपने पाठ पर नहीं दिखता: {i} → {u or 'पेज नहीं'}")
 _MV = [d[1] for x in suno.MALA for d in x[4]]; _KAT = (_NAY | set(_MV)) - _BH  # _BH वाली कथाएँ कलाकार के पेज पर अपनी जगह रहती हैं
 if len(set(_MV)) != len(_MV) or set(_MV) & {r[0] for r in _SV}: bad.append("maa-katha.json: एक वीडियो दो जगह")
 for f in [*OUT.rglob("index.html")]:
@@ -260,8 +271,8 @@ if not all((OUT / f"sahitya/suno/{x}index.html").exists() for x in ("", "maa/", 
 # v76: हर कथा अपनी माँ के पेज पर, कई दिन की कथा के सब दिन क्रम से; माँ के पेज से दरवाज़ा; बंद वीडियो किसी सूची, खोज या डेटा में नहीं
 for sl, _ in suno.MAA:
     if not suno.maa_n(sl): continue
-    if sl == "jamar": T = (OUT / "vishay/jamar/index.html").read_text(encoding="utf-8") + "".join(f.read_text(encoding="utf-8") for f in sorted((OUT / "more").glob("suno-v-jamar-p*.json")))
-    else: T = (OUT / f"sahitya/suno/maa-{sl}/index.html").read_text(encoding="utf-8") + "".join(f.read_text(encoding="utf-8") for f in sorted((OUT / "more").glob(f"suno-maa-{sl}-*.json")))
+    if sl == "jamar": T = _pr(OUT / "vishay/jamar/index.html") + "".join(f.read_text(encoding="utf-8") for f in sorted((OUT / "more").glob("suno-v-jamar-p*.json")))
+    else: T = _pr(OUT / f"sahitya/suno/maa-{sl}/index.html") + "".join(f.read_text(encoding="utf-8") for f in sorted((OUT / "more").glob(f"suno-maa-{sl}-*.json")))
     x = [r[0] for r in suno.MAAG[sl][1] if r[0] not in T]
     if x: bad.append(f"कथा अपनी माँ के पेज पर नहीं: {sl} {x[:3]}")
     T = T.replace('\\"', '"')
@@ -278,7 +289,7 @@ for x, m in (("index.html", 19), ("chirja/index.html", 18), ("c/1/index.html", 1
 print(f"साहित्य सुनिए: {len(_NAY):,} वीडियो, {_jd} जोड़ अपने पाठ पर जाँचे")
 for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"}), ("liveआरती", {"live", "liv", "rti"})):  # app.js rk() जैसी ही चाबी
     if not set(_kj.shabd(a)) & z: bad.append(f"खोज की चाबी अलग: {a} → {set(_kj.shabd(a))}")
-print(f"कोश: {_np:,} पंक्तियाँ अपने पेज पर उसी क्रम में; {len(_KJ)} रचनाएँ साइट के अंदर; बंडल {len(_PK['p'])} ({_PK['b'] / 1e6:.1f} MB, {len(_pk)} पते)")
+print(f"कोश: {_np:,} पंक्तियाँ अपने पेज पर उसी क्रम में; {len(_KJ)} रचनाएँ साइट के अंदर")
 if "--quick" not in sys.argv:
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):  # फ़ोल्डर के पते पर "/" न हो तो 301 — Firebase जैसा
@@ -343,7 +354,8 @@ if "--quick" not in sys.argv:
         # बिना नेट: पहली बार सिर्फ़ मुख्य पेज खुला, फिर नेट बंद
         c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page(); g.goto(base + "/")
         _tak(g, "navigator.serviceWorker.controller&&caches.keys().then(async K=>{const k=K.find(x=>/^kc-[0-9a-f]{10}$/.test(x));return !!k&&!!(await (await caches.open(k)).match('/chirja/'))})", 40)  # v74: 15 सेकंड रुकने पर
-        g.goto(base + "/sahitya/"); _tak(g, "caches.open('kc-pages').then(async k=>!!(await k.match('/sahitya/isardas-ji/hariras/'))&&!!(await k.match('/jagran/')))", 30)  # साहित्य खोला तो ग्रंथ भी
+        # v140: ग्रंथ अपने-आप नहीं उतरते; जो खोला वही रहता है
+        g.goto(base + "/sahitya/isardas-ji/hariras/"); g.wait_for_timeout(1200)
         g.goto(base + "/c/6"); g.wait_for_timeout(500)
         if not g.url.endswith("/c/6/") or not g.query_selector(".ln"): bad.append(f"/c/6 (बिना /) नहीं खुला: {g.url}")
         c.set_offline(True)
@@ -355,21 +367,32 @@ if "--quick" not in sys.argv:
             if k < need or er: bad.append(f"बिना नेट {u}: {k} (चाहिए {need}) {er}")
             g.close()
         c.close()
-        # v73: "पूरी साइट फ़ोन में रखें" दबाओ, नेट बंद करो: हर हिस्सा खुले, पूरे पाठ की खोज चले
-        c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
+        # v140: बिना नेट सिर्फ़ वही खुले जो पहले खोला; भंडार 40 पेज से ऊपर न जाए
+        c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page()
         try:
-            g.goto(base + "/kosh/"); g.wait_for_timeout(2500); g.click("[data-pack]"); g.wait_for_function("localStorage.getItem('pack')", timeout=120000); g.wait_for_timeout(400); c.set_offline(True)
-            for u, nd in (("/kosh/r/580/", "दासोड़ी"), ("/kosh/r/11121/4/", "करणी"), ("/sahitya/hinglajdan-kaviya/salgirah-shatak/", "भावार्थ"), ("/sahitya/swarupdas-swami/pandav-yashendu-chandrika/k/9/", "युधिष्ठिर"), ("/vishay/jamar/", "जमर"), ("/samaj/gaon/", "गाँव"), ("/kosh/kavi/1/", "गीत"), ("/c/120/", "")):
-                g.goto(base + u, timeout=15000); g.wait_for_timeout(350); x = g.evaluate("document.getElementById('app').textContent")
-                if len(x) < 400 or nd not in x or g.query_selector("[data-offline]"): bad.append(f"फ़ोन में रखी साइट, नेट बंद: {u} नहीं खुला ({len(x)})")
-            g.goto(base + "/kosh/", timeout=15000); g.wait_for_timeout(500); g.click(".usb"); g.fill("#uq", "बीकाणा राठौड़ां ऊजल़ै इतियास"); g.wait_for_timeout(1500); g.click("[data-gkh]"); g.wait_for_selector("#us6", timeout=15000); g.wait_for_timeout(500)
-            a = g.query_selector('#us6 + ul a[href^="/kosh/r/6242/"]')
-            if not a: bad.append("पूरे पाठ की खोज: /kosh/r/6242/ नहीं मिला")
-            else:
-                g.locator('#us6 + ul a[href^="/kosh/r/6242/"]').first.click(); g.wait_for_timeout(1500)  # छंद-खोज आते ही सूची दोबारा बनती है
-                if not g.query_selector(".mila"): bad.append("खोज से खुले पेज पर पंक्ति नहीं चमकी")
-        except Exception as x: bad.append(f"फ़ोन में रखी साइट: {str(x)[:140]}")
-        if er: bad.append(f"फ़ोन में रखी साइट: JS {er[:2]}")
+            g.goto(base + "/kosh/r/580/"); g.wait_for_function("navigator.serviceWorker.ready.then(()=>1)", timeout=30000); g.wait_for_timeout(1500)
+            for i in range(1, 48): g.evaluate("u=>fetch(u)", f"/c/{i}/")
+            for u in ("/kosh/r/580/", "/kosh/r/687/"): g.goto(base + u); g.wait_for_timeout(700)
+            n = g.evaluate("caches.open('kc-pages').then(c=>c.keys()).then(k=>k.length)")
+            if n > 41: bad.append(f"फ़ोन में {n} पेज जमा, हद 40")
+            c.set_offline(True); g.goto(base + "/kosh/r/580/"); g.wait_for_timeout(400)
+            if "दासोड़ी" not in g.evaluate("document.body.textContent"): bad.append("खोला हुआ पेज बिना नेट नहीं खुला")
+        except Exception as x: bad.append(f"सीमित भंडार की जाँच: {str(x)[:140]}")
+        # v140: पट्टी खिसकाओ तो बाकी कार्ड आएँ; अर्थ के तीनों बटन और छंद वाला बटन काम करे
+        c = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block"); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page()
+        try:
+            g.goto(base + "/"); g.wait_for_timeout(500)
+            n = g.evaluate("async()=>{const o=[];for(const p of document.querySelectorAll('[data-pt][data-kul]')){const k=+p.dataset.kul;p.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));p.scrollLeft=260;for(let i=0;i<40&&p.children.length<k;i++)await new Promise(r=>setTimeout(r,60));o.push([k,p.children.length])}return o}")
+            if len(n) < 8 or any(x != y for x, y in n): bad.append(f"पट्टी पूरी नहीं भरी: {n}")
+            g.goto(base + "/kosh/r/2053/"); g.wait_for_timeout(500); DK = "()=>{const v=s=>[...document.querySelectorAll('.gr .mtl'+s)].filter(e=>e.offsetHeight).length;return [v(':not(.sr-s):not(.sr-v):not(.sr-p)'),v('.sr-s')]}"; AP = {}
+            for x in ("0", "b", "1"): g.evaluate("x=>document.querySelector('.arp [data-arth=\"'+x+'\"]').click()", x); g.wait_for_timeout(200); AP[x] = g.evaluate(DK)
+            if AP["0"] != [0, 0] or not AP["b"][0] or AP["b"][1] or not (AP["1"][0] and AP["1"][1]): bad.append(f"अर्थ के बटन: {AP}")
+            g.evaluate("document.querySelector('.arp [data-arth=\"0\"]').click()"); g.wait_for_timeout(150); g.evaluate("document.querySelector('.gr .arx').click()"); g.wait_for_timeout(150); z = g.evaluate(DK)
+            if not z[0] or z[0] > 2: bad.append(f"एक छंद का अर्थ वाला बटन: {z}")
+            g.reload(); g.wait_for_timeout(500)
+            if g.evaluate(DK) != [0, 0]: bad.append("अर्थ की पसंद याद नहीं रही")
+        except Exception as x: bad.append(f"पट्टी/अर्थ की जाँच: {str(x)[:160]}")
+        c.close()
         c.close()
         # v74: खोज में वीडियो और छंद टुकड़ों से; Firebase बंद हो (हर जवाब 503) तो लौटने वाले को साइट फिर भी मिले
         c = b.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page(); er = []; g.on("pageerror", lambda x: er.append(str(x)[:120]))
@@ -401,7 +424,7 @@ if "--quick" not in sys.argv:
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(300)
             x = g.evaluate("""()=>{const h=document.querySelector('.top').getBoundingClientRect(),o=[];for(const q of ['.hacc','.happ','.aab','.usb']){const n=document.querySelectorAll('.top '+q),r=n[0]&&n[0].getBoundingClientRect();if(n.length!==1||r.width<40||r.height<40||r.right>innerWidth||r.bottom>h.bottom)o.push(q+n.length)}return o}""")
             if x: bad.append(f"ऊपर के बटन {u}: {x}")
-            if u == "/" and g.evaluate("[...document.querySelectorAll('.isr a')].some(a=>!a.pathname.startsWith('/sahitya/isardas-ji/'))"): bad.append("मुख्य पेज: ईसरदास जी की पट्टी में दूसरे कवि की रचना")
+            if u == "/" and g.evaluate("[...document.querySelectorAll('.isr a')].some(a=>!a.pathname.startsWith('/sahitya/isardas-ji/')&&!/ईसरदास/.test((a.querySelector('small')||{}).textContent))"): bad.append("मुख्य पेज: ईसरदास जी की पट्टी में दूसरे कवि की रचना")
             g.close()
         for u in ("/", "/c/6/", "/kalakar/narayandan/", "/sahitya/isardas-ji/hariras/"):
             g = c.new_page(); g.goto(base + u); g.wait_for_timeout(500)

@@ -150,7 +150,7 @@
 ## सर्व-खोज, शेयर, PDF (v15)
 - 🔍 हर header में (app.js addSearchBtn) — चिरजाएँ (data.json) → साहित्य (public/search-sahitya.json) → ज्ञान-कोश (public/kosh.json)।
 - WhatsApp/कॉपी: app.js chirjaText / sahText — पूरा पाठ + लिंक + संकलनकर्ता-संपर्क।
-- PDF: build.py — assets/pdf/frame.svg किनारा; public/karni-chirja.pdf, public/pdf/c/N.pdf, public/pdf/<ग्रंथ>.pdf।
+- PDF: build.py — assets/pdf/frame.svg किनारा; public/pdf/c/N.pdf, public/pdf/<ग्रंथ>.pdf।
 
 ## 🎵 चिरजा-भजन जोड़ना (v16)
 data/bhajan.json में:

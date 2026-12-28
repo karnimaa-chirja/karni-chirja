@@ -130,6 +130,8 @@ def min_js(j):
     return "\n".join(out) + "\n"
 
 
-def pack_btn():
-    """v73: पूरी साइट फ़ोन में रखने का खाना (काम app.js saveOffline करता है; बंडल tools/khoj.py)"""
-    return (f'<button class="pkb noprint" type="button" data-pack>{ic("save")}<span><b>पूरी साइट फ़ोन में रखें</b><small>एक बार दबाइए, क़रीब 14 MB। फिर बिना इंटरनेट भी हर चिरजा, ग्रंथ, लेख और अर्थ पढ़ें, खोजें।</small></span></button>')
+def arpt(teen=True, nitya=False, x=""):
+    """v140: अर्थ कितना दिखे — तीन खुले विकल्प (सिर्फ़ मूल, भावार्थ, पूरा अर्थ); जहाँ भावार्थ अलग नहीं, वहाँ दो. चुनाव फ़ोन में याद: app.js applyAr(). नित्य पाठ (हरिरस, देवियांण) अलग याद रखता है और छिपा खुलता है"""
+    L = (("0", "सिर्फ़ मूल"), ("b", "भावार्थ"), ("1", "पूरा अर्थ")) if teen else (("0", "सिर्फ़ मूल"), ("1", "अर्थ सहित"))
+    chalu = "0" if nitya else "1"
+    return f'<div class="arp" role="group" aria-label="अर्थ कितना दिखे"{" data-nitya" if nitya else ""}{x}>' + "".join(f'<button type="button" data-arth="{k}" aria-pressed="{"true" if k == chalu else "false"}">{t}</button>' for k, t in L) + '</div>'

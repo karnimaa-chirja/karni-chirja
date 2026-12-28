@@ -268,7 +268,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     put("/kosh/", "ज्ञान-कोश — चारण साहित्य, पूरे पाठ के साथ", "ज्ञान-कोश",
         BAN + '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
         '<div id="kres"></div>'
-        f'<div class="ktiles">{tiles}</div>' + ui.pack_btn()
+        f'<div class="ktiles">{tiles}</div>'
         + (f'<h2 class="sec">विषय के अनुसार</h2>{VISHAY}' if VISHAY else "") +
         f'<h2 class="sec">विधा के अनुसार</h2><div class="chips wrapc">{vchips}</div>'
         f'<h2 class="sec">संग्रह के भाग</h2><div class="box kbx"><ul class="list">{bl}</ul></div>'

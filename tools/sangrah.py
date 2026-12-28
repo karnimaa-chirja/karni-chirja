@@ -352,7 +352,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg), *arth_paath(r, i)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छिपाएँ</button></div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + (f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         def sir(h2, sub, su, st, bhag_=None):
@@ -433,11 +433,26 @@ PATTI = [("कृष्ण, राम और महाभारत", "krishna", 
          ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "gogade-rupak"]),
          ("नीति और भक्ति", "niti", ["rajiya-ra-duha", "chetavani-ra-chungatya", "santosh-bavani", "moh-mardan", "gangalahari", "kripan-darpan", "vilap-bavani", "bhajan-mahima", "charan-vani-geet", "chhapna-ro-chhand"])]
 def po(r, kavi=True): return f'<a class="po" href="{base(r)}"><span class="pn ch"><b>{e(r["शीर्षक"])}</b></span>' + (f'<small>{e(KV[r["कवि"]]["छोटा"])}</small>' if kavi else "") + '</a>'
+SAATH = {"krishna": {"krishna", "ram", "mahabharat"}, "shakti-stuti": {"shakti-stuti", "raksha-kavach", "raas"}, "veer-ras": {"veer-ras", "maharana-pratap", "durgadas", "charan-veer"}, "niti": {"niti", "bhakti"}}
+def po_kosh(chahiye, n):
+    """ज्ञान-कोश की रचनाएँ सुनहरी पोथी के रूप में: कविता ही (लेख, जीवनी नहीं), कम से कम 16 पंक्तियाँ; जिनका अर्थ लिखा है वे पहले, फिर पुराने कवि. एक कवि की चार से ज़्यादा नहीं, ताकि पट्टी में सब दिखें"""
+    L, G = [], {}
+    for r in kosh.load(None)["rows"]:
+        t = TAG.get(r["u"].replace(kosh.SRC, ""), ([], 0, 0))
+        if r["p"] and r["v"] not in ("जीवनी", "लेख", "अन्य", "बात", "वीडियो", "ग्रंथ-सूची") and t[1] >= 16 and r["id"] not in BAHAR_PO and nahi(r) and chahiye(r): L.append(r)
+    L.sort(key=lambda r: (r["id"] not in kosh.ARTH, r["id"])); o = []
+    for r in L:
+        G[r["p"]] = G.get(r["p"], 0) + 1
+        if G[r["p"]] <= 4 or len({x["p"] for x in L}) * 4 < n: o.append(r)
+    return "".join(f'<a class="po" href="/kosh/r/{r["id"]}/"><span class="pn ch{" lm" if len(kosh.sir(r["t"])) > 22 else ""}"><b>{e(chhoti(kosh.sir(r["t"])))}</b></span><small>{e(r["p"].split(" “")[0])}</small></a>' for r in o[:max(0, n)])
+BAHAR_PO = set()
+def chhoti(t, n=44): t = t.strip(" –-:।"); return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 def pattiyan(n=99):
     R = {r["id"]: r for r in RC.values()}; o = ""
     for t, v, L in PATTI:
         assert all(i in R for i in L), [i for i in L if i not in R]
-        o += f'<div class="ptt"><h3>{t}</h3><a href="/vishay/{v}/">सब ›</a></div><div class="hs hbk2">' + "".join(po(R[i]) for i in L[:n]) + '</div>'
+        S = SAATH[v]; L = L + [r["id"] for r in KRAM() if r["id"] not in L and r["कवि"] != "isardas-ji" and set(r.get("विषय", [])) & S]  # v140: उसी विषय की बाकी मूल रचनाएँ, फिर ज्ञान-कोश की
+        o += f'<div class="ptt"><h3>{t}</h3><a href="/vishay/{v}/">सब ›</a></div><div class="hs hbk2">' + "".join(po(R[i]) for i in L[:n]) + (po_kosh(lambda r: set(tags(r)) & S, 40 - len(L)) if len(L) < 40 else "") + '</div>'
     return o
 def shelf(L=SHELF): return '<div class="hs hbk shf">' + "".join(hb(r) for i in L for r in RC.values() if r["id"] == i) + '</div>'
 

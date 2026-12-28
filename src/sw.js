@@ -1,12 +1,13 @@
-/* करणी माँ की चिरजाएँ — बिना नेट चलाने वाला काम (v43, v74). __V__, __CORE__, __PAGES__, __JV__, __GHAR__ build.py भरता है।
+/* करणी माँ की चिरजाएँ — बिना नेट चलाने वाला काम (v43, v74). __V__, __CORE__, __JV__, __GHAR__ build.py भरता है।
    CORE  = रूप, कोड, सब चिरजाओं के बोल, /offline/ — जो 15 सेकंड रुके या दोबारा आए, उसके फ़ोन में (app.js swChalu)
-   PAGES = हरिरस, देवियांण, आरती, वांणी — जो साहित्य खोले या किसी और दिन लौटे (app.js granthRakho → {gr:1})
-   kc-pack = "पूरी साइट फ़ोन में रखें" (v73): /pack/*.bin, हर बंडल में सैकड़ों पेज; पेज यहीं बनता है
+   v140: "पूरी साइट फ़ोन में रखें" बंद; पुराना kc-pack भंडार activate में मिटता है
    kc-chitra = जो चित्र एक बार दिखे; kc-awaz = "आवाज़ फ़ोन में रखें" दबाने पर (नए संस्करण में भी नहीं मिटते)
    v74: हमारे बदलाव पर वही चीज़ उतरे जो सचमुच बदली. चित्र और PDF पहले GitHub वाली प्रति से (Firebase का महीने का 10 GB बचे).
-        Firebase से गलती आए (लिमिट पार, सर्वर ठप) तो क्रम: फ़ोन की प्रति → "पूरी साइट" वाला बंडल → GitHub की प्रति */
-const V = "__V__", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", PCK = "kc-pack", CHI = "kc-chitra";
-const CORE = __CORE__, PAGES = __PAGES__, JV = __JV__, GHR = "__GHAR__";
+        Firebase से गलती आए (लिमिट पार, सर्वर ठप) तो क्रम: फ़ोन की प्रति → GitHub की प्रति */
+const V = "__V__", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", CHI = "kc-chitra";
+const CORE = __CORE__, JV = __JV__, GHR = "__GHAR__";
+const HAD = 40; // v140: फ़ोन में सिर्फ़ आख़िरी 40 खोले हुए पेज; पूरी साइट कभी नहीं
+const chhaanto = async c => { const k = await c.keys(); for (const r of k.slice(0, Math.max(0, k.length - HAD))) await c.delete(r); };
 const PURANA = k => /^kc-[0-9a-f]{10}$/.test(k) && k !== V; // पिछले संस्करण का भंडार
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 const mohar = p => JV[p] || JV[p.replace(/[^/]*$/, "")]; // इस फ़ाइल या इसके फ़ोल्डर की आज की मुहर
@@ -45,19 +46,16 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (![V, PG, KEEP, AWZ, PCK, CHI].includes(k)) await caches.delete(k);
+    for (const k of await caches.keys()) if (![V, PG, KEEP, AWZ, CHI].includes(k)) await caches.delete(k);
     await self.clients.claim();
     const c = await caches.open(PG), ks = await c.keys();
-    for (const r of ks.slice(0, Math.max(0, ks.length - 120))) await c.delete(r); // पुराने देखे पेज, ताकि फ़ोन न भरे
+    for (const r of ks.slice(0, Math.max(0, ks.length - HAD))) await c.delete(r); // पुराने देखे पेज, ताकि फ़ोन न भरे
     const ci = await caches.open(CHI), kc = await ci.keys(); for (const r of kc.slice(0, Math.max(0, kc.length - 700))) await ci.delete(r);
   })());
 });
-const granth = async () => { const c = await caches.open(PG); for (const u of PAGES) await one(c, u, { cache: "no-cache" }); };
 self.addEventListener("message", e => {
   const d = e.data || {};
   if (d.aw) e.waitUntil(awPadho());
-  if (d.pk) PK = PKL = null;
-  if (d.gr) e.waitUntil(granth());
   if (d.gh !== undefined) e.waitUntil(ghLikho(!!d.gh));
 });
 
@@ -75,32 +73,15 @@ async function awaz(r, k) {
   return new Response(b.slice(a, z + 1, H["Content-Type"]), { status: 206, headers: { ...H, "Content-Range": `bytes ${a}-${z}/${n}`, "Content-Length": String(z - a + 1) } });
 }
 
-// v73: फ़ोन में रखी पूरी साइट. suchi.json बताती है कौन-सा पता किस बंडल में; बंडल = gzip [[पता, शीर्षक, पेज का अंदर]]
-let PK = null, PKL = null;
-async function pkRow(p) {
-  if (!self.DecompressionStream) return null;
-  const c = await caches.open(PCK);
-  if (!PK) { const s = await c.match("/pack/suchi.json"), M = {}; if (s) (await s.json()).p.forEach(x => x[2].forEach(u => { M[u] = x[0]; })); PK = M; }
-  const f = PK[p]; if (!f) return null;
-  if (!PKL || PKL[0] !== f) { const r = await c.match("/pack/" + f); if (!r) return null; PKL = [f, new Map(JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text()).map(x => [x[0], x]))]; }
-  return PKL[1].get(p) || null;
-}
-async function packPage(u) {
-  const x = await pkRow(u.pathname.endsWith("/") ? u.pathname : u.pathname + "/").catch(() => null), o = x && await caches.match("/offline/"); if (!o) return null;
-  const s = await o.text(), a = s.indexOf('<div id="app">') + 14, b = s.lastIndexOf('<nav class="tabbar'), t = x[1].replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  return new Response((s.slice(0, a) + x[2] + "</div>" + s.slice(b)).replace(/<title>[^<]*<\/title>/, () => "<title>" + t + "</title>"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
-}
-const packFile = async p => { const x = await pkRow(p).catch(() => null); return x && new Response(x[2], { headers: { "Content-Type": "application/json; charset=utf-8" } }); };
-
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function page(e, r, u) { // पेज: नेट से ताज़ा, नहीं तो फ़ोन से, नहीं तो GitHub से
   const pata = u.pathname.endsWith("/") ? u.pathname : u.pathname + "/";
   const hit = (await caches.match(r, { ignoreSearch: true })) || (pata === u.pathname ? null : await caches.match(pata, { ignoreSearch: true }));
-  const bacha = async () => (hit && hit.clone()) || (await packPage(u)) || (await dusra(pata).catch(() => null));
+  const bacha = async () => (hit && hit.clone()) || (await dusra(pata).catch(() => null));
   const net = fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then(async res => {
     if (res.redirected) return Response.redirect(res.url, 302); // /c/6 → /c/6/ : पुराने पते भी खुलें
     if (res.ok) { // फ़ोन में वही रखो जो सचमुच हमारा पेज है (होटल के Wi-Fi या Firebase का संदेश नहीं)
-      const c = res.clone(); e.waitUntil(c.text().then(t => t.includes('<div id="app">') && caches.open(PG).then(x => x.put(u.pathname, new Response(t, { headers: { "Content-Type": "text/html; charset=utf-8" } })))).catch(() => {})); return res;
+      const c = res.clone(); e.waitUntil(c.text().then(t => t.includes('<div id="app">') && caches.open(PG).then(async x => { await x.delete(u.pathname); await x.put(u.pathname, new Response(t, { headers: { "Content-Type": "text/html; charset=utf-8" } })); await chhaanto(x); })).catch(() => {})); return res;
     }
     return (await hamara(res)) ? res : (await bacha()) || (await caches.match("/offline/")) || res; // Firebase बंद: साइट फिर भी चले
   });
@@ -109,7 +90,7 @@ async function page(e, r, u) { // पेज: नेट से ताज़ा, �
     return Promise.race([net.catch(() => hit), wait(3500).then(() => hit)]);
   }
   const res = net.catch(async () => (await bacha()) || (await caches.match("/offline/")) || (await caches.match("/")) || Response.error());
-  return Promise.race([res, wait(3500).then(() => packPage(u)).then(x => x || res)]);
+  return res;
 }
 async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का चित्र, वह फ़ोन में नहीं रखते; pakka = पते में मुहर है या चित्र/अक्षर: फ़ोन में हो तो वही; बाकी पहले नेट से
   const h = pakka && await caches.match(r); if (h) return h;
@@ -120,16 +101,16 @@ async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का
     const res = await fetch(r);
     if (res.ok) return res.redirected ? res : rakho(res);
     if (await hamara(res)) return res;
-    return (await caches.match(r, { ignoreSearch: true })) || (await packFile(u.pathname)) || (await dusra(u.pathname).catch(() => null)) || res;
+    return (await caches.match(r, { ignoreSearch: true })) || (await dusra(u.pathname).catch(() => null)) || res;
   } catch (x) {
-    const z = (await caches.match(r, { ignoreSearch: true })) || (await packFile(u.pathname)) || (await dusra(u.pathname).catch(() => null)); if (z) return z; throw x;
+    const z = (await caches.match(r, { ignoreSearch: true })) || (await dusra(u.pathname).catch(() => null)); if (z) return z; throw x;
   }
 }
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;
   if (u.pathname.startsWith("/audio/")) { const k = u.pathname + u.search; if (!AW || AW.has(k)) e.respondWith(awaz(r, k)); return; }
-  if (u.pathname === "/version.json" || u.pathname.startsWith("/pack/") || r.headers.has("range")) return;
+  if (u.pathname === "/version.json" || r.headers.has("range")) return;
   if (r.mode === "navigate") { if (!/\.[a-z0-9]+$/i.test(u.pathname)) e.respondWith(page(e, r, u)); return; }
   if (/\.pdf$/.test(u.pathname)) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(async m => m || (await ghPadho() && await dusra(u.pathname, 20000).catch(() => null)) || fetch(r))); return; }
   e.respondWith(file(e, r, u, u.searchParams.has("v") || /\.(webp|png|jpg|svg|woff2)$/.test(u.pathname)));

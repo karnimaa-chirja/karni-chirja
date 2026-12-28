@@ -72,11 +72,19 @@
         ]
       },
       {
-        "source": "@(samay|more|khoj|vid|chh|kvk)/**",
+        "source": "@(samay|more|khoj|vid|chh|kvk|patti)/**",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "public,max-age=604800"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
+            "value": "same-origin"
           }
         ]
       },
@@ -421,6 +429,11 @@
       {
         "source": "/kalakar/kanchanvarshabithusinthal/",
         "destination": "/kalakar/kanchanvarshabithusinthal2/",
+        "type": 301
+      },
+      {
+        "source": "/karni-chirja.pdf",
+        "destination": "/chirja/",
         "type": 301
       },
       {
