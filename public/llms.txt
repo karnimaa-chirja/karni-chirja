@@ -215,6 +215,7 @@
 - [प्राचीन डिंगळ गीत (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/dingal-geet/)
 - [नवरस रा डिंगळ गीत (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/navras-geet/)
 - [मनहर: सेवक, राजा और पंजाब-केसरी (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/jawansingh-manhar/)
+- [मेवाड़ के वीरों के गीत (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/prachin-geet-mewar/)
 - [मुकंददास दधवाड़िया री वीरता रो गीत (हिम्मता ढोली)](https://karni-chirja.web.app/sahitya/himmata-dholi/mukanddas-geet/)
 - [लावारासा (गोपालदान जी कविया)](https://karni-chirja.web.app/sahitya/gopaldan-kaviya/lavarasa/)
 - [शाहपुरा रै राजा उम्मेदसिंह नै कह्यो गीत (कविराजा करणीदान कविया)](https://karni-chirja.web.app/sahitya/karnidan-kaviya/shahpura-geet/)
