@@ -10,7 +10,7 @@ import collections, contextlib, difflib, fcntl, io, json, os, re, subprocess, sy
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import kosh, paath, kosh_arth as K, karkhana as KK, bhandar as B
-R = K.ROOT; GHAR = R.parent / "kaam" / "kist"; GHAR.mkdir(parents=True, exist_ok=True); PRATI = R.parent / "kc-bana"; HAL = GHAR / "haal.json"; PANNA = 13000
+R = K.ROOT; GHAR = R.parent / "kaam" / "kist"; GHAR.mkdir(parents=True, exist_ok=True); PRATI = R.parent / "kc-bana"; HAL = GHAR / "haal.json"; PANNA = 11500
 nf, N = KK.nf, B.N; LOG = GHAR / "bana.log"
 
 
