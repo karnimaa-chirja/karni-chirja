@@ -610,7 +610,8 @@ def _kli(k, halka=True):
         return f'<li><a href="/kalakar/{k}/">{kav(k, "kav sm")}<span><span class="t">{"⭐ " if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ""}{e(KAL[k]["नाम"])}</span><span class="tags">{e(jo(KAL[k].get("उपाधि", ""), f"{KCNT[k]} वीडियो"))}</span></span><i class="cv">›</i></a></li>'
     return f'<li><a href="/kalakar/{k}/"><span class="n">{"⭐" if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ("📺" if KAL[k].get("समूह") == "चैनल" else "🎤")}</span><span><span class="t">{e(KAL[k]["नाम"])}</span><span class="tags">{e(jo(KAL[k].get("उपाधि", ""), f"{KCNT[k]} वीडियो"))}</span></span><i class="cv">›</i></a></li>'
 _kg = [("🎤 माँ की वंदना करने वाले कलाकार", [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]), ("📺 चैनल", [k for k in KORDER if KAL[k].get("समूह") == "चैनल"]), ("🎤 अन्य कलाकार", [k for k in KORDER if KAL[k].get("समूह") == "अन्य"])]
-KSTRIP = lambda ks: '<div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in ks) + '</div>'
+# v142: पट्टी में चेहरा वही जो साफ़ है (chitra.KAL), वे पहले; बाकी पर लिखावट से भरा थंबनेल नहीं, सुनहरा माइक
+KSTRIP = lambda ks: '<div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k) if k in chitra.KAL else f"""<span class="kav pk">{ui.ic("mic")}</span>"""}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in sorted(ks, key=lambda k: k not in chitra.KAL)) + '</div>'
 def _kgrp(i, g, ks):
     li = [_kli(k, i > 0 or j >= 30) for j, k in enumerate(ks)]
     ul = lambda x: f'<ul class="list">{"".join(x)}</ul>'

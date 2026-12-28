@@ -16,6 +16,23 @@ KAL = {  # कलाकार का चेहरा (गोल)
     "ramavtarmarwadi": ("9VDFY6-XA4s", 390, 134, 128),
     "amritrajasthani": ("wGPJnBNM1bc", 372, 150, 150),
     "nishabhura": ("WCjuaj0UEhc", 372, 104, 112),
+    # v142: "माँ की वंदना करने वाले कलाकार" पट्टी; सिर्फ़ वे थंबनेल, जिन पर गायक का नाम लिखा है या अकेले वही हैं और चैनल उन्हीं का है
+    "ganpatdansangad": ("nx8EcEk34lg", 200, 300, 84),
+    "ssratnu": ("dJI4nYEp6QU", 305, 133, 132),
+    "premdan": ("b5QLatJ0Dbk", 93, 133, 122),
+    "rajendrakaviya2": ("qx2X9oW3Avo", 403, 103, 116),
+    "shrenidandetha": ("h1sMvWlIOZU", 68, 130, 110),
+    "rajendrakaviya": ("5Xs15j-6x0Y", 415, 126, 110),
+    "k11469": ("dfVmZ8b_CoQ", 82, 137, 100),
+    "anandsinghcharan": ("Qb84P2x1raE", 393, 156, 92),
+    "mooldancharan": ("IuXhThccBM8", 234, 137, 112),
+    "keshavrajdepawat": ("qylJcKGz_SM", 378, 175, 122),
+    "premdanraneribikaner": ("YPQCL0s7dtA", 102, 225, 112),
+    "leelaratnuharlaya2": ("dvUbJoTPvyc", 380, 145, 92),
+    "k58508": ("EL7XC14-sO8", 403, 145, 110),
+    "k40465": ("h-6NxiN1EQo", 60, 133, 92),
+    "sumandepawat": ("hLj2SnoN0Mw", 399, 137, 106),
+    "k14210": ("cVKZHprApQs", 71, 137, 112),
 }
 MAA = {  # जिन माँ की अपनी फ़ोटो संग्रह में नहीं: उन्हीं के वीडियो का थंबनेल, जिसमें माँ की मूरत या चित्र हो
     "rajal": ("9GVlHU9SwDU", 214, 118, 190, "मानासी धाम की आरती"),
