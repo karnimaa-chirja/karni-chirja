@@ -944,7 +944,7 @@ HOME = (
     + '<div class="adsv">' + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">{ui.ic("diya")}</span><span class="ax"><b>लाइव दर्शन</b><small>{len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") + APPSV + '</div>'
     '<div id="cont"></div>'
     + _sec("भजन-सम्राट", "/kalakar/", "सभी कलाकार") + SAMRAT
-    + (_sec('<i class="st0">★</i>स्पेशल', "/special/", f"सभी {len(SY)}") + f'<div class="hs">{"".join(map(spt, SPR[:12]))}</div>' if SY else "")
+    + (_sec('<i class="st0">★</i>स्पेशल', "/special/", f"सभी {len(SY)}") + f'<div class="hs">{_re0.sub(' data-vs="[^"]*"', "", "".join(map(spt, SPR[:12])))}</div>' if SY else "")
     + JAGC + _sec("महात्मा ईसरदास जी", "/sahitya/isardas-ji/", "सब ग्रंथ") + GRANTH2 + AMAR
     + _sec("भाव से चुनें", "/bhav/", "सब") + BHAVS
     + _sec("माँ का गुणगान", "/mata/", f"सभी {len(MORDER)}") + MAAS

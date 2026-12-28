@@ -774,11 +774,6 @@
         "type": 301
       },
       {
-        "source": "/kalakar/hakabhagadhvi{,/**}",
-        "destination": "/kalakar/",
-        "type": 301
-      },
-      {
         "source": "/kalakar/jagmalbarotbhogat{,/**}",
         "destination": "/kalakar/",
         "type": 301
