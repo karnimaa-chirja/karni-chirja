@@ -43,7 +43,15 @@ def load(ROOT, LOC):
 
 
 def khand(ROOT, i):
-    if HAI[i] is None: HAI[i] = json.loads((ROOT / f"data/kosh/paath/{i}.json").read_text(encoding="utf-8"))
+    if HAI[i] is None:
+        HAI[i] = json.loads((ROOT / f"data/kosh/paath/{i}.json").read_text(encoding="utf-8"))
+        if i in NIYAM.get("गद्य_बने_दोहे", ()):  # v127: दोहे की दोनों पंक्तियाँ अलग-अलग पैरा में छपी थीं, इसलिए अर्थ की गिनती से छूट जाती थीं
+            P = HAI[i]["p"]; o = []; j = 0
+            while j < len(P):
+                a, b = P[j], P[j + 1] if j + 1 < len(P) else {}
+                if "x" in a and "x" in b and not {"h", "q"} & (a.keys() | b.keys()) and not DOHA.search(sada(a["x"])) and DOHA.search(sada(b["x"])) and max(len(sada(a["x"])), len(sada(b["x"]))) < CH: o.append({"l": [a["x"], b["x"]], **({"c": 1} if b.get("c") else {})}); j += 2
+                else: o.append(a); j += 1
+            HAI[i]["p"] = o
     return HAI[i]
 
 
@@ -85,6 +93,7 @@ def chitra_naam(h, t):
 ARTH = re.compile(r"^[\s*(“\"‘'–-]*(?:हिन्दी|हिंदी|राजस्थानी|सरल)?\s*(?:भावार्थ|शब्दार्थ|सब्दार्थ|अर्थात|अर्थ|भावानुवाद|अनुवाद|व्याख्या|टीका|टिप्पणी|प्रसंग|कठिन शब्द|ભાવાર્થ|શબ્દાર્થ|અર્થ|भावारथ|अरथ|अरथात)(?![\u0900-\u097f\u0a80-\u0aff])")
 LEB = re.compile(r"^\s*[।॥|]+\s*[^\d०-९।॥|]{2,26}\s*[।॥|]+\s*$")  # ।।चौपाई।।
 PADYA = re.compile(r"[।॥|]|[०-९\d]+\s*$|,\s*$")
+DOHA = re.compile(r"[।|॥]\s*[।|॥]?\s*\(?[\d०-९]{1,3}\)?\s*[।|॥]*\s*\)?\s*$")
 CH = 95  # इससे लंबी पंक्ति गद्य
 
 
@@ -214,6 +223,16 @@ def bhav_padho(ROOT, i):
     return O
 
 
+def bhav_shabd(ROOT, i):
+    """हमारे लिखे अर्थ का सादा पाठ: नाम के जोड़ और खोज के लिए"""
+    f = ROOT / f"data/kosh/bhav/{i}.txt"; return "\n".join(l.partition("|")[2] for l in f.read_text(encoding="utf-8").splitlines() if re.match(r"#\d", l)) if f.exists() else ""
+
+
+def dohe_(b):
+    """एक साथ छपे दोहे अलग-अलग: [{"l": [...]}, …]"""
+    T = [sada(x) for x in b["l"]]; return [{"l": [b["l"][j] for j in J]} for J in tukde(T)]
+
+
 def panktiyan(P):
     """खंडों की हर पंक्ति, सादे अक्षरों में, क्रम से (जाँच और खोज के लिए)"""
     for b in P:
@@ -304,7 +323,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         gnav = ('<div class="nav">' + (f'<a href="{kahan(g[gi-1])}">← पिछला</a>' if gi > 0 else "") + '<a href="/kosh/granth/">ग्रंथ</a>' + (f'<a href="{kahan(g[gi+1])}">अगला →</a>' if gi + 1 < len(g) else "") + '</div>'
                 f'<details class="kdx gsu"><summary>{e(r["g"])} <small>{len(g)} भाग</small></summary>{kosh.rlist(g, False)}</details>') if len(g) > 1 else ""
         tg = [v for v in S.tags(r) if v in S.VS]; ms = S.maa_of(r)
-        jd = f'<h2 class="sec">इसी से जुड़ा</h2><div class="chips wrapc vjd">{"".join(S.mchip(sl) for sl in ms)}{"".join(map(S.vchip, tg))}</div>' if tg or ms else ""
+        import jod; jd = f'<h2 class="sec">इसी से जुड़ा</h2><div class="chips wrapc vjd">{"".join(S.mchip(sl) for sl in ms)}{"".join(map(S.vchip, tg))}</div>' if tg or ms else ""; jd += jod.html_naam(u0, [ku, *(f"/mata/{x}/" for x in ms), *(f"/vishay/{x}/" for x in tg)])
         aur = []
         if nx > 1 and len(g) <= 1:
             L = KV[nm]; j = next(z for z, x in enumerate(L) if x is r); aur = (L[j + 1:] + L[:j])[:5]
@@ -328,7 +347,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{mv if n == 1 else ""}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
                     + '<div class="ptx">' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छिपाएँ</button></div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: {q}", body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
-            urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1]])))
+            urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))
         assert all(len(b) == 3 for b in R.bhav.values()), f"कोश का अर्थ बिना छंद के: पोस्ट {i} {[k for k, b in R.bhav.items() if len(b) < 3]}"
     jaanch(OUT, JA)
     return urls

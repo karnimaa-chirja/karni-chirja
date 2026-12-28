@@ -59,7 +59,7 @@ def ytbtn(vid):
 
 def row(r, show_poet=True):
     """एक पंक्ति. पसंद का ♡ app.js (dil) खुद लगाता है और नाम-पता पास वाले लिंक से लेता है, इसलिए पेज आधा हल्का"""
-    meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + (["वीडियो"] if r["yt"] and r["v"] != "वीडियो" else [])
+    meta = [r["v"]] + ([r["p"]] if show_poet and r["p"] else []) + (["वीडियो"] if r["yt"] and r["v"] != "वीडियो" else []) + (["अर्थ सहित"] if r["id"] in ARTH else [])
     return (f'<li class="kr"><a href="{LOC[r["u"].replace(SRC, "")]}"><span class="n">{VICON.get(r["v"], "📄")}</span><span><span class="t">{e(r["t"])}</span><span class="tags">{e(" · ".join(meta))}</span>'
             '</span><i class="cv">›</i></a></li>')
 
@@ -86,7 +86,9 @@ DRX = {"करणी": r"करणी|करनी|करणीजी|करन�
        "बायण": r"बायण|बायांण"}
 DSL = {"करणी": "karni", "आवड़": "aavad", "हिंगलाज": "hinglaj", "राजल": "rajal", "देवल": "deval", "बायण": "bayan"}
 def sir(t): return re.sub(NAMES, "", t.split(" – ")[0].split(" - ")[0])
-def maa_of(r): return [DSL[d] for d, rx in DRX.items() if re.search(rx, sir(r["t"]))]
+DRX2 = {"khodiyar": r"खोडियार|खोडल", "chandu": r"चंदू", "saini": r"सैणी", "sonal": r"सोनल", "mogal": r"मोगल", "chalkanechi": r"चा[लळ]कनेची|चा[लळ]कराय", "indra-baisa": r"इ(?:ंद्र|न्द्र) ?(?:बाई|कंवर)"}  # v127: जिन माँ का पेज साइट पर है, पर यहाँ जोड़ नहीं था
+ARTH = set()  # v127: जिन पोस्ट के नीचे अर्थ है (sangrah.py भरता है)
+def maa_of(r): t = sir(r["t"]); return [DSL[d] for d, rx in DRX.items() if re.search(rx, t)] + [sl for sl, rx in DRX2.items() if re.search(rx, t)]
 
 
 def by_vidha(rs, show_poet=True, first=0):

@@ -412,6 +412,17 @@ if "--quick" not in sys.argv:
         c.close()
         b.close()
     print(f"स्क्रीन: {len(P)} पेज × 360/390 px जाँचे")
+# v127: कोई रचना बिना जोड़ के न रहे; जोड़ दोनों ओर से
+import jod as _jod
+for f in sorted((OUT / "kosh/r").glob("*/index.html")):
+    _t = f.read_text("utf-8")
+    if "भाग →" in _t: continue  # लंबे लेख का जोड़ आख़िरी भाग पर है
+    if "इसी से जुड़ा" not in _t: bad.append(f"रचना बिना विषय और बिना माँ के: {f.parent.relative_to(OUT)} (data/kosh/vishay-jodo.json में लिखें)")
+for _u, _n, _ in _jod.NAAM:
+    if not (OUT / _u.strip("/") / "index.html").exists(): bad.append(f"नाम का जोड़ टूटा: {_n} {_u}")
+for _a, _b in (("/kosh/r/1421/", "/sahitya/isardas-ji/"), ("/kosh/r/1419/", "/kosh/r/1526/"), ("/kosh/r/1526/", "/kosh/r/1419/"), ("/kosh/r/1508/", "/vishay/gogaji/")):
+    if f'href="{_b}"' not in (OUT / _a.strip("/") / "index.html").read_text("utf-8"): bad.append(f"जोड़ नहीं मिला: {_a} → {_b}")
+if 'href="/kosh/r/1421/"' not in (OUT / "sahitya/isardas-ji/index.html").read_text("utf-8"): bad.append("वापसी का जोड़ नहीं: ईसरदास जी → /kosh/r/1421/")
 # पेज पर "Claude"/"एआई" शब्द नहीं (विक्रम जी, 27-12-2026, 20:03); YouTube के शीर्षक में आया "AI" अलग बात है
 for f in OUT.rglob("*.html"):
     _t = f.read_text("utf-8")
