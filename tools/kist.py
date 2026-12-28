@@ -139,6 +139,9 @@ def lagao(*F):
                 if k in D[i]: bhul.append(f"{i} #{k}: दो बार लिखा")
                 D[i][k] = [x.strip() for x in q[1:]]
     G, H = pakke_shabd(), samaan()
+    for x in re.split(r"(?m)^=== ", "".join(f.read_text(encoding="utf-8") for f in sorted(GHAR.glob("panna-*.txt"))))[1:]:  # जिस रचना के सारे छंद पहले से जाने हुए हैं, वह लिखनी नहीं पड़ती और छूटती भी नहीं
+        V = [l for l in x.splitlines()[1:] if re.match(r"[\d.]+\|", l)]
+        if V and all("अर्थ अपने-आप:" in l for l in V): D.setdefault(int(x.split()[0]), {})
     for i, Q in D.items():
         A = K.chhand(i); C = {k: (L, m) for k, L, m in K.dohe(i, A)}; aas = {nf(t) for L, _ in C.values() for x in L for t in re.split(KK.ALAG + "|-", x) if t}; dekhe = set()
         for k, (L, m) in C.items():
