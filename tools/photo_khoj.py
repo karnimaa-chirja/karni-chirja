@@ -4,9 +4,11 @@ import json, re, time, urllib.parse, urllib.request
 from pathlib import Path
 UA = {"User-Agent": "karni-chirja-photo-khoj/1.0 (https://karni-chirja.web.app)"}
 Q = {
- "karni": ["Karni Mata", "Karni Mata temple", "Deshnoke", "Deshnok"],
- "khodiyar": ["Khodiyar temple", "Khodiyar", "Khodaldham"],
- "ghanti": ["temple bells India", "temple bell India"],
+ "temda": ["Temda Rai", "Temdarai", "Temde Rai Jaisalmer", "तेमड़ाराय"],
+ "tanot": ["Tanot Mata", "Tanot temple", "Tanot Rai"],
+ "aavad": ["Ghantiyali Mata", "Bhadriya Rai", "Avad Mata", "Awad Mata temple"],
+ "hinglaj": ["Hinglaj Mata", "Nani Mandir Hinglaj", "Hingol Hinglaj temple"],
+ "thar": ["Jaisalmer desert dunes sunset", "Rajasthani manuscript painting", "Pabuji phad painting"],
 }
 BAD = re.compile(r"women|football|basketball|olympic|cooch|dighi|softball|handball|\bmap\b|station|train|railway", re.I)
 def get(u):
@@ -31,7 +33,7 @@ for sl, qs in Q.items():
             rows.append(dict(title=p["title"], w=i["width"], h=i["height"], url=i.get("thumburl") or i["url"], page=i["descriptionurl"], q=q,
                              by=strip(m.get("Artist", {}).get("value")), lic=strip(m.get("LicenseShortName", {}).get("value")), desc=strip(m.get("ImageDescription", {}).get("value"))[:300]))
         time.sleep(1)
-    print(sl, "मिले", len(rows)); keep = rows[:90]
+    print(sl, "मिले", len(rows)); keep = rows[:40]
     (out / sl).mkdir(parents=True, exist_ok=True)
     for n, r in enumerate(keep, 1):
         d = get(r["url"]); time.sleep(1)
