@@ -40,7 +40,7 @@ def suchi():
     D = collections.defaultdict(list)
     for i in sorted(paath.HAI):
         r = paath.ROW[i]
-        if r["v"] not in PADYA or r["u"].replace(kosh.SRC, "") in YH: continue
+        if r["v"] not in PADYA or r["u"].replace(kosh.SRC, "") in YH or str(i) in paath.NIYAM.get("अर्थ_नहीं", {}): continue
         C = dohe(i); D[r["p"] or "(नाम नहीं)"].append((i, r["t"], r["v"], len(C), sum(x[2] for x in C)))
     n = sum(x[3] for L in D.values() for x in L); a = sum(x[4] for L in D.values() for x in L)
     o = ["# ज्ञान-कोश की कविताओं में अर्थ (अपने-आप बनती है: python3 tools/kosh_arth.py)", "", f"कुल {sum(map(len, D.values()))} रचनाएँ, {n} छंद। अर्थ {a} पर, **{n - a} बाकी**।", ""]
