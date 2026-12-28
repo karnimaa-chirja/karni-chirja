@@ -915,6 +915,10 @@
       '<h3 class="sec">📜 सबसे पसंद के पाठ</h3>' + li(fv, 15) +
       '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.village || "") + '</small><br><small>📱 <a href="https://wa.me/91' + u.id + '">' + u.id + '</a> · जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · आख़िरी बार ' + new Date(u.seen).toLocaleDateString("hi-IN") + ' · ' + (u.visits || 0) + ' बार · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>' +
       '<p class="intro"><small>ताज़ा: ' + new Date().toLocaleString("hi-IN") + '</small></p>';
+    var cx = document.createElement("section"); cx.id = "chhoota"; box.insertBefore(cx, box.firstChild); // v115: विक्रम जी के लिए "क्या छूटा है"
+    getJ("/malik.json").then(function (j) {
+      cx.innerHTML = '<h3 class="sec">📋 विक्रम जी, ये चीज़ें छूट गई हैं</h3><ul class="mus"><li><b>' + j.k + ' छंदों के अर्थ</b><br><small>समाज की वेबसाइट वाली कविताओं में। काम चल रहा है, पुराने कवि पहले।</small></li><li><b>' + j.m + ' छंदों के अर्थ</b><br><small>प्राचीन मूल रचनाओं में। ऊपर वाले काम के बाद।</small></li>' + j.x.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><br><small>' + esc(q[1]) + '</small></li>'; }).join("") + '</ul><div class="kgrid"><a class="kb" target="_blank" rel="noopener" href="' + esc(j.s) + '">📞 संपर्क और पूरी सूची (निजी शीट)</a></div>';
+    }, function () { cx.remove(); });
     box.querySelectorAll("[data-own]").forEach(function (b) { b.onclick = function () {
       if (b.getAttribute("data-own") === "r") { box.innerHTML = '<p class="intro">ताज़ा हो रहा है…</p>'; fbReady(function (F) { F.allUsers().then(function (L2) { ownerReport(box, L2); }, function (x) { box.innerHTML = '<p class="acerr">' + errMsg(x) + '</p>'; }); }); }
       else fbReady(function (F) { F.ownerLogout().then(function () { store.set("kcowner", ""); var w = document.getElementById("ownrep"); if (w) w.remove(); else location.href = "/about/"; }); });

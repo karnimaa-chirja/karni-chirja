@@ -984,6 +984,11 @@ page("/offline/", f"बिना नेट | {NAME}", "अभी नेट न�
      f'<form class="numbar" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="1–{len(D)}"><button>खोलें</button></form></div>'
      f'<div id="offp"></div><h2 class="sec">🪔 सभी {len(D)} चिरजाएँ</h2><ul class="list card">{rows}</ul>{FOOT}</div>', '<meta name="robots" content="noindex">')
 
+# v115: मालिक के पेज का "क्या छूटा है" (गिनती अपने-आप; संपर्क यहाँ नहीं, निजी शीट में)
+import re
+_mk = json.loads((ROOT / "data/malik.json").read_text(encoding="utf-8")); _mg = lambda f, r: int(re.search(r, (ROOT / f).read_text(encoding="utf-8"))[1])
+(OUT / "malik.json").write_text(json.dumps({"s": _mk["शीट"], "x": _mk["छूटा"], "k": _mg("docs/arth-kosh-suchi.md", r"\*\*(\d+) बाकी"), "m": _mg("docs/arth-suchi.md", r"\*\*(\d+) में बाकी")}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+assert not re.search(r"\d{10}|@", json.dumps(_mk["छूटा"], ensure_ascii=False)), "malik.json में फ़ोन या ईमेल नहीं"
 # 🔐 v35 मालिक का पेज — मेन्यू/sitemap में नहीं; असली ताला firestore.rules में
 page("/sankalankarta/", f"संकलनकर्ता | {NAME}", "—",
      f'<header class="top"><a class="back" href="/about/" aria-label="परिचय">‹</a><div class="tt">{JAI}<h1>🔐 संकलनकर्ता</h1></div>{HZ}</header>'
