@@ -593,26 +593,26 @@
 "IXkZzBVaq_U": {
 "id": "IXkZzBVaq_U",
 "rakho": true,
-"karan": "सोनल माताजी का डेरो",
-"kalakar": "",
-"artist_english": "",
+"karan": "आई सोनल माँ का लोक डायरो।",
+"kalakar": "राजभा गढवी जी",
+"artist_english": "Rajbha Gadhvi",
 "tek": "",
-"devi": "सोनल माता",
+"devi": "सोनल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3FWstWtWhEI": {
 "id": "3FWstWtWhEI",
 "rakho": true,
-"karan": "नागबाई माताजी की वार्ता",
-"kalakar": "इसरदान गढ़વી जी",
-"artist_english": "Isardan Gadhvi Ji",
-"tek": "",
+"karan": "नागबाई माता (चारण-शक्ति) की वार्ता।",
+"kalakar": "इसरदान गढ़वी जी",
+"artist_english": "Isardan Gadhvi",
+"tek": "નાગબાઈ માં ની વાત",
 "devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "0sL5s-9SpqI": {
 "id": "0sL5s-9SpqI",
@@ -622,39 +622,27 @@
 },
 "k0Ad9lMAj9A": {
 "id": "k0Ad9lMAj9A",
-"rakho": true,
-"karan": "सोनल माता (चारण-शक्ति) का महोत्सव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कॉमेडी/जोक्स",
+"m": "gemini-3.6-flash"
 },
 "LtxTwRS7a-k": {
 "id": "LtxTwRS7a-k",
 "rakho": true,
-"karan": "सोनाल माता का कार्यक्रम",
-"kalakar": "",
-"artist_english": "",
+"karan": "सोनल बीज का डायरा",
+"kalakar": "मायाभाई अहिर जी",
+"artist_english": "Mayabhai Ahir Ji",
 "tek": "",
-"devi": "सोनाल माता",
+"devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "_RrIlSCaTTg": {
 "id": "_RrIlSCaTTg",
-"rakho": true,
-"karan": "सोनाल माता की कथा",
-"kalakar": "ભીખુદાન ગઢવી जी",
-"artist_english": "Bhikhudan Gadhvi Ji",
-"tek": "",
-"devi": "सोनाल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकवार्ता/कथा",
+"m": "gemini-3.5-flash"
 },
 "wCEEIxlZw1U": {
 "id": "wCEEIxlZw1U",

@@ -804,98 +804,92 @@
 "vUqgkjtfg68": {
 "id": "vUqgkjtfg68",
 "rakho": true,
-"karan": "सोनल माता का गीत",
-"kalakar": "",
-"artist_english": "",
+"karan": "माँ सोनल का भजन",
+"kalakar": "Vishaldan Bati जी",
+"artist_english": "Vishaldan Bati",
 "tek": "સોનલ એવું કેય છે",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "innXzrxF8xc": {
 "id": "innXzrxF8xc",
-"rakho": true,
-"karan": "मोगल माँ स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रील/शॉर्ट",
+"m": "gemini-flash-latest"
 },
 "bMtVOf3MKzI": {
 "id": "bMtVOf3MKzI",
 "rakho": true,
-"karan": "चारण-शक्ति मोगल माता",
-"kalakar": "Sagardan Gadhvi जी",
+"karan": "मोगल माता गीत",
+"kalakar": "सागरदान गढवी जी",
 "artist_english": "Sagardan Gadhvi",
-"tek": "",
+"tek": "મોગલ હિ મોગલ",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "-gPAx7FoOvw": {
 "id": "-gPAx7FoOvw",
 "rakho": true,
-"karan": "आवड माँ की अरज",
-"kalakar": "",
-"artist_english": "",
+"karan": "आवड़ माता (चारण-शक्ति) की अरज।",
+"kalakar": "तन्वी चौहान जी",
+"artist_english": "Tanvi Chauhan",
 "tek": "આઈ આવડ ને અરજ",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "88380Fn-d-o": {
 "id": "88380Fn-d-o",
 "rakho": true,
-"karan": "चारण-शक्ति मोगल माँ",
-"kalakar": "प्रेमदान जी",
-"artist_english": "Premdan Ji",
-"tek": "",
+"karan": "मोगल माता भजन",
+"kalakar": "Pareshdan Gadhvi जी",
+"artist_english": "Pareshdan Gadhvi",
+"tek": "મારે મનમોટી મોગલમાં",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "XELGSBWcgLY": {
 "id": "XELGSBWcgLY",
 "rakho": true,
-"karan": "आवड़ माताजी की अरज",
-"kalakar": "",
-"artist_english": "",
+"karan": "आवड़ माता अरज",
+"kalakar": "तन्वी चौहान जी",
+"artist_english": "Tanvi Chauhan",
 "tek": "આઈ આવડ ને અરજ",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Ykbc-FSE-QI": {
 "id": "Ykbc-FSE-QI",
 "rakho": true,
-"karan": "मोगल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "ધન્યા ધન્યા મોગલ તારા નામ ને",
+"karan": "आई मोगल माँ का गीत",
+"kalakar": "आदित्य गढवी जी",
+"artist_english": "Aditya Gadhvi",
+"tek": "धन्य धन्य मोगल तारा नाम ने",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "ika4D-ORImw": {
 "id": "ika4D-ORImw",
 "rakho": true,
-"karan": "चारण-शक्ति आवड़ माता का गीत",
+"karan": "आई आवड़ माँ की अरज",
 "kalakar": "तन्वी चौहान जी",
 "artist_english": "Tanvi Chauhan",
-"tek": "AAI AAVAD NE ARAJ",
+"tek": "आई आवड़ ने अरज",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "64POKaF-OlY": {
 "id": "64POKaF-OlY",
@@ -906,14 +900,14 @@
 "YX3sfcQySNk": {
 "id": "YX3sfcQySNk",
 "rakho": true,
-"karan": "चारण-शक्ति सोनल माँ का गीत",
-"kalakar": "तन्वी चौहान जी",
-"artist_english": "Tanvi Chauhan Ji",
-"tek": "सवायू सोनल मा नु मढडा",
+"karan": "आई सोनल माताजी का नया गीत",
+"kalakar": "तनवी चौहान जी",
+"artist_english": "Tanvi Chauhan",
+"tek": "સવાયું સોનલ માં નુ મઢડા",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "mIO2YE_CsK8": {
 "id": "mIO2YE_CsK8",

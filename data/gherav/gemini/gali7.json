@@ -1579,134 +1579,104 @@
 "YR1EpfuxZbk": {
 "id": "YR1EpfuxZbk",
 "rakho": true,
-"karan": "रवेची माताजी का छंद",
-"kalakar": "",
-"artist_english": "",
+"karan": "रवेची माता का छंद/दुहा",
+"kalakar": "हरेशदान गढवी जी व हरदेव गढवी जी",
+"artist_english": "Hareshdan Gadhvi and Hardev Gadhvi",
 "tek": "",
 "devi": "रवेची माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "OWcLxA4V3m0": {
 "id": "OWcLxA4V3m0",
-"rakho": true,
-"karan": "मोगल माताजी की वार्ता",
-"kalakar": "Hareshdan Gadhvi जी",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "માતાજી ની વાર્તા/પ્રસંગ",
+"m": "gemini-3.6-flash"
 },
 "XsUBnDH3eM4": {
 "id": "XsUBnDH3eM4",
 "rakho": true,
-"karan": "रवेची माताजी की स्तुति",
-"kalakar": "Hareshdan Gadhvi जी",
+"karan": "रवेची माँ स्तुति",
+"kalakar": "हरेशदान गढ़वी जी",
 "artist_english": "Hareshdan Gadhvi",
 "tek": "",
 "devi": "रवेची माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "Ur5B1tVLXK4": {
 "id": "Ur5B1tVLXK4",
 "rakho": true,
-"karan": "नागबाई माताजी की वार्ता",
-"kalakar": "હરેશદાન ગઢવી જી",
+"karan": "",
+"kalakar": "हरेशदान गढ़वी जी",
 "artist_english": "Hareshdan Gadhvi",
 "tek": "",
 "devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "TjOVCzs3Xt4": {
 "id": "TjOVCzs3Xt4",
-"rakho": true,
-"karan": "सोनल माताजी की वार्ता",
-"kalakar": "હરેશદાન ગઢવી જી",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सोनल मां वार्ता",
+"m": "gemini-3.5-flash"
 },
 "r-GWiFpBI44": {
 "id": "r-GWiFpBI44",
-"rakho": true,
-"karan": "मोगल माताजी का डायरा",
-"kalakar": "Hareshdan Gadhvi जी",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "परचा कथा/वार्ता",
+"m": "gemini-3.5-flash"
 },
 "-O5iVk0wT2I": {
 "id": "-O5iVk0wT2I",
-"rakho": true,
-"karan": "रवेची माताजी की कथा",
-"kalakar": "Hareshdan Gadhvi जी",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "",
-"devi": "रवेची माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "रवेची माँ की वार्ता",
+"m": "gemini-3.5-flash"
 },
 "oTCMQnk8AEM": {
 "id": "oTCMQnk8AEM",
-"rakho": true,
-"karan": "चारण-शक्ति करणी माता",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "કરણી માતા કથા",
+"m": "gemini-3.5-flash"
 },
 "R8LUcoHunWs": {
 "id": "R8LUcoHunWs",
 "rakho": true,
-"karan": "सोनबाई माँ की बात",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनबाई माता",
+"karan": "सोनल माता (चारण-शक्ति) की वार्ता।",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "એક સુરદાસ ચારણ અને મઢડા સોનબાઇમાં ની વાત",
+"devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "3ivKiRMeq_c": {
 "id": "3ivKiRMeq_c",
 "rakho": true,
-"karan": "सोनाल माताजी की कथा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनाल माता",
+"karan": "सोनल माता वात",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "સરાકડીયાવાળા સોનબાઈમાં ની વાત",
+"devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "joqMvn8XQQM": {
 "id": "joqMvn8XQQM",
 "rakho": true,
-"karan": "करणी माताजी की चिरजा",
-"kalakar": "Hareshdan Gadhvi जी",
+"karan": "करणी माता की चिरजा",
+"kalakar": "हरेशदान गढ़वी जी",
 "artist_english": "Hareshdan Gadhvi",
 "tek": "આઈ કરણીજીની ચરજ",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "_RXZh21u_hw": {
 "id": "_RXZh21u_hw",
@@ -1717,62 +1687,56 @@
 "PDwx0JnXQg8": {
 "id": "PDwx0JnXQg8",
 "rakho": true,
-"karan": "सोनाल माता का भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "Aai Sonbai Ma",
-"devi": "सोनाल माता",
+"karan": "चारण-शक्ति सोनल माँ की रचना",
+"kalakar": "हरेशदान गढ़वी जी",
+"artist_english": "Hareshdan Gadhvi Ji",
+"tek": "સોનબાઇમાંને અતિપ્રિય રચના",
+"devi": "सोनल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "TJEc3mtNvSo": {
 "id": "TJEc3mtNvSo",
-"rakho": true,
-"karan": "करणी माता का डयरो",
-"kalakar": "",
-"artist_english": "",
-"tek": "આઈ કરણીજી ના પરચાની વાત",
-"devi": "करणी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "लोकवार्ता/कथा",
+"m": "gemini-3.5-flash"
 },
 "uenAh0G8Q6Q": {
 "id": "uenAh0G8Q6Q",
 "rakho": true,
-"karan": "सोनबाई माता की स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "सोनबाई माता स्तुति",
+"kalakar": "हरेशदान गढ़वी जी",
+"artist_english": "Hareshdan Gadhvi जी",
+"tek": "સોનબાઈમાં ની ખુબજ પ્રિય સ્તુતિ",
 "devi": "सोनबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "fay-5MuY1Z8": {
 "id": "fay-5MuY1Z8",
 "rakho": true,
-"karan": "करणी माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "भाल उग्यो भान जी",
+"karan": "करणी माता का गीत",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi ji",
+"tek": "",
 "devi": "करणी माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "iQq5n-w_JAg": {
 "id": "iQq5n-w_JAg",
 "rakho": true,
-"karan": "सोनल माताजी भजन",
-"kalakar": "हरेशदान गढ़वी जी",
+"karan": "सोनाल माता का भजन",
+"kalakar": "હરેશદાન ગઢવી जी",
 "artist_english": "Hareshdan Gadhvi",
 "tek": "મઢડાવાળા સોનબાઈમાં",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "TbKRGZOciMs": {
 "id": "TbKRGZOciMs",

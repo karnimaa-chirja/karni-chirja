@@ -2413,38 +2413,38 @@
 "GI3NpYyxwms": {
 "id": "GI3NpYyxwms",
 "rakho": true,
-"karan": "नागबाई माताजी का भेड़ियों",
-"kalakar": "",
-"artist_english": "",
-"tek": "મારે નેહડે જાવું નાગલ માત ના",
-"devi": "नागबाई माता",
+"karan": "નાગબાઈ માતા નો ભેડીયો",
+"kalakar": "પરસોતમ પરી ગોસ્વામી જી",
+"artist_english": "Parsotam Pari Goswami",
+"tek": "",
+"devi": "નાગબાઈ માતા",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "qUWXB_LyWT0": {
 "id": "qUWXB_LyWT0",
 "rakho": true,
-"karan": "आवड़ माताजी का भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "परसोतम परी गोस्वामी जी",
+"artist_english": "Parsotam Pari Goswami",
 "tek": "Aai Vaderi Aavad Taru Prathm Nam Levai",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "QffZIQnkF0Y": {
 "id": "QffZIQnkF0Y",
 "rakho": true,
-"karan": "खोड़ियार माताजी का गीत",
+"karan": "खोडियार माता चिरजा",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "खोड़ियार माता",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "BxRiQKRtaQ4": {
 "id": "BxRiQKRtaQ4",
@@ -2455,62 +2455,62 @@
 "4EplYffvgg0": {
 "id": "4EplYffvgg0",
 "rakho": true,
-"karan": "सोनल माता (चारण-शक्ति)",
+"karan": "आई सोनल माँ की आरती और स्तुति",
 "kalakar": "",
 "artist_english": "",
-"tek": "Sonal Bij",
+"tek": "Aai Maa Padharya Aaje",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_heEi8Hvy3s": {
 "id": "_heEi8Hvy3s",
 "rakho": true,
-"karan": "चारण-शक्ति खोडियार माँ",
+"karan": "खोडियार माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "Khodal Maa Bhavna Mena Bhangjo",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "9oxFW2kh8Uc": {
 "id": "9oxFW2kh8Uc",
 "rakho": true,
-"karan": "चारण-शक्ति रवेची माँ",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "रवेची माता भजन",
+"kalakar": "संजय गढवी जी व इंदुबेन गढवी जी",
+"artist_english": "Sanjay Gadhvi and Induben Gadhvi",
+"tek": "Ha Re Ravechi Maa Rav Ni Raja",
 "devi": "रवेची माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_xtbF3v05iY": {
 "id": "_xtbF3v05iY",
 "rakho": true,
-"karan": "चारण-शक्ति आवड़ माँ",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "आवड़ माता भजन",
+"kalakar": "परसोत्तम परी गोस्वामी जी",
+"artist_english": "Parsotam Pari Goswami",
+"tek": "Bhale Re Odhyo Aavad Madi Te To Bhediyo",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "bvZxLFdQoVc": {
 "id": "bvZxLFdQoVc",
 "rakho": true,
-"karan": "नागबाई माताजी का भेड़ियों",
-"kalakar": "",
-"artist_english": "",
+"karan": "नागबाई माता भजन",
+"kalakar": "परसोत्तम परी गोस्वामी जी",
+"artist_english": "Parsotam Pari Goswami",
 "tek": "Aevi Ghani Re Khamma Nagbai Mat Ne",
 "devi": "नागबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "QlGq0BGuu-Q": {
 "id": "QlGq0BGuu-Q",
@@ -2521,14 +2521,14 @@
 "eOWQwhFNFos": {
 "id": "eOWQwhFNFos",
 "rakho": true,
-"karan": "हिंगलाज माताजी की आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "हिंगलाज माता आरती",
+"kalakar": "रेखा राठौड़ जी",
+"artist_english": "Rekha Rathod",
+"tek": "Hinglaj Maa Ni Aarti",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "vcSuCOaU4dI": {
 "id": "vcSuCOaU4dI",
@@ -2539,50 +2539,50 @@
 "-vAJuUcB45w": {
 "id": "-vAJuUcB45w",
 "rakho": true,
-"karan": "सोनाल माताजी का गीत",
+"karan": "सोनल माता भजन",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
-"devi": "सोनाल माता",
+"tek": "Sonal Maa Nonstop Song",
+"devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "O9R0OxMuqqE": {
 "id": "O9R0OxMuqqE",
 "rakho": true,
-"karan": "चारण-शक्ति आवड़ माता की चिरजा",
+"karan": "आई आवड़ माँ का भेळियो",
 "kalakar": "नितिन देवका जी",
 "artist_english": "Nitin Devka",
-"tek": "Aa Ditvare Aavad Aavo",
+"tek": "आ दीतवारे आवड़ आवो",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "L9ifsyrl5aw": {
 "id": "L9ifsyrl5aw",
 "rakho": true,
-"karan": "सोनल माताजी की आरती",
+"karan": "सोनल माता की आरती",
 "kalakar": "",
 "artist_english": "",
-"tek": "સોનલ માં ની આરતી",
+"tek": "Sonal Maa Ni Aarti",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "JLqACQ0mWW0": {
 "id": "JLqACQ0mWW0",
 "rakho": true,
-"karan": "सोनल माताजी आरती",
+"karan": "सोनल माता की आरती",
 "kalakar": "",
 "artist_english": "",
-"tek": "Tane Velera Aavjo",
-"devi": "सोनल माताजी",
+"tek": "Sonal Maa Aarti Tane Velera Aavjo",
+"devi": "सोनल माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "21mnx_rZfS0": {
 "id": "21mnx_rZfS0",
@@ -2599,26 +2599,26 @@
 "mz1A-s2v9x8": {
 "id": "mz1A-s2v9x8",
 "rakho": true,
-"karan": "खोडल माता (चारण-शक्ति) की आरती",
+"karan": "खोडियार माताजी की आरती",
 "kalakar": "",
 "artist_english": "",
-"tek": "Khodiyar Maa Ni Aarti",
-"devi": "खोडल माता",
+"tek": "",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "0STCBeBZAaI": {
 "id": "0STCBeBZAaI",
 "rakho": true,
-"karan": "आवड़ माता का गीत",
-"kalakar": "",
-"artist_english": "",
+"karan": "चारण-शक्ति आवड़ माता का भेदियो/स्तुति",
+"kalakar": "परसोतम परी गोस्वामी जी",
+"artist_english": "Parsotam Pari Goswami Ji",
 "tek": "Aaksh Jevdu Odhe Aavad Aai Aodhnu",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "_mNnTzE_MjA": {
 "id": "_mNnTzE_MjA",
@@ -2629,50 +2629,50 @@
 "3P1KLw-gv3w": {
 "id": "3P1KLw-gv3w",
 "rakho": true,
-"karan": "सोनल माताजी का गीत",
+"karan": "સોનલ માં નોનસ્ટોપ ગીત",
 "kalakar": "",
 "artist_english": "",
 "tek": "Hu To Dharu Re Sonal Maa Tamaru Dhayan",
-"devi": "सोनल माता",
+"devi": "सोनલ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.7-flash"
 },
 "zS8LoY69nPg": {
 "id": "zS8LoY69nPg",
 "rakho": true,
-"karan": "आवड माता की आरती",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "आवड माता",
+"karan": "आवड़ माताजी आरती",
+"kalakar": "रेखा राठौड़ जी",
+"artist_english": "Rekha Rathod",
+"tek": "Aai Shree Aavad Maa Ni Aarti",
+"devi": "आवड़ माता",
 "granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"prakar": "",
+"m": "gemini-3.6-flash"
 },
 "DLVxAEmY0qQ": {
 "id": "DLVxAEmY0qQ",
 "rakho": true,
-"karan": "मोगाल माता का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगाल माता",
+"karan": "भगवती भगुड़ावाली मोगल मां गीत",
+"kalakar": "इन्दुबेन गढवी जी",
+"artist_english": "Induben Gadhvi",
+"tek": "Bhagvati Bhagudavali Mogal",
+"devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "ml0TVbHkk2U": {
 "id": "ml0TVbHkk2U",
 "rakho": true,
-"karan": "चारण-शक्ति (खोड़ियार/आई) का गीत",
-"kalakar": "Induben Gadhvi जी",
+"karan": "खोडियार माताजी का भेड़ियो/गीत",
+"kalakar": "इंदुबेन गढ़वी जी",
 "artist_english": "Induben Gadhvi",
 "tek": "Lobadiyadiyu Rakhjo Lajdiyu",
-"devi": "खोड़ियार माता",
+"devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "cvufP8XN6hU": {
 "id": "cvufP8XN6hU",
