@@ -4,7 +4,7 @@
   python3 tools/kosh_arth.py dekho <पोस्ट> …     → हर छंद अपने अंक और पहरे के साथ (लिखने के लिए)
   python3 tools/kosh_arth.py jaanch <पोस्ट> …    → छूटे छंद, अनजान शब्द
 डेटा data/kosh/bhav/<पोस्ट>.txt, रूप tools/paath.py: bhav_padho()."""
-import collections, json, re, sys
+import collections, json, re, sys, unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import kosh, paath
@@ -47,11 +47,11 @@ if __name__ == "__main__":
     else:
         for i in map(int, K[1:]):
             B = paath.bhav_padho(ROOT, i); C = chhand(i); T = paath._nz(" ".join(x for _, L, _ in C for x in L)); print(i, "छूटे", [n for n, _, m in C if n not in B and not m], "फ़ालतू", [n for n in B if n not in {c[0] for c in C}])
-            H = {n: paath._nz("".join(L)) for n, L, _ in C}
+            H = {n: unicodedata.normalize("NFD", paath._nz("".join(L))) for n, L, _ in C}
             for l in (ROOT / f"data/kosh/bhav/{i}.txt").read_text(encoding="utf-8").splitlines():
                 q = l.split("|")
                 if l.startswith("#") and len(q) > 2:
                     n = int(q[0][1:].split(":")[0])
                     for w in q[2].split(";"):
-                        a = paath._nz(w.split("=")[0])
+                        a = unicodedata.normalize("NFD", paath._nz(w.split("=")[0].split(",")[0]))
                         if a and a not in H.get(n, ""): print("   शब्द छंद में नहीं:", n, w.split("=")[0])
