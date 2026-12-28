@@ -5,7 +5,7 @@
   python3 tools/gahrai.py lagao <फ़ाइल>  → परख, पुराने में मिलाना, लगाना, बही में दर्ज
   python3 tools/gahrai.py milao          → एक जैसे छंद में गहरा अर्थ ख़ुद पहुँचाना (lagao के अंत में अपने-आप)
   python3 tools/gahrai.py ginti          → कितने छंद देखे, कितने बाकी
-फ़ाइल: "=== पोस्ट", फिर सिर्फ़ बदले छंद: छंद|भावार्थ|नए शब्द=अर्थ|विचार|प्रसंग (ख़ाली खाना = पहले वाला रहे; "-मर्म" = पुराना शब्द हटाओ), और "ठीक: 2 5 7" (देखे, सीधे हैं, जैसे हैं वैसे ठीक).
+फ़ाइल: "=== पोस्ट", फिर सिर्फ़ बदले छंद: छंद|भावार्थ|नए शब्द=अर्थ|विचार|प्रसंग (ख़ाली खाना = पहले वाला रहे; "-मर्म" = पुराना शब्द हटाओ), "विषय: niti kavita" (पढ़कर तय विषय, पुराना ग़लत हो तभी), और "ठीक: 2 5 7" (देखे, सीधे हैं, जैसे हैं वैसे ठीक).
 हर सूखे छंद पर एक फ़ैसला ज़रूरी: बदला या ठीक. मापदंड docs/arth-gahrai.md."""
 import difflib, json, re, sys, time
 from pathlib import Path
@@ -49,12 +49,13 @@ def panna(j): print((T.GHAR / f"gahrai-{j}.txt").read_text(encoding="utf-8"))
 
 
 def _lao(n):
-    V = json.loads((T.R / "data/kosh/vishay-jodo.json").read_text(encoding="utf-8")); H = T.samaan(); s = 0
+    s = 0
     for h, i, Q, S in baki(bahi()):
         if s and s + len(S) > n: continue
         C = T.chhand_of(i); sab = " ".join(" ".join(C[k][0]) for k in Q if k in C); s += len(S); ter = set()
-        N = [x[1] if isinstance(x, tuple) else str(x) for x in jod.naam(sab)]; v = V.get(str(i)) or ""
+        N = [x[1] if isinstance(x, tuple) else str(x) for x in jod.naam(sab)]; v = T.vishay(i)
         print(f"\n=== {i} {re.sub('<[^>]+>', '', paath.ROW[i]['t'])[:90]} | सूखे {len(S)}/{len(Q)}" + (f" | विषय {v}" if v else "") + (f" | नाम {', '.join(N)}" if N else "") + ("" if any(q[3] for q in Q.values()) else " | भूमिका नहीं"))
+        if g := T.gadya(i): print(g)
         for k, q in Q.items():
             L = []
             for l in (C[k][0] if k in C else ["(इकट्ठा अर्थ: हर दोहे का अलग लिखो, जैसे %s.1)" % k]):
@@ -69,6 +70,7 @@ def lagao(f):
     N, TH, bhul, i, B, dekhe, waise = {}, {}, [], None, bahi(), {}, []
     for no, l in enumerate(Path(f).read_text(encoding="utf-8").splitlines(), 1):
         if l.startswith("==="): i = int(l.split()[1]); N[i], TH[i] = {}, []
+        elif l.startswith("विषय:"): continue
         elif l.startswith("ठीक:"): TH[i] += l[4:].split()
         elif l.strip():
             k, *x = l.split("|")
@@ -101,6 +103,7 @@ def lagao(f):
             P[k] = [b or a[0], "; ".join(W), v or a[2], p or a[3]]
         kram = {k: j for j, k in enumerate(C)}; o += [f"=== {i}", *("|".join([k, *q]) for k, q in sorted(P.items(), key=lambda x: kram.get(x[0], 9999)))]
     if bhul: sys.exit(f"✗ {len(bhul)} भूलें, कुछ नहीं लगाया:\n  " + "\n  ".join(bhul[:60]))
+    for i, v in T.vishay_padho([f]).items(): T.vishay(i, v)
     out = T.GHAR / "gahra-sab.txt"; out.write_text("\n".join(o) + "\n", encoding="utf-8"); T.lagao(out)
     for i, Q in N.items():
         P = T.likha(i); b = B.setdefault(str(i), {}); b["तारीख"] = time.strftime("%d-%m-%Y", time.gmtime(time.time() + 19800)); b["ठीक"] = sorted({k for k, q in P.items() if sookha(q)} & {*b.get("ठीक", []), *TH[i], *Q}, key=lambda x: [int(y) for y in x.split(".")])

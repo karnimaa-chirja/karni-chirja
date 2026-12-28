@@ -68,6 +68,38 @@ def samaan():
     return H
 
 
+def vishay(i, naye=None):
+    """v134: रचना के सारे विषय (vishay-tag.json शब्द देखकर, vishay-jodo.json पढ़कर); naye दो तो पढ़कर तय किए विषय ही रहें"""
+    fT, fJ = R / "data/kosh/vishay-tag.json", R / "data/kosh/vishay-jodo.json"; tT, tJ = fT.read_text(encoding="utf-8"), fJ.read_text(encoding="utf-8")
+    u = paath.ROW[i]["u"].replace(kosh.SRC, ""); T, J = json.loads(tT)["रचना"], json.loads(tJ)["रचना"]; a = (T.get(u) or [""])[0]
+    if naye is None: return " ".join(dict.fromkeys((a + " " + J.get(str(i), "")).split()))
+    HAI = {v["id"] for v in json.loads((R / "data/sangrah/vishay.json").read_text(encoding="utf-8"))["विषय"]}
+    if not naye or (x := set(naye) - HAI): sys.exit(f"{i}: ऐसा विषय नहीं: {x if naye else 'ख़ाली'}. हैं: {' '.join(sorted(HAI))}")
+    n = " ".join(naye)
+    if a:
+        tT, c = re.subn("(" + re.escape(json.dumps(u, ensure_ascii=False)) + r'\s*:\s*\[\s*)"' + re.escape(a) + '"', lambda m: m[1] + '"' + n + '"', tT); assert c == 1, i
+        json.loads(tT); fT.write_text(tT, encoding="utf-8")
+    if str(i) in J: tJ, c = re.subn(rf'("{i}":\s*)"[^"]*"', lambda m: m[1] + '"' + n + '"', tJ); assert c == 1, i
+    elif not a: tJ = tJ.replace('"रचना": {\n', f'"रचना": {{\n"{i}": "{n}",\n', 1)
+    json.loads(tJ); fJ.write_text(tJ, encoding="utf-8")
+
+
+def gadya(i, had=900):
+    """v134: छंद लेख के बीच हों तो आसपास का गद्य (किसने, किससे, कब कहा)"""
+    t = " ".join(re.sub(r"<[^>]+>", "", x["x"]).strip() for x in json.loads((R / f"data/kosh/paath/{i}.json").read_text(encoding="utf-8"))["p"] if "x" in x and "~~" not in x["x"])
+    return "" if len(t) < 60 else f"गद्य: {t[:int(had)]}" + (f" … (और {len(t) - int(had)} अक्षर: kist.py gadya {i} 9000)" if len(t) > int(had) else "")
+
+
+def vishay_padho(F):
+    """किस्त की फ़ाइलों से 'विषय:' की पंक्तियाँ"""
+    i, D = None, {}
+    for f in F:
+        for l in Path(f).read_text(encoding="utf-8").splitlines():
+            if l.startswith("==="): i = int(l.split()[1])
+            elif l.startswith("विषय:"): D[i] = l[5:].split()
+    return D
+
+
 def lao(kitne=250):
     W, s = [], 0
     for i, b in kram():
@@ -85,7 +117,7 @@ def lao(kitne=250):
                     paath.jodi.cache_clear()
                     if kaise == "देखो": dekho.append(f"{i} #{n} ({len(L)} पंक्ति) → {','.join(map(str, P))}")
     for i in W:
-        r = paath.ROW[i]; C = K.dohe(i); ter = {z for z, n in collections.Counter(nf(l) for _, L, _ in C for l in set(L)).items() if n > 2}; d = set(); o.append(f"\n=== {i} {r['t'][:70]} | {r['p'][:28]} | {r['v']}")
+        r = paath.ROW[i]; C = K.dohe(i); ter = {z for z, n in collections.Counter(nf(l) for _, L, _ in C for l in set(L)).items() if n > 2}; d = set(); o.append(f"\n=== {i} {r['t'][:70]} | {r['p'][:28]} | {r['v']} | विषय: {vishay(i)}"); o += [gadya(i)] if gadya(i) else []
         for k, L, m in C:
             if m: continue
             if sada_v(L) in H: o.append(f"{k}| (एक जैसा छंद, अर्थ अपने-आप: {H[sada_v(L)][0]} #{H[sada_v(L)][1]})"); continue
@@ -166,7 +198,7 @@ def lagao(*F):
     for f in F:
         for no, l in enumerate(Path(f).read_text(encoding="utf-8").splitlines(), 1):
             if l.startswith("==="): i = int(l.split()[1]); D.setdefault(i, {})
-            elif l.strip():
+            elif l.strip() and not l.startswith("विषय:"):
                 if "—" in l or l.count("|") > 4 or l.count("|") < 1: bhul.append(f"{Path(f).name}:{no} '—' या '|' की गिनती: {l[:50]}"); continue
                 q = (l.split("|") + [""] * 4)[:5]; k = q[0].strip()
                 if k in D[i]: bhul.append(f"{i} #{k}: दो बार लिखा")
@@ -208,6 +240,7 @@ def lagao(*F):
         if len(Q) > 3 and h > .5 * len(Q): print(f"⚠ {i}: {len(Q)} में {h} छंद सिर्फ़ उल्था लगते हैं. docs/arth-gahrai.md के पाँच सवाल पूछकर दोबारा देखो (लंबा मत करो, गहरा करो).")
     if thik: print("वर्तनी छंद से मिलाई:", ", ".join(thik[:40]))
     if bhul: print(f"✗ {len(bhul)} भूलें, कुछ नहीं लगाया:\n  " + "\n  ".join(bhul[:60])); sys.exit(1)
+    for i, v in vishay_padho(F).items(): vishay(i, v)
     f = GHAR / f"lagi-{time.strftime('%d%H%M%S')}.txt"; f.write_text("\n".join(f"=== {i}\n" + "\n".join("|".join([k, *q]) for k, q in Q.items()) for i, Q in D.items()) + "\n", encoding="utf-8")
     with taala():
         c, o = ch(sys.executable, "tools/kosh_kist.py", f)
@@ -262,5 +295,5 @@ def haal(ruko=""):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
-    if sys.argv[1] in ("lao", "lagao", "pakka", "halke", "gahra"): paath.load(R, kosh.LOC)
-    {"lao": lao, "panna": panna, "lagao": lagao, "halke": halke, "gahra": gahra, "pakka": pakka, "_banao": _banao, "haal": haal}[sys.argv[1]](*sys.argv[2:])
+    if sys.argv[1] in ("lao", "lagao", "pakka", "halke", "gahra", "gadya"): paath.load(R, kosh.LOC)
+    {"lao": lao, "panna": panna, "lagao": lagao, "halke": halke, "gahra": gahra, "pakka": pakka, "_banao": _banao, "haal": haal, "gadya": lambda i, h=900: print(gadya(int(i), h))}[sys.argv[1]](*sys.argv[2:])
