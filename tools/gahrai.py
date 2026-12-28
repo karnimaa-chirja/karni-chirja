@@ -87,7 +87,7 @@ def lagao(f):
         for k, (b, s, v, p) in Q.items():
             if k not in P: bhul.append(f"{i} #{k}: ऐसा छंद नहीं"); continue
             a = P[k]; mool = " ".join(C[k][0]) if k in C else ""
-            if b and a[0] and not v and not p and not s and difflib.SequenceMatcher(None, a[0], b).ratio() > .9: waise.append(f"{i} #{k}"); continue  # लगभग वही अर्थ: पुराना रहे, 'गहरा' न गिना जाए
+            if b and a[0] and not v and not p and not s and k in S and difflib.SequenceMatcher(None, a[0], b).ratio() > .9: waise.append(f"{i} #{k}"); continue  # लगभग वही अर्थ: पुराना रहे, 'गहरा' न गिना जाए. देखे हुए छंद का छोटा सुधार हमेशा लगे (v131)
             for j, z in ((2, v), (3, p), (0, b)):
                 if z and "पक्का नहीं" in a[j] and "पक्का नहीं" not in b + v + p: bhul.append(f"{i} #{k}: पुरानी '(पक्का नहीं)' वाली टिप्पणी मिट रही है: {a[j][:60]}")
             if (x := re.search(KHALI, " ".join((b, v, p)))) and T.nf(x[0])[:4] not in T.nf(mool): bhul.append(f"{i} #{k}: बना-बनाया वाक्य: '{x[0]}'. क्यों सुंदर है वह लिखो, या कुछ नहीं")
