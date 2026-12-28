@@ -84,7 +84,8 @@ def _phaank(P, kadam, ub=.56):
     return out
 
 
-def jharokha():
+def jharokha(JH=330):
+    """JH 330 = पेज का झरोखा (v143: ऊँचा, ताकि माँ का मुख और सिर पूरा आए); 242 = शेयर-चित्र वाला"""
     k = Kalam(11, .3)
     # दोहरी रेखा के बीच मोती
     for x, y in _phaank(_kaman(JL - 6.5, JR + 6.5, JS, JT - 6.5, 5), 7.6)[1:]: k.bindu(x, y, 1)
@@ -92,7 +93,7 @@ def jharokha():
         k.bindu(JL - 6.5, y, 1); k.bindu(JR + 6.5, y, 1)
     # दोनों पाये: हीरा और फूल बारी-बारी
     for x in (13.5, JW - 13.5):
-        for i, y in enumerate((122, 153, 184, 215)):
+        for i, y in enumerate(range(122, JH - 20, 31)):
             if i % 2: k.phool(x, y, 10, 8, 0, .34)
             else: k.heera(x, y, 9, 13)
             k.bindu(x - 9, y + 15.5, 1); k.bindu(x + 9, y + 15.5, 1); k.bindu(x, y + 15.5, 1.3)

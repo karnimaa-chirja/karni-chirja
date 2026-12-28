@@ -1,6 +1,6 @@
 /* v142: कवि, पोथी, पाण्डुलिपि और रचना का पन्ना. सिर्फ़ साहित्य वाले पेज इसे उतारते हैं (/sahitya, /kosh, /vishay, /samaj, /mata), ताकि मुख्य और चिरजा-पेज का वज़न न बढ़े */
 /* सम्मान-पट्ट: सागवान की लकड़ी, पीतल की किनारी, सुनहरे अक्षर */
-:root{--lakdi:radial-gradient(ellipse at 50% 0,rgba(255,190,110,.17),transparent 62%),repeating-linear-gradient(94deg,rgba(0,0,0,.13) 0 1px,transparent 1px 7px,rgba(255,200,140,.035) 7px 9px,transparent 9px 17px),linear-gradient(#3B1A0E,#26100A);--swarn:#F5CE6E;--pital:inset 0 0 0 1px #160805,inset 0 0 0 4px #C89A3A,inset 0 0 0 5px #6E4A12,inset 0 0 0 9px transparent,inset 0 0 0 10px rgba(233,200,115,.5)}
+:root{--lakdi:radial-gradient(ellipse 90% 60% at 50% 0,rgba(255,205,130,.3),transparent 70%),radial-gradient(ellipse 46px 9px at 24% 34%,rgba(60,22,6,.34),transparent 72%),radial-gradient(ellipse 60px 8px at 78% 70%,rgba(60,22,6,.3),transparent 72%),repeating-linear-gradient(1.2deg,rgba(50,18,5,.2) 0 1px,transparent 1px 5px,rgba(255,196,120,.07) 5px 7px,transparent 7px 13px),linear-gradient(178deg,#8A4A20,#6A3213 55%,#532309);--swarn:#F5CE6E;--pital:inset 0 0 0 1px #3A1706,inset 0 0 0 4px #C89A3A,inset 0 0 0 5px #6E4A12,inset 0 0 0 9px transparent,inset 0 0 0 10px rgba(233,200,115,.5)}
 .ptb{margin:0 -4px 14px;padding:26px 22px 22px;border-radius:10px;background:var(--lakdi);box-shadow:var(--pital),0 3px 12px rgba(40,14,4,.28);color:#F3DDB4;text-align:center}
 .ptn>.sp{margin:0 auto 14px;display:flex}.ptb .sp.big{width:108px;height:108px;box-shadow:0 0 0 3px #26100A,0 0 0 6px #C89A3A,0 0 0 7px #6E4A12}.ptb img.sp{display:block;object-fit:cover}.ptb .kt0.sp{display:block}
 .ptb h2{margin:0;font:400 clamp(27px,8.2vw,34px)/1.22 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--swarn);text-shadow:0 1px 0 #6B420C,0 2px 6px rgba(0,0,0,.45);text-wrap:balance}
@@ -42,3 +42,15 @@ html.dark .kpt,html.dark .ptb{filter:brightness(.94)}
 .kpl.do .kpt:only-child{grid-column:1/-1}.binfo.mukh .bmeta{text-align:left;padding-right:0}.binfo.mukh .bmeta{margin-top:8px}.binfo.mukh>.mkr{justify-content:center}.binfo.mukh>.mkr>.kby{flex:none}
 .mkr{gap:8px}.mukh .kby{font-size:17px;gap:9px}.mukh .kby>span:last-child{min-width:0;overflow-wrap:anywhere}.mukh .mkr .shr{gap:6px}.mukh .kby .sp.xs{margin-left:4px}
 .mkr{flex-wrap:wrap;justify-content:center;row-gap:12px}.mukh .kby{flex:1 1 170px}.mukh .mkr .shr{flex:none;max-width:100%}
+
+/* v143 */
+.jhb1{margin:4px 2px 0;font-size:17px;line-height:1.55;font-weight:600;color:#FFF3DA;text-wrap:pretty}
+.jhp{margin:14px 0 2px;padding:14px 12px;border:0;border-radius:6px;background:linear-gradient(var(--kagaz),var(--kagaz2));box-shadow:0 0 0 1px rgba(150,105,40,.35);font-size:16.5px;line-height:1.65;font-weight:600;color:var(--syahi)}
+.pts{margin-top:16px}.pts button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:21px;background:linear-gradient(#FBE2A0,#E3B044);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 #7A4E10;color:#40180A;font:600 15.5px/1 "Noto Sans Devanagari",sans-serif;cursor:pointer}.pts .ic{width:19px;height:19px}
+.pdr{margin:0 -12px 14px;padding:14px 12px 12px;background:var(--lakdi);box-shadow:inset 0 -3px 0 #C89A3A}
+.pdr .show{position:relative;border:0;background:none;padding-bottom:16px}.pdr .show .shw{background:none}.pdr .dots{bottom:0}.pdr .sld{display:flex;align-items:center;gap:16px;aspect-ratio:auto;height:226px;padding-left:6px;background:none;text-decoration:none;color:#F3DDB4}
+.pdf{flex:none;width:46%;height:212px;display:flex;align-items:center;justify-content:center}.pdr .pdf img{width:auto;height:auto;max-width:100%;max-height:204px;object-fit:contain;animation:none;border-radius:2px;box-shadow:0 0 0 2px #3A1706,0 0 0 7px #D3A443,0 0 0 8px #7A4E10,0 8px 16px rgba(20,5,0,.5);margin:8px}
+.pdr .pdf img:not([src]){width:120px;height:150px}
+.pdx{min-width:0;padding-right:4px}.pdx b{display:block;font:400 21px/1.28 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--swarn);text-wrap:balance}.pdx em{display:block;margin-top:6px;font-style:normal;font-size:14.5px;line-height:1.45;color:#F6E3BC}.pdx small{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#F0DDBD}
+.pdr .shp{right:0;bottom:-2px;top:auto;background:rgba(40,14,4,.55)}
+html.bw .pdr{display:none}html.bw .jhb1{color:#000}html.bw .jhp{background:#fff;border:2px solid #000;color:#000}

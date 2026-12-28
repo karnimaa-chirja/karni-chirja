@@ -49,7 +49,7 @@ IK = {"sword": '<path d="M19.500 3.500 9 14M19.500 3.500l-1 4.500L10.500 16M19.5
       "dhol": '<path d="M6 6.500C3.800 8 3.800 16 6 17.500h12c2.200-1.500 2.200-9.500 0-11zM6 6.500c2.200 1.500 2.200 9.500 0 11M18 6.500c-2.200 1.500-2.200 9.500 0 11M7.600 8 12 17.500 16.400 8M7.600 16 12 6.500l4.400 9.500"/>',
       "hansi": '<circle cx="12" cy="12" r="8.500"/><path d="M8 10.200c.5-.9 1.700-.9 2.200 0M13.800 10.200c.5-.9 1.700-.9 2.200 0M7.500 13.500c.6 2.500 2.300 4 4.500 4s3.900-1.500 4.500-4z"/>',
       "ga": _ak("ગ"), "la": _ak("ळ")}
-import kavi_rup as KR
+import kavi_rup as KR, jhalak
 IMAP = {"snake": "saanp"}
 NBX = re.compile(r"(\S{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,2})$")  # "॥४॥" अपने आख़िरी शब्द के साथ रहे
 
@@ -331,8 +331,9 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
                  ("परिवार", ", ".join(f'<a href="{u}">{e(n)}</a>' for n, u in k.get("परिवार", [])))]
         put(kbase(k["id"]), f'{k["नाम"]} — परिचय और रचनाएँ | साहित्य', f'{k["नाम"]} ({k["काल"]}): {k["परिचय"][:130]}',
             crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"])) +
-            KR.patta(k["नाम"], chehra(k, "sp big"), k["id"], " · ".join(x for x in (k["काल"], k.get("गाँव") or "") if x), f'{len(L)} {"रचनाएँ" if len(L) > 1 else "रचना"}') +
+            KR.patta(k["नाम"], chehra(k, "sp big"), k["id"], " · ".join(x for x in (k["काल"], k.get("गाँव") or "") if x), f'{len(L)} {"रचनाएँ" if len(L) > 1 else "रचना"}', pata=kbase(k["id"]), kaam=[r["शीर्षक"] for r in sorted(L, key=lambda r: -(r.get("छंद") or 0))]) +
             KR.dibba("पूरा परिचय", f'<div class="kprc"><p>{e(k["परिचय"])}</p><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + '</dl>' + (f'<p class="gsrc">{e(k["जानकारी"])}</p>' if k.get("जानकारी") else "") + '</div>') +
+            jhalak.patte([(f'{k["id"]}/{r["id"]}', r["शीर्षक"], base(r), "") for r in L][:12] if len(L) > 1 else [], "एक झलक") +
             KR.almari([po(r, False, True) for r in L], "इनकी पोथियाँ" if len(L) > 1 else "इनकी पोथी") +
             TUK[k["id"]], "/sahitya/#kavi", k["नाम"], ld=[bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])))])
         ENT.append(["sant", kbase(k["id"]), k["नाम"], " · ".join(x for x in (kal(k), k.get("शाखा", ""), ginr(len(L))) if x), " ".join(["कवि", *k.get("कोश", []), k.get("गाँव", "")])])
@@ -366,11 +367,12 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')
+        ck = f'{k["id"]}/{r["id"]}'; jb, jp = jhalak.ab(ck); sx = f' data-sx="{e(chr(10).join([jb, *([""] + jp if jp else [])]))}"' if jb else ""  # v143: भेजते समय झलक साथ जाए
         def sir(h2, sub, su, st, bhag_=None):
             return KR.mukh(h2, e(sub), f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r),
-                           f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a>', f'<div class="shr noprint" data-su="{su}" data-st="{e(st)}"></div>', bool(vh) and not bhag_)
+                           f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a>', f'<div class="shr noprint" data-su="{su}" data-st="{e(st)}"{sx if not bhag_ else ""}></div>', bool(vh) and not bhag_, jh="" if bhag_ else jhalak.dabba(ck))
         ld = lambda u, nm: [{"@context": "https://schema.org", "@type": "Book" if u == b else "Chapter", "name": nm, "inLanguage": "gu" if re.search("[\u0a80-\u0aff]{3}", r["शीर्षक"]) else "raj", "author": {"@type": "Person", "name": k["नाम"]}, "url": SITE + u}, bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])), (r["शीर्षक"], b))]
-        desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + " ".join(l for x in M[0]["p"] for l in x.get("l", []))[:150]
+        desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + (jb + " " + " ".join(jp) if jb else " ".join(l for x in M[0]["p"] for l in x.get("l", [])))[:180]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
             put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{lagao(b, b, M[0], 1)}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))

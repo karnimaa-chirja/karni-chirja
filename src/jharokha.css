@@ -70,14 +70,13 @@ ul.list li+li a::before,.crow+.crow::before{left:57px;border-top:1px solid var(-
 html.bw .jh,html.bw .jhb{display:none}
 
 /* ---------- साथ गाएँ: सचमुच की चिरजा, पंक्ति पीली होती हुई ---------- */
-.gaa{position:relative;z-index:2;margin:-24px 0 12px;padding:12px 12px 12px;border-radius:18px;background:var(--sp);color:#fff;box-shadow:0 12px 22px -14px rgba(50,10,90,.7)}
+.gaa{position:relative;z-index:2;color:#fff}
 .gah{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.gah .kav{width:46px;height:46px;box-shadow:0 0 0 2px var(--haldi)}
 .gah>span:nth-child(2){flex:1;min-width:0}.gah b{display:block;font:400 18.5px/1.28 Yatra,"Noto Sans Devanagari",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gah small{display:block;font-size:13.5px;color:#E2D0F4}
 .gah .n{background:rgba(255,255,255,.16)!important;color:#fff!important;font:400 17px/34px Yatra,sans-serif;overflow:visible}
-.gal{margin:9px -2px 11px;height:108px;overflow:hidden}
-.gal p{margin:0;height:36px;padding:0 10px;border-radius:9px;font-size:18.5px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#EADDF8;transition:background .2s,color .2s}
+.gal p{margin:0;padding:0 10px;font-size:18.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#EADDF8}
 .gal.z1 p{font-size:min(18.5px,4.38vw)}
-.gal p.on{background:var(--haldi);color:var(--hink);font-weight:600}
+.gal p.on{color:var(--hink);font-weight:600}
 .gab{display:flex;gap:8px;margin:0 2px 2px}
 .gap{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:14px;background:var(--haldi);color:var(--hink);text-decoration:none;font:400 20px/1 Yatra,"Noto Sans Devanagari",sans-serif}.gap .ic{width:20px;height:20px;fill:currentColor;stroke:none}
 .gan{flex:none;height:52px;padding:0 15px;border:0;border-radius:14px;background:rgba(255,255,255,.15);color:#fff;font:600 15px/1.2 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
@@ -501,10 +500,9 @@ html.bw .top .tt{border-top-color:#000}
 .rtoc~.ptx .artg.artn,.artg.artn{top:calc(var(--hd) + env(safe-area-inset-top) + 58px)}
 .artg{display:flex!important;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .arp{display:inline-flex;gap:8px;flex:none}
-.arp button,.artg .arp button,.ctl .arp button{display:inline-flex;align-items:center;gap:8px;min-height:38px;margin:0;padding:0 13px 0 7px;border:0;border-radius:19px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 14.5px/1 "Noto Sans Devanagari",sans-serif;white-space:nowrap;cursor:pointer}
+.arp button,.artg .arp button,.ctl .arp button{display:inline-flex;align-items:center;gap:8px;min-height:38px;margin:0;padding:0 13px 0 7px;border:0;border-radius:19px;color:var(--ink);font:600 14.5px/1 "Noto Sans Devanagari",sans-serif;white-space:nowrap;cursor:pointer}
 .sw{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:#B9AEA6;transition:background .18s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .18s}
 [aria-checked=true]>.sw{background:#1E8E4E}[aria-checked=true]>.sw::after{transform:translateX(16px)}
-.arp button[aria-checked=true]{box-shadow:inset 0 0 0 1.5px #1E8E4E}
 .arp button:focus-visible,.arx:focus-visible,.kw:focus-visible{outline:3px solid var(--haldi);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
 .kwh{margin:0;font-size:13px;line-height:1.4;color:var(--mute)}.kwh u{text-decoration:none;border-bottom:2px dotted var(--gold);color:var(--ink)}
@@ -516,7 +514,7 @@ html.dark .arx[aria-expanded=true]{background:var(--haldi);color:#2E1108}
 html.bw [aria-checked=true]>.sw{background:#000}html.bw .arp button{box-shadow:inset 0 0 0 2px #000}
 @media print{.arx{display:none!important}}
 /* झरोखा: थोड़ा ऊँचा, नाम सबसे नीचे ताकि माँ का मुख खुला रहे */
-.jh{aspect-ratio:390/268}
+.jh{aspect-ratio:390/330}
 .jh .cap,[data-home] .jh .cap{padding:40px 14px 26px;background:linear-gradient(transparent,rgba(30,8,3,.55) 42%,rgba(30,8,3,.9))}
 .jh .cap b,[data-home] .jh .cap b{font-size:21px;color:#FFE9B8}.jh .cap small{display:block;margin-top:1px;font-size:12.5px;color:#FCE7D2}
 .jh .shp{bottom:30px;width:34px;height:34px;background:rgba(30,8,3,.5)}
@@ -531,3 +529,33 @@ html.bw #kwb{background:#fff;color:#000;border:2px solid #000}html.bw #kwb b{col
 @media print{.kw{border:0}#kwb,.kwh{display:none}}
 .kav.pk{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 32%,#7A2B17,#481509);color:#F5CE6E}.kav.pk .ic{width:46%;height:46%;stroke-width:1.6}html.bw .kav.pk{background:#fff;color:#000}
 .ksam{gap:16px 8px}.ksam .kav{width:calc(100% - 14px);max-width:86px}
+
+/* ---------- v143 ---------- */
+/* अर्थ का स्विच: पट्टी पारदर्शी, सिर्फ़ दो बटन तैरते हुए */
+.artg,.artg.artn{background:none;pointer-events:none;padding:6px 10px}
+.arp button,.artg .arp button,.ctl .arp button{pointer-events:auto;background:rgba(255,253,248,.74);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 2px 10px rgba(60,20,10,.2)}
+.arp button[aria-checked=true]{box-shadow:inset 0 0 0 1.5px rgba(30,142,78,.75),0 2px 10px rgba(60,20,10,.2)}
+html.dark .arp button{background:rgba(48,28,20,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 2px 10px rgba(0,0,0,.4)}
+.kwh{margin:0 2px 8px}
+/* ★ का कार्ड: उठा हुआ, पंक्तियाँ बेलन की तरह घूमती हुई */
+.gaa{margin:-26px 2px 26px;padding:14px 13px 15px;border-radius:20px;background:radial-gradient(120% 90% at 18% 0,rgba(255,255,255,.2),transparent 58%),linear-gradient(158deg,#7A35B8,var(--sp) 46%,#3C0F69);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.25),0 7px 0 -3px #43147A,0 13px 0 -7px #6C3AA2,0 24px 26px -14px rgba(40,8,80,.6)}
+.gaa.jata>.gah,.gaa.jata>.gam,.gaa.jata>.gal{opacity:0;transform:translateY(8px) scale(.98)}.gaa>.gah,.gaa>.gam,.gaa>.gal{transition:opacity .22s,transform .22s}
+.gam{margin:8px 0 0;font-size:13.5px;line-height:1.3;color:#F3D98B}
+.gal{margin:7px -2px 12px;height:120px;perspective:520px;overflow:visible}
+.gal p{height:40px;line-height:40px;border-radius:11px;transform:rotateX(calc(var(--r,0)*-17deg)) scale(.965);opacity:.82;transition:transform .34s cubic-bezier(.2,.9,.3,1.2),background .18s,color .18s,opacity .2s}
+.gal p.on{transform:translateZ(18px);opacity:1;background:linear-gradient(#FFE07A,var(--haldi));box-shadow:0 6px 14px -5px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.gap{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 #C08A0E}.gap:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #C08A0E}
+.gan{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 0 rgba(0,0,0,.25)}
+.gat{display:block;height:3px;margin:12px 4px 0;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}.gat i{display:block;height:100%;width:0;background:var(--haldi);transition:width .3s}
+html.bw .gaa{background:#fff;box-shadow:none}html.bw .gam{color:#000}html.bw .gal p{transform:none;opacity:1}html.bw .gal p.on{background:#000;box-shadow:none}html.bw .gat{display:none}
+@media (prefers-reduced-motion:reduce){.gal p,.gaa>*{transition:none!important}}
+/* झलक: बात और रचना की अपनी पंक्ति */
+.jks{align-items:stretch;gap:12px;padding:4px 12px 14px}
+.jkc{flex:0 0 268px;scroll-snap-align:start;display:flex;flex-direction:column;gap:9px;padding:16px 16px 14px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--sh),inset 0 4px 0 var(--sona)}
+.jkc q{quotes:none;font:400 17px/1.5 "Noto Sans Devanagari",sans-serif;font-weight:600;color:var(--mar)}.jkc span{font-size:15.5px;line-height:1.5}.jkc b{margin-top:auto;font:400 17.5px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}.jkc small{margin-top:-6px;font-size:13.5px;color:var(--mute)}
+.mjc b{margin:0;font-size:19px;color:var(--ink)}.mjc small{margin-top:auto;color:var(--mar)}.mjs.ek .jkc{flex:1}
+html.dark .jkc q,html.dark .mjc small{color:#F0B79C}
+html.bw .jkc{box-shadow:none;border:2px solid #000}html.bw .jkc *{color:#000}
+.ksb{border:0}
+.kfl{flex:none;width:72px;height:41px;border-radius:7px;object-fit:cover;background:var(--tek)}
+.gah b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px;line-height:1.24}

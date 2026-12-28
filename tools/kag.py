@@ -61,7 +61,7 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
     git = [x for x in D["रचनाएँ"] if not (x[2][0] == "k" and kp(x[2][1]))]
     put(B, "भगत बापू दुला भाया काग — मूल आवाज़, जीवन और कागवाणी, हिंदी में", "पद्मश्री लोककवि दुला भाया काग (काग बापू): उनकी अपनी आवाज़ की रिकॉर्डिंग, जीवन, कागवाणी के आठ भाग और प्रसिद्ध रचनाओं का भाव, हिंदी में।",
         crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"]))
-        + KR.patta(k["नाम"], S.chehra(k, "sp big"), "dula-kag", k["काल"] + " · मजादर (कागधाम)", f"{len(P)} रचनाएँ यहाँ")
+        + KR.patta(k["नाम"], S.chehra(k, "sp big"), "dula-kag", k["काल"] + " · मजादर (कागधाम)", f"{len(P)} रचनाएँ यहाँ", pata="/sahitya/dula-kag/")
         + '<nav class="hub" aria-label="इस पेज पर">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '</nav>'
         + KR.dibba("पूरा परिचय और जीवन", f'<div class="kprc kgp"><p>{e(k["परिचय"])}</p><dl>{tathy}</dl></div><article class="kjv" id="jivan">{jivan}</article>')
         + KR.almari(P, "काग की पोथियाँ", ids=' id="rachna"')

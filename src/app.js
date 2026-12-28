@@ -613,12 +613,12 @@
   function openShs(it) {
     closeShs();
     var site = false, w = document.createElement("div"); w.id = "shs"; w.className = "shs noprint"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "शेयर करें");
-    w.innerHTML = '<div class="shb"><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="shh">📤 ज्ञान आगे बढ़ाइए</div>' +
+    w.innerHTML = '<div class="shb"><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="shh">ज्ञान आगे बढ़ाइए</div>' +
       '<div class="sht"></div><div class="qrw"><div class="qrb"></div><small>📱 स्कैन करें — पढ़ें, सुनें, आगे भेजें</small></div><div class="shu"></div>' +
       '<div class="sha"><button type="button" data-o="wa" class="o wa">' + WASVG + '<span>WhatsApp</span></button>' +
       (navigator.share ? '<button type="button" data-o="ns" class="o">📲<span>दूसरे ऐप</span></button>' : "") +
       '<button type="button" data-o="cl" class="o">' + ic("link") + '<span>लिंक कॉपी</span></button><button type="button" data-o="ct" class="o">' + ic("copy") + '<span>पाठ कॉपी</span></button>' +
-      '<button type="button" data-o="qp" class="o">' + ic("qr") + '<span>QR फ़ोटो</span></button><button type="button" data-o="sf" class="o">' + ic("image") + '<span>स्टेटस फ़ोटो</span></button></div>' +
+      '<button type="button" data-o="qp" class="o">' + ic("qr") + '<span>QR फ़ोटो</span></button><button type="button" data-o="sf" class="o">' + ic("image") + '<span>' + (/^\/(sahitya|kosh)\/./.test(it.u || "") ? "पोथी फ़ोटो" : "स्टेटस फ़ोटो") + '</span></button></div>' +
       (/^\/c\/\d+\/$/.test(it.u || "") ? '<button type="button" data-o="jg" class="ojg">' + ic("list") + ' जागरण की सूची में जोड़ें</button>' : "") +
       '<label class="qsite"><input type="checkbox" id="qsite"> पूरी साइट का QR (मुख्य पेज)</label></div>';
     document.body.appendChild(w); document.documentElement.classList.add("shsopen"); ovOpen(closeShs);
@@ -654,7 +654,33 @@
       (ok ? '<button type="button" class="fbh">' + ic("share") + ' भेजें</button>' : "") + '<a class="fsv" href="' + u + '" download="' + nm + '">फ़ोन में सेव करें</a></div><small class="fotn">' + (status ? "WhatsApp चुनिए, फिर “मेरा स्टेटस”" : "छापकर मंदिर या जागरण में लगाइए, या आगे भेजिए") + '</small>';
     if (ok) w.querySelector(".fbh").onclick = function () { navigator.share({ files: [f], text: url }).catch(function () {}); };
   }
+  /* v143: कवि, रचना और लेख का शेयर-चित्र: शीशम की दीवार, सुनहरी पोथी पर नाम, नीचे झलक और QR */
+  function pothiPhoto(c, url) {
+    var F = getComputedStyle(document.body).fontFamily, Y = "Yatra," + F, W = 1080, H = 1350, kv = /^\/(kosh\/kavi|sahitya)\/[^\/]+\/$|^\/kalakar\//.test(c.u);
+    toast("फ़ोटो बन रही है…");
+    (document.fonts && document.fonts.load ? document.fonts.load("50px Yatra", "माँ") : Promise.resolve()).catch(function () {}).then(function () {
+      var cv = document.createElement("canvas"), x = cv.getContext("2d"), i, g; cv.width = W; cv.height = H; x.textAlign = "center";
+      g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#8A4A20"); g.addColorStop(.55, "#6A3213"); g.addColorStop(1, "#4A1E08"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      for (i = 0; i < H; i += 9) { x.strokeStyle = i % 27 ? "rgba(50,18,5,.16)" : "rgba(255,196,120,.08)"; x.lineWidth = i % 4 + 1; x.beginPath(); x.moveTo(0, i); x.bezierCurveTo(W * .3, i + 16 * Math.sin(i / 70), W * .7, i - 14 * Math.cos(i / 90), W, i + 5); x.stroke(); }
+      x.strokeStyle = "#D3A443"; x.lineWidth = 7; x.strokeRect(26, 26, W - 52, H - 52); x.lineWidth = 2; x.strokeRect(42, 42, W - 84, H - 84);
+      function tod(s0, f, mx) { x.font = f; var o = [], ln = ""; String(s0).split(/\s+/).forEach(function (w) { var z = ln ? ln + " " + w : w; if (ln && x.measureText(z).width > mx) { o.push(ln); ln = w; } else ln = z; }); if (ln) o.push(ln); return o; }
+      function likho(L, f, cl, y, lh) { x.font = f; x.fillStyle = cl; L.forEach(function (z, k) { x.fillText(z, W / 2, y + k * lh); }); return y + L.length * lh; }
+      likho(["जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़"], "400 34px " + Y, "#F6DFA8", 100, 0);
+      var P = c.t.split(/ — /), nm = P[0], kavi = P.slice(1).join(" — "), z = nm.length > 40 ? 54 : nm.length > 22 ? 68 : 88, T = tod(nm, "400 " + z + "px " + Y, W - 300).slice(0, 3), ph = Math.max(230, T.length * z * 1.35 + 130), y = 150;
+      for (i = 2; i >= 0; i--) { x.fillStyle = ["#E9C873", "#C9962F", "#8E6216"][i]; x.fillRect(96 + i * 7, y + i * 13, W - 192 - i * 14, ph); }
+      g = x.createRadialGradient(W / 2, y + ph / 2, 40, W / 2, y + ph / 2, 480); g.addColorStop(0, "#FFF8DF"); g.addColorStop(1, "#F0D592"); x.fillStyle = g; x.fillRect(114, y + 18, W - 228, ph - 36); x.strokeStyle = "#B8862B"; x.lineWidth = 3; x.strokeRect(128, y + 32, W - 256, ph - 64);
+      likho(T, "400 " + z + "px " + Y, "#5E1D0E", y + ph / 2 - (T.length - 1) * z * .675 + z * .33, z * 1.35);
+      y += ph + 92; if (kavi) y = likho(tod(kavi, "400 46px " + Y, W - 200).slice(0, 2), "400 46px " + Y, "#F5CE6E", y, 60) + 14;
+      var A = String(c.x || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").split("\n").map(function (q) { return q.trim(); }), kh = A.indexOf(""), B = kv || kh < 0 ? A.filter(Boolean) : A.slice(0, kh), V = kv || kh < 0 ? [] : A.slice(kh).filter(Boolean).slice(0, 2), lim = H - 330, fz = kv ? 40 : 46, fl = fz * 1.48, f = "500 " + fz + "px " + F;
+      B.some(function (q, k) { var L = tod(q, f, W - 180); if (y + L.length * fl > lim - (V.length ? 170 : 0)) return true; y = likho(L, f, k ? "#F3DDB4" : "#FFF6E0", y, fl) + 12; });
+      if (V.length) { var vz = 48; y += 14; x.font = "600 48px " + F; V.forEach(function (q) { while (vz > 24 && x.measureText(q).width > W - 230) { vz--; x.font = "600 " + vz + "px " + F; } }); var bh = V.length * 72 + 50; if (y + bh < lim + 40) { x.fillStyle = "#FBF0D3"; x.fillRect(90, y, W - 180, bh); likho(V, "600 " + vz + "px " + F, "#7A2412", y + 66, 72); } }
+      var q = qrOf(url), n = q.getModuleCount(), S = 208, X = W - 282, Q = H - 282, ce = Math.floor((S - 18) / n), o = (S - ce * n) / 2, r, k2; x.fillStyle = "#fff"; x.fillRect(X, Q, S, S); x.fillStyle = "#2A0F08"; for (r = 0; r < n; r++) for (k2 = 0; k2 < n; k2++) if (q.isDark(r, k2)) x.fillRect(X + o + k2 * ce, Q + o + r * ce, ce, ce);
+      x.textAlign = "left"; x.fillStyle = "#F5CE6E"; x.font = "400 46px " + Y; x.fillText(/^\/kalakar\//.test(c.u) ? "सुनिए और साथ गाइए" : "पूरा पढ़िए, सरल अर्थ के साथ", 76, H - 210); x.fillStyle = "#FFF6E0"; x.font = "500 34px " + F; x.fillText("कैमरे से QR खोलिए", 76, H - 150); x.fillStyle = "#F6DFA8"; x.font = "600 34px " + F; x.fillText(location.host, 76, H - 92);
+      cv.toBlob(function (bl) { var nm = "pothi.jpg", fl = null; try { fl = new File([bl], nm, { type: "image/jpeg" }); } catch (e) {} fota(bl, nm, url, fl, true); }, "image/jpeg", 0.9);
+    });
+  }
   function qrPhoto(c, url, t, status) {
+    if (status && /^\/(sahitya|kosh|vishay|samaj|kalakar)\/./.test(c.u || "")) return pothiPhoto(c, url);
     var m = (c.u || "").match(/^\/c\/(\d+)\//), F = getComputedStyle(document.body).fontFamily, Y = 'Yatra,' + F, W = 1080, H = status ? 1920 : 1350;
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("50px Yatra", "माँ")]).catch(function () {}) : Promise.resolve();
     toast("फ़ोटो बन रही है…");
@@ -1920,19 +1946,23 @@
     var g = document.getElementById("gaa"), d = document.getElementById("gaad"); if (!g || !d || g._d) return; g._d = 1;
     var J = JSON.parse(d.textContent), L = J[0], now = new Date(), k = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % L.length, i = 0, vis = true, tm = 0, calm = false;
     try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var bar = g.querySelector(".gat i"), ch = 0;
+    function on(c) { [].forEach.call(g.querySelectorAll(".gal p"), function (p, j) { p.classList.toggle("on", j === c); p.style.setProperty("--r", j - c); }); }
+    function agla(n) { clearTimeout(tm); g.classList.add("jata"); setTimeout(function () { k = (k + n + L.length) % L.length; put(); g.classList.remove("jata"); step(); }, calm ? 0 : 230); }
     function put() {
       var x = L[k], u = "/c/" + x[0] + "/", h = g.querySelector(".gah"), a = g.querySelector(".gap"), P = g.querySelectorAll(".gal p");
       h.href = a.href = u; a.setAttribute("data-sp", x[0]); a.classList.remove("going"); h.querySelector(".kav").outerHTML = J[1][x[3]]; h.querySelector("b").textContent = x[1]; h.querySelector("small").textContent = x[2]; h.querySelector(".n").textContent = x[0];
-      g.querySelector(".gal").classList.toggle("z1", !!x[6]);
-      [].forEach.call(P, function (p, j) { p.textContent = x[4][j]; p.classList.toggle("on", !j); }); i = 0;
+      g.querySelector(".gal").classList.toggle("z1", !!x[6]); g.querySelector(".gam").textContent = x[7];
+      [].forEach.call(P, function (p, j) { p.textContent = x[4][j]; }); on(0); i = 0; ch = 0;
     }
     function step() {
-      clearTimeout(tm); if (!live() || !document.body.contains(g)) return; var q = L[k][5], c = q[i % q.length], on = vis && !document.hidden;
-      if (on) { [].forEach.call(g.querySelectorAll(".gal p"), function (p, j) { p.classList.toggle("on", j === c[0]); }); i = (i + 1) % q.length; }
-      if (!calm) tm = setTimeout(step, on ? c[1] * 1000 : 900);
+      clearTimeout(tm); if (!live() || !document.body.contains(g)) return; var q = L[k][5], c = q[i % q.length], ok = vis && !document.hidden;
+      if (ok && ch >= q.length) { agla(1); return; } // एक फेरा पूरा: अगली चिरजा अपने-आप
+      if (ok) { on(c[0]); i++; ch++; if (bar) bar.style.width = ch / q.length * 100 + "%"; }
+      if (!calm) tm = setTimeout(step, ok ? Math.max(620, c[1] * 560) : 900);
     }
-    if (k) put(); step(); seen(g, function (v) { vis = v; });
-    g.querySelector(".gan").onclick = function () { k = (k + 1) % L.length; put(); step(); };
+    on(0); if (k) put(); step(); seen(g, function (v) { vis = v; });
+    g.querySelector(".gan").onclick = function () { agla(1); };
   }
   gaaye();
   /* ---------- /special/: गायक और माँ से छँटाई, सब लगातार ---------- */
@@ -2294,7 +2324,7 @@ function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function 
         var T = n.textContent.replace(/^[^:]*:\s*/, "").split(" · ").map(function (x) { var i = x.indexOf(" = "); return i > 0 ? [x.slice(0, i).trim(), x.slice(i + 3).trim()] : 0; }).filter(function (x) { return x && x[0]; }); if (T.length) kwJodo(g, T);
       }
     });
-    var A = document.querySelector(".arp"); if (KWN && A && !store.get("kwd", "") && !document.querySelector(".kwh")) A.insertAdjacentHTML("afterend", '<p class="kwh">बिंदु वाली रेखा का <u>शब्द</u> दबाइए, अर्थ वहीं खुलेगा</p>');
+    var A = document.querySelector(".arp"); A = A && (A.closest(".artg") || A); if (KWN && A && !store.get("kwd", "") && !document.querySelector(".kwh")) A.insertAdjacentHTML("afterend", '<p class="kwh">बिंदु वाली रेखा का <u>शब्द</u> दबाइए, अर्थ वहीं खुलेगा</p>');
   }
   function kwBand() { var b = document.getElementById("kwb"); if (b) b.remove(); var o = document.querySelector(".kw.on"); if (o) o.classList.remove("on"); }
   function kwKholo(k) {

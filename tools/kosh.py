@@ -202,7 +202,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
         jv = next((r for r in rs + ab if r["v"] == "जीवनी" and n.split("“")[0].split()[-1] in r["t"]), None)  # कवि का अपना परिचय सबसे ऊपर
         jv = f'<a class="card srow" href="{LOC[jv["u"].replace(SRC, "")]}"><span class="n">{VICON["जीवनी"]}</span><span class="ax"><b>पूरा परिचय</b><small>जीवन, काम, सम्मान और तस्वीरें</small></span><i class="cv">›</i></a>' if jv else ""
         anya, vid = KAVI_X(n, rs)  # v142: कवि और रचना पहले, वीडियो नीचे, विषय "अन्य जानकारी" में
-        put(f"/kosh/kavi/{pid[n]}/", n, n, KR.patta(n, CHEHRA(n), n, "", f"{len(rs)} रचनाएँ" if len(rs) > 1 else "") + jv + KR.kosh_rachna(rs, sys.modules[__name__])
+        put(f"/kosh/kavi/{pid[n]}/", n, n, KR.patta(n, CHEHRA(n), n, "", f"{len(rs)} रचनाएँ" if len(rs) > 1 else "", pata=f"/kosh/kavi/{pid[n]}/", kaam=[KR.saaf(r["t"], n) for r in KR.pramukh(rs, 4)][:4]) + jv + KR.kosh_rachna(rs, sys.modules[__name__])
             + KR.panne([r for r in ab if r["v"] in KR.PADYA], "इनके सम्मान में लिखा काव्य", sys.modules[__name__], 4, True) + KR.lekhan([r for r in ab if r["v"] not in KR.PADYA], "इन पर लेख", sys.modules[__name__], 6, True)
             + vid + KR.dibba("अन्य जानकारी: विषय और साथी कवि", anya), back="/kosh/kavi/", sub=f"{len(rs)} रचनाएँ" if rs else f"इन पर {len(ab)} लेख")
 

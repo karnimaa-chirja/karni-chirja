@@ -46,9 +46,9 @@ MAA = {  # जिन माँ की अपनी फ़ोटो संग्�
     "gigai": ("UeJky2wLipY", 236, 190, 230, "गीगाई माँ की आरती"),
 }
 # अपनी फ़ोटो में मूरत कहाँ है (object-position, %): झरोखे और छोटी मेहराब में बीच में आए
-NAZAR = {"asli/karni-1": 14, "asli/karni-3": 78, "asli/hinglaj-1": 42, "asli/hinglaj-2": 38, "asli/hinglaj-3": 30, "asli/aavad-2": 22, "asli/khodiyar-1": 50, "asli/karni-5": 48, "asli/khodiyar-3": 62, "asli/aavad-4": 46, "asli/hinglaj-4": 24}
+NAZAR = {"asli/karni-1": 14, "asli/karni-3": 78, "asli/hinglaj-1": 42, "asli/hinglaj-2": 38, "asli/hinglaj-3": 30, "asli/aavad-7": 22, "asli/khodiyar-1": 50, "asli/karni-5": 48, "asli/khodiyar-3": 62, "asli/aavad-8": 46, "asli/hinglaj-4": 24}
 # मुख्य पेज के झरोखे का क्रम: सिर्फ़ असली फ़ोटो
-JHAROKHA = ["karni-1", "aavad-1", "hinglaj-1", "khodiyar-1", "karni-2", "hinglaj-3", "aavad-3", "karni-4", "khodiyar-3", "karni-5"]
+JHAROKHA = ["karni-1", "hinglaj-1", "aavad-1", "karni-2", "aavad-4", "hinglaj-2", "khodiyar-1", "aavad-2", "karni-5", "hinglaj-5", "aavad-5", "karni-4", "khodiyar-3", "aavad-7"]
 
 
 def yt(v, q="hqdefault"): return f"https://i.ytimg.com/vi/{v}/{q}.jpg"

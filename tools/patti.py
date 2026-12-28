@@ -29,9 +29,10 @@ def kaato(h, OUT, dikhe=DIKHE):
         C = m[1].split()
         if not ("hs" in C or {"bjr", "hot"} <= set(C)) or any(c in NAHI for c in C) or m.start() < z or "id=" in m[2]: continue
         j = band_kahan(h, m.end()); T = tukde(h[m.end():j]) if j else None
-        if not T or len(T) <= dikhe + 3 or any("<fig" in t for t in T): continue  # लेख की तस्वीरें लेख का हिस्सा हैं, वे पेज में ही
-        baki = json.dumps(T[dikhe:], ensure_ascii=False, separators=(",", ":")); k = hashlib.sha1(baki.encode()).hexdigest()[:10]
+        dk = 4 if "jks" in C else dikhe  # झलक के कार्ड में पाठ ज़्यादा है
+        if not T or len(T) <= dk + 3 or any("<fig" in t for t in T): continue  # लेख की तस्वीरें लेख का हिस्सा हैं, वे पेज में ही
+        baki = json.dumps(T[dk:], ensure_ascii=False, separators=(",", ":")); k = hashlib.sha1(baki.encode()).hexdigest()[:10]
         f = OUT / "patti" / f"{k}.json"
         if k not in G: f.parent.mkdir(exist_ok=True); f.write_text(baki, encoding="utf-8")
-        G[k] = len(T); o += [h[z:m.start()], f'<div class="{m[1]}" data-pt="{k}" data-kul="{len(T)}"{m[2]}>', "".join(T[:dikhe])]; z = j
+        G[k] = len(T); o += [h[z:m.start()], f'<div class="{m[1]}" data-pt="{k}" data-kul="{len(T)}"{m[2]}>', "".join(T[:dk])]; z = j
     return "".join(o) + h[z:] if o else h

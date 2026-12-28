@@ -26,9 +26,12 @@ def saaf(t, nm=""):
     return " – ".join(K).strip(" :।") or t
 
 
-def patta(naam, chehra, kis, kal="", ginti="", x=""):
+def patta(naam, chehra, kis, kal="", ginti="", x="", pata="", kaam=()):
     """सम्मान-पट्ट: गहरी लकड़ी पर सुनहरे अक्षर"""
     u, y, *z = khyati(kis); kal = kal or (z[0] if z else "")
+    if pata:  # v143: कवि को आगे पहुँचाने का बटन; चित्र सुनहरे अक्षरों वाला (app.js pothiPhoto)
+        sx = "\n".join(z for z in (khyati(kis)[0], khyati(kis)[1], " · ".join(y_ for y_ in (kal, ginti) if y_), ("मुख्य रचनाएँ: " + ", ".join(kaam[:4])) if kaam else "") if z)
+        x += f'<div class="pts noprint" data-su="{pata}" data-st="{e(naam)}" data-sx="{e(sx)}"><button type="button" data-sh="sheet">{ui.ic("share")} इनकी वाणी आगे पहुँचाइए</button></div>'
     return (f'<section class="ptb"><div class="ptn">{chehra}<h2>{e(naam)}</h2>' + (f'<p class="ptu">{e(u)}</p>' if u else "") + (f'<p class="pty">{e(y)}</p>' if y else "")
             + (f'<p class="ptk">{e(" · ".join(x_ for x_ in (kal, ginti) if x_))}</p>' if kal or ginti else "") + f'{x}</div></section>')
 def patt(u, chehra, naam, kis, ginti="", rachna=(), cls=""):
@@ -89,7 +92,7 @@ def kosh_rachna(rs, kosh, mukhya=True):
     return o + lekhan([r for v in kosh.VORDER if v not in PADYA and v != "जीवनी" for r in G[v]] + [r for v in G if v not in kosh.VORDER for r in G[v]], "लेख और बातां", kosh)
 
 
-def mukh(t, up, chhota, kavi, share, suno_=False, bhag=False):
+def mukh(t, up, chhota, kavi, share, suno_=False, bhag=False, jh=""):
     """रचना का मुखपृष्ठ: बड़ी सुनहरी पोथी पर नाम, नीचे कवि"""
-    return (f'<div class="box binfo gbi mukh"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}"><b>{e(t)}</b></h2>' + (f'<p class="sub">{up}</p>' if up else "") + f'<small class="bcount">{chhota}</small>'
+    return (f'<div class="box binfo gbi mukh"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}"><b>{e(t)}</b></h2>' + (f'<p class="sub">{up}</p>' if up else "") + f'<small class="bcount">{chhota}</small>' + jh
             + (f'<div class="mkr">{kavi}{share}</div>') + ('<a class="snb noprint" href="#sunie">' + ui.ic("play") + ' सुनिए</a>' if suno_ else "") + '</div>')

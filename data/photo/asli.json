@@ -84,9 +84,49 @@
      "page": "https://commons.wikimedia.org/wiki/File:Volets_en_argent_(Temple_de_Karni_Mata)_(8424448520).jpg"
     }
    ]
+  },
+  {
+   "jagah": "करणी माँ की मूरत, निज मंदिर, देशनोक",
+   "src": [
+    {
+     "by": "Schwiki",
+     "lic": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Karni_mata_idol.jpg"
+    }
+   ]
   }
  ],
  "aavad": [
+  {
+   "jagah": "तेमड़ाराय माँ, जैसलमेर",
+   "src": [
+    {
+     "by": "विक्रम जी से मिली",
+     "lic": "",
+     "page": ""
+    }
+   ]
+  },
+  {
+   "jagah": "तेमड़ाराय माँ की गुफ़ा, जैसलमेर",
+   "src": [
+    {
+     "by": "maa_bhadriya",
+     "lic": "",
+     "page": ""
+    }
+   ]
+  },
+  {
+   "jagah": "तेमड़ाराय मंदिर, जैसलमेर",
+   "src": [
+    {
+     "by": "Atul Ratnoo",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Shri_temdarai.jpg"
+    }
+   ]
+  },
   {
    "jagah": "तनोट राय माता",
    "src": [
@@ -98,17 +138,12 @@
    ]
   },
   {
-   "jagah": "तनोट राय माता और मंदिर, जैसलमेर",
+   "jagah": "तनोट राय माता, जैसलमेर",
    "src": [
     {
-     "by": "Lakshmikanta Manna",
-     "lic": "CC0",
-     "page": "https://commons.wikimedia.org/wiki/File:Tanot-Mata_20240206.jpg"
-    },
-    {
-     "by": "Jupiterthescholar",
-     "lic": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Tanot_temple.jpg"
+     "by": "राजु सुथार",
+     "lic": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tanot-mata(raju-suthar).jpg"
     }
    ]
   },
@@ -119,6 +154,16 @@
      "by": "Manjupal",
      "lic": "CC BY-SA 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:Tanot_Mata,_Jaisalmer,_Rajasthan.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "तनोट राय मंदिर का द्वार, जैसलमेर",
+   "src": [
+    {
+     "by": "Jupiterthescholar",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tanot_temple.jpg"
     }
    ]
   },
@@ -176,6 +221,36 @@
      "by": "Muhammedadeel",
      "lic": "CC BY-SA 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:HInglaj_Nani_Mandir.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "नानी माता, हिंगलाज, बलूचिस्तान",
+   "src": [
+    {
+     "by": "Tayyab Malikk",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Nani_mata.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "हिंगलाज के रास्ते में माता का थान",
+   "src": [
+    {
+     "by": "Tayyab Malikk",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mata_mandir_Hinglaj.jpg"
+    }
+   ]
+  },
+  {
+   "jagah": "हिंगलाज की गुफ़ा और यात्री, बलूचिस्तान",
+   "src": [
+    {
+     "by": "Abrar Alam Khan",
+     "lic": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Hinglaj_Mata_Mandir_Cave_entrance,_Pakistan_-_panoramio.jpg"
     }
    ]
   }

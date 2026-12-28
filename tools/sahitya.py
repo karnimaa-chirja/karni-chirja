@@ -29,7 +29,7 @@ class Page:
 SANTX = {}  # संत-पेज पर रचनाओं के ऊपर: {id: HTML}
 AUR = []  # बिना पूरे पाठ वाले कवि: [(पता, नाम, छोटी पंक्ति)]
 CHX = lambda b, c: ""  # छंद-पेज पर पाठ के ऊपर (जैसे वीडियो)
-BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
+JHALAK = BAN = ""  # ऊपर की सजावटी फ़ोटो (build.py भरता है)
 ADHIK, NICHE, ADHIK_NAAM = {}, {}, {}  # v70: संत-पेज पर और रचनाओं के कार्ड · सबसे नीचे के जुड़ाव (sangrah.py से)
 UPAR = BEECH = KAVI = ""  # v70: /sahitya/ का परिचय और पट्टी · ग्रंथ और स्तुतियाँ · सदी के क्रम में कवि
 FEATX = ""  # v69: हरिरस और देवियांण की पोथियाँ (build.py भरता है)
@@ -397,7 +397,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
     feat = f'<h2 class="sec">महात्मा ईसरदास जी के अमर ग्रंथ</h2>{FEATX}' if fb else ""
     put("/sahitya/", "राजस्थानी लोक साहित्य — महात्मा ईसरदास जी और प्राचीन कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "डिंगल और चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
-        BAN + UPAR + feat + f'<h2 class="sec" id="kavi">संत और कवि</h2><p class="intro">हमारी प्राचीन धरोहर: जिनकी वाणी से यह भाषा, भक्ति और इतिहास हम तक पहुँचा।</p><div class="kpl">{"".join(cards)}</div>' + BEECH + f'<h2 class="sec" id="sadi">सदी के क्रम में कवि</h2>{KAVI}<!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
+        BAN + UPAR + feat + JHALAK + f'<h2 class="sec" id="kavi">संत और कवि</h2><p class="intro">हमारी प्राचीन धरोहर: जिनकी वाणी से यह भाषा, भक्ति और इतिहास हम तक पहुँचा।</p><div class="kpl">{"".join(cards)}</div>' + BEECH + f'<h2 class="sec" id="sadi">सदी के क्रम में कवि</h2>{KAVI}<!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
 
     for s in sants:
         own, about = [], []
@@ -431,7 +431,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         kitaben = (FEATX if s.id == "isardas-ji" else "") + (KR.almari(apni, "इनकी पोथियाँ" if s.id != "isardas-ji" else "और पोथियाँ", ids=' id="rachna"') if apni else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>')
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
-            KR.patta(s.name, portrait(s, "sp big"), s.id, KAL(s.id), f'{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}') +
+            KR.patta(s.name, portrait(s, "sp big"), s.id, KAL(s.id), f'{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}', pata=f"/sahitya/{s.id}/", kaam=[b.d["शीर्षक"] for b in s.books]) +
             KR.dibba("पूरा परिचय", (f'<div class="kprc"><p>{e(s.intro)}</p></div>' if s.intro else "") + "".join(intros)) + kitaben +
             (f'<a class="card srow" href="/kalakar/{e(s.meta["कलाकार"])}/"><span class="n">🎤</span><span class="ax"><b>इनकी आवाज़ में सुनें</b><small>कलाकार पेज — इनके गाए सारे वीडियो</small></span><i class="cv">›</i></a>' if s.meta.get("कलाकार") else "") +
             (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
