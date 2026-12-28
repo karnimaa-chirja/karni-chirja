@@ -1345,7 +1345,7 @@ _kr = sorted((u_ for u_ in _pt("kosh") if u_.startswith("/kosh/r/")), key=lambda
 PACK_V, PACK_B = _khoj.pack(OUT, [("मुख्य", ["/", "/chirja/", "/mata/", "/sahitya/", "/samaj/", "/vishay/", "/about/", "/bhav/", "/special/", "/jagran/", "/pasand/"] + [f"/c/{c['n']}/" for c in D] + _pt("mata") + _pt("samaj") + _pt("vishay") + _pt("bhav")),
     ("साहित्य", _pt("sahitya")), ("सूचियाँ", [u_ for u_ in _pt("kosh") if not u_.startswith("/kosh/r/")]), ("ज्ञान-कोश", _kr)],
     [OUT / f_ for f_ in ("kosh.json", "search-ent.json", "search-sahitya.json", "gaon.json", "kosh-rel.json", "mata.json", "khoj/p.json") if (OUT / f_).exists()] + sorted(f_ for f_ in (OUT / "khoj").glob("*.json") if f_.name != "p.json") + sorted((OUT / "chh").glob("*.json")) + sorted((OUT / "kvk").glob("*.json")))
-assert 10.4e6 < PACK_B < 13.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 12 MB' बदलें"
+assert 12.4e6 < PACK_B < 15.6e6, f"बंडल अब {PACK_B / 1e6:.1f} MB: ui.pack_btn() में लिखा 'क़रीब 14 MB' बदलें"
 # version.json: खुला पुराना पेज इसे देखकर खुद को नया कर लेता है
 # v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
