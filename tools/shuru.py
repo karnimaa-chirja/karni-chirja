@@ -111,11 +111,11 @@ def uthao():
     print(f"उठा लिया: {k['क्या']}\nआख़िरी बात: {k['बात']}"); print(git("status", "--short", "--", ".", ":!public")[:1500])
 
 
-def pura(baat):
+def pura(baat, chalu=""):
     lao(); H = halat(); k = taala(H)
     if k: sys.exit("रुका: इस काम पर दूसरे खाते का नाम है.")
     if git("rev-parse", "HEAD") != git("rev-parse", "origin/redesign"): sys.exit("रुका: पहले redesign पर push करो, तभी 'हो गया'.")
-    H["पिछला"] = ([{"समय": abhi().isoformat(timespec="minutes"), "क्या": baat}] + H["पिछला"])[:8]; H["काम"] = None; likho(H, {}, f"हो गया: {baat}"); print("हो गया:", baat)
+    H["पिछला"] = ([{"समय": abhi().isoformat(timespec="minutes"), "क्या": baat}] + H["पिछला"])[:8]; F = purana() if chalu else {}; H["काम"] = H["काम"] if chalu else None; likho(H, F, f"हो गया: {baat}"); print("हो गया:", baat)
 
 
 def dikhao():
@@ -154,7 +154,7 @@ if __name__ == "__main__":
     elif c == "lo": lo(A[0], A[1:])
     elif c == "rakho": rakho(A[0], A[1:])
     elif c == "uthao": uthao()
-    elif c == "ho-gaya": pura(A[0])
+    elif c == "ho-gaya": pura(*A)
     elif c == "saval": lao(); H = halat(); H["सवाल"].append(A[0]); likho(H, purana(), "सवाल जोड़ा"); print(len(H["सवाल"]), "सवाल")
     elif c == "jawab": lao(); H = halat(); x = H["सवाल"].pop(int(A[0]) - 1); likho(H, purana(), "जवाब मिला"); print("हटाया:", x)
     else: sys.exit(__doc__)
