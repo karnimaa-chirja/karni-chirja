@@ -168,12 +168,18 @@ def milao():
             for y in J["bar"][i + 1:]:
                 if x["m"].replace("-preview", "") == y["m"].replace("-preview", ""): continue  # वही मॉडल दोबारा = दूसरी जाँच नहीं
                 m, h, T = jodi(x["L"], y["L"], J["d"]); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P)
-                if best is None or m * h > best[0] * best[1]: best = (m, h, c, T)
+                ok = m >= .8 and h >= .55 and c >= .6  # v137: कसौटी पार करने वाली जोड़ी पहले, फिर ज़्यादा मेल वाली
+                if best is None or (ok, m * h) > (best[4], best[0] * best[1]): best = (m, h, c, T, ok)
         if not best: continue
-        m, h, c, T = best
-        if m >= .8 and h >= .55 and c >= .6: S[v] = {"n": n, "p": dhancha(n), "T": T}
+        m, h, c, T, ok = best
+        if ok: S[v] = {"n": n, "p": dhancha(n), "T": T}
         else: nahi.append((n, v, len(J["bar"]), round(m, 2), round(h, 2), round(c, 2)))
-    json.dump(S, open(ROOT / "data/chirja-samay/samay.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # v137: पहले से पक्के वीडियो चुपचाप न हटें. जो सिर्फ़ कम सुने जाने (1,000 से कम, v67) से सूची के बाहर हैं, उनका समय फ़ाइल में रहे; दिखाना build.py तय करता है
+    sf = ROOT / "data/chirja-samay/samay.json"; PU = json.load(open(sf, encoding="utf-8")) if sf.exists() else {}
+    AB = {(x["यूट्यूब"][-11:], x.get("चिरजा")) for x in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"] if not x.get("शायद")}
+    rakhe = [v for v, x in PU.items() if v not in S and v not in sahi and (v, x["n"]) in AB and x["p"] == dhancha(x["n"])]; hate = [(v, x["n"]) for v, x in PU.items() if v not in S and v not in rakhe]
+    S.update({v: PU[v] for v in rakhe}); print("पुराने रखे (कम सुने, पेज पर नहीं दिखते):", len(rakhe), "; पुराने हटे:", hate)
+    json.dump(S, open(sf, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("पक्के:", len(S), "वीडियो,", len({x["n"] for x in S.values()}), "चिरजाएँ; नहीं मिले:", len(nahi)); print(*nahi, sep="\n")
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
