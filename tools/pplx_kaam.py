@@ -6,6 +6,7 @@
   python3 tools/pplx_kaam.py tay <स्थिति> <काम-id,…> <बात>       → फ़ैसला लिखना (हर बार तारीख़ के साथ इतिहास में जुड़ता है)
   python3 tools/pplx_kaam.py jodo <काम-id> <काम का नाम> [पूछना]   → नया काम
   python3 tools/pplx_kaam.py agla <सवाल> [कितने]                 → जो नहीं मिला सिर्फ़ उसकी सूची, पहले कहाँ देखा उसके साथ: अगले सवाल में डालने के लिए
+  python3 tools/pplx_kaam.py jaanch [सवाल …]                     → मिलान: सवाल की हर माँगी चीज़ का जवाब आया या नहीं, रिपोर्ट/CSV पूरी आई या नहीं, और जवाब की हर पंक्ति के लिंक, चित्र नंबर, "पक्का" का दावा सही बैठता है या नहीं
 स्थिति: माँगा → (आया, शायद, नहीं_मिला) → हो_गया | छोड़ा. "आया" = Perplexity ने बताया, हमने अभी जाँचा नहीं. "हो_गया" सिर्फ़ तब, जब चीज़ जाँचकर साइट पर लग जाए.
 सवाल ज्यों के त्यों data/gherav/sawal/, खाता data/gherav/pplx-khata.json, पढ़ने की सूची docs/PERPLEXITY-BAKI.md (हाथ से नहीं)."""
 import collections, csv, datetime as dt, io, json, re, shutil, sys
@@ -63,6 +64,41 @@ def jodo(i, naam):
     D["काम"][i] = {"नाम": naam, "स्थिति": "नहीं_मिला"}; rakho(D); print("✓ जुड़ा", i)
 
 
+CSVN = {"15": 2}  # जिस सवाल में एक से ज़्यादा CSV माँगी थी; बाकी में एक. रिपोर्ट हर सवाल में माँगी थी
+def pankti(p):
+    for f in sorted((G / f"natija-perplexity-{p}").glob("*.csv")):
+        for n, r in enumerate(csv.DictReader(io.StringIO(f.read_text(encoding="utf-8-sig"))), 2): yield f.name, n, r
+def chitra13(D, r):
+    """सवाल 13: जिस चित्र पर कवि का नाम मिला था, वह गीत के शुरू और अंत के चित्र के बीच आए"""
+    b = re.search(r"भाग (\d+)", r.get("भाग") or ""); a, z = ((r.get(k) or "").strip() for k in ("शुरू का चित्र (n)", "अंत का चित्र (n)"))
+    if not b or not (a or z).isdigit() or "प्राचीन" not in r["पुस्तक या अंक"]: return []
+    a, z = int(a or z), int(z or a); return [i for i in D["काम"] if (m := re.fullmatch(rf"13\.2\.{b[1]}\.(\d+)", i)) and a <= int(m[1]) <= z]
+
+
+def jaanch(*P):
+    D = lo(); kharab = 0
+    for p in P or D["सवाल"]:
+        d = G / f"natija-perplexity-{p}"; K = {i: x for i, x in D["काम"].items() if i.split(".")[0] == p}; L = list(pankti(p)) if d.exists() else []
+        if not D["सवाल"][p].get("फ़ाइल"): continue
+        c = len(list(d.glob("*.csv"))) if d.exists() else 0; rp = d.exists() and any(d.glob("report*"))
+        print(f"\n== सवाल {p}: {D['सवाल'][p]['नाम']} | CSV {c}/{CSVN.get(p, 1)} | रिपोर्ट {'है' if rp else 'नहीं आई'} | पंक्तियाँ {len(L)}")
+        if b := [i for i, x in K.items() if x["स्थिति"] == "माँगा"]: print(f"  जवाब नहीं: {len(b)} काम", *(f"     {i} {K[i]['नाम'][:90]}" for i in b[:12]), sep="\n")
+        dekha = {}
+        for f, n, r in L:
+            G_ = []; tx = " ".join(str(x) for x in r.values()); u = r.get("सीधा लिंक") or r.get("youtube_link") or ""; a = (r.get("शुरू का चित्र (n)") or r.get("चित्र (n)") or "").strip(); z = (r.get("अंत का चित्र (n)") or "").strip(); pk = (r.get("पक्का या शायद") or r.get("मिलान") or "").startswith("पक्का")
+            if None in r or None in r.values(): G_.append("खाने टेढ़े")
+            if m := re.search(r"/page/n(\d+)", u): G_ += ["लिंक का चित्र अलग"] if a.isdigit() and int(m[1]) != int(a) else []
+            if a.isdigit() and z.isdigit() and int(a) > int(z): G_.append("अंत शुरू से पहले")
+            if u and "youtu" in u and not re.fullmatch(r"https://(www\.youtube\.com/watch\?v=|youtu\.be/)[\w-]{11}", u): G_.append("वीडियो का लिंक टूटा")
+            if pk and not u and "नहीं मिल" not in tx: G_.append("पक्का लिखा, लिंक नहीं")
+            if pk and "पहली पंक्ति (जैसी छपी है)" in r and u and "/page/" in u and not (r["पहली पंक्ति (जैसी छपी है)"] or "").strip(" —"): G_.append("पक्का लिखा, पहली पंक्ति नहीं")
+            k = (u, r.get("टेर (जैसी छपी है)") or r.get("पहली पंक्ति (जैसी छपी है)") or r.get("ग्रंथ"), r.get("चिरजा_नंबर"))
+            if u and k[1] and k in dekha: G_.append(f"दोहराई (पंक्ति {dekha[k]})")
+            dekha[k] = n
+            if G_: kharab += 1; print(f"  ? {f}:{n} {'; '.join(G_)} | {tx[:80]}")
+    print("\nशक वाली पंक्तियाँ:", kharab)
+
+
 def natija(p, *FL):
     """फ़ाइलें सहेजो; CSV की पंक्ति पहले खाने (चिरजा_नंबर या क्रम) से उसी काम पर लगे. कवि वाले सवाल में एक कवि के कई ग्रंथ हों तो ग्रंथ का नाम भी मिले, नहीं तो हाथ से tay"""
     D = lo(); d = G / f"natija-perplexity-{p}"; d.mkdir(exist_ok=True); anjaan = []; n = 0; M = collections.defaultdict(list)
@@ -76,7 +112,10 @@ def natija(p, *FL):
         if f.suffix != ".csv": continue
         for r in csv.DictReader(io.StringIO(t)):
             n += 1; k = (r.get("चिरजा_नंबर") or r.get("क्रम") or "").strip().split(".")[0]; tx = " ".join(map(str, r.values())); link = "http" in tx
-            C = [i for i in D["काम"] if i == f"{p}.{k}" or i.startswith(f"{p}.{k}.")] if p in D["क्रम_से"] else []
+            C = [i for i in D["काम"] if i == f"{p}.{k}" or i.startswith(f"{p}.{k}.")] if p in D["क्रम_से"] else chitra13(D, r) if p == "13" else []
+            if p == "13" and C:
+                for i in C: M[i].append(("आया" if (r.get("पक्का या शायद") or "").startswith("पक्का") else "शायद", tx))
+                continue
             if len(C) > 1: C = [i for i in C if sada(D["काम"][i]["नाम"].split(": ")[-1])[:7] in sada(r.get("ग्रंथ") or r.get("रचना") or "")]
             if len(C) != 1: anjaan.append(f"{f.name} पंक्ति {n + 1}: {tx[:90]}"); continue
             s = "नहीं_मिला" if re.search(r"नहीं मिल", tx) and not link else "शायद" if "शायद" in tx else "आया" if link else "शायद"; M[C[0]].append((s, tx))
@@ -93,5 +132,5 @@ def agla(p, k=27):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("haal", "soochi", "natija", "tay", "jodo", "agla"): sys.exit(__doc__)
+    if not a or a[0] not in ("haal", "soochi", "natija", "tay", "jodo", "agla", "jaanch"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])
