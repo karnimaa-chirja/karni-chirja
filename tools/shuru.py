@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """शुरू (v116): किसी भी Claude खाते के लिए पहली कमांड. लिमिट ख़त्म हो जाए तो दूसरा खाता ठीक वहीं से उठाता है.
   python3 tools/shuru.py                         → पूरी हालत: लाइव, प्रीव्यू, अधूरा काम, अगला काम, बाकी सवाल
+  python3 tools/shuru.py taaza                    → यह प्रति GitHub की ताज़ी redesign पर (पुराने खाते में लौटने पर भी यही)
   python3 tools/shuru.py lo "<काम>" [पोस्ट …]     → काम पर नाम लिखना, ताकि दूसरा खाता वही काम दोबारा न करे
   python3 tools/shuru.py rakho "<बात>" [फ़ाइल …]   → अधूरा काम GitHub पर सहेजना (हर 15-20 मिनट में; साइट नहीं बदलती)
   python3 tools/shuru.py uthao                    → दूसरे खाते का सहेजा अधूरा काम यहाँ लाना
@@ -65,6 +66,15 @@ def jaancho(x, kahan):
     if m: sys.exit(f"रुका: {kahan} में फ़ोन या ईमेल जैसा कुछ है ({m[0][:4]}…). repo खुला है, पहले हटाओ.")
 
 
+def taaza():
+    """यह प्रति GitHub की ताज़ी redesign पर. यहाँ का बिना commit का बदलाव मिटता नहीं, git stash में जाता है"""
+    lao(); h, r = git("rev-parse", "HEAD"), git("rev-parse", "origin/redesign")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", h, r], cwd=R).returncode: sys.exit("रुका: यहाँ ऐसा commit है जो GitHub पर नहीं. पहले push करो (या नई branch में रखो).")
+    git("reset", "-q")
+    if git("status", "--porcelain"): git("stash", "push", "-u", "-q", "-m", f"taaza {abhi():%d-%m %H:%M}"); print("यहाँ का अधूरा बदलाव git stash में रखा (मिटाया नहीं).")
+    git("checkout", "-q", "-B", "redesign", "origin/redesign"); print("ताज़ा:", git("log", "-1", "--format=%s")[:90])
+
+
 def lo(kaam, P=()):
     lao(); H = halat(); k = taala(H)
     if k: sys.exit(f"रुका: दूसरा खाता यही चला रहा है: {k['क्या']} ({kitna(k['समय'])}). विक्रम जी कहें कि वह बंद है, तो: python3 tools/shuru.py uthao")
@@ -75,7 +85,7 @@ def lo(kaam, P=()):
 def rakho(baat, FL=(), chup=False):
     lao(); H = halat(); k = taala(H)
     if k: sys.exit(f"रुका: {k['क्या']} पर दूसरे खाते का नाम है. पहले `uthao`.")
-    git("add", "-N", "data", "docs", "tools", "src", "PLAN.md", "HANDOFF.md", "CLAUDE.md"); d = git("diff", "--binary", "HEAD", "--", ".", ":!public", b=True); F = {}
+    git("add", "-N", "data", "docs", "tools", "src", "PLAN.md", "HANDOFF.md", "CLAUDE.md"); d = git("diff", "--binary", "HEAD", "--", ".", ":!public", b=True); git("reset", "-q"); F = {}  # reset: add -N के निशान रहें तो stash रुकता है
     if d: jaancho(d, "adhura.patch"); F["adhura.patch"] = d
     F.update({n: x for n, x in purana().items() if n.startswith("kachcha/")})
     for f in map(Path, FL): x = f.read_bytes(); jaancho(x, f.name); F["kachcha/" + f.name] = x
@@ -87,7 +97,7 @@ def rakho(baat, FL=(), chup=False):
 def uthao():
     lao(); H = halat(); k = H["काम"]
     if not k: print("कोई अधूरा काम सहेजा नहीं. `katar` से अगला लो."); return
-    if git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!public"): sys.exit("रुका: यहाँ पहले से बदलाव हैं. यह पुराना खाता हो जिसका काम दूसरे ने उठा लिया, तो: git stash -u && git fetch origin redesign && git checkout -B redesign FETCH_HEAD, फिर uthao. नहीं तो पहले commit करो.")
+    if git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!public"): sys.exit("रुका: यहाँ पहले से बदलाव हैं. यह पुराना खाता हो जिसका काम दूसरे ने उठा लिया, तो: python3 tools/shuru.py taaza, फिर uthao. नहीं तो पहले commit करो.")
     a, h = k.get("आधार"), git("rev-parse", "HEAD"); F = purana()
     if a and git("rev-parse", "-q", "--verify", a + "^{commit}", ok=True) != a: git("fetch", "-q", "origin", a, ok=True)
     if "adhura.patch" in F:
@@ -111,7 +121,7 @@ def pura(baat):
 def dikhao():
     lao(); H = halat(); g = git("rev-parse", "--abbrev-ref", "HEAD"); h, r, m = (git("rev-parse", x) for x in ("HEAD", "origin/redesign", "origin/main"))
     print("═══ करणी माँ की चिरजाएँ: काम कहाँ है ═══", abhi().strftime("%d-%m-%Y %H:%M"))
-    if h != r: print("⚠ यह प्रति GitHub की redesign से अलग है. " + ("यहाँ नया commit है, push बाकी." if git("merge-base", "--is-ancestor", r, h, ok=True) == "" and not subprocess.run(["git", "merge-base", "--is-ancestor", r, h], cwd=R).returncode else "पहले: git checkout redesign && git pull --ff-only (न हो तो git fetch origin redesign && git checkout -B redesign origin/redesign)"))
+    if h != r: print("⚠ यह प्रति GitHub की redesign से अलग है. " + ("यहाँ नया commit है, push बाकी." if git("merge-base", "--is-ancestor", r, h, ok=True) == "" and not subprocess.run(["git", "merge-base", "--is-ancestor", r, h], cwd=R).returncode else "पहले: python3 tools/shuru.py taaza"))
     L = git("log", "--format=%s", f"{m}..{r}").splitlines(); print(f"\n1. असली साइट: {git('log', '-1', '--format=%s', m)[:90]}")
     try:
         J = json.load(urllib.request.urlopen(API, timeout=15))["workflow_runs"]; D = [x for x in J if x["path"].endswith("deploy.yml") and x["conclusion"] == "success"][0]; t = samay(D["created_at"].replace("Z", "+00:00")).astimezone(IST)
@@ -139,6 +149,7 @@ def dikhao():
 if __name__ == "__main__":
     c, A = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
     if not c: dikhao()
+    elif c == "taaza": taaza()
     elif c == "lo": lo(A[0], A[1:])
     elif c == "rakho": rakho(A[0], A[1:])
     elif c == "uthao": uthao()
