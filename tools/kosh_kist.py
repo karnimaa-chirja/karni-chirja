@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import kosh, paath, kosh_arth as K
 paath.load(K.ROOT, kosh.LOC); i = None; D = {}
 for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
-    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L), 1)}
+    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L, paath.jodi(K.ROOT, i)), 1)}
     elif l.strip():
         n, r = l.split("|", 1); q = (r.split("|") + [""] * 3)[:4]
         assert "—" not in l and l.count("|") <= 4, l[:60]

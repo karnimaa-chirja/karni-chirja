@@ -5,6 +5,7 @@
 हटाना हो: data/kosh/hatao.json में पोस्ट का नंबर या लेखक का नाम."""
 import html, json, re, shutil
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 import band
 import kosh, suno, ui
@@ -105,9 +106,15 @@ NBX = re.compile(r"([^\s<>]{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,
 ANK = re.compile(r"(?:^|[।॥|.\s\"”’])\s*[(\[]?([\d०-९]{1,3})[)\]]?\s*[।॥|.]*\s*$")
 
 
-def tukde(T):
+def tukde(T, jodi=False):
     """v118: कई दोहे एक साथ छपे हों तो हर अंक पर एक टुकड़ा → [[पंक्ति का अंक, …], …]; एक ही हो तो [[सब]]. पाठ नहीं बदलता, सिर्फ़ बीच में अर्थ रखने की जगह"""
     O, c = [], []
+    if jodi and not any(ANK.search(t) for t in T) and len(T) > 4:  # v121: दोहों पर अंक छपे नहीं (paath-niyam.json: दोहे_बिना_अंक): "।।" पर ख़त्म दूसरी पंक्ति पर टुकड़ा
+        for j, t in enumerate(T):
+            c.append(j)
+            if len(c) > 1 and t.rstrip().endswith("।।"): O.append(c); c = []
+        if not c: return O
+        O, c = [], []
     for j, t in enumerate(T):
         c.append(j)
         if ANK.search(t) and len(re.sub(r"[\W\d_०-९]", "", t)) > 3: O.append(c); c = []
@@ -116,9 +123,14 @@ def tukde(T):
     return O
 
 
+@lru_cache(None)
+def jodi(ROOT, i):
+    return str(i) in json.loads((Path(ROOT) / "data/kosh/paath-niyam.json").read_text()).get("दोहे_बिना_अंक", {})
+
+
 class Rup:
     """खंडों को html में बदलता है; छंदों का क्रमांक n आगे बढ़ता रहता है"""
-    def __init__(s, n=0, pre="c"): s.n, s.pre, s.arth, s.pichhla = n, pre, 0, ""
+    def __init__(s, n=0, pre="c"): s.n, s.pre, s.arth, s.pichhla, s.jodi = n, pre, 0, "", False
 
     bhav = {}  # v114: छंद का अंक → [पहरा, html] (data/kosh/bhav/<पोस्ट>.txt)
 
@@ -129,7 +141,7 @@ class Rup:
             s.arth += 1; b.append(1)
         if (s.n, 1) in s.bhav:  # v118: हर दोहे के ठीक नीचे उसका अर्थ
             h = []
-            for k, J in enumerate(tukde([sada(x) for x in L]), 1):
+            for k, J in enumerate(tukde([sada(x) for x in L], s.jodi), 1):
                 b = s.bhav.get((s.n, k)); t = sada(L[J[0]]); d = i if k == 1 else f"{i}-{k}"
                 if b: assert _nz(t).startswith(b[0]), f"कोश का अर्थ ग़लत दोहे पर: {d} पहरा {b[0]!r}, पंक्ति {t!r}"; s.arth += 1; b.append(1)
                 h.append(f'<div class="gc" id="{d}">{"".join(ln(L[j]) for j in J)}<a class="gn" href="#{d}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else ""))
@@ -299,7 +311,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
         mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and (i in NIYAM.get("मूल_विचार", ()) or S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार")) else ""  # v81
-        R = Rup(); R.bhav = bhav_padho(ROOT, i)
+        R = Rup(); R.bhav = bhav_padho(ROOT, i); R.jodi = jodi(ROOT, i)
         if R.bhav: srot = srot.replace('<p class="gsrc">', '<p class="gsrc">हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं. ', 1)
         for n, m in enumerate(M, 1):
             h, run = [], []
