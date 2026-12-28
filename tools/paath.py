@@ -277,7 +277,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
                  + (f'<h2 class="sec">इसी विषय पर दूसरों की</h2><div class="box kbx">{kosh.rlist(sath)}</div>' if sath else ""))
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
-        mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार") else ""  # v81
+        mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and (i in NIYAM.get("मूल_विचार", ()) or S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार")) else ""  # v81
         R = Rup(); R.bhav = bhav_padho(ROOT, i)
         if R.bhav: srot = srot.replace('<p class="gsrc">', '<p class="gsrc">हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं. ', 1)
         for n, m in enumerate(M, 1):
