@@ -46,18 +46,19 @@ def milao():
             if not b: break
             J = json.loads(b)
             for p in J:
-                i = str(p["id"]); me = apna.get(i, ""); L = [l for l in panktiyan(p["content"]["rendered"]) if len(nz(l)) > 3]; m = 0
-                for l in L:
+                i = str(p["id"]); me = apna.get(i, ""); L = [l for l in panktiyan(p["content"]["rendered"]) if len(nz(l)) > 3]; m = 0; K = collections.Counter(); JG = []
+                for j, l in enumerate(L, 1):
                     z = nz(l)
                     if z in me or z in sab: continue
                     t = [x for x in (nz(x) for x in re.split(r"[।॥|,;.:–—-]+", l)) if len(x) > 3]  # हमारे यहाँ टुकड़ों में हो सकती है
-                    if not t or not all(x in me or x in sab for x in t): m += 1
+                    if not t or not all(x in me or x in sab for x in t):
+                        m += 1; JG.append(j); K["फ़ोन/ईमेल" if re.search(r"(?:[\d०-९][\s-]?){10}|@|(?i:whats|mobile|contact)|मोबाइल|मोबाईल|संपर्क|सम्पर्क|फोन", l) else "अंग्रेज़ी" if not re.search(r"[\u0900-\u0aff]", l) else "पाठ"] += 1
                 T.update({"पोस्ट": 1, "पंक्ति": len(L), "नहीं मिली": m})
-                if m or not L: G.append([i, len(L), m, len(re.findall(r"<img", p["content"]["rendered"])), int(bool(me))])
+                if m or not L: G.append([i, len(L), m, len(re.findall(r"<img", p["content"]["rendered"])), int(bool(me)), " ".join(f"{k}:{v}" for k, v in K.items()), " ".join(map(str, JG[:30]))])
             print(kism, n, dict(T), flush=True); time.sleep(2)
             if len(J) < 50: break
     d = R / "data/kosh/milan"; d.mkdir(exist_ok=True)
-    with open(d / "post.csv", "w", encoding="utf-8", newline="") as w: csv.writer(w).writerows([["id", "पंक्तियाँ", "नहीं मिलीं", "चित्र", "कोश-पेज"]] + G)
+    with open(d / "post.csv", "w", encoding="utf-8", newline="") as w: csv.writer(w).writerows([["id", "पंक्तियाँ", "नहीं मिलीं", "चित्र", "कोश-पेज", "किस्म", "कौन-सी पंक्ति"]] + G)
     (d / "kul.json").write_text(json.dumps(T, ensure_ascii=False), encoding="utf-8")
 
 

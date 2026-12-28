@@ -106,9 +106,14 @@ class Rup:
     """खंडों को html में बदलता है; छंदों का क्रमांक n आगे बढ़ता रहता है"""
     def __init__(s, n=0, pre="c"): s.n, s.pre, s.arth, s.pichhla = n, pre, 0, ""
 
+    bhav = {}  # v114: छंद का अंक → [पहरा, html] (data/kosh/bhav/<पोस्ट>.txt)
+
     def chhand(s, L):
-        s.n += 1; i = f"{s.pre}{s.n}"; s.pichhla = "पद्य"
-        return f'<div class="gc" id="{i}">{"".join(map(ln, L))}<a class="gn" href="#{i}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>'
+        s.n += 1; i = f"{s.pre}{s.n}"; s.pichhla = "पद्य"; b = s.bhav.get(s.n)
+        if b:
+            assert _nz(sada(L[0])).startswith(b[0]), f"कोश का अर्थ ग़लत छंद पर: {i} पहरा {b[0]!r}, पंक्ति {sada(L[0])!r}"
+            s.arth += 1; b.append(1)
+        return f'<div class="gc" id="{i}">{"".join(map(ln, L))}<a class="gn" href="#{i}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else "")
 
     def gadya(s, h, cls=""):
         t = sada(h); ar = bool(ARTH.match(t))
@@ -158,6 +163,19 @@ class Rup:
         if "a" in b: return f'<p><a class="btn go" href="{b["a"]}">सभी रचनाएँ देखें</a></p>'
         cls = "cc" if b.get("c") else "rr" if b.get("r") else "in" if b.get("in") else ""
         h = s.gadya(f(b["x"]), cls); return f"<blockquote>{h}</blockquote>" if b.get("q") else h
+
+
+def bhav_padho(ROOT, i):
+    """v114: ज्ञान-कोश की रचना के अर्थ, हमारे लिखे. पंक्ति: "#छंद:पहला शब्द|भावार्थ|शब्द=अर्थ; …|विचार|प्रसंग" (औज़ार tools/kosh_arth.py)"""
+    f = ROOT / f"data/kosh/bhav/{i}.txt"; O = {}
+    if not f.exists(): return O
+    for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if not l.strip() or re.match(r"#(?!\d)", l): continue
+        q = (l.split("|") + [""] * 4)[:5]; n, _, g = q[0][1:].partition(":"); n = int(n); W = [w.strip().split("=", 1) for w in q[2].split(";") if w.strip()]
+        assert l[0] == "#" and g.strip() and n not in O and q[1].strip() and all(len(w) == 2 for w in W) and l.count("|") <= 4, f"{f.name} पंक्ति {no}"
+        X = [("a", "भावार्थ", q[1]), ("s", "कठिन शब्द", " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)), ("p", "प्रसंग", q[4]), ("v", "विचार", q[3])]
+        O[n] = [_nz(g), "".join(f'<p class="mtl sr-{k}"><b>{t}:</b> {e(x.strip())}</p>' for k, t, x in X if x.strip())]
+    return O
 
 
 def panktiyan(P):
@@ -260,7 +278,8 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
         mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार") else ""  # v81
-        R = Rup()
+        R = Rup(); R.bhav = bhav_padho(ROOT, i)
+        if R.bhav: srot = srot.replace('<p class="gsrc">', '<p class="gsrc">हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं. ', 1)
         for n, m in enumerate(M, 1):
             h, run = [], []
             for j, b in enumerate(m):  # लगातार तीन से ज़्यादा फ़ोटो (जीवनी, कवि-सम्मेलन) आड़ी पट्टी में
@@ -274,6 +293,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
                     + '<div class="ptx">' + ('<div class="artg noprint"><button type="button" data-artg>अर्थ छिपाएँ</button></div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: {q}", body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
             urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1]])))
+        assert all(len(b) == 3 for b in R.bhav.values()), f"कोश का अर्थ बिना छंद के: पोस्ट {i} {[k for k, b in R.bhav.items() if len(b) < 3]}"
     jaanch(OUT, JA)
     return urls
 
