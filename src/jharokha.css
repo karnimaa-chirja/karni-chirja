@@ -556,6 +556,7 @@ html.bw .gaa{background:#fff;box-shadow:none}html.bw .gam{color:#000}html.bw .ga
 .mjc b{margin:0;font-size:19px;color:var(--ink)}.mjc small{margin-top:auto;color:var(--mar)}.mjs.ek .jkc{flex:1}
 html.dark .jkc q,html.dark .mjc small{color:#F0B79C}
 html.bw .jkc{box-shadow:none;border:2px solid #000}html.bw .jkc *{color:#000}
-.ksb{border:0}
+.smb .ksb{border:0;background:rgba(255,255,255,.18);color:#fff}html.bw .smb .ksb{background:#fff;color:#000;border:2px solid #000}
 .kfl{flex:none;width:72px;height:41px;border-radius:7px;object-fit:cover;background:var(--tek)}
 .gah b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px;line-height:1.24}
+.smb .ksb .ic{width:18px;height:18px;fill:none;stroke:currentColor}

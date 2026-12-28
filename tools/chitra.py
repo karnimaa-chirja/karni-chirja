@@ -17,7 +17,7 @@ KAL = {  # कलाकार का चेहरा (गोल)
     "amritrajasthani": ("wGPJnBNM1bc", 372, 150, 150),
     "nishabhura": ("WCjuaj0UEhc", 372, 104, 112),
     # v142: "माँ की वंदना करने वाले कलाकार" पट्टी; सिर्फ़ वे थंबनेल, जिन पर गायक का नाम लिखा है या अकेले वही हैं और चैनल उन्हीं का है
-    "ganpatdansangad": ("Ilxhy4__VDA", 76, 232, 150),
+    "ganpatdansangad": ("Ilxhy4__VDA", 80, 256, 160),
     # v143: सूची में ऊपर आने वाले; हर थंबनेल पर गायक का नाम लिखा है
     "shankardansandubasani": ("vHfxlfdGACs", 64, 112, 126),
     "rohitratnu": ("jnfLJbb4eQw", 430, 140, 100),
