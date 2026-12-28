@@ -1,0 +1,22 @@
+name: कोश की झलक ("jhalak" branch पर push करते ही)
+# v144: ज्ञान-कोश की हर पोस्ट की एक ठोस बात और पंक्ति (tools/kosh_jhalak.py). मुफ़्त key; साइट नहीं बदलती.
+# चलाना: git push origin HEAD:refs/heads/jhalak → fetch → kosh_jhalak.py chhano
+on:
+  push:
+    branches: [jhalak]
+permissions:
+  contents: write
+concurrency:
+  group: gemini-jaanch
+jobs:
+  jhalak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini से लिखवाना और जाँच
+        timeout-minutes: 160
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SAATH: "3"
+        run: python3 -u tools/kosh_jhalak.py bharo
