@@ -157,12 +157,13 @@ def jodi(A, B, d):
     for i in range(len(T) - 1):
         if T[i + 1][0] - T[i][2] < 3: T[i][2] = T[i + 1][0]
     return ek / max(1, dono), ek / max(1, koi), T
+ROKE = {"EsxIvC8T6RE": "जुगलबंदी: पहले 3 मिनट 24 सेकंड और बीच के 7 मिनट ख़ाली", "v1zRI1F_XyQ": "426 सेकंड पर ग़लत पंक्ति; इसी गायन की दो दूसरी प्रतियाँ ठीक हैं", "IeVauDndOQ0": "दूसरा और तीसरा अंतरा नहीं मिला"}  # v137: कसौटी पार, पर क्रम देखकर रोके हुए
 def milao():
     S, nahi = {}, []
     sahi = {x[2]: x[1] for x in suchi()}
     for f in sorted(K.glob("*.json")):
         v = f.stem; J = load(v); n = J.get("n")
-        if sahi.get(v) != n or len(J["bar"]) < 2: continue
+        if v in ROKE or sahi.get(v) != n or len(J["bar"]) < 2: continue
         P = [i for i, _ in panktiyan(n)]; best = None
         for i, x in enumerate(J["bar"]):
             for y in J["bar"][i + 1:]:
