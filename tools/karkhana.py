@@ -143,7 +143,7 @@ def katar(k=25):
     except Exception: band = set()
     YH = json.loads((ROOT / "data/kosh/yahan.json").read_text(encoding="utf-8"))["यहाँ"]
     for i in P + [i for i in sorted(paath.HAI) if i not in P and paath.ROW[i]["v"] in K.PADYA and paath.ROW[i]["u"].replace(kosh.SRC, "") not in YH]:  # सूची पूरी हो तो आज के कवि
-        if i in band or str(i) in paath.NIYAM.get("अर्थ_नहीं", {}): continue
+        if i in band or str(i) in paath.NIYAM.get("अर्थ_नहीं", {}) or str(i) in paath.NIYAM.get("रुकी", {}): continue
         b = sum(not m for _, _, m in K.dohe(i))
         if b: print(i, paath.ROW[i]["t"][:60], "|", paath.ROW[i]["p"], "|", b); o += 1
         if o >= int(k): break

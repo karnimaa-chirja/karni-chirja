@@ -4,6 +4,8 @@
   python3 tools/kist.py panna <अंक>                → पाठ का अगला पन्ना
   python3 tools/kist.py lagao <फ़ाइल> …             → लगाने से पहले पूरी परख (भूल हो तो कुछ नहीं लगता), जाने हुए शब्द और एक जैसे छंद अपने-आप, फिर लगाना और सहेजना
   python3 tools/kist.py pakka "<बात>" "<पता>|<पाठ>" … → अलग प्रति में build, जाँच, चित्र; सब ठीक हो तभी redesign पर. इस बीच अगली किस्त लिखते रहो
+  python3 tools/kist.py halke [15]                → पहले लिखे अर्थों में सबसे हल्की रचनाएँ (docs/arth-gahrai.md के हिसाब से)
+  python3 tools/kist.py gahra <पोस्ट>              → उस रचना का मूल और अभी का अर्थ, और सुधारने की फ़ाइल; सुधारकर फिर lagao
   python3 tools/kist.py haal [ruko]                → build और जाँच कहाँ है (ruko = पूरा होने तक, ज़्यादा से ज़्यादा 9 मिनट)
 लिखने की फ़ाइल: "=== पोस्ट", फिर "छंद|भावार्थ|शब्द=अर्थ; …|विचार|प्रसंग". नियम और नमूना docs/AUZAR.md."""
 import collections, contextlib, difflib, fcntl, io, json, os, re, subprocess, sys, time
@@ -128,6 +130,37 @@ def pakke_shabd():
     return o
 
 
+def halka(Q, C):
+    """कितने छंद सिर्फ़ उल्था हैं: न विचार, न प्रसंग, और अर्थ मूल से भी छोटा. Q: चाबी → [भावार्थ, शब्द, विचार, प्रसंग]"""
+    return sum(not (q[2] or q[3]) and len(q[0]) < .85 * len(" ".join(dict.fromkeys(C[k][0]))) for k, q in Q.items() if k in C)
+
+
+def likha(i):
+    """पोस्ट का अभी लगा अर्थ → {चाबी: [भावार्थ, शब्द, विचार, प्रसंग]}"""
+    O = {}
+    for l in (R / f"data/kosh/bhav/{i}.txt").read_text(encoding="utf-8").splitlines():
+        if re.match(r"#\d", l): q = (l.split("|") + [""] * 4)[:5]; O[q[0][1:].partition(":")[0]] = [x.strip() for x in q[1:]]
+    return O
+
+
+def chhand_of(i): return {k: (L, m) for k, L, m in K.dohe(i, K.chhand(i))}
+
+
+def halke(n=15):
+    O = []
+    for f in (R / "data/kosh/bhav").glob("*.txt"):
+        i = int(f.stem); Q = likha(i)
+        if i in paath.ROW and Q: O.append((halka(Q, chhand_of(i)), len(Q), not any(q[3] for q in Q.values()), i, sum(not (q[2] or q[3]) for q in Q.values())))
+    print(f"{len(O)} रचनाएँ, {sum(x[1] for x in O):,} छंद; मूल से भी छोटा अर्थ {sum(x[0] for x in O):,}; सूखे (न विचार, न प्रसंग) {sum(x[4] for x in O):,}; बिना भूमिका {sum(x[2] for x in O)} रचनाएँ. यह सिर्फ़ इशारा है, गहराई पढ़कर ही पता चलती है. सबसे पहले ये (सूखे/कुल):")
+    for h, k, b, i, s in sorted((x for x in O if x[1] > 4), key=lambda x: (-(x[4] + x[0]) / x[1], -x[1]))[:int(n)]: print(f"  {i} {paath.ROW[i]['t'][:60]} | {s}/{k}" + (" | भूमिका नहीं" if b else ""))
+
+
+def gahra(i):
+    i = int(i); Q, C = likha(i), chhand_of(i); f = GHAR / f"gahra-{i}.txt"; f.write_text(f"=== {i}\n" + "\n".join("|".join([k, *q]) for k, q in Q.items()) + "\n", encoding="utf-8")
+    for k, q in Q.items(): print(f"{k}| {' / '.join(C[k][0]) if k in C else '?'}\n   अभी: {q[0]}" + (f"\n   विचार: {q[2]}" if q[2] else "") + (f"\n   प्रसंग: {q[3]}" if q[3] else ""))
+    print(f"\nसुधारो: {f}  फिर: python3 tools/kist.py lagao {f}")
+
+
 def lagao(*F):
     D, bhul, thik, apne, ek = {}, [], [], 0, 0; i = None
     for f in F:
@@ -169,6 +202,10 @@ def lagao(*F):
             if len(q[0]) < .4 * z: bhul.append(f"{i} #{k}: अर्थ छोटा ({len(q[0])}/{z})")
             if any(len(nf(x)) > 34 and nf(x) in nf(P) for x in re.split("[।,]", q[0])): bhul.append(f"{i} #{k}: मूल पंक्ति ही दोहरा दी")
             bhul += [f"{i} #{k}: {x}" for x in KK.kami(k, ["", *q], L, aas) if "दो बार" not in x and not (("बीच से" in x) and x.split("=")[-1] in G.values())]
+    for i, Q in D.items():  # v128: docs/arth-gahrai.md
+        if Q and not any(q[3] for q in Q.values()): bhul.append(f"{i}: भूमिका नहीं: पहले छंद के प्रसंग में लिखो कि कौन किससे, किस बात पर कह रहा है")
+        h = halka(Q, chhand_of(i))
+        if len(Q) > 3 and h > .5 * len(Q): print(f"⚠ {i}: {len(Q)} में {h} छंद सिर्फ़ उल्था लगते हैं. docs/arth-gahrai.md के पाँच सवाल पूछकर दोबारा देखो (लंबा मत करो, गहरा करो).")
     if thik: print("वर्तनी छंद से मिलाई:", ", ".join(thik[:40]))
     if bhul: print(f"✗ {len(bhul)} भूलें, कुछ नहीं लगाया:\n  " + "\n  ".join(bhul[:60])); sys.exit(1)
     f = GHAR / f"lagi-{time.strftime('%d%H%M%S')}.txt"; f.write_text("\n".join(f"=== {i}\n" + "\n".join("|".join([k, *q]) for k, q in Q.items()) for i, Q in D.items()) + "\n", encoding="utf-8")
@@ -225,5 +262,5 @@ def haal(ruko=""):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
-    if sys.argv[1] in ("lao", "lagao", "pakka"): paath.load(R, kosh.LOC)
-    {"lao": lao, "panna": panna, "lagao": lagao, "pakka": pakka, "_banao": _banao, "haal": haal}[sys.argv[1]](*sys.argv[2:])
+    if sys.argv[1] in ("lao", "lagao", "pakka", "halke", "gahra"): paath.load(R, kosh.LOC)
+    {"lao": lao, "panna": panna, "lagao": lagao, "halke": halke, "gahra": gahra, "pakka": pakka, "_banao": _banao, "haal": haal}[sys.argv[1]](*sys.argv[2:])
