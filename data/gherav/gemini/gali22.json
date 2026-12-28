@@ -2341,14 +2341,14 @@
 "dbSs69dFkc8": {
 "id": "dbSs69dFkc8",
 "rakho": true,
-"karan": "खोडियार माता चालीसा",
+"karan": "खोड़ियार चालीसा",
 "kalakar": "",
 "artist_english": "",
-"tek": "ખોડીયાર ચાલીસા",
-"devi": "खोडियार माता",
+"tek": "",
+"devi": "खोड़ियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-flash-latest"
 },
 "eThM5wJUoMk": {
 "id": "eThM5wJUoMk",
@@ -2358,99 +2358,81 @@
 },
 "yCyxoly2CC0": {
 "id": "yCyxoly2CC0",
-"rakho": true,
-"karan": "हिंगलाज माताजी का इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "हिंगलाज माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/इतिहास",
+"m": "gemini-flash-latest"
 },
 "BV1vb8g4ZcE": {
 "id": "BV1vb8g4ZcE",
-"rakho": true,
-"karan": "मोगल माताजी के परचे",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "મૌગલ મા ના પરચા (કથા/વાર્તા)",
+"m": "gemini-3.6-flash"
 },
 "PmP0ujKCaTg": {
 "id": "PmP0ujKCaTg",
-"rakho": true,
-"karan": "मोगल धाम का इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "इतिहास/कथा वीडियो",
+"m": "gemini-3.6-flash"
 },
 "pjjU0XgPMFk": {
 "id": "pjjU0XgPMFk",
 "rakho": true,
-"karan": "मोगल माताजी के परचे",
+"karan": "आई मोगल माँ के परचे।",
 "kalakar": "",
 "artist_english": "",
 "tek": "માં મોગલ ના પરચા અપરંપાર",
-"devi": "मोगल माता",
+"devi": "मोगल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "tW61tveickw": {
 "id": "tW61tveickw",
 "rakho": true,
-"karan": "मोगल माताजी का धाम",
+"karan": "मोगल माता मंदिर/परचा",
 "kalakar": "",
 "artist_english": "",
 "tek": "હાજરા હજુર માં મણિધર મોગલ",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "IJJSN7iSW08": {
 "id": "IJJSN7iSW08",
 "rakho": true,
-"karan": "चारण-शक्ति मोगल माँ",
+"karan": "मोगल माता इतिहास",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "UC4DZDzf7ns": {
 "id": "UC4DZDzf7ns",
 "rakho": true,
-"karan": "हिंगलाज माताजी का इतिहास",
+"karan": "हिंगलाज माता इतिहास",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "કાલાસર ગામ ની હિંગળાજમાં ઇતિહાસ",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "Op-vGCn07D4": {
 "id": "Op-vGCn07D4",
 "rakho": true,
-"karan": "खोडियार चालीसा",
+"karan": "खोडियार माता चालीसा पाठ",
 "kalakar": "",
 "artist_english": "",
 "tek": "શ્રી ખોડિયાર ચાલીસા",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.6-flash"
 },
 "NV4K-_4e_8Q": {
 "id": "NV4K-_4e_8Q",
@@ -2461,26 +2443,20 @@
 "5aY2biQegoY": {
 "id": "5aY2biQegoY",
 "rakho": true,
-"karan": "खोड़ियार माताजी की बावनियां",
+"karan": "चारण-शक्ति खोड़ियार माता की बावनी",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "Khodiyar Bavani",
 "devi": "खोड़ियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "UqH37nMWRug": {
 "id": "UqH37nMWRug",
-"rakho": true,
-"karan": "खोडियार माताजी इतिहास",
-"kalakar": "",
-"artist_english": "",
-"tek": "રાજપરા ખોડિયાર મંદિરનો આ ઇતિહાસ",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "मंदिर का इतिहास",
+"m": "gemini-3.5-flash"
 },
 "pUxwEgbCsOI": {
 "id": "pUxwEgbCsOI",

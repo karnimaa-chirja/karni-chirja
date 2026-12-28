@@ -373,15 +373,9 @@
 },
 "mQyKnvXUIkM": {
 "id": "mQyKnvXUIkM",
-"rakho": true,
-"karan": "वाघेश्वरी माताजी का गीत",
-"kalakar": "Chandubha जी",
-"artist_english": "Chandubha",
-"tek": "મારી વારે ચડો ને વાઘેશ્વરી રે",
-"devi": "वाघेश्वरी माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "વાઘેશ્વરી માતાજી ગરબી",
+"m": "gemini-3.7-flash"
 },
 "fg9NsY9KFcw": {
 "id": "fg9NsY9KFcw",

@@ -1519,63 +1519,33 @@
 },
 "0xZaAUvA50s": {
 "id": "0xZaAUvA50s",
-"rakho": true,
-"karan": "सोनल माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्हाट्सऐप स्टेटस/शॉर्ट",
+"m": "gemini-3.5-flash"
 },
 "F2u41f5vkFE": {
 "id": "F2u41f5vkFE",
-"rakho": true,
-"karan": "सोनल बीज महोत्सव",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्हाट्सएप स्टेटस/रील",
+"m": "gemini-3.5-flash"
 },
 "zJXUNOL-5cA": {
 "id": "zJXUNOL-5cA",
-"rakho": true,
-"karan": "सोनल माताजी का स्टेटस",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस/रील",
+"m": "gemini-3.5-flash"
 },
 "ImkLz_LAmb8": {
 "id": "ImkLz_LAmb8",
-"rakho": true,
-"karan": "सोनल माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "જય જય બોલો સુખકારી સોનલ માતની",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "व्हाट्सएप स्टेटस वीडियो",
+"m": "gemini-3.5-flash"
 },
 "UibC0calcZY": {
 "id": "UibC0calcZY",
-"rakho": true,
-"karan": "देवल माताजी",
-"kalakar": "",
-"artist_english": "",
-"tek": "Jay Deval Maa",
-"devi": "देवल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "स्टेटस रील्स",
+"m": "gemini-3.6-flash"
 },
 "iM6Evj5yvz0": {
 "id": "iM6Evj5yvz0",

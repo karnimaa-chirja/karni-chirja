@@ -1256,38 +1256,32 @@
 "FMTp3ejxfCA": {
 "id": "FMTp3ejxfCA",
 "rakho": true,
-"karan": "सोनल माँ का भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "સોનલમાં મઢડાવાળી રે",
+"karan": "सोनल माता (चारण-शक्ति) का गीत।",
+"kalakar": "किर्तिदान गढवी जी",
+"artist_english": "Kirtidan Gadhvi",
+"tek": "સોનલમાં મઢડાવાળી રે, માડી તારા બાળની ખબર રાખ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "SwtXl4hEeV8": {
 "id": "SwtXl4hEeV8",
 "rakho": true,
-"karan": "चारण-शक्ति मोगल माँ",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल माता भजन",
+"kalakar": "किर्तिदान गढवी जी",
+"artist_english": "Kirtidan Gadhvi",
+"tek": "Mogal Aave Navraat Ramva",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "_PwwYUONQeg": {
 "id": "_PwwYUONQeg",
-"rakho": true,
-"karan": "सोनल माता का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "सामान्य संतवाणी भजन",
+"m": "gemini-3.6-flash"
 },
 "J6f3RUjmxTQ": {
 "id": "J6f3RUjmxTQ",
