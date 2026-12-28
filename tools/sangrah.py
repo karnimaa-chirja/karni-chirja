@@ -282,7 +282,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     (OUT / "img/purani").mkdir(parents=True, exist_ok=True)
     for f in PUR.glob("*.webp"): shutil.copy(f, OUT / "img/purani" / f.name)
     purkhe.dhaancha(ROOT, __import__("sys").modules[__name__])
-    K = kosh.load(ROOT)["rows"]; kosh.KAVI_X = lambda n, rs: (kavi_x(n, rs) + kavi_kosh.saathi(kosh.LINK[n]), vpatti(kosh.LINK[n]) + purani.patti(kosh.LINK[n]))
+    K = kosh.load(ROOT)["rows"]; kosh.KAVI_X = lambda n, rs: (jhalak.patte([(f"k/{r['id']}", r["t"], kpaath.pata(r["id"]), "") for r in sorted(rs, key=lambda r: not jhalak.ab(f"k/{r['id']}")[1])][:12] if len(rs) > 1 else [], "एक झलक") + kavi_x(n, rs) + kavi_kosh.saathi(kosh.LINK[n]), vpatti(kosh.LINK[n]) + purani.patti(kosh.LINK[n]))
 
     kosh.CHEHRA = kosh_chehra
     jod.sab([*((LOC[r["u"].replace(kosh.SRC, "")], r["t"], r["p"], r["v"], "\n".join([r["t"], *kpaath.panktiyan(P), kpaath.bhav_shabd(ROOT, r["id"])]), [[kpaath.sada(x) for l in b["l"] for x in [l]] for b in P if "l" in b for b in kpaath.dohe_(b)], kosh.LINK.get(r["p"], ""))
@@ -437,7 +437,7 @@ def kavi_sec(pahle=""):
     o = []
     for s, nm in SADI.items():
         L = [k for k in log() if k["सदी"] == s and k["id"] not in PEHLE]
-        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kpl do">' + "".join(KR.patt(kbase(k["id"]), chehra(k), k["नाम"], k["id"], kginti(k), cls="kh") for k in L) + '</div>')
+        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kpl do">' + "".join(KR.patt(kbase(k["id"]), chehra(k), k["नाम"], k["id"], kginti(k), [r["शीर्षक"] for r in sorted(KRC[k["id"]], key=lambda r: -(r.get("छंद") or 0))][:1], cls="kh") for k in L) + '</div>')
     for k in KV.values():  # v82: कई कवियों का संग्रह
         if k.get("संकलन"): o.append(f'<h3 class="sdh">कई कवियों के संग्रह</h3>{cards(KRC[k["id"]], 5, False)}')
     return "".join(o) + kavi_kosh.door() + shodh.door()

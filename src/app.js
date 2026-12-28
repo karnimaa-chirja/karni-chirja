@@ -654,21 +654,24 @@
       (ok ? '<button type="button" class="fbh">' + ic("share") + ' भेजें</button>' : "") + '<a class="fsv" href="' + u + '" download="' + nm + '">फ़ोन में सेव करें</a></div><small class="fotn">' + (status ? "WhatsApp चुनिए, फिर “मेरा स्टेटस”" : "छापकर मंदिर या जागरण में लगाइए, या आगे भेजिए") + '</small>';
     if (ok) w.querySelector(".fbh").onclick = function () { navigator.share({ files: [f], text: url }).catch(function () {}); };
   }
-  /* v143: कवि, रचना और लेख का शेयर-चित्र: शीशम की दीवार, सुनहरी पोथी पर नाम, नीचे झलक और QR */
+  /* v143: कवि, रचना और लेख का शेयर-चित्र: ताम्रपत्र (कलाकार: नीलम), सुनहरी पोथी पर नाम, नीचे झलक और QR */
   function pothiPhoto(c, url) {
     var F = getComputedStyle(document.body).fontFamily, Y = "Yatra," + F, W = 1080, H = 1350, kv = /^\/(kosh\/kavi|sahitya)\/[^\/]+\/$|^\/kalakar\//.test(c.u);
     toast("फ़ोटो बन रही है…");
     (document.fonts && document.fonts.load ? document.fonts.load("50px Yatra", "माँ") : Promise.resolve()).catch(function () {}).then(function () {
       var cv = document.createElement("canvas"), x = cv.getContext("2d"), i, g; cv.width = W; cv.height = H; x.textAlign = "center";
-      g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#8A4A20"); g.addColorStop(.55, "#6A3213"); g.addColorStop(1, "#4A1E08"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      for (i = 0; i < H; i += 9) { x.strokeStyle = i % 27 ? "rgba(50,18,5,.16)" : "rgba(255,196,120,.08)"; x.lineWidth = i % 4 + 1; x.beginPath(); x.moveTo(0, i); x.bezierCurveTo(W * .3, i + 16 * Math.sin(i / 70), W * .7, i - 14 * Math.cos(i / 90), W, i + 5); x.stroke(); }
-      x.strokeStyle = "#D3A443"; x.lineWidth = 7; x.strokeRect(26, 26, W - 52, H - 52); x.lineWidth = 2; x.strokeRect(42, 42, W - 84, H - 84);
+      var ks = /^\/kalakar\//.test(c.u), cu = ks ? ["#12707A", "#0B4560", "#0A2644"] : ["#C9764A", "#96482A", "#6E3018"]; g = x.createLinearGradient(0, 0, W * .55, H); g.addColorStop(0, cu[0]); g.addColorStop(.5, cu[1]); g.addColorStop(1, cu[2]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      function daag(X, Yy, r, cl) { g = x.createRadialGradient(X, Yy, 0, X, Yy, r); g.addColorStop(0, cl); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(X - r, Yy - r, 2 * r, 2 * r); }
+      daag(W * .2, 0, 700, ks ? "rgba(120,232,226,.3)" : "rgba(255,214,170,.32)"); if (!ks) { daag(0, H, 420, "rgba(70,150,130,.4)"); daag(W, 0, 300, "rgba(70,150,130,.3)"); }
+      function moti(X, Yy, r) { g = x.createRadialGradient(X - r * .35, Yy - r * .4, r * .1, X, Yy, r); g.addColorStop(0, "#fff"); g.addColorStop(.5, "#EDE7DE"); g.addColorStop(1, "#8F8477"); x.fillStyle = g; x.beginPath(); x.arc(X, Yy, r, 0, 7); x.fill(); }
+      function ladi(X, Yy, w, h, r) { var a = Math.round(w / (r * 2.15)), b = Math.round(h / (r * 2.15)), k; for (k = 0; k <= a; k++) { moti(X + w * k / a, Yy, r); moti(X + w * k / a, Yy + h, r); } for (k = 1; k < b; k++) { moti(X, Yy + h * k / b, r); moti(X + w, Yy + h * k / b, r); } }
+      ladi(30, 30, W - 60, H - 60, 11);
       function tod(s0, f, mx) { x.font = f; var o = [], ln = ""; String(s0).split(/\s+/).forEach(function (w) { var z = ln ? ln + " " + w : w; if (ln && x.measureText(z).width > mx) { o.push(ln); ln = w; } else ln = z; }); if (ln) o.push(ln); return o; }
       function likho(L, f, cl, y, lh) { x.font = f; x.fillStyle = cl; L.forEach(function (z, k) { x.fillText(z, W / 2, y + k * lh); }); return y + L.length * lh; }
       likho(["जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़"], "400 34px " + Y, "#F6DFA8", 100, 0);
       var P = c.t.split(/ — /), nm = P[0], kavi = P.slice(1).join(" — "), z = nm.length > 40 ? 54 : nm.length > 22 ? 68 : 88, T = tod(nm, "400 " + z + "px " + Y, W - 300).slice(0, 3), ph = Math.max(230, T.length * z * 1.35 + 130), y = 150;
       for (i = 2; i >= 0; i--) { x.fillStyle = ["#E9C873", "#C9962F", "#8E6216"][i]; x.fillRect(96 + i * 7, y + i * 13, W - 192 - i * 14, ph); }
-      g = x.createRadialGradient(W / 2, y + ph / 2, 40, W / 2, y + ph / 2, 480); g.addColorStop(0, "#FFF8DF"); g.addColorStop(1, "#F0D592"); x.fillStyle = g; x.fillRect(114, y + 18, W - 228, ph - 36); x.strokeStyle = "#B8862B"; x.lineWidth = 3; x.strokeRect(128, y + 32, W - 256, ph - 64);
+      g = x.createRadialGradient(W / 2, y + ph / 2, 40, W / 2, y + ph / 2, 480); g.addColorStop(0, "#FFF8DF"); g.addColorStop(1, "#F0D592"); x.fillStyle = g; x.fillRect(114, y + 18, W - 228, ph - 36); ladi(108, y + 12, W - 216, ph - 24, 13);
       likho(T, "400 " + z + "px " + Y, "#5E1D0E", y + ph / 2 - (T.length - 1) * z * .675 + z * .33, z * 1.35);
       y += ph + 92; if (kavi) y = likho(tod(kavi, "400 46px " + Y, W - 200).slice(0, 2), "400 46px " + Y, "#F5CE6E", y, 60) + 14;
       var A = String(c.x || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").split("\n").map(function (q) { return q.trim(); }), kh = A.indexOf(""), B = kv || kh < 0 ? A.filter(Boolean) : A.slice(0, kh), V = kv || kh < 0 ? [] : A.slice(kh).filter(Boolean).slice(0, 2), lim = H - 330, fz = kv ? 40 : 46, fl = fz * 1.48, f = "500 " + fz + "px " + F;

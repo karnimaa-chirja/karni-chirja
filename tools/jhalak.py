@@ -16,7 +16,13 @@ def load():
             P = [_saf(y) for y in x[d:d + 2]]; assert all(P) and max(map(len, P)) < 130, f"jhalak.txt पंक्ति {no}: {P}"
         J[k] = (b.strip(), P)
     return J
-def ab(k): return load().get(k, ("", []))
+KO = {}
+def ab(k):
+    if k.startswith("k/"):  # v144: ज्ञान-कोश की पोस्ट (tools/kosh_jhalak.py)
+        f = ROOT / "data/kosh/jhalak.json"
+        if not KO and f.exists(): KO.update({f"k/{i}": (b, [_saf(y) for y in P]) for i, (b, P) in json.loads(f.read_text(encoding="utf-8")).items()})
+        return KO.get(k, ("", []))
+    return load().get(k, ("", []))
 def dabba(k):
     """मुखपृष्ठ पर: बात, फिर रचना की अपनी पंक्ति"""
     b, P = ab(k); return (f'<p class="jhb1">{e(b)}</p>' + (f'<blockquote class="jhp">{"<br>".join(map(e, P))}</blockquote>' if P else "")) if b else ""

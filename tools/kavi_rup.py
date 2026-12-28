@@ -35,7 +35,8 @@ def patta(naam, chehra, kis, kal="", ginti="", x="", pata="", kaam=()):
     return (f'<section class="ptb"><div class="ptn">{chehra}<h2>{e(naam)}</h2>' + (f'<p class="ptu">{e(u)}</p>' if u else "") + (f'<p class="pty">{e(y)}</p>' if y else "")
             + (f'<p class="ptk">{e(" · ".join(x_ for x_ in (kal, ginti) if x_))}</p>' if kal or ginti else "") + f'{x}</div></section>')
 def patt(u, chehra, naam, kis, ginti="", rachna=(), cls=""):
-    """सूची में कवि का छोटा सम्मान-पट्ट"""
+    """सूची में कवि का छोटा ताम्रपत्र. cls "kh" = चौकोर (तीन की कतार): नाम, मुख्य रचना; फ़ोटो सिर्फ़ असली"""
+    if cls == "kh": return f'<a class="kpt kh{" lb" if len(naam) > 17 else ""}" href="{u}">{"" if "pk" in chehra.split(">")[0] else chehra}<span><b>{re.sub(r"(\S+ (?:जी|बाई))(?=\s|$)", r'<span class="nw">\1</span>', e(naam))}</b>' + (f'<em>{e(rachna[0])}</em>' if rachna else "") + '</span></a>'
     return f'<a class="kpt {cls}" href="{u}">{chehra}<span><b>{e(naam)}</b>' + (f'<em>{e(khyati(kis)[0])}</em>' if khyati(kis)[0] else "") + f'<small>{e(ginti)}{" · " + e(", ".join(rachna[:3])) + (" …" if len(rachna) > 3 else "") if rachna else ""}</small></span></a>'
 def dibba(naam, andar, cls=""): return f'<details class="kdx prc {cls}"><summary>{naam}</summary><div class="prd">{andar}</div></details>' if andar.strip() else ""
 

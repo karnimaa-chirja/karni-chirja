@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent; P = ROOT / "data/kosh/paath"; KAC
 J = lambda p, z=None: json.loads(p.read_text(encoding="utf-8")) if p.exists() else z
 sada = lambda x: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x or "")).strip()
 PADYA = ("चिरजा", "गीत", "छंद", "दोहे", "कवित्त-सवैया", "काव्य", "कविता", "ग़ज़ल")
-KHALI = re.compile("अद्भुत|अनुपम|अद्वितीय|बेमिसाल|अतुलनीय|शानदार|अविस्मरणीय|मार्मिक चित्रण|सुंदर चित्रण|संग्रह है|वर्णन किया गया|वर्णन है|दर्शाया गया|इस (रचना|कविता|लेख|काव्य) में|प्रस्तुत (रचना|कविता)")
+KHALI = re.compile("सुंदर वर्णन|सुन्दर वर्णन|वर्णन है|वर्णन किया|वर्णन मिलता|चित्रण है|चित्रण किया|सीख दी|सीख देते|सीख देती|प्रेरणा दे|प्रमाण है|प्रतीक है|महत्व बताया|महत्त्व बताया|प्रकाश डाला|जानकारी दी|गुणगान किया|यशोगान किया|बखान किया|स्तुति की है|वंदना की है|इस रचना में|इस कविता में|इस लेख में|इस गीत में|इन दोहों में|इस छंद में|अद्भुत|अनुपम|अद्वितीय|बेमिसाल|अतुलनीय|शानदार|अविस्मरणीय|मार्मिक चित्रण|सुंदर चित्रण|संग्रह है|वर्णन किया गया|वर्णन है|दर्शाया गया|इस (रचना|कविता|लेख|काव्य) में|प्रस्तुत (रचना|कविता)")
 def rows():
     import kosh
     return {r["id"]: r for r in kosh.load(ROOT)["rows"] if (P / f"{r['id']}.json").exists()}
@@ -49,8 +49,9 @@ PROMPT = """तुम डिंगळ, राजस्थानी और गु
 
 """
 JAANCH = """नीचे हर "=== नंबर" पर एक पाठ और उसके बारे में लिखी एक बात है। सख़्त परीक्षक बनो: बात का हर तथ्य (नाम, रिश्ता, घटना, संख्या, किसने किससे कहा) पाठ से साबित होता है या नहीं?
+"r" = 1 से 5: बात पढ़कर रचना खोलने का मन कितना बनता है (5 = ठोस प्रसंग, सवाल, अनोखी उपमा या नाम-घटना; 1 = "कवि ने माँ की स्तुति की है" जैसी बात, जो सौ रचनाओं पर लग जाए)।
 "ok": true सिर्फ़ तब, जब सब कुछ पाठ में हो और अर्थ उलटा या बढ़ा-चढ़ाकर न हो। नहीं तो "ok": false और "k": 3-8 शब्द में क्या ग़लत।
-सिर्फ़ JSON array दो: [{"id":123,"ok":true},…]
+सिर्फ़ JSON array दो: [{"id":123,"ok":true,"r":4},…]
 
 """
 def sahej(m):
@@ -86,10 +87,10 @@ def bharo():
     def likho(x, m):
         i = str(int(x["id"])); assert int(i) in R; K[i] = {"b": x.get("b", "").strip(), "l": int(x.get("l", -1) if x.get("l") is not None else -1), "s": (x.get("s") or "").strip(), "m": m}
     def parkho(x, m):
-        i = str(int(x["id"])); K[i].update(ok=bool(x.get("ok")), k=x.get("k", ""), jm=m)
-    for phera in range(2):  # दूसरा फेरा: जो पहली बार कसौटी पर न उतरे
+        i = str(int(x["id"])); K[i].update(ok=bool(x.get("ok")), r=int(x.get("r") or 3), k=x.get("k", ""), jm=m)
+    for phera in range(3):  # दूसरा फेरा: जो पहली बार कसौटी पर न उतरे
         baki = [i for i in R if str(i) not in K or (K[str(i)]["b"] and khot(i, K[str(i)]))]
-        daur(f"लिखना {phera + 1}", baki, 3600, lambda z: PROMPT + "\n".join(f"=== {i} · {ank(i)}\n{paath(i)}" for i in z), likho, list(AL))
+        daur(f"लिखना {phera + 1}", baki, 3600, lambda z: PROMPT + "\n".join(f"=== {i} · {ank(i)}\n{paath(i)}" for i in z), likho, sorted(AL, key=lambda m: "lite" in m) if phera else list(AL))
         jaan = [i for i in R if K.get(str(i), {}).get("b") and "ok" not in K[str(i)] and not khot(i, K[str(i)], False)]
         daur(f"जाँच {phera + 1}", jaan, 3600, lambda z: JAANCH + "\n".join(f"=== {i} · {ank(i)}\nबात: {K[str(i)]['b']}\nपाठ:\n{paath(i)}" for i in z), parkho, [m for m in reversed(AL)] if phera else AL[1:] + AL[:1])
 _n = lambda x: re.sub(r"[\W_]+", "", x)
@@ -102,6 +103,7 @@ def khot(i, x, jaanch=True):
     if re.search(r"[A-Za-z]{4}|[\u0a80-\u0aff]", b): return "दूसरी लिपि"
     if len(_n(x["s"])) < 8 or _n(x["s"]) not in _n(T): return "सबूत पाठ में नहीं"
     if x["l"] >= len(L): return "पंक्ति का नंबर"
+    if jaanch and x.get("r", 3) < 3: return "फीकी"
     if jaanch and x.get("ok") is False: return "जाँच: " + x.get("k", "")
     return ""
 def chhano():

@@ -973,16 +973,27 @@ HOME = (
     + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>हमारी प्राचीन धरोहर</b><small>कवि-वंश, शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
     + (f'<a class="card srow gdev" href="/sahitya/sohandan-ji/"><span class="n">{ui.ic("book")}</span><span class="ax"><b>शक्ति लीला सागर</b><small>गुरुदेव सोहनदान जी सिंहढायच · {len(SLS)} चिरजाएँ</small></span><i class="cv">›</i></a>' if SLS else "") +
     f'<div class="duo" id="duo">{ACCB}</div>{FOOT}</div>')
+# v144: ★ के बाकी दो हिस्से: छंद (पंक्ति साथ चले) और लोकगीत (माँ की छावली; गाने वाले लोक गायक)
+def _chhand():
+    import paath, kavi_rup as KR; R = {r["id"]: r for r in kosh.load(ROOT)["rows"]}; V = {r[0]: r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8"))}; o = {}
+    for v, x in json.loads((ROOT / "data/chhand-samay/samay.json").read_text(encoding="utf-8")).items():
+        if v in V and v not in band.BAND and x["i"].startswith("k/") and V[v][4] > o.get(x["i"], [0] * 5)[4]: o[x["i"]] = V[v]
+    return [(f'<a class="spt" href="{paath.pata(int(i[2:]))}" data-sun="{i}"><span class="th"><img src="{chitra.yt(r[0], "mqdefault")}" alt="" loading="lazy" decoding="async" width="320" height="180"><i class="pb">{ui.ic("play")}</i><em>{r[3]}</em></span>'
+             f'<b>{e(KR.saaf(R[int(i[2:])]["t"], R[int(i[2:])]["p"]))}</b><small>स्वर: {e(r[2])}</small></a>') for i, r in sorted(o.items(), key=lambda z: -z[1][4])]
+CHD = _chhand()
+_lok = _re.compile("छावल[ीि]|छावळी|chh?avl?i|लोक ?गीत|lok ?geet", _re.I)
+LOK = sorted(((b_, r_) for b_, r_ in ALLB if _lok.search(r_[4]) and not _re.search("कॉमेडी|comedy|status|स्टेटस", r_[4], _re.I)), key=lambda z: (bool(z[0].get("शायद")), -z[1][5]))
+LOKG = [f'<div class="kc">{ytcard(r_[0], r_[1], r_[2], r_[2] + (" · " + vfmt(r_[5]) + " बार सुना" if r_[5] else ""), r_[4], "", r_[4][:70])}</div>' for _, r_ in LOK]
 if SY:  # ★ स्पेशल: एक टैप में चालू, सब लगातार, गायक और माँ से छँटाई
     _kc = collections.Counter(k for n in SPV for k in {x[1] for x in SPV[n]}); _mc = collections.Counter(CN[n]["tags"][0] for n in SPV)
     _tot = sum(SPV[n][0][3] for n in SPV)
     page("/special/", f"★ स्पेशल: गायक के साथ गाएँ — {len(SY)} चिरजाएँ, हरिरस, देवियांण | {NAME}", "एक टैप में चिरजा बजे और गाई जा रही पंक्ति अपने-आप पीली हो। नारायणदान रतनू जी, गोविंददान देपावत जी, कल्याण सिंह पलावत जी, रतनदान बारहठ जी की आवाज़ में।",
          f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>★ स्पेशल</h1><div class="hsub">गायक गाए, पंक्ति साथ चले</div></div>{HZ}</header><div class="wrap" data-sahitya data-special>'
          f'<section class="sphd"><p>किसी भी चित्र को दबाइए। चिरजा बजेगी और गाई जा रही पंक्ति अपने-आप पीली होकर सामने रहेगी।</p><button class="gap" id="spall" type="button">{ui.ic("play")} सब लगातार चलाएँ</button><small id="spn">{len(SY)} चिरजाएँ · {round(_tot / 3600)} घंटे से ज़्यादा</small></section>'
-         f'<nav class="hub" aria-label="स्पेशल के हिस्से"><a href="#spf">चिरजाएँ <small>{len(SY)}</small></a><a href="#spch">छंद और स्तुति</a></nav>'
+         f'<nav class="hub" aria-label="स्पेशल के हिस्से"><a href="#spf">चिरजाएँ <small>{len(SY)}</small></a><a href="#spch">छंद और स्तुति <small>{len(CHD) + 2}</small></a><a href="#splok">लोकगीत <small>{len(LOK)}</small></a></nav>'
          f'<div class="chips spf" id="spf"><button class="chip on" type="button" data-g="">सभी</button>' + "".join(f'<button class="chip" type="button" data-g="{k}">{kav(k, "kav xs")}{e(KAL[k]["नाम"].split(" (")[0].replace(" जी", ""))} <small>{_kc[k]}</small></button>' for k in SPK if _kc.get(k))
          + "".join(f'<button class="chip" type="button" data-mm="{SLUG.get(t_, "mataji")}">{MDN(t_)} <small>{x_}</small></button>' for t_, x_ in _mc.most_common()) + '</div>'
-         f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div><div id="spch">{_sec("छंद और स्तुति")}</div>{GRANTH2}{FOOT}</div>')
+         f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div><div id="spch">{_sec("छंद और स्तुति")}</div>{GRANTH2}<p class="spk2">कवि की पंक्ति बोली जाए, और वही पंक्ति पीली होकर सामने रहे।</p><div class="spg spc">{"".join(CHD)}</div><div id="splok">{_sec("लोकगीत")}</div><p class="spk2">माँ की छावलियाँ: गाँव के जागरण में लोक गायक ढोलक और मंजीरे पर जो गाते आए हैं।</p>{gal(LOKG, "lok", 12)}{FOOT}</div>')
     KURLS.append("/special/")
 page("/", f"{NAME} — जागरण में सब साथ गाएँ 🙏", f"जागरण में चिरजा के बोल अब हर भक्त के मोबाइल में — {len(D)} चिरजाएँ, {len(ALLB):,} वीडियो, हर माँ की चिरजाएँ अलग, महात्मा ईसरदास जी का साहित्य। नंबर बोलिए, सब साथ गाइए। बिना नेट भी चले।",
      _re0.sub(r'<img ([^>]*?)src="(/img/[^"]+)"([^>]*?) loading="lazy"', r'<img \1src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lz="\2"\3', HOME), f'<script type="application/ld+json">{home_ld}</script>')  # v74: नीचे के चित्र पास पहुँचने पर (app.js duurKi)
