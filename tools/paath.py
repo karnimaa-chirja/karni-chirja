@@ -109,6 +109,9 @@ ANK = re.compile(r"(?:^|[।॥|.\s\"”’])\s*[(\[]?([\d०-९]{1,3})[)\]]?\s
 def tukde(T, jodi=False):
     """v118: कई दोहे एक साथ छपे हों तो हर अंक पर एक टुकड़ा → [[पंक्ति का अंक, …], …]; एक ही हो तो [[सब]]. पाठ नहीं बदलता, सिर्फ़ बीच में अर्थ रखने की जगह"""
     O, c = [], []
+    if isinstance(jodi, list):  # v122: paath-niyam.json "पद_बाँटो": हर नया हिस्सा किस पंक्ति से (1 से गिनती)
+        S = [0, *(x - 1 for x in jodi), len(T)]; assert S == sorted(set(S)), f"पद_बाँटो की पंक्तियाँ ग़लत: {jodi}, कुल {len(T)}"
+        return [list(range(a, b)) for a, b in zip(S, S[1:])]
     if jodi and not any(ANK.search(t) for t in T) and len(T) > 4:  # v121: दोहों पर अंक छपे नहीं (paath-niyam.json: दोहे_बिना_अंक): "।।" पर ख़त्म दूसरी पंक्ति पर टुकड़ा
         for j, t in enumerate(T):
             c.append(j)
@@ -124,8 +127,8 @@ def tukde(T, jodi=False):
 
 
 @lru_cache(None)
-def jodi(ROOT, i):
-    return str(i) in json.loads((Path(ROOT) / "data/kosh/paath-niyam.json").read_text()).get("दोहे_बिना_अंक", {})
+def jodi(ROOT, i, n):
+    N = json.loads((Path(ROOT) / "data/kosh/paath-niyam.json").read_text()); return N.get("पद_बाँटो", {}).get(str(i), {}).get(str(n)) or str(i) in N.get("दोहे_बिना_अंक", {})
 
 
 class Rup:
@@ -141,7 +144,7 @@ class Rup:
             s.arth += 1; b.append(1)
         if (s.n, 1) in s.bhav:  # v118: हर दोहे के ठीक नीचे उसका अर्थ
             h = []
-            for k, J in enumerate(tukde([sada(x) for x in L], s.jodi), 1):
+            for k, J in enumerate(tukde([sada(x) for x in L], s.jodi and s.jodi(s.n)), 1):
                 b = s.bhav.get((s.n, k)); t = sada(L[J[0]]); d = i if k == 1 else f"{i}-{k}"
                 if b: assert _nz(t).startswith(b[0]), f"कोश का अर्थ ग़लत दोहे पर: {d} पहरा {b[0]!r}, पंक्ति {t!r}"; s.arth += 1; b.append(1)
                 h.append(f'<div class="gc" id="{d}">{"".join(ln(L[j]) for j in J)}<a class="gn" href="#{d}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else ""))
@@ -207,7 +210,7 @@ def bhav_padho(ROOT, i):
         q = (l.split("|") + [""] * 4)[:5]; n, _, g = q[0][1:].partition(":"); n = tuple(map(int, n.split("."))) if "." in n else int(n); W = [w.strip().split("=", 1) for w in q[2].split(";") if w.strip()]
         assert l[0] == "#" and g.strip() and n not in O and q[1].strip() and all(len(w) == 2 for w in W) and l.count("|") <= 4, f"{f.name} पंक्ति {no}"
         X = [("a", "भावार्थ", q[1]), ("s", "कठिन शब्द", " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)), ("p", "प्रसंग", q[4]), ("v", "विचार", q[3])]
-        O[n] = [_nz(g), "".join(f'<p class="mtl sr-{k}"><b>{t}:</b> {e(x.strip())}</p>' for k, t, x in X if x.strip())]
+        O[n] = [_nz(g.replace("¦", "|")), "".join(f'<p class="mtl sr-{k}"><b>{t}:</b> {e(x.strip())}</p>' for k, t, x in X if x.strip())]
     return O
 
 
@@ -311,7 +314,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
         mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and (i in NIYAM.get("मूल_विचार", ()) or S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार")) else ""  # v81
-        R = Rup(); R.bhav = bhav_padho(ROOT, i); R.jodi = jodi(ROOT, i)
+        R = Rup(); R.bhav = bhav_padho(ROOT, i); R.jodi = lambda n: jodi(ROOT, i, n)
         if R.bhav: srot = srot.replace('<p class="gsrc">', '<p class="gsrc">हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं. ', 1)
         for n, m in enumerate(M, 1):
             h, run = [], []

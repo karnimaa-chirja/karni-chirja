@@ -27,11 +27,11 @@ IKATTHA = 6  # इतने या ज़्यादा दोहों पर 
 
 def dohe(i, C=None):
     """v118: असली गिनती. → [(चाबी "3" या "3.12", [पंक्तियाँ], अर्थ है?)]: एक साथ छपे दोहे अलग-अलग"""
-    B = paath.bhav_padho(ROOT, i); o = []; W = paath.jodi(ROOT, i)
+    B = paath.bhav_padho(ROOT, i); o = []
     for n, L, m in C or chhand(i):
         if f"{i}:{n}" in paath.NIYAM.get("अर्थ_नहीं", {}): continue  # v121: अकेला टुकड़ा जो छंद नहीं (कारण paath-niyam.json में)
-        T = paath.tukde(L, W)
-        if len(T) < 2 or m or (n in B and len(T) < IKATTHA): o += [(str(n), L, m or n in B)] if len(T) < 2 else [(f"{n}.{k}", [L[j] for j in J], True) for k, J in enumerate(T, 1)]
+        W = paath.jodi(ROOT, i, n); T = paath.tukde(L, W)
+        if len(T) < 2 or m or (n in B and len(T) < IKATTHA and not isinstance(W, list)): o += [(str(n), L, m or n in B)] if len(T) < 2 else [(f"{n}.{k}", [L[j] for j in J], True) for k, J in enumerate(T, 1)]
         else: o += [(f"{n}.{k}", [L[j] for j in J], (n, k) in B) for k, J in enumerate(T, 1)]
     return o
 

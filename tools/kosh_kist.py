@@ -7,11 +7,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 import kosh, paath, kosh_arth as K
 paath.load(K.ROOT, kosh.LOC); i = None; D = {}
 for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
-    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L, paath.jodi(K.ROOT, i)), 1)}
+    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L, paath.jodi(K.ROOT, i, n)), 1)}
     elif l.strip():
         n, r = l.split("|", 1); q = (r.split("|") + [""] * 3)[:4]
         assert "—" not in l and l.count("|") <= 4, l[:60]
-        q[1] = "; ".join(w.strip() for w in q[1].split(";")); D[i].append(f"#{n.strip()}:{G[n.strip()]}|" + "|".join(q).rstrip("|"))
+        g = G[n.strip()].replace("|", "¦")  # v122: छंद "||" से शुरू हो तो खंभा अलगाव न बने
+        q[1] = "; ".join(w.strip() for w in q[1].split(";")); D[i].append(f"#{n.strip()}:{g}|" + "|".join(q).rstrip("|"))
 for i, L in D.items():
     r = paath.ROW[i]; N = [l[1:].split(":")[0] for l in L]; assert len(N) == len(set(N)) and not ({n.split(".")[0] for n in N if "." in n} & set(N)), f"{i}: एक ही छंद पर दो अर्थ"
     F = K.ROOT / f"data/kosh/bhav/{i}.txt"; H = {l[1:].split(":")[0]: l for l in F.read_text(encoding="utf-8").splitlines() if re.match(r"#\d", l)} if F.exists() else {}  # पहले से लिखा हुआ मिटे नहीं (किस्तों में लिख सकें)

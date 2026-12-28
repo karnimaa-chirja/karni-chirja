@@ -8,6 +8,8 @@
   python3 tools/karkhana.py kachche [पोस्ट …]        → जहाँ "(पक्का नहीं)" है: छंद + सीताराम जी लाळस के सबदकोस में देखने का पता
   python3 tools/karkhana.py roopantar <पोस्ट> …      → वही रचना संग्रह में दूसरे रूप में (धुंधले शब्द का साफ़ पाठ)
   python3 tools/karkhana.py todo <पोस्ट> …           → इकट्ठा लिखा "(1) … (2) …" अर्थ हर दोहे के नीचे अलग (v118)
+  python3 tools/karkhana.py lambe [कितनी]            → जहाँ 14 से ज़्यादा पंक्तियों का अर्थ आख़िर में इकट्ठा है (v122)
+  python3 tools/karkhana.py baanto <पोस्ट> <छंद> 9,17,25 → लंबी रचना के हिस्से, नया हिस्सा किस पंक्ति से ("4-28/2" = 4 से 28 तक हर दूसरी); फिर अर्थ 1.1|, 1.2|… (v122)
   python3 tools/karkhana.py ginti                     → दोनों गिनतियाँ (मूल रचनाएँ और ज्ञान-कोश)
 सीताराम जी लाळस का राजस्थानी सबदकोस (dsal.uchicago.edu) सिर्फ़ शब्द देखने के लिए, cloud browser में; उसका पाठ सहेजना या साइट पर लगाना मना है (उनकी शर्त)."""
 import collections, json, re, subprocess, sys, unicodedata, urllib.parse
@@ -42,7 +44,8 @@ def paket(*W):
                 z = nf(l)
                 if z in ter and z in dekhi: o.append("[टेर]"); continue
                 dekhi.add(z); o.append(l)
-            print(f"{n}{' [अर्थ है]' if m else ''}| " + " / ".join(o))
+            if len(o) > LAMBA: print(f"⚠ {n}: {len(o)} पंक्तियाँ एक साथ, पहले: karkhana.py baanto {i} {n} <पंक्ति,…>"); print(f"{n}| " + " / ".join(f"[{j}] {l}" if j % 4 == 1 else l for j, l in enumerate(o, 1)))
+            else: print(f"{n}{' [अर्थ है]' if m else ''}| " + " / ".join(o))
             for t in re.split(ALAG, " ".join(x for x in o if x != "[टेर]")):
                 k = B.N(t)
                 if len(k) < 3 or k in mile: continue
@@ -131,6 +134,27 @@ def roopantar(*W):
             if len(L) > 1 or len(K.chhand(q)) < 3: print(q, "⇄", p, paath.ROW[p]["t"][:50], L[:12])
 
 
+LAMBA = 14  # इससे ज़्यादा पंक्तियों पर एक ही अर्थ हो तो पढ़ने वाला भटकता है
+
+
+def lambe(k=40):
+    o = []
+    for f in BH.glob("*.txt"):
+        i = int(f.stem); R = {l[1:].split(":")[0] for l in f.read_text(encoding="utf-8").splitlines() if re.match(r"#\d", l)}
+        o += [(len(L), i, n) for n, L, _ in K.chhand(i) if str(n) in R and len(L) > LAMBA]
+    for z, i, n in sorted(o, reverse=True)[:int(k)]: print(f"{i} #{n} {z} पंक्ति | {paath.ROW[i]['t'][:50]} | {paath.ROW[i]['p']}")
+    print(len(o), "जगह लंबी रचना का अर्थ इकट्ठा")
+
+
+def baanto(i, n, *S):
+    f = ROOT / "data/kosh/paath-niyam.json"; N = json.loads(f.read_text(encoding="utf-8")); P = []
+    for x in ",".join(S).split(","):
+        m = re.fullmatch(r"(\d+)-(\d+)/(\d+)", x); P += range(int(m[1]), int(m[2]) + 1, int(m[3])) if m else [int(x)]
+    L = next(L for a, L, _ in K.chhand(int(i)) if str(a) == n); T = paath.tukde(L, P); assert [L[j] for J in T for j in J] == L
+    N.setdefault("पद_बाँटो", {}).setdefault(i, {})[n] = P; f.write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k, J in enumerate(T, 1): print(f"{n}.{k} ({len(J)}) {L[J[0]]} … {L[J[-1]]}")
+
+
 def ginti():
     K.suchi(); print(subprocess.run([sys.executable, str(ROOT / "tools/saral.py")], capture_output=True, text=True).stdout.strip()[-300:])
 
@@ -142,4 +166,4 @@ if __name__ == "__main__":
         if o.returncode: sys.exit(1)
         jaanch(*o.stdout.split("छंद")[-1].split()); K.suchi()
         p = subprocess.run([sys.executable, str(ROOT / "tools/shuru.py"), "rakho", o.stdout.split("\n")[0].strip()[:120], A[0]], capture_output=True, text=True); print(p.stdout.strip() or "⚠ GitHub पर सहेजा नहीं: " + p.stderr.strip()[-200:])  # v116
-    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "ginti": ginti}[c](*A)
+    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "lambe": lambe, "baanto": baanto, "ginti": ginti}[c](*A)
