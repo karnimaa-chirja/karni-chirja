@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """गहराई (v130): हल्के अर्थ गहरे करने का पूरा काम एक जगह. भीतर kist (halke, lagao, samaan), jod (नाम) और vishay-jodo जुड़े हैं.
   python3 tools/gahrai.py lao [छंद=90]   → अगली रचनाएँ: पूरा पाठ, सूखे छंदों का अभी का अर्थ, जोड़
+  python3 tools/gahrai.py parakho <फ़ाइल> → नए भावार्थ के वे शब्द जो न पाठ में हैं, न पुराने अर्थ में (जोड़ी हुई बात पकड़ने को; लगाने से पहले)
   python3 tools/gahrai.py lagao <फ़ाइल>  → परख, पुराने में मिलाना, लगाना, बही में दर्ज
+  python3 tools/gahrai.py milao          → एक जैसे छंद में गहरा अर्थ ख़ुद पहुँचाना (lagao के अंत में अपने-आप)
   python3 tools/gahrai.py ginti          → कितने छंद देखे, कितने बाकी
 फ़ाइल: "=== पोस्ट", फिर सिर्फ़ बदले छंद: छंद|भावार्थ|नए शब्द=अर्थ|विचार|प्रसंग (ख़ाली खाना = पहले वाला रहे; "-मर्म" = पुराना शब्द हटाओ), और "ठीक: 2 5 7" (देखे, सीधे हैं, जैसे हैं वैसे ठीक).
 हर सूखे छंद पर एक फ़ैसला ज़रूरी: बदला या ठीक. मापदंड docs/arth-gahrai.md."""
@@ -63,6 +65,7 @@ def _lao(n):
 
 
 def lagao(f):
+    parakho(f)  # पहले बाहर के शब्द दिखें, फिर लगे
     N, TH, bhul, i, B, dekhe, waise = {}, {}, [], None, bahi(), {}, []
     for no, l in enumerate(Path(f).read_text(encoding="utf-8").splitlines(), 1):
         if l.startswith("==="): i = int(l.split()[1]); N[i], TH[i] = {}, []
@@ -102,7 +105,47 @@ def lagao(f):
     for i, Q in N.items():
         P = T.likha(i); b = B.setdefault(str(i), {}); b["तारीख"] = time.strftime("%d-%m-%Y", time.gmtime(time.time() + 19800)); b["ठीक"] = sorted({k for k, q in P.items() if sookha(q)} & {*b.get("ठीक", []), *TH[i], *Q}, key=lambda x: [int(y) for y in x.split(".")])
     BAHI.write_text(json.dumps(B, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-    print(f"बही: {len(N)} रचनाएँ, {sum(map(len, N.values())) - len(waise)} छंद गहरे, {sum(map(len, TH.values())) + len(waise)} देखे और ठीक." + (f" लगभग वही लिखा था, इसलिए पुराना रहा: {', '.join(waise)}" if waise else "")); ginti()
+    print(f"बही: {len(N)} रचनाएँ, {sum(map(len, N.values())) - len(waise)} छंद गहरे, {sum(map(len, TH.values())) + len(waise)} देखे और ठीक." + (f" लगभग वही लिखा था, इसलिए पुराना रहा: {', '.join(waise)}" if waise else "")); milao(); ginti()
+
+
+def milao():
+    """एक ही छंद दो रचनाओं में छपा हो तो गहरा अर्थ दोनों में: जहाँ विचार है या जो देखा जा चुका, वहाँ से सूखे जोड़ीदार में"""
+    B = bahi(); G, naya = {}, {}
+    for x in (T.R / "data/kosh/bhav").glob("*.txt"):
+        i = int(x.stem)
+        if i not in paath.ROW: continue
+        C = T.chhand_of(i)
+        for k, q in T.likha(i).items():
+            if k in C and len(z := T.sada_v(C[k][0])) > 20: G.setdefault(z, []).append((i, k, q))
+    for L in G.values():
+        if len({i for i, *_ in L}) < 2: continue
+        S = sorted((x for x in L if x[2][2] or str(x[0]) in B), key=lambda x: (not x[2][2], -len(x[2][0])))
+        for i, k, q in L:
+            if S and sookha(q) and k not in B.get(str(i), {}).get("ठीक", []) and S[0][0] != i: naya.setdefault(i, {})[k] = S[0]
+    if not naya: return print("जोड़ीदार छंद: सब मिले हुए")
+    o = []
+    for i, Q in naya.items():
+        P = T.likha(i)
+        for k, (_, _, q) in Q.items(): P[k] = [q[0], "; ".join(dict.fromkeys(w.strip() for w in (q[1] + ";" + P[k][1]).split(";") if w.strip())), q[2], P[k][3]]
+        o += [f"=== {i}", *("|".join([k, *q]) for k, q in P.items())]
+    out = T.GHAR / "gahra-sab.txt"; out.write_text("\n".join(o) + "\n", encoding="utf-8"); T.lagao(out)
+    for i, Q in naya.items(): b = B.setdefault(str(i), {}); b["ठीक"] = sorted({*b.get("ठीक", []), *(k for k, x in Q.items() if not x[2][2])}, key=lambda x: [int(y) for y in x.split(".")])
+    BAHI.write_text(json.dumps(B, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8"); print("जोड़ीदार छंदों में पहुँचा: " + ", ".join(f"{i} ({len(Q)})" for i, Q in naya.items()))
+
+
+def parakho(f, had=8):
+    """पाठ से बाहर का शब्द अर्थ में न जुड़े: अनजाने शब्द छंद के साथ दिखाओ, फ़ैसला आँख का"""
+    import collections; W = lambda t: re.findall(r"[\u0900-\u0963\u0970-\u097f]+", t); G = collections.Counter()
+    for x in (T.R / "data/kosh/bhav").glob("*.txt"): G.update(T.nf(w)[:5] for q in T.likha(int(x.stem)).values() for w in W(q[0]))
+    n = 0
+    for x in re.split(r"(?m)^=== ", Path(f).read_text(encoding="utf-8"))[1:]:
+        i = int(x.split()[0]); P, C = T.likha(i), T.chhand_of(i)
+        for l in x.splitlines()[1:]:
+            k, *q = l.split("|")
+            if not q or not q[0]: continue
+            a = P.get(k) or P.get(k.split(".")[0]) or [""] * 4; H = T.nf(" ".join(C[k][0]) if k in C else "") + " " + T.nf(" ".join(a + q[1:2]))
+            if z := [w for w in dict.fromkeys(W(q[0])) if len(T.nf(w)) > 2 and G[T.nf(w)[:5]] < int(had) and T.nf(w)[:4] not in H and T.nf(w)[:3] not in H]: n += 1; print(f"{i} #{k}: {', '.join(z)}")
+    print(f"{n} छंदों में बाहर के शब्द. हर एक देखो: दूसरे शब्द में वही बात है तो ठीक; नई बात है तो सुधारकर वही छंद दोबारा लगाओ.")
 
 
 def ginti():
@@ -111,4 +154,4 @@ def ginti():
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
-    paath.load(T.R, kosh.LOC); {"lao": lao, "panna": panna, "lagao": lagao, "ginti": ginti}[sys.argv[1]](*sys.argv[2:])
+    paath.load(T.R, kosh.LOC); {"lao": lao, "panna": panna, "lagao": lagao, "parakho": parakho, "milao": milao, "ginti": ginti}[sys.argv[1]](*sys.argv[2:])
