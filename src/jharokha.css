@@ -51,6 +51,7 @@ button.cth.sp{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--sp2)}button.cth.s
 /* ---------- चिरजा की पंक्ति ---------- */
 ul.list li.cr{display:flex;align-items:center;position:relative}
 ul.list li.cr>a{flex:1;min-width:0;padding:10px 10px 10px 12px}
+.crx{flex:1;min-width:0;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:10px}.crx .t,.crx .tags{display:block}.crx .n{flex:none}
 .t{font-weight:600;line-height:1.38;font-size:16.5px}.tags{font-size:13px;margin-top:2px}
 .n{background:var(--tek);color:var(--mar);width:34px;height:34px;font-size:14.5px}
 ul.list li+li a::before,.crow+.crow::before{left:57px;border-top:1px solid var(--line)}

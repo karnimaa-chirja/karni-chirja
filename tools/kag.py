@@ -49,7 +49,10 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
     gaai = [r for r in suno.KAVI.get(k["id"], []) if r[0] not in alag and r[1]]; kp = lambda i: suno.C["kosh_pata"](i)
     tathy = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in D["तथ्य"])
     jivan = "".join(f'<h3>{e(t)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in P) for t, P in D["जीवन"]).replace("झवेरचंद मेघाणी", MEGH, 1)
-    kv = "".join(f'<li><b>{n}</b><span>{e(t.split(": ")[0]) if ": " in t else "कागवाणी, भाग " + n}<small>{e(t.split(": ", 1)[-1])}{f" · {s}" if s else ""}</small></span></li>' for n, s, t in D["कागवाणी"])
+    bb = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(s))  # v154: हर भाग दबाने पर खुले, अंदर क्या है अपने शब्दों में
+    bnaam = lambda n, t: t.split(": ")[0] if ": " in t else f"कागवाणी, भाग {n}"
+    kv = "".join(f'<details class="akv"><summary><i><svg viewBox="0 0 24 24" aria-hidden="true">{IK().get("book") or parche.P["flower"]}</svg></i><b>{n}. {e(bnaam(n, t))}</b><small>{e(t.split(": ", 1)[-1])}{f" · {s}" if s else ""}</small></summary>'
+                 f'<div class="akl"><div class="kvk">{"".join(f"<p>{bb(x)}</p>" for x in D["भाग_में"][n])}</div></div></details>' for n, s, t in D["कागवाणी"])
     gr = "".join(f'<li><b>{s or "·"}</b><span>{e(n)}{f"<small>{e(t)}</small>" if t else ""}</span></li>' for n, s, t in D["ग्रंथ"])
     def rch(n, bh, j):
         x = f'<a class="kvl" href="{kp(j[1])}">पाठ पढ़ें ›</a>' if j[0] == "k" and kp(j[1]) else sun(j[1], n) if j[0] == "y" and j[1] in R else ""
@@ -65,7 +68,7 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
         + '<nav class="hub" aria-label="इस पेज पर">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '</nav>'
         + KR.dibba("पूरा परिचय और जीवन", f'<div class="kprc kgp"><p>{e(k["परिचय"])}</p><dl>{tathy}</dl></div><article class="kjv" id="jivan">{jivan}</article>')
         + KR.almari(P, "काग की पोथियाँ", ids=' id="rachna"')
-        + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><ul class="kvv">{kv}</ul>' + KR.dibba(f"उनके दूसरे {len(D['ग्रंथ'])} ग्रंथ", f'<ul class="kagl sl">{gr}</ul>')
+        + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><p class="intro">भाग दबाइए, उसमें क्या है वह सरल हिंदी में खुलेगा।</p><div class="akg">{kv}</div>' + KR.dibba(f"उनके दूसरे {len(D['ग्रंथ'])} ग्रंथ", f'<ul class="kagl sl">{gr}</ul>')
         + (f'<h2 class="sec">प्रसिद्ध गीत, यहीं सुनिए</h2><div class="kkb kgr kgt">{"".join(rch(*x) for x in git)}</div>' if git else "")
         + KR.dibba(f"और {len(D['बिना_पाठ'])} गीत, पाठ जुड़ना बाकी", '<div class="kkb kgr">' + "".join(f'<div class="kvk"><h3>{e(n)}</h3><p>{e(t)}</p></div>' for n, t in D["बिना_पाठ"]) + '</div>')
         + suno.patti("दुला भाया काग की मूल आवाज़ में", G["mool"], "kag-mool", 20, ids=' id="awaz"') + player(R)

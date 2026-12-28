@@ -164,6 +164,7 @@
 - `tools/gemini_shayad.py`: 'शायद' वाले मिलान Gemini से जाँचना: वीडियो का शीर्षक 65 चिरजाओं में से किसकी टेर है?
 - `tools/granth_jodo.py`: ग्रंथ जोड़ो (v151): दूसरे खाते से लिखवाए मूल रचनाओं के अर्थ (ZIP की .txt) जाँचकर data/sangrah/bhav/ में मिलाना. मूल पाठ कभी नहीं छूता.
 - `tools/gujarat.py`: v82 — गुजरात और कच्छ: /samaj/kavi/gujarat/ (वहाँ के चारण कवि, कंठ और कहनी वाले, वीडियो) और /samaj/bhuj/ (भुज की पाठशाला).
+- `tools/hisab.py`: पूरा हिसाब (v154): हर काम तीन में से एक खाने में: हो गया / हमारे पास काम / Perplexity से पूछना. कुछ छूटे नहीं, इसकी जाँच भी यहीं
 - `tools/jhalak.py`: v143: हर रचना की झलक: एक ठोस बात और उसी की एक असरदार पंक्ति (data/sangrah/jhalak.txt), ताकि खोलने से पहले ही मन बने.
 - `tools/jod.py`: v127: रचनाओं का आपसी जोड़, पुरानी और नई सब पर एक ही नियम से. हाथ से लिंक नहीं लगते.
 - `tools/kag.py`: v80 — भगत बापू दुला भाया काग का कोश: /sahitya/dula-kag/ (v83 से एक ही पेज: सुनने वाला पेज और रिकॉर्डिंग की सूची भी यहीं).
@@ -230,6 +231,7 @@
 - `docs/dingal-granth/auzar/devicharit.py`: देवी चरित (कविराजा बुधसिंह सिंढायच): path/devi-charit-1-n066-n085.txt → data/sangrah/rachna/budhsingh-sindhayach/ और arth/
 - `docs/dingal-granth/auzar/gajgun.py`: गज गुण रूपक-बंध, पहली किस्त, और "राजस्थान-भारती" 1950 के गीत: path/ → data/sangrah/rachna/… (v94)
 - `docs/dingal-granth/auzar/geet.py`: डिंगळ गीत (1960): path/dingal-geet.txt (पन्ने से पढ़ा पाठ) → data/sangrah/rachna/… और arth/…
+- `docs/dingal-granth/auzar/geet_mewar.py`: प्राचीन राजस्थानी गीत, भाग 1 (1956): path/prachin-geet-1.txt → data/sangrah/rachna/anek-kavi/prachin-geet-mewar.json
 - `docs/dingal-granth/auzar/hamir.py`: हमीर नांम-माला: path/hamir-nammala-*.txt → data/sangrah/rachna/hamirdan-ratnu/hamir-nammala.json और arth/
 - `docs/dingal-granth/auzar/jaitsi.py`: छन्द राउ जइतसी रउ (वीठू सूजा): path/jaitsi-chhand.txt → data/sangrah/rachna/suja-vithu/jaitsi-chhand.json और arth/
 - `docs/dingal-granth/auzar/jhamal.py`: राव इंद्रसिंह री झमाळ (सबळजी सांदू): path/indrasingh-jhamal.txt → data/sangrah/rachna/sabalji-sandu/indrasingh-jhamal.json और arth/…

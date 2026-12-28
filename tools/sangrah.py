@@ -446,7 +446,7 @@ def kavi_sec(pahle=""):
 # v99: विषय से पोथियाँ (मुख्य पेज और /sahitya/)। नई बड़ी रचना आए तो उसका id यहीं जोड़ें
 PATTI = [("कृष्ण, राम और महाभारत", "krishna", ["nagdaman", "veli", "pandav-yashendu-chandrika", "draupadi-vinay", "raghuvar-jas-prakas", "jhamal-radhika-sikh-nakh"]),
          ("माँ की स्तुतियाँ", "shakti-stuti", ["durga-bahattari", "mehai-mahima", "devi-charit", "salgirah-shatak", "karniji-chhand", "chalkanechi-raas", "chalkanechi-jogan", "birwadi-chhand", "avataran-pravada", "chalkanechi-chamunda", "aashapura-mahima"]),
-         ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "gogade-rupak"]),
+         ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "prachin-geet-mewar", "gogade-rupak"]),
          ("नीति और भक्ति", "niti", ["rajiya-ra-duha", "chetavani-ra-chungatya", "santosh-bavani", "moh-mardan", "gangalahari", "kripan-darpan", "vilap-bavani", "bhajan-mahima", "charan-vani-geet", "chhapna-ro-chhand"])]
 def po(r, kavi=True, bibran=False): return f'<a class="po" href="{base(r)}"><span class="pn ch"><b>{e(r["शीर्षक"])}</b></span>' + (f'<small>{e(KV[r["कवि"]]["छोटा"])}</small>' if kavi else f'<small>{e(r["विधा"])} · {ginti(r)}</small>' if bibran else "") + '</a>'
 SAATH = {"krishna": {"krishna", "ram", "mahabharat"}, "shakti-stuti": {"shakti-stuti", "raksha-kavach", "raas"}, "veer-ras": {"veer-ras", "maharana-pratap", "durgadas", "charan-veer"}, "niti": {"niti", "bhakti"}}
