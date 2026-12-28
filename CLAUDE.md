@@ -221,3 +221,7 @@
 - **नया खाता: `tools/shuru.py` के बाद `docs/HAWALA.md`।** एक बार में 100-200 छंद; 40-60 वाली पुरानी सीमा `karkhana.py` के लिए थी, `kist.py lagao` हर बार ख़ुद सहेजता है।
 - रोज़ का औज़ार `tools/kist.py` (`lao`, `lagao`, `pakka`, `haal`, `halke`, `gahra`)।
 - पहले लिखे हल्के अर्थ गहरे करना सिर्फ़ `tools/gahrai.py` से (v130): `lao`, `panna`, `lagao`, `ginti`। देखे हुए छंद की बही `data/kosh/gahrai.json`।
+
+## v131 तक लाइव, काम दूसरे खाते में (28-12-2026, 13:12)
+- विक्रम जी की "लाइव कर दो" v131 तक की है। आगे की किस्तें `redesign` पर; `main` पर फिर उनके साफ़ कहने पर।
+- नया खाता: `tools/shuru.py` → `docs/HAWALA.md` (क्या बाकी, किस क्रम में, कौन-सा औज़ार)। हल्के अर्थ गहरे करने का काम `tools/gahrai.py` से।
