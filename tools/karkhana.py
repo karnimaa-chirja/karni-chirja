@@ -8,6 +8,7 @@
   python3 tools/karkhana.py kachche [पोस्ट …]        → जहाँ "(पक्का नहीं)" है: छंद + सीताराम जी लाळस के सबदकोस में देखने का पता
   python3 tools/karkhana.py roopantar <पोस्ट> …      → वही रचना संग्रह में दूसरे रूप में (धुंधले शब्द का साफ़ पाठ)
   python3 tools/karkhana.py todo <पोस्ट> …           → इकट्ठा लिखा "(1) … (2) …" अर्थ हर दोहे के नीचे अलग (v118)
+  python3 tools/karkhana.py parakh [पोस्ट …]          → सारे लिखे अर्थों की बारीक परख: शब्द ग़लत छंद में, दो बार, पुरानी टिप्पणी (v123)
   python3 tools/karkhana.py lambe [कितनी]            → जहाँ 14 से ज़्यादा पंक्तियों का अर्थ आख़िर में इकट्ठा है (v122)
   python3 tools/karkhana.py baanto <पोस्ट> <छंद> 9,17,25 → लंबी रचना के हिस्से, नया हिस्सा किस पंक्ति से ("4-28/2" = 4 से 28 तक हर दूसरी); फिर अर्थ 1.1|, 1.2|… (v122)
   python3 tools/karkhana.py ginti                     → दोनों गिनतियाँ (मूल रचनाएँ और ज्ञान-कोश)
@@ -56,6 +57,37 @@ def paket(*W):
         print("मिले:", "; ".join([x for x in mile.values() if x][:70])); print("अनजान:", " ".join(an))
 
 
+PURANI = r"एक साथ छपे हैं, इसलिए|अंकों के साथ|अंकों से एक साथ|अर्थ भी एक साथ"  # हिस्सों में बँटने के बाद यह बात सच नहीं रहती
+
+
+def kami(n, q, L, aas=()):
+    """v123: एक छंद के अर्थ की बारीक परख → [भूल, …]"""
+    T = [nf(t) for t in re.split(ALAG + "|-", " ".join(L)) if t]; o = []; dekha = set()
+    for j in q[2].split(";"):
+        a, _, c = j.partition("="); a = a.strip()
+        if not a: continue
+        if nf(a) in dekha: o.append(f"शब्द दो बार: {a}")
+        dekha.add(nf(a)); X = [nf(x) for x in re.split(ALAG + "|-", a) if x]
+        for x in X:
+            if x in nf("".join(L)) and not any(t.strip("_~…:").startswith(x) for t in T) and (len(x) < 5 or any(t.startswith(x) for t in aas)): o.append(f"शब्द किसी और शब्द के बीच से मिला: {a}={c.strip()}")
+        if nf(a) == nf(c): o.append(f"अर्थ की जगह वही शब्द: {a}")
+    if "." in n and re.search(PURANI, q[4]): o.append("पुरानी टिप्पणी: " + q[4][:70])
+    return o
+
+
+def parakh(*W):
+    k = 0
+    for f in sorted(BH.glob("*.txt"), key=lambda f: int(f.stem)):
+        if W and f.stem not in W: continue
+        A = K.chhand(int(f.stem)); C = {str(n): L for n, L, _ in A} | {n: L for n, L, _ in K.dohe(int(f.stem), A)}
+        aas = {nf(t) for L in C.values() for x in L for t in re.split(ALAG + "|-", x) if t}  # यही शब्द पास के छंद में सीधा आया हो तो यहाँ ग़लत बैठा है
+        for l in f.read_text(encoding="utf-8").splitlines():
+            if re.match(r"#\d", l):
+                q = (l.split("|") + [""] * 4)[:5]; n = q[0][1:].split(":")[0]
+                for x in kami(n, q, C.get(n, []), aas): print(f"{f.stem} #{n}: {x}"); k += 1
+    print(k, "भूलें")
+
+
 def jaanch(*W):
     G = apna(); w = lambda x: {B.V(t)[:3] for t in re.split(r"[\s,]+", x) if len(B.V(t)) > 1}; bura = 0
     for i in map(int, W):
@@ -69,6 +101,7 @@ def jaanch(*W):
             L = C[n][0]; H = nf("".join(L)); mul = nf(" ".join(L)); b = q[1]
             if len(b) < .45 * len(" ".join(L)): E.append(f"{n}: अर्थ छोटा ({len(b)}/{len(' '.join(L))}), कोई पंक्ति छूटी?")
             if any(len(nf(x)) > 30 and nf(x) in mul for x in re.split("[।,]", b)): E.append(f"{n}: मूल पंक्ति ही दोहरा दी")
+            E += [f"{n}: {x}" for x in kami(n, q, L)]
             for j in q[2].split(";"):
                 a, _, c = j.partition("="); a = a.strip()
                 if a and not all(nf(x) in H for x in re.split(r"[\s,]+", a)): E.append(f"{n}: शब्द छंद में नहीं: {a}")
@@ -166,4 +199,4 @@ if __name__ == "__main__":
         if o.returncode: sys.exit(1)
         jaanch(*o.stdout.split("छंद")[-1].split()); K.suchi()
         p = subprocess.run([sys.executable, str(ROOT / "tools/shuru.py"), "rakho", o.stdout.split("\n")[0].strip()[:120], A[0]], capture_output=True, text=True); print(p.stdout.strip() or "⚠ GitHub पर सहेजा नहीं: " + p.stderr.strip()[-200:])  # v116
-    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "lambe": lambe, "baanto": baanto, "ginti": ginti}[c](*A)
+    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "lambe": lambe, "baanto": baanto, "parakh": parakh, "ginti": ginti}[c](*A)
