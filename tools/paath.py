@@ -116,6 +116,9 @@ NBX = re.compile(r"([^\s<>]{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,
 ANK = re.compile(r"(?:^|[।॥|.\s\"”’])\s*[(\[]?([\d०-९]{1,3})[)\]]?\s*[।॥|.]*\s*$")
 
 
+TEK = re.compile(r"\W*(?:टेर|टैर)\W")  # v148: छंद के बाद अकेली छपी टेर उसी छंद के साथ, अलग टुकड़ा नहीं
+
+
 def tukde(T, jodi=False):
     """v118: कई दोहे एक साथ छपे हों तो हर अंक पर एक टुकड़ा → [[पंक्ति का अंक, …], …]; एक ही हो तो [[सब]]. पाठ नहीं बदलता, सिर्फ़ बीच में अर्थ रखने की जगह"""
     O, c = [], []
@@ -131,7 +134,7 @@ def tukde(T, jodi=False):
     for j, t in enumerate(T):
         c.append(j)
         if ANK.search(t) and len(re.sub(r"[\W\d_०-९]", "", t)) > 3: O.append(c); c = []
-    if c and O and (T[c[0]].lstrip().startswith("~") or all(len(re.sub(r"[\W\d_०-९]", "", T[j])) < 4 for j in c)): O[-1] += c; c = []
+    if c and O and (T[c[0]].lstrip().startswith("~") or len(c) == 1 and TEK.match(re.sub(r"<[^>]+>", "", T[c[0]])) or all(len(re.sub(r"[\W\d_०-९]", "", T[j])) < 4 for j in c)): O[-1] += c; c = []
     if c: O.append(c)
     return O
 
