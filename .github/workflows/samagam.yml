@@ -1,0 +1,21 @@
+name: charans.org से मिलान ("samagam" branch पर push करते ही)
+# v114: चलाना: git push origin HEAD:refs/heads/samagam → नतीजा उसी branch पर data/kosh/milan/ में (सिर्फ़ पोस्ट के नंबर और गिनती). साइट नहीं बदलती.
+on:
+  push:
+    branches: [samagam]
+permissions:
+  contents: write
+concurrency: samagam
+jobs:
+  milan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/samagam_jaanch.py
+      - run: |
+          git config user.name "मिलान बॉट"
+          git config user.email "noreply@github.com"
+          git add data/kosh/milan
+          git diff --cached --quiet || git commit -qm "charans.org से मिलान की गिनती [skip ci]"
+          git push origin HEAD:samagam
