@@ -20,7 +20,7 @@ TARAH = [("maa", "माँ", "माँ की कथाएँ और परच
          ("seekho", "चर्चा", "सीखिए और समझिए", "book", "छंद-पाठ की कार्यशाला, अलंकार, अर्थ और कवियों पर व्याख्यान")]
 # बड़ी आवाज़ें: (पता, नाम, चेहरा: chitra.kata वाला चुना हिस्सा या None, कोश के कवि का नाम). चेहरा वही, जिस थंबनेल पर या वीडियो के नाम में उनका नाम लिखा है
 AAWAZ = [("dula-kag", "दुला भाया “काग” (मूल आवाज़)", ("ItK8jf8d35M", 405, 114, 134), "दुला भाया “काग”"), ("shaktidan-kaviya", "डॉ. शक्तिदान जी कविया", ("hHWXSbIZZPg", 92, 168, 150), "शक्तिदान कविया"),
-         ("vishandan-bhadresh", "विशनदान जी बारहठ (भादरेश)", None, ""), ("revantdan-koda", "रेवंतदान जी रतनू कोडा", ("iObMS-azoFo", 155, 146, 156), ""),
+         ("vishandan-bhadresh", "विशनदान जी बारहठ (भादरेश)", ("B2m22htJmsQ", 365, 146, 126), ""), ("revantdan-koda", "रेवंतदान जी रतनू कोडा", ("iObMS-azoFo", 155, 146, 156), ""),
          ("girdhardan-dasodi", "गिरधरदान जी रतनू दासोड़ी", ("q6ECZvnLFfg", 248, 132, 124), "गिरधरदान रतनू “दासोड़ी”"), ("ridmaldan-bhiyad", "रिड़मलदान जी बारहठ (भियाड़)", ("F9dGT0b6eiE", 300, 160, 200), ""),
          ("vishandan-bor", "विशनदान जी खिड़िया (बोर चारणान)", ("x5hqcaSBheI", 200, 132, 160), ""), ("gajadan-charan", "डॉ. गजादान चारण “शक्तिसुत”", ("0_Gdewjdd6Q", 246, 166, 176), "डॉ. गजादान चारण “शक्तिसुत”"),
          ("chandidan-lalas", "चण्डीदान जी लाळस “भंवर”", ("86vHZpF5Dw4", 280, 142, 138), ""), ("satyendra-jhorda", "सत्येंद्रसिंह चारण झोरड़ा", ("AeYMQ9NspkI", 426, 134, 84), ""),
@@ -67,6 +67,24 @@ def maa_row(ROOT, sl, nm):
     maa_load(ROOT)
     if sl not in MAAG or not maa_n(sl): return ""
     return f'<a class="card srow adcard" href="{B}maa-{sl}/"><span class="n">{ui.ic("chat")}</span><span class="ax"><b>{nm} की कथाएँ और परचे सुनिए</b><small>{maa_n(sl)} वीडियो · कथावाचक और बातपोश</small></span><i class="cv">›</i></a>'
+
+
+# v142 (विक्रम जी): छंद का वीडियो अपनी माँ के पेज पर भी. शीर्षक में जिस माँ का नाम पहले आए, उसी के पेज पर; व्यक्ति के नाम (करणीदान, चाळकदान, हिंगलाजदान) से नहीं
+MAARX = {"karni": r"कर[णन]ी(?! ?(?:दान|प्रताप))|करनल|मेहाई", "aavad": r"आवड़?(?! ?दान)|तनोट", "hinglaj": r"हिंगला[जय](?! ?दान)", "chalkanechi": r"चा[लळ]़?क ?नेच|चा[लळ]़?कराय", "chandu": r"चंदू", "sonal": r"सोनल", "mogal": r"मोगल", "khodiyar": r"खोडियार|खोडल", "deval": r"देवल ?(?:जी|माता|मा)", "rajal": r"राजल", "saini": r"सैण(?:ल|ी)", "bayan": r"बाणे?श्व|बाण माता|बायण", "indra-baisa": r"इं?न?्?द्र ?(?:बाई|कंवर)"}
+def maa_chhand_suchi(rows, sl):
+    L = []
+    for r in rows:
+        if sl not in MAARX or not r[1] or r[5] not in ("छंद", "गीत", "दूहा", "कविता"): continue
+        P = sorted((m.start(), s) for s, x in MAARX.items() for m in [re.search(x, re.sub(r"\(.*?\)|(?:रचयिता|कवि|स्वर)[^·|]*", "", r[1]))] if m)
+        if P and P[0][1] == sl: L.append(r)
+    return sorted(L, key=lambda r: -r[4])
+def maa_chhand(ROOT, sl):
+    """/mata/<माँ>/ पर: डिंगल छंद, गीत और दोहे, कवियों की आवाज़ में"""
+    return patti("माँ के छंद, कवियों की आवाज़ में", maa_chhand_suchi(R, sl), "", 30).replace(' class="sec"', ' class="sec" id="chhand"', 1)
+# किसी वीर या राजा पर कही रचना: उन्हीं पर लिखी पोथी के नीचे भी ("इन्हीं पर एक और रचना", पाठ एक हो यह ज़रूरी नहीं)
+INHI_PAR = {"bankidas-asiya/mansingh-ra-geet": ["JtfD6rw6VWU"]}
+def inhi_par(i):
+    L = [r for v in INHI_PAR.get(i, []) for r in R if r[0] == v]; return patti("इन्हीं पर और सुनिए", L) if L else ""
 
 
 def bar(n): return f"{C['gin'](n)} बार" if n >= 1000 else ""
@@ -120,7 +138,7 @@ def chehra(s, cls="sp"):
     u, n, x, k = s
     if x: return chitra.kata(x, cls)
     if k: return C["chehra"](k, cls)
-    return f'<span class="{cls} pf">{e(re.sub("^(?:डॉ. |डिंगल )", "", n)[0])}</span>'
+    return kosh.KR.tamga(cls=cls)
 def chhota(n): return re.sub(r"\s*\(.*\)$|\s*[“\"].*$", "", n) if n != "दुला भाया “काग” (मूल आवाज़)" else "दुला भाया काग"
 def spata(s): return "/sahitya/dula-kag/" if s[0] == "dula-kag" else f"{B}{s[0]}/"  # v83: काग बापू का एक ही पेज
 def gol(s): return f'<a class="kvg" href="{spata(s)}">{chehra(s)}<b>{e(chhota(s[1]))}</b><small>{"मूल आवाज़ · " if "मूल" in s[1] else ""}{len(SWAR[s[1]])} वीडियो</small></a>'
@@ -219,7 +237,7 @@ def build(OUT, page, JAI, FOOT, SITE, crumbs):
         hiss = "".join(patti(t[2], P[t[1]], f"{s[0]}-{t[0]}", 10) for t in bada) if len(bada) > 1 else ""
         chh = [r for r in L if not hiss or r[5] not in {t[1] for t in bada}]
         put(f"{B}{s[0]}/", f"{s[1]} — छंद, गीत और बातां सुनिए", f"{s[1]} की आवाज़ में चारण साहित्य: {len(L)} वीडियो।", crumbs((B, "सुनिए"), (None, chhota(s[1])))
-            + f'<div class="santhero">{chehra(s, "sp big")}<div><h2>{e(s[1])}</h2><small>{len(L)} वीडियो</small></div></div>'
+            + kosh.KR.patta(s[1], chehra(s, "sp big"), s[3] or s[1], "", f"{len(L)} वीडियो" + (" · अपनी मूल आवाज़ में" if "मूल" in s[1] else ""))
             + (f'<a class="card srow" href="{ku}"><span class="n">{ui.ic("book")}</span><span class="ax"><b>इनकी रचनाएँ पढ़िए</b><small>पूरा पाठ, परिचय और लेख</small></span><i class="cv">›</i></a>' if ku else "")
             + hiss + ((f'<h2 class="sec">और भी</h2>' if hiss else "") + C["more"]([card(r) for r in chh], f"suno-{s[0]}", 24) if chh else "")
             + (patti("इनकी रचनाएँ और इन पर, दूसरों की आवाज़ में", [r for r in KAVI.get(kkey(s), []) if r[2] != s[1]], s[0] + "-aur", 10) if s[3] else "")

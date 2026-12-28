@@ -262,7 +262,8 @@ if len(set(_MV)) != len(_MV) or set(_MV) & {r[0] for r in _SV}: bad.append("maa-
 for f in [*OUT.rglob("index.html")]:
     w = f.parent.relative_to(OUT).as_posix(); L = _VID.findall(f.read_text(encoding="utf-8"))
     if set(L) & band.BAND: bad.append(f"बंद वीडियो पेज पर: /{w}/ {sorted(set(L) & band.BAND)[:2]}")
-    if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _KAT & set(L): bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_KAT & set(L))[:2]}")
+    _go = _KAT & set(L) - {r[0] for r in suno.maa_chhand_suchi(_SV, w.split("/")[1])} if w.startswith("mata/") else _KAT & set(L)  # v142: माँ के पेज पर उसी माँ के छंद-वीडियो आते हैं
+    if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _go: bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_go)[:2]}")
     if w.startswith(("sahitya", "kosh", "vishay", "samaj")) and w != "sahitya/suno":
         L = _VID.findall(re.sub(r'<button class="yt bj kgs".*?</button>', "", f.read_text(encoding="utf-8"))) if w.startswith("sahitya/dula-kag") else L  # v80: नाम के नीचे का "यहीं सुनिए" ऊपर की पट्टी का ही इशारा है
         d = [v for v in set(L) if L.count(v) > 1 and v in _NAY]
@@ -284,7 +285,7 @@ for f in [*OUT.rglob("*.json"), OUT / "app.js"]:
     if x: bad.append(f"बंद वीडियो डेटा में: {f.relative_to(OUT)} {sorted(x)[:3]}")
 print(f"माँ की कथाएँ: {suno.tn(suno.TARAH[0]) if suno.PRAK else sum(suno.maa_n(sl) for sl, _ in suno.MAA):,} वीडियो, {len(suno.MALA)} कथा-मालाएँ; बंद वीडियो {len(band.BAND)}, साइट पर एक भी नहीं")
 _gz = lambda x: len(__import__("gzip").compress((OUT / x).read_bytes(), 9)) / 1024  # मुख्य पेज और चिरजा-पेज पर साहित्य का बोझ न आए
-for x, m in (("index.html", 19), ("chirja/index.html", 18), ("c/1/index.html", 10), ("app.js", 82), ("app.css", 39), ("sahitya/suno/index.html", 18), ("sahitya/index.html", 12)):
+for x, m in (("index.html", 19), ("chirja/index.html", 18), ("c/1/index.html", 10), ("app.js", 82), ("app.css", 40), ("kavi.css", 8), ("sahitya/suno/index.html", 18), ("sahitya/index.html", 14)):
     if _gz(x) > m: bad.append(f"वज़न बढ़ा: /{x} {_gz(x):.0f} KB (हद {m})")
 print(f"साहित्य सुनिए: {len(_NAY):,} वीडियो, {_jd} जोड़ अपने पाठ पर जाँचे")
 for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"}), ("liveआरती", {"live", "liv", "rti"})):  # app.js rk() जैसी ही चाबी
@@ -385,9 +386,14 @@ if "--quick" not in sys.argv:
             n = g.evaluate("async()=>{const o=[];for(const p of document.querySelectorAll('[data-pt][data-kul]')){const k=+p.dataset.kul;p.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));p.scrollLeft=260;for(let i=0;i<40&&p.children.length<k;i++)await new Promise(r=>setTimeout(r,60));o.push([k,p.children.length])}return o}")
             if len(n) < 8 or any(x != y for x, y in n): bad.append(f"पट्टी पूरी नहीं भरी: {n}")
             g.goto(base + "/kosh/r/2053/"); g.wait_for_timeout(500); DK = "()=>{const v=s=>[...document.querySelectorAll('.gr .mtl'+s)].filter(e=>e.offsetHeight).length;return [v(':not(.sr-s):not(.sr-v):not(.sr-p)'),v('.sr-s')]}"; AP = {}
-            for x in ("0", "b", "1"): g.evaluate("x=>document.querySelector('.arp [data-arth=\"'+x+'\"]').click()", x); g.wait_for_timeout(200); AP[x] = g.evaluate(DK)
+            AP["1"] = g.evaluate(DK)
+            for x, d in (("b", "1"), ("0", "b")): g.evaluate("x=>document.querySelector('.arp [data-arth=\"'+x+'\"]').click()", d); g.wait_for_timeout(200); AP[x] = g.evaluate(DK)  # दोनों चालू → "शब्द व कथा" बंद → "अर्थ" बंद
             if AP["0"] != [0, 0] or not AP["b"][0] or AP["b"][1] or not (AP["1"][0] and AP["1"][1]): bad.append(f"अर्थ के बटन: {AP}")
-            g.evaluate("document.querySelector('.arp [data-arth=\"0\"]').click()"); g.wait_for_timeout(150); g.evaluate("document.querySelector('.gr .arx').click()"); g.wait_for_timeout(150); z = g.evaluate(DK)
+            kx = g.evaluate("()=>{const k=document.querySelectorAll('.gr .kw')[2];k.scrollIntoView({block:'center'});const r=k.getClientRects()[0];return [r.x+r.width/2,r.y+r.height/2,document.documentElement.scrollWidth]}"); g.touchscreen.tap(kx[0], kx[1]); g.wait_for_timeout(250)
+            if kx[2] > 390: bad.append(f"लंबे नाम वाले कवि की रचना {kx[2]}px चौड़ी")
+            kb = g.evaluate("(document.getElementById('kwb')||{}).innerText||''")
+            if "\n" not in kb: bad.append(f"शब्द दबाने पर अर्थ नहीं खुला: {kb!r}")
+            g.evaluate("document.querySelector('.gr .arx').click()"); g.wait_for_timeout(150); z = g.evaluate(DK)
             if not z[0] or z[0] > 2: bad.append(f"एक छंद का अर्थ वाला बटन: {z}")
             g.reload(); g.wait_for_timeout(500)
             if g.evaluate(DK) != [0, 0]: bad.append("अर्थ की पसंद याद नहीं रही")

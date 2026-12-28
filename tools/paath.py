@@ -11,6 +11,7 @@ import band
 import kosh, suno, ui
 
 e = html.escape
+import kavi_rup as KR
 B = "/kosh/r/"
 HAI, ROW, NIYAM, SRC_ID = {}, {}, {}, {}   # पोस्ट → खंड · पोस्ट → कोश की पंक्ति · नियम · charans.org पता → पोस्ट
 LAMBA, BHAG = 45000, 30000              # इतने अक्षर से लंबा लेख भागों में; एक भाग लगभग इतना
@@ -306,12 +307,11 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
         tn = " · ".join(x for x in (e(r["v"]), samay(ak) if ak > 300 else "", f"{vid} वीडियो" if vid else "", f"{chi} चित्र" if chi > 1 else "") if x)
         nx = len(KV[nm]) if nm else 0
         kby = f'<a class="kby" href="{ku}">{S.chehra(S.kavi_dict(nm), "sp xs")}<span>{e(nm)}<small>{f"इनकी {nx} रचनाएँ" if nx > 1 else "परिचय"}</small></span></a>' if nm else ""
-        sir = lambda sub, su: (f'<div class="box binfo gbi pbi"><div class="bhead"><span class="prg">{ui.ic(IK.get(r["v"], "book"))}</span><div><h2>{e(t)}</h2>' + (f'<p class="sub">{sub}</p>' if sub else "") + f'<small class="bcount">{tn}</small></div></div>{kby}'
-                               f'<div class="shr noprint" data-su="{su}" data-st="{e(t + (" — " + nm if nm else ""))}"></div></div>')
+        sir = lambda sub, su: KR.mukh(KR.saaf(t, nm), sub, tn, kby, f'<div class="shr noprint" data-su="{su}" data-st="{e(t + (" — " + nm if nm else ""))}"></div>', bool(sunie) and not sub)
+        sunie = suno.kaam_patti(f"k/{i}", {b["y"] for b in P if "y" in b}).replace('<h2 class="sec">', '<h2 class="sec" id="sunie">', 1)  # v75: इसी रचना की आवाज़ (जो वीडियो पोस्ट में पहले से है, वह नहीं)
         crm = crumbs(("/sahitya/", "साहित्य"), ("/kosh/", "ज्ञान-कोश"), *([(ku, nm)] if nm else [(f"/kosh/vidha/{vg}/", r["v"])]), (None, t))
         # यही रचना साइट पर दूसरे रूप में भी
         yh = YAHAN.get(r["u"].replace(kosh.SRC, "")); yh = f'<a class="card srow" href="{yh}"><span class="n">{ui.ic("diya" if yh.startswith("/c/") else "book")}</span><span class="ax"><b>{"इस चिरजा का गाने वाला पाठ" if yh.startswith("/c/") else "इस ग्रंथ का मुख्य पाठ"}</b><small>{"वीडियो के साथ" if yh.startswith("/c/") else "अर्थ और आवाज़ के साथ"}</small></span><i class="cv">›</i></a>' if yh else ""
-        yh += suno.kaam_patti(f"k/{i}", {b["y"] for b in P if "y" in b})  # v75: इसी रचना की आवाज़ (जो वीडियो पोस्ट में पहले से है, वह नहीं)
         wp = S.lekh_wapas(i); wp = f'<h2 class="sec">इस लेख से जुड़ी मूल रचना</h2>{"".join(S.card(x) for x in wp)}' if wp else ""  # v88
         # विषय-सूची
         H = [(n, j, b) for n, m in enumerate(M, 1) for j, b in enumerate(m) if b.get("h", 9) <= 3 and len(sada(b["x"])) < 140]
@@ -343,9 +343,9 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             nv = ('<div class="nav">' + (f'<a href="{pata(i, n-1)}">← पिछला भाग</a>' if n > 1 else "") + f'<span>{n} / {len(M)}</span>' + (f'<a href="{pata(i, n+1)}">अगला भाग →</a>' if n < len(M) else "") + '</div>') if len(M) > 1 else ""
             tt = t + (f" — भाग {n}" if n > 1 else ""); q = " ".join(" ".join(panktiyan(m)).split())[:150]
             ld = [{"@context": "https://schema.org", "@type": "Article" if r["v"] in ("लेख", "बात", "जीवनी") else "CreativeWork", "headline" if r["v"] in ("लेख", "बात", "जीवनी") else "name": tt, "inLanguage": "en" if re.match(r"^[\x00-\x7f–]+$", t) else "gu" if re.search("[\u0a80-\u0aff]{3}", t) else "hi", "url": SITE + u, **({"author": {"@type": "Person", "name": nm}} if nm else {}), **({"datePublished": r["d"]} if r["d"] else {}), "genre": r["v"], **({"about": [{"@type": "Thing", "name": S.VS[v]["नाम"]} for v in tg if v in S.VS]} if tg else {}), "isAccessibleForFree": True, "isPartOf": {"@type": "WebSite", "name": "करणी माँ की चिरजाएँ", "url": SITE + "/"}}, bc(("साहित्य", "/sahitya/"), ("ज्ञान-कोश", "/kosh/"), (t, u0))]
-            body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(tt)}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
-                    f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{mv if n == 1 else ""}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
-                    + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{srot}{FOOT}</div>')
+            body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(KR.saaf(t, nm) + (f" — भाग {n}" if n > 1 else ""))}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
+                    f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
+                    + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot)}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: {q}", body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
             urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))
         assert all(len(b) == 3 for b in R.bhav.values()), f"कोश का अर्थ बिना छंद के: पोस्ट {i} {[k for k, b in R.bhav.items() if len(b) < 3]}"

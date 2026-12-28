@@ -329,7 +329,10 @@ class Sant:
 
 
 # विक्रम जी का स्थायी नियम: महात्मा ईसरदास जी हमेशा सबसे ऊपर, फिर महाकवि चंद बरदाई
+import kavi_rup as KR
 TEESRA = ""
+CHINH = lambda i: ""  # कवि का सुनहरा चिह्न; KAL = काल और गाँव (build.py, sangrah.py से)
+KAL = lambda i: ""
 KRAM = ["isardas-ji", "chand-bardai", "sohandan-ji", "mahadan-ji", "kesari-singh-ji", "raja-man"]
 def aksh(n):
     """गोल चित्र का अक्षर: उपाधि छोड़कर नाम का"""
@@ -373,7 +376,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     # /sahitya/
     def portrait(sant, cls):
         u = img(f"sant/{sant.id}")
-        return f'<img class="{cls}" src="{u}" alt="{e(sant.name)}" loading="lazy">' if u else f'<span class="{cls} pf">{e(aksh(sant.name))}</span>'
+        return f'<img class="{cls}" src="{u}" alt="{e(sant.name)}" loading="lazy">' if u else KR.tamga(CHINH(sant.id), cls)
 
     def cover(b, cls="cov"):
         u = img(f"granth/{b.id}")
@@ -385,17 +388,16 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     for s in sants:
         _st = s.name.replace("महात्मा ", "").replace(" जी", "").strip().split()[0]  # दूसरे कवि के पन्ने में रखी, पर इन्हीं की लिखी पुस्तक भी गिनें (कवि-पेज जैसी गिनती)
         _nm = [b.d["शीर्षक"] for b in s.books] + [b.d["शीर्षक"] for x in sants if x is not s for b in x.books if not b.parent and _st in b.d.get("रचयिता", "")] + ADHIK_NAAM.get(s.id, [])
-        cards.append(f'<a class="sant" href="/sahitya/{s.id}/">{portrait(s, "sp")}<span class="sx"><b>{e(s.name)}</b>'
-                     f'<small>{f"{len(_nm)} रचनाएँ" if len(_nm) > 1 else "1 रचना"} · {" · ".join(map(e, _nm))}</small></span></a>')
+        cards.append(KR.patt(f"/sahitya/{s.id}/", portrait(s, "sp"), s.name, s.id, f"{len(_nm)} रचनाएँ" if len(_nm) > 1 else "1 रचना", _nm))
     for u_, n_, t_ in AUR:
-        cards.append(f'<a class="sant" href="{u_}"><span class="sp pf">{e(n_[0])}</span><span class="sx"><b>{e(n_)}</b><small>{e(t_)}</small></span></a>')
+        cards.append(KR.patt(u_, KR.tamga(cls="sp"), n_, n_, t_))
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
     if TEESRA: cards.insert(3, TEESRA)  # v80: ईसरदास जी, चंद बरदाई और गुरुदेव सोहनदान जी के बाद काग बापू
     FEAT = ("hariras", "deviyaan")
     fb = [b for fid in FEAT for s_ in sants for b in s_.books if b.id == fid]
     feat = f'<h2 class="sec">महात्मा ईसरदास जी के अमर ग्रंथ</h2>{FEATX}' if fb else ""
-    put("/sahitya/", "साहित्य — महात्मा ईसरदास जी और चारण कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
-        BAN + UPAR + feat + BEECH + f'<h2 class="sec" id="kavi">संत और कवि</h2><div class="sants">{"".join(cards)}</div>{KAVI}<!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
+    put("/sahitya/", "राजस्थानी लोक साहित्य — महात्मा ईसरदास जी और प्राचीन कवियों के ग्रंथ | करणी माँ की चिरजाएँ", "डिंगल और चारण साहित्य: संत, ग्रंथ, छंद — मूल पाठ, व्याख्या और शब्दार्थ सहित।",
+        BAN + UPAR + feat + f'<h2 class="sec" id="kavi">संत और कवि</h2><p class="intro">हमारी प्राचीन धरोहर: जिनकी वाणी से यह भाषा, भक्ति और इतिहास हम तक पहुँचा।</p><div class="kpl">{"".join(cards)}</div>' + BEECH + f'<h2 class="sec" id="sadi">सदी के क्रम में कवि</h2>{KAVI}<!--KOSH-->', back="/", h1="साहित्य व ज्ञान-कोश")
 
     for s in sants:
         own, about = [], []
@@ -423,16 +425,20 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             for ki, k in enumerate(d["खंड"], 1):
                 if "परिचय" in k["शीर्षक"]:
                     intros.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span><span class="tags">{e(d["शीर्षक"])} से</span></span></a>')
+        pk = lambda b: KR.pothi(b.d["शीर्षक"], b.base, book_line(b))
+        apni = [pk(b) for b in s.books if not b.d.get("रचयिता", "") or stem in b.d["रचयिता"]] + [pk(b) for b in other_own] + ADHIK.get(s.id, [])
+        if s.id == "isardas-ji": apni = [x for x in apni if "/hariras/" not in x and "/deviyaan/" not in x]
+        kitaben = (FEATX if s.id == "isardas-ji" else "") + (KR.almari(apni, "इनकी पोथियाँ" if s.id != "isardas-ji" else "और पोथियाँ", ids=' id="rachna"') if apni else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>')
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
-            f'<div class="santhero">{portrait(s, "sp big")}<div><h2>{e(s.name)}</h2>' + (f"<p>{e(s.intro)}</p>" if s.intro else "") +
-            f'<small>{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}</small></div></div>' +
+            KR.patta(s.name, portrait(s, "sp big"), s.id, KAL(s.id), f'{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}') +
+            KR.dibba("पूरा परिचय", (f'<div class="kprc"><p>{e(s.intro)}</p></div>' if s.intro else "") + "".join(intros)) + kitaben +
             (f'<a class="card srow" href="/kalakar/{e(s.meta["कलाकार"])}/"><span class="n">🎤</span><span class="ax"><b>इनकी आवाज़ में सुनें</b><small>कलाकार पेज — इनके गाए सारे वीडियो</small></span><i class="cv">›</i></a>' if s.meta.get("कलाकार") else "") +
             (f'<h2 class="sec">🪔 {e(s.name.replace("महात्मा ", ""))} की आरती व स्तुति</h2><div class="books stuti">{"".join(stuti)}</div>' if stuti else "") +
-            SANTX.get(s.id, "") + (f'<h2 class="sec">रचनाएँ</h2><div class="books">{"".join(own + [bcard(bb, False) for bb in other_own] + ADHIK.get(s.id, []))}</div>' if own else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>') +
+            SANTX.get(s.id, "") +
             (f'<h2 class="sec">इनके बारे में ग्रंथ</h2><div class="books">{"".join(about)}</div>' if about else "") +
             (f'<h2 class="sec">इनके द्वारा संपादित ग्रंथ</h2><div class="books">{"".join(sampadit)}</div>' if sampadit else "") +
-            (f'<h2 class="sec">परिचय</h2><div class="box">{"".join(intros)}</div>' if intros else "") + NICHE.get(s.id, ""),
+            NICHE.get(s.id, ""),
             h1=s.name)
 
         for b in s.books:
@@ -486,7 +492,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                    ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
-                     f'<div class="box binfo"><div class="bhead">{cover(b, "cov sm")}<div>{head}<small class="bcount">{e(book_line(b))}</small></div></div>' +
+                     f'<div class="box binfo mukh">{head.replace("<h2>", """<h2 class="pn ch mk"><b>""", 1).replace("</h2>", "</b></h2>", 1)}<small class="bcount">{e(book_line(b))}</small><div class="mkr"><a class="kby" href="/sahitya/{s.id}/">{portrait(s, "sp xs")}<span>{e(s.name)}</span></a></div>' +
                      '<details class="bmeta"><summary>ग्रंथ परिचय</summary><div class="meta">' + "".join(info) + "</div></details>" + f'<div class="shr noprint" data-su="{b.base}" data-st="{e(d["शीर्षक"])} — {e(s.name)}"></div>' + "</div>" + abtn(b) + sbtn(b) + tabs + next_books(b))
             bc = lambda *items: {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n_, "item": SITE_ + u_} for i, (n_, u_) in enumerate(items)]}
             book_ld = {"@context": "https://schema.org", "@type": "Book", "name": d["शीर्षक"], "alternativeHeadline": d.get("उपशीर्षक", ""), "inLanguage": ["raj", "hi"],

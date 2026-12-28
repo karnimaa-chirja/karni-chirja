@@ -204,7 +204,9 @@ SPR = _spkram()
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
 # v74: हर चीज़ की अपनी मुहर (पहले एक ही थी, तो एक पंक्ति बदलने पर सब कुछ दोबारा उतरता था). JSON की मुहरें version.json में
 _mh = lambda *f_: hashlib.sha1(b"".join((OUT / x_).read_bytes() for x_ in f_)).hexdigest()[:8]
-CSS_V, JS_V = _mh("app.css"), _mh("app.js"); ASSET_V = hashlib.sha1((CSS_V + JS_V).encode()).hexdigest()[:8]
+(OUT / "kavi.css").write_text(ui.min_css((ROOT / "src/kavi.css").read_text(encoding="utf-8")), encoding="utf-8")
+CSS_V, JS_V = _mh("app.css"), _mh("app.js"); KCSS_V = _mh("kavi.css"); ASSET_V = hashlib.sha1((CSS_V + JS_V).encode()).hexdigest()[:8]
+KCSS = f'<link rel="stylesheet" href="/kavi.css?v={KCSS_V}">'
 def _extra(c):
     x = {}
     if c["n"] in SY: x["sy"] = SY[c["n"]]
@@ -344,14 +346,14 @@ def page(path, title, desc, body, extra_head="", og=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(ot)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="alternate" type="application/atom+xml" title="{NAME}: नई रचनाएँ" href="/feed.xml">
-<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{pre}{GA_HEAD}{GSC if path == "/" else ""}{extra_head}
+<link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{KCSS if path.split("/")[1] in ("sahitya", "kosh", "vishay", "samaj") else ""}{pre}{GA_HEAD}{GSC if path == "/" else ""}{extra_head}
 <script>if(/github\.io$/.test(location.hostname))location.replace("{SITE}"+location.pathname.replace(/^\/[^\/]+/,"")+location.search+location.hash);try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
 </head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={JS_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc, encoding="utf-8")
 OGMAP, OGW, OGH = {f"/c/{c['n']}/": f"/og/c-{c['n']}.jpg" for c in D}, 800, 420  # v43: अपने शेयर-चित्र वाले पते
-OGAUR = [("p-vishay", "seg-sahitya", "चारण साहित्य", "विषय से पढ़ें", "पाबूजी, प्रताप, धरणा, जमर, नीति", False), ("p-samaj", "seg-sahitya", "पहचान और इतिहास", "चारण समाज", "शाखाएँ, गाँव, कवि, पुरखों की तस्वीरें", False), ("p-tasveer", "purani/kesari-singh", "कवि, क्रांतिकारी, पोथियाँ", "पुरखों की तस्वीरें", "बड़ी और साफ़, परिचय के साथ", False), ("p-sahitya", "seg-sahitya", "पुराने कवियों का पूरा पाठ", "चारण साहित्य", "ईसरदास जी से हिंगलाजदान जी तक", False),
+OGAUR = [("p-vishay", "seg-sahitya", "प्राचीन लोक साहित्य", "विषय से पढ़ें", "पाबूजी, प्रताप, धरणा, जमर, नीति", False), ("p-samaj", "seg-sahitya", "पहचान और इतिहास", "चारण समाज", "शाखाएँ, गाँव, कवि, पुरखों की तस्वीरें", False), ("p-tasveer", "purani/kesari-singh", "कवि, क्रांतिकारी, पोथियाँ", "पुरखों की तस्वीरें", "बड़ी और साफ़, परिचय के साथ", False), ("p-sahitya", "seg-sahitya", "पुराने कवियों का पूरा पाठ", "चारण साहित्य", "ईसरदास जी से हिंगलाजदान जी तक", False),
          ("p-special", "karni", "स्पेशल", "गायक गाए, पंक्ति साथ चले", "एक टैप में चालू", True), ("p-jagran", "seg-chirja@66", "जागरण की सूची", "सबके फ़ोन में एक ही क्रम", "खोलिए और साथ गाइए", False),
          ("p-bhav", "aavad", "भाव से चुनें", "जैसा मन का भाव, वैसी चिरजा", "बुलावा, संकट हरण, ओलूँ, आरती", False), ("p-darshan", "page/aarti-darshan@56", "घर बैठे", "लाइव आरती और दर्शन", "करणी माँ, आवड़ माँ, हिंगलाज माँ", False), ("p-kalakar", "seg-chirja@24", "चिरजा गायक", "भजन-सम्राट और चारण कलाकार", "सुनें और साथ गाएँ", False)]
 OGMAP.update({"/sahitya/": "/og/p-sahitya.jpg", "/special/": "/og/p-special.jpg", "/jagran/": "/og/p-jagran.jpg", "/bhav/": "/og/p-bhav.jpg", "/aarti-darshan/": "/og/p-darshan.jpg", "/kalakar/": "/og/p-kalakar.jpg"})
@@ -607,13 +609,13 @@ def _kli(k, halka=True):
     if KAL[k].get("समूह", "चारण") == "चारण":
         return f'<li><a href="/kalakar/{k}/">{kav(k, "kav sm")}<span><span class="t">{"⭐ " if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ""}{e(KAL[k]["नाम"])}</span><span class="tags">{e(jo(KAL[k].get("उपाधि", ""), f"{KCNT[k]} वीडियो"))}</span></span><i class="cv">›</i></a></li>'
     return f'<li><a href="/kalakar/{k}/"><span class="n">{"⭐" if KAL[k].get("⭐") or KAL[k].get("प्राथमिकता", 9) == 1 else ("📺" if KAL[k].get("समूह") == "चैनल" else "🎤")}</span><span><span class="t">{e(KAL[k]["नाम"])}</span><span class="tags">{e(jo(KAL[k].get("उपाधि", ""), f"{KCNT[k]} वीडियो"))}</span></span><i class="cv">›</i></a></li>'
-_kg = [("🎤 चारण कलाकार", [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]), ("📺 चैनल", [k for k in KORDER if KAL[k].get("समूह") == "चैनल"]), ("🎤 अन्य कलाकार", [k for k in KORDER if KAL[k].get("समूह") == "अन्य"])]
+_kg = [("🎤 माँ की वंदना करने वाले कलाकार", [k for k in KORDER if KAL[k].get("समूह", "चारण") == "चारण"]), ("📺 चैनल", [k for k in KORDER if KAL[k].get("समूह") == "चैनल"]), ("🎤 अन्य कलाकार", [k for k in KORDER if KAL[k].get("समूह") == "अन्य"])]
 KSTRIP = lambda ks: '<div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in ks) + '</div>'
 def _kgrp(i, g, ks):
     li = [_kli(k, i > 0 or j >= 30) for j, k in enumerate(ks)]
     ul = lambda x: f'<ul class="list">{"".join(x)}</ul>'
     if i == 0:  # चारण कलाकार हमेशा खुले; पहले 30, बाकी एक टैप पर
-        return f'<h2 class="sec" id="kg0">{g} <small class="cnt">{len(ks)}</small></h2><div class="box kbx">{ul(li[:30])}' + (f'<details class="kdx"><summary>और {len(li) - 30} चारण कलाकार</summary>{ul(li[30:])}</details>' if len(li) > 30 else "") + '</div>'
+        return f'<h2 class="sec" id="kg0">{g} <small class="cnt">{len(ks)}</small></h2><div class="box kbx">{ul(li[:30])}' + (f'<details class="kdx"><summary>और {len(li) - 30} कलाकार</summary>{ul(li[30:])}</details>' if len(li) > 30 else "") + '</div>'
     return f'<details class="box kbx kdg" id="kg{i}"><summary>{g} <small class="cnt">{len(ks)}</small></summary>{ul(li)}</details>'
 _klist = ('<div class="kfs"><input class="kf" id="kfind" type="search" autocomplete="off" placeholder="कलाकार या चैनल का नाम लिखें…" aria-label="कलाकार खोजें"><p class="khead" id="kfc" hidden></p></div>'
           + "".join(_kgrp(i, g, ks) for i, (g, ks) in enumerate(_kg) if ks))
@@ -622,7 +624,7 @@ SAM_V, SAM_S = 40, 2000000
 SAMR = SPK + sorted([k for k in KAL if k not in SPK and KAL[k].get("समूह", "चारण") != "चैनल" and KCNT[k] >= SAM_V and KVIEWS[k] >= SAM_S], key=lambda k: (KAL[k].get("समूह", "चारण") != "चारण", -KVIEWS[k]))
 SAMN = f"जिनके {SAM_V} से ज़्यादा वीडियो हैं और जो {SAM_S // 100000} लाख से ज़्यादा बार सुने गए। गिनती पूरी होते ही नया नाम अपने-आप जुड़ता है।"
 KSAM = "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].split(" (")[0].replace(" जी", ""))}</b><small>{KCNT[k]} वीडियो</small></a>' for k in SAMR if KCNT.get(k))
-page("/kalakar/", f"चिरजा गायक — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ और चारण साहित्य गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
+page("/kalakar/", f"चिरजा गायक — चिरजाएँ सुनें | {NAME}", "करणी माँ की चिरजाएँ और लोक साहित्य गाने वाले कलाकार — उनकी आवाज़ में सुनें, पाठ साथ पढ़ें।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>🎤 चिरजा गायक</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya><section class="wal"><h2>भजन-सम्राट</h2><p>{SAMN}</p><div class="ksam">{KSAM}</div></section>{_klist}{FOOT}</div>')
 KURLS.append("/kalakar/")
@@ -667,7 +669,7 @@ for k in KORDER:
     _sp = sum(1 for n in SPV if any(y[1] == k for y in SPV[n])); _nm = e(v["नाम"])
     _hero = (f'<section class="wal ksh">{kav(k, "kav lg")}<div><h1>{_nm}</h1><p>{e(" · ".join(x_ for x_ in (v.get("उपाधि", ""), f"{len(mine)} वीडियो", f"{vfmt(KVIEWS[k])} बार सुने गए" if KVIEWS[k] >= 1000 else "") if x_))}</p>'
              f'<div class="smb"><button class="go" type="button" data-pla="">{ui.ic("play")} {"सब लगातार सुनें" if len(mine) > 1 else "सुनें"}</button>' + (f'<a href="/special/?g={k}">★ साथ गाएँ</a>' if _sp and k in SPK else "") + '</div></div></section>')
-    page(f"/kalakar/{k}/", " — ".join(x_ for x_ in (v["नाम"], v.get("उपाधि", "")) if x_) + f" | चिरजा | {NAME}", v["नाम"] + (f" ({v['उपाधि']})" if v.get("उपाधि") else "") + f" की आवाज़ में {(MDN(_tm[0][0][0]) + ' की ') if _tm else ''}चिरजाएँ और चारण साहित्य: {len(mine)} वीडियो" + (f", जैसे “{_re0.sub(chr(34), '', mine[0][0]['शीर्षक'])[:60].strip()}”" if mine else "") + "। सुनें और पाठ पढ़ें।",
+    page(f"/kalakar/{k}/", " — ".join(x_ for x_ in (v["नाम"], v.get("उपाधि", "")) if x_) + f" | चिरजा | {NAME}", v["नाम"] + (f" ({v['उपाधि']})" if v.get("उपाधि") else "") + f" की आवाज़ में {(MDN(_tm[0][0][0]) + ' की ') if _tm else ''}चिरजाएँ और लोक साहित्य: {len(mine)} वीडियो" + (f", जैसे “{_re0.sub(chr(34), '', mine[0][0]['शीर्षक'])[:60].strip()}”" if mine else "") + "। सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<div class="h1">{"चैनल" if v.get("समूह") == "चैनल" else "चिरजा गायक"}</div></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>{_hero}'
          + (f'<a class="card srow" href="{v["साहित्य"]}"><span class="n">📖</span><span class="ax"><b>इनकी रचनाएँ पढ़ें — साहित्य</b><small>आरती, वांणी और दूसरी रचनाएँ</small></span><i class="cv">›</i></a>' if v.get("साहित्य") else "") + f'{read_}{html_}{same_}' + (f'<h2 class="sec">किस माँ की कितनी</h2>{_mchips(mine)}' if _mchips(mine) else "") + others + f'{NAK.kalakar(v)}{FOOT}</div>',
@@ -808,9 +810,9 @@ for (nm, sl), l in MATA.items():
     msh_ = (f'<section class="mshare mkm" data-su="/mata/{sl}/" data-st="{MDN(nm)} — चिरजाएँ व स्तुतियाँ" data-sx="{e(_sx)}">'
             f'<button class="go" type="button" data-pla="">{ui.ic("play")} सब सुनें</button>' + (f'<a class="spa" href="/special/?m={sl}">★ साथ गाएँ</a>' if _spn > 1 else "")
             + f'<button class="ib wa" type="button" data-sh="wa" aria-label="यह पेज WhatsApp पर भेजें">{ui.ic("wa")}</button><button class="ib" type="button" data-sh="sheet" aria-label="QR, लिंक और दूसरे ऐप">{ui.ic("share")}</button></section>')
-    page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — चारण कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
+    page(f"/mata/{sl}/", f"{MDN(nm)} — चिरजा व स्तुति | {NAME}", f"{MDN(nm)} की चिरजाएँ और स्तुतियाँ — भक्त कलाकारों की आवाज़ में सुनें, पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/mata/" aria-label="माँ">‹</a><div class="tt">{JAI}<h1>{MDN(nm)}</h1></div>{HZ}</header>'
-         f'<div class="wrap" data-sahitya>{maa_jh(sl, MDN(nm))}{msh_}{hub}{"" if neeche else katha_box(nm, sl)}{top}{vids_}{suno.maa_row(ROOT, sl, MDN(nm))}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{anya_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
+         f'<div class="wrap" data-sahitya>{maa_jh(sl, MDN(nm))}{msh_}{hub}{"" if neeche else katha_box(nm, sl)}{top}{vids_}<!--CHHAND:{sl}-->{suno.maa_row(ROOT, sl, MDN(nm))}{NAK.mata_box(nm, sl, MDN(nm))}{('<a class="card srow adcard" href="/aarti-darshan/' + sl + '/"><span class="n">🪔</span><span class="ax"><b>लाइव आरती दर्शन — ' + MDN(nm) + '</b><small>' + str(len(ADG[(nm, sl)])) + ' वीडियो · नए पहले</small></span><i class="cv">›</i></a>') if (nm, sl) in ADG else ""}{sah_}{anya_}{dham_box(nm)}<h2 class="sec">और देवी शक्तियाँ</h2>{mstrip(sl)}{FOOT}</div>',
          crumb_ld(("माँ का गुणगान", "/mata/"), (MDN(nm), f"/mata/{sl}/")))
     KURLS.append(f"/mata/{sl}/")
 def mimg(sl):
@@ -953,9 +955,9 @@ HOME = (
     + _sec("माँ का गुणगान", "/mata/", f"सभी {len(MORDER)}") + MAAS
     + (_sec("करणी माँ के परचे", "/mata/karni/charitra/", f"सभी {len(_KP)}") + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "")
     + '<div id="hfav"></div>' + hot_html() + DOORS
-    + _sec("चारण कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:48])
+    + _sec("माँ की वंदना करने वाले कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:48])
     + _sec("पुराने कवियों की पोथियाँ", "/sahitya/", "सब") + HBOOKS
-    + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>चारण समाज</b><small>शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
+    + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>हमारी प्राचीन धरोहर</b><small>कवि-वंश, शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
     + (f'<a class="card srow gdev" href="/sahitya/sohandan-ji/"><span class="n">{ui.ic("book")}</span><span class="ax"><b>शक्ति लीला सागर</b><small>गुरुदेव सोहनदान जी सिंहढायच · {len(SLS)} चिरजाएँ</small></span><i class="cv">›</i></a>' if SLS else "") +
     f'<div class="duo" id="duo">{ACCB}</div>{FOOT}</div>')
 if SY:  # ★ स्पेशल: एक टैप में चालू, सब लगातार, गायक और माँ से छँटाई
@@ -964,9 +966,10 @@ if SY:  # ★ स्पेशल: एक टैप में चालू, स�
     page("/special/", f"★ स्पेशल: गायक के साथ गाएँ — {len(SY)} चिरजाएँ, हरिरस, देवियांण | {NAME}", "एक टैप में चिरजा बजे और गाई जा रही पंक्ति अपने-आप पीली हो। नारायणदान रतनू जी, गोविंददान देपावत जी, कल्याण सिंह पलावत जी, रतनदान बारहठ जी की आवाज़ में।",
          f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>★ स्पेशल</h1><div class="hsub">गायक गाए, पंक्ति साथ चले</div></div>{HZ}</header><div class="wrap" data-sahitya data-special>'
          f'<section class="sphd"><p>किसी भी चित्र को दबाइए। चिरजा बजेगी और गाई जा रही पंक्ति अपने-आप पीली होकर सामने रहेगी।</p><button class="gap" id="spall" type="button">{ui.ic("play")} सब लगातार चलाएँ</button><small id="spn">{len(SY)} चिरजाएँ · {round(_tot / 3600)} घंटे से ज़्यादा</small></section>'
+         f'<nav class="hub" aria-label="स्पेशल के हिस्से"><a href="#spf">चिरजाएँ <small>{len(SY)}</small></a><a href="#spch">छंद और स्तुति</a></nav>'
          f'<div class="chips spf" id="spf"><button class="chip on" type="button" data-g="">सभी</button>' + "".join(f'<button class="chip" type="button" data-g="{k}">{kav(k, "kav xs")}{e(KAL[k]["नाम"].split(" (")[0].replace(" जी", ""))} <small>{_kc[k]}</small></button>' for k in SPK if _kc.get(k))
          + "".join(f'<button class="chip" type="button" data-mm="{SLUG.get(t_, "mataji")}">{MDN(t_)} <small>{x_}</small></button>' for t_, x_ in _mc.most_common()) + '</div>'
-         f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div>{_sec("महात्मा ईसरदास जी की वाणी")}{GRANTH2}{FOOT}</div>')
+         f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div><div id="spch">{_sec("छंद और स्तुति")}</div>{GRANTH2}{FOOT}</div>')
     KURLS.append("/special/")
 page("/", f"{NAME} — जागरण में सब साथ गाएँ 🙏", f"जागरण में चिरजा के बोल अब हर भक्त के मोबाइल में — {len(D)} चिरजाएँ, {len(ALLB):,} वीडियो, हर माँ की चिरजाएँ अलग, महात्मा ईसरदास जी का साहित्य। नंबर बोलिए, सब साथ गाइए। बिना नेट भी चले।",
      _re0.sub(r'<img ([^>]*?)src="(/img/[^"]+)"([^>]*?) loading="lazy"', r'<img \1src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lz="\2"\3', HOME), f'<script type="application/ld+json">{home_ld}</script>')  # v74: नीचे के चित्र पास पहुँचने पर (app.js duurKi)
@@ -1036,7 +1039,7 @@ def vsun(v):
     if v not in _vb: return f'<div class="kc">{kosh.ytbtn(v)}</div>'
     b_, r_ = _vb[v]; return f'<div class="kc">{vtile(b_, r_, r_[2])}<span class="kmeta"><a href="/kalakar/{r_[1]}/">इनके सब वीडियो ›</a></span></div>'
 SANG = sangrah.build(ROOT, OUT, page, JAI, FOOT, img, SITE, {sl: MDN(nm) for nm, sl in MORDER}, vsun, vpatti)
-for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.card(r_, False) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
+for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.po(r_, False, True) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
 _sr = [r_ for r_ in kosh.load(ROOT)["rows"] if "सोहनदान जी सिढायच" in r_["p"] and sangrah.nahi(r_)]
 for k_ in ("chand-bardai", "mahadan-ji", "sohandan-ji"): sahitya.NICHE[k_] = vpatti(f"/sahitya/{k_}/")
 sahitya.NICHE["sohandan-ji"] += kosh.hissa(_sr, "इनकी और रचनाएँ", 6, False)
@@ -1045,8 +1048,12 @@ sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रच�
     '<nav class="hub" aria-label="इस पेज पर"><a href="#granth">ग्रंथ</a><a href="#stuti">माँ की स्तुतियाँ</a><a href="#kavi">कवि</a><a href="#vishay">विषय</a><a href="/samaj/">समाज</a><a href="#kosh">ज्ञान-कोश</a></nav>')
 sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.pattiyan() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
-sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">'); sahitya.BEECH += suno.dwar()
-sahitya.KAVI = sangrah.kavi_sec(); sahitya.TEESRA = sangrah.kag.tile(sangrah, sangrah.KV["dula-kag"])  # v80
+sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">')
+for f_ in (OUT / "mata").glob("*/index.html"):  # v142: माँ के छंद-वीडियो (suno माँ के पेज के बाद तैयार होता है)
+    h_ = f_.read_text(encoding="utf-8")
+    if "<!--CHHAND:" in h_: f_.write_text(_re0.sub(r"<!--CHHAND:([\w-]+)-->", lambda m_: ui.emo(_patti.kaato(suno.maa_chhand(ROOT, m_[1]), OUT)), h_), encoding="utf-8")
+sahitya.CHINH = sangrah.chinh; sahitya.KAL = lambda i_: " · ".join(x_ for x_ in (sangrah.KV[i_]["काल"], (sangrah.KV[i_].get("गाँव") or "")) if x_) if i_ in sangrah.KV else ""
+sahitya.KAVI = sangrah.kavi_sec() + suno.dwar(); sahitya.TEESRA = sangrah.kag.tile(sangrah, sangrah.KV["dula-kag"])  # v80
 SAH = sahitya.build(ROOT, OUT, page, JAI, FOOT, img, SITE)
 SANG += suno.build(OUT, page, JAI, FOOT, SITE, sahitya.crumbs)
 kosh.BAN = pban("kosh")
@@ -1074,7 +1081,7 @@ _ent += [["page", "/pasand/", "मेरी पसंद", "पसंद के 
 # v29: ज्ञान-कोश अब साहित्य के अंदर — /sahitya/ में संतों के नीचे कोश की टाइलें अपने-आप
 _sp = OUT / "sahitya/index.html"
 if _sp.exists() and kosh.TILES:
-    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">चारण समाज</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
+    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">हमारी प्राचीन धरोहर</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
         + '</div><h2 class="sec" id="kosh">📚 ज्ञान-कोश</h2><p class="intro">आज के और पुराने कवियों की रचनाएँ, इतिहास के लेख और जीवनियाँ, सब पूरे पाठ के साथ।</p>'
         + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>'), 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव

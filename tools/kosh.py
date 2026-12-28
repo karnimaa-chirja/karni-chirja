@@ -118,7 +118,9 @@ def pate(ROOT):
 
 
 MOD = {}
-KAVI_X = lambda n, rs: ""  # कवि-पेज के ऊपर: इनके विषय (sangrah.py देता है)
+import sys, kavi_rup as KR
+CHEHRA = lambda n: ""  # कवि का चेहरा या चिह्न (sangrah.py देता है)
+KAVI_X = lambda n, rs: ("", "")  # कवि-पेज के ऊपर: इनके विषय (sangrah.py देता है)
 
 
 def build(ROOT, OUT, page, JAI, FOOT):
@@ -198,9 +200,11 @@ def build(ROOT, OUT, page, JAI, FOOT):
         if n in SAHT: continue  # इनका पेज साहित्य में है
         rs = sorted([r for r in R if r["p"] == n], key=lambda r: (r["g"] or "~", r["d"])); ab = BM.get(n, [])
         jv = next((r for r in rs + ab if r["v"] == "जीवनी" and n.split("“")[0].split()[-1] in r["t"]), None)  # कवि का अपना परिचय सबसे ऊपर
-        jv = f'<a class="card srow" href="{LOC[jv["u"].replace(SRC, "")]}"><span class="n">{VICON["जीवनी"]}</span><span class="ax"><b>परिचय</b><small>जीवन, काम, सम्मान और तस्वीरें</small></span><i class="cv">›</i></a>' if jv else ""
-        put(f"/kosh/kavi/{pid[n]}/", n, n, jv + KAVI_X(n, rs) + (by_vidha(rs, False, 12) if rs else "")
-            + (f'<h2 class="sec">इन पर लेख <small class="cnt">{len(ab)}</small></h2><div class="box kbx">{rlist(ab)}</div>' if ab else ""), back="/kosh/kavi/", sub=f"{len(rs)} रचनाएँ" if rs else f"इन पर {len(ab)} लेख")
+        jv = f'<a class="card srow" href="{LOC[jv["u"].replace(SRC, "")]}"><span class="n">{VICON["जीवनी"]}</span><span class="ax"><b>पूरा परिचय</b><small>जीवन, काम, सम्मान और तस्वीरें</small></span><i class="cv">›</i></a>' if jv else ""
+        anya, vid = KAVI_X(n, rs)  # v142: कवि और रचना पहले, वीडियो नीचे, विषय "अन्य जानकारी" में
+        put(f"/kosh/kavi/{pid[n]}/", n, n, KR.patta(n, CHEHRA(n), n, "", f"{len(rs)} रचनाएँ" if len(rs) > 1 else "") + jv + KR.kosh_rachna(rs, sys.modules[__name__])
+            + KR.panne([r for r in ab if r["v"] in KR.PADYA], "इनके सम्मान में लिखा काव्य", sys.modules[__name__], 4, True) + KR.lekhan([r for r in ab if r["v"] not in KR.PADYA], "इन पर लेख", sys.modules[__name__], 6, True)
+            + vid + KR.dibba("अन्य जानकारी: विषय और साथी कवि", anya), back="/kosh/kavi/", sub=f"{len(rs)} रचनाएँ" if rs else f"इन पर {len(ab)} लेख")
 
     # ---------- ग्रंथ ----------
     G = defaultdict(list)

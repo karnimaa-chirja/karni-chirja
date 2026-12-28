@@ -49,6 +49,7 @@ IK = {"sword": '<path d="M19.500 3.500 9 14M19.500 3.500l-1 4.500L10.500 16M19.5
       "dhol": '<path d="M6 6.500C3.800 8 3.800 16 6 17.500h12c2.200-1.500 2.200-9.500 0-11zM6 6.500c2.200 1.500 2.200 9.500 0 11M18 6.500c-2.200 1.500-2.200 9.500 0 11M7.600 8 12 17.500 16.400 8M7.600 16 12 6.500l4.400 9.500"/>',
       "hansi": '<circle cx="12" cy="12" r="8.500"/><path d="M8 10.200c.5-.9 1.700-.9 2.200 0M13.800 10.200c.5-.9 1.700-.9 2.200 0M7.500 13.500c.6 2.500 2.300 4 4.500 4s3.900-1.500 4.500-4z"/>',
       "ga": _ak("ગ"), "la": _ak("ळ")}
+import kavi_rup as KR
 IMAP = {"snake": "saanp"}
 NBX = re.compile(r"(\S{0,16}\s?[॥।|]{1,2}\s*[०-९\d]+\s*[॥।|]{0,2})$")  # "॥४॥" अपने आख़िरी शब्द के साथ रहे
 
@@ -146,9 +147,14 @@ def aksh(n): return re.sub(r"^(महात्मा|महाकवि|ठा�
 
 def kavi_dict(nm):
     """कोश का नाम → कवि (पुराने कवियों का पूरा परिचय, बाकी का सिर्फ़ नाम)"""
-    i = kosh.LINK.get(nm, "").strip("/").split("/"); return KV.get(i[-1]) if i[0] == "sahitya" and i[-1] in KV else dict(id="-", नाम=nm)
+    i = kosh.LINK.get(nm, "").strip("/").split("/"); return KV.get(i[-1]) if i[0] == "sahitya" and i[-1] in KV else dict(id="-", नाम=nm, चेहरा=next((s[2] for s in suno.AAWAZ if s[3] == nm and s[2]), None))
 
 
+def chinh(i):
+    """कवि का सुनहरा चिह्न: उनकी रचनाओं का सबसे बड़ा विषय; कुछ न हो तो कलम"""
+    c = Counter(v for r in KRC.get(i, []) for v in r["विषय"] if v in VS)
+    if not c: return ""
+    k = VS[c.most_common(1)[0][0]]["चिह्न"]; p = parche.P.get(IMAP.get(k, k)) or IK.get(k); return f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>' if p else ""
 def chehra(k, cls="sp"):
     """कवि का गोल चेहरा: पुरानी तस्वीर, नहीं तो अक्षर"""
     f = k.get("फ़ोटो", "")
@@ -156,7 +162,7 @@ def chehra(k, cls="sp"):
     if f and (PUR / f"{f}-chehra.webp").exists():
         return f'<img class="{cls}" src="/img/purani/{f}-chehra.webp" alt="{e(k["नाम"])}" width="240" height="240" loading="lazy" decoding="async">'
     u = IMG(f"sant/{k['id']}")
-    return f'<img class="{cls}" src="{u}" alt="{e(k["नाम"])}" loading="lazy">' if u else f'<span class="{cls} pf">{e(aksh(k["नाम"]))}</span>'
+    return f'<img class="{cls}" src="{u}" alt="{e(k["नाम"])}" loading="lazy">' if u else KR.tamga(chinh(k["id"]), cls)
 
 
 def cov(r, cls="cov"):
@@ -194,7 +200,8 @@ def parichay(r):
     """v77: रचना का छोटा परिचय (हमारे शब्दों में) और लंबी रचना में सीधे किसी छंद पर जाने के बटन"""
     P = "".join(f"<p>{e(x)}</p>" for x in r.get("परिचय", [])) + (f'<p class="mv">{MOOL}</p>' if mool(r) else "")
     J = "".join(f'<a class="chip" href="#c{n}">{n}</a>' for n in range(1, r["छंद"], 50)) if r.get("पुस्तक") and r["छंद"] > 150 and len(r["खंड"]) == 1 else ""
-    return shrey(r) + (f'<div class="box kprc">{P}</div>' if P else "") + (f'<nav class="rtoc chj noprint" aria-label="सीधे इस छंद पर">{J}</nav>' if J else "")
+    k_ = [f'{a} {e(b)}' for a, b in (("अर्थ:", r.get("अर्थकार") or ARTHK.get((r["कवि"], r["id"]), "")), ("संपादक:", (r.get("पुस्तक") or {}).get("संपादक", ""))) if b]
+    return (f'<p class="skr">{" · ".join(k_)}</p>' if k_ else "") + KR.dibba("अन्य जानकारी: परिचय, श्रेय और स्रोत", (f'<div class="kprc">{P}</div>' if P else "") + shrey(r)) + (f'<nav class="rtoc chj noprint" aria-label="सीधे इस छंद पर">{J}</nav>' if J else "")
 
 
 def card(r, kavi=True):
@@ -271,12 +278,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     """सारे नए पेज बनाता है; पते लौटाता है. maa = {slug: नाम}; vcard(vid) → वीडियो का कार्ड; vpatti(पता) → उस कवि की गाई गई रचनाओं की पट्टी"""
     global PUR, IMG, VSTRIP
     PUR, IMG = ROOT / "assets/purani", img
-    MAA.update(maa); load(ROOT); urls, JA = [], []
+    MAA.update(maa); load(ROOT); KR.load(ROOT); urls, JA = [], []
     (OUT / "img/purani").mkdir(parents=True, exist_ok=True)
     for f in PUR.glob("*.webp"): shutil.copy(f, OUT / "img/purani" / f.name)
     purkhe.dhaancha(ROOT, __import__("sys").modules[__name__])
-    K = kosh.load(ROOT)["rows"]; kosh.KAVI_X = lambda n, rs: kavi_x(n, rs) + vpatti(kosh.LINK[n]) + purani.patti(kosh.LINK[n]) + kavi_kosh.saathi(kosh.LINK[n])
+    K = kosh.load(ROOT)["rows"]; kosh.KAVI_X = lambda n, rs: (kavi_x(n, rs) + kavi_kosh.saathi(kosh.LINK[n]), vpatti(kosh.LINK[n]) + purani.patti(kosh.LINK[n]))
 
+    kosh.CHEHRA = kosh_chehra
     jod.sab([*((LOC[r["u"].replace(kosh.SRC, "")], r["t"], r["p"], r["v"], "\n".join([r["t"], *kpaath.panktiyan(P), kpaath.bhav_shabd(ROOT, r["id"])]), [[kpaath.sada(x) for l in b["l"] for x in [l]] for b in P if "l" in b for b in kpaath.dohe_(b)], kosh.LINK.get(r["p"], ""))
                for r in K if r["id"] in kpaath.HAI and nahi(r) for P in [kpaath.khand(ROOT, r["id"])["p"]]),
              *((murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"], KV[r["कवि"]]["छोटा"], r["विधा"], "\n".join([r["शीर्षक"], *(l for x in m["p"] for l in x.get("l", [])), *arth_paath(r, i)]), [x["l"] for x in m["p"] if "l" in x], kbase(r["कवि"])) for r in KRAM() for i, m in enumerate(r["खंड"], 1))])  # v127
@@ -305,10 +313,12 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         about = [r for r in K if r["u"] not in ou and nahi(r) and (r.get("b") in names or r["p"] in names or (rx and re.search(rx, r["t"])))]
         vs = Counter(v for r in KRC[k["id"]] for v in r["विषय"]); ms = [sl for sl in dict.fromkeys(sl for r in KRC[k["id"]] for sl in r["माँ"]) if sl in MAA]
         sm = [q for q in log() if q["सदी"] == k["सदी"] and q["id"] != k["id"]] if not k.get("संकलन") else []; x = rishte(k)
-        return (vpatti(kbase(k["id"])) + purani.patti(kbase(k["id"])) + purkhe.kavi_foto(k) + (f'<h2 class="sec">परिवार, गुरु और साथी</h2>{x}' if x else "")
-                + (f'<h2 class="sec">इनकी रचनाओं के विषय</h2><div class="chips wrapc">{"".join(map(mchip, ms))}{"".join(map(vchip, vs))}</div>' if vs or ms else "")
-                + ("" if k.get("पेज") else kosh.hissa(own, "इनकी और रचनाएँ", 6, False)) + kosh.hissa(about, "इन पर लेख और दूसरे कवियों की रचनाएँ", 6) + jod.zikr(kbase(k["id"]), "जिन रचनाओं में इनका नाम आया", {LOC[r["u"].replace(kosh.SRC, "")] for r in own + about})
-                + shodh.patti(k["id"]) + kavi_kosh.saathi(kbase(k["id"])) + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
+        jud = ((f'<h2 class="sec">परिवार, गुरु और साथी</h2>{x}' if x else "") + (f'<h2 class="sec">इनकी रचनाओं के विषय</h2><div class="chips wrapc">{"".join(map(mchip, ms))}{"".join(map(vchip, vs))}</div>' if vs or ms else "")
+               + jod.zikr(kbase(k["id"]), "जिन रचनाओं में इनका नाम आया", {LOC[r["u"].replace(kosh.SRC, "")] for r in own + about}) + shodh.patti(k["id"]) + kavi_kosh.saathi(kbase(k["id"])))
+        return (("" if k.get("पेज") else KR.kosh_rachna(own, kosh, not KRC[k["id"]] and k["id"] not in PEHLE))
+                + KR.panne([r for r in about if r["v"] in KR.PADYA], "इनके सम्मान में लिखा काव्य", kosh, 4, True) + KR.lekhan([r for r in about if r["v"] not in KR.PADYA], "इन पर लेख", kosh, 6, True)
+                + vpatti(kbase(k["id"])) + purani.patti(kbase(k["id"])) + purkhe.kavi_foto(k) + KR.dibba("अन्य जानकारी: परिवार, विषय, उल्लेख", jud)
+                + (f'<h2 class="sec">{SADI[k["सदी"]]} के दूसरे कवि</h2><div class="hs kvs">{"".join(map(kgol, sm))}</div>' if sm else ""))
 
     for k in KV.values():
         TUK[k["id"]] = tukde(k)
@@ -321,9 +331,9 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
                  ("परिवार", ", ".join(f'<a href="{u}">{e(n)}</a>' for n, u in k.get("परिवार", [])))]
         put(kbase(k["id"]), f'{k["नाम"]} — परिचय और रचनाएँ | साहित्य', f'{k["नाम"]} ({k["काल"]}): {k["परिचय"][:130]}',
             crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"])) +
-            f'<div class="santhero">{chehra(k, "sp big")}<div><h2>{e(k["नाम"])}</h2><small>{len(L)} {"रचनाएँ" if len(L) > 1 else "रचना"}, पूरे पाठ के साथ</small></div></div>'
-            f'<div class="box kprc"><p>{e(k["परिचय"])}</p><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + '</dl>' + (f'<p class="gsrc">{e(k["जानकारी"])}</p>' if k.get("जानकारी") else "") + '</div>'
-            f'<h2 class="sec">रचनाएँ</h2>{cards(L, 12, False)}' +
+            KR.patta(k["नाम"], chehra(k, "sp big"), k["id"], " · ".join(x for x in (k["काल"], k.get("गाँव") or "") if x), f'{len(L)} {"रचनाएँ" if len(L) > 1 else "रचना"}') +
+            KR.dibba("पूरा परिचय", f'<div class="kprc"><p>{e(k["परिचय"])}</p><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + '</dl>' + (f'<p class="gsrc">{e(k["जानकारी"])}</p>' if k.get("जानकारी") else "") + '</div>') +
+            KR.almari([po(r, False, True) for r in L], "इनकी पोथियाँ" if len(L) > 1 else "इनकी पोथी") +
             TUK[k["id"]], "/sahitya/#kavi", k["नाम"], ld=[bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])))])
         ENT.append(["sant", kbase(k["id"]), k["नाम"], " · ".join(x for x in (kal(k), k.get("शाखा", ""), ginr(len(L))) if x), " ".join(["कवि", *k.get("कोश", []), k.get("गाँव", "")])])
 
@@ -354,20 +364,21 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
             return kpaath.chitra_naam(f'<div class="ptx">{bh}' + (f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
-        vh = f'<h2 class="sec">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
+        vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
+        vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')
         def sir(h2, sub, su, st, bhag_=None):
-            return (f'<div class="box binfo gbi"><div class="bhead">{cov(r, "cov sm")}<div><h2>{e(h2)}</h2>' + (f'<p class="sub">{e(sub)}</p>' if sub else "") + f'<small class="bcount">{f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r)}</small></div></div>'
-                    f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a><div class="shr noprint" data-su="{su}" data-st="{e(st)}"></div></div>')
+            return KR.mukh(h2, e(sub), f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r),
+                           f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a>', f'<div class="shr noprint" data-su="{su}" data-st="{e(st)}"></div>', bool(vh) and not bhag_)
         ld = lambda u, nm: [{"@context": "https://schema.org", "@type": "Book" if u == b else "Chapter", "name": nm, "inLanguage": "gu" if re.search("[\u0a80-\u0aff]{3}", r["शीर्षक"]) else "raj", "author": {"@type": "Person", "name": k["नाम"]}, "url": SITE + u}, bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])), (r["शीर्षक"], b))]
         desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + " ".join(l for x in M[0]["p"] for l in x.get("l", []))[:150]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
-            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{vh}{lagao(b, b, M[0], 1)}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{lagao(b, b, M[0], 1)}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} {"अनुच्छेद" if r.get("गद्य") else "छंद"}</span></span><i class="cv">›</i></a></li>'
-        put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a>{vh}<h2 class="sec">विषय-सूची</h2><ul class="list card">'
-            + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+        put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a><h2 class="sec">विषय-सूची</h2><ul class="list card">'
+            + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
             u = f"{b}k/{i}/"
             nav = '<div class="nav">' + (f'<a href="{b}k/{i-1}/">← पिछला भाग</a>' if i > 1 else "") + f'<a href="{b}">सूची</a>' + (f'<a href="{b}k/{i+1}/">अगला भाग →</a>' if i < len(M) else "") + '</div>'
@@ -380,14 +391,14 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     vgol = lambda v: f'<a href="/vishay/{v}/">{ring(VS[v]["चिह्न"])}<b>{e(VS[v]["नाम"])}</b><small>{len(vk[v]) + len(vr[v])}</small></a>'
     for v, L in vk.items():
         V = VS[v]; R_ = vr[v]; ms = [(sl, len(maa_rachna(sl))) for sl in MAA if maa_rachna(sl)] if v == "shakti-stuti" else []; n = len(L) + len(R_)
-        put(f"/vishay/{v}/", f'{V["नाम"]} — चारण साहित्य में', f'{V["नाम"]}: {V["पंक्ति"]} {n} रचनाएँ और लेख, सब पूरे पाठ के साथ।',
+        put(f"/vishay/{v}/", f'{V["नाम"]} — लोक साहित्य में', f'{V["नाम"]}: {V["पंक्ति"]} {n} रचनाएँ और लेख, सब पूरे पाठ के साथ।',
             f'<div class="santhero vhr">{ring(V["चिह्न"], "bd")}<div><h2>{e(V["नाम"])}</h2><p>{e(V["पंक्ति"])}</p></div></div>'
             + (f'<h2 class="sec">माँ के पेज पर पढ़ें और सुनें</h2><div class="chips wrapc">{"".join(mchip(*x) for x in ms)}</div>' if ms else "")
             + suno.vishay(v) + (f'<h2 class="sec">पुराने कवियों की <small class="cnt">{len(R_)}</small></h2>{cards(R_, 6)}' if R_ else "")
             + kosh.by_vidha(L, True, 8) + jod.zikr(f"/vishay/{v}/", "जिन और रचनाओं में नाम आया", {LOC[r["u"].replace(kosh.SRC, "")] for r in L} | {x for r in R_ for x in [base(r), *(murl(r, i) for i in range(1, len(r["खंड"]) + 1))]})
             + f'<h2 class="sec">साथ में देखें</h2><div class="prr vsr">{"".join(map(vgol, V["साथी"]))}</div>', "/vishay/", V["नाम"], f"{n} रचनाएँ", ld=[bc(("विषय", "/vishay/"), (V["नाम"], f"/vishay/{v}/"))])
         ENT.append(["page", f"/vishay/{v}/", V["नाम"], f"विषय · {n} रचनाएँ", "विषय " + V["पंक्ति"]])
-    put("/vishay/", "विषय — चारण साहित्य किस-किस पर", "पाबूजी, महाराणा प्रताप, आऊवा का धरणा, जमर, नीति, बेटी, बरसात: हर विषय की रचनाएँ एक जगह।",
+    put("/vishay/", "विषय — प्राचीन लोक साहित्य किस-किस पर", "पाबूजी, महाराणा प्रताप, आऊवा का धरणा, जमर, नीति, बेटी, बरसात: हर विषय की रचनाएँ एक जगह।",
         '<p class="intro">जिस बात पर पढ़ना हो, वही दबाइए। हर विषय में पुराने कवियों की रचनाएँ पहले, फिर आज के कवि और लेख।</p>'
         + "".join(f'<h2 class="sec">{e(g)}</h2><div class="prr vsr">' + "".join(vgol(v) for v in vk if VS[v]["समूह"] == g) + '</div>' for g in VS["समूह"]), "/sahitya/", "विषय", f"{len(vk)} विषय")
     VSTRIP = '<div class="prr vsr">' + "".join(map(vgol, ("pabuji", "maharana-pratap", "aauwa-dharna", "jamar", "krantikari", "niti", "nari", "ritu"))) + f'</div><p><a class="btn go" href="/vishay/">सभी {len(vk)} विषय</a></p>'
@@ -416,12 +427,15 @@ def ginr(n): return f"{n} रचनाएँ" if n > 1 else "1 रचना"
 def sid(s): return "s-" + "".join(f"{ord(c):x}" for c in s["नाम"].split()[0] if "\u0900" <= c <= "\u097f")[:24]
 
 
+def kosh_chehra(n):
+    """ज्ञान-कोश के कवि: जिनकी अपनी आवाज़ का पेज है, उनका चेहरा उन्हीं के वीडियो से; नहीं तो चिह्न"""
+    x = next((s[2] for s in suno.AAWAZ if s[3] == n and s[2]), None); return chitra.kata(x, "sp big") if x else chehra(kavi_dict(n), "sp big")
 def kavi_sec(pahle=""):
     """/sahitya/ पर: सदी के क्रम में कवि"""
     o = []
     for s, nm in SADI.items():
         L = [k for k in log() if k["सदी"] == s and k["id"] not in PEHLE]
-        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kvs k4">' + "".join(kgol(k, kginti(k)) for k in L) + '</div>')
+        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kpl do">' + "".join(KR.patt(kbase(k["id"]), chehra(k), k["नाम"], k["id"], kginti(k), cls="kh") for k in L) + '</div>')
     for k in KV.values():  # v82: कई कवियों का संग्रह
         if k.get("संकलन"): o.append(f'<h3 class="sdh">कई कवियों के संग्रह</h3>{cards(KRC[k["id"]], 5, False)}')
     return "".join(o) + kavi_kosh.door() + shodh.door()
@@ -432,7 +446,7 @@ PATTI = [("कृष्ण, राम और महाभारत", "krishna", 
          ("माँ की स्तुतियाँ", "shakti-stuti", ["durga-bahattari", "mehai-mahima", "devi-charit", "salgirah-shatak", "karniji-chhand", "chalkanechi-raas", "chalkanechi-jogan", "birwadi-chhand", "avataran-pravada", "chalkanechi-chamunda", "aashapura-mahima"]),
          ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "gogade-rupak"]),
          ("नीति और भक्ति", "niti", ["rajiya-ra-duha", "chetavani-ra-chungatya", "santosh-bavani", "moh-mardan", "gangalahari", "kripan-darpan", "vilap-bavani", "bhajan-mahima", "charan-vani-geet", "chhapna-ro-chhand"])]
-def po(r, kavi=True): return f'<a class="po" href="{base(r)}"><span class="pn ch"><b>{e(r["शीर्षक"])}</b></span>' + (f'<small>{e(KV[r["कवि"]]["छोटा"])}</small>' if kavi else "") + '</a>'
+def po(r, kavi=True, bibran=False): return f'<a class="po" href="{base(r)}"><span class="pn ch"><b>{e(r["शीर्षक"])}</b></span>' + (f'<small>{e(KV[r["कवि"]]["छोटा"])}</small>' if kavi else f'<small>{e(r["विधा"])} · {ginti(r)}</small>' if bibran else "") + '</a>'
 SAATH = {"krishna": {"krishna", "ram", "mahabharat"}, "shakti-stuti": {"shakti-stuti", "raksha-kavach", "raas"}, "veer-ras": {"veer-ras", "maharana-pratap", "durgadas", "charan-veer"}, "niti": {"niti", "bhakti"}}
 def po_kosh(chahiye, n):
     """ज्ञान-कोश की रचनाएँ सुनहरी पोथी के रूप में: कविता ही (लेख, जीवनी नहीं), कम से कम 16 पंक्तियाँ; जिनका अर्थ लिखा है वे पहले, फिर पुराने कवि. एक कवि की चार से ज़्यादा नहीं, ताकि पट्टी में सब दिखें"""

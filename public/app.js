@@ -201,7 +201,7 @@ docOn("click", function (e) { var b = e.target.closest && e.target.closest("[dat
 function applyPrefs() {
 document.documentElement.style.setProperty("--fs", fs + "px");
 var md = store.get("dark", "0"), an = document.getElementById("aan"), w = document.querySelector(".wrap"), z = document.querySelector(".lyr,.gr,.s-title,#flow") ? 1 : Math.min(1.2, Math.max(.9, 1 + (fs - 21) * .02)); if (an) an.style.width = Math.round((fs - 15) / 19 * 100) + "%";
-if (w) { w.style.zoom = z === 1 ? "" : z; w.style.setProperty("--hd", z === 1 ? "" : "calc(71px / " + z + ")"); } // v99: जिस पेज पर लंबा पाठ नहीं, वहाँ पूरी सूची छोटी-बड़ी हो
+if (w) { w.style.zoom = z === 1 ? "" : z; w.style.setProperty("--hd", z === 1 ? "" : "calc(var(--hd0) / " + z + ")"); } // v99: जिस पेज पर लंबा पाठ नहीं, वहाँ पूरी सूची छोटी-बड़ी हो
 [].forEach.call(document.querySelectorAll("[data-md]"), function (b) { b.classList.toggle("on", b.getAttribute("data-md") === md); });
 document.documentElement.classList.toggle("dark", md === "1");
 document.documentElement.classList.toggle("bw", md === "2");
@@ -508,8 +508,8 @@ return '<li><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener
 docOn("click", function (e) { var b = e.target.closest && e.target.closest(".usb,.usbig,.kmic"); if (b) { e.preventDefault(); openSearch("", b.classList.contains("kmic")); } });
 if (!SRC) [].forEach.call(document.querySelectorAll(".kmic"), function (b) { b.remove(); });
 var WASVG = ic("wa");
-var SIG = "\n\n— 🙏 करणी माँ की चिरजाएँ व चारण साहित्य\n" + location.origin + "\nसंकलन: विक्रम चारण · सुझाव: 9509553600";
-var INV = "🌺 हरिरस · देवियांण · करणी माँ की चिरजाएँ — महात्मा ईसरदास जी व चारण साहित्य, सब एक जगह, निःशुल्क। पढ़ें, सुनें, आगे भेजें:\n";
+var SIG = "\n\n— 🙏 करणी माँ की चिरजाएँ व लोक साहित्य\n" + location.origin + "\nसंकलन: विक्रम चारण · सुझाव: 9509553600";
+var INV = "🌺 हरिरस · देवियांण · करणी माँ की चिरजाएँ — महात्मा ईसरदास जी व लोक साहित्य, सब एक जगह, निःशुल्क। पढ़ें, सुनें, आगे भेजें:\n";
 function capT(x, n) { x = (x || "").trim(); if (x.length <= n) return x; var c = x.slice(0, n), i = c.lastIndexOf("\n"); return (i > n * 0.5 ? c.slice(0, i) : c) + "\n…"; }
 function msg(it) {
 var u = location.origin + it.u;
@@ -592,7 +592,7 @@ w.innerHTML = '<div class="shb"><button class="mb shx" type="button" aria-label=
 (/^\/c\/\d+\/$/.test(it.u || "") ? '<button type="button" data-o="jg" class="ojg">' + ic("list") + ' जागरण की सूची में जोड़ें</button>' : "") +
 '<label class="qsite"><input type="checkbox" id="qsite"> पूरी साइट का QR (मुख्य पेज)</label></div>';
 document.body.appendChild(w); document.documentElement.classList.add("shsopen"); ovOpen(closeShs);
-function cur() { return site ? { u: "/", t: "करणी माँ की चिरजाएँ — हरिरस, देवियांण व चारण साहित्य", x: "" } : it; }
+function cur() { return site ? { u: "/", t: "करणी माँ की चिरजाएँ — हरिरस, देवियांण व लोक साहित्य", x: "" } : it; }
 function paint() {
 var c = cur(), url = location.origin + c.u;
 w.querySelector(".sht").textContent = c.t; w.querySelector(".shu").textContent = url.replace(/^https?:\/\//, "");
@@ -2163,7 +2163,7 @@ else if (document.querySelector("[data-offline]")) offlinePage();
 else chirjaList();
 }
 function arVal(p) { var n = !p || p.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "1"); }
-function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function (p) { var v = arVal(p), B = p.querySelectorAll("[data-arth]"); if (v === "b" && B.length < 3) v = "1"; [].forEach.call(B, function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-arth") === v ? "true" : "false"); }); }); }
+function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function (p) { var v = arVal(p), B = p.querySelectorAll("[data-arth]"); [].forEach.call(B, function (x) { x.setAttribute("aria-checked", v === "1" || v === "b" && (B.length < 2 || x.getAttribute("data-arth") === "b") ? "true" : "false"); }); }); }
 function arthOn() { return arVal(document.getElementById("arb")) !== "0"; }
 function applyArth(root) {
 var on = arthOn(); arRang();
@@ -2179,13 +2179,44 @@ if (!chahiye) { if (x) x.remove(); return; }
 if (!x) { x = document.createElement("button"); x.type = "button"; x.className = "arx noprint"; g.appendChild(x); }
 x.setAttribute("aria-expanded", "false"); x.textContent = v === "0" ? "अर्थ" : "शब्द और प्रसंग";
 });
+kwSab();
 }
+var DV = /[\u0900-\u0963\u0970-\u097F\u0A80-\u0AFF]/, KWN = 0;
+function kwJodo(gc, T) { // T: [[शब्द, अर्थ]]
+if (gc._kw) return; gc._kw = 1; var W = document.createTreeWalker(gc, 4), N = [], t;
+while ((t = W.nextNode())) if (!t.parentNode.closest("a,button,.kw,sup")) N.push(t);
+T.sort(function (a, b) { return b[0].length - a[0].length; }).forEach(function (w) {
+for (var i = 0; i < N.length; i++) {
+var s = N[i].nodeValue, p = -1; while ((p = s.indexOf(w[0], p + 1)) >= 0) {
+var z = p + w[0].length; if (p && DV.test(s[p - 1])) continue; if (z < s.length && DV.test(s[z])) { if (w[0].length < 3) continue; while (z < s.length && DV.test(s[z])) z++; if (z - p > w[0].length + 4) continue; }
+var a = N[i].splitText(p), b = a.splitText(z - p), k = document.createElement("span"); k.className = "kw"; k.setAttribute("role", "button"); k.tabIndex = 0; k._a = w; a.parentNode.insertBefore(k, a); k.appendChild(a); N.splice(i + 1, 0, b); KWN++; return;
+}
+}
+});
+}
+function kwSab() {
+[].forEach.call(document.querySelectorAll(".gr .gc"), function (g) {
+for (var n = g.nextElementSibling; n && n.classList.contains("mtl"); n = n.nextElementSibling) if (n.classList.contains("sr-s")) {
+var T = n.textContent.replace(/^[^:]*:\s*/, "").split(" · ").map(function (x) { var i = x.indexOf(" = "); return i > 0 ? [x.slice(0, i).trim(), x.slice(i + 3).trim()] : 0; }).filter(function (x) { return x && x[0]; }); if (T.length) kwJodo(g, T);
+}
+});
+var A = document.querySelector(".arp"); if (KWN && A && !store.get("kwd", "") && !document.querySelector(".kwh")) A.insertAdjacentHTML("afterend", '<p class="kwh">बिंदु वाली रेखा का <u>शब्द</u> दबाइए, अर्थ वहीं खुलेगा</p>');
+}
+function kwBand() { var b = document.getElementById("kwb"); if (b) b.remove(); var o = document.querySelector(".kw.on"); if (o) o.classList.remove("on"); }
+function kwKholo(k) {
+var on = k.classList.contains("on"); kwBand(); if (on) return; k.classList.add("on"); store.set("kwd", "1"); var h = document.querySelector(".kwh"); if (h) h.remove();
+var b = document.createElement("div"); b.id = "kwb"; b.setAttribute("role", "status"); b.innerHTML = "<b></b><span></span>"; b.firstChild.textContent = k._a[0]; b.lastChild.textContent = k._a[1]; document.body.appendChild(b);
+var r = k.getClientRects()[0], w = b.offsetWidth, x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)), neeche = r.top < 170; b.style.left = x + scrollX + "px"; b.style.top = (neeche ? r.bottom + 9 : r.top - b.offsetHeight - 9) + scrollY + "px"; b.classList.toggle("nc", neeche); b.style.setProperty("--tr", r.left + r.width / 2 - x + "px");
+}
+docOn("click", function (e) { var k = e.target.closest && e.target.closest(".kw"); if (k) { e.preventDefault(); e.stopPropagation(); kwKholo(k); } else if (!(e.target.closest && e.target.closest("#kwb"))) kwBand(); });
+docOn("keydown", function (e) { if (e.key === "Escape") kwBand(); else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("kw")) { e.preventDefault(); kwKholo(e.target); } });
 docOn("click", function (e) {
 var x = e.target.closest && e.target.closest(".arx"); if (x) { e.preventDefault(); e.stopPropagation(); var o = x.getAttribute("aria-expanded") !== "true", n = x.closest(".gc").nextElementSibling; x.setAttribute("aria-expanded", o ? "true" : "false"); while (n && n.classList.contains("mtl")) { n.classList.toggle("khul", o); n = n.nextElementSibling; } return; }
 var b = e.target.closest && e.target.closest("[data-arth]"), p = b && b.closest(".arp"); if (!p) return;
 var G = document.querySelectorAll(".gr .gc,.rc,.mool"), i = 0, el = p, U = p.getBoundingClientRect().bottom + 4; while (i < G.length && G[i].getBoundingClientRect().bottom < U) i++; if (i && G[i]) el = G[i]; // जो छंद सामने है, वह अपनी जगह रहे
 var y = el.getBoundingClientRect().top, th = function () { scrollBy(0, el.getBoundingClientRect().top - y); };
-store.set(p.hasAttribute("data-nitya") ? "arth" : "arq", b.getAttribute("data-arth")); applyArth(); applyArt2(); var P = applyArtJ(); if (P) P.then(th); th();
+var K = b.getAttribute("data-arth"), V = arVal(p), do_ = p.querySelectorAll("[data-arth]").length > 1;
+store.set(p.hasAttribute("data-nitya") ? "arth" : "arq", K === "b" ? (V === "0" ? "b" : "0") : V === "1" ? (do_ ? "b" : "0") : "1"); applyArth(); applyArt2(); var P = applyArtJ(); if (P) P.then(th); th();
 });
 docOn("click", function (e) {
 if (!e.target.closest || !document.querySelector("[data-sahitya]")) return;
