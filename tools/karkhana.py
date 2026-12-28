@@ -86,7 +86,11 @@ def kachche(*W):
 
 def katar(k=25):
     P = json.loads((ROOT / "data/kosh/bhav-kram.json").read_text(encoding="utf-8"))["क्रम"]; o = 0
-    for i in P:
+    try: r = subprocess.run(["git", "show", "origin/chalu:halat.json"], cwd=ROOT, capture_output=True, text=True); band = set((json.loads(r.stdout)["काम"] or {}).get("पोस्ट", [])) if r.returncode == 0 else set()
+    except Exception: band = set()
+    YH = json.loads((ROOT / "data/kosh/yahan.json").read_text(encoding="utf-8"))["यहाँ"]
+    for i in P + [i for i in sorted(paath.HAI) if i not in P and paath.ROW[i]["v"] in K.PADYA and paath.ROW[i]["u"].replace(kosh.SRC, "") not in YH]:  # सूची पूरी हो तो आज के कवि
+        if i in band: continue
         C = K.chhand(i); H = paath.bhav_padho(ROOT, i); b = sum(not m and n not in H for n, _, m in C)
         if b: print(i, paath.ROW[i]["t"][:60], "|", paath.ROW[i]["p"], "|", b); o += 1
         if o >= int(k): break
@@ -120,4 +124,5 @@ if __name__ == "__main__":
         o = subprocess.run([sys.executable, str(ROOT / "tools/kosh_kist.py"), A[0]], capture_output=True, text=True); print(o.stdout, o.stderr[-600:])
         if o.returncode: sys.exit(1)
         jaanch(*o.stdout.split("छंद")[-1].split()); K.suchi()
+        p = subprocess.run([sys.executable, str(ROOT / "tools/shuru.py"), "rakho", o.stdout.split("\n")[0].strip()[:120], A[0]], capture_output=True, text=True); print(p.stdout.strip() or "⚠ GitHub पर सहेजा नहीं: " + p.stderr.strip()[-200:])  # v116
     else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "ginti": ginti}[c](*A)

@@ -49,7 +49,7 @@ def dekho(r, a=1, b=9999):
                     else: anj.append(w)
         print(f"#{c}{'✓' if (z, j) in H else ''} {t}" + ("\n   ~ " + "; ".join(sj) if sj else "") + ("\n   ? " + " ".join(anj) if anj else ""))
 def tika(r):
-    f = Path("/home/claude/kaam/padhai") / f"note-{r.replace('/', '__')}.txt"
+    f = (Path(__file__).resolve().parent.parent.parent / "kaam/padhai") / f"note-{r.replace('/', '__')}.txt"
     return f.read_text(encoding="utf-8") if f.exists() else ""
 def paket(*A):
     for r in A:
