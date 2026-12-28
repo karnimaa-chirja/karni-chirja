@@ -1,0 +1,216 @@
+diff --git a/PLAN.md b/PLAN.md
+index 8588066ba1..49c65e1abf 100644
+--- a/PLAN.md
++++ b/PLAN.md
+@@ -1734,3 +1734,14 @@ v103 वाला ही तरीका विक्रम जी ने पस
+ 3. `अर्थ_नहीं` में अब अकेला टुकड़ा भी (`"563:1"`: सुनने के लिंक की सूचना, छंद नहीं)।
+ 4. "चारण हूँ मैं" (530) मूल में एक ही लंबी कविता है, इसलिए अर्थ भी आख़िर में एक साथ।
+ **लाइव:** सिर्फ़ "लाइव कर दो" पर।
++
++## v122: लंबी रचना के हर हिस्से का अपना अर्थ, और अगली किस्त (28-12-2026, 10:17)
++**विक्रम जी:** "जो भी काम करना है टूल बनाकर करना, ताकि बेस्ट तरीके से रिजल्ट आ सके। प्रॉपर प्रॉम्प्ट लिखकर काम करना।"
++**प्रॉम्प्ट:**
++1. **कमी:** मूल में बिना अंक की लंबी कविता एक ही टुकड़ा है, तो उसका अर्थ आख़िर में इकट्ठा जाता है। पढ़ने वाला 100 पंक्ति बाद अर्थ पाता है, और हर पंक्ति का भाव नहीं आता।
++2. **औज़ार `karkhana.py lambe`:** जिन टुकड़ों में 14 से ज़्यादा पंक्तियाँ एक ही अर्थ के ऊपर हैं, उनकी सूची (सबसे लंबी पहले)।
++3. **औज़ार `karkhana.py baanto <पोस्ट> <छंद> <पंक्ति,…>`:** नया हिस्सा किस पंक्ति से शुरू हो, यह `paath-niyam.json` के `पद_बाँटो` में लिखे। पाठ की एक भी पंक्ति न बदले, न आगे-पीछे हो; सिर्फ़ बीच में अर्थ रखने की जगह बने। हिस्सा वहीं टूटे जहाँ भाव या तुक पूरी हो (टेर, गीत का दोहला)।
++4. गिनती सच्ची रहे: बाँटे हुए हिस्सों में जिनका अर्थ नहीं, वे "बाकी" में आएँ।
++5. फिर बने औज़ारों से: पहले 10244 और 530 के हिस्से, फिर कतार से गिरधरदान जी, गजादान जी, जगमाल सिंह जी। हर छंद: पूरा भावार्थ, कठिन शब्द, ज़रूरत पर प्रसंग; जो पक्का नहीं वह "(पक्का नहीं)"।
++6. एक build, एक check, फ़ोन-चित्र, सिर्फ़ `redesign`।
++**लाइव:** सिर्फ़ "लाइव कर दो" पर।
+diff --git a/data/kosh/bhav/10244.txt b/data/kosh/bhav/10244.txt
+index 8834b450f6..109062d533 100644
+--- a/data/kosh/bhav/10244.txt
++++ b/data/kosh/bhav/10244.txt
+@@ -1,4 +1,17 @@
+ # नाहर जसौल नमस्कारणा – कवि शक्तिदान जी कविया (बिराई) · शक्तिदान कविया
+ #1:चावी|चारणों की प्रसिद्ध बातें आपने अनमोल लिखीं। महेचा कुल का राठौड़ नाहर, जसोल में भला जन्मा।|चावी=प्रसिद्ध; अणमोल=अनमोल; महेच=महेचा राठौड़; कमध=राठौड़; जसोल=बाड़मेर का ठिकाना||यह गीत ठाकुर नाहरसिंह जसोल के लिए है, जिन्होंने चारणों की बातें पुस्तक में लिखीं।
+-#2:।।गीत|(1) सूर्यवंशी राव सलखा के पुत्र रावल मल्लीनाथ से मालाणी हुई; भक्तों में सिरमौर रानी रूपांदे को रंग है। (2) माला का पुत्र जगमाल महावीर, रणबंका, जिसकी तलवार से शत्रु-दल शंका खाता था। (3) महेवा राजधानी से चारों ओर छाए, कुल की मर्यादा मानी, दानी राजा कहलाए। (4) माला के कुलधरों ने बहुत अच्छे ठिकाने बसाए, बादल की तरह दान बरसाया, मरुधर में घना यश हुआ। (5) महेचों में जसोल मुकुटमणि, जहाँ शुभ नगाड़े बजे; राजपूती की रीत और भलमनसाहत में सब भाई हैं। (6) वाघ, सवाई, पीथळ, जसवंत, और स्वामिभक्त वैरसल की वीरता का बखान है। (7) जिस कुल में रावल जोरावर ने पुण्य का फल पाया, वहाँ अमरसी के डिंगळ गीत पर न्योछावर दी गई। (8) भाई, भतीजे और पुत्र बड़े भाग्य वाले, कालिख का लेश नहीं; पौरुष और यश से कीर्ति जागी। (9) ठाकुर नाहरसिंह चारणों के हित के लिए प्रसिद्ध हैं; वकील डूँगर गुण बधाओ और पिता की आशीष पाओ। (10) नाहर की रचनाएँ पढ़ीं: कलेजे की कोर से निकली, मोतियों से मढ़ी, बहुत मीठी, हृदय में हिलोर चढ़ी। (11) चारणों की बातें ख्यातों से परखकर खरी लिखीं; सातों सुख जैसी ये बातें युग बीतने पर भी न जाएँगी। (12) आँखों में निर्मल नूर, स्नेही और सज्जन; वचन में अमृत बरसता है, आदर देना दिखाया। (13) अनूठे भाव, वर्णन और चोखी कहावतें देखकर पाठक प्रभाव और प्रेरणा पाए। (14) चारण-आचार का ब्योरा लिखा; दाद देते हुए, नाहर जसोल को नमस्कार, लाखों बलाएँ लेते हैं।|सळखाणी=सलखा का पुत्र; मालाणी=बाड़मेर का इलाक़ा; सिरै=सिरमौर; महाभड़=महावीर; बिजड़=तलवार; सात्रव=शत्रु; घरवट=कुल की रीत; पह=राजा; पयधर=बादल; दत=दान; मुगटामण=मुकुटमणि; त्रंबक=नगाड़ा; सांमधर्मी=स्वामिभक्त; खत्रवाट=क्षत्रिय का धर्म; निछरावळ=न्योछावर; सुतन=पुत्र; काळस=कालिख; अंजस=गर्व; कोरां=कोर; हिलौरां=लहर; ख्यातां=इतिहास की पुस्तकें; इमरत=अमृत; कुरब=आदर; उकत=उक्ति; वारणा=बलाएँ||सारे दोहले मूल में एक साथ छपे हैं, इसलिए अर्थ अंकों के साथ है।
++#2.1:।।गीत|सूर्यवंशी राव सलखा के पुत्र रावल मल्लीनाथ से मालाणी हुई; भक्तों में सिरमौर रानी रूपांदे को रंग है।|सळखाणी=सलखा का पुत्र; मालाणी=बाड़मेर का इलाक़ा; सिरै=सिरमौर||सारे दोहले मूल में एक साथ छपे हैं, इसलिए अर्थ अंकों के साथ है।
++#2.2:माल|माला का पुत्र जगमाल महावीर, रणबंका, जिसकी तलवार से शत्रु-दल शंका खाता था।|महाभड़=महावीर; बिजड़=तलवार; सात्रव=शत्रु; पह=राजा
++#2.3:धरा|महेवा राजधानी से चारों ओर छाए, कुल की मर्यादा मानी, दानी राजा कहलाए।|घरवट=कुल की रीत
++#2.4:माल|माला के कुलधरों ने बहुत अच्छे ठिकाने बसाए, बादल की तरह दान बरसाया, मरुधर में घना यश हुआ।|पयधर=बादल; दत=दान
++#2.5:महवेचाँ|महेचों में जसोल मुकुटमणि, जहाँ शुभ नगाड़े बजे; राजपूती की रीत और भलमनसाहत में सब भाई हैं।|मुगटामण=मुकुटमणि; त्रंबक=नगाड़ा
++#2.6:वाघ|वाघ, सवाई, पीथळ, जसवंत, और स्वामिभक्त वैरसल की वीरता का बखान है।|सांमधर्मी=स्वामिभक्त; खत्रवाट=क्षत्रिय का धर्म
++#2.7:जिण|जिस कुल में रावल जोरावर ने पुण्य का फल पाया, वहाँ अमरसी के डिंगळ गीत पर न्योछावर दी गई।|निछरावळ=न्योछावर
++#2.8:भ्रात|भाई, भतीजे और पुत्र बड़े भाग्य वाले, कालिख का लेश नहीं; पौरुष और यश से कीर्ति जागी।|सुतन=पुत्र; काळस=कालिख; अंजस=गर्व
++#2.9:ठाकुर|ठाकुर नाहरसिंह चारणों के हित के लिए प्रसिद्ध हैं; वकील डूँगर गुण बधाओ और पिता की आशीष पाओ।
++#2.10:नाहर|नाहर की रचनाएँ पढ़ीं: कलेजे की कोर से निकली, मोतियों से मढ़ी, बहुत मीठी, हृदय में हिलोर चढ़ी।|कोरां=कोर; हिलौरां=लहर
++#2.11:लिखी|चारणों की बातें ख्यातों से परखकर खरी लिखीं; सातों सुख जैसी ये बातें युग बीतने पर भी न जाएँगी।|ख्यातां=इतिहास की पुस्तकें
++#2.12:नेणौ|आँखों में निर्मल नूर, स्नेही और सज्जन; वचन में अमृत बरसता है, आदर देना दिखाया।|इमरत=अमृत; कुरब=आदर
++#2.13:निरख|अनूठे भाव, वर्णन और चोखी कहावतें देखकर पाठक प्रभाव और प्रेरणा पाए।|उकत=उक्ति
++#2.14:विगत|चारण-आचार का ब्योरा लिखा; दाद देते हुए, नाहर जसोल को नमस्कार, लाखों बलाएँ लेते हैं।|वारणा=बलाएँ
+ #3:।।दुहौ।।|सब मनुष्यों का शुभ चाहने वाले, सत्यवादी, भले नाहरसिंह जसोल को कवि रंग (शाबाशी) कहता है।|सकळ=सब; सतवादी=सच बोलने वाला; सुभियांण=शुभ चाहने वाला; रंग=शाबाशी; कवियांण=कवि
+diff --git a/data/kosh/paath-niyam.json b/data/kosh/paath-niyam.json
+index a0d65f42aa..953462de4f 100644
+--- a/data/kosh/paath-niyam.json
++++ b/data/kosh/paath-niyam.json
+@@ -500,5 +500,24 @@
+  },
+  "दोहे_बिना_अंक": {
+   "13781": "26 दोहे एक साथ छपे हैं और उन पर अंक नहीं"
++ },
++ "पद_बाँटो": {
++  "10244": {
++   "2": [
++    4,
++    6,
++    8,
++    10,
++    12,
++    14,
++    16,
++    18,
++    20,
++    22,
++    24,
++    26,
++    28
++   ]
++  }
+  }
+ }
+\ No newline at end of file
+diff --git a/docs/arth-kosh-suchi.md b/docs/arth-kosh-suchi.md
+index 41291a27b6..87150b5d0d 100644
+--- a/docs/arth-kosh-suchi.md
++++ b/docs/arth-kosh-suchi.md
+@@ -1,6 +1,6 @@
+ # ज्ञान-कोश की कविताओं में अर्थ (अपने-आप बनती है: python3 tools/kosh_arth.py)
+ 
+-कुल 925 रचनाएँ, 13285 छंद। अर्थ 4246 पर, **9039 बाकी**।
++कुल 925 रचनाएँ, 13298 छंद। अर्थ 4259 पर, **9039 बाकी**।
+ 
+ ## गिरधरदान रतनू “दासोड़ी”: 3573 बाकी
+ 
+diff --git a/tools/karkhana.py b/tools/karkhana.py
+index db32172aa3..75845a28ed 100644
+--- a/tools/karkhana.py
++++ b/tools/karkhana.py
+@@ -8,6 +8,8 @@
+   python3 tools/karkhana.py kachche [पोस्ट …]        → जहाँ "(पक्का नहीं)" है: छंद + सीताराम जी लाळस के सबदकोस में देखने का पता
+   python3 tools/karkhana.py roopantar <पोस्ट> …      → वही रचना संग्रह में दूसरे रूप में (धुंधले शब्द का साफ़ पाठ)
+   python3 tools/karkhana.py todo <पोस्ट> …           → इकट्ठा लिखा "(1) … (2) …" अर्थ हर दोहे के नीचे अलग (v118)
++  python3 tools/karkhana.py lambe [कितनी]            → जहाँ 14 से ज़्यादा पंक्तियों का अर्थ आख़िर में इकट्ठा है (v122)
++  python3 tools/karkhana.py baanto <पोस्ट> <छंद> 9,17,25 → लंबी रचना के हिस्से, नया हिस्सा किस पंक्ति से ("4-28/2" = 4 से 28 तक हर दूसरी); फिर अर्थ 1.1|, 1.2|… (v122)
+   python3 tools/karkhana.py ginti                     → दोनों गिनतियाँ (मूल रचनाएँ और ज्ञान-कोश)
+ सीताराम जी लाळस का राजस्थानी सबदकोस (dsal.uchicago.edu) सिर्फ़ शब्द देखने के लिए, cloud browser में; उसका पाठ सहेजना या साइट पर लगाना मना है (उनकी शर्त)."""
+ import collections, json, re, subprocess, sys, unicodedata, urllib.parse
+@@ -42,7 +44,8 @@ def paket(*W):
+                 z = nf(l)
+                 if z in ter and z in dekhi: o.append("[टेर]"); continue
+                 dekhi.add(z); o.append(l)
+-            print(f"{n}{' [अर्थ है]' if m else ''}| " + " / ".join(o))
++            if len(o) > LAMBA: print(f"⚠ {n}: {len(o)} पंक्तियाँ एक साथ, पहले: karkhana.py baanto {i} {n} <पंक्ति,…>"); print(f"{n}| " + " / ".join(f"[{j}] {l}" if j % 4 == 1 else l for j, l in enumerate(o, 1)))
++            else: print(f"{n}{' [अर्थ है]' if m else ''}| " + " / ".join(o))
+             for t in re.split(ALAG, " ".join(x for x in o if x != "[टेर]")):
+                 k = B.N(t)
+                 if len(k) < 3 or k in mile: continue
+@@ -131,6 +134,27 @@ def roopantar(*W):
+             if len(L) > 1 or len(K.chhand(q)) < 3: print(q, "⇄", p, paath.ROW[p]["t"][:50], L[:12])
+ 
+ 
++LAMBA = 14  # इससे ज़्यादा पंक्तियों पर एक ही अर्थ हो तो पढ़ने वाला भटकता है
++
++
++def lambe(k=40):
++    o = []
++    for f in BH.glob("*.txt"):
++        i = int(f.stem); R = {l[1:].split(":")[0] for l in f.read_text(encoding="utf-8").splitlines() if re.match(r"#\d", l)}
++        o += [(len(L), i, n) for n, L, _ in K.chhand(i) if str(n) in R and len(L) > LAMBA]
++    for z, i, n in sorted(o, reverse=True)[:int(k)]: print(f"{i} #{n} {z} पंक्ति | {paath.ROW[i]['t'][:50]} | {paath.ROW[i]['p']}")
++    print(len(o), "जगह लंबी रचना का अर्थ इकट्ठा")
++
++
++def baanto(i, n, *S):
++    f = ROOT / "data/kosh/paath-niyam.json"; N = json.loads(f.read_text(encoding="utf-8")); P = []
++    for x in ",".join(S).split(","):
++        m = re.fullmatch(r"(\d+)-(\d+)/(\d+)", x); P += range(int(m[1]), int(m[2]) + 1, int(m[3])) if m else [int(x)]
++    L = next(L for a, L, _ in K.chhand(int(i)) if str(a) == n); T = paath.tukde(L, P); assert [L[j] for J in T for j in J] == L
++    N.setdefault("पद_बाँटो", {}).setdefault(i, {})[n] = P; f.write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
++    for k, J in enumerate(T, 1): print(f"{n}.{k} ({len(J)}) {L[J[0]]} … {L[J[-1]]}")
++
++
+ def ginti():
+     K.suchi(); print(subprocess.run([sys.executable, str(ROOT / "tools/saral.py")], capture_output=True, text=True).stdout.strip()[-300:])
+ 
+@@ -142,4 +166,4 @@ if __name__ == "__main__":
+         if o.returncode: sys.exit(1)
+         jaanch(*o.stdout.split("छंद")[-1].split()); K.suchi()
+         p = subprocess.run([sys.executable, str(ROOT / "tools/shuru.py"), "rakho", o.stdout.split("\n")[0].strip()[:120], A[0]], capture_output=True, text=True); print(p.stdout.strip() or "⚠ GitHub पर सहेजा नहीं: " + p.stderr.strip()[-200:])  # v116
+-    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "ginti": ginti}[c](*A)
++    else: {"katar": katar, "paket": paket, "jaanch": jaanch, "kachche": kachche, "roopantar": roopantar, "todo": todo, "lambe": lambe, "baanto": baanto, "ginti": ginti}[c](*A)
+diff --git a/tools/kosh_arth.py b/tools/kosh_arth.py
+index e39fcd4ef5..5fe1e56338 100644
+--- a/tools/kosh_arth.py
++++ b/tools/kosh_arth.py
+@@ -27,11 +27,11 @@ IKATTHA = 6  # इतने या ज़्यादा दोहों पर
+ 
+ def dohe(i, C=None):
+     """v118: असली गिनती. → [(चाबी "3" या "3.12", [पंक्तियाँ], अर्थ है?)]: एक साथ छपे दोहे अलग-अलग"""
+-    B = paath.bhav_padho(ROOT, i); o = []; W = paath.jodi(ROOT, i)
++    B = paath.bhav_padho(ROOT, i); o = []
+     for n, L, m in C or chhand(i):
+         if f"{i}:{n}" in paath.NIYAM.get("अर्थ_नहीं", {}): continue  # v121: अकेला टुकड़ा जो छंद नहीं (कारण paath-niyam.json में)
+-        T = paath.tukde(L, W)
+-        if len(T) < 2 or m or (n in B and len(T) < IKATTHA): o += [(str(n), L, m or n in B)] if len(T) < 2 else [(f"{n}.{k}", [L[j] for j in J], True) for k, J in enumerate(T, 1)]
++        W = paath.jodi(ROOT, i, n); T = paath.tukde(L, W)
++        if len(T) < 2 or m or (n in B and len(T) < IKATTHA and not isinstance(W, list)): o += [(str(n), L, m or n in B)] if len(T) < 2 else [(f"{n}.{k}", [L[j] for j in J], True) for k, J in enumerate(T, 1)]
+         else: o += [(f"{n}.{k}", [L[j] for j in J], (n, k) in B) for k, J in enumerate(T, 1)]
+     return o
+ 
+diff --git a/tools/kosh_kist.py b/tools/kosh_kist.py
+index 91b544e78c..67dca9e36a 100644
+--- a/tools/kosh_kist.py
++++ b/tools/kosh_kist.py
+@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
+ import kosh, paath, kosh_arth as K
+ paath.load(K.ROOT, kosh.LOC); i = None; D = {}
+ for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+-    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L, paath.jodi(K.ROOT, i)), 1)}
++    if l.startswith("==="): i = int(l.split()[1]); D[i] = []; C = K.chhand(i); G = {str(n): L[0].split()[0] for n, L, _ in C} | {f"{n}.{k}": L[J[0]].split()[0] for n, L, _ in C for k, J in enumerate(paath.tukde(L, paath.jodi(K.ROOT, i, n)), 1)}
+     elif l.strip():
+         n, r = l.split("|", 1); q = (r.split("|") + [""] * 3)[:4]
+         assert "—" not in l and l.count("|") <= 4, l[:60]
+diff --git a/tools/paath.py b/tools/paath.py
+index 1e1451aaec..923ccc21f0 100644
+--- a/tools/paath.py
++++ b/tools/paath.py
+@@ -109,6 +109,9 @@ ANK = re.compile(r"(?:^|[।॥|.\s\"”’])\s*[(\[]?([\d०-९]{1,3})[)\]]?\s
+ def tukde(T, jodi=False):
+     """v118: कई दोहे एक साथ छपे हों तो हर अंक पर एक टुकड़ा → [[पंक्ति का अंक, …], …]; एक ही हो तो [[सब]]. पाठ नहीं बदलता, सिर्फ़ बीच में अर्थ रखने की जगह"""
+     O, c = [], []
++    if isinstance(jodi, list):  # v122: paath-niyam.json "पद_बाँटो": हर नया हिस्सा किस पंक्ति से (1 से गिनती)
++        S = [0, *(x - 1 for x in jodi), len(T)]; assert S == sorted(set(S)), f"पद_बाँटो की पंक्तियाँ ग़लत: {jodi}, कुल {len(T)}"
++        return [list(range(a, b)) for a, b in zip(S, S[1:])]
+     if jodi and not any(ANK.search(t) for t in T) and len(T) > 4:  # v121: दोहों पर अंक छपे नहीं (paath-niyam.json: दोहे_बिना_अंक): "।।" पर ख़त्म दूसरी पंक्ति पर टुकड़ा
+         for j, t in enumerate(T):
+             c.append(j)
+@@ -124,8 +127,8 @@ def tukde(T, jodi=False):
+ 
+ 
+ @lru_cache(None)
+-def jodi(ROOT, i):
+-    return str(i) in json.loads((Path(ROOT) / "data/kosh/paath-niyam.json").read_text()).get("दोहे_बिना_अंक", {})
++def jodi(ROOT, i, n):
++    N = json.loads((Path(ROOT) / "data/kosh/paath-niyam.json").read_text()); return N.get("पद_बाँटो", {}).get(str(i), {}).get(str(n)) or str(i) in N.get("दोहे_बिना_अंक", {})
+ 
+ 
+ class Rup:
+@@ -141,7 +144,7 @@ class Rup:
+             s.arth += 1; b.append(1)
+         if (s.n, 1) in s.bhav:  # v118: हर दोहे के ठीक नीचे उसका अर्थ
+             h = []
+-            for k, J in enumerate(tukde([sada(x) for x in L], s.jodi), 1):
++            for k, J in enumerate(tukde([sada(x) for x in L], s.jodi and s.jodi(s.n)), 1):
+                 b = s.bhav.get((s.n, k)); t = sada(L[J[0]]); d = i if k == 1 else f"{i}-{k}"
+                 if b: assert _nz(t).startswith(b[0]), f"कोश का अर्थ ग़लत दोहे पर: {d} पहरा {b[0]!r}, पंक्ति {t!r}"; s.arth += 1; b.append(1)
+                 h.append(f'<div class="gc" id="{d}">{"".join(ln(L[j]) for j in J)}<a class="gn" href="#{d}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>' + (b[1] if b else ""))
+@@ -311,7 +314,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
+         bh = J.get("भेजा", ""); bh = f' भेजने वाले: {e(bh)}.' if bh and bh != "Charans.org" and _nz(bh)[:6] not in _nz(nm) else ""
+         srot = f'<p class="gsrc">{"लेखक: " + e(nm) + ". " if nm else ""}पहले प्रकाशित: charans.org{", " + tarikh(r["d"]) if r["d"] else ""}.{bh} पाठ में कोई भूल दिखे, या लेखक का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>'
+         mv = f'<div class="box kprc"><p class="mv">{S.MOOL}</p></div>' if r["v"] not in ("लेख", "बात", "जीवनी", "वीडियो", "ग्रंथ-सूची") and "अष्टक – " not in t and (i in NIYAM.get("मूल_विचार", ()) or S.KV.get(ku.strip("/").split("/")[-1], {}).get("मूल_विचार")) else ""  # v81
+-        R = Rup(); R.bhav = bhav_padho(ROOT, i); R.jodi = jodi(ROOT, i)
++        R = Rup(); R.bhav = bhav_padho(ROOT, i); R.jodi = lambda n: jodi(ROOT, i, n)
+         if R.bhav: srot = srot.replace('<p class="gsrc">', '<p class="gsrc">हर छंद के नीचे का सरल भावार्थ, कठिन शब्द और प्रसंग इस साइट के लिए तैयार किए गए हैं, कवि के नहीं हैं. ', 1)
+         for n, m in enumerate(M, 1):
+             h, run = [], []
