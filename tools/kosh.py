@@ -69,7 +69,7 @@ def jh_patti(R):
     import jhalak, paath; from pathlib import Path; D = Path(__file__).resolve().parent.parent / "data/kosh/bhav"; K, dk = [], set()
     for r in sorted(R, key=lambda r: (not (D / f"{r['id']}.txt").exists(), (r["id"] * 7919) % 1009)):
         if r["p"] and r["p"] not in dk and all(jhalak.ab(f"k/{r['id']}")): dk.add(r["p"]); K.append((f"k/{r['id']}", r["t"], paath.pata(r["id"]), r["p"]))
-    return jhalak.patte(K[:30], "पढ़िए, मज़ा आएगा")
+    return jhalak.patte(K[:30], "पढ़िए, आनंद आएगा")
 def rlist(rs, show_poet=True, first=0):
     li = [row(r, show_poet) for r in rs]
     if first and len(li) > first + 3:  # कुछ सामने, बाकी एक टैप पर
@@ -197,8 +197,8 @@ def build(ROOT, OUT, page, JAI, FOOT):
         return "<li>" + KR.patt(LINK[n], CHEHRA(n), n, "", "", [f"{c} रचनाएँ" if c > 1 else kaam or tg], cls="kh").replace("<b>", '<b class="t">') + "</li>"
     PL = sorted((x for x in BM if x not in pc and x in pid and x not in SAHT), key=lambda x: -len(BM[x])); KL = pc.most_common(); SL = sorted((x for x in KL if x[0] in SAHT), key=lambda x: 0 if "ईसरदास" in x[0] else 1 if "बरदाई" in x[0] else 2); BL = [x for x in KL if x[0] not in SAHT]
     put("/kosh/kavi/", "कवि और लेखक", "कवि और लेखक",
-        f'<p class="intro">{len(pc)} कवि और लेखक। नाम लिखें, सूची छँट जाएगी।</p>'
-        '<input class="kf" type="search" placeholder="कवि का नाम…" aria-label="कवि खोजें">'
+        f'<p class="intro">{len(pc)} कवि और लेखक। किसी का नाम खोजना हो तो सबसे ऊपर "खोजें" दबाइए।</p>'
+        ""
         f'<h2 class="sec">पुराने कवि</h2><ul class="kfl kpl do">{"".join(kli(*x) for x in SL)}</ul>'
         f'<h2 class="sec">आज के कवि और लेखक</h2><ul class="kfl kpl do">{"".join(kli(*x) for x in BL)}</ul>'
         + (f'<h2 class="sec">जिन पर लेख हैं <small class="cnt">{len(PL)}</small></h2><ul class="kfl kpl do">' + "".join("<li>" + KR.patt(LINK[n], CHEHRA(n), n, "", "", ["जीवनी और लेख"], cls="kh").replace("<b>", '<b class="t">') + "</li>" for n in PL) + '</ul>' if PL else ""),
@@ -277,8 +277,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     global TILES
     TILES = f'<div class="ktiles">{tiles}</div>'
     put("/kosh/", "ज्ञान-कोश — चारण साहित्य, पूरे पाठ के साथ", "ज्ञान-कोश",
-        BAN + '<form class="srch kq" role="search" onsubmit="return false"><input id="kq" type="search" placeholder="रचना, कवि या विषय खोजें…" aria-label="ज्ञान-कोश में खोजें" autocomplete="off"></form>'
-        '<div id="kres"></div>'
+        BAN + ''
         f'<div class="ktiles">{tiles}</div>'
         + jh_patti(R) + (f'<h2 class="sec">विषय के अनुसार</h2>{VISHAY}' if VISHAY else "") +
         f'<h2 class="sec">विधा के अनुसार</h2><div class="chips wrapc">{vchips}</div>'

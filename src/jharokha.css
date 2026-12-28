@@ -186,12 +186,6 @@ html.dark .pn{background-color:#D9C49A}
 @media(min-width:640px){.mjg{grid-template-columns:repeat(5,1fr)}}
 
 /* ---------- द्वार: तस्वीर वाले ---------- */
-.dw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
-.dw a{position:relative;display:flex;align-items:flex-end;height:98px;border-radius:14px;overflow:hidden;background:#4a1a10;color:#fff;text-decoration:none}
-.dw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dw span{position:relative;display:block;width:100%;padding:26px 9px 8px;background:linear-gradient(transparent,rgba(28,8,3,.88))}
-.dw b{display:block;font:400 17px/1.2 Yatra,"Noto Sans Devanagari",sans-serif}.dw small{display:block;font-size:12px;line-height:1.3;color:#FBE3CF}
-html.bw .dw img{display:none}html.bw .dw a{background:#fff;color:#000;border:2px solid #000;height:64px}html.bw .dw span{background:none;padding:6px 8px}html.bw .dw small{color:#000}
 
 /* ---------- सबसे नीचे: फिर वही दीवार ---------- */
 body{padding-bottom:0}.wrap{padding-bottom:0}
@@ -433,7 +427,7 @@ html.bw .gr .mtl,html.bw .jld .gtp{background:#fff;border:2px solid #000;border-
 .artg.artn{top:calc(var(--hd) + env(safe-area-inset-top) + 62px)}html.safull .artg{display:none}
 
 /* ---------- v99: ऊपर के चार बटन, अक्षर की पट्टी, ऐप की याद, सुनहरी पोथी ---------- */
-:root{--hd:71px;--neel:radial-gradient(1.2px 1.2px at 12% 22%,rgba(255,255,255,.75),transparent),radial-gradient(1px 1px at 31% 68%,rgba(255,255,255,.5),transparent),radial-gradient(1.4px 1.4px at 58% 14%,rgba(255,236,190,.8),transparent),radial-gradient(1px 1px at 77% 48%,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 91% 81%,rgba(255,236,190,.7),transparent),radial-gradient(120% 80% at 16% 0,rgba(120,232,226,.34),transparent 58%),linear-gradient(158deg,#12707A,#0B4560 46%,#0A2644);--moti:0 0 0 2px #0A2C44,0 0 0 4px #DDE6EC,0 0 0 5px #8FA3B0;--sona:#B8862B;--sona2:#E9C873}
+:root{--hd:71px;--neel:radial-gradient(1.2px 1.2px at 12% 22%,rgba(255,255,255,.75),transparent),radial-gradient(1px 1px at 31% 68%,rgba(255,255,255,.5),transparent),radial-gradient(1.4px 1.4px at 58% 14%,rgba(255,236,190,.8),transparent),radial-gradient(1px 1px at 77% 48%,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 91% 81%,rgba(255,236,190,.7),transparent),radial-gradient(120% 80% at 16% 0,rgba(120,232,226,.34),transparent 58%),linear-gradient(158deg,#12707A,#0B4560 46%,#0A2644);--moti:0 0 0 2px #0A2C44,0 0 0 4.5px #E3BA5C,0 0 0 5.5px #8A5B1C;--sona:#B8862B;--sona2:#E9C873}
 .top{flex-wrap:wrap;align-content:flex-start;gap:0 2px;padding-top:calc(4px + env(safe-area-inset-top));padding-left:max(6px,calc((100vw - 720px)/2 + 6px));padding-right:max(6px,calc((100vw - 720px)/2 + 6px))}
 .top .jai,.top.hs2 .jai{display:block;flex:0 0 100%;text-align:center;font-size:min(12px,calc((100vw - 24px)/27));line-height:15px;height:15px;overflow:hidden}
 .top .tt{text-align:center;padding:0 2px;align-self:center;max-height:42px;overflow:hidden}
@@ -466,15 +460,6 @@ html.bw .yaad{border:3px solid #000}
 .ksam{gap:14px 8px}
 .ptt{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 9px}.ptt h3{margin:0;font-size:18px;color:var(--ink)}.ptt a{padding:6px 0 6px 14px;color:var(--mar);font-size:14.5px;font-weight:600;text-decoration:none}
 /* पोथी: ताड़ के पन्ने, सोने की दोहरी किनारी, कोनों पर बूटी; किनारे से झाँकते पन्ने भी सुनहरे */
-.pn,.cov.cf{color:#54170A;border:0;border-radius:7px;background:
- radial-gradient(circle at 36% 30%,#fff 0 12%,#F3ECE2 34%,#B7A794 62%,rgba(90,50,20,.45) 70%,transparent 76%) 5px 4px/9px 9px repeat-x,
- radial-gradient(circle at 36% 30%,#fff 0 12%,#F3ECE2 34%,#B7A794 62%,rgba(90,50,20,.45) 70%,transparent 76%) 5px calc(100% - 4px)/9px 9px repeat-x,
- radial-gradient(circle at 36% 30%,#fff 0 12%,#F3ECE2 34%,#B7A794 62%,rgba(90,50,20,.45) 70%,transparent 76%) 4px 5px/9px 9px repeat-y,
- radial-gradient(circle at 36% 30%,#fff 0 12%,#F3ECE2 34%,#B7A794 62%,rgba(90,50,20,.45) 70%,transparent 76%) calc(100% - 4px) 5px/9px 9px repeat-y,
- radial-gradient(ellipse at 50% 34%,#FFFDF3,#FBEFD2 62%,#EFD9A8) 50% 50%/calc(100% - 32px) calc(100% - 32px) no-repeat,
- linear-gradient(145deg,#F3DFA6,#C99A45 48%,#9C6B22);
- box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 2px rgba(80,40,5,.45),0 1px 0 #8A5B1C,0 4px 0 -1px #E9D7AE,0 5px 0 -1px #9C7330,0 9px 0 -3px #E2CC9C,0 10px 0 -3px #8A6226,0 15px 13px -7px rgba(70,30,5,.5)}
-.pn{padding:0 20px}.pn b{text-shadow:0 1px 0 #fff;text-wrap:balance}
 .hbk2 .po{width:152px}.hbk2 .pn{height:88px;padding:0 19px}.hbk2 .pn b{font-size:18px;line-height:1.18}
 .hbk2 .po>small{display:block;margin-top:17px;text-align:center;font-size:13.5px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cov.cf,.cov.sm.cf{padding-left:18px;padding-right:18px}
@@ -564,20 +549,111 @@ html.bw .jkc{box-shadow:none;border:2px solid #000}html.bw .jkc *{color:#000}
 .smb .ksb .ic{width:18px;height:18px;fill:none;stroke:currentColor}
 
 /* ---------- v144: हर चीज़ का अपना धातु ---------- */
-/* कलाकार: नीलम-मोरपंखी दरबार, चाँदी और मोती की कड़ी */
+/* कलाकार: नीलम-मोरपंखी दरबार, सोने की कड़ी */
 .wal:has(.ksam),.wal.ksh,.smc{background:var(--neel)}
 .wal:has(.ksam),.wal.ksh{box-shadow:0 0 0 100vmax #0B4560!important}
-.wal:has(.ksam)::after,.wal.ksh::after{background:radial-gradient(circle at 36% 30%,#fff 0 12%,#EEF2F4 36%,#9FB0BA 64%,transparent 72%) center/11px 11px repeat-x;height:11px;opacity:1}
+.wal:has(.ksam)::after,.wal.ksh::after{background:linear-gradient(#F6DC93,#B98324);height:3px;opacity:1}
 .smc{border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.25),0 10px 18px -10px rgba(5,40,70,.65)}
 .ksam .kav,.smc .kav,.ksh .kav{box-shadow:var(--moti)!important}
-.ksam .ka{position:relative}.ksam .ka::before,.smc>a:not(.go):not([data-plg])::before{content:"";position:absolute;pointer-events:none;border-radius:50%;border:4px dotted #F6F1E8;filter:drop-shadow(0 1px 0 rgba(0,20,40,.7))}
-.ksam .ka::before{width:calc(100% - 14px + 18px);max-width:104px;aspect-ratio:1;left:50%;top:-5px;transform:translateX(-50%)}
-.smc>a{position:relative}.smc>a:not(.go):not([data-plg])::before{inset:-9px}.smc .kav{width:92px;height:92px;margin:5px}
+.smc>a{position:relative}
 .wal:has(.ksam) h2,.wal.ksh h1{background:linear-gradient(#FFF6DC,#F2CF7E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wal:has(.ksam) h2+p,.ksam small,.smc small,.ksh p{color:#CFE6EA!important}
 .ksam{gap:20px 10px}
-html.bw .wal:has(.ksam),html.bw .wal.ksh,html.bw .smc{background:#fff;box-shadow:none!important}html.bw .wal:has(.ksam) h2,html.bw .wal.ksh h1{color:#000;background:none}html.bw .ksam small,html.bw .smc small,html.bw .ksh p{color:#000!important}html.bw .ksam .ka::before,html.bw .smc>a::before{display:none}
-/* झलक के कार्ड: ऊपर मोती की लड़ी */
-.jkc{border-radius:14px;padding-top:22px;background:radial-gradient(circle at 36% 30%,#fff 0 10%,#F3ECE2 32%,#B7A794 60%,rgba(90,50,20,.4) 68%,transparent 74%) 6px 5px/10px 10px repeat-x,var(--card);box-shadow:var(--sh)}
-.ksam .kav{margin:6px auto 17px}.ksam .ka::before{width:calc(100% + 2px);max-width:102px;top:-2px}
+html.bw .wal:has(.ksam),html.bw .wal.ksh,html.bw .smc{background:#fff;box-shadow:none!important}html.bw .wal:has(.ksam) h2,html.bw .wal.ksh h1{color:#000;background:none}html.bw .ksam small,html.bw .smc small,html.bw .ksh p{color:#000!important}
 .spk2{margin:14px 2px 12px;font-size:15px;line-height:1.55;color:var(--mute)}
+
+/* ---------- v145 ---------- */
+/* अक्षर गहरे */
+html:not(.dark):not(.bw){--ink:#150A05;--mute:#4D4038;--mar:#7E2512;--kanak:#855006}
+html.dark{--kanak:#F0C76A}html.bw{--kanak:#000}
+.lyr .ln,.gr .ln,.jkc span,.crow .t,.list .t{font-weight:500}.list .t,.crow .t{font-weight:600}
+/* एक ही पट्टी: बटन और जयकारा हमेशा; नाम नीचे, सरकाते ही चला जाए */
+:root{--hd:46px;--hd0:46px;--nam:34px}
+.top{grid-template-rows:42px;padding-bottom:1px!important;margin-bottom:var(--nam);height:calc(var(--hd) + env(safe-area-inset-top))}
+html:not(.bw) .top::after{display:none}
+.top .tt{grid-area:auto/auto/auto/auto;position:absolute;left:0;right:0;top:100%;height:var(--nam);padding:0 10px 8px;border:0;box-sizing:border-box;background:var(--wall);transition:opacity .16s}
+.top .tt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--patti) center/48px 9px repeat-x;opacity:.92}
+.top.home .tt::after{display:none}
+.top h1,.top .h1,.top.hs2 h1,.top.hs2 .h1,.top.home h1,.top .hsub{line-height:25px}
+html:not(.bw):not(.dark) .top h1,html:not(.bw):not(.dark) .top .h1{color:#FFE9B4}
+html.sarka .top .tt{opacity:0;pointer-events:none}
+body:has(.mukh) .top{margin-bottom:0}body:has(.mukh) .top .tt{opacity:0;pointer-events:none;background:none;padding:0 74px}body:has(.mukh) .top .tt::after,body:has(.mukh) .top .hsub{display:none}
+html.naam body .top .tt{opacity:1;height:44px}
+html.naam body:has(.mukh) .top h1{font-size:21.5px;line-height:42px;color:#FFF3C6;-webkit-text-stroke:3px #5E190A;paint-order:stroke fill}
+html.bw .top .tt{background:#fff;border-bottom:2px solid #000}html.bw .top .tt::after{display:none}html.bw.naam body:has(.mukh) .top h1{color:#000;-webkit-text-stroke:0}
+@media (max-height:480px) and (orientation:landscape){.top .tt{grid-area:auto;height:var(--nam)}}
+/* पोथी: जिल्द वाली किताब. सोने की उठी हुई किनारी, भीतर पतली रेखा, नीचे पन्नों की थप्पी */
+.pn,.cov.cf{position:relative;color:#54170A;border:5px solid transparent;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(110,60,10,.28),transparent 9px) padding-box,radial-gradient(ellipse at 50% 36%,#FFFCF0,#FBECC6 70%,#F0D9A0) padding-box,linear-gradient(135deg,#FFF0BC,#D9A640 22%,#9A6518 46%,#F3D27E 62%,#B47C22 82%,#7E4F10) border-box;box-shadow:0 0 0 1px #7E4F10,inset 0 0 0 3px #FCF1D3,inset 0 0 0 4px #C08A2C,inset 0 1px 5px 4px rgba(120,70,10,.16),0 12px 12px -5px rgba(60,28,4,.42)}
+.pn{height:auto;min-height:74px;margin-bottom:17px;padding:9px 12px;box-sizing:border-box}
+.pn::after,.cov.cf::after{content:"";position:absolute;left:-4px;right:-3px;top:calc(100% + 5px);height:7px;border-radius:0 0 5px 2px;background:linear-gradient(90deg,#8A5B1C 5px,transparent 5px),repeating-linear-gradient(#FFF9E8 0 1px,#CDAE6C 1px 2px);box-shadow:0 2.5px 0 #A06C1E,0 3.5px 0 #6E440C}
+.pn b{text-shadow:0 1px 0 #fff;text-wrap:balance;overflow-wrap:anywhere}
+.hbk2{align-items:stretch;gap:12px}.hbk2 .po{width:136px;display:flex;flex-direction:column}.hbk2 .pn{flex:1;height:auto;min-height:72px;margin-bottom:0;padding:8px 9px}.hbk2 .pn b,.hbk2 .pn.lm b{font-size:16.5px;line-height:1.2}.hbk2 .pn.lm b{font-size:14.5px;-webkit-line-clamp:4}
+.po>small,.hbk2 .po>small{margin-top:16px;font:600 14px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--kanak)}
+.pthr .pn{min-height:78px}
+html.dark .pn,html.dark .cov.cf{filter:brightness(.82)}
+html.bw .pn::after,html.bw .cov.cf::after{display:none}html.bw .pn,html.bw .cov.cf{border-color:#fff;box-shadow:0 0 0 2px #000!important}
+/* झलक: सोने की पतली पट्टी, अंदर ख़ाली जगह नहीं */
+.jkc{flex-basis:252px;padding:14px 14px 12px;gap:7px;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#8A5B1C,#EBC46C 3px,#A87420 5px,transparent 5px),var(--card);box-shadow:var(--sh)}
+.jks{align-items:flex-start}.jkc b{margin-top:2px}.jkc small{color:var(--kanak);font-weight:600}
+/* चित्र को न ढके: चलाने का निशान कोने में */
+.th>.pb,button.cth .pb,button.cth.sp .pb{left:auto;top:auto;right:4px;bottom:4px;width:24px;height:24px;margin:0;background:rgba(20,6,0,.6);color:#FFE08A;box-shadow:0 0 0 1px rgba(255,224,138,.5)}.th>.pb .ic,button.cth .pb .ic,button.cth.sp .pb .ic{width:11px;height:11px}
+.spt em{right:auto;left:6px}
+button.yt .pl{left:auto;right:6px;margin:0;margin-top:calc((100% * 9 / 16) - 36px);width:30px;height:30px;background:rgba(20,6,0,.62);color:#FFE08A}button.yt .pl .ic{width:14px;height:14px}
+/* ★: वही सूची जो चिरजाओं में */
+.spg{display:block;margin:8px 0 4px;padding:0 0 0 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.spg .spt{display:grid;grid-template-columns:38px minmax(0,1fr) 100px;grid-template-rows:auto auto;gap:0 11px;align-items:center;width:auto;padding:8px 10px 8px 0}
+.spg .spt+.spt{border-top:1px solid var(--line)}.spg .th{display:contents}
+.spg .spt .th img{grid-area:1/3/3;width:100px;height:56px;border-radius:9px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--sp2)}
+.spg .spt .n{position:static;grid-area:1/1/3;display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:0;padding:0;border-radius:50%;font-weight:700;font-size:15px}
+.spg.spc .spt{grid-template-columns:minmax(0,1fr) 100px}.spg.spc .spt .th img{grid-area:1/2/3}.spg.spc .spt b{grid-area:1/1}.spg.spc .spt small{grid-area:2/1}
+.spg .spt b{grid-area:1/2;align-self:end;margin:0;font-size:16.5px;line-height:1.3}.spg .spt small{grid-area:2/2;align-self:start;margin:1px 0 0;font-size:13.5px}
+.spg .spt .pb{position:absolute;right:14px;bottom:12px}.spg .spt em{right:44px;left:auto;bottom:12px;font-size:11px;line-height:16px;padding:0 5px}
+@media(min-width:640px){.spg:not(.spc){display:block}}
+/* खोज-पट्टी सिर्फ़ "क ख" दबाने पर */
+.sbar .srch{display:none}.sbar:has(.kp.on) .srch{display:flex}.sbar .chips{padding-top:4px}.sbar{padding:5px 12px}.chip.kpbc{background:var(--tek);color:var(--mar);font-weight:700}
+/* अर्थ के दो बटन: एक बाएँ, एक दाएँ; ऊपर स्विच, नीचे शब्द */
+.rtoc{position:static}.artg,.artg.artn,.rtoc~.ptx .artg.artn{top:calc(var(--hd) + env(safe-area-inset-top));height:0;margin:0;padding:0;overflow:visible;z-index:11}
+.artg .arp{display:flex;justify-content:space-between;width:100%;height:42px;padding:2px 0 0;pointer-events:none}
+.artg .arp button{flex:none;flex-direction:column;justify-content:center;gap:3px;box-sizing:border-box;width:62px;height:41px;min-height:0;margin:0;padding:0;border-radius:11px;font:700 11.5px/12px "Noto Sans Devanagari",sans-serif;white-space:nowrap}
+.artg .arp button:only-child{margin-left:auto}
+.artg .sw{width:32px;height:18px;border-radius:9px}.artg .sw::after{left:2px;top:2px;width:14px;height:14px}.artg [aria-checked=true]>.sw::after{transform:translateX(14px)}
+/* किंडल: पूरा काला पन्ना, नरम सफ़ेद अक्षर, कोई चमक नहीं */
+.aar.aam.mod4{display:grid;grid-template-columns:1fr 1fr}
+html.kin{--bg:#000;--card:#000;--ink:#ECE6DA;--mute:#B4ADA0;--mar:#ECE6DA;--line:#2C2A27;--wall:#000;--khadi:#ECE6DA;--haldi:#ECE6DA;--hink:#000;--tek:#1A1917;--kanak:#D8C79B;--on:#34312C;--sp:#26232B;--sp2:#5A5566;--kagaz:#000;--kagaz2:#000;--hash:#2C2A27;--syahi:#ECE6DA;--sh:0 0 0 1px #2C2A27;--neel:#000;--swarn:#ECE6DA;--lakdi:#0D0C0B;--pital:0 0 0 1px #3A362F;--gold:#7A7264;color-scheme:dark}
+html.kin body{background:#000}html.kin .top{border-bottom:1px solid #2C2A27}html.kin .top .tt::after,html.kin .foot::before,html.kin .wal::before,html.kin .wal::after,html.kin .santhero::after{display:none}
+html.kin .pn,html.kin .cov.cf{filter:none;color:#ECE6DA;border-color:#000;background:#000;box-shadow:0 0 0 1px #6B6350,inset 0 0 0 1px #3A362F}html.kin .pn b{text-shadow:none}html.kin .pn::after,html.kin .cov.cf::after{background:repeating-linear-gradient(#5A5344 0 1px,#000 1px 2px);box-shadow:none}
+html.kin img{filter:brightness(.78) saturate(.85)}html.kin .jhp,html.kin .gaa,html.kin .smc,html.kin .sphd,html.kin .saath.spk,html.kin .gr,html.kin .gr.lyr,html.kin .gr.lyr .mtl,html.kin .pdr,html.kin .jkc,html.kin .kvv li,html.kin .bkc{background:#000!important;box-shadow:0 0 0 1px #2C2A27!important;color:#ECE6DA}
+html.kin .gr.lyr::before,html.kin .gr.lyr::after{display:none!important}html.kin .gr.lyr{padding-top:12px!important;padding-bottom:12px!important}html.kin .lyr .ln,html.kin .gr .ln,html.kin .mtl{font-weight:400;line-height:1.75}
+html.kin .wal:has(.ksam),html.kin .wal.ksh{box-shadow:none!important}
+html.kin .arp button{background:rgba(20,19,17,.86);box-shadow:0 0 0 1px #3A362F}html.kin [aria-checked=true]>.sw{background:#8C8472}html.kin .sw{background:#34312C}
+html.kin [data-al].sa-now,html.kin .sa-now{background:#ECE6DA!important;color:#000!important;box-shadow:none!important}html.kin [data-al].sa-done{background:none!important;color:#8C8576!important}
+html.kin.naam body:has(.mukh) .top h1{color:#D8C79B;-webkit-text-stroke:0}
+html.kin .foot,html.kin .jhb,html.kin .binfo,html.kin .santhero{box-shadow:none!important}
+/* पुराना काला-सफ़ेद: A− A+ दिखें */
+html.bw #sabar #saam,html.bw #sabar #saap{color:#fff!important}
+/* मुख्य मेन्यू: रेगिस्तान की साँझ पर खुला स्क्रॉल */
+.skb{margin:22px -12px 8px;padding:16px 0 18px;background:url(/img/patra/ret.webp) center 38%/cover #C4703F;content-visibility:auto;contain-intrinsic-size:auto 520px}
+.skr1{position:relative;width:min(372px,calc(100vw - 14px));margin:0 auto;box-sizing:border-box}
+.skr1{padding:min(62px,16.6vw) min(62px,16.8vw) min(54px,14.4vw) min(66px,17.6vw)}
+.skr1::before{content:"";position:absolute;inset:0;background:url(/img/patra/menu-u.webp) top/100% auto no-repeat,url(/img/patra/menu-n.webp) bottom/100% auto no-repeat;pointer-events:none;z-index:1}
+.skr1::after{content:"";position:absolute;inset:min(40px,10.6vw) 0 min(34px,9vw);background:url(/img/patra/menu-m.webp) top/100% auto repeat-y}
+.skr1>i{position:absolute;z-index:1;left:2.5%;top:min(55px,14.6vw);width:9.8%;aspect-ratio:80/326;background:url(/img/patra/menu-f.webp) center/contain no-repeat;pointer-events:none}
+.skr1 nav{position:relative;z-index:2}
+.skr1 a{display:grid;grid-template-columns:26px minmax(0,1fr) 12px;align-items:center;gap:0 11px;min-height:50px;text-decoration:none;color:#5E0B0F}
+.skr1 a+a{border-top:1px solid rgba(120,64,10,.3)}.skr1 a:active{background:rgba(94,11,15,.1)}.skr1 a:focus-visible{outline:2px solid #5E0B0F;outline-offset:-2px}
+.skr1 .ic{width:24px;height:24px;stroke-width:1.9}.skr1 b{display:block;font:400 19.5px/1.2 Yatra,"Noto Sans Devanagari",sans-serif}.skr1 small{display:block;font:600 11.5px/1.25 system-ui,sans-serif;color:#6B4214}.skr1 .cv{font:400 24px/1 system-ui;color:#8A4E14}
+html.bw .skb,html.kin .skb{background:none;margin:18px 0 8px;padding:0}html.bw .skr1,html.kin .skr1{width:auto;padding:4px 14px;border:1px solid currentColor;border-radius:8px}html.bw .skr1::before,html.bw .skr1::after,html.bw .skr1>i,html.kin .skr1::before,html.kin .skr1::after,html.kin .skr1>i{display:none}html.bw .skr1 a,html.bw .skr1 a *{color:#000}html.kin .skr1 a,html.kin .skr1 a *{color:#ECE6DA}html.dark .skb{filter:brightness(.8)}
+/* परिचय */
+.pvk{text-align:center;padding:20px 16px 6px}.pvk img{display:block;width:min(228px,60vw);height:auto;margin:0 auto 14px;border:5px solid transparent;border-radius:6px;background:linear-gradient(135deg,#FFF0BC,#D9A640 22%,#9A6518 46%,#F3D27E 62%,#B47C22 82%,#7E4F10) border-box;box-shadow:0 0 0 1px #7E4F10,0 12px 16px -8px rgba(60,28,4,.5)}
+.pvk h2{margin:0;font-size:30px;line-height:1.25;color:var(--mar)}.pvk p{margin:4px 0 0;font-size:16px;line-height:1.6}
+.prn{margin:18px 0 4px;padding:13px 14px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-align:center;font-size:16px;line-height:1.65}.prn b{display:block;font:400 20px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--kanak)}
+.uds p{font-size:17px;line-height:1.72}.uds .btn.go{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 6px}
+/* आवाज़ से खोज */
+.bol{display:flex;align-items:center;gap:14px;margin:10px 0;padding:16px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:17px;line-height:1.5}.bol i{flex:none;width:14px;height:14px;border-radius:50%;background:#D3301C;animation:bol 1s ease-in-out infinite alternate}@keyframes bol{to{transform:scale(1.6);opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bol i{animation:none}}
+.kwh{min-height:36px;margin:0 0 6px;padding:4px 66px 0;box-sizing:border-box;text-align:center}
+html.naam body:has(.mukh) .top .tt{background:linear-gradient(rgba(249,238,210,.94),rgba(249,238,210,.72) 62%,transparent)}
+html.dark.naam body:has(.mukh) .top .tt{background:linear-gradient(rgba(20,14,10,.94),rgba(20,14,10,.7) 62%,transparent)}html.kin.naam body:has(.mukh) .top .tt{background:linear-gradient(#000,rgba(0,0,0,.75) 62%,transparent)}html.bw.naam body:has(.mukh) .top .tt{background:linear-gradient(#fff,rgba(255,255,255,.8) 62%,transparent);border:0}
+/* अक्षर बढ़ाओ तो पाठ के पेज की बाकी चीज़ें भी साथ बढ़ें (पाठ ख़ुद --fs से) */
+.wrap>:is(.mukh,.kwh,.sec,.hs,.srow,.box:not(:has(.lyr)),.pgr,.plg,.lkg,.prc,.kdx,.gsrc,.skr,.saath,.sbtn,.duo):not(.lyr){zoom:var(--bz,1)}
+html.bw .wal:has(.ksam) h2+p{color:#000!important}html.bw .top a.back{border:0!important;background:none}

@@ -173,6 +173,7 @@
 - `tools/pahunch_jaanch.py`: Google के नज़रिए से पूरी बनी साइट की जाँच (v140). check_site.py हर build में चलाता है; अलग से: python3 tools/pahunch_jaanch.py
 - `tools/parche.py`: v54: परचों के गोल चिह्न — साइट के अपने रेखा-चित्र (माँ की कोई बनाई हुई तस्वीर नहीं).
 - `tools/parse.py`: docx (pandoc plain text) -> data/chirja.json. Text is kept exactly as in the source.
+- `tools/patra.py`: v145: विक्रम जी के दिए स्क्रॉल के चित्रों से तीन टुकड़े (ऊपर का बेलन, दोहरने वाला काग़ज़, नीचे का बेलन), ताकि लंबाई बढ़े तो बेलन न खिंचे.
 - `tools/patti.py`: खिसकने वाली पट्टियाँ (v140): पूरी सूची लिखो, पेज का वज़न यह संभालता है.
 - `tools/phone_chitra.py`: v116: फ़ोन के चित्र. python3 tools/phone_chitra.py <नाम> "<पता>/<पाठ या y=नंबर>" … → ../kaam/<नाम>.jpg (फ़ोन-आकार, साथ-साथ)
 - `tools/photo_khoj.py`: Wikimedia Commons से माँ के मंदिर/मूर्ति की खुले लाइसेंस वाली फ़ोटो खोजना (Action "असली फ़ोटो खोज").

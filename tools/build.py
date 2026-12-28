@@ -347,7 +347,7 @@ def page(path, title, desc, body, extra_head="", og=None):
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="alternate" type="application/atom+xml" title="{NAME}: नई रचनाएँ" href="/feed.xml">
 <link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{KCSS if path.split("/")[1] in ("sahitya", "kosh", "vishay", "samaj") else ""}{pre}{GA_HEAD}{GSC if path == "/" else ""}{extra_head}
-<script>if(/github\.io$/.test(location.hostname))location.replace("{SITE}"+location.pathname.replace(/^\/[^\/]+/,"")+location.search+location.hash);try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
+<script>if(/github\.io$/.test(location.hostname))location.replace("{SITE}"+location.pathname.replace(/^\/[^\/]+/,"")+location.search+location.hash);try{{var m=localStorage.getItem("dark");if(m==="1")document.documentElement.classList.add("dark");if(m==="2")document.documentElement.classList.add("bw");if(m==="3")document.documentElement.classList.add("dark","kin");var f=localStorage.getItem("fs");if(f)document.documentElement.style.setProperty("--fs",f+"px");if(localStorage.getItem("inst")==="done"||matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("noinst")}}catch(e){{}}addEventListener("beforeinstallprompt",function(e){{e.preventDefault();window.__kcDP=e}})</script>
 </head><body>{ui.SPRITE}<div id="app">{body}</div>{tabs}<script src="/app.js?v={JS_V}" defer></script></body></html>"""
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -454,9 +454,9 @@ def crow_li(c):
 rows = "".join(crow_li(c) for c in D)
 KEYS = "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल स ह अ इ उ ए ओ".split()
 SBAR = ('<div class="sbar"><div class="srch"><span class="si">' + ui.ic("search") + '</span><input id="q" type="search" enterkeyhint="go" autocomplete="off" placeholder="नंबर, शब्द, पहले अक्षर या karni" aria-label="चिरजा खोजें">'
-        '<button id="kpb" type="button" aria-label="अक्षर पैड">क ख</button></div><div class="kp" id="kp">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in KEYS)
+        '</div><div class="kp" id="kp">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in KEYS)
         + '<button type="button" class="w" data-k=" ">खाली</button><button type="button" class="w" data-k="⌫">⌫ मिटाएँ</button></div>'
-        '<div class="chips" id="chips"><button class="chip on" type="button" data-t="">सभी <small>' + str(len(D)) + '</small></button>'
+        '<div class="chips" id="chips"><button class="chip kpbc" id="kpb" type="button" aria-label="पहले अक्षर से खोजें">क ख</button><button class="chip on" type="button" data-t="">सभी <small>' + str(len(D)) + '</small></button>'
         + (f'<button class="chip spc" type="button" data-t="★">★ स्पेशल <small>{len(SY)}</small></button>' if SY else "") + "".join(f'<button class="chip" type="button" data-t="{t}">{nm} <small>{cnt[t]}</small></button>' for t, _, nm in DEVI + DEVI2 if cnt.get(t)) + '</div></div>')
 page("/chirja/", f"सभी {len(D)} चिरजाएँ — देवी अनुसार, खोजें | {NAME}", f"करणी, आवड़, हिंगलाज, राजल, देवल माता की {len(D)} चिरजाएँ — नंबर, पहले अक्षर या English से खोजें, बोल पढ़ें और साथ गाएँ।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>चिरजाएँ</h1></div>{HZ}</header>{SBAR}<div class="wrap"><div id="mtop"></div><div class="duo d2"><a class="dcard" href="/bhav/"><b>भाव से चुनें</b><small>बुलावा, संकट हरण, ओलूँ…</small></a><a class="dcard" href="/jagran/"><b>जागरण की सूची</b><small>सबके फ़ोन में एक क्रम</small></a></div><ul class="list card" id="res">{rows}</ul><div id="kdevi"></div>' + (f'<a class="card srow" href="{SLSU}"><span class="n">📖</span><span class="ax"><b>शक्ति लीला सागर — 107 चिरजाएँ</b><small>पुस्तक के क्रम से · सोहनदान जी सिंहढायच</small></span><i class="cv">›</i></a>' if SLS else "") +
@@ -628,7 +628,7 @@ def _kgrp(i, g, ks):
     if i == 0:  # चारण कलाकार हमेशा खुले; पहले 30, बाकी एक टैप पर
         return f'<h2 class="sec" id="kg0">{g} <small class="cnt">{len(ks)}</small></h2><div class="box kbx">{ul(li[:30])}' + (f'<details class="kdx"><summary>और {len(li) - 30} कलाकार</summary>{ul(li[30:])}</details>' if len(li) > 30 else "") + '</div>'
     return f'<details class="box kbx kdg" id="kg{i}"><summary>{g} <small class="cnt">{len(ks)}</small></summary>{ul(li)}</details>'
-_klist = ('<div class="kfs"><input class="kf" id="kfind" type="search" autocomplete="off" placeholder="कलाकार या चैनल का नाम लिखें…" aria-label="कलाकार खोजें"><p class="khead" id="kfc" hidden></p></div>'
+_klist = ('<input type="hidden" id="kfind"><p id="kfc" hidden></p>'
           + "".join(_kgrp(i, g, ks) for i, (g, ks) in enumerate(_kg) if ks))
 # v99 भजन-सम्राट नियम से: चैनल नहीं, 40+ वीडियो और 20 लाख+ बार सुने गए; पहले विक्रम जी के चार, फिर चारण, फिर दूसरे; हर समूह में ज़्यादा सुने हुए पहले
 SAM_V, SAM_S = 40, 2000000
@@ -906,10 +906,10 @@ SAMRAT = '<div class="hs smr">' + "".join(
     f'<div class="smb"><a class="go" href="/kalakar/{k}/" data-plg="{k}">{ui.ic("play")} सब सुनें</a>' + (f'<a href="/special/?g={k}">★ साथ गाएँ</a>' if k in SPK else "") + '</div></div></div>' for k in SAMR if KCNT.get(k)) + '</div>'
 MAAS = '<div class="hs">' + "".join(mj(MDN(nm), sl, gin(_npath[nm]) if _npath.get(nm) else f'{len(MATA[(nm, sl)])} वीडियो') for nm, sl in MORDER if len(MATA[(nm, sl)]) >= 5) + '</div>'
 def _dwar(u, t, x, src): return f'<a href="{u}"><img src="{src}" alt="" loading="lazy" decoding="async"><span><b>{t}</b><small>{x}</small></span></a>'
-DOORS = '<nav class="dw" aria-label="मुख्य द्वार">' + "".join(_dwar(*x) for x in (
-    ("/chirja/", "चिरजाएँ", f"{len(D)} पाठ", chhota("seg-chirja", 248, 200, 34)), ("/mata/", "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ", chhota("asli/karni-2", 248, 200)),
-    ("/kalakar/", "कलाकार", f"{len(ALLB):,} वीडियो", chitra.yt(chitra.KAL["govinddan"][0], "mqdefault")), ("/sahitya/", "साहित्य", f"{len(_books) + len(sangrah.RC)} रचनाएँ", chhota("page/sahitya", 248, 200, 78)),
-    ("/kosh/", "ज्ञान-कोश", "कवि · छंद · दोहे", chhota("page/kosh", 248, 200)), ("/pasand/", "मेरी पसंद", "आपकी प्लेलिस्ट", chhota("page/mata-sonal", 248, 200)))) + '</nav>'
+_PUR = len(sangrah.purkhe.T)  # v145: मुख्य मेन्यू, विक्रम जी के दिए स्क्रॉल पर; सिर्फ़ वही पेज जो साइट पर हैं
+MENU = [("/chirja/", "diya", "चिरजाएँ", f"{len(D)} Chirja Lyrics"), ("/mata/", "temple", "देवियाँ", "Goddesses"), ("/kalakar/", "mic", "गायक", "Singers and Videos"), ("/sahitya/", "book", "डिंगल साहित्य", "Dingal Literature"),
+        ("/samaj/kavi/", "pen", "कवि कोश", "Poets Directory"), ("/kosh/", "books", "ज्ञान-कोश", "Songs, Verses, Articles"), ("/samaj/tasveer/", "group", "पुरखों की तस्वीरें", f"{_PUR} Rare Old Photos"), ("/pasand/", "heart", "मेरी पसंद", "My Playlist")]
+DOORS = '<section class="skb" aria-label="मुख्य मेन्यू"><div class="skr1"><i aria-hidden="true"></i><nav>' + "".join(f'<a href="{u}">{ui.ic(k)}<span><b>{t}</b><small lang="en">{x}</small></span><i class="cv">›</i></a>' for u, k, t, x in MENU) + '</nav></div></section>'
 # 🎭 भाव से चुनें (tools/bhav.py) और 🪔 जागरण की सूची (app.js jagran())
 import bhav; bhav.jaanch(D)
 page("/bhav/", f"भाव से चुनें — कैसी चिरजा गानी है? | {NAME}", "माँ को बुलावा, संकट हरण, अरज, ओलूँ और दर्शन की आस, परचे, ब्याव, रास, आरती — अपने मन के भाव से चिरजा चुनिए।",
@@ -963,11 +963,11 @@ HOME = (
     '<div id="cont"></div>'
     + _sec("भजन-सम्राट", "/kalakar/", "सभी कलाकार") + SAMRAT
     + (_sec('<i class="st0">★</i>स्पेशल', "/special/", f"सभी {len(SY)}") + f'<div class="hs">{_re0.sub(' data-vs="[^"]*"', "", "".join(map(spt, SPR)))}</div>' if SY else "")
-    + JAGC + _sec("महात्मा ईसरदास जी", "/sahitya/isardas-ji/", "सब ग्रंथ") + GRANTH2 + AMAR
+    + JAGC + DOORS + _sec("महात्मा ईसरदास जी", "/sahitya/isardas-ji/", "सब ग्रंथ") + GRANTH2 + AMAR
     + _sec("भाव से चुनें", "/bhav/", "सब") + BHAVS
     + _sec("माँ का गुणगान", "/mata/", f"सभी {len(MORDER)}") + MAAS
     + (_sec("करणी माँ के परचे", "/mata/karni/charitra/", f"सभी {len(_KP)}") + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "")
-    + '<div id="hfav"></div>' + hot_html() + DOORS
+    + '<div id="hfav"></div>' + hot_html()
     + _sec("माँ की वंदना करने वाले कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:48])
     + _sec("पुराने कवियों की पोथियाँ", "/sahitya/", "सब") + HBOOKS
     + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>हमारी प्राचीन धरोहर</b><small>कवि-वंश, शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
@@ -1023,18 +1023,20 @@ page("/sankalankarta/", f"संकलनकर्ता | {NAME}", "—",
      f'<header class="top"><a class="back" href="/about/" aria-label="परिचय">‹</a><div class="tt">{JAI}<h1>🔐 संकलनकर्ता</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya><div id="malik"><p class="intro">लोड हो रहा है…</p></div>{FOOT}</div>', '<meta name="robots" content="noindex,nofollow">')
 
-# about
-page("/about/", f"इस साइट के बारे में | {NAME}", "करणी माँ की चिरजाएँ — उद्देश्य और संकलन।",
-     f'<header class="top"><a class="back" href="/" aria-label="सूची">‹</a><div class="tt">{JAI}<h1>साइट के बारे में</h1></div><div class="hz"><button class="fsm" aria-label="अक्षर छोटे">A−</button><button class="fsp" aria-label="अक्षर बड़े">A+</button><button class="md hmd" type="button" aria-label="रंग-मोड बदलें">🌙</button></div></header>'
-     f'<div class="wrap" id="about-tpl"><div class="box"><h2 class="sec" style="margin-top:0">🪔 उद्देश्य</h2>'
-     f'<p>यह साइट करणी माँ, आवड़ माँ और चारण परंपरा की देवियों की चिरजाओं, तथा महात्मा ईसरदास जी जैसे संत-कवियों के साहित्य को एक जगह, सरल रूप में हर किसी तक पहुँचाने का एक छोटा-सा प्रयास है। उद्देश्य इतना ही है कि यह ज्ञान बिना किसी रुकावट के बहता रहे — मंदिर हो, घर हो या रात का जागरण, कोई भी फ़ोन पर बोल खोलकर सबके साथ गा सके, सुन सके और पढ़ सके।</p>'
-     f'<p>हर चिरजा का एक स्थायी नंबर है; सामूहिक पाठ में बस नंबर बोलिए, सब वही चिरजा खोल लेंगे। हरिरस, देवियांण जैसे अमर ग्रंथ मूल पाठ और अर्थ के साथ यहाँ हैं, और कवियों की अपनी आवाज़ में रचनाएँ भी सुनी जा सकती हैं। पाठ जैसा स्रोत में मिला, वैसा ही रखा गया है — उसका एक अक्षर भी बिना जाँचे नहीं बदला जाता।</p>'
-     f'<p>जो रचना मन को छू जाए, उसे एक बटन से आगे भेजिए, ताकि यह धरोहर अगली पीढ़ी तक पहुँचे। यह सेवा निःशुल्क है, और आगे और रचनाएँ व ग्रंथ जुड़ते रहेंगे।</p>'
-     f'<h2 class="sec">👤 अपना खाता और आपकी जानकारी</h2><p style="font-size:15px">खाता बनाना आपकी मर्ज़ी है। खाते में आपका शुभ नाम, गाँव और मोबाइल नंबर रहता है, ताकि फ़ोन बदलने पर भी आपकी पसंद और प्लेलिस्ट सुरक्षित रहे। मोबाइल नंबर आपकी पहचान है और PIN आपका ताला — कोई दूसरा आपका नंबर डालकर आपकी जानकारी नहीं देख सकता। यह जानकारी संकलनकर्ता विक्रम चारण के पास रहती है, जो समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं; यह किसी और को बेची या दी नहीं जाती। "मेरा खाता" में जाकर आप कभी भी अपना खाता और सारी जानकारी हमेशा के लिए मिटा सकते हैं।</p>'
-     f'<h2 class="sec"><a class="sklink" href="/sankalankarta/">संकलनकर्ता</a></h2><p><b>विक्रम चारण</b><br>पुत्र श्री कुंपदान जी मुहड़<br>गाँव- धारोई, बाड़मेर (राजस्थान)</p>'
-     f'<p>📞 मोबाइल / WhatsApp: <a href="tel:+919509553600"><b>9509553600</b></a><br><a class="btn go" style="margin-top:8px" href="https://wa.me/919509553600">💬 WhatsApp पर सुझाव भेजें</a></p>'
-     f'<p>कोई चिरजा, छंद, साहित्य या भूल-सुधार हो तो ज़रूर बताइए — साइट और अच्छी बनेगी।</p>'
-     + (f'<p style="font-size:14px;color:var(--mute)">साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p style="font-size:15px;color:var(--mute)">पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></div>{FOOT}</div>')
+# about (v145: विक्रम जी के शब्दों पर; गिनती सब डेटा से अपने-आप)
+_hz = lambda n: f"{n // 1000 * 1000:,}" if n > 3000 else f"{n:,}"
+_KR = kosh.load(ROOT)["rows"]
+page("/about/", f"परिचय — विक्रम चारण | {NAME}", "विक्रम चारण, पुत्र श्री कुंपदान जी मूहड़, गाँव धारोई, बाड़मेर। करणी माँ की चिरजाओं और डिंगल साहित्य का निःशुल्क संकलन: प्रेरणा और उद्देश्य।",
+     f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>परिचय</h1></div>{HZ}</header>'
+     f'<div class="wrap" id="about-tpl"><section class="pvk"><img src="/img/patra/vikram.webp" width="560" height="560" alt="विक्रम चारण" fetchpriority="high"><h2>विक्रम चारण</h2><p>पुत्र श्री कुंपदान जी मूहड़<br>गाँव धारोई, जिला बाड़मेर, राजस्थान</p></section>'
+     '<div class="prn">प्रेरणा<b>दादोसा श्री मूलदान जी मूहड़</b><b>दादीसा श्रीमती हेम कंवर (चालकना)</b></div>'
+     '<div class="uds"><p>माँ भगवती की उपासना मेरा मूल धर्म है। इस काम की प्रेरणा मुझे अपने दादोसा और दादीसा से मिली, और उसी के बाद मैंने यह संकलन शुरू किया। महात्मा ईसरदास जी का अंतर्मन में ध्यान करते हुए मैं इसमें अपना छोटा-सा योगदान दे रहा हूँ।</p>'
+     f'<h2 class="sec">उद्देश्य</h2><p>चारण साहित्य महासागर के समान है। जितना गहरा उतरिए, उतना ही और गहरा मिलता है। मेरी एक ही सोच है कि यह सारा साहित्य हर जनमानस तक पहुँचे, और हर व्यक्ति के मोबाइल में हो, ताकि माँ की आराधना बिना किसी बंधन और रुकावट के हो सके।</p>'
+     f'<p>आज यहाँ {len(D)} चिरजाओं के बोल हैं, हर एक अपने पक्के नंबर के साथ, ताकि जागरण में नंबर बोलते ही सब वही चिरजा खोल लें। {_hz(len(ALLB))} से ज़्यादा वीडियो माँ और गायक के नाम से जुड़े हैं। हरिरस और देवियांण समेत पुराने कवियों की {len(_books) + len(sangrah.RC)} मूल रचनाएँ और ज्ञान-कोश की {len(_KR):,} रचनाएँ व लेख एक ही जगह हैं। {len(SY)} चिरजाओं में गायक गाता है और पंक्ति साथ-साथ चलती है।</p>'
+     '<p>कवि का मूल पाठ जैसा स्रोत में मिला, वैसा ही रखा है। छंद के नीचे सरल अर्थ और कठिन शब्द जोड़ते जा रहे हैं, और हर रचना पर उसके कवि और स्रोत का नाम रहता है।</p><p>यह सेवा पूरी तरह निःशुल्क है, और हमेशा रहेगी।</p>'
+     f'<h2 class="sec">सुझाव और संपर्क</h2><p>आपके पास कोई चिरजा, छंद, पुरानी पोथी या तस्वीर हो, या पाठ में कोई भूल दिखे, तो WhatsApp पर भेजिए। आपका नाम लेकर उसे यहाँ जोड़ेंगे।</p><a class="btn go" href="https://wa.me/919509553600">{ui.ic("wa")} WhatsApp: 9509553600</a></div>'
+     f'<details class="box rintro" id="suraksha"><summary>सुरक्षा और दूसरी जानकारी</summary><h2 class="sec">आपकी जानकारी की सुरक्षा</h2><p>खाता बनाना आपकी मर्ज़ी है। खाते में आपका शुभ नाम, गाँव और मोबाइल नंबर रहता है, ताकि फ़ोन बदलने पर भी आपकी पसंद और प्लेलिस्ट सुरक्षित रहे। मोबाइल नंबर आपकी पहचान है और PIN आपका ताला: कोई दूसरा आपका नंबर डालकर आपकी जानकारी नहीं देख सकता। यह जानकारी संकलनकर्ता विक्रम चारण के पास रहती है, जो समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं; यह किसी और को बेची या दी नहीं जाती। "मेरा खाता" में जाकर आप कभी भी अपना खाता और सारी जानकारी हमेशा के लिए मिटा सकते हैं।</p>'
+     + ('<p>साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p>पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p><p><a class="sklink" href="/sankalankarta/">संकलनकर्ता</a></p></details>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
@@ -1072,7 +1074,7 @@ sahitya.UPAR = (f'<p class="intro">{_nk} कवियों की {_nr} रच�
     '<nav class="hub" aria-label="इस पेज पर"><a href="#granth">ग्रंथ</a><a href="#stuti">माँ की स्तुतियाँ</a><a href="#kavi">कवि</a><a href="#vishay">विषय</a><a href="/samaj/">समाज</a><a href="#kosh">ज्ञान-कोश</a></nav>')
 _JH = ("suryamal-mishran/veer-satsai", "prithviraj-rathore/veli", "bankidas-asiya/kayar-bavani", "dursa-adha/daliddar-ri-pukar", "kriparam-khidiya/rajiya-ra-duha", "umardan-lalas/kaldar-karamat", "isardas-ji/hala-jhala", "ramnath-kaviya/draupadi-vinay", "saman-bai/banasa-madeel", "meghani-zaverchand/charan-kanya", "umardan-lalas/chhapna-ro-chhand", "opa-adha/ghoda-olbho", "kesari-singh-ji/chetavani-ra-chungatya", "prithviraj-rathore/hari-bin-jamaro", "bankidas-asiya/moh-mardan", "jaga-khidiya/ratansingh-vachanika", "pravin-sagar/khat-bhasha", "raysingh-sandu/motiya-sortha", "umardan-lalas/amal-ra-ogan", "opa-adha/charan-vani-geet", "bankidas-asiya/ghar-ra-dhaniyan-geet", "karnidan-kaviya/shahpura-geet", "sanyaji-jhula/nagdaman", "suja-vithu/jaitsi-chhand", "umardan-lalas/sant-asant-saar", "bankidas-asiya/kukavi-battisi", "hinglajdan-kaviya/mrigaya-mrigendra", "dursa-adha/virud-chhihattari", "bankidas-asiya/vachan-vivek-pachisi", "saman-bai/bhakt-rakshak-savaiya", "hinglajdan-kaviya/mehai-mahima", "gopaldan-kaviya/lavarasa")  # v143: नई रचना की झलक भी यहाँ
 _RID = {f'{r_["कवि"]}/{r_["id"]}': r_ for r_ in sangrah.RC.values()}
-sahitya.JHALAK = jhalak.patte([(k_, _RID[k_]["शीर्षक"], sangrah.base(_RID[k_]), sangrah.KV[_RID[k_]["कवि"]]["नाम"]) for k_ in _JH], "पढ़िए, मज़ा आएगा")
+sahitya.JHALAK = jhalak.patte([(k_, _RID[k_]["शीर्षक"], sangrah.base(_RID[k_]), sangrah.KV[_RID[k_]["कवि"]]["नाम"]) for k_ in _JH], "पढ़िए, आनंद आएगा")
 sahitya.BEECH = ('<h2 class="sec" id="granth">पुराने कवियों के ग्रंथ</h2>' + sangrah.pattiyan() + '<h2 class="sec" id="stuti">माँ की स्तुतियाँ <small class="cnt">पुराने कवियों की</small></h2><div class="hs">'
     + "".join(mj(MDN(nm), sl, sangrah.ginr(len(sangrah.maa_rachna(sl))), f"/mata/{sl}/#purane") for nm, sl in MORDER if sangrah.maa_rachna(sl)) + '</div>')
 sahitya.UPAR = sahitya.UPAR.replace('<a href="#kavi">', '<a href="#suno">सुनिए</a><a href="#kavi">')

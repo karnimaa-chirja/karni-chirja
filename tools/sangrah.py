@@ -524,8 +524,8 @@ def samaj(put, crumbs, K):
         L = sorted(L, key=lambda j: -j[2]); return (f'<h2 class="sec">{e(s)} <small class="cnt">{sum(j[2] for j in L)} गाँव</small></h2><div class="box kbx">{"".join(map(jl, L[:10]))}'
             + (f'<details class="kdx"><summary>बाकी {len(L) - 10} जिले</summary>{"".join(map(jl, L[10:]))}</details>' if len(L) > 10 else "") + '</div>')
     put("/samaj/gaon/", "चारणों के गाँव — अपना गाँव खोजें", f"{ngaon:,} चारण गाँव, {njila} जिलों में: राजस्थान, गुजरात, मध्य प्रदेश, हरियाणा और सिंध। नाम लिखते ही जिला, तहसील और शाखा मिले।",
-        crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<input class="kf" id="gaonq" type="search" enterkeyhint="search" autocomplete="off" placeholder="गाँव या जिले का नाम लिखें…" aria-label="गाँव खोजें"><div id="gaonr" aria-live="polite"></div>'
-        '<p class="intro">जिला दबाइए, उसके सब गाँव तहसील के हिसाब से खुलेंगे। गाँव के साथ वहाँ की शाखा लिखी है।</p>' + suno.kaam_patti("g/gaon", h="मोतीसर की ज़ुबानी: चारणों के गाँव")
+        crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<input type="hidden" id="gaonq"><div id="gaonr" aria-live="polite"></div>'
+        '<p class="intro">गाँव का नाम खोजना हो तो सबसे ऊपर "खोजें" दबाइए। जिला दबाइए तो उसके सब गाँव तहसील के हिसाब से खुलेंगे। गाँव के साथ वहाँ की शाखा लिखी है।</p>' + suno.kaam_patti("g/gaon", h="मोतीसर की ज़ुबानी: चारणों के गाँव")
         + "".join(rajya(s, L) for s, L in sorted(st.items(), key=lambda x: -sum(j[2] for j in x[1])))
         + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{kbase(k["id"])}">{e(re.split(r"[,(]", k["गाँव"])[0].strip())} <small>{e(k["छोटा"])}</small></a>' for k in KV.values() if k.get("गाँव")) + '</div><p class="gsrc">गाँवों की सूची पहले charans.org पर छपी थी। किसी गाँव की शाखा या जानकारी में सुधार हो तो नीचे के नंबर पर बताएँ।</p>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
     ENT.append(["page", "/samaj/gaon/", "अपना गाँव खोजें", f"{ngaon:,} चारण गाँव", "गांव गाव village जिला तहसील"])

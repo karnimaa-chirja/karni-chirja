@@ -67,7 +67,7 @@ html.bw .pdr{display:none}html.bw .jhb1{color:#000}html.bw .jhp{background:#fff;
 .ptb{padding-top:34px}.ptb::before{content:"";position:absolute;left:50%;top:9px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#F7F5F1;box-shadow:inset 0 2px 3px rgba(50,12,0,.8),0 0 0 2.5px rgba(255,205,165,.55),0 0 0 4px rgba(70,20,5,.5)}.ptb{position:relative}
 .ptu,.pty,.ptk,.kpt em,.kpt small,.kvv span,.kvv small{color:#FFE7CC}
 /* पोथियाँ भी तीन की कतार में */
-.pgr{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 9px}.pgr .pn{height:98px;margin-bottom:14px;padding:0 15px}.pgr .pn b{font-size:17px;line-height:1.2;-webkit-line-clamp:3}.pgr .pn.lm b{font-size:13.5px;-webkit-line-clamp:4;line-height:1.25}.pgr .po>small{font-size:13px;line-height:1.35}
+.pgr{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 9px}.pgr .po{display:flex;flex-direction:column}.pgr .pn{flex:1;height:auto;min-height:78px;margin-bottom:0;padding:8px 8px}.pgr .pn b{font-size:16.5px;line-height:1.2;-webkit-line-clamp:4}.pgr .pn.lm b{font-size:13.8px;-webkit-line-clamp:5;line-height:1.24}.pgr .po>small{margin-top:15px}.pgr.ek .pn{height:auto}.pgr .po>small{font-size:13px;line-height:1.35}
 /* ताड़पत्र: रचना की अपनी पंक्ति */
 .jhp{position:relative;padding:15px 34px;border-radius:5px 9px 6px 10px/9px 5px 10px 6px;background:radial-gradient(circle at 17px 50%,#8C2F1B 0 4.2px,#5D3A18 4.2px 5.4px,transparent 6px),radial-gradient(circle at calc(100% - 17px) 50%,#8C2F1B 0 4.2px,#5D3A18 4.2px 5.4px,transparent 6px),repeating-linear-gradient(.4deg,rgba(110,72,30,.15) 0 1px,transparent 1px 6px),linear-gradient(#EAD8B6,#D9BF92);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 14px rgba(120,76,28,.32),0 5px 0 -2px #C5A878,0 6px 0 -2px #8A6A3C,0 10px 10px -5px rgba(30,5,0,.5);color:#3A1C0A}
 /* दीर्घा: पन्ना-हरी मख़मल, चाँदी का चौखट */
@@ -80,3 +80,25 @@ html.dark .kpt,html.dark .ptb{filter:brightness(.88)}
 .kpt.kh.lb em{-webkit-line-clamp:1}.kpt.kh.lb b{font-size:17.5px}
 ul.kpl{list-style:none;padding:0;margin:0 -4px 18px}.kfl.kpl>li{content-visibility:auto;contain-intrinsic-size:auto 118px;margin:0;padding:0;border:0}.kfl.kpl .kpt{height:100%;box-sizing:border-box}
 .kpt.kh .sp{width:38px;height:38px}.kpt.kh img.sp~span b,.kpt.kh .kt0~span b{-webkit-line-clamp:3;font-size:16px;line-height:1.13}.kpt.kh{gap:4px}
+
+/* ---------- v145: किताब खुले तो सिर्फ़ उसका नाम, लाल दीवार नहीं ---------- */
+.binfo.mukh{margin:0 0 6px;padding:12px 6px 4px!important;background:none;color:var(--ink);box-shadow:none!important;clip-path:none}.binfo.mukh::after{display:none}
+.binfo.mukh .sub,.binfo.mukh .bcount{color:var(--mute);font-size:13.5px}.binfo.mukh .bcount{display:block;margin-top:0}.mukh .jhb1{margin-top:5px;font-size:16px;line-height:1.5;color:var(--ink)}
+.mk.pn{max-width:330px;min-height:70px;margin:0 auto 20px;padding:12px 16px}.mk.pn b{font-size:clamp(22px,6.6vw,28px)}.mk.pn.lm b{font-size:20px}.mk.pn.xm b{font-size:17px}
+.mkr{margin-top:8px;gap:8px 12px}.mukh .kby{font-size:18px;color:var(--kanak);font-weight:600}.mukh .kby small{color:var(--mute);font-weight:500}.mukh .kby .sp.xs{width:42px;height:42px;box-shadow:0 0 0 2px #C9962F}
+.binfo.mukh .shr{position:static;margin:0;justify-content:center}.binfo.mukh .shr .ib:not(.wa){background:var(--card);color:var(--mar);box-shadow:var(--sh)}.mukh .shr .ib{width:40px;height:40px}
+.binfo.mukh .bmeta{min-height:0;margin:0;padding:0;text-align:center}.binfo.mukh .bmeta summary{display:inline-block;padding:8px;color:var(--mar)}.binfo.mukh .bmeta .meta{text-align:left}.binfo.mukh .meta div{color:var(--mute)}.binfo.mukh .meta b{color:var(--ink)}
+.binfo.mukh:has(>.shr){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px}.binfo.mukh:has(>.shr)>*{flex:0 1 auto}.binfo.mukh:has(>.shr)>h2,.binfo.mukh:has(>.shr)>.sub,.binfo.mukh:has(>.shr)>.bcount,.binfo.mukh:has(>.shr)>.jhb1,.binfo.mukh:has(>.shr)>.jhp,.binfo.mukh:has(>.shr)>.bmeta[open]{flex:1 1 100%}.binfo.mukh:has(>.shr)>.mkr{margin:0}
+.jhp{margin:9px 2px 0;padding:10px 32px;font-size:16px;line-height:1.55;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 -2px #C5A878,0 5px 0 -2px #8A6A3C}
+.snb{margin-top:10px;min-height:38px}
+html.bw .binfo.mukh{border:0}
+/* पढ़ने का पन्ना: विक्रम जी का दिया पुराना काग़ज़; बेलन अपनी जगह, काग़ज़ दोहरता है */
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr{position:relative;margin-left:-9px;margin-right:-9px;padding:max(58px,16.4vw) calc(6% + 9px) max(54px,15.4vw);background:none;box-shadow:none}
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr>*{position:relative;z-index:1}
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr::before{content:"";position:absolute;inset:0;background:url(/img/patra/path-u.webp) top/100% auto no-repeat,url(/img/patra/path-n.webp) bottom/100% auto no-repeat;z-index:1;pointer-events:none}
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr::after{content:"";position:absolute;inset:36px 0 30px;background:url(/img/patra/path-m.webp) top/100% auto repeat-y}
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr .mtl{background:rgba(255,253,244,.82);box-shadow:0 0 0 1px rgba(150,95,20,.3)}
+@media(min-width:760px){html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr{padding-top:128px;padding-bottom:120px}}
+@media print{.gr.lyr::before,.gr.lyr::after{display:none!important}}
+html:not(.dark):not(.bw):not(.safull) :is(.gr,.rread).lyr .mtl{margin-left:-3px;margin-right:-3px}.mkr{margin-top:12px}
+html:not(.dark):not(.bw):not(.safull) .rread.lyr .rkh{border-color:rgba(120,64,10,.35)}html:not(.dark):not(.bw):not(.safull) .rread.lyr .shc{background:none;box-shadow:none}

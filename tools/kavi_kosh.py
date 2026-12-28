@@ -92,8 +92,8 @@ def build(put, crumbs, bc):
         return f'<a class="card kkc" href="{B}{i}/"><b>{e(SN[i])}</b><small>{len(M)} कवि</small><em>{e(", ".join(x for x, _ in g) if i != "aur" else "झूला, झीबा, किनिया, भादा और दूसरी")}</em></a>'
     gaon = sorted(((i, M) for i, M in GK.items() if len(M) > 4), key=lambda x: -len(x[1])); nari = [o for o in L if stri(o)]
     put(B, f"चारण कवि कोश — {n} कवि, शाखा और गाँव से", f"राजस्थान, गुजरात और सिंध के {n} चारण कवि: नाम, गाँव, शाखा, समय और रचनाएँ। अपने गाँव या शाखा का नाम लिखकर देखिए कि वहाँ कौन-कौन कवि हुए।",
-        crumbs(("/samaj/", "चारण समाज"), (None, "कवि कोश")) + f'<p class="intro">पुरानी छपी किताबों से एक-एक नाम मिलाकर बनी सूची: {n} कवि। अपने गाँव, शाखा या कवि का नाम लिखिए।</p>'
-        '<input class="kf" id="kvq" type="search" enterkeyhint="search" autocomplete="off" placeholder="गाँव, कवि या रचना का नाम…" aria-label="कवि खोजें"><div id="kvr" aria-live="polite"></div>'
+        crumbs(("/samaj/", "चारण समाज"), (None, "कवि कोश")) + f'<p class="intro">पुरानी छपी किताबों से एक-एक नाम मिलाकर बनी सूची: {n} कवि। अपने गाँव या कवि का नाम सबसे ऊपर "खोजें" में लिखिए या बोलिए।</p>'
+        '<input type="hidden" id="kvq"><div id="kvr" aria-live="polite"></div>'
         f'<h2 class="sec" id="shakha">अपनी शाखा से</h2><div class="kkg">{"".join(khaana(i, M) for i, M in X)}</div>'
         + "".join(DWAR) + f'<h2 class="sec" id="gaon">जिन गाँवों ने सबसे ज़्यादा कवि दिए</h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="{B}?q={e(gbase(i))}">{e(gbase(i))} <small>{len(M)}</small></a>""" for i, M in gaon)}</div>'
         f'<h2 class="sec" id="stri">कवयित्रियाँ <small class="cnt">{len(nari)}</small></h2><div class="chips wrapc">{"".join(f"""<a class="chip" href="{spata(o)}">{e(o["नाम"])}</a>""" for o in nari)}</div>'
