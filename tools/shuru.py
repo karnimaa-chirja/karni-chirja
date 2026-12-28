@@ -136,6 +136,7 @@ def dikhao():
     n = lambda f, x: (re.search(x, (R / f).read_text(encoding="utf-8")) or [0, "?"])[1]
     print(f"\n4. अर्थ बाकी: समाज की वेबसाइट {n('docs/arth-kosh-suchi.md', r'[*][*](\d+) बाकी')} छंद (पहले यही), मूल रचनाएँ {n('docs/arth-suchi.md', r'[*][*](\d+) में बाकी')} छंद. आगे की रचनाएँ:")
     print("   " + subprocess.run([sys.executable, str(R / "tools/karkhana.py"), "katar", "6"], capture_output=True, text=True).stdout.strip().replace("\n", "\n   "))
+    print("   Perplexity (docs/PERPLEXITY-BAKI.md): " + subprocess.run([sys.executable, str(R / "tools/pplx_kaam.py"), "haal"], capture_output=True, text=True).stdout.strip().split("\n")[-1])
     print("\n5. विक्रम जी के जवाब का इंतज़ार:" + ("" if H["सवाल"] else " कुछ नहीं.")); [print(f"   {i}. {x}") for i, x in enumerate(H["सवाल"], 1)]
     print("\n6. हाल में पूरा:" ); [print(f"   - {samay(x['समय']):%d-%m %H:%M} {x['क्या']}") for x in H["पिछला"][:4]]
     import importlib.util as u; K = [a for a, b in (("Pillow", "PIL"), ("playwright", "playwright"), ("fonttools", "fontTools"), ("reportlab", "reportlab"), ("numpy", "numpy")) if re.search(rf"^\s*(import|from) .*\b{b}\b", "\n".join(f.read_text(encoding="utf-8") for f in (R / "tools").glob("*.py")), re.M) and not u.find_spec(b)] + ([] if u.find_spec("brotli") else ["brotli"])  # brotli: build में woff2 अक्षर खोलने को (v133)
