@@ -87,7 +87,7 @@ def rakho(baat, FL=(), chup=False):
 def uthao():
     lao(); H = halat(); k = H["काम"]
     if not k: print("कोई अधूरा काम सहेजा नहीं. `katar` से अगला लो."); return
-    if git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!public"): sys.exit("रुका: यहाँ पहले से बदलाव हैं, पहले उन्हें commit करो.")
+    if git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!public"): sys.exit("रुका: यहाँ पहले से बदलाव हैं. यह पुराना खाता हो जिसका काम दूसरे ने उठा लिया, तो: git stash -u && git fetch origin redesign && git checkout -B redesign FETCH_HEAD, फिर uthao. नहीं तो पहले commit करो.")
     a, h = k.get("आधार"), git("rev-parse", "HEAD"); F = purana()
     if a and git("rev-parse", "-q", "--verify", a + "^{commit}", ok=True) != a: git("fetch", "-q", "origin", a, ok=True)
     if "adhura.patch" in F:
