@@ -27,7 +27,7 @@ def khojo():
             nn = [v for v in L if v not in mile]; mile.update(nn)
             if nn:
                 for v in Y.get("videos", part="snippet,statistics,contentDetails,status", id=",".join(nn), maxResults=50).get("items", []):
-                    s, t = v["snippet"], v.get("statistics", {}); tx = re.sub(r"(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)", "(नंबर)", re.sub(r"\s+", " ", s.get("description", "")))
+                    s, t = v["snippet"], v.get("statistics", {}); tx = re.sub(r"(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)", "(नंबर)", re.sub(r"\S+@\S+|https?://\S+|\+\d[\d -]{8,}", "", re.sub(r"\s+", " ", s.get("description", ""))))
                     R.append(dict(zip(COL, [v["id"], s["title"], s["channelTitle"], "https://www.youtube.com/channel/" + s["channelId"], t.get("viewCount", ""), t.get("likeCount", ""), s["publishedAt"][:10], Y.dur(v["contentDetails"].get("duration")), v.get("status", {}).get("embeddable", ""), n, tx[:4000]])))
             P[q] = L; print(n, q, "→", len(L), "नए", len(nn), flush=True)
     except SystemExit as e: print(e)
