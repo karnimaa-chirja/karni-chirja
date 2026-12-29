@@ -1,5 +1,6 @@
 """दूसरे खाते से आए अर्थ (natija-*.txt) की परख, लगाने से पहले. kist.py lagao ढाँचा जाँचता है; यह बात जाँचता है.
   python3 tools/natija_parakh.py <natija-*.txt>
+  python3 tools/natija_parakh.py sudhar <सुधार-फ़ाइल> <natija-*.txt>   (v173) पढ़कर मिली भूलें ठीक करना: हर पंक्ति "पोस्ट#छंद|पुराना|नया"; पुराना ठीक एक बार न मिले तो कुछ नहीं बदलता
 1. शब्द: उनका अर्थ हमारे अपने कोश के अर्थ से बिल्कुल अलग हो (हमारे यहाँ 3+ बार एक ही बात)
 2. बाहर की बात: भावार्थ, विचार या प्रसंग में ऐसी संख्या या साल, जो उस पोस्ट के पाठ में नहीं
 3. विषय: हर रचना अभी किन विषयों से जुड़ी है (बिना विषय वाली पहले)
@@ -25,8 +26,25 @@ def padho(F):
             elif re.match(r"[\d.]+\|", l): q = (l.split("|") + [""] * 4)[:5]; D[i][q[0].strip()] = q[1:]
     return D
 
+def sudhar(sf, F):
+    S = [l.split("|") for l in Path(sf).read_text(encoding="utf-8").splitlines() if l.strip() and l[0] != "#"]; T_ = {f: Path(f).read_text(encoding="utf-8").split("\n") for f in F}; bh = []
+    for x in S:
+        if len(x) < 3: bh.append("ढाँचा: " + "|".join(x)); continue
+        k, a, b = x[0], x[1], "|".join(x[2:]); mila = 0
+        for L in T_.values():
+            cur = ""
+            for n, l in enumerate(L):
+                if l.startswith("=== "): cur = l[4:].split()[0]
+                elif f"{cur}#{l.split('|')[0]}" == k and l.count(a) == 1: L[n] = l.replace(a, b); mila += 1
+        if mila != 1: bh.append(f"{k}: पुराना {mila} बार मिला: {a[:50]}")
+    if bh: sys.exit("✗ कुछ नहीं बदला:\n" + "\n".join(bh))
+    for f, L in T_.items(): Path(f).write_text("\n".join(L), encoding="utf-8")
+    print(f"✓ {len(S)} सुधार, {len({x[0] for x in S})} छंद")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if sys.argv[1] == "sudhar": sudhar(sys.argv[2], sys.argv[3:]); sys.exit()
     paath.load(R, kosh.LOC); D = padho(sys.argv[1:]); G = collections.defaultdict(collections.Counter)
     for f in [*(R / "data/kosh/bhav").glob("*.txt"), *(R / "data/sangrah/bhav").glob("*/*.txt")]:
         for l in f.read_text(encoding="utf-8").splitlines():
