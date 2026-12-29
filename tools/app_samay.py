@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import json, chhand_samay as C
 GHAR = Path("/home/claude/kaam/gemini-app")
-SUCHI = [("S5VoqMQXN2U", "ghanshyam-ashtak"), ("ZhZ2Bbg7lvU", "rasashtak-charchari"), ("B-0AZQt7yEg", "radha-raman-stuti"), ("r_pqp6Md9Pg", "siddheshwar-stuti")]
+SUCHI = [("ZhZ2Bbg7lvU", "rasashtak-charchari"), ("B-0AZQt7yEg", "radha-raman-stuti"), ("r_pqp6Md9Pg", "siddheshwar-stuti")]
 SANDESH = """यह YouTube वीडियो पूरा, शुरू से अंत तक, आवाज़ के साथ सुनो: https://www.youtube.com/watch?v={v}
 
 गायक: जीतूदाद गढवी। रचना: "{naam}", कवि ब्रह्मानंद स्वामी। वीडियो की लंबाई: {d}।
