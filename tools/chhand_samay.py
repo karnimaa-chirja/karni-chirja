@@ -23,7 +23,9 @@ def suchi():
     B = {}
     for r in J(ROOT / "data/sahitya-video.json"):
         if r[1] and len(r[6]) == 1 and r[5] in KISM and 60 <= CS.sec(r[3]) <= 720 and not r[6][0].startswith("g/"): B.setdefault(r[6][0], []).append((-r[4], r[0], int(CS.sec(r[3]))))
-    return sorted((k, i, v, d) for i, L in B.items() if 8 <= len(panktiyan(i)) <= 160 for k, (_, v, d) in enumerate(sorted(L)[:2]))
+    APP = {"S5VoqMQXN2U", "ZhZ2Bbg7lvU", "B-0AZQt7yEg", "r_pqp6Md9Pg"}  # v170: फ़ोन के Gemini ऐप से (tools/app_samay.py); गुजराती खाने के, लंबे भी
+    ap = [(0, r[6][0], r[0], int(CS.sec(r[3]))) for r in J(ROOT / "data/sahitya-video.json") if r[0] in APP] if sys.argv[1:2] != ["bharo"] else []
+    return sorted(ap) + sorted((k, i, v, d) for i, L in B.items() if 8 <= len(panktiyan(i)) <= 160 for k, (_, v, d) in enumerate(sorted(L)[:2]))
 def dhancha(i): return f"{len(panktiyan(i))}:{sum(len(l) for _, l in panktiyan(i))}"
 def load(v): f = K / f"{v}.json"; return J(f) if f.exists() else {"bar": []}
 # चिरजा वाला पूरा काम (पुकार, सीमा, सहेजना) वही; सिर्फ़ सूची, पाठ और घर बदले
