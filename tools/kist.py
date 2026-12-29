@@ -208,11 +208,11 @@ def lagao(*F):
         V = [l for l in x.splitlines()[1:] if re.match(r"[\d.]+\|", l)]
         if V and all("अर्थ अपने-आप:" in l for l in V): D.setdefault(int(x.split()[0]), {})
     for i, Q in D.items():
-        A = K.chhand(i); C = {k: (L, m) for k, L, m in K.dohe(i, A)}; aas = {nf(t) for L, _ in C.values() for x in L for t in re.split(KK.ALAG + "|-", x) if t}; dekhe = set()
+        A = K.chhand(i); C = {k: (L, m) for k, L, m in K.dohe(i, A)}; aas = {nf(t) for L, _ in C.values() for x in L for t in re.split(KK.ALAG + "|-", x) if t}; dekhe = set(); apna = set()
         for k, (L, m) in C.items():
             if k in Q or m: continue
             h = H.get(sada_v(L))
-            if h: Q[k] = [h[2][1], h[2][2], "", h[2][4]]; ek += 1
+            if h: Q[k] = [h[2][1], h[2][2], "", h[2][4]]; ek += 1; apna.add(k)
             elif k.split(".")[0] in Q: bhul.append(f"{i} #{k}: इकट्ठा अर्थ, हर दोहे का अलग चाहिए")
             else: bhul.append(f"{i} #{k}: छंद छूटा: {L[0][:40]}")
         for k, q in Q.items():
@@ -224,6 +224,7 @@ def lagao(*F):
                 if not all(nf(x) in Hh for x in re.split(r"[\s,]+", a) if x):  # वर्तनी का छोटा फ़र्क़: छंद वाला रूप ले लो
                     n = len(a.split()); G2 = [" ".join(TT[j:j + n]) for j in range(len(TT) - n + 1)]; p = difflib.get_close_matches(a, G2, 1, .72)
                     if p: thik.append(f"{a}→{p[0]}"); a = p[0]
+                    elif k in apna: continue  # एक जैसे छंद से आया अर्थ, इस रूप में वह शब्द नहीं
                     else: bhul.append(f"{i} #{k}: शब्द छंद में नहीं: {a}"); continue
                 if nf(a) != nf(b) and nf(a) not in {nf(x.split('=')[0]) for x in W}: W.append(f"{a}={b}")
             dekhe |= {nf(w.split("=")[0]) for w in W}
@@ -239,7 +240,8 @@ def lagao(*F):
         h = halka(Q, chhand_of(i))
         if len(Q) > 3 and h > .5 * len(Q): print(f"⚠ {i}: {len(Q)} में {h} छंद सिर्फ़ उल्था लगते हैं. docs/arth-gahrai.md के पाँच सवाल पूछकर दोबारा देखो (लंबा मत करो, गहरा करो).")
     if thik: print("वर्तनी छंद से मिलाई:", ", ".join(thik[:40]))
-    if bhul: print(f"✗ {len(bhul)} भूलें, कुछ नहीं लगाया:\n  " + "\n  ".join(bhul[:60])); sys.exit(1)
+    if bhul: print(f"✗ {len(bhul)} भूलें, कुछ नहीं लगाया:\n  " + "\n  ".join(bhul[:int(__import__("os").environ.get("KITNI", 60))])); sys.exit(1)
+    if "sirf" in __import__("os").environ.get("KIST",""): print(f"✓ सिर्फ़ जाँच: {len(D)} रचनाएँ, {sum(map(len, D.values()))} छंद ठीक"); return
     for i, v in vishay_padho(F).items(): vishay(i, v)
     f = GHAR / f"lagi-{time.strftime('%d%H%M%S')}.txt"; f.write_text("\n".join(f"=== {i}\n" + "\n".join("|".join([k, *q]) for k, q in Q.items()) for i, Q in D.items()) + "\n", encoding="utf-8")
     with taala():
