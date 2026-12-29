@@ -17,7 +17,6 @@ html:not(.bw) .top.home::after{display:none}
 html:not(.bw) .top h1{color:var(--khadi)}html:not(.bw) .top .jai{color:#F9D9A6}html:not(.bw) .top .hsub{color:#F6D7C2;font-size:12.5px}
 html:not(.bw) .top a.back,html:not(.bw) .top .hz button,html:not(.bw) .top .hz a{background:rgba(255,253,248,.14);color:var(--khadi);box-shadow:none}
 .top .hz a{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}.top .hz .ic{width:21px;height:21px;stroke-width:2.1}
-html:not(.bw) .top .logo{background:var(--khadi);color:#8C2F1B;border-radius:0;height:40px;-webkit-mask:var(--mehrab) center/100% 100%;mask:var(--mehrab) center/100% 100%;font:400 17px/40px Yatra,sans-serif;padding-top:4px}
 html.bw a>.n::after,html.bw .ahead>.n::after{filter:grayscale(1) contrast(9)}
 
 /* ---------- नीचे की पट्टी ---------- */
@@ -34,10 +33,10 @@ html.bw .tabbar .tsp i{background:#000;color:#fff}
 .sech h2 small,.sec small.cnt{font-family:"Noto Sans Devanagari",system-ui,sans-serif;font-size:14px;color:var(--mute);margin-left:3px}
 .sec .ic{display:none}
 .hs{margin:0 -12px;padding:2px 12px 6px;gap:10px;scroll-padding:0 12px}
-.card,.box,.sant,.book,.kt,.door,.dcard,.fcard{box-shadow:var(--sh);border-radius:16px}
+.card,.box,.sant,.book,.kt,.dcard{box-shadow:var(--sh);border-radius:16px}
 .srow .n{width:38px;height:38px}
 .chip{box-shadow:var(--sh);font-size:14.5px;color:var(--ink)}.chip .ic{color:var(--mar)}
-.btn,.khero .kplay{font-family:Yatra,"Noto Sans Devanagari",sans-serif;font-weight:400}
+.btn{font-family:Yatra,"Noto Sans Devanagari",sans-serif;font-weight:400}
 
 /* ---------- छोटी तस्वीर का बटन: दबाओ तो बजे ---------- */
 .pb{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--haldi);color:var(--hink);font-style:normal;box-shadow:0 2px 8px rgba(20,5,0,.4)}
@@ -242,8 +241,7 @@ html.dark .cov.cf{background-color:#D9C49A}
 .sp{width:64px;height:64px;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}.sp.pf{background:var(--wall);color:var(--khadi);font:400 27px/1 Yatra,"Noto Sans Devanagari",sans-serif}
 .santhero{margin:-10px -12px 0;padding:18px 16px 26px;border-radius:0;background:var(--wall);position:relative;gap:16px}.santhero h2{font-size:23px;color:var(--khadi)}.santhero small{font-size:14px;color:#F5D8C5}.santhero .sp.big{width:104px;height:104px;box-shadow:0 0 0 3px var(--wall),0 0 0 5px var(--haldi)}
 .santhero::after,.binfo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--patti) center/48px 9px repeat-x;opacity:.92}
-.binfo{margin:-10px -12px 12px;padding:16px 14px 20px;border-radius:0;background:var(--wall);color:var(--khadi)}.binfo h2{color:var(--khadi);font-size:24px}.binfo .sub{color:#F5D8C5;font-size:14px;margin:3px 0 4px}.binfo .bcount{color:#F5D8C5;font-size:13.5px}
-.bhead{gap:16px;margin:0 0 4px}.bhead>div{flex:1;min-width:0}.bmeta summary{color:#FFD98A}.binfo .meta div,.binfo .meta b{color:var(--khadi)}.binfo .fromb a{color:#FFD98A}
+.binfo{margin:-10px -12px 12px;padding:16px 14px 20px;border-radius:0;background:var(--wall);color:var(--khadi)}.binfo h2{color:var(--khadi);font-size:24px}.binfo .sub{color:#F5D8C5;font-size:14px;margin:3px 0 4px}.binfo .bcount{color:#F5D8C5;font-size:13.5px}.bmeta summary{color:#FFD98A}.binfo .meta div,.binfo .meta b{color:var(--khadi)}.binfo .fromb a{color:#FFD98A}
 .binfo .shr{right:14px;bottom:16px}.binfo .shr .ib:not(.wa){background:rgba(255,253,248,.16);color:var(--khadi);box-shadow:none}
 html.bw .binfo,html.bw .santhero{background:#fff;color:#000;border-bottom:2.5px solid #000}html.bw .binfo::after,html.bw .santhero::after{display:none}html.bw .binfo *,html.bw .santhero *{color:#000}
 .rtoc{top:var(--hd);margin:0 -12px;padding:9px 12px}.rkh{font-family:Yatra,"Noto Sans Devanagari",sans-serif;font-weight:400}.rread .prs{font-size:14.5px}
@@ -252,10 +250,9 @@ html.bw .binfo,html.bw .santhero{background:#fff;color:#000;border-bottom:2.5px 
 .kt:nth-child(1){background:var(--wall)}.kt b{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.kt:nth-child(1) b{color:var(--khadi)}
 .accbar{border:0;background:var(--card);box-shadow:var(--sh);border-radius:16px}.accbar b,.duo .accbar b{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.duo .accbar .ai{display:flex}.duo .accbar{min-height:66px;display:flex}
 .kb,.acgo,.pplay button,.kb.on,.mshare button{font-weight:700}.kb.on,.acgo,.pplay button,.aplay,.wlc{background:var(--wall)}.kb{box-shadow:var(--sh)}.pempty{box-shadow:var(--sh)}
-.dcard b{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.mmore,.act{box-shadow:var(--sh);border:0}.inst{background:var(--wall)}
+.dcard b{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.act{box-shadow:var(--sh);border:0}.inst{background:var(--wall)}
 .jud h3{font-size:20px}.xtra>summary,details.xtra>summary{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}
 .ugh{font-size:19px;color:var(--ink);font-weight:400}.ugh .ic{display:none}.srow b{font-weight:600}.usn{border:2px solid var(--haldi)}
-.pbq{display:none}
 .shh{font:400 20px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.shh .ic{color:var(--mar)}
 .toast{background:rgba(35,18,10,.95)}
 html.bw .gap,html.bw .smb a.go,html.bw .pb,html.bw .pb .ic{color:#fff!important}html.bw .adsv .n .ic,html.bw .appsv .n .ic{color:#fff!important}html.bw .khoj .usbig{border:2px solid #000}
@@ -374,7 +371,7 @@ html.bw .gr{border:2px solid #000;box-shadow:none}html.bw .gr .gc+.gc{border-top
 .kdx.kdb>summary,html.bw .kdx.kdb>summary{border-top:0}
 
 /* v72: गाँव यहीं खुलें, बाहर की सूची मुड़ी हुई */
-.jld>summary{text-align:left}.jld>summary small{color:var(--mute);font-family:inherit}.jld>p{margin:0;padding:6px 16px;line-height:1.75}.jld>p:last-child{padding-bottom:14px}.jld b{color:var(--mar)}.bhr{margin:18px 0}
+.jld>summary{text-align:left}.jld>summary small{color:var(--mute);font-family:inherit}.jld>p{margin:0;padding:6px 16px;line-height:1.75}.jld>p:last-child{padding-bottom:14px}.jld b{color:var(--mar)}
 
 /* ---------- v73: पूरा संग्रह — हर रचना, लेख और अर्थ (tools/paath.py, tools/sangrah.py) ---------- */
 /* गद्य आराम से पढ़ा जाए; अर्थ अपने छंद के ठीक नीचे, हल्दी की पट्टी के साथ */
@@ -388,7 +385,6 @@ html.noar .gr .mtl{display:none}html.noar .gr .mtl+.gc{border-top:1px solid var(
 .pth .pg{margin:14px 0 6px;text-align:center;color:var(--mute);font-size:13px;line-height:1}
 .pth blockquote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--mar)}.pth blockquote p{margin:8px 0}.pth blockquote .gc{padding:6px 26px 6px 0}
 .pth .gh{line-height:1.45}.pth .g1{font-size:1.14em;margin-top:26px}.pth .g2{font-size:1.06em;margin-top:24px}.pth .gh a{color:inherit}.pth [id^=h]{scroll-margin-top:calc(var(--hd) + 14px)}
-.pth .ghr{width:56px;margin:22px auto;border:0;border-top:2px solid var(--gold)}
 .pth a:not(.gn):not(.btn){color:var(--mar);text-underline-offset:3px}.gbd{display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent}.gbd:focus-visible{outline:3px solid var(--haldi);outline-offset:2px}.nhi::after{content:" (अभी उपलब्ध नहीं)";color:var(--mute);font-size:.86em;font-weight:400}.pth a[target=_blank]::after{content:"↗";margin-left:3px;font-size:.8em}
 .gul{list-style:none;margin:10px 0;padding:0}.gul li{position:relative;padding:4px 0 4px 1.7em;line-height:1.65;overflow-wrap:break-word}.gul li::before{content:attr(data-m);position:absolute;left:.2em;color:var(--mar)}.gul .s1{margin-left:1.3em}.gul .s2{margin-left:2.6em}
 .gfg{margin:14px 0;text-align:center}.gfg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;background:var(--tek)}.gfg figcaption{margin-top:7px;color:var(--mute);font-size:14.5px;line-height:1.5}
@@ -396,10 +392,8 @@ html.noar .gr .mtl{display:none}html.noar .gr .mtl+.gc{border-top:1px solid var(
 .gyt{margin:14px 0}.gyt .yt{width:100%}
 .pth .gtb{margin:12px -4px}.gtb th{border:1px solid var(--line);padding:6px 8px;background:var(--tek);text-align:left;font-weight:700}.gtb img{max-width:220px;height:auto}
 .gsu{margin:12px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.gsl{list-style:none;margin:0;padding:0 14px 10px}.gsl a{display:block;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:15.5px;line-height:1.45}.gsl a::after{content:none!important}.gsl .s3 a{padding-left:14px;color:var(--mute)}
-.bhd{margin:12px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.bhd .gr{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
-.pbi .prg{flex:none;width:58px;height:58px}.pbi .prg .ic{width:28px;height:28px}.nav span{color:var(--mute);align-self:center;font-size:15px}
+.bhd{margin:12px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.bhd .gr{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 14px 14px}.nav span{color:var(--mute);align-self:center;font-size:15px}
 .mila{background:var(--haldi)!important;color:#2E1108!important;border-radius:8px;box-shadow:0 0 0 6px var(--haldi);scroll-margin-top:calc(var(--hd) + 20px)}
-.pkb{display:flex;align-items:center;gap:13px;width:100%;margin:14px 0;padding:13px 14px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);color:inherit;text-align:left;font:inherit;cursor:pointer}.pkb>.ic{flex:none;width:34px;height:34px;color:var(--mar)}.pkb b{display:block;font:400 18px/1.35 Yatra,"Noto Sans Devanagari",sans-serif}.pkb small{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--mute)}.pkb.on>.ic{color:var(--oran)}
 .jld i{font-style:normal;color:var(--mute);font-size:.9em}.jld .gtp{margin:8px 16px 0;padding:8px 11px;background:var(--tek);border-radius:10px;font-size:15px;line-height:1.6}.jld .gtp a{color:var(--mar);font-weight:600}.jld .gbd{margin:8px 16px 16px;max-width:420px}.jld .gtp:last-child{margin-bottom:14px}.jld img{display:block;width:100%;height:auto;border-radius:8px}
 html.bw .gr .mtl,html.bw .jld .gtp{background:#fff;border:2px solid #000;border-left-width:6px}
 @media print{.artg,.gsu,.gyt,.fpt{display:none}.gr .mtl{background:none;border-left:2pt solid #999}}
@@ -621,7 +615,7 @@ button.yt .pl{left:auto;right:6px;margin:0;margin-top:calc((100% * 9 / 16) - 36p
 html.kin{--bg:#000;--card:#000;--ink:#ECE6DA;--mute:#B4ADA0;--mar:#ECE6DA;--line:#2C2A27;--wall:#000;--khadi:#ECE6DA;--haldi:#ECE6DA;--hink:#000;--tek:#1A1917;--kanak:#D8C79B;--on:#34312C;--sp:#26232B;--sp2:#5A5566;--kagaz:#000;--kagaz2:#000;--hash:#2C2A27;--syahi:#ECE6DA;--sh:0 0 0 1px #2C2A27;--neel:#000;--swarn:#ECE6DA;--lakdi:#0D0C0B;--pital:0 0 0 1px #3A362F;--gold:#7A7264;color-scheme:dark}
 html.kin body{background:#000}html.kin .top{border-bottom:1px solid #2C2A27}html.kin .top .tt::after,html.kin .foot::before,html.kin .wal::before,html.kin .wal::after,html.kin .santhero::after{display:none}
 html.kin .pn,html.kin .cov.cf{filter:none;color:#ECE6DA;border-color:#000;background:#000;box-shadow:0 0 0 1px #6B6350,inset 0 0 0 1px #3A362F}html.kin .pn b{text-shadow:none}html.kin .pn::after,html.kin .cov.cf::after{background:repeating-linear-gradient(#5A5344 0 1px,#000 1px 2px);box-shadow:none}
-html.kin img{filter:brightness(.78) saturate(.85)}html.kin .jhp,html.kin .gaa,html.kin .smc,html.kin .sphd,html.kin .saath.spk,html.kin .gr,html.kin .gr.lyr,html.kin .gr.lyr .mtl,html.kin .pdr,html.kin .jkc,html.kin .kvv li,html.kin .bkc{background:#000!important;box-shadow:0 0 0 1px #2C2A27!important;color:#ECE6DA}
+html.kin img{filter:brightness(.78) saturate(.85)}html.kin .jhp,html.kin .gaa,html.kin .smc,html.kin .sphd,html.kin .saath.spk,html.kin .gr,html.kin .gr.lyr,html.kin .gr.lyr .mtl,html.kin .pdr,html.kin .jkc{background:#000!important;box-shadow:0 0 0 1px #2C2A27!important;color:#ECE6DA}
 html.kin .gr.lyr::before,html.kin .gr.lyr::after{display:none!important}html.kin .gr.lyr{padding-top:12px!important;padding-bottom:12px!important}html.kin .lyr .ln,html.kin .gr .ln,html.kin .mtl{font-weight:400;line-height:1.75}
 html.kin .wal:has(.ksam),html.kin .wal.ksh{box-shadow:none!important}
 html.kin .arp button{background:rgba(20,19,17,.86);box-shadow:0 0 0 1px #3A362F}html.kin [aria-checked=true]>.sw{background:#8C8472}html.kin .sw{background:#34312C}
@@ -643,9 +637,7 @@ html.bw #sabar #saam,html.bw #sabar #saap{color:#fff!important}
 .skr1 .ic{width:24px;height:24px;stroke-width:1.9}.skr1 b{display:block;font:400 19.5px/1.2 Yatra,"Noto Sans Devanagari",sans-serif}.skr1 small{display:block;font:600 11.5px/1.25 system-ui,sans-serif;color:#6B4214}.skr1 .cv{font:400 24px/1 system-ui;color:#8A4E14}
 html.bw .skb,html.kin .skb{background:none;margin:18px 0 8px;padding:0}html.bw .skr1,html.kin .skr1{width:auto;padding:4px 14px;border:1px solid currentColor;border-radius:8px}html.bw .skr1::before,html.bw .skr1::after,html.bw .skr1>i,html.kin .skr1::before,html.kin .skr1::after,html.kin .skr1>i{display:none}html.bw .skr1 a,html.bw .skr1 a *{color:#000}html.kin .skr1 a,html.kin .skr1 a *{color:#ECE6DA}html.dark .skb{filter:brightness(.8)}
 /* परिचय */
-.pvk{text-align:center;padding:20px 16px 6px}.pvk img{display:block;width:min(228px,60vw);height:auto;margin:0 auto 14px;border:5px solid transparent;border-radius:6px;background:linear-gradient(135deg,#FFF0BC,#D9A640 22%,#9A6518 46%,#F3D27E 62%,#B47C22 82%,#7E4F10) border-box;box-shadow:0 0 0 1px #7E4F10,0 12px 16px -8px rgba(60,28,4,.5)}
-.pvk h2{margin:0;font-size:30px;line-height:1.25;color:var(--mar)}.pvk p{margin:4px 0 0;font-size:16px;line-height:1.6}
-.prn{margin:18px 0 4px;padding:13px 14px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-align:center;font-size:16px;line-height:1.65}.prn b{display:block;font:400 20px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--kanak)}
+.pvk{text-align:center;padding:20px 16px 6px}
 .uds p{font-size:17px;line-height:1.72}.uds .btn.go{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 6px}
 /* आवाज़ से खोज */
 .bol{display:flex;align-items:center;gap:14px;margin:10px 0;padding:16px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:17px;line-height:1.5}.bol i{flex:none;width:14px;height:14px;border-radius:50%;background:#D3301C;animation:bol 1s ease-in-out infinite alternate}@keyframes bol{to{transform:scale(1.6);opacity:.45}}
