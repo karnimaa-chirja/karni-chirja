@@ -25,7 +25,7 @@ page: ["यहाँ खोलिए", "अपनों तक पहुँच�
 var IMO = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu;
 function q1(s) { return document.querySelector(s); }
 function txt(s) { var x = q1(s); return x ? x.textContent.replace(/\s+/g, " ").trim() : ""; }
-function lns(el, sel) { return [].map.call(el.querySelectorAll(sel), function (x) { var c = x.cloneNode(true); [].forEach.call(c.querySelectorAll("sup"), function (y) { y.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }).filter(Boolean); }
+function lns(el, sel) { return [].filter.call(el.querySelectorAll(sel), function (x) { var g = x.closest(".gu"), v = x.closest("[data-lp]"); v = v ? v.getAttribute("data-lp") : "d"; return g ? v === "g" : !(v === "g" && x.closest(".dv")); }).map(function (x) { var c = x.cloneNode(true); [].forEach.call(c.querySelectorAll("sup"), function (y) { y.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); }).filter(Boolean); }
 function vakya(x, n) { x = String(x || "").replace(/\s+/g, " ").trim(); if (x.length <= n) return x; var c = x.slice(0, n), i = Math.max(c.lastIndexOf("।"), c.lastIndexOf("?")); return i > n * .4 ? c.slice(0, i + 1) : c.slice(0, c.lastIndexOf(" ")) + "…"; }
 function bhav(gc) { for (var n = gc.nextElementSibling; n && !n.classList.contains("gc") && !/^H\d/.test(n.tagName); n = n.nextElementSibling) if (n.matches("p.mtl:not(.sr-s)")) { var t = n.textContent.replace(/\s+/g, " ").trim(); if (/^(कठिन|शब्दार्थ)/.test(t)) continue; return t.replace(/^(सरल\s+)?(भावार्थ|अर्थ|भाव|हिंदी अर्थ)\s*[:：\-–]+\s*/, ""); } return ""; }
 function kism(u) {

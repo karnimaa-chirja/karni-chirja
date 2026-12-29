@@ -376,6 +376,8 @@
 - [शारदा स्तुति (प्रवीण सागर)](https://karni-chirja.web.app/sahitya/pravin-sagar/sharda-stuti/)
 - [लाडकड़ो वर (भगत बापू दुला भाया काग)](https://karni-chirja.web.app/sahitya/dula-kag/ladkado-var/)
 - [ચારણ દેવો આવો! (भगत बापू दुला भाया काग)](https://karni-chirja.web.app/sahitya/dula-kag/charan-devo-aavo/)
+- [कागवाणी, भाग 3 (भगत बापू दुला भाया काग)](https://karni-chirja.web.app/sahitya/dula-kag/kagvani-3/)
+- [कागवाणी, भाग 4 (भगत बापू दुला भाया काग)](https://karni-chirja.web.app/sahitya/dula-kag/kagvani-4/)
 - [काली स्तवन (प्रवीण सागर)](https://karni-chirja.web.app/sahitya/pravin-sagar/kali-stavan/)
 - [चारण पत्रिका के कवि (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/charan-patrika-kavi/)
 - [चारण पत्रिका के गुजराती कवि (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/charan-patrika-gujarati/)

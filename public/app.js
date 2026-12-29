@@ -586,7 +586,7 @@ if (kh.length) h += '<h3 class="ugh" id="us4">' + ic("books") + ' ज्ञा�
 if (kc.length) var kh7 = '<h3 class="ugh" id="us7">कवि कोश <small>' + kv.n + '</small></h3><ul class="list card">' + kc.slice(0, 6).map(kvLi).join("") + (kv.n > 6 ? '<li><a href="/samaj/kavi/?q=' + encodeURIComponent(q) + '"><span class="n">' + ic("list") + '</span><span><span class="t">सब ' + kv.n + ' कवि देखें</span></span><i class="cv">›</i></a></li>' : "") + "</ul>";
 if (kh7) h = kv.n < 6 && !sure && sco(mk(kc[0][1]), k) >= 10 ? kh7 + h : h + kh7; // ठीक वही कवि मिला तो सबसे ऊपर
 if (long && !only && KHO && !khTak(k)) khLao(k, function (z) { if (z && q === last && document.body.contains(o)) run(); });
-if (long && !only) h += KHO && khTak(k) ? khHtml(k, q) + (GR ? grHtml(k, sure) : "") : KHO ? '<p class="ush2">पूरे पाठ में खोज रहे हैं…</p>' : '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>1,611 रचनाओं, लेखों और अर्थों के हर शब्द में</small></span><i class="cv">›</i></button>';
+if (long && !only) h += KHO && khTak(k) ? khHtml(k, q) + (GR ? grHtml(k, sure) : "") : KHO ? '<p class="ush2">पूरे पाठ में खोज रहे हैं…</p>' : '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>1,613 रचनाओं, लेखों और अर्थों के हर शब्द में</small></span><i class="cv">›</i></button>';
 if (long && !only && ready && (/गाँव|गांव|gaon/i.test(q) || !en.length && !ka.length && k.t.length < 3)) { gaonLao(phir);
 var gk = qk(q.replace(/गाँव|गांव|gaon/gi, " ")), gn = GAN && gk.j.length > 1 ? find(GAN, gk, 7).slice(0, 8) : [];
 if (gn.length) { var gh = '<h3 class="ugh" id="us8">गाँव <small>' + gn.length + '</small></h3><ul class="list card">' + gn.map(function (r) { var g = r.e.x; return '<li><a href="/samaj/gaon/?q=' + encodeURIComponent(g[0]) + '"><span class="n">' + ic("home") + '</span><span><span class="t">' + esc(g[0]) + '</span><span class="tags">' + esc([g[1], g[2], g[3]].filter(Boolean).join(" · ")) + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>'; h = /गाँव|गांव|gaon/i.test(q) ? gh + h : h + gh; } }
@@ -2062,7 +2062,7 @@ location.href = "/about/";
 if (store.get("pack", "")) { store.set("pack", ""); store.set("packt", ""); }
 document.addEventListener("scroll", function (e) {
 var p = e.target, k = p && p.getAttribute && p.getAttribute("data-pt"); if (!k || p.scrollLeft < 16) return;
-p.removeAttribute("data-pt"); fetch("/patti/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (L) { p.insertAdjacentHTML("beforeend", L.join("")); try { decorateSah(p); } catch (x) {} }).catch(function () { p.setAttribute("data-pt", k); });
+p.removeAttribute("data-pt"); fetch("/patti/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (L) { p.insertAdjacentHTML("beforeend", L.join("")); duurKi(); try { decorateSah(p); } catch (x) {} }).catch(function () { p.setAttribute("data-pt", k); });
 }, true);
 document.addEventListener("copy", function (e) {
 var t = String(getSelection()), n = e.target; if (t.length < 60 || !e.clipboardData || (n && n.closest && n.closest("input,textarea,[contenteditable]"))) return;
@@ -2100,6 +2100,15 @@ function applyArth(root) {
 var on = arthOn(); arRang();
 [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
 }
+function applyLipi() { // v178: गुजराती रचना किस लिपि में: "d" देवनागरी, "g" ગુજરાતી, "b" दोनों
+var v = store.get("lipi", "g"); [].forEach.call(document.querySelectorAll("[data-lp]"), function (x) { x.setAttribute("data-lp", v); });
+[].forEach.call(document.querySelectorAll("[data-lpk]"), function (b) { b.setAttribute("aria-checked", v === "b" || v === b.getAttribute("data-lpk") ? "true" : "false"); });
+}
+docOn("click", function (e) {
+var b = e.target.closest && e.target.closest("[data-lpk]"); if (!b) return;
+var k = b.getAttribute("data-lpk"), v = store.get("lipi", "g"), o = k === "g" ? "d" : "g", y = b.getBoundingClientRect().top;
+store.set("lipi", v === "b" ? o : v === k ? o : "b"); applyLipi(); scrollBy(0, b.getBoundingClientRect().top - y);
+});
 function applyArt2() { // कोश और पुरानी रचनाएँ: अर्थ छंद के नीचे; "सिर्फ़ मूल" में भी हर छंद के पास "अर्थ" का छोटा बटन
 var v = store.get("arq", "1"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); arRang();
 [].forEach.call(document.querySelectorAll(".gr .mtl.khul"), function (x) { x.classList.remove("khul"); });
@@ -2183,7 +2192,7 @@ document.title = i === start ? T0 : F.items[i].t + " — " + F.book + " | सा
 }).catch(function () {});
 }
 function sahitya() {
-var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyArth(); applyArt2(); applyArtJ(); decorateSah(); sahityaFlow();
+var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyLipi(); applyArth(); applyArt2(); applyArtJ(); decorateSah(); sahityaFlow();
 var sheet = null;
 function closeSheet() { if (sheet) { sheet.remove(); sheet = null; ovShut(closeSheet); } }
 docOn("click", function (e) {
