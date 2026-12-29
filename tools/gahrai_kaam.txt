@@ -1,0 +1,196 @@
+"""सूखे अर्थ गहरे करने का औज़ार. सब कुछ इसी से; sookha फ़ाइलें सीधे खोलने की ज़रूरत नहीं.
+  python3 kaam.py agla            → अगला पन्ना: छंद, अभी का अर्थ, और उस छंद के शब्द हमारे कोश में
+  python3 kaam.py rakho           → likha.txt जाँचकर जमा करो (भूल हो तो कुछ जमा नहीं होता, सूची दिखती है)
+  python3 kaam.py haal            → कितना हुआ, कितना बाकी
+  python3 kaam.py poori <नंबर>    → पूरी रचना एक साथ (रचना लंबी हो और बीच का हिस्सा पढ़ना हो)
+  python3 kaam.py shabd <शब्द> …  → शब्द हमारे कोश में किन अर्थों में आया, और किन छंदों में
+  python3 kaam.py dekho <नंबर>    → इस रचना पर अब तक का लिखा
+  python3 kaam.py badlo <नंबर> <छंद> → जमा किया फ़ैसला वापस लो, ताकि दोबारा लिख सको
+  python3 kaam.py zip <पहली> <आख़िरी> <नाम.zip> → नतीजे की ZIP, आख़िरी जाँच के साथ"""
+import collections, difflib, glob, json, os, re, sys, unicodedata, zipfile
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+BAHI, LIKHA, PANNA = "bahi.json", "likha.txt", 11000
+ANK = str.maketrans("०१२३४५६७८९", "0123456789")
+def nf(s): return re.sub(r"[^\w\u0900-\u097f\u0a80-\u0aff]", "", unicodedata.normalize("NFC", s)).replace("\u093c", "")
+
+def padho():
+    """{पोस्ट: {'f': किस्त, 'sir': शीर्षक, 'bh': भूमिका, 'c': {छंद: {'m','a','s','v','p'}}}}"""
+    D = collections.OrderedDict()
+    for f in sorted(glob.glob("sookha-*.txt")):
+        i = k = None
+        for l in open(f, encoding="utf-8-sig"):
+            l = l.rstrip("\n"); m = re.match(r"(\d+(?:\.\d+)?)\| ?(.*)", l)
+            if l.startswith("==="): i, k = re.search(r"\d+", l)[0], None; D[i] = {"f": f[7:9], "sir": l, "bh": [], "c": collections.OrderedDict()}
+            elif not i: continue
+            elif m: k = m[1]; D[i]["c"][k] = {"m": m[2], "a": None, "s": "", "v": "", "p": ""}
+            elif k is None: D[i]["bh"].append(l)
+            elif l.startswith("  = "): D[i]["c"][k]["a"] = l[4:]
+            elif l.startswith("  श: "): D[i]["c"][k]["s"] = l[5:]
+            elif l.startswith("  वि: "): D[i]["c"][k]["v"] = l[6:]
+            elif l.startswith("  प्र: "): D[i]["c"][k]["p"] = l[7:]
+    return D
+
+def bahi(): return json.load(open(BAHI, encoding="utf-8")) if os.path.exists(BAHI) else {}
+def likho(B):
+    json.dump(B, open(BAHI + ".n", "w", encoding="utf-8"), ensure_ascii=False, indent=0); os.replace(BAHI + ".n", BAHI)
+def kosh():
+    K = {}
+    for l in open("bada-kosh.txt", encoding="utf-8"):
+        a, _, b = l.rstrip("\n").partition("="); K[nf(a)] = b
+    return K
+def sookhe(d): return [k for k, c in d["c"].items() if c["a"] is not None]
+def baki(d, B, i): return [k for k in sookhe(d) if k not in B.get(i, {})]
+
+def ek(k, c, K=None):
+    o = [f"{k}| {c['m']}"]
+    if c["a"] is not None:
+        o.append(f"  = {c['a']}")
+        if c["s"]: o.append(f"  श: {c['s']}")
+        if K is not None:
+            h = {nf(x.split("=")[0]) for x in c["s"].split(";")}; z = []
+            for w in dict.fromkeys(re.findall(r"[^\s/।,.!?;:|\"'“”‘’()\[\]]+", c["m"])):
+                n = nf(w)
+                if len(n) > 2 and n not in h and n in K and not any(nf(x)[:3] == n[:3] for x in K[n].split(" / ")): z.append(f"{w}={K[n]}")
+            if z: o.append("  कोश: " + "; ".join(z[:8]))
+    if c["v"]: o.append(f"  वि (पहले से): {c['v']}")
+    if c["p"]: o.append(f"  प्र (पहले से): {c['p']}")
+    return "\n".join(o)
+
+def agla():
+    D, B, K = padho(), bahi(), kosh()
+    for i, d in D.items():
+        S = baki(d, B, i)
+        if not S: continue
+        ks = list(d["c"]); j = {k: n for n, k in enumerate(ks)}; naya = len(S) == len(sookhe(d))
+        print(f"किस्त {d['f']} | {d['sir']}"); [print(x) for x in d["bh"]] if naya else None
+        T, L, a = [], 0, 0 if naya and len(ks) < 60 else max(0, j[S[0]] - 3); is_panne = []; chhod = 0
+        for n in range(a, len(ks)):
+            k = ks[n]; paas = any(abs(j[s] - n) <= 3 for s in S) or len(ks) < 60
+            if not paas: chhod += 1; continue
+            if chhod: T.append(f"   … ({chhod} छंद पहले से पूरे; पढ़ने हों तो: kaam.py poori {i})"); chhod = 0
+            t = ek(k, d["c"][k], K if k in S else None); T.append(t); L += len(t)
+            if k in S: is_panne.append(k)
+            if L > PANNA and is_panne: break
+        print("\n".join(T)); r = len(S) - len(is_panne)
+        print(f"\n>>> इन पर फ़ैसला लिखो (likha.txt में, \"=== {i}\" के नीचे): {' '.join(is_panne)}" + (f"\n    इसी रचना के {r} और सूखे छंद अगले पन्ने पर" if r else ""))
+        return
+    print("सब पूरा.")
+
+BANA = "सिखात[ाी] है|सीख (?:देत|मिलत)|अद्भुत चित्रण|सुंदर (?:चित्रण|उपमा|वर्णन)|गहरी (?:बात|सीख)|मार्मिक|अनूठ[ाी]|बख़ूबी|दर्शात[ाी] है"
+def jaancho(D, B, i, k, q, V):
+    """एक छंद: (भूलें, सूचनाएँ)"""
+    b, s, c, m, l = [], [], D[i]["c"][k], D[i]["c"][k]["m"], "|".join(q); sab = " ".join(" ".join(str(x) for x in y.values()) for y in D[i]["c"].values()) + D[i]["sir"] + " ".join(D[i]["bh"])
+    if "\u2014" in l: b.append("लंबी लकीर")
+    if not any(x.strip() for x in q): b.append("सब ख़ाली; ठीक है तो 'ठीक:' में लिखो")
+    if q[0] and "~" not in m and len(q[0]) < .4 * len(m): b.append("अर्थ छोटा")
+    if q[0] and c["a"] and not any(q[1:]) and difflib.SequenceMatcher(None, q[0], c["a"]).ratio() > .9: b.append("लगभग पुराना ही अर्थ है; या सच में गहरा करो, या 'ठीक:' में लिखो")
+    if len(q[2]) > 330: b.append(f"विचार लंबा ({len(q[2])})")
+    if "पक्का नहीं" in (c["a"] or "") and q[0] and "पक्का नहीं" not in l: b.append("पुराना (पक्का नहीं) मिट रहा है")
+    for w in filter(None, (x.strip() for x in q[1].split(";"))):
+        if w.startswith("-"):
+            if w[1:].strip() not in [x.split("=")[0].strip() for x in c["s"].split(";")]: b.append(f"हटाने वाला शब्द पुरानी सूची में नहीं: {w}")
+            continue
+        a, _, x = w.partition("=")
+        if not x.strip() or "=" in x: b.append(f"शब्द का ढाँचा: {w}")
+        elif "~" not in m and not all(nf(y) in nf(m) for y in a.split()): b.append(f"शब्द छंद में नहीं: {a}")
+        elif nf(a) == nf(x): b.append(f"शब्द और अर्थ एक ही: {w}")
+        else:
+            h = V["K"].get(nf(a), "")
+            if h.count("/") >= 1 and not any(nf(p)[:3] in nf(h) for p in re.split(r"[\s,]+", x) if len(nf(p)) > 2): s.append(f"{w}: हमारे कोश में '{a}' = {h}. फिर से देखो; यहाँ सच में अलग हो तो रहने दो")
+    x = set(re.findall(r"\d{3,}", l.translate(ANK))) - set(re.findall(r"\d{3,}", sab.translate(ANK)))
+    if x: b.append(f"यह अंक पाठ में नहीं: {x}")
+    if y := re.search(BANA, l): b.append(f"बना-बनाया वाक्य '{y[0]}'; क्यों सुंदर है वह लिखो")
+    if re.search("पिछली (?:रचना|किस्त|कविता)|भजन", l) and "भजन" not in m: b.append("'पिछली रचना' या 'भजन' नहीं")
+    if q[2]:
+        if y := next((d for t, d in V["v"] if d != f"{i} {k}" and difflib.SequenceMatcher(None, t, nf(q[2])).ratio() > .75), None): b.append(f"यही विचार {y} पर भी है")
+        V["v"].append((nf(q[2]), f"{i} {k}"))
+        z = " ".join(q[2].split()[:2]); V["s"][z] += 1
+        if V["s"][z] == 6: s.append(f"छठी बार विचार '{z}' से शुरू हुआ; ढंग बदलो")
+    return b, s
+
+def vichar(B, K):
+    V = {"K": K, "v": [], "s": collections.Counter()}
+    for i, Q in B.items():
+        for k, q in Q.items():
+            if q != "ठीक" and q[2]: V["v"].append((nf(q[2]), f"{i} {k}")); V["s"][" ".join(q[2].split()[:2])] += 1
+    return V
+
+def rakho(f=LIKHA):
+    D, B = padho(), bahi(); V = vichar(B, kosh()); N, bh, su, i = {}, [], [], None
+    if not os.path.exists(f) or not open(f, encoding="utf-8").read().strip(): return print(f"{f} ख़ाली है: पहले उसमें फ़ैसले लिखो")
+    for no, l in enumerate(open(f, encoding="utf-8-sig"), 1):
+        l = l.strip()
+        if not l: continue
+        if l.startswith("==="):
+            m = re.search(r"\d+", l); i = m and m[0]
+            if i not in D: bh.append(f"पंक्ति {no}: ऐसी रचना नहीं: {l[:30]}"); i = None
+            else: N.setdefault(i, {})
+            continue
+        if not i: bh.append(f"पंक्ति {no}: ऊपर '=== नंबर' नहीं"); continue
+        if l.startswith("ठीक:"): X = [(k, "ठीक") for k in l[4:].split()]
+        else:
+            q = [x.strip() for x in l.split("|")]
+            if len(q) != 5: bh.append(f"पंक्ति {no}: खाने {len(q)}, चाहिए 5: {l[:40]}"); continue
+            X = [(q[0], q[1:])]
+        for k, q in X:
+            if k not in sookhe(D[i]): bh.append(f"{i} {k}: सूखा छंद नहीं"); continue
+            if k in N[i] or k in B.get(i, {}): bh.append(f"{i} {k}: दो बार, या पहले से जमा (बदलना हो तो: badlo {i} {k})"); continue
+            N[i][k] = q
+            if q != "ठीक": b, s = jaancho(D, B, i, k, q, V); bh += [f"{i} {k}: {x}" for x in b]; su += [f"{i} {k}: {x}" for x in s]
+    for i, Q in N.items():  # रचना पूरी हो रही हो तो भूमिका ज़रूरी
+        s = {**B.get(i, {}), **Q}
+        if "भूमिका नहीं" in D[i]["sir"] and not baki(D[i], {i: s}, i) and not any(q != "ठीक" and q[3] for q in s.values()): bh.append(f"{i}: इस रचना की भूमिका नहीं है; किसी एक छंद पर (हो सके तो पहले सूखे पर) प्रसंग लिखो: कौन, किससे, किस बात पर")
+    if bh: return print(f"✗ {len(bh)} भूलें, कुछ जमा नहीं हुआ:\n  " + "\n  ".join(bh))
+    n = sum(map(len, N.values()))
+    if not n: return print("likha.txt में कोई फ़ैसला नहीं मिला")
+    for i, Q in N.items(): B.setdefault(i, {}).update(Q)
+    likho(B); banao(D, B); open(f, "w").close()
+    print(f"✓ {n} छंद जमा: {sum(q != 'ठीक' for Q in N.values() for q in Q.values())} गहरे, बाकी ठीक."); [print("  ध्यान:", x) for x in su]; haal(1)
+
+def banao(D, B):
+    F = collections.defaultdict(list)
+    for i, d in D.items():
+        Q = B.get(i)
+        if not Q: continue
+        o = [f"=== {i}"] + ["|".join([k, *Q[k]]) for k in sookhe(d) if k in Q and Q[k] != "ठीक"]; t = [k for k in sookhe(d) if Q.get(k) == "ठीक"]
+        F[d["f"]].append("\n".join(o + (["ठीक: " + " ".join(t)] if t else [])))
+    for f, o in F.items(): open(f"gahra-{f}.txt", "w", encoding="utf-8").write("\n".join(o) + "\n")
+
+def haal(chhota=0):
+    D, B = padho(), bahi(); F = collections.OrderedDict()
+    for i, d in D.items(): x = F.setdefault(d["f"], [0, 0, 0]); Q = B.get(i, {}); x[0] += len(sookhe(d)); x[1] += len(Q); x[2] += sum(q != "ठीक" for q in Q.values())
+    a, b, c = (sum(x[n] for x in F.values()) for n in range(3)); print(f"हाल: {b}/{a} छंद; गहरे {c}, ठीक {b - c}; पूरी किस्तें {sum(x[0] == x[1] for x in F.values())}/{len(F)}")
+    if b > 150 and c / b < .25: print("  ध्यान: बहुत ज़्यादा 'ठीक' हो रहे हैं. NAMUNE.txt दोबारा पढ़ो")
+    if b > 150 and c / b > .8: print("  ध्यान: लगभग हर छंद बदल रहे हो. सीधे छंद पर विचार गढ़ो मत")
+    if not chhota: [print(f"  sookha-{f}: {x[1]}/{x[0]}" + (" ✓" if x[0] == x[1] else "")) for f, x in F.items()]
+
+def poori(i):
+    d = padho()[i]; print(d["sir"]); print("\n".join(d["bh"])); print("\n".join(f"{k}| {c['m']}" for k, c in d["c"].items()))
+def dekho(i):
+    for k, q in bahi().get(i, {}).items(): print(k, q if q == "ठीक" else " | ".join(q))
+def badlo(i, k):
+    B = bahi(); D = padho()
+    if B.get(i, {}).pop(k, None) is None: return print("यह जमा नहीं था")
+    if not B[i]: del B[i]
+    likho(B); banao(D, B); print(f"{i} {k} वापस लिया; अब likha.txt में दोबारा लिखो")
+def shabd(*W):
+    D, K = padho(), kosh()
+    for w in W:
+        n = nf(w); print(f"{w}: {K.get(n, 'कोश में नहीं')}")
+        P = [x for x in K if x != n and len(n) > 3 and x[:4] == n[:4]][:6]
+        if P: print("  मिलते-जुलते:", "; ".join(f"{x}={K[x]}" for x in P))
+        t = 0
+        for i, d in D.items():
+            for k, c in d["c"].items():
+                if n in map(nf, c["m"].split()) and t < 5: t += 1; print(f"  {i}#{k}: {c['m'][:170]}" + (f"\n     = {c['a'][:170]}" if c["a"] else ""))
+def zipo(a, b, naam):
+    D, B = padho(), bahi(); banao(D, B); F = [f"{n:02d}" for n in range(int(a), int(b) + 1)]
+    r = [f"{i} ({d['f']}): {' '.join(baki(d, B, i))}" for i, d in D.items() if d["f"] in F and baki(d, B, i)]
+    with zipfile.ZipFile(naam, "w", zipfile.ZIP_DEFLATED) as z: [z.write(f"gahra-{f}.txt") for f in F if os.path.exists(f"gahra-{f}.txt")]
+    X = [q for i, d in D.items() if d["f"] in F for q in B.get(i, {}).values()]; g = [q for q in X if q != "ठीक"]
+    print(f"{naam}: {len(X)} छंद; गहरे {len(g)}, ठीक {len(X) - len(g)}; अर्थ दोबारा लिखे {sum(bool(q[0]) for q in g)}; (पक्का नहीं) {sum('पक्का नहीं' in ''.join(q) for q in g)}" + (f"\nबाकी रचनाएँ {len(r)}:\n  " + "\n  ".join(r[:30]) if r else "\nसब पूरा"))
+
+if __name__ == "__main__":
+    C = {"agla": agla, "rakho": rakho, "haal": haal, "poori": poori, "dekho": dekho, "badlo": badlo, "shabd": shabd, "zip": zipo}
+    if len(sys.argv) < 2 or sys.argv[1] not in C: sys.exit(__doc__)
+    C[sys.argv[1]](*sys.argv[2:])
