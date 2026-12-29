@@ -126,11 +126,30 @@ def natija(p, *FL):
     if b := [i for i, x in D["काम"].items() if i.split(".")[0] == p and x["स्थिति"] == "माँगा"]: print("इन पर जवाब में कुछ नहीं:", " ".join(b))
 
 
+def natija_sab(*FL):
+    """थैले (tools/pplx_thaila.py) के चरणों की CSV: पहला खाना काम_नंबर सीधे बही का id है; एक फ़ाइल में कई सवाल चलेंगे"""
+    D = lo(); d = G / "natija-thaila"; d.mkdir(exist_ok=True); M = collections.defaultdict(list); anjaan = []
+    for f in map(Path, FL):
+        t = f.read_text(encoding="utf-8-sig")
+        if re.search(r"(?<![\d./=_-])(?:\+91[ -]?)?[6-9]\d{9}(?!\d)", re.sub(r"https?://\S+", "", t)): sys.exit(f"{f.name}: फ़ोन नंबर जैसे अंक हैं. खुले repo में नहीं")
+        g = d / re.sub(r"^[0-9a-f]{8}-", "", f.name)
+        if g.exists() and g.read_text(encoding="utf-8-sig") != t: sys.exit(f"{g.name} पहले से है और अलग है; नया नाम दो")
+        shutil.copyfile(f, g)
+        if f.suffix != ".csv": continue
+        for r in csv.DictReader(io.StringIO(t)):
+            tx = " ".join(map(str, r.values())); I = [i.strip(" []") for i in (r.get("काम_नंबर") or "").split("/")]
+            if not all(i in D["काम"] for i in I): anjaan.append(tx[:90]); continue
+            m = (r.get("मिलान") or r.get("पक्का_या_शायद") or "").strip()
+            for i in I: M[i].append(("नहीं_मिला" if "नहीं मिल" in tx and "http" not in tx else "आया" if m.startswith("पक्का") else "शायद", tx))
+    for i, L in M.items(): s = min((x[0] for x in L), key=["आया", "शायद", "नहीं_मिला"].index); lagao(D, s, i, f"{len(L)} पंक्ति, natija-thaila" + (f": {L[0][1][-160:]}" if s == "नहीं_मिला" else ""))
+    rakho(D); print(f"{len(M)} काम पर निशान.", *(["हाथ से तय करने हैं:"] + anjaan if anjaan else []), sep="\n  ")
+
+
 def agla(p, k=27):
     for i, x in [(i, x) for i, x in lo()["काम"].items() if i.split(".")[0] == p and x["स्थिति"] in ("नहीं_मिला", "शायद")][:int(k)]: print(f"{x['नाम']}" + (f"\n   पहले देखा: {x['इतिहास'][-1][2]}" if x.get("इतिहास") else ""))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("haal", "soochi", "natija", "tay", "jodo", "agla", "jaanch"): sys.exit(__doc__)
+    if not a or a[0] not in ("haal", "soochi", "natija", "natija_sab", "tay", "jodo", "agla", "jaanch"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])
