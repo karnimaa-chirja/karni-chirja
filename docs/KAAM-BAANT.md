@@ -15,6 +15,7 @@
 
 1. natija ZIP → अलग फ़ोल्डर में खोलो → `KIST=sirf kist.py lagao natija-*.txt` (सिर्फ़ जाँच) → `natija_parakh.py natija-*.txt` (शक वाले शब्द, बाहर की संख्या, विषय) → हर फ़ाइल के 2-3 छंद मूल से मिलाओ → सुधार और `विषय:` पंक्ति → `kist.py lagao` → `kist.py pakka`।
 2. `api-kaam` से सिर्फ़ `data/kosh/jhalak-pakki.json` और `data/chhand-samay` लाओ; khoj.csv कभी नहीं (उसमें लोगों के ईमेल हैं)। चिरजा 110 (`-9i3vJcEAbM`) और 165 (`Lc49s-MtjZM`) के पक्के वीडियो मिल चुके, जाँचकर लगाने हैं। फिर वह branch हटानी है।
+   आज का काम ख़त्म करते समय natija-hissa-1.zip और दूसरे खाते की ZIP पोथीघर में भी रखनी है।
 3. Perplexity की CSV → `pplx_kaam.py natija_sab`।
 4. रघुनाथ रूपक के पन्ने चित्र से मिलाए बिना नहीं लगते।
 
