@@ -12,6 +12,16 @@ const PURANA = k => /^kc-[0-9a-f]{10}$/.test(k) && k !== V; // पिछले �
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 const mohar = p => JV[p] || JV[p.replace(/[^/]*$/, "")]; // इस फ़ाइल या इसके फ़ोल्डर की आज की मुहर
 
+/* v159: Firebase की बचत. भारी चीज़ (सब चिरजाओं के बोल, माँ का चित्र) पहले फ़ोन की अपनी याद से, फिर GitHub वाली प्रति से (मुहर मिलाकर), तब Firebase से */
+const lao = async (c, u) => {
+  const x = new URL(u, location.origin);
+  if (/^\/(data\.json|img\/)/.test(x.pathname)) {
+    const m = await fetch(u, { cache: "only-if-cached", mode: "same-origin" }).catch(() => null) ; if (m && m.ok) return c.put(u, m);
+    const g = await dusra(x.pathname, 7000, x.searchParams.get("v")).catch(() => null); if (g) return c.put(u, g);
+  }
+  return one(c, u);
+};
+
 /* ---------- दूसरा घर: GitHub Pages पर इसी साइट की प्रति ---------- */
 let GH = null; // app.js दिन में एक बार देखकर बताता है कि वहाँ पहुँच है या नहीं
 const ghPadho = async () => { if (GH === null) { const m = await (await caches.open(KEEP)).match("/__gh"); GH = !!m && (await m.text()) === "1"; } return GH; };
@@ -38,7 +48,7 @@ self.addEventListener("install", e => {
     }
     await Promise.all(CORE.map(async u => {
       if (u.includes("?") && await c.match(u)) return;
-      await one(c, u);
+      await lao(c, u);
       if (!(await c.match(u))) for (const o of P) { const m = await o.match(u); if (m) { await c.put(u, m); break; } } // अभी नहीं उतरा तो पुरानी प्रति ही सही
     }));
     await self.skipWaiting();
@@ -94,9 +104,9 @@ async function page(e, r, u) { // पेज: नेट से ताज़ा, �
 }
 async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का चित्र, वह फ़ोन में नहीं रखते; pakka = पते में मुहर है या चित्र/अक्षर: फ़ोन में हो तो वही; बाकी पहले नेट से
   const h = pakka && await caches.match(r); if (h) return h;
-  const chi = /^\/img\//.test(u.pathname);
+  const chi = /^\/img\//.test(u.pathname), js = /^\/[\w-]+\.json$/.test(u.pathname) && JV[u.pathname] === u.searchParams.get("v"); // v159: बड़ी सूचियाँ (खोज, कोश) भी वहीं से
   const rakho = res => { if (/-b\.webp$/.test(u.pathname)) return res; const c = res.clone(); e.waitUntil(caches.open(chi ? CHI : V).then(x => x.put(r, c)).catch(() => {})); return res; };
-  if (chi && await ghPadho()) { const g = await dusra(u.pathname, 4000, u.searchParams.get("v")).catch(x => { if (x !== 404 && x !== 409) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
+  if ((chi || js) && await ghPadho()) { const g = await dusra(u.pathname, 4000, u.searchParams.get("v")).catch(x => { if (x !== 404 && x !== 409) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
   try {
     const res = await fetch(r);
     if (res.ok) return res.redirected ? res : rakho(res);

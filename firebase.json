@@ -36,7 +36,7 @@
         ]
       },
       {
-        "source": "**/*.@(woff2|png|pdf|webp|bin)",
+        "source": "**/*.@(woff2|png|pdf|webp|jpg|svg)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -63,7 +63,7 @@
         ]
       },
       {
-        "source": "@(app.css|app.js|tasveer.js|admin.js|data.json|qr.js|fb.js|search-sahitya.json|search-ent.json|gaon.json|kalakar.json|kosh.json|kosh-pata.json|kosh-rel.json|mata.json)",
+        "source": "@(app.css|app.js|tasveer.js|admin.js|share.js|kavi.css|data.json|qr.js|fb.js|search-sahitya.json|search-ent.json|gaon.json|kalakar.json|kosh.json|kosh-pata.json|kosh-rel.json|mata.json)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -110,7 +110,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'sha256-/VhmTh/Tyt/Z3MEcnpcV+21ACLPnI+8V/D0AUujCGuk=' 'sha256-dvdNweH/dAsqf2DrYjREVx8NYPQ16eAItMVaUTlqpxA=' 'sha256-h/wcIYfKGKsY84ZjZxg9qKP8rfi5gUaJyDkGsEif2Qw=' https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self' blob: https://karnimaa-chirja.github.io; connect-src 'self' https://karnimaa-chirja.github.io https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://archive.org https://www.youtube-nocookie.com https://www.youtube.com https://karni-chirja.firebaseapp.com https://accounts.google.com https://apis.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self' 'sha256-/VhmTh/Tyt/Z3MEcnpcV+21ACLPnI+8V/D0AUujCGuk=' 'sha256-dvdNweH/dAsqf2DrYjREVx8NYPQ16eAItMVaUTlqpxA=' 'sha256-h/wcIYfKGKsY84ZjZxg9qKP8rfi5gUaJyDkGsEif2Qw=' https://www.googletagmanager.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://karnimaa-chirja.github.io https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self' blob: https://karnimaa-chirja.github.io; connect-src 'self' https://karnimaa-chirja.github.io https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://archive.org https://www.youtube-nocookie.com https://www.youtube.com https://karni-chirja.firebaseapp.com https://accounts.google.com https://apis.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
           },
           {
             "key": "Strict-Transport-Security",

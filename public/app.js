@@ -20,7 +20,9 @@ if (!j || !j.j) throw 0; VJ = j; window.__kcVJ = { j: j, t: Date.now() }; store.
 });
 }
 function uv(u) { var j = (VJ && VJ.j) || {}; return u + "?v=" + (j[u] || j[u.replace(/[^\/]*$/, "")] || VER); }
-function getJ(u) { return verLao().then(function () { return fetch(uv(u)); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+function wahan() { return ghHai() && !(navigator.serviceWorker && navigator.serviceWorker.controller); }
+function chitrLao(im, u) { if (wahan() && u[0] === "/") { im.onerror = function () { im.onerror = null; im.src = u; }; im.src = PGH + u.split("?")[0]; } else im.src = u; }
+function getJ(u) { return verLao().then(function () { return wahan() ? fetch(PGH + u, { credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch(uv(u)); }) : fetch(uv(u)); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
 function bachat() { return !!(VJ && VJ.b); } // data/site.json "bachat": महीने का हिस्सा खत्म होने को हो तब
 var PGH = "https://karnimaa-chirja.github.io/karni-chirja", GHP = null, GHS = "";
 function sanskaran(j) { return j && j.d ? [j.v, j.c, j.d, j.m].join("-") : ""; }
@@ -968,7 +970,7 @@ var w = sh.querySelector(".shw"), S = [].slice.call(w.children), dt = [].slice.c
 try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) stop = true; } catch (e) {}
 var utri = {}, nayi = 0; try { utri = JSON.parse(store.get("shl", "{}")) || {}; } catch (e) {} // v74: जो तस्वीरें इस फ़ोन में पहले उतर चुकीं
 function src(i) { return S[(i + S.length) % S.length].querySelector("img").getAttribute("data-src"); }
-function load(i) { var u = src(i), im; if (!u) return; im = S[(i + S.length) % S.length].querySelector("img"); im.src = u; im.removeAttribute("data-src"); if (!utri[u]) { utri[u] = 1; nayi++; store.set("shl", JSON.stringify(utri)); } }
+function load(i) { var u = src(i), im; if (!u) return; im = S[(i + S.length) % S.length].querySelector("img"); chitrLao(im, u); im.removeAttribute("data-src"); if (!utri[u]) { utri[u] = 1; nayi++; store.set("shl", JSON.stringify(utri)); } }
 function agli() { for (var j = 1; j < S.length; j++) { var i = (cur + j) % S.length, u = src(i); if (!u || utri[u] || nayi < 2) return i; } return cur; } // अपने-आप एक बार में दो ही नई उतरें, बाकी अगली बार; उँगली से खिसकाओ तो सब
 function mark() { var i = Math.round(w.scrollLeft / (w.clientWidth || 1)); if (i === cur || !S[i]) return; load(i); if (Date.now() < hold) load(i + 1); S[cur].classList.remove("on"); dt[cur].classList.remove("on"); cur = i; S[cur].classList.add("on"); dt[cur].classList.add("on"); }
 function pz() { sh.classList.toggle("off", stop || !vis); if (pb) { pb.innerHTML = ic(stop ? "play" : "pause"); pb.setAttribute("aria-pressed", stop ? "true" : "false"); } }
@@ -987,7 +989,7 @@ w.scrollTo({ left: n * w.clientWidth, behavior: n === cur + 1 ? "smooth" : "auto
 }
 function duurKi() { // v74: मुख्य पेज के नीचे वाले चित्र तब उतरें जब आदमी उनके पास पहुँचे (build.py data-lz)
 var L = document.querySelectorAll("img[data-lz]"); if (!L.length) return;
-function do_(im) { var u = im.getAttribute("data-lz"); if (u) { im.src = u; im.removeAttribute("data-lz"); } }
+function do_(im) { var u = im.getAttribute("data-lz"); if (u) { chitrLao(im, u); im.removeAttribute("data-lz"); } }
 if (!window.IntersectionObserver) { [].forEach.call(L, do_); return; }
 var O = new IntersectionObserver(function (X) { X.forEach(function (x) { if (x.isIntersecting) { do_(x.target); O.unobserve(x.target); } }); }, { rootMargin: "700px 300px" }); [].forEach.call(L, function (im) { O.observe(im); });
 }
@@ -2446,6 +2448,7 @@ var gh = store.get("gh", ""); if (gh !== "" && r.active) r.active.postMessage({ 
 setTimeout(function () { if (live() && !document.hidden) { ghOk(); } }, 7000);
 }).catch(function () { swChalu.h = 0; });
 }
+if (document.readyState === "complete") setTimeout(ghOk, 600); else winOn("load", function () { setTimeout(ghOk, 600); }); // v159: कहाँ से लेना है, यह शुरू में ही पता हो
 (function () {
 var bar = +store.get("aaya", "0"), s = 0, iv; store.set("aaya", String(Math.min(99, bar + 1)));
 if (!("serviceWorker" in navigator)) return;

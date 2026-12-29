@@ -1,10 +1,18 @@
-const V = "kc-fbce5499ca", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", CHI = "kc-chitra";
-const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=2c9155cb", "/app.js?v=9467d9ec", "/tasveer.js?v=d08bdeb7", "/data.json?v=66e85423", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x630-77c6e.webp", "/chirja/"], JV = {"/data.json": "66e85423", "/gaon.json": "3a330cc3", "/kalakar.json": "033a56e6", "/kosh-pata.json": "6b0a71d0", "/kosh-rel.json": "1b312c75", "/kosh.json": "90cabe1b", "/malik.json": "86050a87", "/mata.json": "35df2956", "/search-ent.json": "02ed22fe", "/search-sahitya.json": "6220349d", "/khoj/": "e36d9bba", "/vid/": "8d23f3de", "/chh/": "6f732148", "/kvk/": "bbac87d4", "/more/": "481113fc", "/tasveer.js": "d08bdeb7", "/admin.js": "db4293d7", "/share.js": "25e57698", "/qr.js": "bdab803f", "/fb.js": "dc2cb4e2", "/img/jharokha.svg": "18a7099c"}, GHR = "https://karnimaa-chirja.github.io/karni-chirja";
+const V = "kc-84f081dd7a", PG = "kc-pages", KEEP = "kc-keep", AWZ = "kc-awaz", CHI = "kc-chitra";
+const CORE = ["/", "/offline/", "/manifest.webmanifest", "/icon-192.png", "/app.css?v=2c9155cb", "/app.js?v=cda4187c", "/tasveer.js?v=d08bdeb7", "/data.json?v=66e85423", "/fonts/yatra.woff2", "/img/j/asli-karni-1-640x630-77c6e.webp", "/chirja/"], JV = {"/data.json": "66e85423", "/gaon.json": "3a330cc3", "/kalakar.json": "033a56e6", "/kosh-pata.json": "6b0a71d0", "/kosh-rel.json": "1b312c75", "/kosh.json": "90cabe1b", "/malik.json": "86050a87", "/mata.json": "35df2956", "/search-ent.json": "02ed22fe", "/search-sahitya.json": "6220349d", "/khoj/": "e36d9bba", "/vid/": "8d23f3de", "/chh/": "6f732148", "/kvk/": "bbac87d4", "/more/": "481113fc", "/tasveer.js": "d08bdeb7", "/admin.js": "db4293d7", "/share.js": "25e57698", "/qr.js": "bdab803f", "/fb.js": "dc2cb4e2", "/img/jharokha.svg": "18a7099c"}, GHR = "https://karnimaa-chirja.github.io/karni-chirja";
 const HAD = 40; // v140: फ़ोन में सिर्फ़ आख़िरी 40 खोले हुए पेज; पूरी साइट कभी नहीं
 const chhaanto = async c => { const k = await c.keys(); for (const r of k.slice(0, Math.max(0, k.length - HAD))) await c.delete(r); };
 const PURANA = k => /^kc-[0-9a-f]{10}$/.test(k) && k !== V; // पिछले संस्करण का भंडार
 const one = (c, u, o) => fetch(new Request(u, o)).then(r => { if (r.ok && !r.redirected) return c.put(u, r); }).catch(() => {});
 const mohar = p => JV[p] || JV[p.replace(/[^/]*$/, "")]; // इस फ़ाइल या इसके फ़ोल्डर की आज की मुहर
+const lao = async (c, u) => {
+const x = new URL(u, location.origin);
+if (/^\/(data\.json|img\/)/.test(x.pathname)) {
+const m = await fetch(u, { cache: "only-if-cached", mode: "same-origin" }).catch(() => null) ; if (m && m.ok) return c.put(u, m);
+const g = await dusra(x.pathname, 7000, x.searchParams.get("v")).catch(() => null); if (g) return c.put(u, g);
+}
+return one(c, u);
+};
 let GH = null; // app.js दिन में एक बार देखकर बताता है कि वहाँ पहुँच है या नहीं
 const ghPadho = async () => { if (GH === null) { const m = await (await caches.open(KEEP)).match("/__gh"); GH = !!m && (await m.text()) === "1"; } return GH; };
 const chhap = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-1", await b.arrayBuffer())).slice(0, 4)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -29,7 +37,7 @@ if (u.search && (CORE.includes(q) || u.pathname.startsWith("/samay/") || (mohar(
 }
 await Promise.all(CORE.map(async u => {
 if (u.includes("?") && await c.match(u)) return;
-await one(c, u);
+await lao(c, u);
 if (!(await c.match(u))) for (const o of P) { const m = await o.match(u); if (m) { await c.put(u, m); break; } } // अभी नहीं उतरा तो पुरानी प्रति ही सही
 }));
 await self.skipWaiting();
@@ -82,9 +90,9 @@ return res;
 }
 async function file(e, r, u, pakka) { // -b.webp = पूरे नाप का चित्र, वह फ़ोन में नहीं रखते; pakka = पते में मुहर है या चित्र/अक्षर: फ़ोन में हो तो वही; बाकी पहले नेट से
 const h = pakka && await caches.match(r); if (h) return h;
-const chi = /^\/img\//.test(u.pathname);
+const chi = /^\/img\//.test(u.pathname), js = /^\/[\w-]+\.json$/.test(u.pathname) && JV[u.pathname] === u.searchParams.get("v"); // v159: बड़ी सूचियाँ (खोज, कोश) भी वहीं से
 const rakho = res => { if (/-b\.webp$/.test(u.pathname)) return res; const c = res.clone(); e.waitUntil(caches.open(chi ? CHI : V).then(x => x.put(r, c)).catch(() => {})); return res; };
-if (chi && await ghPadho()) { const g = await dusra(u.pathname, 4000, u.searchParams.get("v")).catch(x => { if (x !== 404 && x !== 409) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
+if ((chi || js) && await ghPadho()) { const g = await dusra(u.pathname, 4000, u.searchParams.get("v")).catch(x => { if (x !== 404 && x !== 409) e.waitUntil(ghBand()); return null; }); if (g) return rakho(g); }
 try {
 const res = await fetch(r);
 if (res.ok) return res.redirected ? res : rakho(res);

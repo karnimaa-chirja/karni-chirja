@@ -40,6 +40,8 @@ def lagao(fb, OUT):
 
 def jaanch(OUT):
     H = {h["key"]: h["value"] for h in sab(json.loads((R / "firebase.json").read_text(encoding="utf-8")))}; c = H["Content-Security-Policy"]; b = []
+    for k in ("img-src", "connect-src", "media-src"):  # v159: GitHub वाली प्रति से चित्र, सूचियाँ और आवाज़ (Firebase की बचत)
+        if not any(z.strip().startswith(k + " ") and "https://karnimaa-chirja.github.io" in z for z in c.split(";")): b.append(f"सुरक्षा: {k} में GitHub वाली प्रति नहीं, चित्र रुकेंगे")
     if "unsafe-inline" in re.search(r"script-src [^;]+", c)[0]: b.append("सुरक्षा: script-src में unsafe-inline")
     if chahiye(OUT, c) != c: b.append("सुरक्षा: पेज की script और firebase.json की मुहर अलग (build फिर चलाओ)")
     b += [f"सुरक्षा: {k} नहीं" for k, v in AUR.items() if H.get(k) != v]
