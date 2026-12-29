@@ -23,7 +23,7 @@ button.m,.b.m{background:var(--haldi);border-color:var(--haldi);color:#2a0f08}
 <style>#kaam{padding-block:14px 60px}#kaam h2{font-size:25px;margin:10px 0 2px}.st{margin:14px 0;padding:14px;background:var(--naram);border-radius:12px}.st p{margin:0 0 10px}textarea{width:100%;min-height:130px;font:16px/1.5 inherit;padding:10px;border-radius:10px;border:1px solid var(--rekha);background:var(--bg);color:var(--ink)}#jaanch{margin:10px 0;font-weight:600;white-space:pre-line}.ok{color:var(--hara)}.no{color:var(--lal)}</style>
 <main class="w" id="kaam" hidden>
 <button id="back">‹ सूची</button><h2 id="nam"></h2><div id="vah"></div>
-<div class="r" id="modes" style="margin-top:14px"><button data-m="ai" aria-pressed="true">AI Studio से</button><button data-m="kaan" aria-pressed="false">कान से सुनकर</button></div>
+<p class="r"><a class="b" id="sun" target="_blank" rel="noopener">सुनकर देखें</a><button id="besur">आवाज़ सुरीली नहीं</button></p><div class="r" id="modes" style="margin-top:14px"><button data-m="ai" aria-pressed="true">AI Studio से</button><button data-m="kaan" aria-pressed="false">कान से सुनकर</button></div>
 <section id="ai">
 <div class="st"><p><b>पहला:</b> संदेश कॉपी कीजिए, फिर AI Studio खोलिए। वहाँ ऊपर मॉडल <b>Gemini Hydrogen</b> चुनकर संदेश चिपकाइए और Run दबाइए।</p><div class="r"><button class="m" id="cp">संदेश कॉपी करें</button><a class="b" target="_blank" rel="noopener" href="https://aistudio.google.com/prompts/new_chat">AI Studio खोलें</a></div><p id="cpm" role="status" style="margin:8px 0 0"></p></div>
 <div class="st"><p><b>दूसरा:</b> जवाब पूरा आ जाए तो उसे कॉपी करके यहाँ चिपकाइए। जाँच अपने-आप होगी।</p><textarea id="ans" aria-label="AI Studio का जवाब" placeholder="0:21.4 | 1-0"></textarea><div id="jaanch" role="status"></div><button class="m" id="save1" disabled>जमा करें</button></div>
@@ -40,7 +40,8 @@ const $=i=>document.getElementById(i),mm=s=>Math.floor(s/60)+":"+String(Math.flo
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const press=(box,a,v)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[a]===v));
-let K=[],cur=null,db=null,done={},tab=ls("tab")||"chirja",ear=null,raf=0;
+const by=x=>[x.g,x.w?x.w.toLocaleString("en-IN")+" बार सुना":"",mm(x.d)+" मिनट"].filter(Boolean).join(", ");
+let K=[],bes={},cur=null,db=null,done={},tab=ls("tab")||"chirja",ear=null,raf=0;
 const MODEL="gemini-4-hydrogen";
 const msg=x=>`यह YouTube वीडियो पूरा, शुरू से अंत तक, आवाज़ के साथ सुनो: https://www.youtube.com/watch?v=${x.v}
 
@@ -74,9 +75,9 @@ function parse(t,x){const P=new Set(x.p.map(a=>a[0])),L=[],bh=[];
   L.push([s,n])}
  const g={};let c=0;L.forEach((a,i)=>{const b=L[i+1];if(b&&typeof a[1]==="string"&&typeof b[1]==="string"){const k=(b[0]-a[0]).toFixed(1);g[k]=(g[k]||0)+1;c++}});
  return{L,bh,n:new Set(L.map(a=>a[1]).filter(a=>typeof a==="string")).size,shak:c>15&&Math.max(...Object.values(g))/c>.5}}
-function haal(){const n=K.filter(x=>done[x.v]).length;$("hal").textContent=K.length?`${K.length} में से ${n} जमा, ${K.length-n} बाकी`:"सूची नहीं खुली, पेज दोबारा खोलिए";$("bar").style.width=(K.length?n/K.length*100:0)+"%"}
-function list(){press($("tabs"),"k",tab);$("list").replaceChildren(...K.filter(x=>x.k===tab).sort((a,b)=>!!done[a.v]-!!done[b.v]).map(x=>{const b=el("button",x.t);b.append(el("small",[x.g,mm(x.d)+" मिनट",x.p.length+" पंक्तियाँ"].filter(Boolean).join(", ")),el("b",done[x.v]?"जमा":""));b.onclick=()=>khol(x);return b}));haal()}
-function khol(x){cur=x;$("ghar").hidden=true;$("kaam").hidden=false;$("nam").textContent=x.t;$("vah").textContent=[x.g,mm(x.d)+" मिनट",x.p.length+" पंक्तियाँ"].filter(Boolean).join(", ")+(done[x.v]?". एक जवाब जमा है":"");$("yt").href="https://www.youtube.com/watch?v="+x.v;$("ans").value=ls("ans-"+x.v)||"";$("cpm").textContent="";$("km").textContent="";jaanch();
+function haal(){const n=K.filter(x=>done[x.v]||bes[x.v]).length;$("hal").textContent=K.length?`${K.length} में से ${n} पूरे, ${K.length-n} बाकी`:"सूची नहीं खुली, पेज दोबारा खोलिए";$("bar").style.width=(K.length?n/K.length*100:0)+"%"}
+function list(){press($("tabs"),"k",tab);$("list").replaceChildren(...K.filter(x=>x.k===tab).sort((a,b)=>!!(done[a.v]||bes[a.v])-!!(done[b.v]||bes[b.v])).map(x=>{const b=el("button",x.t);b.append(el("small",by(x)),el("b",bes[x.v]?"नहीं लेना":done[x.v]?"जमा":""));b.onclick=()=>khol(x);return b}));haal()}
+function khol(x){cur=x;$("ghar").hidden=true;$("kaam").hidden=false;$("nam").textContent=x.t;$("vah").textContent=by(x)+(done[x.v]?". एक जवाब जमा है":"");$("besur").textContent=bes[x.v]?"यह आवाज़ वापस लें":"आवाज़ सुरीली नहीं";$("sun").href=$("yt").href="https://www.youtube.com/watch?v="+x.v;$("ans").value=ls("ans-"+x.v)||"";$("cpm").textContent="";$("km").textContent="";jaanch();
  ear=ls("kaan-"+x.v)||{L:[],acc:0,at:0,k:0};
  $("lines").replaceChildren(...x.p.map((p,i)=>{const b=el("button");b.append(el("span",p[1]),el("small"));b.onclick=()=>mark(i);return b}));kaan();mode(ls("mode")||"ai");scrollTo(0,0)}
 function mode(m){ls("mode",m);press($("modes"),"m",m);$("ai").hidden=m!=="ai";$("kaan").hidden=m!=="kaan"}
@@ -95,6 +96,7 @@ function kaan(s){const B=[...$("lines").children],n=cur.p.length,on=!!ear.at,las
  const u=new Set(ear.L.map(a=>a[1]).filter(a=>a!==0));$("save2").disabled=u.size<Math.min(4,n);
  B.forEach((b,i)=>{const t=ear.L.filter(a=>a[1]===cur.p[i][0]);b.lastChild.textContent=t.length?mm(t[t.length-1][0])+(t.length>1?" ×"+t.length:""):"";b.className=last&&last[1]===cur.p[i][0]?"ab":""});
  cancelAnimationFrame(raf);const f=()=>{if(!cur)return;$("t").textContent=mm(now());if(ear.at)raf=requestAnimationFrame(f)};f()}
+$("besur").onclick=async()=>{const x=cur,b=!bes[x.v],t=$("besur");t.disabled=true;try{if(!db)throw 0;const p=db.doc("rai/v"+x.v);b?await p.set({v:x.v,i:x.i,k:x.k}):await p.delete();b?bes[x.v]=1:delete bes[x.v];t.textContent=b?"यह आवाज़ वापस लें":"आवाज़ सुरीली नहीं";$("vah").textContent=by(x)+(b?". यह नहीं लगेगी, इसकी जगह अगले गायक आएँगे":"");haal()}catch(e){t.textContent="दर्ज नहीं हुआ, फिर दबाइए"}t.disabled=false};
 $("tabs").onclick=e=>{const k=e.target.dataset.k;if(k){tab=k;ls("tab",k);list()}};
 $("modes").onclick=e=>{const m=e.target.dataset.m;if(m)mode(m)};
 $("back").onclick=()=>{if(ear.at){ear.acc=now();ear.at=0;ls("kaan-"+cur.v,ear)}cur=null;$("kaam").hidden=true;$("ghar").hidden=false;list()};
@@ -107,5 +109,5 @@ $("undo").onclick=()=>{ear.L.pop();const l=[...ear.L].reverse().find(a=>a[1]!==0
 $("naya").onclick=()=>{ear={L:[],acc:0,at:0,k:0};ls("kaan-"+cur.v,null);kaan()};
 $("save2").onclick=()=>{if(ear.at){ear.acc=now();ear.at=0}ls("kaan-"+cur.v,ear);kaan();jama("kaan",ear.L,$("save2"),$("km"))};
 fetch("kaam.json").then(r=>r.json()).then(j=>{K=j;if(!cur)list()}).catch(haal);
-(async()=>{db=window.claude&&await claude.use("db");if(!db)return;db.collection("jawab").onSnapshot(s=>{done={};s.docs.forEach(d=>done[d.data().v]=1);cur?haal():list()},()=>{})})();
+(async()=>{db=window.claude&&await claude.use("db");if(!db)return;db.collection("jawab").onSnapshot(s=>{done={};s.docs.forEach(d=>done[d.data().v]=1);cur?haal():list()},()=>{});db.collection("rai").onSnapshot(s=>{bes={};s.docs.forEach(d=>bes[d.data().v]=1);cur?haal():list()},()=>{})})();
 }</script></body></html>

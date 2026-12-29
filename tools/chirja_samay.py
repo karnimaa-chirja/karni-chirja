@@ -38,7 +38,7 @@ def sun(m, vid, lines, a=None, b=None):
     t = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"] if not p.get("thought"))
     L = [[round(sec(x[0]), 2), int(x[1])] for x in json.loads(re.sub(r"^```(json)?|```$", "", t.strip()))]
     u = j.get("usageMetadata", {}); ti, to = u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
-    r = (.5, 2.5) if "lite" in m else (3, 18); KHARCH[0] += (ti * r[0] + to * r[1]) / 1e6  # डॉलर, जान-बूझकर ज़्यादा मानकर
+    r = (.5, 2.5) if "lite" in m else (1.5, 7.5) if "4-hydrogen" in m else (3, 18); KHARCH[0] += (ti * r[0] + to * r[1]) / 1e6  # डॉलर, जान-बूझकर ज़्यादा मानकर
     return L, ti
 def pukar(M, *q):
     """सूची का पहला चलता मॉडल; सीमा पूरी वाला हटता है"""
@@ -93,6 +93,50 @@ def suchi():
         if w[0] == 9 and -w[1] < 1000: continue
         res.append((kr.get(n, 0), n, v, d)); kr[n] = kr.get(n, 0) + 1
     return sorted(res)
+def paanch(kitne=5):
+    """v172 (विक्रम जी, 29-12-2026): हर चिरजा पर कम से कम पाँच अलग गायक, सबसे ज़्यादा सुने गए पहले. [(व्यू, चिरजा, वीडियो, अवधि, गायक)], सबसे सुना ऊपर.
+    जिसे विक्रम जी ने बेसुरा कहा (data/chirja-samay/besura.json: [वीडियो]) वह नहीं, उसकी जगह अगला"""
+    f = ROOT / "data/chirja-samay/besura.json"; BS = set(json.load(open(f, encoding="utf-8"))) if f.exists() else set(); Q, o = collections.defaultdict(list), []
+    B = {x["यूट्यूब"][-11:]: x for x in json.load(open(ROOT / "data/bhajan.json", encoding="utf-8"))["भजन"] if x.get("चिरजा")}
+    for _, n, v, d in suchi():
+        if v not in BS: Q[n].append((B[v].get("views") or 0, n, v, d, B[v]["कलाकार"]))
+    for L in Q.values():
+        dekhe = set()
+        for x in sorted(L, reverse=True):
+            if x[4] not in dekhe and len(dekhe) < kitne: dekhe.add(x[4]); o.append(x)
+    return sorted(o, reverse=True)
+def paanch_bharo(kitne, m="gemini-4-hydrogen"):
+    """ऊपर वाली सूची में जो पक्का नहीं: पहले सबको एक बार, फिर सिर्फ़ उन्हें दूसरी बार जो किसी पुरानी सुनवाई से नहीं मिले"""
+    from concurrent.futures import ThreadPoolExecutor; import threading
+    T = threading.Lock(); t0 = time.time(); g = [0]; K.mkdir(parents=True, exist_ok=True); HO = json.load(open(ROOT / "data/chirja-samay/samay.json", encoding="utf-8")); M = [m]
+    def pakka(v, n, d):
+        B = load(v)["bar"]; P = len(panktiyan(n))
+        for i, x in enumerate(B):
+            for y in B[i + 1:]:
+                if theek(x, y, d, P)[4]: return True
+        return False
+    for daur in (1, 2):
+        KA = [x for x in paanch() if x[2] not in HO and sum("hydrogen" in b["m"] for b in load(x[2])["bar"]) < daur and not pakka(x[2], x[1], x[3])][:max(0, kitne - g[0])]
+        print(f"दौर {daur}: {len(KA)} वीडियो", flush=True)
+        def ek(x):
+            vw, n, v, d, k = x
+            if not M or KHARCH[0] >= SEEMA or time.time() - t0 > 160 * 60: return
+            P = panktiyan(n)
+            try: A, tok, mm = pukar(M, v, [l for _, l in P])
+            except GJ.Khatam: return
+            if A is None: return
+            with T:
+                J = load(v); J.update(n=n, d=d, x=1); J["bar"].append({"t": f"{m}-{daur}", "m": m, "L": [[a, P[i - 1][0] if 0 < i <= len(P) else i] for a, i in A]})
+                json.dump(J, open(K / f"{v}.json", "w", encoding="utf-8"), ensure_ascii=False); g[0] += 1
+                print(f"{g[0]}. चिरजा {n} {v} ({vw:,} बार सुना) टोकन {tok}, अब तक ${KHARCH[0]:.2f}", flush=True)
+        with ThreadPoolExecutor(int(os.environ.get("SAATH") or 3)) as E: list(E.map(ek, KA))
+    print(f"कुल {g[0]} सुनवाई, खर्च (पेड key हो तो) ${KHARCH[0]:.2f}")
+def theek(x, y, d, np, P=None):
+    """दो सुनवाई पक्की हैं या नहीं → (सहमति, हिस्सा, पंक्तियों का भाग, T, ok). एक ही मॉडल दो बार सिर्फ़ Hydrogen में, कड़ी कसौटी पर (v170)"""
+    saman = re.sub("-preview|^app-", "", x["m"]) == re.sub("-preview|^app-", "", y["m"])
+    if saman and "hydrogen" not in x["m"]: return 0, 0, 0, [], False
+    mm, h, T = jodi(x["L"], y["L"], d); T = [t for t in T if P is None or t[1] in P]; c = len({t[1] for t in T}) / np
+    return mm, h, c, T, mm >= (.9 if saman else .8) and h >= (.8 if saman else .55) and c >= .6
 def load(v):
     J = json.load(open(K / f"{v}.json", encoding="utf-8")) if (K / f"{v}.json").exists() else {"bar": []}
     return {"bar": []} if J.get("n") in BADLE and "x" not in J else J
@@ -167,9 +211,8 @@ def milao():
         P = [i for i, _ in panktiyan(n)]; best = None
         for i, x in enumerate(J["bar"]):
             for y in J["bar"][i + 1:]:
-                if x["m"].replace("-preview", "") == y["m"].replace("-preview", ""): continue  # वही मॉडल दोबारा = दूसरी जाँच नहीं
-                m, h, T = jodi(x["L"], y["L"], J["d"]); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P)
-                ok = m >= .8 and h >= .55 and c >= .6  # v137: कसौटी पार करने वाली जोड़ी पहले, फिर ज़्यादा मेल वाली
+                m, h, c, T, ok = theek(x, y, J["d"], len(P), P)  # v137: कसौटी पार करने वाली जोड़ी पहले, फिर ज़्यादा मेल वाली
+                if not T and not ok: continue
                 if best is None or (ok, m * h) > (best[4], best[0] * best[1]): best = (m, h, c, T, ok)
         if not best: continue
         m, h, c, T, ok = best
@@ -185,6 +228,7 @@ def milao():
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
     if c[0] == "milao": milao()
+    elif c[0] == "paanch": paanch_bharo(int(c[1]) if c[1:] else 400)  # v172
     elif c[0] == "parakh": parakh(c[1:])
     elif c[0] == "bharo":  # bharo 200 मॉडल,मॉडल 1,4,31
         bharo(int(c[1]) if c[1:] else 300, (c[2] if c[2:] else "gemini-flash-lite-latest,gemini-3.1-flash-lite,bade").split(","), [int(x) for x in c[3].split(",")] if c[3:] else ())

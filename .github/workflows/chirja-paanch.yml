@@ -1,0 +1,30 @@
+name: चिरजा के पाँच गायक ("paanch" branch पर push करते ही)
+# v172: हर चिरजा के सबसे ज़्यादा सुने पाँच गायकों की पंक्ति-पंक्ति का समय (tools/chirja_samay.py paanch). साइट नहीं बदलती.
+# GEMINI_PAID_KEY हो (विक्रम जी के Google AI Pro का महीने का क्रेडिट) तो उससे, एक बार में 7 डॉलर पर रुकता है; नहीं तो मुफ़्त key की रोज़ की सीमा में.
+# चलाना: विक्रम जी की हाँ पर git push -f origin HEAD:refs/heads/paanch → नतीजा उसी branch पर → milao
+on:
+  push:
+    branches: [paanch]
+permissions:
+  contents: write
+concurrency:
+  group: gemini-jaanch
+jobs:
+  samay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini से सुनवाना
+        timeout-minutes: 170
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_PAID_KEY || secrets.GEMINI_API_KEY }}
+          SEEMA_DOLLAR: ${{ secrets.GEMINI_PAID_KEY && '7' || '' }}
+          SAATH: ${{ secrets.GEMINI_PAID_KEY && '8' || '2' }}
+        run: python3 -u tools/chirja_samay.py paanch $(cat docs/chauki/kitne.txt)
+      - name: जवाब इसी branch में
+        if: always()
+        run: |
+          git config user.name "Gemini जाँच बॉट"; git config user.email noreply@github.com
+          git add -A data/chirja-samay; git diff --cached --quiet && exit 0
+          git commit -qm "पाँच गायक: Gemini के जवाब [skip ci]"; git push origin HEAD:paanch
