@@ -205,6 +205,7 @@ def _spkram():
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
+(OUT / "share.js").write_text(ui.min_js((ROOT / "src/share.js").read_text(encoding="utf-8")), encoding="utf-8")  # v158: संदेश और फ़ोटो, शेयर दबाने पर ही
 (OUT / "admin.js").write_text(ui.min_js((ROOT / "src/admin.js").read_text(encoding="utf-8")), encoding="utf-8")  # v156: एडमिन की रिपोर्ट, लॉगिन के बाद ही
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
 # v74: हर चीज़ की अपनी मुहर (पहले एक ही थी, तो एक पंक्ति बदलने पर सब कुछ दोबारा उतरता था). JSON की मुहरें version.json में
@@ -338,8 +339,11 @@ def page(path, title, desc, body, extra_head="", og=None):
     body = ui.emo(_re0.sub(r'<h1>[^\w<]+(?=\w)', '<h1>', body))
     canon = SITE + path; stt = khojnam.title(path, title, NAME, KHOJ_MAA.get(path, "")); STT[stt] = STT.get(stt, 0) + 1; stt += f" · {STT[stt]}" if STT[stt] > 1 else ""; ot = title  # v89: <title> खोज के लिए, og:title वही पुराना
     og = og or OGMAP.get(path)
+    if not og and path.startswith("/sahitya/"): og = next((OGMAP[p_] for p_ in ("/" + "/".join(path.split("/")[1:n_]) + "/" for n_ in range(path.count("/") - 1, 2, -1)) if OGMAP.get(p_)), "/og/p-sahitya.jpg")  # v158: एक छंद या अध्याय के पेज पर उसी ग्रंथ का चित्र
+    if not og and path.startswith("/kosh/"): og = "/og/p-sahitya.jpg"
+    od = desc.split(": ", 1)[1] if ": " in desc[:140] and desc.split(": ", 1)[0] in ot and len(desc.split(": ", 1)[1]) > 40 else desc  # v158: झलक में नाम दोबारा नहीं, सीधे बात
     ogt = (f'<meta property="og:image" content="{og}"><meta property="og:image:width" content="480"><meta property="og:image:height" content="360">' if og and og.startswith("http") else  # कलाकार: उनके वीडियो का YouTube थंबनेल
-           f'<meta property="og:image" content="{SITE}{og}?v={ASSET_V}"><meta property="og:image:width" content="{OGW}"><meta property="og:image:height" content="{OGH}">' if og else
+           f'<meta property="og:image" content="{SITE}{og}?v={ASSET_V}"><meta property="og:image:width" content="{OGW if "/og/r/" not in og else 600}"><meta property="og:image:height" content="{OGH if "/og/r/" not in og else 315}">' if og else
            f'<meta property="og:image" content="{SITE}/og.jpg?v={ASSET_V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
     tk = tab_of(path)
     tabs = (TABS.replace('class="tsp"', 'class="tsp on" aria-current="page"') if tk == "/special/" else TABS.replace(f'data-tab="{tk}"', f'data-tab="{tk}" class="on" aria-current="page"', 1)) if tk else TABS
@@ -349,7 +353,7 @@ def page(path, title, desc, body, extra_head="", og=None):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(stt)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}"><meta name="theme-color" content="#8C2F1B">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(ot)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(ot)}"><meta property="og:description" content="{e(od)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="alternate" type="application/atom+xml" title="{NAME}: नई रचनाएँ" href="/feed.xml">
 <link rel="preload" href="/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css?v={CSS_V}">{KCSS if path.split("/")[1] in ("sahitya", "kosh", "vishay", "samaj") else ""}{pre}{GA_HEAD}{GSC if path == "/" else ""}{extra_head}
@@ -843,7 +847,8 @@ for (nm, sl), l in MATA.items():
     anya_ = ('<details class="box anya" id="anya"><summary>अन्य विवरण <small class="cnt">' + str(len(any_)) + ' वीडियो</small></summary><p class="intro">प्रवचन, स्वागत, लाइव कार्यक्रम और प्रसंग</p>' + _pr + (_ksrc if _pr else "") + gal([mcard(b_, r_) for b_, r_ in any_], f"m-{sl}-9") + '</details>') if any_ or _pr else ""
     OGMAP[f"/mata/{sl}/"] = f"/og/m-{sl}.jpg"
     # v49: इसी माँ का पेज श्रद्धालुओं को भेजना
-    _sx = f"जय {MDN(nm)}! 🙏 इस पेज पर {MDN(nm)} " + (f"की {gin(len(path_))} पाठ सहित, और " if path_ else "के ") + f"{len(l)} वीडियो एक जगह हैं। सुनिए, साथ गाइए और माँ के भक्तों तक पहुँचाइए।"
+    jhalak.maa(sl, MDN(nm)); _mj = (jhalak.MJ.get(sl) or [None])[0]; _gn = (f"{gin(len(path_))} पूरे पाठ के साथ, और " if path_ else "") + f"{len(l):,} वीडियो एक जगह।"
+    _sx = f"{_mj[0]}।\n\n{_mj[1]}\n({_mj[3]})\n\n{_gn}" if _mj else _gn  # v158: माँ की महिमा अपने साहित्य की पंक्ति से
     _spn = sum(1 for n in SPV if CN[n]["tags"][0] == nm)
     msh_ = (f'<section class="mshare mkm" data-su="/mata/{sl}/" data-st="{MDN(nm)} — चिरजाएँ व स्तुतियाँ" data-sx="{e(_sx)}">'
             f'<button class="go" type="button" data-pla="">{ui.ic("play")} सब सुनें</button>' + (f'<a class="spa" href="/special/?m={sl}">★ साथ गाएँ</a>' if _spn > 1 else "")
@@ -981,9 +986,10 @@ APPSV = '<button class="appsv noprint" type="button" data-inst><span class="n">'
 KHOJ = ('<div class="khoj"><button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><button class="kmic" type="button" aria-label="बोलकर खोजें">' + ui.ic("mic") + '</button>'
         f'<form class="nb3" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर, 1 से {len(D)}" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="नंबर"><button>खोलें</button></form></div>')
 _sec = lambda t, u="", x="": f'<div class="sech"><h2>{t}</h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'
+HOMESX = f"चिरजा गाते-गाते बोल भूल जाएँ, तो अब हर शब्द आपके फ़ोन में है।\n\n• {len(D)} चिरजाएँ, पूरे बोल के साथ\n• गायक गाए और पंक्ति साथ-साथ चले\n• हर माँ की चिरजाएँ अलग, {len(ALLB):,} वीडियो\n• हरिरस, देवियांण और पुराने कवियों की वाणी, सरल अर्थ के साथ"  # v158: शेयर का संदेश
 HOME = (
     f'<header class="top home"><span class="logo">माँ</span><div class="tt">{JAI}<h1>{NAME}</h1></div>{HZ}</header>'
-    f'<div class="wrap" data-home>{jharokha(SLIDES, "माँ के दर्शन")}<div class="jhb"></div>{GAAS}{KHOJ}'
+    f'<div class="wrap" data-home data-su="/" data-st="करणी माँ की चिरजाएँ — जागरण में सब साथ गाएँ" data-sx="{e(HOMESX)}">{jharokha(SLIDES, "माँ के दर्शन")}<div class="jhb"></div>{GAAS}{KHOJ}'
     + '<div class="adsv">' + (f'<a class="card srow adhome" href="/aarti-darshan/"><span class="n">{ui.ic("diya")}</span><span class="ax"><b>लाइव दर्शन</b><small>{len(AD)} वीडियो</small></span><i class="cv">›</i></a>' if AD else "") + APPSV + '</div>'
     '<div id="cont"></div>'
     + _sec("भजन-सम्राट", "/kalakar/", "सभी कलाकार") + SAMRAT
@@ -1072,7 +1078,7 @@ _vb = {r_[0]: (b_, r_) for b_, r_ in reversed(ALLB)}
 sangrah.OG.update({"/vishay/": "/og/p-vishay.jpg", "/samaj/": "/og/p-samaj.jpg", **{f"/samaj/{x_}/": "/og/p-samaj.jpg" for x_ in ("shakha", "gaon", "kavi", "kavi/gujarat", "bhuj", *(f"kavi/{i_}" for i_ in sangrah.kavi_kosh.SL))}, sangrah.purkhe.B: "/og/p-tasveer.jpg", **{sangrah.purkhe.patA(i_): f"/og/t-{i_}.jpg" for i_ in sangrah.purkhe.T}, **{f"/vishay/{v_}/": "/og/p-vishay.jpg" for v_ in sangrah.VS if v_ != "समूह"}, **{sangrah.kbase(k_): f"/og/k-{k_}.jpg" for k_ in sangrah.KV if k_ not in sangrah.PEHLE}})
 for r_ in sangrah.RC.values():
     for u_ in [sangrah.base(r_)] + [sangrah.murl(r_, i_) for i_ in range(1, len(r_["खंड"]) + 1)]:
-        sangrah.OG[u_] = f"/og/r-{r_['id']}.jpg" if r_["id"] in sangrah.SHELF else None if r_["कवि"] in sangrah.PEHLE else f"/og/k-{r_['कवि']}.jpg"
+        sangrah.OG[u_] = f"/og/r-{r_['id']}.jpg"  # v158: हर रचना का अपना चित्र
 KAVI_V = collections.defaultdict(list)  # कवि का पेज → उनकी रचनाओं के वीडियो
 _ckv = {c_["n"]: c_.get("कवि") or "" for c_ in json.load(open(ROOT / "data/chirja.json", encoding="utf-8"))}; _kvd = set()
 for b_, r_ in ALLB:  # v153: रचनाकार वीडियो में न लिखा हो, पर चिरजा का कवि पता हो, तो भी कवि के पेज पर
@@ -1228,7 +1234,7 @@ def _ogbg(st):
             im.paste(h_.crop((int(l_), int(t_), int(l_ + cw), int(t_ + ch))).resize((w, h), Image.LANCZOS), (683, 42))
         im.paste(_DW, (0, 0), _DW); _OB[st] = im
     return _OB[st].copy()
-def _ogcard(out, sl, small, big, line, star=False, full=False):
+def _ogcard(out, sl, small, big, line, star=False, full=False, chhota=False):
     st, shrey = _ogfoto(sl); im = _ogbg(st); d = ImageDraw.Draw(im); Y = lambda t: "yatra.woff2" if all(ord(ch) in _YC or ch == " " for ch in t) else "mb.ttf"
     d.text((56, 40), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(27), fill="#F9D9A6")
     d.text((56, 92), small, font=_ft(46, Y(small)), fill="#FFCF3F")
@@ -1242,6 +1248,9 @@ def _ogcard(out, sl, small, big, line, star=False, full=False):
         if len(L) * z * 1.3 <= 258 and max(d.textlength(x, font=f) for x in L) <= 590: break
     for i_, t in enumerate(L[:4]): d.text((56, 172 + i_ * int(z * 1.3)), t, font=f, fill="#FFFDF8")
     f = _ft(33, "mb.ttf")
+    if chhota and d.textlength(line, font=f) > 600:
+        while d.textlength(line + "…", font=f) > 600: line = line[:-1]
+        line = line.rstrip(" ,।॥-") + "…"
     if star:
         w = d.textlength(line, font=f); d.rounded_rectangle([56, 440, 56 + w + 86, 504], 32, fill="#5B2391")
         P = [(90 + (17 if q % 2 == 0 else 7.2) * math.sin(math.pi * q / 5), 472 - (17 if q % 2 == 0 else 7.2) * math.cos(math.pi * q / 5)) for q in range(10)]; d.polygon(P, fill="#FFCF3F")
@@ -1249,7 +1258,7 @@ def _ogcard(out, sl, small, big, line, star=False, full=False):
     else: d.text((56, 472), line, font=f, fill="#FFE3C4", anchor="lm")
     d.text((56, 556), SITE.replace("https://", ""), font=_ft(34, "mb.ttf"), fill="#FFFDF8", anchor="lm")
     if shrey: w = d.textlength("फ़ोटो: " + shrey, font=_ft(17, "m.ttf")); d.text((1118 - w, 578), "फ़ोटो: " + shrey, font=_ft(17, "m.ttf"), fill="#FFFDF8", stroke_width=3, stroke_fill="#2A0F08")
-    (im if full else im.resize((OGW, OGH), Image.LANCZOS)).save(OUT / out, quality=80 if full else 78, optimize=True)
+    (im if full else im.resize((600, 315) if chhota else (OGW, OGH), Image.LANCZOS)).save(OUT / out, quality=80 if full else 46 if chhota else 78, optimize=True)
 _ogcard("og.jpg", "karni", "जागरण में सब साथ गाएँ", NAME, f"{len(D)} चिरजाएँ · {len(ALLB):,} वीडियो", full=True)
 for c in D:
     n = c["n"]; s_ = SPV.get(n); _ogcard(f"og/c-{n}.jpg", SLUG.get(c["tags"][0], "mataji"), f"चिरजा {n}", c["t"], (f"{s_[0][2].split(' (')[0]} के साथ गाएँ" if len(s_[0][2]) < 26 else "गायक गाए, आप साथ गाएँ") if s_ else "पढ़ें, सुनें, सब साथ गाएँ", bool(s_))
@@ -1261,7 +1270,9 @@ _kp = lambda k_: f'purani/{k_["फ़ोटो"]}' if k_.get("फ़ोटो") 
 for k_ in sangrah.KV.values():
     if k_["id"] not in sangrah.PEHLE: _ogcard(f"og/k-{k_['id']}.jpg", _kp(k_), "पुराने कवियों की वाणी", k_["नाम"], f"{sangrah.kginti(k_)}, पूरा पाठ" if not k_.get("पेज") else "जीवन, मूल आवाज़ और रचनाएँ")
 for r_ in sangrah.RC.values():
-    if r_["id"] in sangrah.SHELF: _ogcard(f"og/r-{r_['id']}.jpg", _kp(sangrah.KV[r_["कवि"]]), sangrah.KV[r_["कवि"]]["नाम"], r_["शीर्षक"], f"{sangrah.ginti(r_)}, पूरा मूल पाठ")
+    _ogcard(f"og/r-{r_['id']}.jpg", _kp(sangrah.KV[r_["कवि"]]), sangrah.KV[r_["कवि"]]["नाम"], r_["शीर्षक"], f"{sangrah.ginti(r_)}, पूरा मूल पाठ")
+(OUT / "og/r").mkdir(exist_ok=True)
+for i_, t_, n_, l_ in kpaath.OGL: _ogcard(f"og/r/{i_}.jpg", "seg-sahitya", n_ or "चारण साहित्य", t_, l_, chhota=True)  # v158: ज्ञान-कोश की हर रचना का अपना चित्र, उसी की पंक्ति के साथ
 for t_ in sangrah.purkhe.T.values(): _ogcard(f"og/t-{t_['id']}.jpg", f"purani/{t_['id']}", "पुरखों की तस्वीरें", t_["नाम"], t_["काल"])
 for k_, sl, a_, b_, c_, st_ in OGAUR: _ogcard(f"og/{k_}.jpg", sl, a_, b_, c_, st_)
 
@@ -1418,7 +1429,7 @@ _sh0.rmtree(OUT / "pack", ignore_errors=True)  # v140: "पूरी साइ�
 # v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
 _fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
-JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "admin.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
+JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "admin.js", "share.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
 PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
 BHARI_V = hashlib.sha1(b"".join(f_.relative_to(OUT).as_posix().encode() + hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("*")) if f_.is_file() and f_.suffix != ".html" and f_.name not in ("version.json", "sw.js"))).hexdigest()[:8]
 (OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "m": BHARI_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")

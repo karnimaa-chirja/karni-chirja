@@ -210,6 +210,7 @@
 - `tools/samagam_jaanch.py`: v114 — charans.org का आज का पाठ हमारे डेटा से मिलाओ (GitHub Action से चलता है; .github/workflows/samagam.yml).
 - `tools/sangrah.py`: v70 — संग्रह: पुराने कवियों का मूल पाठ, विषय, चारण समाज, और सबका आपसी जुड़ाव.
 - `tools/saral.py`: सरल अर्थ और कठिन शब्द (v96): data/sangrah/bhav/<कवि>/<रचना>.txt → हर छंद के ठीक नीचे, खुले हुए.
+- `tools/share.py`: v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; संदेश और फ़ोटो src/share.js बनाता है.
 - `tools/shodh.py`: v83 — चारण साहित्य पर शोध-प्रबंध: /sahitya/shodh/. डेटा data/shodh.json (शोधगंगा); शोध का पाठ यहाँ नहीं, सिर्फ़ सूची और उनका लिंक.
 - `tools/shuru.py`: शुरू (v116): किसी भी Claude खाते के लिए पहली कमांड. लिमिट ख़त्म हो जाए तो दूसरा खाता ठीक वहीं से उठाता है.
 - `tools/sitemap.py`: v89 — sitemap भागों में. तारीख़ तभी बदले जब पेज का पढ़ने वाला पाठ बदले (data/naksha-tarikh.json: पता → [पाठ की छाप, तारीख़]).

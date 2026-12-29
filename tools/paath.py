@@ -299,6 +299,7 @@ def kram(rs):
     return sorted(rs, key=lambda r: (r["v"] != "ग्रंथ-सूची", r["d"], r["id"]))
 
 
+OGL = []  # v158: शेयर-चित्र: (पोस्ट, नाम, कवि, पंक्ति)
 def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
     """S = sangrah: विषय, माँ और कवि के जोड़ वहीं से. पते लौटाता है"""
     K = kosh.load(ROOT)["rows"]; urls, JA = [], []; out = OUT / "img/kosh"; out.mkdir(parents=True, exist_ok=True)
@@ -368,7 +369,8 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(KR.saaf(t, nm) + (f" — भाग {n}" if n > 1 else ""))}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
                     + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot)}{FOOT}</div>')
-            page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: " + (jb + " " + " ".join(jp) if jb and n == 1 else q), body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
+            page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: " + (jb + " " + " ".join(jp) if jb and n == 1 else q), body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), f"/og/r/{i}.jpg")
+            if n == 1: OGL.append((i, KR.saaf(t, nm), nm, (jp[0] if jb and jp else next((x for x in panktiyan(m) if len(x) > 14), "")).strip()))
             urls.append(u); zz = DEVN.get(i, 0); JA.append((u, list(panktiyan(m[zz:] + m[:zz])))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))
         assert all(len(b) == 3 for b in R.bhav.values()), f"कोश का अर्थ बिना छंद के: पोस्ट {i} {[k for k, b in R.bhav.items() if len(b) < 3]}"
     jaanch(OUT, JA)

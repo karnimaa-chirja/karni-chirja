@@ -256,7 +256,7 @@ html.bw .binfo,html.bw .santhero{background:#fff;color:#000;border-bottom:2.5px 
 .jud h3{font-size:20px}.xtra>summary,details.xtra>summary{font:400 17px/1.3 Yatra,"Noto Sans Devanagari",sans-serif}
 .ugh{font-size:19px;color:var(--ink);font-weight:400}.ugh .ic{display:none}.srow b{font-weight:600}.usn{border:2px solid var(--haldi)}
 .pbq{display:none}
-.sha{grid-template-columns:repeat(3,1fr)}.sha .o{box-shadow:var(--sh)}.shh{font:400 20px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.shh .ic{color:var(--mar)}
+.shh{font:400 20px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--ink)}.shh .ic{color:var(--mar)}
 .toast{background:rgba(35,18,10,.95)}
 html.bw .gap,html.bw .smb a.go,html.bw .pb,html.bw .pb .ic{color:#fff!important}html.bw .adsv .n .ic,html.bw .appsv .n .ic{color:#fff!important}html.bw .khoj .usbig{border:2px solid #000}
 .jh+.jhb{margin-top:-1px}
@@ -290,13 +290,11 @@ ul.list li.jr{gap:9px;padding:8px 6px 8px 10px;min-height:56px}.jr .t{flex:1;min
 #jagb .jx{flex:none;display:flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;background:var(--haldi);color:var(--hink);font:400 18px/1 Yatra,sans-serif}#jagb button{flex:none;width:36px;height:44px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
 html.jagon .pos{display:none}html.safull #jagb{display:none}html.bw #jagb{background:#fff;color:#000;border-top:2.5px solid #000}html.bw #jagb .jp{border:2px solid #000}html.bw #jagb .jx{color:#fff}
 .fotai{display:block;max-width:100%;max-height:min(58vh,620px);margin:12px auto 14px;border-radius:14px;box-shadow:0 8px 26px rgba(40,15,5,.28)}
-.fotb{display:flex;gap:10px}.fotb>*{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border:0;border-radius:14px;font:600 17px "Noto Sans Devanagari",system-ui,sans-serif;text-decoration:none;cursor:pointer}.fbh{background:#25D366;color:#fff}.fsv{background:var(--card);color:var(--mar);box-shadow:var(--sh)}.fotn{display:block;margin-top:10px;text-align:center;font-size:14px;color:var(--mute)}
 /* ---------- कलाकार-सूची: बंद समूह हल्के ---------- */
 .kdx li>a::after,.kdg li>a::after{content:"›";margin-left:auto;padding-left:8px;font-size:22px;line-height:1;color:var(--mute)}
 .kdx li>a>span,.kdg li>a>span{flex:1;min-width:0}.kbx img.kav.sm{object-fit:cover}
 /* जागरण की पंक्ति: क्रम, नंबर, बोल */
 #jagran .cr>a{display:flex;align-items:center;gap:10px}#jagran .cr>a>span:last-child{flex:1;min-width:0}#jagran .n{flex:none;width:36px;height:36px}
-.ojg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:0 0 10px;border:0;border-radius:14px;background:var(--wall);color:var(--khadi);font:600 16px "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.ojg .ic{width:20px;height:20px}
 #jagran .cr{min-height:68px}#jagran .jr{min-height:58px}
 
 /* ---------- v70: संग्रह — पुराने कवि, मूल पाठ, विषय, समाज (tools/sangrah.py) ---------- */
@@ -681,3 +679,5 @@ button.yt.kgs.kgv{position:relative;display:block;width:min(100%,340px);padding:
 .udp{padding-top:4px}.uds .udm{margin:6px 0 14px;padding:16px 15px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font:400 21px/1.5 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar)}
 .pvn{display:flex;align-items:center;gap:14px;margin:4px 0 8px}.pvn img{flex:none;width:92px;height:92px;border-radius:10px;object-fit:cover}.pvn p{margin:0;font-size:15.5px;line-height:1.55}.pvn b{display:block;font-size:19px;color:var(--mar)}
 .adl a{display:inline-block;padding:10px 0;font-size:14.5px;color:var(--mute)}
+/* v158: खाता */
+.acf .acc2{align-items:center;margin-top:-4px}
