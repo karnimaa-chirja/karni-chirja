@@ -1006,11 +1006,11 @@ HOME = (
     f'<div class="duo" id="duo">{ACCB}</div>{FOOT}</div>')
 # v144: ★ के बाकी दो हिस्से: छंद (पंक्ति साथ चले) और लोकगीत (माँ की छावली; गाने वाले लोक गायक)
 def _chhand():
-    import paath, kavi_rup as KR; R = {r["id"]: r for r in kosh.load(ROOT)["rows"]}; V = {r[0]: r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8"))}; o = {}
+    import paath, kavi_rup as KR; RCH = {f'{r["कवि"]}/{r["id"]}': r for r in sangrah.RC.values() if len(r["खंड"]) == 1}; R = {r["id"]: r for r in kosh.load(ROOT)["rows"]}; V = {r[0]: r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8"))}; o = {}
     for v, x in json.loads((ROOT / "data/chhand-samay/samay.json").read_text(encoding="utf-8")).items():
-        if v in V and v not in band.BAND and x["i"].startswith("k/") and V[v][4] > o.get(x["i"], [0] * 5)[4]: o[x["i"]] = V[v]
-    return [(f'<a class="spt" href="{paath.pata(int(i[2:]))}" data-sun="{i}"><span class="th"><img src="{chitra.yt(r[0], "mqdefault")}" alt="" loading="lazy" decoding="async" width="320" height="180"><i class="pb">{ui.ic("play")}</i><em>{r[3]}</em></span>'
-             f'<b>{e(KR.saaf(R[int(i[2:])]["t"], R[int(i[2:])]["p"]))}</b><small>स्वर: {e(r[2])}</small></a>') for i, r in sorted(o.items(), key=lambda z: -z[1][4])]
+        if v in V and v not in band.BAND and (x["i"].startswith("k/") or x["i"] in RCH) and V[v][4] > o.get(x["i"], [0] * 5)[4]: o[x["i"]] = V[v]
+    return [(f'<a class="spt" href="{sangrah.base(RCH[i]) if i in RCH else paath.pata(int(i[2:]))}" data-sun="{i}"><span class="th"><img src="{chitra.yt(r[0], "mqdefault")}" alt="" loading="lazy" decoding="async" width="320" height="180"><i class="pb">{ui.ic("play")}</i><em>{r[3]}</em></span>'
+             f'<b>{e(RCH[i]["शीर्षक"] if i in RCH else KR.saaf(R[int(i[2:])]["t"], R[int(i[2:])]["p"]))}</b><small>स्वर: {e(r[2])}</small></a>') for i, r in sorted(o.items(), key=lambda z: -z[1][4])]
 CHD = _chhand()
 _lok = _re.compile("छावल[ीि]|छावळी|chh?avl?i|लोक ?गीत|lok ?geet", _re.I)
 LOK = sorted(((b_, r_) for b_, r_ in ALLB if _lok.search(r_[4]) and not _re.search("कॉमेडी|comedy|status|स्टेटस", r_[4], _re.I)), key=lambda z: (bool(z[0].get("शायद")), -z[1][5]))

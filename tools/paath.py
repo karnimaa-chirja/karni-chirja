@@ -217,17 +217,18 @@ class Rup:
         h = s.gadya(f(b["x"]), cls); return f"<blockquote>{h}</blockquote>" if b.get("q") else h
 
 
-def saath(ROOT, OUT, i, t):
+def saath(ROOT, OUT, i, t, pat=None):
     """v144: छंद, गीत या कविता जिसकी हर पंक्ति का समय जाँचा जा चुका: (बटन, पंक्तियों की चाबियाँ)"""
     f = ROOT / "data/chhand-samay/samay.json"; vi = {r[0]: r for r in json.loads((ROOT / "data/sahitya-video.json").read_text(encoding="utf-8"))} if f.exists() else {}
-    L = [(v, x) for v, x in json.loads(f.read_text(encoding="utf-8")).items() if x["i"] == f"k/{i}" and v in vi and v not in band.BAND] if f.exists() else []
+    L = [(v, x) for v, x in json.loads(f.read_text(encoding="utf-8")).items() if x["i"] == (i if pat else f"k/{i}") and v in vi and v not in band.BAND] if f.exists() else []
     if not L: return "", {}
+    nf = "r-" + i.replace("/", "-") if pat else f"k{i}"  # v170: मूल रचनाएँ भी (i = "कवि/रचना", pat = पता)
     (OUT / "samay").mkdir(exist_ok=True); o = []
     for v, x in sorted(L, key=lambda z: -vi[z[0]][4])[:1]:
         T = [[a, *map(int, k.split("-")), z] for a, k, z in x["T"]]; mm = vi[v][3].split(":")
-        js = json.dumps({"v": v, "a": vi[v][2], "d": int(mm[0]) * 60 + int(mm[1]), "T": T, "u": pata(i), "t": t}, ensure_ascii=False, separators=(",", ":"))
-        (OUT / f"samay/k{i}.json").write_text(js, encoding="utf-8")
-        o.append(f'<button class="saath spk noprint" type="button" data-tf="/samay/k{i}.json?v={hashlib.md5(js.encode()).hexdigest()[:8]}" data-yv="{v}" data-c="0"><span class="ai">{ui.ic("play")}</span><span><b>सुनें और साथ पढ़ें</b><small>{e(vi[v][2])} · {vi[v][3]}<br>किसी भी पंक्ति को दबाइए, वहीं से बजेगी</small></span></button>')
+        js = json.dumps({"v": v, "a": vi[v][2], "d": int(mm[0]) * 60 + int(mm[1]), "T": T, "u": pat or pata(i), "t": t}, ensure_ascii=False, separators=(",", ":"))
+        (OUT / f"samay/{nf}.json").write_text(js, encoding="utf-8")
+        o.append(f'<button class="saath spk noprint" type="button" data-tf="/samay/{nf}.json?v={hashlib.md5(js.encode()).hexdigest()[:8]}" data-yv="{v}" data-c="0"><span class="ai">{ui.ic("play")}</span><span><b>सुनें और साथ पढ़ें</b><small>{e(vi[v][2])} · {vi[v][3]}<br>किसी भी पंक्ति को दबाइए, वहीं से बजेगी</small></span></button>')
     return "".join(o), {f"{a}-{b}" for _, a, b, _ in T}
 def bhav_padho(ROOT, i):
     """v114: ज्ञान-कोश की रचना के अर्थ, हमारे लिखे. पंक्ति: "#छंद:पहला शब्द|भावार्थ|शब्द=अर्थ; …|विचार|प्रसंग" (औज़ार tools/kosh_arth.py)"""

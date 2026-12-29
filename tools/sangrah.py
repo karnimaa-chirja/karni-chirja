@@ -242,15 +242,15 @@ def kavi_x(n, rs):
 
 
 # ---------- पाठ ----------
-def paath(kh, pg, nichod=(), adha=False):
+def paath(kh, pg, nichod=(), adha=False, sk=()):
     """एक भाग का पाठ → HTML; pg में जाँच के लिए क्रमवार पंक्तियाँ. nichod: [(किस टुकड़े के बाद, खंड)] — अर्थ, टिप्पणी, चित्र (v73).
     लौटाता है: (भूमिका का html, उसके अक्षर), पाठ का html, अर्थ की गिनती"""
     h, n = [], 0; N = defaultdict(list); R = kpaath.Rup(pre="t")
     for j, b in nichod: N[j].append(b)
     nb_ = lambda l: NBX.sub(lambda m: f"""<span class="nb">{m[1]}</span>""", e(l))
-    def ln(l):
+    def ln(l, al=""):
         a, z, b = l.partition(", ")  # v77: दोहे की पंक्ति छोटे फ़ोन पर टूटे तो बीच के विराम पर ही टूटे
-        return f'<div class="ln"><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b and len(l) < 90 else f'<div class="ln">{nb_(l)}</div>'
+        return f'<div class="ln"{al}><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b and len(l) < 90 else f'<div class="ln"{al}>{nb_(l)}</div>'
     def tip(b, chhand):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
         P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
@@ -269,7 +269,7 @@ def paath(kh, pg, nichod=(), adha=False):
             h.append('<div class="gtb"><table>' + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in row) + "</tr>" for row in x["tb"]) + "</table></div>")
         else:
             n += 1; pg += [("m", l) for l in x["l"]]
-            h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}">{"".join(map(ln, x["l"]))}<a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>')
+            h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}">{"".join(ln(l, f' data-al="{n}-{z}"' if f"{n}-{z}" in sk else "") for z, l in enumerate(x["l"]))}<a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>')
         h += [tip(b, "s" not in x) for b in N.get(j, [])]
     return (bhum, nb), "".join(h), R.arth
 
@@ -358,12 +358,13 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
                  + (f'<h2 class="sec">दूसरे कवियों की ऐसी ही रचनाएँ</h2><div class="hs hbk">{"".join(map(hb, saath))}</div>' if saath else "")
                  + krow(k, "परिचय और सभी रचनाएँ")
                  + srot + ' पाठ में सुधार हो, या कवि का परिवार कुछ कहना चाहे, तो नीचे के नंबर पर बताएँ।</p>')
+        sbt, sk = ("", {}) if bahu else kpaath.saath(ROOT, OUT, f'{r["कवि"]}/{r["id"]}', r["शीर्षक"], b)  # v170: साथ-साथ पाठ
         def lagao(b, u, m, i):
             """भूमिका + पाठ + अर्थ का बटन"""
-            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
+            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r, sk); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg), *arth_paath(r, i)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'<div class="ptx">{bh}' + (f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'{sbt}<div class="ptx">{bh}' + (f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')

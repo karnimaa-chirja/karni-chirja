@@ -43,8 +43,9 @@ def milao():
         i, d = S0[f.stem]; P = {a for a, _ in panktiyan(i)}; best = None
         for a, p in enumerate(x["bar"]):
             for q in x["bar"][a + 1:]:
-                if re.sub("-preview|^app-", "", p["m"]) == re.sub("-preview|^app-", "", q["m"]): continue  # एक ही मॉडल दो बार = दो गवाह नहीं
-                m, h, T = CS.jodi(p["L"], q["L"], d); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P); ok = m >= .8 and h >= .55 and c >= .6
+                saman = re.sub("-preview|^app-", "", p["m"]) == re.sub("-preview|^app-", "", q["m"])
+                if saman and "hydrogen" not in p["m"]: continue  # एक ही मॉडल दो बार = दो गवाह नहीं; Hydrogen (v170) की दो अलग सुनवाई चलेगी, पर कड़ी कसौटी पर
+                m, h, T = CS.jodi(p["L"], q["L"], d); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P); ok = m >= (.9 if saman else .8) and h >= (.8 if saman else .55) and c >= .6
                 if best is None or (ok, m * h) > (best[0], best[1] * best[2]): best = (ok, m, h, c, T)
         if best and best[0]: S[f.stem] = {"i": i, "p": dhancha(i), "T": best[4]}
         elif best: nahi.append((i, f.stem, *(round(y, 2) for y in best[1:4])))
