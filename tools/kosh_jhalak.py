@@ -58,7 +58,7 @@ JAANCH = """नीचे हर "=== नंबर" पर एक पाठ औ�
 """
 def sahej(m):
     if os.environ.get("GITHUB_ACTIONS"): sp.run(f'''git config user.name "Gemini जाँच बॉट"; git config user.email noreply@github.com; git add -A data/kosh/jhalak-kacha.json data/kosh/jhalak-behtar.json data/kosh/jhalak-pakki.json 2>/dev/null || git add -A data/kosh
-git diff --cached --quiet || git commit -qm "कोश की झलक: {m} [skip ci]"; git push -q origin HEAD:jhalak''', shell=True)
+git diff --cached --quiet || git commit -qm "कोश की झलक: {m} [skip ci]"; git push -q origin HEAD:${{GITHUB_REF_NAME:-jhalak}}''', shell=True)
 FEEKI = re.compile("(भक्त|सेवक)[^ ]* के[^।]{0,14}(संकट|कष्ट|दुख|दुःख|भय|काज|क्लेश)|संकट मोचक|संकटमोचक|की महिमा|(स्तुति|वंदना|आह्वान|प्रार्थना|नमन|स्मरण) (कर|की|है|में)|आशीर्वाद|पुकार पर|समर्पित|परिचय द|जानकारी|विवेचन|विवरण|अपरंपार|संगम है|बताया है|किया है।$")
 BEHTAR = ROOT / "data/kosh/jhalak-behtar.json"
 def bharo(feeki=False):
@@ -107,7 +107,8 @@ PAKKI = ROOT / "data/kosh/jhalak-pakki.json"
 def pakka():
     """आख़िरी जाँच: लगी हुई हर बात बड़े मॉडल से, लंबे पाठ पर: किसने, किसके साथ, क्या किया. गड़बड़ → jhalak-pakki.json; chhano उसे तब तक नहीं लगाता, जब तक हाथ से फ़ैसला न हो"""
     import gemini_jaanch as GJ; from concurrent.futures import ThreadPoolExecutor
-    R = rows(); O = J(OUT); P = J(PAKKI, {}); AL = GJ.models(); t0 = time.time(); L = [i for i in O if P.get(i, {}).get("b") != O[i][0]]; KH, z, k = [], [], 0
+    R = rows(); O = J(OUT); P = J(PAKKI, {}); AL = sorted(GJ.models(), key=lambda m: "lite" not in m);  # v162: हल्के मॉडल पहले, बड़ों की सीमा वीडियो छाँटने को
+    t0 = time.time(); L = [i for i in O if P.get(i, {}).get("b") != O[i][0]]; KH, z, k = [], [], 0
     for i in L:
         n = len(paath(int(i), 9000))
         if z and (len(z) == 8 or k + n > 40000): KH.append(z); z, k = [], 0

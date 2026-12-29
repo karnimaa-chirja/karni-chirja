@@ -31,7 +31,7 @@ CS.K, CS.panktiyan, CS.suchi, CS.load, CS.dhancha = K, panktiyan, suchi, load, d
 def sahej():
     import os, subprocess as sp
     if os.environ.get("GITHUB_ACTIONS"): sp.run("""git config user.name "Gemini जाँच बॉट"; git config user.email noreply@github.com; git add -A data/chhand-samay
-git diff --cached --quiet || git commit -qm "छंद का समय: Gemini के जवाब [skip ci]"; git push -q origin HEAD:chhand""", shell=True)
+git diff --cached --quiet || git commit -qm "छंद का समय: Gemini के जवाब [skip ci]"; git push -q origin HEAD:${GITHUB_REF_NAME:-chhand}""", shell=True)
 CS.sahej = sahej
 def milao():
     S, nahi = {}, []; S0 = {v: (i, d) for _, i, v, d in suchi()}

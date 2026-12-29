@@ -178,7 +178,7 @@
 - `tools/kosh.py`: ज्ञान-कोश: data/kosh/charans-org.json से /kosh/ की सूचियाँ बनाता है (कवि, ग्रंथ, विधा, भाग, माँ, वीडियो)।
 - `tools/kosh_arth.py`: v114 — ज्ञान-कोश (charans.org वाला संग्रह) की कविताओं के अर्थ.
 - `tools/kosh_import.py`: charans.org कैटलॉग (final2.json, poetmap.json, oembed.json) से data/kosh/charans-org.json बनाता है।
-- `tools/kosh_jhalak.py`: v144: ज्ञान-कोश की हर पोस्ट की झलक: एक ठोस बात और (कविता हो तो) उसी की सबसे असरदार पंक्ति.
+- `tools/kosh_jhalak.py`: (विवरण फ़ाइल के भीतर)
 - `tools/kosh_kist.py`: v114 — एक फ़ाइल में लिखी कई रचनाओं के अर्थ (=== पोस्ट, फिर "छंद/भावार्थ/शब्द/विचार/प्रसंग"; एक साथ छपे दोहे "3.12/…") को data/kosh/bhav/ में बाँटता है; पहरा अपने-आप लगता है.
 - `tools/maa.py`: वीडियो या रचना किस माँ की है — नाम से, अंदाज़े से नहीं.
 - `tools/mandana.py`: v69 "झरोखा": गेरू की दीवार पर खड़िया का मांडणा — साइट की अपनी रेखा-चित्र पहचान (सब गणित से बनता है, कोई बाहर की फ़ाइल नहीं).
@@ -222,6 +222,7 @@
 - `tools/ui.py`: v43: पूरी साइट के एक जैसे रेखा-चिह्न, और JS/CSS को हल्का करना.
 - `tools/webm_suchi.py`: v74 — आवाज़ (webm) की विषय-सूची: किस सेकंड का टुकड़ा फ़ाइल में कहाँ है.
 - `tools/yt_api.py`: YouTube Data API v3 से चैनल के सारे वीडियो (गली-वार) — GitHub Action "YouTube सूची" से चलता है.
+- `tools/yt_chirja.py`: v162: जिन चिरजाओं का पक्का वीडियो नहीं, उन्हें YouTube की API से खोजना (एक सवाल = 100 इकाई, रोज़ की सीमा 10,000).
 - `tools/yt_geet.py`: किसी एक रचना के सारे वीडियो YouTube पर खोजना (v61). Action "YouTube सूची" में gali=geet देने पर.
 - `tools/yt_jaanch.py`: साइट के वीडियो आज भी साइट के अंदर चलते हैं या नहीं (v75). Action "YouTube सूची" में gali=jaanch (साहित्य और माँ की कथाएँ), gali=jaanch-chirja (चिरजाएँ) या gali=jaanch-aur (आरती-दर्शन और कोश) देने पर; 50 वीडियो = 1 इकाई.
 - `tools/yt_khoj.py`: YouTube API की खोज से नए चैनल ढूँढना (जो हमारी 320 चैनल वाली सूची में नहीं हैं).

@@ -1,0 +1,45 @@
+name: API का बाकी काम ("api-kaam" branch पर push करते ही)
+# v162 (विक्रम जी, 29-12-2026): YouTube से चिरजा की खोज अभी और फिर नई सीमा पर; Gemini से झलक की जाँच और छंद का समय.
+# सीमा दोपहर 1:30 (08:00 UTC) पर भरती है, इसलिए बीच में ख़ुद रुकता है. साइट नहीं बदलती, सिर्फ़ इसी branch पर data लिखता है.
+# चलाना: git push origin HEAD:refs/heads/api-kaam → फिर fetch करके data मिलाओ
+on:
+  push:
+    branches: [api-kaam]
+permissions:
+  contents: write
+concurrency: api-kaam
+jobs:
+  kaam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: YouTube, आज की बची सीमा
+        env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python3 -u tools/yt_chirja.py khojo
+      - name: सहेजो
+        run: |
+          git config user.name "API बॉट"; git config user.email "noreply@github.com"
+          git add -A data/gherav; git diff --cached --quiet || git commit -qm "चिरजा की YouTube खोज [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME"
+      - name: नई सीमा तक रुको
+        run: |
+          s=$(( $(date -u -d "08:06" +%s) - $(date +%s) )); if [ $s -gt 0 ]; then echo "रुका $s सेकंड"; sleep $s; fi
+      - name: YouTube, नई सीमा
+        env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python3 -u tools/yt_chirja.py khojo
+      - name: सहेजो 2
+        run: |
+          git config user.name "API बॉट"; git config user.email "noreply@github.com"
+          git add -A data/gherav; git diff --cached --quiet || git commit -qm "चिरजा की YouTube खोज [skip ci]"; git push -q origin "HEAD:$GITHUB_REF_NAME"
+      - name: झलक की आख़िरी जाँच
+        if: always()
+        timeout-minutes: 90
+        continue-on-error: true
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 -u tools/kosh_jhalak.py pakka
+      - name: छंद का समय
+        if: always()
+        timeout-minutes: 45
+        continue-on-error: true
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", SAATH: "3" }
+        run: python3 -u tools/chhand_samay.py bharo 60
