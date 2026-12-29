@@ -246,7 +246,7 @@ if (ROOT / "assets/audio").is_dir():
 IMG = set()
 if (ROOT / "assets/img").is_dir():
     for f in (ROOT / "assets/img").rglob("*"):
-        if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+        if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg"):
             rel = f.relative_to(ROOT / "assets/img").as_posix()
             (OUT / "img" / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, OUT / "img" / rel)
@@ -1000,6 +1000,7 @@ HOME = (
     + (_sec("करणी माँ के परचे", "/mata/karni/charitra/", f"सभी {len(_KP)}") + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "")
     + '<div id="hfav"></div>' + hot_html()
     + _sec("माँ की वंदना करने वाले कलाकार", "/kalakar/", f"सभी {len(KTOP)}") + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:48])
+    + _sec("साहित्य के दरवाज़े", "/vishay/", "सब विषय") + sangrah.dwar()
     + _sec("पुराने कवियों की पोथियाँ", "/sahitya/", "सब") + HBOOKS
     + f'<a class="card srow" href="/samaj/"><span class="n">{ui.ic("group")}</span><span class="ax"><b>हमारी प्राचीन धरोहर</b><small>कवि-वंश, शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव, पुरानी तस्वीरें, इतिहास</small></span><i class="cv">›</i></a>'
     + (f'<a class="card srow gdev" href="/sahitya/sohandan-ji/"><span class="n">{ui.ic("book")}</span><span class="ax"><b>शक्ति लीला सागर</b><small>गुरुदेव सोहनदान जी सिंहढायच · {len(SLS)} चिरजाएँ</small></span><i class="cv">›</i></a>' if SLS else "") +
@@ -1147,7 +1148,7 @@ _ent += [["page", "/pasand/", "मेरी पसंद", "पसंद के 
 # v29: ज्ञान-कोश अब साहित्य के अंदर — /sahitya/ में संतों के नीचे कोश की टाइलें अपने-आप
 _sp = OUT / "sahitya/index.html"
 if _sp.exists() and kosh.TILES:
-    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.VSTRIP + '<h2 class="sec">हमारी प्राचीन धरोहर</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
+    _sp.write_text(_sp.read_text(encoding="utf-8").replace("<!--KOSH-->", ui.emo('<h2 class="sec" id="vishay">विषय से पढ़ें</h2>' + sangrah.dwar() + sangrah.VSTRIP + '<h2 class="sec">हमारी प्राचीन धरोहर</h2><div class="duo">' + "".join(f'<a class="dcard" href="{u_}"><b>{t_}</b><small>{x_}</small></a>' for u_, t_, x_ in (("/samaj/", "समाज का परिचय", "शाखाएँ, इतिहास, अपने शब्द"), ("/samaj/gaon/", "अपना गाँव खोजें", f"{len(sangrah.GN['गाँव']):,} गाँव"), ("/samaj/shakha/", "शाखाएँ और कवि", f"{len(sangrah.SH)} शाखाएँ"), ("/samaj/tasveer/", "पुरखों की तस्वीरें", f"{sangrah.purkhe.ginti()[1]} तस्वीरें और पोथियाँ")))
         + '</div><h2 class="sec" id="kosh">📚 ज्ञान-कोश</h2><p class="intro">आज के और पुराने कवियों की रचनाएँ, इतिहास के लेख और जीवनियाँ, सब पूरे पाठ के साथ।</p>'
         + kosh.TILES + '<p><a class="btn go" href="/kosh/">📚 पूरा ज्ञान-कोश खोलें व खोजें →</a></p>'), 1), encoding="utf-8")  # ज्ञान-कोश: सिर्फ़ सूची + लिंक (docs/kosh-prompt.md)
 # संत-पेज पर उनसे जुड़ी ज्ञान-कोश सामग्री (रचनाएँ, लेख, वीडियो) — आपस में जुड़ाव

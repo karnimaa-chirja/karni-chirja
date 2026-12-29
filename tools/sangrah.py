@@ -474,6 +474,11 @@ def pattiyan(n=99):
         S = SAATH[v]; L = L + [r["id"] for r in KRAM() if r["id"] not in L and r["कवि"] != "isardas-ji" and set(r.get("विषय", [])) & S]  # v140: उसी विषय की बाकी मूल रचनाएँ, फिर ज्ञान-कोश की
         o += f'<div class="ptt"><h3>{t}</h3><a href="/vishay/{v}/">सब ›</a></div><div class="hs hbk2">' + "".join(po(R[i]) for i in L[:n]) + (po_kosh(lambda r: set(tags(r)) & S, 40 - len(L)) if len(L) < 40 else "") + '</div>'
     return o
+DWAR = [("lal", "shakti-stuti", "माँ की स्तुतियाँ"), ("hara", "veer-ras", "वीर रस"), ("kesar", "kisan-gaon", "किसान और गाँव"), ("ped", "paryavaran", "पेड़, पानी, जीव"), ("neel", "niti", "नीति के दोहे")]
+def dwar():
+    """v176: साहित्य के पाँच दरवाज़े, विक्रम जी की दी डिज़ाइन पैक से (tools/roop.py)"""
+    assert all(v in VS for _, v, _ in DWAR)
+    return '<div class="hs dwr">' + "".join(f'<a href="/vishay/{v}/" class="dw-{c}"><b>{t}</b></a>' for c, v, t in DWAR) + '</div>'
 def shelf(L=SHELF): return '<div class="hs hbk shf">' + "".join(hb(r) for i in L for r in RC.values() if r["id"] == i) + '</div>'
 
 
