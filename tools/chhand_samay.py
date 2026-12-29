@@ -43,7 +43,7 @@ def milao():
         i, d = S0[f.stem]; P = {a for a, _ in panktiyan(i)}; best = None
         for a, p in enumerate(x["bar"]):
             for q in x["bar"][a + 1:]:
-                if p["m"].replace("-preview", "") == q["m"].replace("-preview", ""): continue
+                if re.sub("-preview|^app-", "", p["m"]) == re.sub("-preview|^app-", "", q["m"]): continue  # एक ही मॉडल दो बार = दो गवाह नहीं
                 m, h, T = CS.jodi(p["L"], q["L"], d); T = [t for t in T if t[1] in P]; c = len({t[1] for t in T}) / len(P); ok = m >= .8 and h >= .55 and c >= .6
                 if best is None or (ok, m * h) > (best[0], best[1] * best[2]): best = (ok, m, h, c, T)
         if best and best[0]: S[f.stem] = {"i": i, "p": dhancha(i), "T": best[4]}
@@ -52,5 +52,5 @@ def milao():
 if __name__ == "__main__":
     c = sys.argv[1:] or ["suchi"]
     if c[0] == "milao": milao()
-    elif c[0] == "bharo": CS.bharo(int(c[1]) if c[1:] else 120, "gemini-flash-lite-latest,gemini-3.1-flash-lite,bade".split(",")); sahej()
+    elif c[0] == "bharo": CS.bharo(int(c[1]) if c[1:] else 120, "gemini-4-hydrogen,gemini-flash-lite-latest,gemini-3.1-flash-lite,bade".split(",")); sahej()
     else: S = suchi(); print(len(S), "वीडियो,", len({x[1] for x in S}), "रचनाएँ,", round(sum(x[3] for x in S) / 3600, 1), "घंटे"); print(*S[:8], sep="\n")

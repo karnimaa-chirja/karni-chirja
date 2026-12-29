@@ -17,7 +17,7 @@ def req(path, body=None):
 def models():
     """खाते में मिलने वाले flash मॉडल: बड़े/नए पहले, lite बाद में"""
     L = [m["name"].split("/")[1] for m in req("models?pageSize=200").get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
-    L = [m for m in L if "flash" in m and not re.search(r"image|tts|audio|live|exp|thinking|robot|computer|embed", m)]
+    L = [m for m in L if ("flash" in m or "hydrogen" in m) and not re.search(r"image|tts|audio|live|exp|thinking|robot|computer|embed", m)]
     ver = lambda m: float((re.search(r"(\d+\.?\d*)", m) or [0, 99])[1])
     return sorted(L, key=lambda m: ("lite" in m, -ver(m), m))
 class Khatam(Exception): pass
