@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>समय की चौकी</title>
+<meta name="claude:search" content="A Hindi work desk for timing the lines of devotional songs and poems against their YouTube recordings. Pick a video, then either copy a ready message into Google AI Studio and paste the answer back for checking, or tap along by ear as each line is sung. Red and yellow phone layout with a work list; also a lyric sync tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160b08);--ink:light-dark(#2a0f08,#f6e9dc);--geru:light-dark(#8f2a17,#6d1f11);--haldi:#ffcf3f;--naram:light-dark(#f7ece2,#2a1610);--rekha:light-dark(#dcc3b2,#573427);--hara:light-dark(#1d6b34,#7fd998);--lal:light-dark(#a8200d,#ff9c86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yatra One","Noto Sans Devanagari",serif;font-weight:400;line-height:1.2;margin:0}
+.w{max-width:720px;margin:auto;padding:0 16px}
+button,.b{font:inherit;font-weight:700;min-height:46px;padding:9px 16px;border-radius:10px;border:1px solid var(--rekha);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.m,.b.m{background:var(--haldi);border-color:var(--haldi);color:#2a0f08}
+:focus-visible{outline:3px solid #7a4bd0;outline-offset:2px}button:disabled{opacity:.45}
+.r{display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--geru);color:#fff;padding:18px 0 14px}h1{font-size:32px}header p{margin:4px 0 0}.pt{height:8px;border-radius:9px;background:#0004;margin-top:12px;overflow:hidden}.pt i{display:block;height:100%;width:0;background:var(--haldi)}</style>
+<header><div class="w"><h1>समय की चौकी</h1><p id="hal">सूची खुल रही है…</p><div class="pt"><i id="bar"></i></div></div></header>
+<style>#ghar .r{margin:14px 0 6px}#ghar .r button{flex:1}[aria-pressed=true]{background:var(--ink);color:var(--bg)}#list button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:start;border-width:0 0 1px;border-radius:0;padding:12px 0;font-weight:600;align-items:center}#list small{font-weight:400;opacity:.8;grid-column:1}#list b{grid-row:1/3;grid-column:2;font-size:14px;color:var(--hara)}</style>
+<main class="w" id="ghar"><div class="r" id="tabs"><button data-k="chirja" aria-pressed="true">चिरजाएँ</button><button data-k="chhand" aria-pressed="false">छंद और कविता</button></div><div id="list"></div></main>
+<style>#kaam{padding-block:14px 60px}#kaam h2{font-size:25px;margin:10px 0 2px}.st{margin:14px 0;padding:14px;background:var(--naram);border-radius:12px}.st p{margin:0 0 10px}textarea{width:100%;min-height:130px;font:16px/1.5 inherit;padding:10px;border-radius:10px;border:1px solid var(--rekha);background:var(--bg);color:var(--ink)}#jaanch{margin:10px 0;font-weight:600;white-space:pre-line}.ok{color:var(--hara)}.no{color:var(--lal)}</style>
+<main class="w" id="kaam" hidden>
+<button id="back">‹ सूची</button><h2 id="nam"></h2><div id="vah"></div>
+<div class="r" id="modes" style="margin-top:14px"><button data-m="ai" aria-pressed="true">AI Studio से</button><button data-m="kaan" aria-pressed="false">कान से सुनकर</button></div>
+<section id="ai">
+<div class="st"><p><b>पहला:</b> संदेश कॉपी कीजिए, फिर AI Studio खोलिए। वहाँ ऊपर मॉडल <b>Gemini Hydrogen</b> चुनकर संदेश चिपकाइए और Run दबाइए।</p><div class="r"><button class="m" id="cp">संदेश कॉपी करें</button><a class="b" target="_blank" rel="noopener" href="https://aistudio.google.com/prompts/new_chat">AI Studio खोलें</a></div><p id="cpm" role="status" style="margin:8px 0 0"></p></div>
+<div class="st"><p><b>दूसरा:</b> जवाब पूरा आ जाए तो उसे कॉपी करके यहाँ चिपकाइए। जाँच अपने-आप होगी।</p><textarea id="ans" aria-label="AI Studio का जवाब" placeholder="0:21.4 | 1-0"></textarea><div id="jaanch" role="status"></div><button class="m" id="save1" disabled>जमा करें</button></div>
+</section>
+<style>#ghadi{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--rekha)}#t{font:700 34px/1 system-ui;font-variant-numeric:tabular-nums;margin-inline-end:auto;align-self:center}#agla{width:100%;min-height:92px;font-size:19px;margin:10px 0 8px;line-height:1.4}#lines button{width:100%;justify-content:space-between;gap:10px;text-align:start;border-width:0 0 1px;border-radius:0;font-weight:400;padding:10px 4px}#lines .ab{background:var(--haldi);color:#2a0f08;font-weight:700}#lines small{flex:none;font-variant-numeric:tabular-nums}</style>
+<section id="kaan" hidden>
+<div class="st"><p>वीडियो दूसरे फ़ोन पर, या इसी फ़ोन में आधी-आधी स्क्रीन पर चलाइए। वीडियो 0:00 से चलते ही <b>शुरू</b> दबाइए। गायक जैसे ही नई पंक्ति उठाए, पीला बटन दबाइए। पंक्ति दोहराई जाए तो नीचे सूची में उसी पंक्ति को दबाइए।</p><a class="b" id="yt" target="_blank" rel="noopener">वीडियो खोलें</a></div>
+<div id="ghadi"><div class="r"><span id="t">0:00</span><button class="m" id="go">शुरू</button><button id="undo" disabled>पिछला हटाएँ</button></div><button class="m" id="agla" disabled></button><div class="r"><button id="sangeet" disabled>सिर्फ़ संगीत या बात</button><button id="save2" disabled>जमा करें</button></div><div id="km" role="status"></div></div>
+<div id="lines"></div><p><button id="naya">शुरू से दोबारा</button></p>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const press=(box,a,v)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[a]===v));
+let K=[],cur=null,db=null,done={},tab=ls("tab")||"chirja",ear=null,raf=0;
+const MODEL="gemini-4-hydrogen";
+const msg=x=>`यह YouTube वीडियो पूरा, शुरू से अंत तक, आवाज़ के साथ सुनो: https://www.youtube.com/watch?v=${x.v}
+
+रचना: "${x.t}"${x.g?"\nआवाज़: "+x.g:""}
+वीडियो की लंबाई: ${mm(x.d)}
+काम: नीचे रचना की ${x.p.length} पंक्तियाँ हैं, हर एक के आगे उसका नंबर है। बताओ कि कौन-सी पंक्ति वीडियो में किस समय गाना या बोलना शुरू हुई।
+
+नियम:
+1. समय आवाज़ सुनकर लिखो, उस पल का जब पंक्ति का पहला शब्द सुनाई दे। ढाँचा मिनट:सेकंड.दशमलव, जैसे 3:07.4
+2. गाने के असली क्रम में लिखो। पंक्ति दोहराई जाए तो हर बार अलग से लिखो, उसी नंबर के साथ।
+3. सिर्फ़ संगीत, आलाप या बातचीत शुरू हो तो उस समय पर नंबर 0 लिखो।
+4. कुछ ऐसा गाया जाए जो नीचे नहीं है, तो नंबर X लिखो।
+5. जो पंक्ति नहीं गाई गई, उसे मत लिखो।
+6. समय अंदाज़े से या बराबर-बराबर बाँटकर कभी मत लिखो। शीर्षक, विवरण या सबटाइटल देखकर भी नहीं। अगर तुम इस वीडियो की आवाज़ नहीं सुन सकते, तो सिर्फ़ इतना लिखो: "आवाज़ नहीं सुन सकता"।
+
+जवाब ऐसे दो, हर पंक्ति अलग, सब एक ही कोड-ब्लॉक में, और कुछ नहीं:
+0:00.0 | 0
+0:21.4 | ${x.p[0][0]}
+0:25.9 | ${x.p[1][0]}
+
+पहली पंक्ति 0:00.0 से शुरू हो और आख़िरी गाई गई पंक्ति तक सब हो।
+
+पाठ:
+${x.p.map(a=>a[0]+"  "+a[1]).join("\n")}`;
+function parse(t,x){const P=new Set(x.p.map(a=>a[0])),L=[],bh=[];
+ for(const l of t.split("\n")){const m=l.trim().match(/^[^\d]*((?:\d+:)?\d{1,2}:\d{2}(?:\.\d+)?)[^\d]*?(\d+-\d+|0|X|x)[^\d]*$/);if(!m)continue;
+  const s=Math.round(m[1].split(":").reduce((a,b)=>a*60+ +b,0)*100)/100,n=m[2]==="0"?0:/x/i.test(m[2])?-1:m[2];
+  if(typeof n==="string"&&!P.has(n)){bh.push("ऐसी पंक्ति नहीं: "+n);continue}
+  if(s>x.d+2){bh.push("वीडियो से बाहर का समय: "+m[1]);continue}
+  if(L.length&&s<L[L.length-1][0]){bh.push("समय पीछे गया: "+m[1]);continue}
+  L.push([s,n])}
+ const g={};let c=0;L.forEach((a,i)=>{const b=L[i+1];if(b&&typeof a[1]==="string"&&typeof b[1]==="string"){const k=(b[0]-a[0]).toFixed(1);g[k]=(g[k]||0)+1;c++}});
+ return{L,bh,n:new Set(L.map(a=>a[1]).filter(a=>typeof a==="string")).size,shak:c>15&&Math.max(...Object.values(g))/c>.5}}
+function haal(){const n=K.filter(x=>done[x.v]).length;$("hal").textContent=K.length?`${K.length} में से ${n} जमा, ${K.length-n} बाकी`:"सूची नहीं खुली, पेज दोबारा खोलिए";$("bar").style.width=(K.length?n/K.length*100:0)+"%"}
+function list(){press($("tabs"),"k",tab);$("list").replaceChildren(...K.filter(x=>x.k===tab).sort((a,b)=>!!done[a.v]-!!done[b.v]).map(x=>{const b=el("button",x.t);b.append(el("small",[x.g,mm(x.d)+" मिनट",x.p.length+" पंक्तियाँ"].filter(Boolean).join(", ")),el("b",done[x.v]?"जमा":""));b.onclick=()=>khol(x);return b}));haal()}
+function khol(x){cur=x;$("ghar").hidden=true;$("kaam").hidden=false;$("nam").textContent=x.t;$("vah").textContent=[x.g,mm(x.d)+" मिनट",x.p.length+" पंक्तियाँ"].filter(Boolean).join(", ")+(done[x.v]?". एक जवाब जमा है":"");$("yt").href="https://www.youtube.com/watch?v="+x.v;$("ans").value=ls("ans-"+x.v)||"";$("cpm").textContent="";$("km").textContent="";jaanch();
+ ear=ls("kaan-"+x.v)||{L:[],acc:0,at:0,k:0};
+ $("lines").replaceChildren(...x.p.map((p,i)=>{const b=el("button");b.append(el("span",p[1]),el("small"));b.onclick=()=>mark(i);return b}));kaan();mode(ls("mode")||"ai");scrollTo(0,0)}
+function mode(m){ls("mode",m);press($("modes"),"m",m);$("ai").hidden=m!=="ai";$("kaan").hidden=m!=="kaan"}
+function jaanch(){const t=$("ans").value,J=$("jaanch"),b=$("save1");b.disabled=true;J.className="";if(!t.trim()){J.textContent="";return}
+ if(/नहीं सुन सकता/.test(t)&&!/\d:\d\d/.test(t)){J.className="no";J.textContent="यह मॉडल आवाज़ नहीं सुन पाया। AI Studio में Gemini Hydrogen चुनकर दोबारा चलाइए।";return}
+ const r=parse(t,cur),tot=cur.p.length;if(!r.L.length){J.className="no";J.textContent="इसमें समय नहीं मिला। पूरा जवाब कॉपी करके चिपकाइए।";return}
+ const last=r.L[r.L.length-1][0],buri=r.shak||r.n<tot*.5;J.className=buri?"no":"ok";
+ J.textContent=`${tot} में से ${r.n} पंक्तियों का समय मिला, ${mm(last)} तक।`+(r.shak?"\nसमय बराबर-बराबर बँटा है, यानी मॉडल ने सुना नहीं। दोबारा चलाइए।":r.n<tot*.5?"\nआधी से कम पंक्तियाँ हैं। जवाब अधूरा हो तो AI Studio में \"आगे\" लिखिए और नया हिस्सा इसी के नीचे चिपकाइए। गायक ने इतना ही गाया हो तो जमा कर दीजिए।":"\nठीक है, जमा कर दीजिए।")+(r.bh.length?`\n${r.bh.length} पंक्तियाँ गड़बड़ थीं, छोड़ दीं।`:"");b.disabled=r.shak}
+async function jama(m,L,btn,out){const x=cur,old=btn.textContent;btn.disabled=true;btn.textContent="जमा हो रहा है…";
+ try{if(!db)throw 0;await db.doc("jawab/v"+x.v.replace(/[^\w-]/g,"")+"-"+m).set({v:x.v,k:x.k,i:x.i,m,d:x.d,L:JSON.stringify(L),at:new Date().toISOString()});done[x.v]=1;ls("ans-"+x.v,null);out.className="ok";out.textContent="जमा हो गया। सूची से अगला चुनिए।";haal()}
+ catch(e){out.className="no";out.textContent="जमा नहीं हुआ। आपका काम इसी फ़ोन में रखा है, थोड़ी देर में फिर दबाइए।";btn.disabled=false}btn.textContent=old}
+const now=()=>ear.acc+(ear.at?(Date.now()-ear.at)/1000:0);
+function mark(i){if(!ear.at){$("km").className="";$("km").textContent="पहले वीडियो चलाकर \"शुरू\" दबाइए।";return}ear.L.push([Math.round(now()*100)/100,i<0?0:cur.p[i][0]]);if(i>=0)ear.k=i+1;ls("kaan-"+cur.v,ear);kaan(1)}
+function kaan(s){const B=[...$("lines").children],n=cur.p.length,on=!!ear.at,last=ear.L[ear.L.length-1];if(ear.k>=n)ear.k=n;
+ $("go").textContent=on?"रोकें":ear.L.length||ear.acc?"आगे चलाएँ":"शुरू";$("agla").textContent=ear.k<n?cur.p[ear.k][1]:"सब पंक्तियाँ हो गईं";$("agla").disabled=!on||ear.k>=n;$("sangeet").disabled=!on;$("undo").disabled=!ear.L.length;
+ const u=new Set(ear.L.map(a=>a[1]).filter(a=>a!==0));$("save2").disabled=u.size<Math.min(4,n);
+ B.forEach((b,i)=>{const t=ear.L.filter(a=>a[1]===cur.p[i][0]);b.lastChild.textContent=t.length?mm(t[t.length-1][0])+(t.length>1?" ×"+t.length:""):"";b.className=last&&last[1]===cur.p[i][0]?"ab":""});
+ cancelAnimationFrame(raf);const f=()=>{if(!cur)return;$("t").textContent=mm(now());if(ear.at)raf=requestAnimationFrame(f)};f()}
+$("tabs").onclick=e=>{const k=e.target.dataset.k;if(k){tab=k;ls("tab",k);list()}};
+$("modes").onclick=e=>{const m=e.target.dataset.m;if(m)mode(m)};
+$("back").onclick=()=>{if(ear.at){ear.acc=now();ear.at=0;ls("kaan-"+cur.v,ear)}cur=null;$("kaam").hidden=true;$("ghar").hidden=false;list()};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg(cur));$("cpm").textContent="कॉपी हो गया। अब AI Studio में चिपकाइए।"}catch(e){$("cpm").textContent="कॉपी नहीं हुआ, दोबारा दबाइए।"}};
+$("ans").oninput=()=>{ls("ans-"+cur.v,$("ans").value);jaanch()};
+$("save1").onclick=()=>jama(MODEL,parse($("ans").value,cur).L,$("save1"),$("jaanch"));
+$("go").onclick=()=>{if(ear.at){ear.acc=now();ear.at=0}else{if(!ear.L.length&&!ear.acc)ear.L.push([0,0]);ear.at=Date.now()}$("km").textContent="";ls("kaan-"+cur.v,ear);kaan()};
+$("agla").onclick=()=>mark(ear.k);$("sangeet").onclick=()=>mark(-1);
+$("undo").onclick=()=>{ear.L.pop();const l=[...ear.L].reverse().find(a=>a[1]!==0);ear.k=l?cur.p.findIndex(p=>p[0]===l[1])+1:0;ls("kaan-"+cur.v,ear);kaan()};
+$("naya").onclick=()=>{ear={L:[],acc:0,at:0,k:0};ls("kaan-"+cur.v,null);kaan()};
+$("save2").onclick=()=>{if(ear.at){ear.acc=now();ear.at=0}ls("kaan-"+cur.v,ear);kaan();jama("kaan",ear.L,$("save2"),$("km"))};
+fetch("kaam.json").then(r=>r.json()).then(j=>{K=j;if(!cur)list()}).catch(haal);
+(async()=>{db=window.claude&&await claude.use("db");if(!db)return;db.collection("jawab").onSnapshot(s=>{done={};s.docs.forEach(d=>done[d.data().v]=1);cur?haal():list()},()=>{})})();
+}</script></body></html>
