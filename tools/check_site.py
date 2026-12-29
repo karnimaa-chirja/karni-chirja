@@ -189,6 +189,9 @@ for f in (OUT / "app.js", OUT / "kosh-rel.json"):
 def _pr(f):  # पेज और उसकी पट्टियों के बाकी कार्ड (v140)
     h = f.read_text(encoding="utf-8"); return h + "".join((OUT / "patti" / f"{k}.json").read_text(encoding="utf-8") for k in re.findall(r'data-pt="(\w{10})"', h))
 import suraksha as _sr6; bad += _sr6.jaanch(OUT)  # v156
+bad += [f"एडमिन का लिंक सिर्फ़ परिचय पर हो (v157): {f.relative_to(OUT)}" for f in OUT.rglob("*.html") if 'href="/sankalankarta/"' in f.read_text(encoding="utf-8") and f.parent.name != "about"][:3]
+if 'href="/sankalankarta/"' not in (OUT / "about/index.html").read_text(encoding="utf-8"): bad.append("परिचय पर एडमिन लॉगिन नहीं")
+if "sankalankarta" in "".join(f.read_text(encoding="utf-8") for f in [*OUT.glob("sitemap*.xml"), *OUT.glob("llms.txt")]): bad.append("sitemap में एडमिन का पेज")
 _gj = __import__("subprocess").run(["node", str(ROOT / "tools/gaon_jaanch.js")], capture_output=True, text=True); print(_gj.stdout.strip()[-300:]); bad += ["गाँव के नाम का मिलान बिगड़ा (node tools/gaon_jaanch.js)"] if _gj.returncode else []
 import mohar as _mo, pahunch_jaanch as _pj, patti as _pt
 for x in ("pack", "karni-chirja.pdf"):

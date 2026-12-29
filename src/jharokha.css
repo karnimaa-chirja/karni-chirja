@@ -680,3 +680,4 @@ button.yt.kgs.kgv{position:relative;display:block;width:min(100%,340px);padding:
 /* परिचय: उद्देश्य पहले */
 .udp{padding-top:4px}.uds .udm{margin:6px 0 14px;padding:16px 15px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font:400 21px/1.5 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar)}
 .pvn{display:flex;align-items:center;gap:14px;margin:4px 0 8px}.pvn img{flex:none;width:92px;height:92px;border-radius:10px;object-fit:cover}.pvn p{margin:0;font-size:15.5px;line-height:1.55}.pvn b{display:block;font-size:19px;color:var(--mar)}
+.adl a{display:inline-block;padding:10px 0;font-size:14.5px;color:var(--mute)}
