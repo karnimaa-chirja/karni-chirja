@@ -11,12 +11,10 @@
 | Duet खाता 2, हिस्सा 1 | kaam-26 से 39 (1,503 छंद) | 29-12, 11:48 | natija-26-39.zip | जवाब बाकी |
 | Duet खाता 2, हिस्सा 2 | kaam-40 से 46 (683 छंद), फिर "रघुनाथ रूपक" n45-n124 (h18) | उनके "आगे" पर | natija-40-46.zip, raghunath-1.zip | शुरू नहीं |
 | Perplexity | 378 काम, 19 चरण (Perplexity-saara-kaam.zip) | 29-12, 09:00 | charan-NN.csv | जवाब बाकी |
-| GitHub Action, branch `api-kaam` | 60 चिरजाओं के वीडियो, 843 झलकों की जाँच, 16 छंद-वीडियो का समय | 29-12, 13:36 से | उसी branch पर | मिलाना मुख्य खाता करेगा: विक्रम जी की हाँ (29-12, 12:08) |
 
 ## मुख्य खाता: नतीजा आने पर
 
 1. natija ZIP → अलग फ़ोल्डर में खोलो → `KIST=sirf kist.py lagao natija-*.txt` (सिर्फ़ जाँच) → `natija_parakh.py natija-*.txt` (शक वाले शब्द, बाहर की संख्या, विषय) → हर फ़ाइल के 2-3 छंद मूल से मिलाओ → सुधार और `विषय:` पंक्ति → `kist.py lagao` → `kist.py pakka`।
-2. `api-kaam` से सिर्फ़ `data/kosh/jhalak-pakki.json` और `data/chhand-samay` लाओ; khoj.csv कभी नहीं (उसमें लोगों के ईमेल हैं)। चिरजा 110 (`-9i3vJcEAbM`) और 165 (`Lc49s-MtjZM`) के पक्के वीडियो मिल चुके, जाँचकर लगाने हैं। फिर वह branch हटानी है।
    आज का काम ख़त्म करते समय natija-hissa-1.zip और दूसरे खाते की ZIP पोथीघर में भी रखनी है।
 3. Perplexity की CSV → `pplx_kaam.py natija_sab`।
 4. gahra ZIP → हर फ़ाइल पर `gahrai.py lagao gahra-NN.txt`, 2-3 छंद मूल से मिलाकर, फिर `kist.py pakka`। थैला `tools/gahrai_thaila.py` से बना।
@@ -29,6 +27,7 @@
 
 ## पूरा हो चुका
 
+- 29-12: YouTube और Gemini के नतीजे मिलाए (v169)। बचा हुआ `docs/api-haalat.md` में।
 - 29-12: Duet खाता 1, ज्ञान-कोश kaam-01 से 25 (natija-hissa-1.zip): 238 रचनाएँ, 2,667 छंद लगे (v166); 33 छंदों की भूल सुधारी, 55 रचनाओं के विषय ठीक किए।
 - 28-12: Duet खाता 2, सात ग्रंथों के अर्थ (arth-sab.zip): 1,795 छंद, सब लग चुके (v151)।
 - 28-12: Duet खाता 1, मूल रचनाओं के 1,657 छंद: लग चुके (v151)।
