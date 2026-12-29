@@ -790,6 +790,7 @@ def jharokha(L, aria):
 def chhota(stem, w, h, x=None, q=64):
     """फ़ोटो का ठीक उतना हिस्सा और नाप जितना दिखना है (कम डेटा); x = मूरत कहाँ, बाएँ से %"""
     d_ = stem.startswith("asli/") and img("darshan/" + stem[5:]); u = d_ or img(stem)
+    if (w, h) == (212, 240) and (z_ := img("darshan/" + stem.split("/")[1].removesuffix("-1") + "-t")): d_ = u = z_  # v178: छोटे झरोखे का अपना चुना हिस्सा
     if not u: return ""
     x = 50 if d_ else chitra.NAZAR.get(stem, 50) if x is None else x
     f_ = OUT / "img/j" / f"{stem.replace('/', '-')}-{w}x{h}-{hashlib.md5((OUT / u.lstrip('/')).read_bytes() + str((x, q)).encode()).hexdigest()[:5]}.webp"  # नाम में छाप: फ़ोटो बदले तो नया पता
@@ -1028,7 +1029,7 @@ if SY:  # ★ स्पेशल: एक टैप में चालू, स�
          f'<div class="spg" id="spg">{"".join(map(spt, SPR))}</div><div id="spch">{_sec("छंद और स्तुति")}</div>{GRANTH2}<p class="spk2">कवि की पंक्ति बोली जाए, और वही पंक्ति पीली होकर सामने रहे।</p><div class="spg spc">{"".join(CHD)}</div><div id="splok">{_sec("लोकगीत")}</div><p class="spk2">माँ की छावलियाँ: गाँव के जागरण में लोक गायक ढोलक और मंजीरे पर जो गाते आए हैं।</p>{gal(LOKG, "lok", 12)}{FOOT}</div>')
     KURLS.append("/special/")
 page("/", f"{NAME} — जागरण में सब साथ गाएँ 🙏", f"जागरण में चिरजा के बोल अब हर भक्त के मोबाइल में — {len(D)} चिरजाएँ, {len(ALLB):,} वीडियो, हर माँ की चिरजाएँ अलग, महात्मा ईसरदास जी का साहित्य। नंबर बोलिए, सब साथ गाइए। बिना नेट भी चले।",
-     _re0.sub(r'<img ([^>]*?)src="(/img/[^"]+)"([^>]*?) loading="lazy"', r'<img \1src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lz="\2"\3', HOME), f'<script type="application/ld+json">{home_ld}</script>')  # v74: नीचे के चित्र पास पहुँचने पर (app.js duurKi)
+     _re0.sub(r'<img ([^>]*?)src="(/img/[^"]+)"([^>]*?) loading="lazy"', r'<img \1src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lz="\2"\3', HOME), f'<script type="application/ld+json">{home_ld}</script>')  # v74: नीचे के चित्र पास पहुँचने पर (app.js duurKi)
 
 # ❤️ मेरी पसंद (JS से भरता है, फ़ोन में सेव)
 page("/khata/", f"मेरा खाता | {NAME}", "अपना खाता — पसंद के वीडियो, प्लेलिस्ट और रचनाएँ हमेशा सुरक्षित।",

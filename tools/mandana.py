@@ -63,6 +63,9 @@ def _kaman(L, R, S, T, n):
 def _mehrab_d(L, R, S, T, B, n=5, ub=.56):
     P = _kaman(L, R, S, T, n); d = f"M{_f(L)} {_f(B)}V{_f(S)}"
     for i in range(1, len(P)):
+        if ub != .56 or n != 5: pass
+        elif i == n: (a, b), (c, t), (p, q) = P[n - 1], P[n], P[n + 1]; d += f"C{_f(a + 3)} {_f(b - 13)} {_f(c - 11)} {_f(t + 3)} {_f(c)} {_f(t - 6)}C{_f(c + 11)} {_f(t + 3)} {_f(p - 3)} {_f(q - 13)} {_f(p)} {_f(q)}"; continue  # v178: चोटी ऊपर को नुकीली (पहले बीच में नीचे लटकती नोक थी)
+        elif i == n + 1: continue
         r = math.dist(P[i], P[i - 1]) * ub; d += f"A{_f(r)} {_f(r)} 0 0 1 {_f(P[i][0])} {_f(P[i][1])}"
     return d + f"V{_f(B)}"
 
@@ -88,7 +91,7 @@ def jharokha(JH=330):
     """JH 330 = पेज का झरोखा (v143: ऊँचा, ताकि माँ का मुख और सिर पूरा आए); 242 = शेयर-चित्र वाला"""
     k = Kalam(11, .3)
     # दोहरी रेखा के बीच मोती
-    for x, y in _phaank(_kaman(JL - 6.5, JR + 6.5, JS, JT - 6.5, 5), 7.6)[1:]: k.bindu(x, y, 1)
+    for x, y in _phaank(_kaman(JL - 6.5, JR + 6.5, JS, JT - 6.5, 5), 7.6)[1:]: abs(x - JW / 2) > 30 and k.bindu(x, y, 1)
     for y in range(JS + 7, JH, 8):
         k.bindu(JL - 6.5, y, 1); k.bindu(JR + 6.5, y, 1)
     # दोनों पाये: हीरा और फूल बारी-बारी

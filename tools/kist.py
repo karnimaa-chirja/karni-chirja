@@ -273,6 +273,8 @@ def _banao(c1, baat, *chitra):
     if c: likho(कदम="build रुका", पाठ=o[-900:]); return
     likho(कदम="जाँच", build=o.splitlines()[-1]); c, o = ch(sys.executable, "tools/check_site.py", cwd=PRATI, t=2400)
     if c or "✓ सब ठीक" not in o: likho(कदम="जाँच रुकी", पाठ=o[-1500:]); return
+    c, o = ch(sys.executable, "tools/chitr_jaanch.py", cwd=PRATI, t=600)  # v178: हर पट्टी आख़िर तक खिसकाकर; ख़ाली तस्वीर हो तो push नहीं
+    if c: likho(कदम="जाँच रुकी", पाठ=o[-1500:]); return
     if chitra: likho(चित्र=ch(sys.executable, "tools/phone_chitra.py", "kist", *chitra, cwd=PRATI, t=200)[1][-500:])
     likho(कदम="push"); git("add", "-A", cwd=PRATI); git("commit", "-qm", baat + " (बनी हुई साइट)", cwd=PRATI); c2 = git("rev-parse", "HEAD", cwd=PRATI)[1]
     c, o = git("push", "-q", "origin", f"{c2}:refs/heads/redesign", cwd=PRATI)

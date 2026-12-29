@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, saral, shodh, suno, ui
 import jod
+from gujarati import nagari
 
 e = html.escape
 SADI = {15: "15वीं सदी", 16: "16वीं सदी", 17: "17वीं सदी", 18: "18वीं सदी", 19: "19वीं सदी", 20: "20वीं सदी"}
@@ -99,6 +100,7 @@ def load(ROOT):
     for f in (ROOT / "data/sangrah/arth").glob("*/*.json"): ARTH[f.parent.name, f.stem] = json.loads(f.read_text(encoding="utf-8"))["p"]
     for k in RC:  # v96: सरल अर्थ और कठिन शब्द, हमारे शब्दों में (docs/arth-niyam.md)
         if L := saral.padho(*k): SARAL.add(k); ARTH[k] = ARTH.get(k, []) + L
+        if RC[k].get("लिपि"): ARTH[k].sort(key=lambda x: (x[0], x[1], "taspn".index(x[2]["sr"])))  # v178: टीका, हिंदी, शब्द, प्रसंग, नोट
     ARTHK.update({tuple(x.split("/")): v for x, v in _j(ROOT, "data/sangrah/arth/_arthkar.json")["किसका"].items()})  # v73: अर्थ, टिप्पणी, भूमिका, चित्र
     kosh.load(ROOT); kosh.LOC = LOC; kpaath.load(ROOT, LOC)  # बाकी हर रचना का अपना पेज /kosh/r/<पोस्ट>/
     J = _j(ROOT, "data/sangrah/vishay.json"); VS["समूह"] = J["समूह"]
@@ -170,13 +172,13 @@ def cov(r, cls="cov"):
     return f'<span class="{cls} cf{" lng" if len(t) > 15 or w > 9 else ""}{" xl" if w > 11 else ""}"><span>{e(t)}</span></span>'
 def ginti(r):
     n, k = r["छंद"], len(r["खंड"])
-    return (f"{k} भाग · " if k > 1 else "") + (f"{n} अनुच्छेद" if r.get("गद्य") else f"{n} छंद" if n > 3 else f"{r['पंक्तियाँ']} पंक्तियाँ")
+    return (f"{k} {'रचनाएँ' if r.get('लिपि') else 'भाग'} · " if k > 1 else "") + (f"{n} अनुच्छेद" if r.get("गद्य") else f"{n} {'खंड' if r.get('लिपि') else 'छंद'}" if n > 3 else f"{r['पंक्तियाँ']} पंक्तियाँ")
 def samay(r):
     m = max(1, round(sum(len(l.split()) for k in r["खंड"] for x in k["p"] for l in x.get("l", [])) / 160) if r.get("गद्य") else round(r["पंक्तियाँ"] / 14)); return f"{m} मिनट" if m < 90 else f"{round(m / 60)} घंटे"
 def kal(k): return k["काल"].split(" (")[0]
 def kitab(p):
     """v77: छपी पुस्तक से पढ़ा हुआ पाठ — कौन-सी पुस्तक, किसकी. बाहर का लिंक नहीं"""
-    return f' यह पाठ इस पुस्तक से पढ़कर लिखा है: “{e(p["नाम"])}”' + (f', संपादक {e(p["संपादक"])}' if p.get("संपादक") else "") + f'; {e(p["प्रकाशक"])}, {e(p["साल"])}.' + (f' {e(p["नोट"])}' if p.get("नोट") else "")
+    return f' यह पाठ इस पुस्तक से पढ़कर लिखा है: “{e(p["नाम"])}”' + (f', संपादक {e(p["संपादक"])}' if p.get("संपादक") else "") + f'; {e(", ".join(x for x in (p.get("प्रकाशक"), p["साल"]) if x))}.' + (f' {e(p["नोट"])}' if p.get("नोट") else "")
 # v81 (विक्रम जी, 26-12-2026): मूल रचना का कोई छंद नहीं रुकता; साथ में यह संदर्भ. डेटा: रचना या कवि में "मूल_विचार": true (रचना की बात कवि से ऊपर)
 MOOL = "यह कवि की मूल रचना है। इसमें कही बातें कवि के अपने मूल विचार हैं, उनके अपने ज़माने के। यहाँ यह सिर्फ़ साहित्य को पहुँचाने के लिए है।"
 def abhar(r):
@@ -242,7 +244,8 @@ def kavi_x(n, rs):
 
 
 # ---------- पाठ ----------
-def paath(kh, pg, nichod=(), adha=False, sk=()):
+def lp(r, l): return nagari(l) if r.get("लिपि") else l  # v178: गुजराती रचना का देवनागरी रूप (जोड़, खोज और सूची में)
+def paath(kh, pg, nichod=(), adha=False, sk=(), gu=False):
     """एक भाग का पाठ → HTML; pg में जाँच के लिए क्रमवार पंक्तियाँ. nichod: [(किस टुकड़े के बाद, खंड)] — अर्थ, टिप्पणी, चित्र (v73).
     लौटाता है: (भूमिका का html, उसके अक्षर), पाठ का html, अर्थ की गिनती"""
     h, n = [], 0; N = defaultdict(list); R = kpaath.Rup(pre="t")
@@ -254,6 +257,7 @@ def paath(kh, pg, nichod=(), adha=False, sk=()):
     def tip(b, chhand):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
         P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
+        if gu and b.get("sr") in ("t", "s"): pg.append(("a", nagari(b["x"]))); l_, x_ = b["x"].split(": ", 1); return "".join(f'<p class="mtl sr-{"p" if b["sr"] == "t" else "s"} {c}"{g}><b>{e(l_)}:</b> {e(f(x_))}</p>' for c, g, f in (("gu", ' lang="gu"', str), ("dv", "", nagari)))
         if "sr" in b:  # v96: भावार्थ, कठिन शब्द, विचार — तीनों अलग पहचान के साथ
             l_, x_ = b["x"].split(": ", 1); R.arth += b["sr"] == "a"; return f'<p class="mtl sr-{b["sr"]}"><b>{e(l_)}:</b> {e(x_)}</p>'
         if chhand and ("x" in b and "h" not in b and "i" not in b or "l" in b) and not b.get("q"):
@@ -269,9 +273,18 @@ def paath(kh, pg, nichod=(), adha=False, sk=()):
             h.append('<div class="gtb"><table>' + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in row) + "</tr>" for row in x["tb"]) + "</table></div>")
         else:
             n += 1; pg += [("m", l) for l in x["l"]]
+            if gu:  # v178: वही पंक्तियाँ दोनों लिपियों में; कौन-सी दिखे, पढ़ने वाला चुने (ui.lipi)
+                D_ = [nagari(l) for l in x["l"]]; pg += [("m", l) for l in D_]
+                h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}"><span class="kga">{e(x["n"])}</span><div class="gu" lang="gu">{"".join(map(ln, x["l"]))}</div><div class="dv">{"".join(map(ln, D_))}</div><a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>'); h += [tip(b, True) for b in N.get(j, [])]; continue
             h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}">{"".join(ln(l, f' data-al="{n}-{z}"' if f"{n}-{z}" in sk else "") for z, l in enumerate(x["l"]))}<a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>')
         h += [tip(b, "s" not in x) for b in N.get(j, [])]
     return (bhum, nb), "".join(h), R.arth
+
+
+def seedha(m):
+    """v178: गीत से पहले लंबा गद्य हो तो सीधे गीत पर जाने का रास्ता"""
+    c = [x["n"] or "" for x in m["p"] if "l" in x and "n" in x]; j = max((i + 1 for i, n in enumerate(c) if n.startswith(("भाव", "भूमिका", "टिप्पणी"))), default=0) if m.get("pid") else 0; j = 0 if j >= len(c) else j
+    return f'<p class="sdh noprint"><a class="chip" href="#c{j + 1}">सीधे गीत पर ↓</a></p>' if j > 2 and not m.get("गद्य") else ""
 
 
 def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
@@ -287,7 +300,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     kosh.CHEHRA = kosh_chehra
     jod.sab([*((LOC[r["u"].replace(kosh.SRC, "")], r["t"], r["p"], r["v"], "\n".join([r["t"], *kpaath.panktiyan(P), kpaath.bhav_shabd(ROOT, r["id"])]), [[kpaath.sada(x) for l in b["l"] for x in [l]] for b in P if "l" in b for b in kpaath.dohe_(b)], kosh.LINK.get(r["p"], ""))
                for r in K if r["id"] in kpaath.HAI and nahi(r) for P in [kpaath.khand(ROOT, r["id"])["p"]]),
-             *((murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"], KV[r["कवि"]]["छोटा"], r["विधा"], "\n".join([r["शीर्षक"], *(l for x in m["p"] for l in x.get("l", [])), *arth_paath(r, i)]), [x["l"] for x in m["p"] if "l" in x], kbase(r["कवि"])) for r in KRAM() for i, m in enumerate(r["खंड"], 1))])  # v127
+             *((murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"], KV[r["कवि"]]["छोटा"], r["विधा"], "\n".join([r["शीर्षक"], *(lp(r, l) for x in m["p"] for l in x.get("l", [])), *arth_paath(r, i)]), [[lp(r, l) for l in x["l"]] for x in m["p"] if "l" in x], kbase(r["कवि"])) for r in KRAM() for i, m in enumerate(r["खंड"], 1))])  # v127
 
     def put(path, title, desc, inner, back, h1, sub="", ld=None):
         body = (f'<header class="top"><a class="back" href="{back}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(h1)}</h1>' + (f'<div class="hsub">{e(sub)}</div>' if sub else "")
@@ -361,33 +374,35 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         sbt, sk = ("", {}) if bahu else kpaath.saath(ROOT, OUT, f'{r["कवि"]}/{r["id"]}', r["शीर्षक"], b)  # v170: साथ-साथ पाठ
         def lagao(b, u, m, i):
             """भूमिका + पाठ + अर्थ का बटन"""
-            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r, sk); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
-            kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(l for _, l in pg), *arth_paath(r, i)])))
+            pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r, sk, bool(r.get("लिपि"))); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
+            kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(m.get(x, "") for x in ("g", "h")), *(l for _, l in pg), *arth_paath(r, i)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'{sbt}<div class="ptx">{bh}' + (f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'{sbt}<div class="ptx"{" data-lp=g" if r.get("लिपि") else ""}>{bh}' + (f'{ui.lipi()}<div class="artg noprint">{ui.arpt().replace("</i>अर्थ<", "</i>हिंदी<")}</div>{seedha(m)}' if r.get("लिपि") else f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')
         ck = f'{k["id"]}/{r["id"]}'; jb, jp = jhalak.ab(ck); sx = f' data-sx="{e(chr(10).join([jb, *([""] + jp if jp else [])]))}"' if jb else ""  # v143: भेजते समय झलक साथ जाए
         def sir(h2, sub, su, st, bhag_=None):
-            return KR.mukh(h2, e(sub), f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r),
+            return KR.mukh(h2, e(sub), f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'खंड' if r.get('लिपि') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r),
                            f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a>', f'<div class="shr noprint" data-su="{su}" data-st="{e(st)}"{sx if not bhag_ else ""}></div>', bool(vh) and not bhag_, jh="" if bhag_ else jhalak.dabba(ck))
-        ld = lambda u, nm: [{"@context": "https://schema.org", "@type": "Book" if u == b else "Chapter", "name": nm, "inLanguage": "gu" if re.search("[\u0a80-\u0aff]{3}", r["शीर्षक"]) else "raj", "author": {"@type": "Person", "name": k["नाम"]}, "url": SITE + u}, bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])), (r["शीर्षक"], b))]
-        desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + (jb + " " + " ".join(jp) if jb else " ".join(l for x in M[0]["p"] for l in x.get("l", [])))[:180]
+        ld = lambda u, nm: [{"@context": "https://schema.org", "@type": "Book" if u == b else "Chapter", "name": nm, "inLanguage": "gu" if r.get("लिपि") or re.search("[\u0a80-\u0aff]{3}", r["शीर्षक"]) else "raj", "author": {"@type": "Person", "name": k["नाम"]}, "url": SITE + u}, bc(("साहित्य", "/sahitya/"), (k["नाम"], kbase(k["id"])), (r["शीर्षक"], b))]
+        desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + (jb + " " + " ".join(jp) if jb else " ".join(lp(r, l) for x in M[0]["p"] for l in x.get("l", [])))[:180]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
             put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{mkavi(M[0])}{parichay(r)}{lagao(b, b, M[0], 1)}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} {"अनुच्छेद" if r.get("गद्य") else "छंद"}</span></span><i class="cv">›</i></a></li>'
-        put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a><h2 class="sec">विषय-सूची</h2><ul class="list card">'
+        if r.get("लिपि"): kag.pothi(put, b, r, k, M, dict(st0=st0, desc=desc, crm=crm, sir=sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0), parichay=parichay(r), vh=vh, niche=niche, ld=ld(b, r["शीर्षक"]), back=kbase(k["id"])))
+        else: put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}{parichay(r)}<a class="btn go" href="{b}k/1/">{ui.ic("book")} पढ़ना शुरू करें</a><h2 class="sec">विषय-सूची</h2><ul class="list card">'
             + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul>{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
-            u = f"{b}k/{i}/"
-            nav = '<div class="nav">' + (f'<a href="{b}k/{i-1}/">← पिछला भाग</a>' if i > 1 else "") + f'<a href="{b}">सूची</a>' + (f'<a href="{b}k/{i+1}/">अगला भाग →</a>' if i < len(M) else "") + '</div>'
-            put(u, f'{m["t"]} — {r["शीर्षक"]} | {k["छोटा"]}', f'{r["शीर्षक"]}, {m["t"]}: ' + " ".join(l for x in m["p"] for l in x.get("l", []))[:130],
-                crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["छोटा"]), (b, r["शीर्षक"]), (None, m["t"])) + sir(m["t"], f'{r["शीर्षक"]} · भाग {i}/{len(M)}', u, f'{m["t"]} — {r["शीर्षक"]}', sum("l" in x for x in m["p"])) + mkavi(m)
-                + f'{lagao(b, u, m, i)}{nav}{jod.html_naam(u)}{srot}</p>', b, m["t"], r["शीर्षक"], ld(u, f'{r["शीर्षक"]} — {m["t"]}'))
+            u = f"{b}k/{i}/"; L_ = bool(r.get("लिपि")); nx = ("← पिछली", "अगली →", "रचना") if L_ else ("← पिछला भाग", "अगला भाग →", "भाग")
+            if L_: ENT.append(["book", u, m["t"], f'{r["शीर्षक"]} · {k["छोटा"]}', nagari(m["g"]) + " " + m["h"] if nagari(m["g"]) != m["t"] else m["h"]])  # v178: नाम से खोज; गुजराती में लिखें तब भी (khoj गुजराती को देवनागरी में बदलती है)
+            nav = '<div class="nav">' + (f'<a href="{b}k/{i-1}/">{nx[0]}</a>' if i > 1 else "") + f'<a href="{b}">सूची</a>' + (f'<a href="{b}k/{i+1}/">{nx[1]}</a>' if i < len(M) else "") + '</div>'
+            put(u, f'{m["t"]} — {r["शीर्षक"]} | {k["छोटा"]}', f'{r["शीर्षक"]}, {m["t"]}: ' + " ".join(lp(r, l) for x in m["p"] if "l" in x and len(x["l"][0]) < 120 for l in x["l"])[:130],
+                crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["छोटा"]), (b, r["शीर्षक"]), (None, m["t"])) + sir(m["g"] if L_ else m["t"], (m["h"] + " · " if m.get("h") else "") + f'{r["शीर्षक"]} · {nx[2]} {i}/{len(M)}', u, f'{m["t"]} — {r["शीर्षक"]}', sum("l" in x for x in m["p"])) + mkavi(m) + (kag.sir(r, m) if L_ else "")
+                + f'{lagao(b, u, m, i)}{kag.niche(r, m, suno, kosh, K) if L_ else ""}{nav}{jod.html_naam(u)}{srot}</p>', b, m["t"], r["शीर्षक"], ld(u, f'{r["शीर्षक"]} — {m["t"]}'))
 
     # ---------- विषय ----------
     vk = {v: [r for r in K if v in tags(r) and nahi(r)] for v in VS if v != "समूह"}; vr = {v: vrachna(v) for v in vk}
@@ -416,7 +431,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         for i, m in enumerate(r["खंड"], 1):
             P.append([murl(r, i), r["शीर्षक"] + (f' — {m["t"]}' if len(r["खंड"]) > 1 else ""), KV[r["कवि"]]["छोटा"]]); n = 0
             for x in m["p"]:
-                if "l" in x: n += 1; X.append([len(P) - 1, n, " / ".join(x["l"])])
+                if "l" in x: n += 1; X.append([len(P) - 1, n, " / ".join(lp(r, l) for l in x["l"])])
     import khoj; khoj.pothi(OUT, "chh", [[*P[a], n, l[:110]] for a, n, l in X], [l for _, _, l in X])  # v74: छंद-छंद की खोज टुकड़ों में (पहले 431 KB की एक फ़ाइल)
     gk = defaultdict(list)
     for k in KV.values():
@@ -544,7 +559,7 @@ def jaanch(OUT, JA):
     """अक्षरशः जाँच: मूल पाठ की हर पंक्ति अपने पेज में, उसी क्रम में; और अर्थ-टिप्पणी समेत सब कुछ पोस्ट वाले क्रम में"""
     bad = n = na = ak = 0
     for u, L in JA:
-        d = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8"); d = d[d.find('<div class="ptx">'):d.find("</article>")]; x = re.sub(r'</?span[^>]*>', "", d); p = 0
+        d = (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8"); d = d[d.find('<div class="ptx"'):d.find("</article>")]; x = re.sub(r'</?span[^>]*>', "", d); p = 0
         s = kpaath._nz(html.unescape(kpaath._tag.sub("", d))); q = 0
         for kind, l in L:
             if kind == "m":

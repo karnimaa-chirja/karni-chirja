@@ -10,7 +10,7 @@ def padho(k, i):
     """→ [[खंड, टुकड़ा, {"x": …}]], उसी ढाँचे में जो arth/ का है. गलत अंक मिले तो रुक जाता है."""
     f = S / f"bhav/{k}/{i}.txt"
     if not f.exists(): return []
-    M = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8"))["खंड"]; z = 0; R = []; dekha = set(); shrey = ""; VICHAR = False
+    RJ = json.loads((S / f"rachna/{k}/{i}.json").read_text(encoding="utf-8")); M = RJ["खंड"]; PN = "(पक्का नहीं)" if RJ.get("लिपि") else "(इस हिस्से का अर्थ पक्का नहीं)"; z = 0; R = []; dekha = set(); shrey = ""; VICHAR = False
     for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or re.match(r"#(?!\d)", l): continue
         if l.strip() == "!विचार": VICHAR = True; continue
@@ -19,7 +19,7 @@ def padho(k, i):
         n, bh, *sh = l.split("|"); C = [j for j, x in enumerate(M[z]["p"]) if "l" in x]; J = [C[int(n[1:]) - 1]] if n[:1] == "#" else [j for j in C if ank(M[z]["p"][j].get("n")) == ank(n)]  # "#5" = भाग का पाँचवाँ छंद (जहाँ अंक दोहराए हों)
         assert len(J) == 1 and (z, n) not in dekha and (bh.strip() or (sh and sh[0].strip())), f"{f.name} पंक्ति {no}: अंक {n} के {len(J)} छंद"
         dekha.add((z, n))
-        if bh.strip(): R.append([z, J[0], {"sr": "a", "x": (f"भावार्थ ({shrey} के अर्थ के आधार पर): " if shrey else "भावार्थ: ") + bh.strip().replace("(पक्का नहीं)", "(इस हिस्से का अर्थ पक्का नहीं)")}])  # भावार्थ ख़ाली = टीकाकार का अर्थ पहले से है, हम सिर्फ़ कठिन शब्द जोड़ रहे हैं (v101)
+        if bh.strip(): R.append([z, J[0], {"sr": "a", "x": (f"भावार्थ ({shrey} के अर्थ के आधार पर): " if shrey else "भावार्थ: ") + bh.strip().replace("(पक्का नहीं)", PN)}])  # भावार्थ ख़ाली = टीकाकार का अर्थ पहले से है, हम सिर्फ़ कठिन शब्द जोड़ रहे हैं (v101)
         if sh and sh[0].strip():
             W = [w.strip().split("=", 1) for w in sh[0].split(";")]; assert all(len(w) == 2 for w in W), f"{f.name} पंक्ति {no}: शब्द=अर्थ"
             R.append([z, J[0], {"sr": "s", "x": "कठिन शब्द: " + " · ".join(f"{a.strip()} = {b.strip()}" for a, b in W)}])

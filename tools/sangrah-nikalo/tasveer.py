@@ -42,6 +42,10 @@ T = {
     "suryamal-patra": dict(f="SuryamalJi-Hastlikhit-Patra", c=box(34, 38, 398, 912), x=2.8, dhun=.3, dh=.45, q=76),
     "gangaram-pothi": dict(f="GangaramJiBogsa.", c=box(0, 0, 1280, 832), x=1.5, dh=.3),
     "gangaram-pothi-2": dict(aur=1, f="GangaramJiBogsa05", c=box(0, 0, 1200, 511), x=1.5, dh=.3, q=78),
+    # v178: कागवाणी भाग 4 (1956) और भाग 3 (1950) से; पूरा पन्ना जैसा छपा है वैसा. s = सूची वाला टुकड़ा (x, y, चौड़ाई, बिंदु में), pura = सूची में भी पूरा चित्र
+    "dula-kag": dict(f="bhag-4-kag-bapu", c=box(0, 0, 891, 1284), x=1, s=(135, 190, 630), ch=(.24, .29, .54), q=80),
+    "dula-kag-2": dict(aur=1, f="bhag-3-kag-bapu", c=box(0, 0, 1380, 1934), x=.88, s=(70, 110, 1040), q=55),
+    "kagvani-4-mukh": dict(aur=1, f="bhag-4-mukhprushth", c=box(0, 0, 891, 1416), x=1, pura=1, q=76),
     "gangaram-pothi-3": dict(aur=1, f="GangaramJiBogsa06", c=box(0, 0, 1200, 458), x=1.5, dh=.3, q=78),
 }
 
@@ -89,7 +93,9 @@ if __name__ == "__main__":
         im.save(O / f"{k}.webp", quality=t.get("q", 82), method=6)
         w, h = im.size; r = 1.25; cw, chh = (w, round(w * r)) if h >= w * r else (round(h / r), h); x0 = (w - cw) // 2
         if t.get("ch"): x0 = max(0, min(w - cw, round((t["ch"][0] + t["ch"][2] / 2) * w - cw / 2)))
-        if not t.get("aur"): im.crop((x0, 0, x0 + cw, chh)).resize((400, 500), Image.LANCZOS).save(O / f"{k}-s.webp", quality=74, method=6)
+        if t.get("s"): a, b, z = t["s"]; im.crop((a, b, a + z, b + round(z * r))).resize((400, 500), Image.LANCZOS).save(O / f"{k}-s.webp", quality=min(74, t.get("q", 74)), method=6)
+        elif t.get("pura"): im.resize((400, round(400 * h / w)), Image.LANCZOS).resize((300, round(300 * h / w)), Image.LANCZOS).save(O / f"{k}-s.webp", quality=58, method=6)
+        elif not t.get("aur"): im.crop((x0, 0, x0 + cw, chh)).resize((400, 500), Image.LANCZOS).save(O / f"{k}-s.webp", quality=74, method=6)
         if t.get("ch"): a, b, s = (round(z * w) for z in t["ch"]); im.crop((a, b, a + s, b + s)).resize((240, 240), Image.LANCZOS).save(O / f"{k}-chehra.webp", quality=80, method=6)
         bf = io.BytesIO(); im.resize((14, max(6, round(14 * h / w))), Image.LANCZOS).save(bf, "WEBP", quality=40, method=6)
         N[k] = [w, h, base64.b64encode(bf.getvalue()).decode(), m[0], m[1]]  # बनी नाप · धुंधली झलक (उतरने तक) · मूल नाप

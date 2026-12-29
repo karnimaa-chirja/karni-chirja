@@ -12,8 +12,8 @@ def load():
         if not l.strip() or l[0] == "#": continue
         k, b, p = l.split("|"); P = []
         if p.strip() != "-":
-            z, j, d = (list(map(int, p.split("."))) + [0])[:3]; x = json.loads((ROOT / f"data/sangrah/rachna/{k}.json").read_text(encoding="utf-8"))["खंड"][z]["p"][j]["l"]
-            P = [_saf(y) for y in x[d:d + 2]]; assert all(P) and max(map(len, P)) < 130, f"jhalak.txt पंक्ति {no}: {P}"
+            z, j, d = (list(map(int, p.split("."))) + [0])[:3]; r_ = json.loads((ROOT / f"data/sangrah/rachna/{k}.json").read_text(encoding="utf-8")); x = r_["खंड"][z]["p"][j]["l"]
+            P = [_saf(y) for y in x[d:d + 2]]; P = [__import__("gujarati").nagari(y) for y in P] if r_.get("लिपि") else P; assert all(P) and max(map(len, P)) < 130, f"jhalak.txt पंक्ति {no}: {P}"
         J[k] = (b.strip(), P)
     return J
 KO = {}

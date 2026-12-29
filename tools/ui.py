@@ -135,3 +135,9 @@ def arpt(teen=True, nitya=False, x=""):
     # v142: खाने वाली ऐप जैसे सरकने वाले छोटे स्विच: चालू = हरा. "b" = अर्थ, "1" = शब्द और प्रसंग भी
     S = lambda k, t: f'<button type="button" role="switch" data-arth="{k}" aria-checked="{"false" if nitya else "true"}"><i class="sw"></i>{t}</button>'
     return f'<div class="arp" role="group" aria-label="अर्थ दिखाएँ या छिपाएँ"{" data-nitya" if nitya else ""}{x}>' + (S("b", "अर्थ") + S("1", "शब्द व कथा") if teen else S("1", "अर्थ")) + '</div>'
+
+
+def lipi():
+    """v178: गुजराती रचना — तीन स्विच: ગુજરાતી (मूल), देवनागरी (वही शब्द), हिंदी अर्थ. कम से कम एक लिपि हमेशा चालू; याद app.js applyLipi()"""
+    B = lambda k, t, on, l="": f'<button type="button" role="switch" data-lpk="{k}" aria-checked="{"true" if on else "false"}"{l}><i class="sw"></i>{t}</button>'
+    return '<div class="lpp noprint" role="group" aria-label="कौन-सी लिपि दिखे">' + B("g", "ગુજરાતી", True, ' lang="gu"') + B("d", "देवनागरी", False) + '</div>'
