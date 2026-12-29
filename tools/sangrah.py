@@ -420,7 +420,10 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     gk = defaultdict(list)
     for k in KV.values():
         for i in GKI.get(k["id"], []): gk[i].append([k["id"], k["छोटा"]])  # पंक्ति-संख्या से: एक नाम के कई गाँव हैं
-    (OUT / "gaon.json").write_text(json.dumps({"j": GN["जिले"], "g": GN["गाँव"], "k": kavi_kosh.gaon_k(gk)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); kavi_kosh.khoj_likho(OUT)
+    gj = _j(ROOT, "data/gaon-jode.json"); gg = GN["गाँव"] + [[*x, ""] for x in gj["नए"]]; gu = []  # v156: नए गाँव और लोगों की वर्तनी (खाते के फ़ॉर्म और खोज में)
+    for x in gj["दूसरे_नाम"]:
+        z = [i for i, g in enumerate(gg) if [unicodedata.normalize("NFC", y) for y in (g[0], g[2])] == [unicodedata.normalize("NFC", y) for y in x[1:3]]]; assert len(z) == 1, f"data/gaon-jode.json: {x} निर्देशिका में {len(z)} बार"; gu.append([x[0], z[0]] + ([1] if x[3:] else []))
+    (OUT / "gaon.json").write_text(json.dumps({"j": GN["जिले"], "g": gg, "u": gu, "k": kavi_kosh.gaon_k(gk)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); kavi_kosh.khoj_likho(OUT)
     return urls
 
 

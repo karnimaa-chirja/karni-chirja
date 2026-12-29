@@ -205,6 +205,7 @@ def _spkram():
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
+(OUT / "admin.js").write_text(ui.min_js((ROOT / "src/admin.js").read_text(encoding="utf-8")), encoding="utf-8")  # v156: एडमिन की रिपोर्ट, लॉगिन के बाद ही
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
 # v74: हर चीज़ की अपनी मुहर (पहले एक ही थी, तो एक पंक्ति बदलने पर सब कुछ दोबारा उतरता था). JSON की मुहरें version.json में
 _mh = lambda *f_: hashlib.sha1(b"".join((OUT / x_).read_bytes() for x_ in f_)).hexdigest()[:8]
@@ -280,8 +281,9 @@ def dcirc(t):
     return f'<span class="dn"><i>श्री</i><b>{e(mid)}</b>' + ('<i>माँ</i>' if t != "माताजी" else "") + '</span>'
 
 JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>'
-FOOT = (f'<div class="foot"><span class="fj">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</span><br>संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br>'
-        '<a class="fwa" href="https://wa.me/919509553600?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%BE%2C%20%E0%A4%9A%E0%A4%BF%E0%A4%B0%E0%A4%9C%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%B5%3A%20">💬 सुझाव / संपर्क: 9509553600</a> · <a href="/about/">परिचय</a></div>')
+FOOT = ('<div class="foot"><span class="fj">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</span><p class="fsk">संकलन एवं सेवा<b>विक्रम चारण</b>बाड़मेर (राजस्थान)</p>'  # v156: नाम, नंबर और WhatsApp का बटन हर पेज पर; एडमिन का दरवाज़ा सबसे नीचे
+        '<p class="fbt"><a class="fwb" href="https://wa.me/919509553600?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%BE%2C%20%E0%A4%9A%E0%A4%BF%E0%A4%B0%E0%A4%9C%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%B5%3A%20">' + ui.ic("wa") + 'WhatsApp करें</a><a class="ftl" href="tel:+919509553600">9509553600</a></p>'
+        '<p class="fln"><a href="/about/">परिचय</a><a href="/sankalankarta/" rel="nofollow">एडमिन लॉगिन</a></p></div>')
 
 
 ti = lambda k: ui.ic(k, "ti")
@@ -820,7 +822,7 @@ for (nm, sl), l in MATA.items():
     top = ""
     if path_:
         top += f'<h2 class="sec" id="padhen">पढ़ें और साथ गाएँ <small class="cnt">{gin(len(path_))}</small></h2>' + dukan("", [_row(c) for c in path_], 8)
-    top += '<h2 class="sec" id="kalakar">🎤 इस माँ के कलाकार</h2><div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{_ka[k]} वीडियो</small></a>' for k in _kk) + '</div><span id="sunen"></span>'
+    top += '<h2 class="sec" id="kalakar">🎤 ' + MDN(nm) + ' का वंदन करने वाले कलाकार</h2><div class="hs kst">' + "".join(f'<a class="ka" href="/kalakar/{k}/">{kav(k)}<b>{e(KAL[k]["नाम"].replace(" जी", ""))}</b><small>{_ka[k]} वीडियो</small></a>' for k in _kk) + '</div><span id="sunen"></span>'
     _sf = ROOT / f"assets/img/samuh/{sl}.webp"  # v72: पुरानी समूह-फ़ोटो (विक्रम जी की हाँ 25-12-2026), छूते ही पूरी स्क्रीन
     foto_ = ""
     if _sf.exists():
@@ -1042,24 +1044,24 @@ _mk = json.loads((ROOT / "data/malik.json").read_text(encoding="utf-8")); _mg = 
 (OUT / "malik.json").write_text(json.dumps({"s": _mk["शीट"], "g": __import__("hisab").malik() + [["📌 जानबूझकर छोड़ी चीज़ें", _mk["छूटा"]]]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 assert not re.search(r"\d{10}|@", json.dumps(_mk["छूटा"], ensure_ascii=False)), "malik.json में फ़ोन या ईमेल नहीं"
 # 🔐 v35 मालिक का पेज — मेन्यू/sitemap में नहीं; असली ताला firestore.rules में
-page("/sankalankarta/", f"संकलनकर्ता | {NAME}", "—",
-     f'<header class="top"><a class="back" href="/about/" aria-label="परिचय">‹</a><div class="tt">{JAI}<h1>🔐 संकलनकर्ता</h1></div>{HZ}</header>'
+page("/sankalankarta/", f"एडमिन लॉगिन | {NAME}", "—",
+     f'<header class="top"><a class="back" href="/about/" aria-label="परिचय">‹</a><div class="tt">{JAI}<h1>एडमिन लॉगिन</h1></div>{HZ}</header>'
      f'<div class="wrap" data-sahitya><div id="malik"><p class="intro">लोड हो रहा है…</p></div>{FOOT}</div>', '<meta name="robots" content="noindex,nofollow">')
 
 # about (v145: विक्रम जी के शब्दों पर; गिनती सब डेटा से अपने-आप)
 _hz = lambda n: f"{n // 1000 * 1000:,}" if n > 3000 else f"{n:,}"
 _KR = kosh.load(ROOT)["rows"]
-page("/about/", f"परिचय — विक्रम चारण | {NAME}", "विक्रम चारण, पुत्र श्री कुंपदान जी मूहड़, गाँव धारोई, बाड़मेर। करणी माँ की चिरजाओं और डिंगल साहित्य का निःशुल्क संकलन: प्रेरणा और उद्देश्य।",
+page("/about/", f"परिचय और उद्देश्य | {NAME}", "विक्रम चारण, पुत्र श्री कुंपदान जी मूहड़, गाँव धारोई, बाड़मेर। करणी माँ की चिरजाओं और डिंगल साहित्य का निःशुल्क संकलन: प्रेरणा और उद्देश्य।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>परिचय</h1></div>{HZ}</header>'
-     f'<div class="wrap" id="about-tpl"><section class="pvk"><img src="/img/patra/vikram.webp" width="560" height="560" alt="विक्रम चारण" fetchpriority="high"><h2>विक्रम चारण</h2><p>पुत्र श्री कुंपदान जी मूहड़<br>गाँव धारोई, जिला बाड़मेर, राजस्थान</p></section>'
-     '<div class="prn">प्रेरणा<b>दादोसा श्री मूलदान जी मूहड़</b><b>दादीसा श्रीमती हेम कंवर (चालकना)</b></div>'
-     '<div class="uds"><p>माँ भगवती की उपासना मेरा मूल धर्म है। इस काम की प्रेरणा मुझे अपने दादोसा और दादीसा से मिली, और उसी के बाद मैंने यह संकलन शुरू किया। महात्मा ईसरदास जी का अंतर्मन में ध्यान करते हुए मैं इसमें अपना छोटा-सा योगदान दे रहा हूँ।</p>'
-     f'<h2 class="sec">उद्देश्य</h2><p>चारण साहित्य महासागर के समान है। जितना गहरा उतरिए, उतना ही और गहरा मिलता है। मेरी एक ही सोच है कि यह सारा साहित्य हर जनमानस तक पहुँचे, और हर व्यक्ति के मोबाइल में हो, ताकि माँ की आराधना बिना किसी बंधन और रुकावट के हो सके।</p>'
+     f'<div class="wrap" id="about-tpl"><div class="uds udp"><h2 class="sec">उद्देश्य</h2><p class="udm">माँ भगवती का गुणगान हर जगह हो, और हम अपनी धरोहर, अपने प्राचीन साहित्य से बिना किसी रोक-टोक के जुड़ सकें।</p>'
+     '<p>चारण साहित्य महासागर के समान है। जितना गहरा उतरिए, उतना ही और गहरा मिलता है। यह सारा साहित्य हर व्यक्ति के मोबाइल में हो, ताकि माँ की आराधना बिना किसी बंधन और रुकावट के हो सके।</p>'
      f'<p>आज यहाँ {len(D)} चिरजाओं के बोल हैं, हर एक अपने पक्के नंबर के साथ, ताकि जागरण में नंबर बोलते ही सब वही चिरजा खोल लें। {_hz(len(ALLB))} से ज़्यादा वीडियो माँ और गायक के नाम से जुड़े हैं। हरिरस और देवियांण समेत पुराने कवियों की {len(_books) + len(sangrah.RC)} मूल रचनाएँ और ज्ञान-कोश की {len(_KR):,} रचनाएँ व लेख एक ही जगह हैं। {len(SY)} चिरजाओं में गायक गाता है और पंक्ति साथ-साथ चलती है।</p>'
      '<p>कवि का मूल पाठ जैसा स्रोत में मिला, वैसा ही रखा है। छंद के नीचे सरल अर्थ और कठिन शब्द जोड़ते जा रहे हैं, और हर रचना पर उसके कवि और स्रोत का नाम रहता है।</p><p>यह सेवा पूरी तरह निःशुल्क है, और हमेशा रहेगी।</p>'
+     '<h2 class="sec">संकलनकर्ता</h2><div class="pvn"><img src="/img/patra/vikram.webp" width="560" height="560" alt="विक्रम चारण" loading="lazy"><p><b>विक्रम चारण</b>पुत्र श्री कुंपदान जी मूहड़<br>गाँव धारोई, जिला बाड़मेर, राजस्थान</p></div>'
+     '<p>इस काम की प्रेरणा मुझे अपने दादोसा श्री मूलदान जी मूहड़ और दादीसा श्रीमती हेम कंवर (चालकना) से मिली। महात्मा ईसरदास जी का ध्यान करते हुए इसमें अपना छोटा-सा योगदान दे रहा हूँ।</p>'
      f'<h2 class="sec">सुझाव और संपर्क</h2><p>आपके पास कोई चिरजा, छंद, पुरानी पोथी या तस्वीर हो, या पाठ में कोई भूल दिखे, तो WhatsApp पर भेजिए। आपका नाम लेकर उसे यहाँ जोड़ेंगे।</p><a class="btn go" href="https://wa.me/919509553600">{ui.ic("wa")} WhatsApp: 9509553600</a></div>'
      f'<details class="box rintro" id="suraksha"><summary>सुरक्षा और दूसरी जानकारी</summary><h2 class="sec">आपकी जानकारी की सुरक्षा</h2><p>खाता बनाना आपकी मर्ज़ी है। खाते में आपका शुभ नाम, गाँव और मोबाइल नंबर रहता है, ताकि फ़ोन बदलने पर भी आपकी पसंद और प्लेलिस्ट सुरक्षित रहे। मोबाइल नंबर आपकी पहचान है और PIN आपका ताला: कोई दूसरा आपका नंबर डालकर आपकी जानकारी नहीं देख सकता। यह जानकारी संकलनकर्ता विक्रम चारण के पास रहती है, जो समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं; यह किसी और को बेची या दी नहीं जाती। "मेरा खाता" में जाकर आप कभी भी अपना खाता और सारी जानकारी हमेशा के लिए मिटा सकते हैं।</p>'
-     + ('<p>साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p>पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p><p><a class="sklink" href="/sankalankarta/">संकलनकर्ता</a></p></details>{FOOT}</div>')
+     + ('<p>साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p>पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></details>{FOOT}</div>')
 
 # साहित्य (data/sahitya/ की हर किताब अपने आप)
 for _b in _books:
@@ -1265,6 +1267,8 @@ for k_, sl, a_, b_, c_, st_ in OGAUR: _ogcard(f"og/{k_}.jpg", sl, a_, b_, c_, st
 
 # v70: कोश के पुराने कवि-पते → नए पेज (301)
 _fb = json.load(open(ROOT / "firebase.json", encoding="utf-8")); _rd = [x for x in _fb["hosting"]["redirects"] if not x.get("source", "").startswith("/kosh/kavi/") and x["destination"] != "/kalakar/"] + [{"source": a_, "destination": b_, "type": 301} for a_, b_ in kosh.MOD.items()] + [{"source": f"/kalakar/{k_}{{,/**}}", "destination": "/kalakar/", "type": 301} for k_ in KHALI]
+import suraksha as _su; _sb = _su.lagao(_fb, OUT)  # v156: पेज में लिखी हर script की मुहर; अनजान script नहीं चलती
+if _sb: (ROOT / "firebase.json").write_text(json.dumps(_fb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 if _rd != _fb["hosting"]["redirects"]: _fb["hosting"]["redirects"] = _rd; (ROOT / "firebase.json").write_text(json.dumps(_fb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"); print("  firebase.json: कोश के", len(kosh.MOD), "पुराने पते नए पेज पर")
 
 # sitemap, robots, llms.txt
@@ -1414,7 +1418,7 @@ _sh0.rmtree(OUT / "pack", ignore_errors=True)  # v140: "पूरी साइ�
 # v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
 _fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
-JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
+JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "admin.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
 PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
 BHARI_V = hashlib.sha1(b"".join(f_.relative_to(OUT).as_posix().encode() + hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("*")) if f_.is_file() and f_.suffix != ".html" and f_.name not in ("version.json", "sw.js"))).hexdigest()[:8]
 (OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "m": BHARI_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")

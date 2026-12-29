@@ -8,8 +8,10 @@ CHABI = "7c1e5a94b2d84f6fa03c9be2d1785e60"
 BHAG = (("chirja", ("", "c", "chirja", "about", "bhav", "jagran", "special", "pasand", "youtube", "aarti-darshan")), ("maa", ("mata",)), ("gayak", ("kalakar",)), ("sahitya", ("sahitya", "vishay", "samaj")), ("kosh", ("kosh",)))
 
 
+FOOT0 = '''<div class="foot"><span class="fj">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</span><br>संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%BE%2C%20%E0%A4%9A%E0%A4%BF%E0%A4%B0%E0%A4%9C%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%B5%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> सुझाव / संपर्क: 9509553600</a> · <a href="/about/">परिचय</a></div>'''
 def chhap(h):
     m = re.search(r'<div id="app">(.*)</div><nav|<div id="app">(.*)', h, re.S); h = m[1] or m[2] if m else h
+    h = re.sub(r'<div class="foot">.*?</div>', lambda m: FOOT0, h, flags=re.S)  # v156: नीचे का नाम-नंबर भी रूप है; पुराना रूप रखते हैं ताकि छाप वही रहे
     # v140: ऊपर की पट्टी, बटन और खिसकने वाली पट्टियाँ रूप हैं, पाठ नहीं: उनके बदलने से हर पेज की तारीख़ न बदले. छाप के आगे "v" = यह नया तरीका
     h = re.sub(r'<header class="top.*?</header>|<button\b.*?</button>', " ", h, flags=re.S); z = 0; o = []
     for m in re.finditer(r'<div class="(?:[^"]* )?(?:hs|bjr)(?: [^"]*)?"[^>]*>', h):

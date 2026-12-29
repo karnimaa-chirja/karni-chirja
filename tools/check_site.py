@@ -158,7 +158,7 @@ for r in _KR:
         continue
     if not _KJ.get(u, "").startswith("/") or not exists(_KJ[u]): bad.append(f"कोश: {i} का अपना पेज नहीं ({_KJ.get(u)})"); continue
     if f.exists():
-        d = OUT / f"kosh/r/{i}"; us = [f"/kosh/r/{i}/"] + [f"/kosh/r/{i}/{n}/" for n in range(2, 40) if (d / str(n)).is_dir()]; _np += _hai(us, _pn(json.load(open(f, encoding="utf-8"))["p"]), i) or 0
+        d = OUT / f"kosh/r/{i}"; us = [f"/kosh/r/{i}/"] + [f"/kosh/r/{i}/{n}/" for n in range(2, 40) if (d / str(n)).is_dir()]; _P0 = json.load(open(f, encoding="utf-8"))["p"]; _z = {"2417": 11}.get(i, 0); _np += _hai(us, _pn(_P0[_z:] + _P0[:_z]), i) or 0  # v156: 2417 में देवनागरी वाला रूप ऊपर
 for f in sorted((_S / "arth").glob("*/*.json")):  # पुरानी रचनाओं के अर्थ और टिप्पणी
     A = json.load(open(f, encoding="utf-8"))["p"]; u = f"/sahitya/{f.parent.name}/{f.stem}/"; n = len(json.load(open(_S / "rachna" / f.parent.name / f.name, encoding="utf-8"))["खंड"])
     for k in range(n): _np += _hai([f"{u}k/{k + 1}/" if n > 1 else u], list(_pn([b for x, _, b in sorted((a for a in A if a[0] == k), key=lambda a: a[1])])), f"{f.stem} खंड {k + 1}") or 0
@@ -188,6 +188,8 @@ for f in (OUT / "app.js", OUT / "kosh-rel.json"):
 # v140: थोक में कुछ न उतरे; मूल पाठ की मुहर; पट्टियाँ; Google की नज़र
 def _pr(f):  # पेज और उसकी पट्टियों के बाकी कार्ड (v140)
     h = f.read_text(encoding="utf-8"); return h + "".join((OUT / "patti" / f"{k}.json").read_text(encoding="utf-8") for k in re.findall(r'data-pt="(\w{10})"', h))
+import suraksha as _sr6; bad += _sr6.jaanch(OUT)  # v156
+_gj = __import__("subprocess").run(["node", str(ROOT / "tools/gaon_jaanch.js")], capture_output=True, text=True); print(_gj.stdout.strip()[-300:]); bad += ["गाँव के नाम का मिलान बिगड़ा (node tools/gaon_jaanch.js)"] if _gj.returncode else []
 import mohar as _mo, pahunch_jaanch as _pj, patti as _pt
 for x in ("pack", "karni-chirja.pdf"):
     if (OUT / x).exists(): bad.append(f"पूरी साइट या पूरी पुस्तक एक साथ उतर सकती है: /{x}")
@@ -265,7 +267,7 @@ for f in [*OUT.rglob("index.html")]:
     _go = _KAT & set(L) - {r[0] for r in suno.maa_chhand_suchi(_SV, w.split("/")[1])} if w.startswith("mata/") else _KAT & set(L)  # v142: माँ के पेज पर उसी माँ के छंद-वीडियो आते हैं
     if w.split("/")[0] in ("", ".", "mata", "c", "chirja", "kalakar", "special", "aarti-darshan") and _go: bad.append(f"साहित्य का वीडियो ग़लत पेज पर: /{w}/ {sorted(_go)[:2]}")
     if w.startswith(("sahitya", "kosh", "vishay", "samaj")) and w != "sahitya/suno":
-        L = _VID.findall(re.sub(r'<button class="yt bj kgs".*?</button>', "", f.read_text(encoding="utf-8"))) if w.startswith("sahitya/dula-kag") else L  # v80: नाम के नीचे का "यहीं सुनिए" ऊपर की पट्टी का ही इशारा है
+        L = _VID.findall(re.sub(r'<button class="yt bj kgs[^"]*".*?</button>', "", f.read_text(encoding="utf-8"))) if w.startswith("sahitya/dula-kag") else L  # v80: नाम के नीचे का "यहीं सुनिए" ऊपर की पट्टी का ही इशारा है
         d = [v for v in set(L) if L.count(v) > 1 and v in _NAY]
         if d: bad.append(f"एक पेज पर वही वीडियो दो बार: /{w}/ {d[:2]}")
 if not all((OUT / f"sahitya/suno/{x}index.html").exists() for x in ("", "maa/", "batan/", "chhand/", "geet/", "duha/", "kavita/", "gujarati/", "seekho/")): bad.append("/sahitya/suno/ के पेज पूरे नहीं")

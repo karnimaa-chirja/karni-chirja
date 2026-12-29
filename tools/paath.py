@@ -359,6 +359,8 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             h, run = [], []
             for j, b in enumerate(m):  # लगातार तीन से ज़्यादा फ़ोटो (जीवनी, कवि-सम्मेलन) आड़ी पट्टी में
                 h.append(R.ek(b, hid.get((n, j))))
+            if z := DEVN.get(i):  # v156: देवनागरी वाला रूप ऊपर, गुजराती लिपि नीचे; पाठ और अर्थ के नंबर नहीं बदलते
+                h = ['<h2 class="gh lipi">देवनागरी में</h2>'] + h[z:] + ['<h2 class="gh lipi">गुजराती लिपि में</h2>'] + h[:z]
             h = patti(m, h, i); u = pata(i, n); su = f"भाग {n}/{len(M)}" if len(M) > 1 else ""
             nv = ('<div class="nav">' + (f'<a href="{pata(i, n-1)}">← पिछला भाग</a>' if n > 1 else "") + f'<span>{n} / {len(M)}</span>' + (f'<a href="{pata(i, n+1)}">अगला भाग →</a>' if n < len(M) else "") + '</div>') if len(M) > 1 else ""
             tt = t + (f" — भाग {n}" if n > 1 else ""); q = " ".join(" ".join(panktiyan(m)).split())[:150]
@@ -367,7 +369,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
                     + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot)}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: " + (jb + " " + " ".join(jp) if jb and n == 1 else q), body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), "/og/p-sahitya.jpg")
-            urls.append(u); JA.append((u, list(panktiyan(m)))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))
+            urls.append(u); zz = DEVN.get(i, 0); JA.append((u, list(panktiyan(m[zz:] + m[:zz])))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))
         assert all(len(b) == 3 for b in R.bhav.values()), f"कोश का अर्थ बिना छंद के: पोस्ट {i} {[k for k, b in R.bhav.items() if len(b) < 3]}"
     jaanch(OUT, JA)
     return urls
@@ -377,6 +379,7 @@ IK = {"चिरजा": "diya", "गीत": "note", "छंद": "mala", "द�
 PATTI = {580, 2575, 283, 1806, 5228}  # यहाँ की फ़ोटो आड़ी पट्टी में
 
 
+DEVN = {2417: 11}  # पोस्ट: देवनागरी वाला रूप किस खंड से शुरू (एक ही पेज वाली पोस्ट)
 def patti(m, h, i):
     """जीवनी के ऊपर की दर्जन भर फ़ोटो एक आड़ी पट्टी में, ताकि परिचय तक पहुँचने में देर न लगे"""
     if i not in PATTI: return h

@@ -47,6 +47,7 @@ def load(ROOT):
         _D["rows"] = [r for r in _D["rows"] if rakho(r)]
         for r in _D["rows"]: r["yt"] = [v for v in r["yt"] if v not in band.BAND]
         for r in _D["rows"]: r["t"] = " ".join(re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]+", " ", unicodedata.normalize("NFC", r["t"])).split())  # शीर्षक के सजावटी 🌹 सूची में नहीं
+        for r in _D["rows"]: r["t"] = {2417: "कामप्रजाळण नाच करे"}.get(r["id"], r["t"])  # v156: दोनों लिपियों वाली रचना का नाम देवनागरी में
     return _D
 
 

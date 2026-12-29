@@ -491,7 +491,58 @@
     return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).slice(0, 6);
   }
   var GAN = null; // गाँव: पूछा जाए या और कुछ न मिले तभी उतरें (33 KB)
-  function gaonLao(cb) { if (GAN) return; GAN = []; getJ("/gaon.json").then(function (d) { GAN = d.g.map(function (x, i) { var e = mk(x[0] + " " + x[1] + " " + x[2]); e.x = x; e.o = i; return e; }); cb(); }, function () { GAN = null; }); }
+  var gaonQ = null;
+  function gaonLao(cb) { // v156: कई जगह से (खोज, खाता, रिपोर्ट); x = [नाम, तहसील, जिला, शाखा, दिखने वाला नाम], e.nm = सब नाम
+    if (GAN && GAN.length) return cb && cb(); if (gaonQ) { if (cb) gaonQ.push(cb); return; } GAN = []; gaonQ = cb ? [cb] : [];
+    getJ("/gaon.json").then(function (d) { var U = {}; (d.u || []).forEach(function (u) { (U[u[1]] = U[u[1]] || []).push(u); });
+      GAN = d.g.map(function (x, i) { x = x.map(function (y) { return typeof y === "string" ? y.normalize("NFC") : y; }); var u = U[i] || [], a = u.map(function (z) { return z[0]; }), e = mk(x[0] + " " + a.join(" ") + " " + x[1] + " " + x[2]); e.x = x; e.o = i; e.nm = [x[0]].concat(a); u.forEach(function (z) { if (z[2]) e.dn = z[0]; }); return e; });
+      var Q = gaonQ; gaonQ = null; Q.forEach(function (c) { c(); }); }, function () { GAN = null; gaonQ = null; });
+  }
+  function zs(d) { return !d ? "" : d === "पाकिस्तान" ? d : "जिला " + d; }
+  function gLikho(g, d) { return (g + (g && d ? ", " : "") + zs(d)).slice(0, 80); } // खाते में यही रूप: "भादरेश, जिला बाड़मेर"
+  function gTodo(v) { var m = /^(.*?)(?:,\s*)?(?:जिला (.+)|(पाकिस्तान))$/.exec(v || ""); return m ? [m[1].trim(), (m[2] || m[3]).trim()] : [v || "", ""]; }
+  /* लिखा हुआ नाम किस गाँव का है: "Bhadresh", "Balewa, Barmer", "राणास (नागौर)", "sura charnan". पक्का एक ही मिले तभी; नहीं तो null */
+  var GCH = /^(चारणान|चारणां|चारणों|चारणो|चारण|गाँव|गांव|ग्राम|मारवाड़|मारवाड़|राजस्थान|जिला|ज़िला|ज़िला|जि|तहसील|तह|पोस्ट|charnan|charna|charno|charnon|charan|gaon|gaun|village|vill|marwar|rajasthan|raj|district|distt|dist|jila|zila|tehsil|teh|post|po)$/i;
+  function gRoop(t) { return String(t).normalize("NFD").replace(/[\u093c\u0901-\u0903\u200c\u200d]/g, "").replace(/ी/g, "ि").replace(/ू/g, "ु").replace(/[शष]/g, "स").replace(/ण/g, "न").replace(/ळ/g, "ल").replace(/([\u0915-\u0939])\u094d\1/g, "$1").replace(/[^\u0900-\u097f]/g, ""); }
+  function gChabi(t) { return [rk(t, 0), rk(t, 1), rk(String(t).replace(/[\u0901\u0902]/g, ""), 0)].map(function (x) { return x.replace(/ /g, ""); }); }
+  function saafGaon(v) {
+    if (!GAN || !GAN.length || !v) return null; var hi = /[\u0900-\u097f]/.test(v), i, z = "", W, t = gTodo(v);
+    if (!GAN.z) { GAN.z = {}; GAN.t = {}; GAN.forEach(function (e) { [e.x[1], e.x[2]].forEach(function (p) { if (p) gChabi(p).forEach(function (k) { GAN.t[k] = 1; }); }); }); GAN.forEach(function (e) { if (e.x[2] && !GAN.z[rk(e.x[2], 0)]) e.x[2].split("-").concat(e.x[2]).forEach(function (p) { gChabi(p).forEach(function (k) { GAN.z[k] = e.x[2]; }); }); }); }
+    if (t[1]) { z = t[1].normalize("NFC"); v = t[0]; }
+    W = v.split(/[^\u0900-\u097fa-zA-Z\u200c\u200d]+/).filter(Boolean);
+    if (!z) for (i = W.length - 1; i > 0; i--) { var k = GAN.z[rk(W[i], 0)]; if (k) { z = k; W.splice(i, 1); break; } }
+    var MP = [["bh", "भ"], ["dh", "धढ"], ["kh", "खष"], ["gh", "घ"], ["th", "थठ"], ["ph", "फ"], ["jh", "झ"]];
+    function dhoondo(ws) {
+      var t = ws.join(" "), K = gChabi(t), r = gRoop(t), low = t.toLowerCase(), M = K[0].length < 2 || !z && K.some(function (k) { return GAN.t[k]; }) ? [] : GAN.filter(function (e) {
+        if (z && e.x[2] && e.x[2] !== z) return false;
+        if (!e.gk) { e.gk = {}; e.gr = {}; e.nm.forEach(function (n) { n.split(/[\/(]/).forEach(function (p) { if (!p.trim()) return; gChabi(p).forEach(function (k) { e.gk[k] = 1; }); e.gr[gRoop(p)] = 1; }); }); }
+        return hi ? e.gr[r] : K.some(function (k) { return e.gk[k]; }) && MP.every(function (p) { return low.indexOf(p[0]) < 0 || p[1].split("").some(function (c) { return e.nm.join("").indexOf(c) >= 0; }); }); });
+      return M.length === 1 ? M[0] : null;
+    }
+    var N = W.filter(function (w, i) { return !i || !GCH.test(w); }), e = dhoondo(W) || (N.length < W.length ? dhoondo(N) : null);
+    return e ? { g: e.dn || e.x[0], d: e.x[2] || z } : null;
+  }
+  function gSujhav(v) { // सिर्फ़ गाँव के नाम में खोज (तहसील और जिले में नहीं)
+    if (!GAN.n) GAN.n = GAN.map(function (e) { var m = mk(e.nm.join(" ")); m.o = e.o; m.g = e; return m; });
+    return find(GAN.n, qk(v), 3).slice(0, 6).map(function (r) { return { e: r.e.g }; });
+  }
+  function gaonKhana(v) { // खाते के फ़ॉर्म में गाँव और जिला
+    var t = gTodo(v || "");
+    return '<label>गाँव / ठिकाना<input name="village" maxlength="60" autocomplete="off" data-tp="gaon" placeholder="अपना गाँव" value="' + esc(t[0]) + '"></label><div class="gsug" role="listbox" aria-label="गाँव के सुझाव"></div><label>जिला<input name="zila" maxlength="30" list="zilalist" autocomplete="off" placeholder="गाँव चुनते ही अपने-आप" value="' + esc(t[1]) + '"></label><datalist id="zilalist"></datalist>';
+  }
+  function gaonJodo(f) { // हिंदी या English, किसी में भी लिखो: नाम और जिला; न मिले तो भी कोई रोक नहीं
+    var q = f.village, z = f.zila, box = f.querySelector(".gsug"), t = null; if (!q || !box) return;
+    function lao() { gaonLao(function () { var S = {}; GAN.forEach(function (e) { S[e.x[2]] = 1; }); f.querySelector("#zilalist").innerHTML = Object.keys(S).filter(Boolean).sort().map(function (d) { return '<option value="' + esc(d) + '">'; }).join(""); if (q.value && document.activeElement === q) dikhao(); }); }
+    function dikhao() {
+      var v = q.value.trim(); if (!GAN || !GAN.length || v.length < 2) { box.innerHTML = ""; return; }
+      var L = gSujhav(v);
+      box.innerHTML = L.map(function (r) { return '<button type="button" role="option" data-gi="' + r.e.o + '"><b>' + esc(r.e.dn || r.e.x[0]) + '</b><small>' + esc([r.e.x[1] && r.e.x[1] !== r.e.x[2] ? "तहसील " + r.e.x[1] : "", zs(r.e.x[2])].filter(Boolean).join(", ")) + '</small></button>'; }).join("") + '<p>' + (L.length ? "अपना गाँव दबाइए। सूची में न हो तो जैसा लिखा है वैसा ही रहने दीजिए।" : "यह गाँव सूची में नहीं है, कोई बात नहीं। नीचे जिला लिख दीजिए, हम जोड़ देंगे।") + '</p>';
+    }
+    q.addEventListener("focus", lao, { once: true }); z.addEventListener("focus", lao, { once: true });
+    q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(dikhao, 140); });
+    box.addEventListener("click", function (e) { var b = e.target.closest("[data-gi]"); if (!b) return; var g = GAN[+b.getAttribute("data-gi")]; q.value = g.dn || g.x[0]; if (g.x[2]) z.value = g.x[2]; box.innerHTML = '<p class="ok">✓ ' + esc(gLikho(q.value, z.value)) + '</p>'; if (!g.x[2]) z.focus(); });
+  }
+  function gaonSe(f) { var g = f.village.value.trim(), d = f.zila.value.trim().replace(/^(जिला|ज़िला)\s+/, ""), m = saafGaon(gLikho(g, d)); return m ? gLikho(m.g, m.d) : gLikho(g, d); }
   function openSearch(q0, bolo) {
     if (document.querySelector(".usx")) return;
     var o = document.createElement("div"); o.className = "usx"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "सब में खोजें");
@@ -821,6 +872,10 @@
     store.set("fav", JSON.stringify(f)); store.set("vfav", JSON.stringify(v));
     setMe({ phone: phone, name: d.name, village: d.village || "" });
     F.save(phone, { fav: f, vfav: v }).catch(function () {});
+    if (d.village && !gTodo(d.village)[1]) gaonLao(function () { // v156: पहले लिखा नाम पक्का एक ही गाँव का हो तो सही वर्तनी और जिला अपने-आप
+      var m = saafGaon(d.village), u = me(); if (!m || !u || u.phone !== phone) return; var g = gLikho(m.g, m.d); if (g === d.village) return;
+      F.save(phone, { village: g }).then(function () { setMe(Object.assign({}, me(), { village: g })); toast("🏡 आपका गाँव “" + g + "” लिख दिया। सही न हो तो “खाता” में बदल लीजिए।"); }, function () {});
+    });
     paintFav(); paintVfav(); redrawP();
   }
   var ERR = { "auth/email-already-in-use": "यह नंबर पहले से जुड़ा है — \"खाता खोलें\" में अपना PIN डालिए।", "auth/invalid-credential": "मोबाइल नंबर या PIN सही नहीं है।", "auth/wrong-password": "PIN सही नहीं है।", "auth/user-not-found": "इस नंबर से कोई खाता नहीं — \"नया खाता\" बनाइए।", "auth/too-many-requests": "बहुत बार कोशिश हुई — थोड़ी देर बाद फिर कीजिए।", "auth/network-request-failed": "नेट नहीं चल रहा — जाँचकर फिर कीजिए।", "auth/operation-not-allowed": "खाते अभी चालू नहीं हुए — विक्रम जी को बताइए।", "auth/requires-recent-login": "सुरक्षा के लिए एक बार बाहर निकलकर फिर खाता खोलें, फिर मिटाएँ।", "permission-denied": "अनुमति नहीं मिली — विक्रम जी को बताइए।" };
@@ -856,14 +911,14 @@
     function form(tab) {
       B.innerHTML = '<div class="shh">👤 अपना खाता</div><p class="acwhy">आपकी पसंद, प्लेलिस्ट और रुचि हमेशा सुरक्षित — फ़ोन बदलें तब भी।</p>' +
         '<div class="ptabs"><button type="button" data-at="new" class="' + (tab === "new" ? "on" : "") + '">✨ नया खाता</button><button type="button" data-at="in" class="' + (tab === "in" ? "on" : "") + '">🔑 खाता खोलें</button></div>' +
-        '<form class="acf" autocomplete="on">' + (tab === "new" ? '<label>शुभ नाम<input name="name" required maxlength="60" autocomplete="name" placeholder="आपका शुभ नाम लिखिए"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" list="gaonlist" data-tp="gaon" placeholder="अपना गाँव"></label><datalist id="gaonlist">' + GAON.map(function (g) { return '<option value="' + g + '">'; }).join("") + '</datalist>' : "") +
+        '<form class="acf" autocomplete="on">' + (tab === "new" ? '<label>शुभ नाम<input name="name" required maxlength="60" autocomplete="name" placeholder="आपका शुभ नाम लिखिए"></label>' + gaonKhana("") : "") +
         '<label>मोबाइल नंबर<input name="phone" required data-tp="phone" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="10 अंकों का नंबर"></label>' +
         '<label>' + (tab === "new" ? "अपना 6 अंकों का PIN बनाइए" : "6 अंकों का PIN") + '<input name="pin" required data-tp="pin" inputmode="numeric" type="password" maxlength="6" autocomplete="' + (tab === "new" ? "new-password" : "current-password") + '" placeholder="••••••"></label>' +
         (tab === "new" ? '<label>PIN दोबारा<input name="pin2" required inputmode="numeric" type="password" maxlength="6" autocomplete="new-password" placeholder="••••••"></label>' : "") +
         '<button class="acgo" type="submit">' + (tab === "new" ? "खाता बनाएँ" : "खाता खोलें") + '</button><div class="acerr"></div>' +
         '<p class="acnote">' + (tab === "new" ? "PIN आपका ताला है — याद रखिए। खाता बनाने पर आपका नाम, गाँव और मोबाइल नंबर संकलनकर्ता विक्रम चारण जी के पास रहेगा; वे समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं। यह जानकारी किसी और को नहीं दी जाती।" : "PIN भूल गए? <a href=\"https://wa.me/919509553600?text=" + encodeURIComponent("जय माँ करणी, चिरजा साइट पर मेरा PIN भूल गया, नंबर: ") + "\">WhatsApp कीजिए</a> — पुरानी पसंद नए PIN के साथ वापस मिल जाएगी।") + '</p></form>';
       B.querySelectorAll("[data-at]").forEach(function (b) { b.onclick = function () { form(b.getAttribute("data-at")); }; });
-      B.querySelectorAll("[data-tp]").forEach(typePh);
+      B.querySelectorAll("[data-tp]").forEach(typePh); if (tab === "new") gaonJodo(B.querySelector("form"));
       B.querySelector("form").onsubmit = function (e) {
         e.preventDefault();
         var f = e.target, er = B.querySelector(".acerr"), go = B.querySelector(".acgo");
@@ -876,7 +931,7 @@
         }
         go.disabled = true; go.textContent = "⏳ कृपया रुकिए…"; er.textContent = "";
         fbReady(function (F) {
-          var p = tab === "new" ? F.signup(ph, pin, { name: f.name.value.trim().slice(0, 60), village: f.village.value.trim().slice(0, 80) }) : F.login(ph, pin);
+          var p = tab === "new" ? F.signup(ph, pin, { name: f.name.value.trim().slice(0, 60), village: gaonSe(f) }) : F.login(ph, pin);
           p.then(function () { return F.load(ph); }).then(function (d) {
             d = d || { name: "", village: "" }; accMerge(F, ph, d); ga(tab === "new" ? "sign_up" : "login", { method: "phone_pin" });
             welcome(B, { name: d.name, village: d.village, phone: ph }, function () { showMe(); });
@@ -889,12 +944,13 @@
       var nf = favs().length, nv = vfavs().length;
       B.innerHTML = '<div class="wlc sm"><div class="wpad">पधारो सा 🙏</div><div class="wname">' + esc(u.name) + ' हुकुम</div><div class="wvil">' + (u.village ? "🏡 " + esc(u.village) : "") + '</div><div class="wph">📱 ' + mask(u.phone) + '</div></div>' +
         '<a class="acrow" href="/khata/">❤️ मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
-        '<form class="acf ace"><label>शुभ नाम<input name="name" maxlength="60" value="' + esc(u.name || "") + '"></label><label>गाँव / ठिकाना<input name="village" maxlength="80" value="' + esc(u.village || "") + '"></label><button class="acgo" type="submit">बदलाव सेव करें</button><div class="acerr"></div></form>' +
+        '<form class="acf ace"><label>शुभ नाम<input name="name" maxlength="60" value="' + esc(u.name || "") + '"></label>' + gaonKhana(u.village) + '<button class="acgo" type="submit">बदलाव सेव करें</button><div class="acerr"></div></form>' +
         '<div class="acbtns"><button type="button" data-ac="out">' + ic("exit") + ' बाहर निकलें</button><button type="button" data-ac="del" class="danger">' + ic("trash") + ' खाता मिटाएँ</button></div>';
+      gaonJodo(B.querySelector(".ace"));
       B.querySelector(".ace").onsubmit = function (e) {
         e.preventDefault(); var f = e.target, er = B.querySelector(".acerr");
         if (!f.name.value.trim()) { er.textContent = "शुभ नाम लिखिए।"; return; }
-        var d = { name: f.name.value.trim().slice(0, 60), village: f.village.value.trim().slice(0, 80) };
+        var d = { name: f.name.value.trim().slice(0, 60), village: gaonSe(f) };
         fbReady(function (F) { F.save(u.phone, d).then(function () { setMe(Object.assign({}, u, d)); toast("💾 सेव हो गया"); showMe(); }, function (x) { er.textContent = errMsg(x); }); });
       };
       B.querySelector("[data-ac=out]").onclick = function () { fbReady(function (F) { F.logout().then(function () { setMe(null); toast("बाहर निकल गए — पसंद इस फ़ोन में भी रहेगी"); form("in"); }); }); };
@@ -962,45 +1018,10 @@
     }
   }
   /* ---------- 🔐 संकलनकर्ता रिपोर्ट (v38) — अलग Firebase instance, सिर्फ़ असली Google लॉगिन पर ---------- */
-  function ownerReport(box, L) {
-    var now = Date.now(), D = 864e5;
-    // v43: खाते वाला अपने दस्तावेज़ में कुछ भी लिख सकता है — इसलिए संख्या को संख्या, सूची को सूची बनाकर ही लो
-    L.forEach(function (u) { u.visits = Math.max(0, Math.floor(Number(u.visits) || 0)); u.created = Number(u.created) || 0; u.seen = Number(u.seen) || 0; u.id = String(u.id).replace(/\D/g, ""); ["fav", "vfav"].forEach(function (k) { u[k] = Array.isArray(u[k]) ? u[k].filter(function (x) { return x && typeof x === "object"; }) : []; }); u.name = String(u.name || ""); u.village = String(u.village || ""); });
-    function cs(x) { x = String(x).replace(/"/g, "'"); return '"' + (/^[=+\-@\t\r]/.test(x) ? "'" + x : x) + '"'; }
-    function cnt(f) { return L.filter(f).length; }
-    var vil = {}, fv = {}, vv = {}, vt = {}, ar = {}, day = [0, 0, 0, 0, 0, 0, 0], visits = 0;
-    var t0 = new Date(); t0.setHours(0, 0, 0, 0); t0 = t0.getTime();
-    L.forEach(function (u) {
-      visits += u.visits || 0;
-      var g = (u.village || "—").split(",")[0].trim() || "—"; vil[g] = (vil[g] || 0) + 1;
-      var di = Math.floor((t0 + D - u.created) / D); if (u.created && di >= 0 && di < 7) day[6 - di]++;
-      (u.fav || []).forEach(function (f) { var k = f.t || f.u; fv[k] = (fv[k] || 0) + 1; });
-      (u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); if (f.a) ar[f.a] = (ar[f.a] || 0) + 1; });
-    });
-    function top(o, n) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n); }
-    function li(o, n, lab) { var k = top(o, n); return k.length ? '<ol class="mtop">' + k.map(function (x) { return '<li>' + esc(lab ? lab[x] : x) + ' <small>(' + o[x] + ')</small></li>'; }).join("") + '</ol>' : '<p class="intro">अभी कुछ नहीं।</p>'; }
-    L.sort(function (a, b) { return b.created - a.created; });
-    var csv = "नाम,गाँव,मोबाइल,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return [cs(u.name), cs(u.village), u.id, new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
-    var mx = Math.max.apply(null, day.concat([1])), dn = ["र", "सो", "मं", "बु", "गु", "शु", "श"];
-    var bars = day.map(function (n, i) { var d = new Date(t0 - (6 - i) * D); return '<div><i style="height:' + Math.round(n / mx * 60 + 2) + 'px"></i><b>' + n + '</b><small>' + (i === 6 ? "आज" : dn[d.getDay()]) + '</small></div>'; }).join("");
-    box.innerHTML = '<div class="mst">' +
-      [[L.length, "कुल खाते"], [cnt(function (u) { return u.created >= t0; }), "आज जुड़े"], [cnt(function (u) { return now - u.created < 7 * D; }), "7 दिन में जुड़े"], [cnt(function (u) { return now - u.created < 30 * D; }), "30 दिन में जुड़े"], [cnt(function (u) { return now - u.seen < 7 * D; }), "7 दिन में आए"], [cnt(function (u) { return u.seen >= t0; }), "आज आए"], [visits, "कुल विज़िट (खाते वालों की)"], [cnt(function (u) { return (u.vfav || []).length + (u.fav || []).length; }), "पसंद जोड़ने वाले"], [Object.keys(vil).length, "गाँव"]].map(function (x) { return '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
-      '<h3 class="sec">📈 पिछले 7 दिन — रोज़ नए खाते</h3><div class="mbar">' + bars + '</div>' +
-      '<div class="kgrid"><a class="kb" download="khate.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent("\ufeff" + csv) + '">⬇ पूरी सूची (CSV)</a><a class="kb" target="_blank" rel="noopener" href="https://analytics.google.com/">📊 पेज विज़िट (Analytics)</a><button type="button" class="kb" data-own="r">🔄 ताज़ा करें</button><button type="button" class="kb" data-own="x">🚪 संकलनकर्ता लॉगआउट</button></div>' +
-      '<h3 class="sec">🏡 गाँव-वार</h3><div class="chips wrapc">' + top(vil, 60).map(function (k) { return '<span class="chip">' + esc(k) + ' <small>' + vil[k] + '</small></span>'; }).join("") + '</div>' +
-      '<h3 class="sec">🎤 सबसे पसंद के कलाकार</h3>' + li(ar, 10) +
-      '<h3 class="sec">❤️ सबसे पसंद के वीडियो</h3>' + li(vv, 15, vt) +
-      '<h3 class="sec">📜 सबसे पसंद के पाठ</h3>' + li(fv, 15) +
-      '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.village || "") + '</small><br><small>📱 <a href="https://wa.me/91' + u.id + '">' + u.id + '</a> · जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · आख़िरी बार ' + new Date(u.seen).toLocaleDateString("hi-IN") + ' · ' + (u.visits || 0) + ' बार · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>' +
-      '<p class="intro"><small>ताज़ा: ' + new Date().toLocaleString("hi-IN") + '</small></p>';
-    var cx = document.createElement("section"); cx.id = "chhoota"; box.insertBefore(cx, box.firstChild); // v115: विक्रम जी के लिए "क्या छूटा है"
-    getJ("/malik.json").then(function (j) {
-      cx.innerHTML = '<h3 class="sec">📋 विक्रम जी, पूरा हिसाब</h3><p class="intro">नाम दबाइए, सूची खुलेगी। जो काम पूरा होता है वह अपने-आप “हो गया” में चला जाता है।</p>' + j.g.map(function (g) { return '<details class="box mhs"><summary>' + esc(g[0]) + ' <small class="cnt">' + g[1].length + '</small></summary><ul class="mus">' + g[1].map(function (q) { return '<li><b>' + esc(q[0]) + '</b><br><small>' + esc(q[1]) + '</small></li>'; }).join("") + '</ul></details>'; }).join("") + '<div class="kgrid"><a class="kb" target="_blank" rel="noopener" href="' + esc(j.s) + '">📞 संपर्क और पूरी सूची (निजी शीट)</a></div>';
-    }, function () { cx.remove(); });
-    box.querySelectorAll("[data-own]").forEach(function (b) { b.onclick = function () {
-      if (b.getAttribute("data-own") === "r") { box.innerHTML = '<p class="intro">ताज़ा हो रहा है…</p>'; fbReady(function (F) { F.allUsers().then(function (L2) { ownerReport(box, L2); }, function (x) { box.innerHTML = '<p class="acerr">' + errMsg(x) + '</p>'; }); }); }
-      else fbReady(function (F) { F.ownerLogout().then(function () { store.set("kcowner", ""); var w = document.getElementById("ownrep"); if (w) w.remove(); else location.href = "/about/"; }); });
-    }; });
+  function ownerReport(box, L) { // गाँव की सूची न उतरे तो भी रिपोर्ट
+    var ho = 0; function b() { if (ho || !window.__kcAdmin) return; ho = 1; window.__kcAdmin({ esc: esc, toast: toast, getJ: getJ, fbReady: fbReady, errMsg: errMsg, store: store, saafGaon: saafGaon, gTodo: gTodo, gLikho: gLikho, dikhao: ownerReport })(box, L); }
+    function g() { gaonLao(b); setTimeout(b, 6000); } if (window.__kcAdmin) return g();
+    var o = document.createElement("script"); o.src = uv("/admin.js"); o.onload = g; o.onerror = function () { box.innerHTML = '<p class="acerr">नेट जाँचें</p>'; }; document.head.appendChild(o);
   }
   function ownerLoad(box, onNo) { // असली लॉगिन है तो रिपोर्ट, वरना onNo
     fbReady(function (F) { F.ownerUser(function (u) {
@@ -1009,20 +1030,13 @@
       F.allUsers().then(function (L) { store.set("kcowner", "1"); ownerReport(box, L); }, function (x) { box.innerHTML = '<p class="acerr">' + errMsg(x) + '</p>'; });
     }); });
   }
-  function khataOwner() { // सिर्फ़ उसी फ़ोन पर जहाँ संकलनकर्ता लॉगिन हुआ है
-    var k = document.getElementById("khata"); if (!k || !window.KC_FB || store.get("kcowner", "") !== "1" || document.getElementById("ownrep")) return;
-    var w = document.createElement("section"); w.id = "ownrep"; w.innerHTML = '<h2 class="sec">🔐 संकलनकर्ता रिपोर्ट</h2><div class="orb"></div>';
-    var pas = document.getElementById("pasand"); (pas && pas.parentNode ? pas.parentNode.insertBefore(w, pas.nextSibling) : k.appendChild(w));
-    ownerLoad(w.querySelector(".orb"), function () { w.remove(); });
-  }
   function malik() {
-    khataOwner();
     var box = document.getElementById("malik"); if (!box) return;
     if (!window.KC_FB) { box.innerHTML = '<p class="intro">खाते अभी चालू नहीं (Firebase config बाकी)।</p>'; return; }
     function loginBox() {
-      box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p><b>संकलनकर्ता लॉगिन</b><br>Google खाते के ईमेल और पासवर्ड से।</p><button class="acgo" type="button" id="mlog">🔐 Google खाते से लॉगिन</button><div class="acerr"></div></div>';
+      box.innerHTML = '<div class="pempty"><div style="font-size:40px">🔐</div><p><b>एडमिन लॉगिन</b><br>सिर्फ़ विक्रम चारण के Google ईमेल से खुलता है। आम खाते के लिए ऊपर “खाता” दबाइए।</p><button class="acgo" type="button" id="mlog">ईमेल (Google) से लॉगिन करें</button><div class="acerr"></div></div>';
       document.getElementById("mlog").onclick = function () {
-        fbReady(function (F) { F.ownerLogin().then(function () { ownerLoad(box, loginBox); }, function (x) { box.querySelector(".acerr").textContent = (x && x.code === "owner/wrong" ? "यह ईमेल संकलनकर्ता का नहीं है।" : errMsg(x)) + " — यह पेज सिर्फ़ संकलनकर्ता के ईमेल से खुलता है।"; }); });
+        fbReady(function (F) { F.ownerLogin().then(function () { ownerLoad(box, loginBox); }, function (x) { box.querySelector(".acerr").textContent = (x && x.code === "owner/wrong" ? "यह ईमेल संकलनकर्ता का नहीं है।" : errMsg(x)) + " — यह पेज सिर्फ़ एडमिन के ईमेल से खुलता है।"; }); });
       };
     }
     box.innerHTML = '<p class="intro">जाँच हो रही है…</p>';

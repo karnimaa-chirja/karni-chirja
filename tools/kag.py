@@ -19,7 +19,9 @@ def abhar():
     return (f'<div class="box kgab"><p><b>आभार:</b> {e(D["आभार"])}</p><a class="btn go" href="{D["लिंक"]}" target="_blank" rel="noopener">kagsahitya.org खोलें</a>'
             '<p>इस पेज पर कुछ जोड़ना या सुधारना हो तो विक्रम चारण को बताएँ: <a href="https://wa.me/919509553600">9509553600</a></p></div>')
 def n_awaz(): return sum(len(x[2]) for L in D["A"].values() for x in L)
-def sun(v, t, n="यहीं सुनिए"): return f'<button class="yt bj kgs" data-v="{v}" data-n="" data-k="" data-a="दुला भाया काग" data-t="{e(t)}" type="button">{ui.ic("play")} {n}</button>'
+def sun(v, t, n="यहीं सुनिए"):  # v156: बटन नहीं, वीडियो की तस्वीर सामने
+    return (f'<button class="yt bj kgs kgv" data-v="{v}" data-n="" data-k="" data-a="दुला भाया काग" data-t="{e(t)}" type="button" aria-label="{e(t)}: {n}"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">'
+            f'<i class="pb">{ui.ic("play")}</i>' + (f'<span>{n}</span>' if n.startswith("भाग") else "") + '</button>')
 def shreni(L):
     """एक ही कार्यक्रम के भाग साथ और क्रम से; बाकी ज़्यादा सुने पहले"""
     k = lambda r: re.sub(r"\s*·? ?भाग \d+$", "", r[1]); M = {}
@@ -69,7 +71,7 @@ def build(put, crumbs, bc, S, suno, k, tuk, own):
         + KR.dibba("पूरा परिचय और जीवन", f'<div class="kprc kgp"><p>{e(k["परिचय"])}</p><dl>{tathy}</dl></div><article class="kjv" id="jivan">{jivan}</article>')
         + KR.almari(P, "काग की पोथियाँ", ids=' id="rachna"')
         + f'<h2 class="sec" id="granth">कागवाणी के आठ भाग</h2><p class="intro">भाग दबाइए, उसमें क्या है वह सरल हिंदी में खुलेगा।</p><div class="akg">{kv}</div>' + KR.dibba(f"उनके दूसरे {len(D['ग्रंथ'])} ग्रंथ", f'<ul class="kagl sl">{gr}</ul>')
-        + (f'<h2 class="sec">प्रसिद्ध गीत, यहीं सुनिए</h2><div class="kkb kgr kgt">{"".join(rch(*x) for x in git)}</div>' if git else "")
+        + (f'<h2 class="sec">प्रसिद्ध गीत</h2><div class="kkb kgr kgt">{"".join(rch(*x) for x in git)}</div>' if git else "")
         + KR.dibba(f"और {len(D['बिना_पाठ'])} गीत, पाठ जुड़ना बाकी", '<div class="kkb kgr">' + "".join(f'<div class="kvk"><h3>{e(n)}</h3><p>{e(t)}</p></div>' for n, t in D["बिना_पाठ"]) + '</div>')
         + suno.patti("दुला भाया काग की मूल आवाज़ में", G["mool"], "kag-mool", 20, ids=' id="awaz"') + player(R)
         + suno.patti("काग की वाणी, गायकों की आवाज़ में", gaai, "kag-gaai", 10, ids=' id="suniye"')

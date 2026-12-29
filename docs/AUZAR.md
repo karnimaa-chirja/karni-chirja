@@ -215,6 +215,7 @@
 - `tools/sitemap.py`: v89 — sitemap भागों में. तारीख़ तभी बदले जब पेज का पढ़ने वाला पाठ बदले (data/naksha-tarikh.json: पता → [पाठ की छाप, तारीख़]).
 - `tools/suchna.py`: v89 — IndexNow: बदले हुए पेज Bing और साथी खोज-इंजनों को बताना. GitHub Action (deploy.yml) चलाता है.
 - `tools/suno.py`: v75 — साहित्य, आवाज़ में: data/sahitya-video.json (tools/sahitya_milan.py बनाता है) →
+- `tools/suraksha.py`: साइट की सुरक्षा के header (v156): firebase.json में. build ख़ुद चलाता है; अकेले: python3 tools/suraksha.py (जाँच, ग़लत हो तो exit 1)
 - `tools/ui.py`: v43: पूरी साइट के एक जैसे रेखा-चिह्न, और JS/CSS को हल्का करना.
 - `tools/webm_suchi.py`: v74 — आवाज़ (webm) की विषय-सूची: किस सेकंड का टुकड़ा फ़ाइल में कहाँ है.
 - `tools/yt_api.py`: YouTube Data API v3 से चैनल के सारे वीडियो (गली-वार) — GitHub Action "YouTube सूची" से चलता है.

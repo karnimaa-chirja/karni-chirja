@@ -658,3 +658,25 @@ html.dark.naam body:has(.mukh) .top .tt{background:linear-gradient(rgba(20,14,10
 /* अक्षर बढ़ाओ तो पाठ के पेज की बाकी चीज़ें भी साथ बढ़ें (पाठ ख़ुद --fs से) */
 .wrap>:is(.mukh,.kwh,.sec,.hs,.srow,.box:not(:has(.lyr)),.pgr,.plg,.lkg,.prc,.kdx,.gsrc,.skr,.saath,.sbtn,.duo):not(.lyr){zoom:var(--bz,1)}
 html.bw .wal:has(.ksam) h2+p{color:#000!important}html.bw .top a.back{border:0!important;background:none}
+
+/* ---------- v156 ---------- */
+/* तैरता नाम: सुनहरी नाम-पट्टी, दोनों बटनों के बीच पूरी, कोई सिरा कटे नहीं */
+html.naam:not(.bw) body:has(.mukh) .top .tt{display:flex;align-items:center;justify-content:center;height:52px;padding:4px 96px;background:linear-gradient(rgba(249,238,210,.95),rgba(249,238,210,.8) 66%,transparent)}
+html.naam:not(.bw) body:has(.mukh) .top h1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;width:auto;box-sizing:border-box;padding:5px 13px 4px;overflow:hidden;white-space:normal;text-wrap:balance;text-align:center;font-size:17px;line-height:1.28;color:#6A1D0D;-webkit-text-stroke:0;text-shadow:0 1px 0 #fff;border:2px solid transparent;border-radius:9px;background:linear-gradient(#FFFBEC,#F7E6B8) padding-box,linear-gradient(135deg,#F6DC94,#B47C22 45%,#F3D27E 70%,#8A5A18) border-box;box-shadow:0 3px 8px -3px rgba(80,40,8,.5)}
+html.dark.naam:not(.kin) body:has(.mukh) .top .tt{background:linear-gradient(rgba(20,14,10,.95),rgba(20,14,10,.75) 66%,transparent)}
+html.dark.naam body:has(.mukh) .top h1{color:#FFE3A0;text-shadow:none;background:linear-gradient(#33190F,#241009) padding-box,linear-gradient(135deg,#D9A640,#7E4F10 50%,#D9A640) border-box}
+html.kin.naam body:has(.mukh) .top .tt{background:linear-gradient(#000 70%,transparent)}html.kin.naam body:has(.mukh) .top h1{color:#D9D4C8;background:#000;border:1px solid #3A3732;box-shadow:none}
+/* गाँव के सुझाव */
+.gsug{display:grid;gap:6px;margin:-4px 0 8px}.gsug:empty{display:none}.gsug button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:48px;padding:8px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.gsug b{font-size:16.5px;color:var(--mar)}.gsug small{font-size:13.5px;color:var(--mute)}.gsug p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.gsug .ok{color:#0B6E39;font-weight:600;font-size:15px}html.dark .gsug .ok{color:#7ad9a3}
+.gnahi{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+/* फ़ुटर: नाम, नंबर, WhatsApp */
+.foot p{margin:0}.foot .fsk{margin-top:10px;line-height:1.5}.foot .fsk b{display:block;font:400 25px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:#FFE9B4}
+.foot .fbt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin:13px 0 5px}.foot a.fwb{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:23px;background:#0E7A3E;color:#fff;font-size:16px;font-weight:700;text-decoration:none}.foot .fwb .ic{width:21px;height:21px;color:#fff}.foot a.ftl{padding:11px 4px;font-size:17px;font-weight:600;letter-spacing:.3px;text-decoration:none}
+.foot .fln{display:flex;justify-content:center;gap:26px;font-size:14px}.foot .fln a{padding:10px 4px}
+html.bw .foot .fsk b,html.bw .foot a{color:#000}html.bw .foot a.fwb{background:#fff;border:2px solid #000}html.bw .foot .fwb .ic{color:#000}
+/* काग बापू: वीडियो सामने */
+button.yt.kgs.kgv{position:relative;display:block;width:min(100%,340px);padding:0;margin:9px 0 3px;border-radius:12px;overflow:hidden;box-shadow:var(--sh);background:#3a130a}.kgv img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}button.kgv .pb{position:absolute;left:auto;top:auto;margin:0;right:8px;bottom:8px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(40,10,4,.82);color:#fff}.kgv .pb .ic{width:19px;height:19px}.kgv span{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:10px;background:rgba(40,10,4,.82);color:#fff;font-size:13.5px}
+.gh.lipi{margin:26px 0 10px;text-align:center}
+/* परिचय: उद्देश्य पहले */
+.udp{padding-top:4px}.uds .udm{margin:6px 0 14px;padding:16px 15px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font:400 21px/1.5 Yatra,"Noto Sans Devanagari",sans-serif;color:var(--mar)}
+.pvn{display:flex;align-items:center;gap:14px;margin:4px 0 8px}.pvn img{flex:none;width:92px;height:92px;border-radius:10px;object-fit:cover}.pvn p{margin:0;font-size:15.5px;line-height:1.55}.pvn b{display:block;font-size:19px;color:var(--mar)}
