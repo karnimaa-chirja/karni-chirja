@@ -14,7 +14,9 @@ from kist import R, K, nf, paath, kosh
 ANK = str.maketrans("०१२३४५६७८९૦૧૨૩૪૫૬૭૮૯", "0123456789" * 2)
 CHHOTE = set("का के की को से में पर ने वाला वाली वाले हे है और या एक करने होना करना हुआ हुई किया लिए यानी नाम माँ माता देवी".split())
 def shabd(s): return {re.sub("[ािीुूेैोौंँः़]+$", "", nf(x)) for x in re.findall(r"[^\s,;()\"]+", s) if x not in CHHOTE}
+def hisse(s): return {nf(x).strip() for x in re.split(r"[,;/]|यानी", s.replace("शायद", "")) if x.strip()}
 def milta(a, b):
+    if hisse(a) & hisse(b): return True  # v174: "माँ", "की", "एक" जैसे छोटे अर्थ, जिन्हें shabd() छोड़ देता है
     A, B = shabd(a), shabd(b)
     return any(x == y or (min(len(x), len(y)) > 2 and (x[:3] == y[:3])) for x in A for y in B)
 
@@ -39,7 +41,26 @@ def sudhar(sf, F):
         if mila != 1: bh.append(f"{k}: पुराना {mila} बार मिला: {a[:50]}")
     if bh: sys.exit("✗ कुछ नहीं बदला:\n" + "\n".join(bh))
     for f, L in T_.items(): Path(f).write_text("\n".join(L), encoding="utf-8")
-    print(f"✓ {len(S)} सुधार, {len({x[0] for x in S})} छंद")
+    print(f"✓ {len(S)} सुधार, {len({x[0] for x in S})} छंद"); chihn(F)
+
+
+def chihn(F):
+    """v174: कठिन शब्द का ' वैसा करो जैसा छंद में छपा है (’ या ‘), ताकि "देख'र" कटकर "देख" न बने"""
+    paath.load(R, kosh.LOC); n = 0
+    for f in F:
+        L = Path(f).read_text(encoding="utf-8").split("\n"); cur = None
+        for j, l in enumerate(L):
+            if l.startswith("=== "): cur = int(l[4:].split()[0]); C = T.chhand_of(cur); continue
+            q = l.split("|")
+            if len(q) < 3 or "'" not in q[2]: continue
+            P = "\n".join(C.get(q[0], ([""],))[0]); W = q[2].split("; ")
+            for m, w in enumerate(W):
+                a, _, b = w.partition("=")
+                for c in "’‘´`":
+                    if "'" in a and a not in P and a.replace("'", c) in P: W[m] = a.replace("'", c) + "=" + b; n += 1; break
+            q[2] = "; ".join(W); L[j] = "|".join(q)
+        Path(f).write_text("\n".join(L), encoding="utf-8")
+    print(f"✓ {n} शब्दों का चिह्न छंद जैसा")
 
 
 if __name__ == "__main__":
