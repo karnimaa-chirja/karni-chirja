@@ -688,3 +688,42 @@ button.yt.kgs.kgv{position:relative;display:block;width:min(100%,340px);padding:
 .foot{margin-top:34px;padding-top:calc(min(100vw,860px)*.1116 + 30px)}.foot::before{top:0;left:calc(50% - 50vw);right:calc(50% - 50vw);height:calc(min(100vw,860px)*.1116);background:url(/img/roop/dhora.webp) center/min(100vw,860px) 100% repeat-x var(--bg);transform:none}
 html.dark .foot::before,html.dark .mj .ar::after,html.dark .dwr a{opacity:1;filter:brightness(.82)}
 html.bw .mj .ar::after,html.bw .sech::after{display:none}html.bw .prr .prg,html.bw .prg.sm{background:#fff;border:2px solid #000}html.bw .prg svg{fill:none;stroke:#000}html.bw .mj .ar>*{inset:0;left:0;top:0;width:100%;height:100%}html.bw .dwr a{background:#fff;border:2px solid #000;aspect-ratio:auto;padding:14px}html.bw .dwr b{color:#000}
+
+/* ==================== v179: धरोहर का रूप (विक्रम जी के नमूने और भंडार से) ==================== */
+:root{--wall:#6E1018}html:not(.dark):not(.bw){--bg:#F9EED6;--card:#FFFBF1;--ink:#2A0F0A;--mute:#5E4636;--line:#E7D3A6;--tek:#F7E3B8;--mar:#7A1218;--on:#7A1218;--gold:#C9952B;--sh:0 0 0 1px #DEC58D,0 3px 10px -4px rgba(90,50,10,.22)}
+html.dark:not(.kin){--wall:#3E0A0F}
+html:not(.bw):not(.kin) .top{background:radial-gradient(130% 160% at 50% 0,rgba(190,50,50,.42),transparent 62%),var(--wall)}
+/* शीर्षक: लाल पट्टी, सोने की किनारी और बूटी */
+.sech{gap:8px}
+html:not(.bw):not(.kin) .sech h2,html:not(.bw):not(.kin) :is(.wrap,.uds,[data-lp])>.sec{flex:0 1 auto;width:fit-content;max-width:calc(100% - 8px);box-sizing:border-box;margin-left:-4px;padding:0 2px;border:solid transparent;border-width:9px 33px;border-image:url(/img/roop/patti.webp) 20 66 fill/9px 33px stretch;color:#FFE9B8;font-size:18.5px;line-height:1.24;text-shadow:0 1px 2px rgba(0,0,0,.5);text-wrap:balance}
+html:not(.bw):not(.kin) :is(.sech h2,:is(.wrap,.uds,[data-lp])>.sec) small{color:#F4CF83}
+html:not(.bw):not(.kin) .sech::before{content:"";order:1;flex:1 1 0;min-width:0;height:1px;background:linear-gradient(90deg,#C9952B,transparent)}.sech a{order:2;flex:none}
+html.dark :is(.sech h2,:is(.wrap,.uds,[data-lp])>.sec){filter:brightness(.86)}
+html:not(.bw):not(.kin) .wrap>.sec+.intro{margin-top:2px}
+/* माँ का लाल झरोखा: भीतर असली फ़ोटो, नीचे नाम की पट्टी */
+.mj{width:158px}.mj .ar,.mjg .ar{aspect-ratio:236/272}.mj .ar::before{inset:28% 21% 11%}.mj .ar>*{left:20.5%;top:20%;width:59%;height:69%}.mj .ar::after{background-image:url(/img/roop/jharokha-lal.webp)}
+html:not(.bw):not(.kin) .mj b{position:relative;z-index:1;margin:-9px 6px 0;padding:4px 6px 5px;border-radius:7px;background:radial-gradient(#8E1A21,#5C0B12);box-shadow:0 0 0 1px #5C0B12,0 0 0 2.5px #E2B04E,0 3px 6px rgba(60,10,0,.35);color:#FFE9B8;font-size:16px}.mj small{margin-top:7px;font-size:13px}
+.hs:has(>.mj){contain-intrinsic-size:auto 236px}.mjg{grid-template-columns:repeat(2,1fr)}@media(min-width:600px){.mjg{grid-template-columns:repeat(4,1fr)}}
+/* ऊपर साँझ, गढ़ और ऊँट */
+.saanjh{height:62px;margin:0 -12px 12px;background:url(/img/roop/saanjh.webp) 50% 0/auto 100%;background-size:cover;border-bottom:2px solid #C98F2B}
+html.bw .saanjh,html.kin .saanjh{display:none}html.dark .saanjh{filter:brightness(.7)}
+/* लिपि का एक बटन: जयकारे के नीचे, पारदर्शी */
+:root{--hd:64px;--hd0:64px}.top{grid-template-rows:42px 19px}.top .jai{grid-area:1/3}.top>.back,.top>.hacc,.top>.happ,.top>.hz{grid-row:1/3!important;align-self:center}
+.lpb{grid-area:2/3;justify-self:center;align-self:start;position:relative;display:inline-flex;align-items:center;gap:6px;height:19px;padding:0 9px 0 3px;border:1px solid rgba(255,217,138,.75);border-radius:10px;background:none;color:#FFF3D6;font:600 12.5px/17px "Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lpb::after{content:"";position:absolute;inset:-6px -14px -10px}.lpb i{position:relative;width:23px;height:13px;border-radius:7px;background:rgba(255,255,255,.3)}.lpb i::after{content:"";position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff}
+.lpb[aria-pressed=true] i{background:#F0C25C}.lpb[aria-pressed=true] i::after{left:12px;background:#5C0B12}.lpb:focus-visible{outline:2px solid var(--haldi)}
+html.bw .lpb{color:#000;border:1.5px solid #000}html.bw .lpb i{background:#000}html.bw .lpb[aria-pressed=true] i::after{background:#fff}
+@media (max-height:480px) and (orientation:landscape){:root{--hd:46px;--hd0:46px}.top{grid-template-rows:42px}.lpb{grid-area:1/3;align-self:center}}
+/* मुख्य मेन्यू वाला रेगिस्तान कलाकारों के पीछे भी */
+html:not(.bw):not(.kin) .wal{background:linear-gradient(rgba(60,8,22,.62),rgba(92,24,18,.5) 45%,rgba(70,20,8,.68)),url(/img/patra/ret.webp) center 40%/cover}
+html:not(.bw):not(.kin) .foot{background:radial-gradient(100% 60% at 50% 0,rgba(190,50,50,.35),transparent),var(--wall)}
+.snk{margin:16px -12px;padding:26px 14px 30px;background:linear-gradient(rgba(60,8,22,.15),transparent),url(/img/patra/ret.webp) center 38%/cover #C4703F}.snk>div{padding:20px 20px 16px;border-radius:7px;background:linear-gradient(90deg,#D3A95C,#FBE3AC 14px,#FFEFC9 50%,#FBE3AC calc(100% - 14px),#D3A95C);box-shadow:0 -7px 0 -1px #8A4E14,0 -10px 0 0 #D79A3C,0 7px 0 -1px #8A4E14,0 10px 0 0 #D79A3C,0 16px 26px rgba(40,10,0,.45);color:#3E0A0C}
+.snk h3{margin:0 0 4px;text-align:center;font:400 24px/1.3 Yatra,"Noto Sans Devanagari",sans-serif;color:#6E1018}.snk ol{list-style:none;margin:0;padding:0}.snk li{padding:11px 0;font-size:16px;line-height:1.6}.snk li+li{border-top:1px solid rgba(120,64,10,.3)}.snk li b{display:block;font:400 20px/1.35 Yatra,"Noto Sans Devanagari",sans-serif;color:#7A1218}
+.udm.udz{text-align:center}html.bw .snk,html.kin .snk{background:none;padding:0 12px}html.bw .snk>div,html.kin .snk>div{background:none;box-shadow:none;border:1px solid currentColor;color:inherit}html.bw .snk *,html.kin .snk *{color:inherit}html.dark .snk{filter:brightness(.85)}
+.lpq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lpq b{flex:0 0 100%;font-size:16px}.lpq button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);font:600 16px/1 "Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;cursor:pointer}.lpq button[aria-checked=true]{background:var(--on);color:#fff}
+:root{--nam:38px}.top .tt{padding-top:3px}
+html.naam body:has(.mukh):has(.hub) .top .tt{opacity:0}
+/* ★ वाला पाठ: पीली झलक और बुलावा */
+.sgb{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 12px;padding:9px 13px;border:0;border-radius:14px;background:linear-gradient(100deg,var(--sp),var(--sp2));box-shadow:0 0 0 2px #FFCF3F,0 4px 12px rgba(60,20,110,.35);color:#fff;font-family:inherit;text-align:left;cursor:pointer}.sgb>i{font:normal 25px/1 system-ui;color:#FFCF3F;animation:sgt 1.6s ease-in-out infinite}.sgb>span{flex:1;min-width:0}.sgb b{display:block;font:400 19px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.sgb small{font-size:13.5px}.sgb .ic{width:38px;height:38px;padding:10px;box-sizing:border-box;border-radius:50%;background:#FFCF3F;color:#33140A;fill:currentColor;stroke:none}@keyframes sgt{50%{transform:scale(1.22)}}
+.ln.sgl{border-radius:7px;background:linear-gradient(90deg,#FFCF3F 50%,transparent 50%) 100% 0/200% 100%;animation:sgl 1.4s linear forwards}html.dark .ln.sgl{color:#2A0F0A}@keyframes sgl{to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sgb>i,.ln.sgl{animation:none}}html.bw .sgb{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html.bw .sgb *{color:#000}html.bw .sgb .ic{background:#fff;box-shadow:0 0 0 2px #000}

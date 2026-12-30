@@ -387,10 +387,10 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
     cards = []
     for s in sants:
         _st = s.name.replace("महात्मा ", "").replace(" जी", "").strip().split()[0]  # दूसरे कवि के पन्ने में रखी, पर इन्हीं की लिखी पुस्तक भी गिनें (कवि-पेज जैसी गिनती)
-        _nm = [b.d["शीर्षक"] for b in s.books] + [b.d["शीर्षक"] for x in sants if x is not s for b in x.books if not b.parent and _st in b.d.get("रचयिता", "")] + ADHIK_NAAM.get(s.id, [])
-        cards.append(KR.patt(f"/sahitya/{s.id}/", portrait(s, "sp"), s.name, s.id, f"{len(_nm)} रचनाएँ" if len(_nm) > 1 else "1 रचना", _nm))
+        _nm = [(b.d["शीर्षक"], b.base) for b in s.books] + [(b.d["शीर्षक"], b.base) for x in sants if x is not s for b in x.books if not b.parent and _st in b.d.get("रचयिता", "")] + ADHIK_NAAM.get(s.id, [])
+        cards.append(KR.kard(f"/sahitya/{s.id}/", portrait(s, "sp"), s.name, s.id, f"{len(_nm)} रचनाएँ" if len(_nm) > 1 else "1 रचना", _nm))
     for u_, n_, t_ in AUR:
-        cards.append(KR.patt(u_, KR.tamga(cls="sp"), n_, n_, t_))
+        cards.append(KR.kard(u_, KR.tamga(cls="sp"), n_, n_, t_))
     # v29: हरिरस और देवियांण — हमेशा सबसे ऊपर (विक्रम जी: "ये सबसे महत्वपूर्ण, इन्हें आगे बढ़ाना है")
     if TEESRA: cards.insert(3, TEESRA)  # v80: ईसरदास जी, चंद बरदाई और गुरुदेव सोहनदान जी के बाद काग बापू
     FEAT = ("hariras", "deviyaan")

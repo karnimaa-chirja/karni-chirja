@@ -13,6 +13,16 @@ KH, ROOT_, MUKH = {}, [None], {}
 def load(ROOT):
     if not KH: KH.update(json.loads((ROOT / "data/sangrah/khyati.json").read_text(encoding="utf-8"))); ROOT_[0] = ROOT
     return KH
+def sp_pate():
+    """v179 (निर्देश 6): जिन रचनाओं में पाठ आवाज़ के साथ चलता है, उनके पते; सूची में उन पर बैंगनी ★"""
+    if not SPP:
+        SPP.update({"/sahitya/isardas-ji/hariras/", "/sahitya/isardas-ji/deviyaan/"}); f = ROOT_[0] / "data/chhand-samay/samay.json"
+        if f.exists():
+            import paath
+            for x in json.loads(f.read_text(encoding="utf-8")).values(): SPP.add(paath.pata(int(x["i"][2:])) if x["i"].startswith("k/") else f'/sahitya/{x["i"]}/')
+    return SPP
+SPP = set()
+def tara(u): return '<i class="stx" title="सुनते हुए पढ़िए">★</i>' if ROOT_[0] and u in sp_pate() else ""
 def khyati(k): return KH.get(k) or KH.get("k:" + k) or ["", ""]
 def tamga(svg="", cls="sp"):
     """जिनकी तस्वीर नहीं: अकेला अक्षर नहीं, उनके विषय का सुनहरा चिह्न"""
@@ -26,9 +36,13 @@ def saaf(t, nm=""):
     return " – ".join(K).strip(" :।") or t
 
 
+def badi(c):
+    """v179: कार्ड और पट्ट पर कटा हुआ छोटा चेहरा नहीं, पूरी तस्वीर (400×500)"""
+    m = re.search(r"/img/purani/([\w-]+)-chehra\.webp", c)
+    return re.sub(r'width="240" height="240"', 'width="400" height="500"', c.replace(m[0], f"/img/purani/{m[1]}-s.webp")) if m and ROOT_[0] and (ROOT_[0] / f"assets/purani/{m[1]}-s.webp").exists() else c
 def patta(naam, chehra, kis, kal="", ginti="", x="", pata="", kaam=()):
     """सम्मान-पट्ट: गहरी लकड़ी पर सुनहरे अक्षर"""
-    u, y, *z = khyati(kis); kal = kal or (z[0] if z else "")
+    chehra = badi(chehra); u, y, *z = khyati(kis); kal = kal or (z[0] if z else "")
     if pata:  # v143: कवि को आगे पहुँचाने का बटन; चित्र सुनहरे अक्षरों वाला (app.js pothiPhoto)
         sx = "\n".join(z for z in (khyati(kis)[0], khyati(kis)[1], " · ".join(y_ for y_ in (kal, ginti) if y_), ("मुख्य रचनाएँ: " + ", ".join(kaam[:4])) if kaam else "") if z)
         x += f'<div class="pts noprint" data-su="{pata}" data-st="{e(naam)}" data-sx="{e(sx)}"><button type="button" data-sh="sheet">{ui.ic("share")} इनकी वाणी आगे पहुँचाइए</button></div>'
@@ -38,11 +52,16 @@ def patt(u, chehra, naam, kis, ginti="", rachna=(), cls=""):
     """सूची में कवि का छोटा ताम्रपत्र. cls "kh" = चौकोर (तीन की कतार): नाम, मुख्य रचना; फ़ोटो सिर्फ़ असली"""
     if cls == "kh": return f'<a class="kpt kh{" lb" if len(naam) > 17 else ""}" href="{u}">{"" if "pk" in chehra.split(">")[0] else chehra}<span><b>{re.sub(r"(\S+ (?:जी|बाई))(?=\s|$)", r'<span class="nw">\1</span>', e(naam))}</b>' + (f'<em>{e(rachna[0])}</em>' if rachna else "") + '</span></a>'
     return f'<a class="kpt {cls}" href="{u}">{chehra}<span><b>{e(naam)}</b>' + (f'<em>{e(khyati(kis)[0])}</em>' if khyati(kis)[0] else "") + f'<small>{e(ginti)}{" · " + e(", ".join(rachna[:3])) + (" …" if len(rachna) > 3 else "") if rachna else ""}</small></span></a>'
+def kard(u, chehra, naam, kis, ginti="", rachna=()):
+    """v179: कवि का पूरा कार्ड (निर्देश 15, 18): बड़ी फ़ोटो या बीच में नाम, सुनहरे अक्षर, और नीचे खिसकने वाली रचनाएँ जो सीधे खुलें. rachna: [(नाम, पता)]"""
+    chehra = badi(chehra); pk = "pk" in chehra.split(">")[0]; R = list(dict.fromkeys(rachna))
+    return (f'<article class="kvc{" bn" if pk else ""}"><a class="kvh" href="{u}">{"" if pk else chehra}<span><b>{e(naam)}</b>' + (f'<em>{e(khyati(kis)[0])}</em>' if khyati(kis)[0] else "") + (f'<small>{e(ginti)}</small>' if ginti else "") + '</span></a>'
+            + (f'<div class="kvr">{"".join(f"""<a{' class="kvp"' if tara(w) else ""} href="{w}">{tara(w)}{e(t)}</a>""" for t, w in R[:12])}{f"""<a class="kvs" href="{u}">सब {len(R)} ›</a>""" if len(R) > 12 else ""}</div>' if R else "") + '</article>')
 def dibba(naam, andar, cls=""): return f'<details class="kdx prc {cls}"><summary>{naam}</summary><div class="prd">{andar}</div></details>' if andar.strip() else ""
 
 
 def pothi(t, u, chhota="", bada=False):
-    n = len(t); return f'<a class="po" href="{u}"><span class="pn ch{" lm" if n > 22 else ""}"><b>{e(t if n <= 48 else t[:46].rsplit(" ", 1)[0] + "…")}</b></span>' + (f'<small>{e(chhota)}</small>' if chhota else "") + '</a>'
+    n = len(t); return f'<a class="po{" pos" if tara(u) else ""}" href="{u}">{tara(u)}<span class="pn ch{" lm" if n > 22 else ""}"><b>{e(t if n <= 48 else t[:46].rsplit(" ", 1)[0] + "…")}</b></span>' + (f'<small>{e(chhota)}</small>' if chhota else "") + '</a>'
 def almari(L, naam="", n=0, ids=""):
     """सुनहरी पोथियों की अलमारी: L = pothi() की सूची"""
     if not L: return ""

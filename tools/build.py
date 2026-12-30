@@ -282,6 +282,7 @@ def dcirc(t):
     return f'<span class="dn"><i>श्री</i><b>{e(mid)}</b>' + ('<i>माँ</i>' if t != "माताजी" else "") + '</span>'
 
 JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>'
+LPB = '<button class="lpb hindi noprint" type="button" aria-pressed="false" aria-label="पूरी साइट गुजराती लिपि में देखें"><i></i><b>ગુજરાતી</b></button>'  # v179: लिपि का एक ही बटन; app.js JAI में यही रूप
 FOOT = ('<div class="foot"><span class="fj">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</span><p class="fsk">संकलन एवं सेवा<b>विक्रम चारण</b>बाड़मेर (राजस्थान)</p>'  # v156: नाम, नंबर और WhatsApp का बटन हर पेज पर (एडमिन का दरवाज़ा यहाँ नहीं, सिर्फ़ परिचय में: v157)
         '<p class="fbt"><a class="fwb" href="https://wa.me/919509553600?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A5%80%20%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%BE%2C%20%E0%A4%9A%E0%A4%BF%E0%A4%B0%E0%A4%9C%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%B5%3A%20">' + ui.ic("wa") + 'WhatsApp करें</a><a class="ftl" href="tel:+919509553600">9509553600</a></p>'
         '<p class="fln"><a href="/about/">परिचय</a></p></div>')
@@ -331,7 +332,7 @@ def page(path, title, desc, body, extra_head="", og=None):
     body = _NB.sub(r'\1\2<span class="nb">\3</span>\4</span>', body)  # v54: "॥४॥" अपने आख़िरी शब्द के साथ ही रहे
     body = _re0.sub(r'<div class="hz">.*?</div>', lambda m: HZH if path == "/" else HZ, body, count=1)  # v40: हर पेज की ऊपर की पट्टी एक जैसी
     if '<header class="top' in body:  # v99: जयकारा सबसे ऊपर बीच में; बाएँ दो बटन, बीच में नाम, दाएँ बटन
-        body = body.replace(JAI, '', 1); i_ = body.index('<header class="top'); j_ = body.index('>', i_) + 1; body = body[:j_] + JAI + body[j_:]
+        body = body.replace(JAI, '', 1); i_ = body.index('<header class="top'); j_ = body.index('>', i_) + 1; body = body[:j_] + JAI + LPB + body[j_:]
         body = body.replace('<span class="logo">माँ</span>', HACC + HAPP, 1) if path == "/" else _re0.sub(r'(<a class="back"[^>]*>[^<]*</a>)', lambda m: m[1] + HACC, body, count=1)
     body = _patti.kaato(body, OUT)  # v140: लंबी पट्टी के पहले 9 कार्ड पेज में, बाकी खिसकाने पर
     if _re0.search(r'class="?hsub', body):
@@ -352,7 +353,7 @@ def page(path, title, desc, body, extra_head="", og=None):
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(stt)}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{canon}"><meta name="theme-color" content="#8C2F1B">
+<link rel="canonical" href="{canon}"><meta name="theme-color" content="#6E1018">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(ot)}"><meta property="og:description" content="{e(od)}"><meta property="og:url" content="{canon}">{ogt}<meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="hi_IN">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="alternate" type="application/atom+xml" title="{NAME}: नई रचनाएँ" href="/feed.xml">
@@ -1062,12 +1063,17 @@ _hz = lambda n: f"{n // 1000 * 1000:,}" if n > 3000 else f"{n:,}"
 _KR = kosh.load(ROOT)["rows"]
 page("/about/", f"परिचय और उद्देश्य | {NAME}", "विक्रम चारण, पुत्र श्री कुंपदान जी मूहड़, गाँव धारोई, बाड़मेर। करणी माँ की चिरजाओं और डिंगल साहित्य का निःशुल्क संकलन: प्रेरणा और उद्देश्य।",
      f'<header class="top"><a class="back" href="/" aria-label="मुख्य">‹</a><div class="tt">{JAI}<h1>परिचय</h1></div>{HZ}</header>'
-     f'<div class="wrap" id="about-tpl"><div class="uds udp"><h2 class="sec">उद्देश्य</h2><p class="udm">माँ भगवती का गुणगान हर जगह हो, और हम अपनी धरोहर, अपने प्राचीन साहित्य से बिना किसी रोक-टोक के जुड़ सकें।</p>'
-     '<p>चारण साहित्य महासागर के समान है। जितना गहरा उतरिए, उतना ही और गहरा मिलता है। यह सारा साहित्य हर व्यक्ति के मोबाइल में हो, ताकि माँ की आराधना बिना किसी बंधन और रुकावट के हो सके।</p>'
-     f'<p>आज यहाँ {len(D)} चिरजाओं के बोल हैं, हर एक अपने पक्के नंबर के साथ, ताकि जागरण में नंबर बोलते ही सब वही चिरजा खोल लें। {_hz(len(ALLB))} से ज़्यादा वीडियो माँ और गायक के नाम से जुड़े हैं। हरिरस और देवियांण समेत पुराने कवियों की {len(_books) + len(sangrah.RC)} मूल रचनाएँ और ज्ञान-कोश की {len(_KR):,} रचनाएँ व लेख एक ही जगह हैं। {len(SY)} चिरजाओं में गायक गाता है और पंक्ति साथ-साथ चलती है।</p>'
-     '<p>कवि का मूल पाठ जैसा स्रोत में मिला, वैसा ही रखा है। छंद के नीचे सरल अर्थ और कठिन शब्द जोड़ते जा रहे हैं, और हर रचना पर उसके कवि और स्रोत का नाम रहता है।</p><p>यह सेवा पूरी तरह निःशुल्क है, और हमेशा रहेगी।</p>'
+     f'<div class="wrap" id="about-tpl"><div class="uds udp"><h2 class="sec">हमारा उद्देश्य</h2><p class="udm">माँ भगवती का गुणगान जन-जन तक पहुँचे और हमारी प्राचीन साहित्यिक धरोहर आने वाली पीढ़ियों तक सुरक्षित रहे।</p>'
+     '<section class="snk"><div><h3>हमारे पाँच संकल्प</h3><ol><li><b>माँ का गुणगान, हर कंठ तक</b>जागरण हो या घर का आँगन, चिरजा के बोल हर भक्त के हाथ में हों।</li><li><b>कवि का शब्द, ज्यों का त्यों</b>पुरखों का एक-एक अक्षर अनमोल है। उसे बदलने का अधिकार हमें नहीं।</li><li><b>ज्ञान, बिना किसी रोक के</b>हर छंद के साथ उसका अर्थ और प्रसंग, ताकि आज की पीढ़ी भी उसका रस पाए।</li><li><b>रचना जिसकी, सम्मान उसी का</b>हर रचना पर उसके कवि और स्रोत का नाम रहे।</li><li><b>राजस्थान और गुजरात, एक परिवार</b>देवनागरी हो या गुजराती, वाणी एक है और भक्ति भी एक।</li></ol></div></section>'
+     '<p>चारण साहित्य केवल शब्दों का संग्रह नहीं, हमारी आस्था, संस्कृति, इतिहास और आध्यात्मिक चेतना का अनमोल भंडार है। हमारा प्रयास है कि इस अमूल्य विरासत का प्रत्येक मोती सरलता से सबके लिए उपलब्ध हो।</p>'
+     f'<p>आज इस मंच पर {len(D)} चिरजाओं के बोल क्रमबद्ध रूप से उपलब्ध हैं, ताकि जागरण और भक्ति के अवसर पर हर कोई आसानी से अपनी मनचाही चिरजा खोज सके। {_hz(len(ALLB))} से अधिक वीडियो माँ भगवती और लोकगायकों की भक्ति-परंपरा से जुड़े हैं।</p>'
+     f'<p>महात्मा ईसरदास जी की हरिरस, देवियांण सहित प्राचीन कवियों की {len(_books) + len(sangrah.RC)} मूल रचनाएँ तथा ज्ञानकोश की {len(_KR):,} रचनाएँ और लेख एक ही स्थान पर संकलित हैं।</p>'
+     '<p>हमारा विशेष प्रयास है कि कवियों की मूल रचनाओं को यथासंभव उनके मूल स्वरूप में सुरक्षित रखा जाए। प्रत्येक रचना के साथ कवि और उपलब्ध स्रोत का उल्लेख हो, ताकि साहित्य की प्रामाणिकता बनी रहे।</p>'
+     f'<p>चिरजाओं के गायन को सहज बनाने के लिए {len(SY)} चिरजाओं में गायक के स्वर के साथ पंक्तियाँ भी क्रमशः दिखाई देती हैं।</p>'
+     '<p>यह मंच किसी व्यावसायिक उद्देश्य से नहीं, बल्कि माँ भगवती की आराधना, साहित्य संरक्षण और समाज की सांस्कृतिक सेवा के लिए समर्पित है।</p><p>यह सेवा पूर्णतः निःशुल्क है और सदैव निःशुल्क रहेगी।</p>'
+     '<p class="udm udz">माँ की महिमा गूँजती रहे, साहित्य की ज्योति जलती रहे।</p>'
      '<h2 class="sec">संकलनकर्ता</h2><div class="pvn"><img src="/img/patra/vikram.webp" width="560" height="560" alt="विक्रम चारण" loading="lazy"><p><b>विक्रम चारण</b>पुत्र श्री कुंपदान जी मूहड़<br>गाँव धारोई, जिला बाड़मेर, राजस्थान</p></div>'
-     '<p>इस काम की प्रेरणा मुझे अपने दादोसा श्री मूलदान जी मूहड़ और दादीसा श्रीमती हेम कंवर (चालकना) से मिली। महात्मा ईसरदास जी का ध्यान करते हुए इसमें अपना छोटा-सा योगदान दे रहा हूँ।</p><p class="adl"><a href="/sankalankarta/" rel="nofollow">एडमिन लॉगिन</a></p>'
+     '<p>इस परम पुनीत कार्य की प्रेरणा मुझे अपने पूज्य दादोसा श्री मूलदान जी मूहड़ और पूज्य दादीसा श्रीमती हेम कंवर (चालकना) से मिली। महात्मा ईसरदास जी का स्मरण करते हुए, माँ की इस सेवा में अपना छोटा-सा योगदान अर्पित कर रहा हूँ।</p><p class="adl"><a href="/sankalankarta/" rel="nofollow">एडमिन लॉगिन</a></p>'
      f'<h2 class="sec">सुझाव और संपर्क</h2><p>आपके पास कोई चिरजा, छंद, पुरानी पोथी या तस्वीर हो, या पाठ में कोई भूल दिखे, तो WhatsApp पर भेजिए। आपका नाम लेकर उसे यहाँ जोड़ेंगे।</p><a class="btn go" href="https://wa.me/919509553600">{ui.ic("wa")} WhatsApp: 9509553600</a></div>'
      f'<details class="box rintro" id="suraksha"><summary>सुरक्षा और दूसरी जानकारी</summary><h2 class="sec">आपकी जानकारी की सुरक्षा</h2><p>खाता बनाना आपकी मर्ज़ी है। खाते में आपका शुभ नाम, गाँव और मोबाइल नंबर रहता है, ताकि फ़ोन बदलने पर भी आपकी पसंद और प्लेलिस्ट सुरक्षित रहे। मोबाइल नंबर आपकी पहचान है और PIN आपका ताला: कोई दूसरा आपका नंबर डालकर आपकी जानकारी नहीं देख सकता। यह जानकारी संकलनकर्ता विक्रम चारण के पास रहती है, जो समाज, जागरण व नई रचनाओं की सूचना के लिए आपसे संपर्क कर सकते हैं; यह किसी और को बेची या दी नहीं जाती। "मेरा खाता" में जाकर आप कभी भी अपना खाता और सारी जानकारी हमेशा के लिए मिटा सकते हैं।</p>'
      + ('<p>साइट को बेहतर बनाने के लिए Google Analytics से गिनती होती है (कितने लोग आए, कौन-सी रचना पढ़ी गई)। आपका नाम या नंबर नहीं लिया जाता।</p>' if GA_HEAD else '') + PHOTOC + f'<p><b>{CREDIT}</b></p><p>पाठ जैसे स्रोत पुस्तिका में मिला, वैसा ही रखा गया है। कवियों की रचनाएँ उन्हीं की हैं।</p></details>{FOOT}</div>')
@@ -1102,7 +1108,7 @@ def vsun(v):
     if v not in _vb: return f'<div class="kc">{kosh.ytbtn(v)}</div>'
     b_, r_ = _vb[v]; return f'<div class="kc">{vtile(b_, r_, r_[2])}<span class="kmeta"><a href="/kalakar/{r_[1]}/">इनके सब वीडियो ›</a></span></div>'
 SANG = sangrah.build(ROOT, OUT, page, JAI, FOOT, img, SITE, {sl: MDN(nm) for nm, sl in MORDER}, vsun, vpatti)
-for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.po(r_, False, True) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [r_["शीर्षक"] for r_ in sangrah.KRC[k_]]
+for k_ in sangrah.PEHLE: sahitya.ADHIK[k_], sahitya.NICHE[k_], sahitya.ADHIK_NAAM[k_] = [sangrah.po(r_, False, True) for r_ in sangrah.KRC[k_]], sangrah.TUK[k_], [(r_["शीर्षक"], sangrah.base(r_)) for r_ in sangrah.KRC[k_]]
 _sr = [r_ for r_ in kosh.load(ROOT)["rows"] if "सोहनदान जी सिढायच" in r_["p"] and sangrah.nahi(r_)]
 for k_ in ("chand-bardai", "mahadan-ji", "sohandan-ji"): sahitya.NICHE[k_] = vpatti(f"/sahitya/{k_}/")
 _ga = [(b_, r_) for i_, (b_, r_) in _vb.items() if r_[1] == "sohandanratariya"]  # v153: गुरुदेव की अपनी आवाज़, उनके चैनल और एल्बम से

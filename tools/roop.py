@@ -31,3 +31,19 @@ if __name__ == "__main__":
     d = np.array(A.crop((0, 1402, 1024, 1516))).astype(np.float32); h, w = d.shape[:2]; hsv = cv2.cvtColor(d.astype(np.uint8), cv2.COLOR_RGB2HSV)  # आसमान आर-पार: काग़ज़ जैसा उजला-फीका हिस्सा
     al = np.clip((cv2.GaussianBlur(hsv[..., 1].astype(np.float32), (0, 0), .8) - 62) / 34, 0, 1); al[:34, :840] = 0
     rakho(Image.fromarray(np.dstack([d, al * 255]).astype(np.uint8)), "dhora", 860, 44)
+
+
+def jharokha_lal():
+    """v179: भंडार का लाल झरोखा (jharokha-26): भीतर पारदर्शी ताकि माँ की असली फ़ोटो दिखे; घंटियाँ हटाई हुईं (विक्रम जी को पसंद नहीं)"""
+    from collections import deque
+    from PIL import ImageFilter
+    R = O.parent.parent.parent / "saamagri/chitr"; im = Image.open(R / "jharokha-26.webp").convert("RGBA"); W, H = im.size; px = im.load(); q = deque([(W // 2, H // 2)]); seen = set(q); chhed = Image.new("L", (W, H), 0)
+    while q:
+        x, y = q.popleft(); r, g, b, a = px[x, y]; m = max(r, g, b)
+        if a and not (m > 118 and (m - min(r, g, b)) / m < .5): continue
+        chhed.putpixel((x, y), 255)
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if W * .17 < n[0] < W * .83 and H * .2 < n[1] < H * .9 and n not in seen: seen.add(n); q.append(n)
+    chhed = chhed.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(.7)); a = np.array(im); a[..., 3] = np.minimum(a[..., 3], 255 - np.array(chhed))
+    a[96:128, :19, 3] = 0; a[96:128, W - 19:, 3] = 0; a[128:192, :30, 3] = 0; a[128:192, W - 30:, 3] = 0
+    Image.fromarray(a).save(O / "jharokha-lal.webp", quality=80, method=6); print("jharokha-lal", (O / "jharokha-lal.webp").stat().st_size)

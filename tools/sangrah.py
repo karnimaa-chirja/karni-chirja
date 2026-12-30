@@ -379,7 +379,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r, sk, bool(r.get("लिपि"))); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(m.get(x, "") for x in ("g", "h")), *(l for _, l in pg), *arth_paath(r, i)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'{sbt}<div class="ptx"{" data-lp=d" if r.get("लिपि") else ""}>{bh}' + (f'{ui.lipi()}<div class="artg noprint">{ui.arpt().replace("</i>अर्थ<", "</i>हिंदी<")}</div>{seedha(m)}' if r.get("लिपि") else f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'{sbt}<div class="ptx"{" data-lp=d" if r.get("लिपि") else ""}>{bh}' + (f'<div class="artg noprint">{ui.arpt().replace("</i>अर्थ<", "</i>हिंदी<")}</div>{seedha(m)}' if r.get("लिपि") else f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')
@@ -458,7 +458,7 @@ def kavi_sec(pahle=""):
     o = []
     for s, nm in SADI.items():
         L = [k for k in log() if k["सदी"] == s and k["id"] not in PEHLE]
-        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kpl do">' + "".join(KR.patt(kbase(k["id"]), chehra(k), k["नाम"], k["id"], kginti(k), [r["शीर्षक"] for r in sorted(KRC[k["id"]], key=lambda r: -(r.get("छंद") or 0))][:1], cls="kh") for k in L) + '</div>')
+        if L: o.append(f'<h3 class="sdh">{nm} <small>{len(L)} कवि</small></h3><div class="kpl">' + "".join(KR.kard(kbase(k["id"]), chehra(k), k["नाम"], k["id"], kginti(k), [(r["शीर्षक"], base(r)) for r in sorted(KRC[k["id"]], key=lambda r: -(r.get("छंद") or 0))]) for k in L) + '</div>')
     for k in KV.values():  # v82: कई कवियों का संग्रह
         if k.get("संकलन"): o.append(f'<h3 class="sdh">कई कवियों के संग्रह</h3>{cards(KRC[k["id"]], 5, False)}')
     return "".join(o) + kavi_kosh.door() + shodh.door()

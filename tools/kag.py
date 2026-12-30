@@ -2,6 +2,7 @@
 data/kag/kag.json = जीवन, ग्रंथ, रचनाएँ · data/kag/awaz.json = ट्रस्ट के पास रखी 64 रिकॉर्डिंग · data/kag/samuh.json = कौन-सा वीडियो किस पट्टी में · कवि की पहचान data/sangrah/kavi.json ("पेज": "kag").
 वीडियो suno की सूची से, रचनाएँ और लेख ज्ञान-कोश से, जोड़ अपने-आप. शर्त (विक्रम जी, 26-12-2026): साइट निःशुल्क, और आभार व kagsahitya.org हर हाल में रहे (जाँच में पकड़ा जाता है)"""
 import json, re
+from pathlib import Path
 import parche, ui
 import kavi_rup as KR
 from html import escape as e
@@ -101,28 +102,48 @@ def niche(r, m, suno, kosh, K):
     """रचना के नीचे: इसी को सुनिए, ज्ञान-कोश में यही रचना, छपाई की बात"""
     Y = "".join(suno.card(x, True, False) for v in m.get("yt", []) for x in suno.R if x[0] == v); L = [x for i in m.get("lekh", []) for x in K if x["id"] == i]
     return (f'<h2 class="sec" id="sunie">इसी को सुनिए</h2><div class="hs gvs">{Y}</div>' if Y else "") + (kosh.hissa(L, "ज्ञान-कोश में इसी का पाठ", 6) if L else "") + (f'<p class="gsrc kgn">नोट: {e(m["नोट"])}</p>' if m.get("नोट") else "")
+def bhav_pehla(i):
+    """v179: हर रचना का पहला भावार्थ (भूमिका हो तो वही बताती है कि रचना किस पर है)"""
+    o, n = {}, 0
+    for l in (Path(__file__).resolve().parent.parent / f"data/sangrah/bhav/dula-kag/{i}.txt").read_text(encoding="utf-8").splitlines():
+        if l.startswith("@"): n = int(l[1:])
+        elif l.startswith("#") and "|" in l and n not in o and len(l.split("|")[1]) > 12: o[n] = l.split("|")[1].strip()
+    return o
+def chhota(t, n=150):
+    if len(t) <= n: return t
+    k = max(t.rfind(z, 40, n) for z in "।?;"); return t[:k + 1].rstrip(";") if k > 40 else t[:n].rsplit(" ", 1)[0] + "…"
+def jhanki(b, i, m, BH):
+    """सूची का कार्ड: कवि का दिया मूल नाम, भीतर क्या है, और उसी की एक मूल पंक्ति; लिपि ऊपर के एक बटन से"""
+    from gujarati import nagari
+    do = lambda g, tag, c: f'<{tag} class="gu {c}" lang="gu">{e(g)}</{tag}><{tag} class="dvn {c}">{e(nagari(g))}</{tag}>'
+    saaf = lambda t: re.sub(r"[\W\d_]", "", t)
+    git = [x for x in m["p"] if "l" in x and not (x.get("n") or "").startswith(("भाव", "भूमिका", "टिप्पणी"))] if not m.get("गद्य") else []
+    q = next((l.strip() for x in git for l in x["l"] if 14 < len(l.strip()) < 90 and "{" not in l), "")
+    h = "" if saaf(m["h"]) == saaf(nagari(m["g"])) or saaf(m["h"]) == saaf(m["t"]) and not saaf(m["t"]) else m["h"]; u = " · ".join(x for x in (m.get("विधा", ""), m.get("कवि", "")) if x)
+    return (f'<a class="kjk" href="{b}k/{i}/"><i>{i}</i><span>{do(m["g"], "b", "")}' + (f'<em>{e(h)}</em>' if h else "") + (f'<span class="kjb">{e(chhota(BH[i]))}</span>' if BH.get(i) else "")
+            + (do(q, "q", "") if q else "") + f'<small>{e(u)}</small></span></a>')
 def pothi(put, b, r, k, M, x):
     """पुस्तक का मुख्य पेज: मुखपृष्ठ, खंडवार सूची (गीत पहले, लेख आख़िर में)"""
-    G = {}
+    G, BH = {}, bhav_pehla(r["id"])
     for i, m in enumerate(M, 1): G.setdefault(m["व"], []).append((i, m))
     G = list(G.items()); a = 5 if r["id"] == "kagvani-3" else 4  # पढ़ना पहली कविता से शुरू हो
-    li = lambda i, m: f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t"><span lang="gu">{e(m["g"])}</span></span><span class="tags"><b>{e(m["t"])}</b></span><span class="tags">{e(m["h"])}{" · " + e(m["कवि"]) if m.get("कवि") else ""}</span></span><i class="cv">›</i></a></li>'
-    khand = "".join(f'<h2 class="sec" id="v{n}">{e(v)} <small class="cnt">{len(L)}</small></h2><ul class="list card">{"".join(li(*z) for z in L)}</ul>' for n, (v, L) in enumerate(G))
+    li = lambda i, m: jhanki(b, i, m, BH)
+    khand = "".join(f'<h2 class="sec" id="v{n}">{e(v)} <small class="cnt">{len(L)}</small></h2><div class="kjg">{"".join(li(*z) for z in L)}</div>' for n, (v, L) in enumerate(G))
     put(b, f'{x["st0"]} | मूल गुजराती, देवनागरी और हिंदी अर्थ', x["desc"], x["crm"] + x["sir"] + '<div class="kgmk">' + chitr(r["id"], bol=f'{r["शीर्षक"]}: ' + ("पुस्तक का मुखपृष्ठ, 1956" if r["id"] == "kagvani-4" else "पुस्तक में छपी काग बापू की तस्वीर, 1950"))
         + f'<div><p>मूल गुजराती पुस्तक, हर रचना देवनागरी में और हिंदी अर्थ के साथ।</p><p>{{?}} = छपाई में अक्षर पढ़ा नहीं गया, {{...}} = स्कैन में यह टुकड़ा नहीं है।</p>{chhota_abhar()}<a class="btn go" href="{b}k/{a}/">{ui.ic("book")} पढ़ना शुरू करें</a></div></div>'
-        + ('' if len(G) < 2 else '<nav class="hub" aria-label="इस पुस्तक में">' + "".join(f'<a href="#v{n}">{e(v.split(",")[0])} <small>{len(L)}</small></a>' for n, (v, L) in enumerate(G)) + '</nav>') + khand + x["vh"] + x["parichay"] + x["niche"], x["back"], r["शीर्षक"], k["छोटा"], x["ld"])
+        + ('' if len(G) < 2 else '<nav class="hub" aria-label="इस पुस्तक में">' + "".join(f'<a href="#v{n}">{e(v.split(",")[0])} <small>{len(L)}</small></a>' for n, (v, L) in enumerate(G)) + '</nav>') + f'<div data-lp="d">{khand}</div>' + x["vh"] + x["parichay"] + x["niche"], x["back"], r["शीर्षक"], k["छोटा"], x["ld"])
 def mool_pustak(S):
     """काग बापू के पेज पर सबसे ऊपर: मुखपृष्ठ, दो तस्वीरें, दोनों पुस्तकें"""
     R = [S.RC["dula-kag", i] for i in ("kagvani-3", "kagvani-4") if ("dula-kag", i) in S.RC]
     if not R: return ""
     n = sum(len(r["खंड"]) for r in R); c = "".join(f'<a class="kgbk" href="{S.base(r)}"><b>{e(r["शीर्षक"])}</b><span>{e(r["उपशीर्षक"])}</span><small>{len(r["खंड"])} रचनाएँ · {r["पुस्तक"]["साल"]}</small></a>' for r in R)
-    return (f'<h2 class="sec" id="mool">मूल कागवाणी <small class="cnt">{n} रचनाएँ</small></h2><p class="intro">काग बापू की छपी पुस्तक का पूरा पाठ: मूल गुजराती, वही शब्द देवनागरी में, और हर छंद का हिंदी अर्थ।</p>'
-            f'<div class="kgcv">{chitr("kagvani-4", "kgp1", "कागवाणी भाग 4 का मुखपृष्ठ, 1956")}<div class="kgcv2">{chitr("dula-kag", "kgp1", "काग बापू, कागवाणी भाग 4 से")}{chitr("kagvani-3", "kgp1", "काग बापू, कागवाणी भाग 3 से")}</div></div><p class="kgct">तस्वीर दबाइए, पूरी देखिए। भक्तकवि श्री दुलाभाई भायाभाई काग</p>{chhota_abhar()}<div class="kgbs">{c}</div>')
+    return (f'<h2 class="sec" id="mool">मूल कागवाणी <small class="cnt">{n} रचनाएँ</small></h2><p class="intro">काग बापू की छपी पुस्तक का पूरा पाठ: वही शब्द, हर छंद का अर्थ, और छपी प्रति की तस्वीरें पुस्तक के अंदर।</p>'
+            f'{chhota_abhar()}<div class="kgbs">{c}</div>')
 
 
 def tile(S, k):
     """/sahitya/ पर संतों के साथ"""
-    return S.KR.patt(B, S.chehra(k, "sp"), k["नाम"], "dula-kag", "कागवाणी, मूल आवाज़ और रचनाएँ")
+    return S.KR.kard(B, S.chehra(k, "sp"), k["नाम"], "dula-kag", "कागवाणी, मूल आवाज़ और रचनाएँ", [("कागवाणी, भाग 3", B + "kagvani-3/"), ("कागवाणी, भाग 4", B + "kagvani-4/")])
 
 
 def jaanch(OUT):
