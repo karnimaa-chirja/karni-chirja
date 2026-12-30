@@ -1741,50 +1741,50 @@
 "TbKRGZOciMs": {
 "id": "TbKRGZOciMs",
 "rakho": true,
-"karan": "सोनबाई माँ की बात",
+"karan": "सोनाल माँ (सोनबाई) भजन",
 "kalakar": "हरेशदान गढ़वी जी",
-"artist_english": "Hareshdan Gadhvi Ji",
-"tek": "",
-"devi": "सोनबाई माता",
+"artist_english": "Hareshdan Gadhvi जी",
+"tek": "માં સોનબાઇની વ્યથા",
+"devi": "सोनाल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "z-CM10eXkW8": {
 "id": "z-CM10eXkW8",
 "rakho": true,
-"karan": "मोगल माता की वंदना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "मोगल माता वंदना",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "મોગલમાં ની વંદના",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "pgQnTUebYdA": {
 "id": "pgQnTUebYdA",
 "rakho": true,
-"karan": "सोनल माता की बात",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"karan": "सोनल माता वार्ता व स्तुति",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "ક્રાંતિકારી જગદંબા માં સોનબાઈ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "zPYJYWRreZ8": {
 "id": "zPYJYWRreZ8",
 "rakho": true,
-"karan": "सोनल माता का भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
 "tek": "ભગવતીના ગુણગાન",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3-flash-preview"
 },
 "F4FllNFmYq8": {
 "id": "F4FllNFmYq8",
@@ -1796,37 +1796,37 @@
 "id": "ApEmf0WtQJ8",
 "rakho": true,
 "karan": "सोनल माताजी का गीत",
-"kalakar": "હરેશદાન ગઢવી જી",
-"artist_english": "Hareshdan Gadhvi Ji",
-"tek": "",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "सोनलबीज निमित्ते डायरो",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "rO_mbWFAujw": {
 "id": "rO_mbWFAujw",
 "rakho": true,
 "karan": "मोगल माताजी का गीत",
-"kalakar": "હરેશદાન ગઢવી જી",
-"artist_english": "Hareshdan Gadhvi Ji",
-"tek": "લળી લળી પાય લાગુ મોગલ માંડી",
+"kalakar": "हरेशदान गढवी जी",
+"artist_english": "Hareshdan Gadhvi",
+"tek": "लळी लळी पाय लागु मोगल मांडी",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "kSdoolmwF2M": {
 "id": "kSdoolmwF2M",
 "rakho": true,
-"karan": "सोनल माता का लोक-साहित्य",
-"kalakar": "Hareshdan Gadhvi जी",
+"karan": "चारण-शक्ति सोनल माता का लोक डायरो",
+"kalakar": "हरेशदान गढ़वी जी",
 "artist_english": "Hareshdan Gadhvi",
-"tek": "",
+"tek": "સોનલબીજ નિમિત્તે ભવ્ય લોક ડાયરો",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "gvWRpmELNWk": {
 "id": "gvWRpmELNWk",

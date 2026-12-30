@@ -1550,62 +1550,44 @@
 "iM6Evj5yvz0": {
 "id": "iM6Evj5yvz0",
 "rakho": true,
-"karan": "सोनबाई माता का वीडियो",
+"karan": "सोनाल माँ तुला विधि प्रसंग",
 "kalakar": "",
 "artist_english": "",
 "tek": "",
-"devi": "सोनबाई माता",
+"devi": "सोनाल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "fakHgPSThQs": {
 "id": "fakHgPSThQs",
-"rakho": true,
-"karan": "सोनल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "સોનલ માવડી તમારી આશા ધણી",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "स्टेटस वीडियो",
+"m": "gemini-3-flash-preview"
 },
 "nqYL8ycqM6M": {
 "id": "nqYL8ycqM6M",
 "rakho": true,
-"karan": "सोनल माता का दर्शन",
+"karan": "चारण-शक्ति सोनल माता का धाम",
 "kalakar": "",
 "artist_english": "",
-"tek": "",
+"tek": "આઈ શ્રી કંચન માં સોનલ ધામ મઢડા",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "F_fyjxXlLXk": {
 "id": "F_fyjxXlLXk",
-"rakho": true,
-"karan": "चारण-शक्ति सोनल माताजी का स्टेटस",
-"kalakar": "",
-"artist_english": "",
-"tek": "સોનલ આવે આવે",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "स्टेटस/शॉर्ट वीडियो",
+"m": "gemini-3-flash-preview"
 },
 "I1I-HrrF-1o": {
 "id": "I1I-HrrF-1o",
-"rakho": true,
-"karan": "सोनल माता दर्शन",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "વ્લોગ વ કાર્યક્રમ",
+"m": "gemini-3.6-flash"
 },
 "RZMHtMMc3zE": {
 "id": "RZMHtMMc3zE",
