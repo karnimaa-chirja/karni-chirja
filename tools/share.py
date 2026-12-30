@@ -19,7 +19,10 @@ def jaanch(OUT):
     bad = []; j = subprocess.run(["node", "-e", 'global.window={};require(process.argv[1]);const B=window.__kcBOL,o=[];for(const k in B.d){const d=B.d[k],g=B.g[k];if(!g||d.q.length!==2||new Set(d.c).size!==3||!d.l||!d.f||!d.s||g.q.length!==2||new Set(g.c).size!==3||!g.l||!g.f)o.push(k)}if(/भजन|मज़ा|AI|Claude/.test(JSON.stringify(B)))o.push("मना शब्द");console.log(o.join(","))', str(R / "src/share-bol.js")], capture_output=True, text=True)
     if j.returncode or j.stdout.strip(): bad.append(f"share-bol.js अधूरा: {j.stdout.strip() or j.stderr[-200:]}")
     import share_jaanch; bad += share_jaanch.jaanch(OUT)  # v181: हर पेज × हर लेआउट × दोनों लिपि
+    GU = {l.split('|')[0] for l in (R / 'data/share-gu.txt').read_text(encoding='utf-8').splitlines() if l[:1] == '/'}; nahi = []  # v182: गुजराती शेयर की बात
     for f in (OUT / "sahitya").glob("*/*/index.html"):
         m = re.search(r'<div class="shr noprint" data-su="([^"]+)"[^>]*>', f.read_text(encoding="utf-8"))
+        if m and 'data-sx' in m[0] and m[1] not in GU: nahi.append(m[1])
         if m and "suno" not in m[1] and "data-sx" not in m[0]: bad.append(f"शेयर में बात नहीं: {m[1]} (data/share.txt या jhalak.txt में लिखो)")
+    if nahi: bad.append(f"data/share-gu.txt में गुजराती बात नहीं ({len(nahi)}): {nahi[:4]}")
     return bad[:12]

@@ -4,8 +4,8 @@
 import base64, http.server, io, re, sys, threading
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-PEJ = {"chirja": "/c/12/", "saath": "/c/9/", "maa": "/mata/karni/", "maa2": "/mata/rajal/", "parcha": "/mata/karni/charitra/", "kalakar": "/kalakar/narayandan/", "kavi": "/sahitya/kesari-singh-ji/", "kavi2": "/sahitya/dula-kag/", "arth": "/sahitya/isardas-ji/hala-jhala/", "chhand": "/sahitya/isardas-ji/hala-jhala/#gc", "hariras": "/sahitya/isardas-ji/hariras/", "gujarati": "/sahitya/dula-kag/kagvani-3/k/53/", "kosh": "/kosh/r/580/", "lekh": "/sahitya/", "vishay": "/vishay/veer-ras/", "tasveer": "/samaj/tasveer/shyamaldas/", "gaon": "/samaj/gaon/", "special": "/special/", "jagran": "/jagran/", "aarti": "/aarti-darshan/", "suno": "/sahitya/suno/", "home": "/", "page": "/about/"}
-JS = """async ([dekho, lipi]) => { const S = window.__kcSH, J = S._j, ch = location.hash === '#gc' ? document.querySelector('.gc .gn') : document.querySelector('.tsh'), it = S.itemOf(ch), A = await J.tayyar(it), LL = J.kaun(it, A), o = {k: it.k, u: it.u, t: it.t, L: LL, P: !!A.P, aur: (it.aur || []).length, M: [0,1,2,3,4].map(n => S.patra(it, 0, n)), pura: S.patra(it, 1), nap: {}, img: []};
+PEJ = {"chirja": "/c/12/", "saath": "/c/9/", "maa": "/mata/karni/", "maa2": "/mata/rajal/", "parcha": "/mata/karni/charitra/", "parcha2": "/mata/karni/charitra/#pc", "sunomaa": "/sahitya/suno/maa-karni/", "gkavi": "/samaj/kavi/", "kkavi": "/kosh/kavi/3/", "kalakar": "/kalakar/narayandan/", "kavi": "/sahitya/kesari-singh-ji/", "kavi2": "/sahitya/dula-kag/", "arth": "/sahitya/isardas-ji/hala-jhala/", "chhand": "/sahitya/isardas-ji/hala-jhala/#gc", "hariras": "/sahitya/isardas-ji/hariras/", "gujarati": "/sahitya/dula-kag/kagvani-3/k/53/", "kosh": "/kosh/r/580/", "lekh": "/sahitya/", "vishay": "/vishay/veer-ras/", "tasveer": "/samaj/tasveer/shyamaldas/", "gaon": "/samaj/gaon/", "special": "/special/", "jagran": "/jagran/", "aarti": "/aarti-darshan/", "suno": "/sahitya/suno/", "home": "/", "page": "/about/"}
+JS = """async ([dekho, lipi]) => { const S = window.__kcSH, J = S._j, ch = location.hash === '#gc' ? document.querySelector('.gc .gn') : location.hash === '#pc' ? document.querySelector('.pc [data-sh]') : document.querySelector('.tsh'), it = S.itemOf(ch), A = await J.tayyar(it), LL = J.kaun(it, A), o = {k: it.k, u: it.u, t: it.t, L: LL, P: !!A.P, aur: (it.aur || []).length, baat: [it.jh, it.ar, it.n, it.by, /^(home|gaon|vishay|special|page|parcha|maa|suno)$/.test(it.k) ? it.t : ''].join(' ¦ '), M: [0,1,2,3,4].map(n => S.patra(it, 0, n)), pura: S.patra(it, 1), nap: {}, img: []};
   for (const f of ['g', 's']) for (const l of LL) { const c = J.bana(it, l, f, A, dekho ? .3 : .2); o.nap[l + f] = +c.nap.toFixed(2); if (dekho) o.img.push([l + f, c.toDataURL('image/jpeg', .85)]); }
   c = J.bana(it, LL[0], 'g', A, 1); await new Promise((a, b) => c.toBlob(z => { o.kb = z.size >> 10; a(); }, 'image/jpeg', .9)); return o; }"""
 def jaanch(OUT, dekho=None, sirf=None):
@@ -27,10 +27,11 @@ def jaanch(OUT, dekho=None, sirf=None):
                 if sirf and nm not in sirf: continue
                 try:
                     g.goto(B + u); g.wait_for_timeout(500); g.evaluate("document.querySelector('.tsh').click()"); g.wait_for_function("window.__kcSH && document.querySelector('#shs')", timeout=15000)
-                    if u.endswith("#gc"): g.evaluate("location.hash='#gc'")
+                    if u[-3:] in ("#gc", "#pc"): g.evaluate("h=>{location.hash=h}", u[-3:])
                     o = g.evaluate(JS, [bool(dekho), lipi])
                 except Exception as x: bad.append(f"शेयर {lipi or 'd'} {nm}: {str(x)[:200]} {E[-2:]}"); continue
                 n_ += len(o["nap"]); W = f"शेयर {lipi or 'देव'} {nm} ({o['k']})"
+                if lipi and re.search(r"(^|[\s“])(હૈ|હૈં|ઔર|મેં|કો|સે|કા|કી|કે|પર ભી|થા|થે|વાલે|યહ|વહ|રચનાએઁ|રચનાએં|ચિરજાએઁ|ચિરજાએં)(?=[\s,.।:]|$)", re.sub("મુખ્ય રચનાઓ:.*|“[^”]*”", "", g.evaluate("s=>s", o["baat"]))) or lipi and re.search("[\u0904-\u0939]", re.sub("मुख्य रचनाएँ:.*|મુખ્ય રચનાઓ:.*|[^¦]* ¦ ?$", "", o["baat"]) if o["k"] not in ("kavi", "kalakar", "chirja", "saath", "arth", "rachna", "chhand", "lekh", "tasveer", "maa", "parcha", "suno", "vishay") else ""): bad.append(f"{W}: गुजराती शेयर में हिंदी बात: {o['baat'][:160]}")  # v182
                 if len(o["L"]) < 7: bad.append(f"{W}: सिर्फ़ {o['L']}")
                 if len(set(o["M"])) < 5: bad.append(f"{W}: संदेश एक जैसे")
                 for i, m in enumerate(o["M"] + [o["pura"]]):

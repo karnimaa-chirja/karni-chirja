@@ -51,7 +51,8 @@ window.__kcShare = function (K) {
     var L = lns(a, ".st.mool .ln"); if (!L.length) L = lns(a, ".st .ln");
     return { u: a.getAttribute("data-u") || location.pathname, k: "chhand", t: mool(a.querySelector(".ctitle")).trim(), by: txt(".top .hsub") || txt(".top h1"), v: L, ar: mool(a.querySelector(".arth .vy .tx, .arth p")).trim() };
   }
-  function itemOf(b) {
+  function itemOf(b) { return gujaru(itemHi(b)); }
+  function itemHi(b) {
     var x = b && b.closest && b.closest(".rc");
     if (x) { var a = x.querySelector(".rcn"); return { u: a.getAttribute("href"), k: "chhand", t: mool(a.querySelector("b")), by: txt(".binfo h2"), v: lns(x, ".ln") }; }
     if (x = b && b.closest && b.closest(".gc")) return { u: location.pathname + "#" + x.id, k: "chhand", t: txt(".binfo h2") || txt(".top h1"), by: mool((q1(".kby > span:last-of-type") || {}).firstChild).trim(), v: lns(x, ".ln"), ar: bhav(x) };
@@ -73,6 +74,21 @@ window.__kcShare = function (K) {
   /* याद: हर बार अगला रूप. दो फ़ोन अलग जगह से शुरू हों */
   function ginti() { var n = parseInt(store.get("shk", ""), 10); if (!(n >= 0)) store.set("shk", n = Math.floor(Math.random() * 4)); return n; }
   function agla() { store.set("shk", ginti() + 1); }
+  /* v182: गुजराती शेयर में हिंदी वाक्य कभी नहीं. बात data/share-gu.txt से गुजराती भाषा में; वहाँ न हो तो सिर्फ़ मूल कविता और गुजराती बोल */
+  var GU = null;
+  function bhasha(cb) { if (!G() || GU) return cb(); K.getJ("/share-gu.json").then(function (j) { GU = j; cb(); }, cb); }
+  var GB = [[/चिरजाएँ पूरे पाठ के साथ, और/g, "ચિરજાઓ પૂરા પાઠ સાથે, અને"], [/चिरजाएँ व स्तुतियाँ/g, "ચિરજાઓ અને સ્તુતિઓ"], [/इनकी आवाज़ में सबसे ज़्यादा सुनी गई:/g, "એમના અવાજમાં સૌથી વધુ સાંભળેલી:"], [/बार सुने गए/g, "વાર સાંભળ્યા"], [/एक जगह।/g, "એક જગ્યાએ."], [/चिरजा गायक/g, "ચિરજા ગાયક"], [/चिरजाएँ/g, "ચિરજાઓ"], [/मुख्य रचनाएँ/g, "મુખ્ય રચનાઓ"], [/रचनाएँ/g, "રચનાઓ"], [/यहाँ/g, "અહીં"], [/(\d)वीं से /g, "$1મીથી "], [/(\d)वीं सदी/g, "$1મી સદી"], [/ में जन्म/g, "માં જન્મ"], [/\(लगभग\)/g, "(આશરે)"], [/पुराने डिंगल कवि/g, "જૂના ડિંગળ કવિ"], [/डिंगल/g, "ડિંગળ"], [/, फिर /g, ", પછી "], [/ माँ की कथाएँ/g, " માની કથાઓ"], [/ की कथाएँ/g, "ની કથાઓ"], [/(^|[\s“‘(])माँ(?=$|[\s,।:”’)])/g, "$1મા"]];
+  function gin(s) { return String(s || "").split("\n").map(function (l) { var i = l.indexOf("मुख्य रचनाएँ:"), a = i < 0 ? l : l.slice(0, i + 13), b = i < 0 ? "" : l.slice(i + 13); GB.forEach(function (r) { a = a.replace(r[0], r[1]); }); return a + b; }).join("\n"); }
+  function gujaru(it) {
+    if (!G() || it.gj) return it; it.gj = 1; var m = GU && GU[it.u], hi = function (s) { return /[\u0904-\u0939]/.test(s || ""); };
+    (it.aur || []).forEach(function (a) { if (hi(a.ar)) a.ar = ""; }); if (hi(it.ar)) it.ar = "";
+    if (it.k === "kalakar") it.jh = gin(it.jh); else if (hi(it.jh)) it.jh = "";
+    if (m) { m = m.split("¦"); if (m.length > 1) { it.t = m[0]; if (it.k !== "parcha") it.by = ""; it.jh = m[1]; } else it.jh = m[0]; }
+    if (it.n) it.n = gin(String(it.n).split("\n").filter(function (l) { return it.k !== "kavi" || /^\d+ रचना|^मुख्य रचनाएँ:|वीं सदी|\d{4}|· \d+ रचना/.test(l); }).join("\n"));
+    if (it.k === "kalakar") it.v = (it.v || []).map(function (l) { return /:$/.test(l) ? gin(l) : l; });
+    if (/^(maa|parcha|suno|kalakar)$/.test(it.k)) it.t = gin(it.t); if (it.by) it.by = gin(it.by); return it;
+  }
+  function U(s) { return G() && BOL.ui[s] || s; }
   /* जो पंक्तियाँ भेजनी हैं: i = 0 चुनी हुई, फिर दूसरे अंतरे या छंद */
   function chuno(it, i) { var A = it.aur || [], m = A.length + 1; i = (i % m + m) % m; if (!i) return it; var o = {}, k; for (k in it) o[k] = it[k]; o.v = A[i - 1].v; o.ar = A[i - 1].ar || ""; if (A[i - 1].id) o.u = it.u.split("#")[0] + "#" + A[i - 1].id; return o; }
   /* पाँच संदेश: 0 पंक्ति से · 1 भाव से · 2 न्योता · 3 सुबह का प्रणाम · 4 छोटा. लिंक एक ही, और इतना ऊपर कि "और पढ़ें" के पीछे न छिपे */
@@ -88,7 +104,7 @@ window.__kcShare = function (K) {
     else o = [V.length ? E + " " + pan(9) : E + " " + (jh || nam), "— " + nam + by, V.length ? jh : "", it.ar ? "*" + S.bhav + ":* " + L(vakya(it.ar, 220)) : "", n, M.l + ":" + url, M.c[0]];
     o.push("— " + S.sev); return o.filter(Boolean).join("\n\n");
   }
-  function whatsapp(t) { copyText(t); toast("WhatsApp खुल रहा है…"); location.href = "https://wa.me/?text=" + encodeURIComponent(t); }
+  function whatsapp(t) { copyText(t); toast(U("WhatsApp खुल रहा है…")); location.href = "https://wa.me/?text=" + encodeURIComponent(t); }
   /* ---------- फ़ोटो ---------- */
   var QRQ = null;
   function loadQR(cb) {
@@ -125,7 +141,7 @@ window.__kcShare = function (K) {
   var LN = { jharokha: ["झरोखा", 1], patt: ["कपड़े का पट"], raat: ["जागरण की रात"], poster: ["बड़े अक्षर"], chitra: ["पूरी तस्वीर", 1], ajrakh: ["अजरख"], patra: ["स्क्रॉल"], taad: ["ताड़पत्र"], granth: ["मखमली ग्रंथ"], tamra: ["ताम्रपत्र"], sada: ["छपा पन्ना"], neelam: ["मंच", 1] };
   var SAB = "granth patra raat poster ajrakh patt sada taad tamra", KR = { chirja: "jharokha patt raat poster chitra ajrakh patra taad granth sada", saath: "raat jharokha poster patt chitra ajrakh patra granth sada taad", chhand: "patra sada taad ajrakh poster patt tamra raat granth", rachna: "granth patra taad sada tamra patt poster ajrakh raat", kavi: "tamra jharokha chitra granth patt ajrakh poster sada patra raat", kalakar: "neelam chitra raat ajrakh jharokha patt patra granth sada poster", maa: "jharokha chitra raat patt ajrakh poster patra granth sada", jagran: "raat jharokha patt patra sada ajrakh poster granth", tasveer: "chitra sada jharokha patt patra ajrakh granth", home: "jharokha chitra raat patt poster ajrakh granth patra", gaon: "patt ajrakh patra poster sada granth raat", lekh: "sada patra granth ajrakh patt poster tamra", suno: "raat ajrakh granth patra patt poster sada" };
   KR.arth = KR.rachna; KR.special = KR.saath; KR.aarti = KR.parcha = KR.maa;
-  function kaun(it, A) { return (KR[it.k] || SAB).split(" ").filter(function (n) { return (!LN[n][1] || A.P) && (n !== "granth" || A.S.granth) && (n !== "patt" || A.S.patt) && (n !== "patra" || A.S.pm && A.S.pu) && (n !== "jharokha" || A.S.arch) && (n !== "poster" || (it.v || []).length || it.jh); }); }
+  function kaun(it, A) { return (KR[it.k] || SAB).split(" ").filter(function (n) { return (!LN[n][1] || A.P) && (n !== "granth" || A.S.granth) && (n !== "patt" || A.S.patt) && (n !== "patra" || A.S.pm && A.S.pu) && (n !== "jharokha" || A.S.arch); }); }
 
   function bana(it, lo, fm, A, sk) { // → canvas (एक ही लिखने वाला काम सब लेआउट में)
     var H = fm === "s" ? 1920 : 1350, lamba = H > 1500, cv = document.createElement("canvas"), x = cv.getContext("2d"), S = A.S, P = A.P, k = it.k, M = bol(k), SB = SHB(), url = pata(it), chhoti = sk < .5, nap = 9;
@@ -134,7 +150,7 @@ window.__kcShare = function (K) {
     function fo(z, f, w) { return (w || (f === "S" ? 500 : 400)) + " " + z + "px " + (FF[f || "S"]); }
     var V = (it.v || []).slice(0, k === "jagran" ? lamba ? 14 : 8 : lamba ? 9 : 6).map(L); if ((it.v || []).length > V.length && it.num && V.length > it.tr) V.length = Math.max(it.tr, V.length - (V.length - it.tr) % 2); // आधा दोहा न कटे
     if (P && P.k !== "maa" && !lamba && V.length > 4) V.length = 4; var bahut = V.length > (lamba ? 7 : 4), m = { nam: L(it.t), by: it.by ? L(it.by) : "", jh: it.jh && !(bahut && !lamba) ? L(vakya(it.jh, lamba ? 230 : 160)) : "", ar: it.ar ? L(vakya(it.ar, lamba ? 300 : 170)) : "", n: it.n ? L(it.n).split("\n").filter(Boolean).slice(0, 3) : [], V: V, tr: it.tr || 0, tp: P && P.k !== "maa" ? P : null };
-    if (it.num) { m.up = SB.ch + " " + it.num; m.by = P && P.nm ? L(P.nm) : ""; m.nam = V.length ? "" : m.nam; }
+    if (it.num) { m.up = SB.ch + " " + it.num; m.by = P && P.nm ? L(G() ? gin(P.nm) : P.nm) : ""; m.nam = V.length ? "" : m.nam; }
     /* --- औज़ार --- */
     function tod(s0, f, mx) { x.font = f; var o = [], ln = ""; String(s0).split(/\s+/).forEach(function (w) { var z = ln ? ln + " " + w : w; if (ln && x.measureText(z).width > mx) { o.push(ln); ln = w; } else ln = z; }); if (ln) o.push(ln); return o; }
     function sona(X, Y, w, h) { var q = x.createLinearGradient(X, Y, X + w, Y + h); ["#FFF0BC", "#D9A640", "#9A6518", "#F3D27E", "#B47C22", "#7E4F10"].forEach(function (c, n) { q.addColorStop(n / 5, c); }); return q; }
@@ -186,7 +202,7 @@ window.__kcShare = function (K) {
         rang(["#8E1A24", "#6E1018", "#4C080E"], .3); var h = lamba ? 914 : bahut ? 560 : 650, X = 100, w = W - 200; x.fillStyle = "#1A0A08"; x.fillRect(X, 20, w, h - 20);
         if (P.k === "purani" || P.k === "log") { var q = Math.min((w - 60) / P.im.width, (h - 96) / P.im.height), a = P.im.width * q, b = P.im.height * q; x.drawImage(P.im, W / 2 - a / 2, h - 10 - b, a, b); } else if (P.k === "thumb") { x.save(); x.beginPath(); x.rect(X, 20, w, h - 20); x.clip(); var z = (h - 20) * 16 / 9; thumb(W / 2 - z / 2, 20, z); x.restore(); } else dhako(P.im, X, 20, w, h - 20, P.k === "log" ? .15 : .45);
         x.drawImage(lamba ? S.archL || S.arch : S.arch, 0, 0, W, h); shrey(h - 62);
-        var nm = P.nm ? L(P.nm) : m.nam, z1 = 56; x.font = fo(z1, "Y"); while (x.measureText(nm).width > 700) x.font = fo(z1 -= 2, "Y"); var pw = x.measureText(nm).width + 130; chhaya(18, 8); x.fillStyle = "#6E1018"; gol(W / 2 - pw / 2, h - 46, pw, 96, 24); x.fill(); saaf(); x.strokeStyle = sona(W / 2 - pw / 2, h - 46, pw, 96); x.lineWidth = 7; x.stroke(); x.fillStyle = "#3A0508"; x.fillText(nm, W / 2, h + 23); x.fillStyle = "#FFDF94"; x.fillText(nm, W / 2, h + 20);
+        var nm = P.nm ? L(G() ? gin(P.nm) : P.nm) : m.nam, z1 = 56; x.font = fo(z1, "Y"); while (x.measureText(nm).width > 700) x.font = fo(z1 -= 2, "Y"); var pw = x.measureText(nm).width + 130; chhaya(18, 8); x.fillStyle = "#6E1018"; gol(W / 2 - pw / 2, h - 46, pw, 96, 24); x.fill(); saaf(); x.strokeStyle = sona(W / 2 - pw / 2, h - 46, pw, 96); x.lineWidth = 7; x.stroke(); x.fillStyle = "#3A0508"; x.fillText(nm, W / 2, h + 23); x.fillStyle = "#FFDF94"; x.fillText(nm, W / 2, h + 20);
         if (P.nm) { if (m.by === nm) m.by = ""; } if (m.nam === nm) m.nam = "";
         bharo(likh("up nam by jh v n", { up: [36, "#F3C980", "Y"], nam: [54, "#FFDF94", "Y"], by: [36, "#F3C980", "Y"], v: [44, "#FFFDF8", "S", 600], tr: [48, "#FFD95A", "S", 700], jh: [38, "#FFFDF8", "S", 500] }), h + 74, H - 282, W - 130, { mx: 1.35 }); pair("#FFD95A", "#FFFDF8");
       },
@@ -264,8 +280,8 @@ window.__kcShare = function (K) {
   function open(it0) {
     band(); var w = document.createElement("div"), A = null, LL = [], ghadi = 0, F = null, Fu = "", gn = ginti(), st = { t: "f", lo: "", fm: store.get("shfm", "g") === "s" ? "s" : "g", dh: gn % 5, ch: it0.aur && it0.aur.length ? gn % Math.min(it0.aur.length + 1, 6) : 0 }, it = chuno(it0, st.ch), cj = /^\/c\/(\d+)\/$/.exec(it.u), CH = { kavi: "pen", kalakar: "mic", maa: "temple", chirja: "diya", saath: "mic", special: "mic", rachna: "book", arth: "book", chhand: "book", lekh: "books", jagran: "list", tasveer: "image", gaon: "home" }[it.k];
     w.id = "shs"; w.className = "shs noprint"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "आगे भेजिए");
-    function bt(k, i, n) { return '<button type="button" data-o="' + k + '">' + ic(i) + '<span>' + n + '</span></button>'; }
-    w.innerHTML = '<div class="shb shr-3"><div class="shh"><i>' + ic(CH || "share") + '</i><span>' + (BOL.d[it.k] || BOL.d.page).s + '</span></div><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="shr-t" role="tablist"><button type="button" role="tab" data-t="f">फ़ोटो</button><button type="button" role="tab" data-t="s">स्टेटस</button><button type="button" role="tab" data-t="m">संदेश</button><button type="button" role="tab" data-t="q">QR</button></div><div class="shr-v"></div><div class="shr-s"></div><div class="shr-b"></div><button type="button" class="shr-w" data-o="go">' + ic("wa") + '<span></span></button><div class="shr-o">' + bt("cl", "link", "लिंक कॉपी") + bt("ct", "copy", "पूरा पाठ कॉपी") + bt("sv", "image", "फ़ोटो सेव") + (cj ? bt("jg", "list", "जागरण सूची में") : navigator.share ? bt("ns", "share", "दूसरे ऐप") : "") + '</div></div>';
+    function bt(k, i, n) { return '<button type="button" data-o="' + k + '">' + ic(i) + '<span>' + U(n) + '</span></button>'; }
+    w.innerHTML = '<div class="shb shr-3"><div class="shh"><i>' + ic(CH || "share") + '</i><span>' + (G() ? BOL.g[it.k] || BOL.g.page : BOL.d[it.k] || BOL.d.page).s + '</span></div><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="shr-t" role="tablist"><button type="button" role="tab" data-t="f">' + U("फ़ोटो") + '</button><button type="button" role="tab" data-t="s">' + U("स्टेटस") + '</button><button type="button" role="tab" data-t="m">' + U("संदेश") + '</button><button type="button" role="tab" data-t="q">QR</button></div><div class="shr-v"></div><div class="shr-s"></div><div class="shr-b"></div><button type="button" class="shr-w" data-o="go">' + ic("wa") + '<span></span></button><div class="shr-o">' + bt("cl", "link", "लिंक कॉपी") + bt("ct", "copy", "पूरा पाठ कॉपी") + bt("sv", "image", "फ़ोटो सेव") + (cj ? bt("jg", "list", "जागरण सूची में") : navigator.share ? bt("ns", "share", "दूसरे ऐप") : "") + '</div></div>';
     document.body.appendChild(w); document.documentElement.classList.add("shsopen"); K.ovOpen(band);
     var Vw = w.querySelector(".shr-v"), SS = w.querySelector(".shr-s"), SBt = w.querySelector(".shr-b"), go = w.querySelector(".shr-w");
     if (st.fm === "s") st.t = "s";
@@ -276,16 +292,16 @@ window.__kcShare = function (K) {
         jpg(c).then(function (b) { if (my !== ghadi) return; try { F = new File([b], "karni-chirja.jpg", { type: "image/jpeg" }); } catch (e) {} if (Fu) URL.revokeObjectURL(Fu); Fu = URL.createObjectURL(b); if (foto()) { Vw.innerHTML = '<img class="fotai" src="' + Fu + '" alt="भेजने वाली फ़ोटो">'; go.disabled = false; } }).catch(function () { st.t = "m"; dikhao(); }); }, 30);
     }
     function chhoti() { // नीचे सब लेआउट, छोटे
-      SS.className = "shr-s" + (st.fm === "s" ? " lmb" : ""); SS.innerHTML = LL.map(function (l) { return '<button type="button" data-l="' + l + '" aria-pressed="' + (l === st.lo) + '"><canvas></canvas>' + LN[l][0] + '</button>'; }).join(""); var i = 0, my = SS.my = {};
+      SS.className = "shr-s" + (st.fm === "s" ? " lmb" : ""); SS.innerHTML = LL.map(function (l) { return '<button type="button" data-l="' + l + '" aria-pressed="' + (l === st.lo) + '"><canvas></canvas>' + U(LN[l][0]) + '</button>'; }).join(""); var i = 0, my = SS.my = {};
       (function ek() { if (SS.my !== my || i >= LL.length || !w.isConnected) return; var b = SS.children[i], c = b && b.querySelector("canvas"); try { var d = bana(it, LL[i], st.fm, A, .17); c.width = d.width; c.height = d.height; c.getContext("2d").drawImage(d, 0, 0); } catch (e) { console.warn(e); } i++; setTimeout(ek, 16); })(); saamne();
     }
     function saamne() { var b = SS.querySelector('[aria-pressed="true"]'); if (b) SS.scrollLeft = b.offsetLeft - SS.clientWidth / 2 + b.offsetWidth / 2; }
     function dikhao() {
       [].forEach.call(w.querySelectorAll("[data-t]"), function (b) { var on = b.getAttribute("data-t") === st.t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); if (foto()) st.fm = st.t === "s" ? "s" : "g";
-      go.disabled = false; go.lastChild.textContent = foto() ? st.t === "s" ? "स्टेटस पर लगाइए" : "फ़ोटो और संदेश भेजें" : st.t === "m" ? "WhatsApp पर भेजें" : "लिंक भेजें"; SS.hidden = st.t === "q"; SBt.innerHTML = st.t !== "q" && it0.aur && it0.aur.length ? '<button type="button" data-o="ch">' + ic("sync") + (/^\/c\//.test(it0.u) ? "दूसरा अंतरा" : "दूसरा छंद") + '</button>' : "";
-      if (st.t === "m") { SS.my = 0; SS.className = "shr-s"; SS.innerHTML = DHANG.map(function (d, n) { return '<button type="button" class="dh" data-d="' + n + '" aria-pressed="' + (n === st.dh) + '">' + d + '</button>'; }).join(""); saamne(); Vw.innerHTML = '<div class="shr-m"></div>'; Vw.firstChild.innerHTML = K.esc(sandesh()).replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/(https:\S+)/, '<u>$1</u>'); Vw.scrollTop = 0; }
+      go.disabled = false; go.lastChild.textContent = U(foto() ? st.t === "s" ? "स्टेटस पर लगाइए" : "फ़ोटो और संदेश भेजें" : st.t === "m" ? "WhatsApp पर भेजें" : "लिंक भेजें"); SS.hidden = st.t === "q"; SBt.innerHTML = st.t !== "q" && it0.aur && it0.aur.length ? '<button type="button" data-o="ch">' + ic("sync") + U(/^\/c\//.test(it0.u) ? "दूसरा अंतरा" : "दूसरा छंद") + '</button>' : "";
+      if (st.t === "m") { SS.my = 0; SS.className = "shr-s"; SS.innerHTML = DHANG.map(function (d, n) { return '<button type="button" class="dh" data-d="' + n + '" aria-pressed="' + (n === st.dh) + '">' + U(d) + '</button>'; }).join(""); saamne(); Vw.innerHTML = '<div class="shr-m"></div>'; Vw.firstChild.innerHTML = K.esc(sandesh()).replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/(https:\S+)/, '<u>$1</u>'); Vw.scrollTop = 0; }
       else if (st.t === "q") { SS.my = 0; Vw.innerHTML = '<div class="qrb"></div>'; loadQR(function () { var q = Vw.querySelector(".qrb"); if (q) q.innerHTML = qrOf(pata(it)).createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }); }
-      else { Vw.innerHTML = '<div class="shr-r">फ़ोटो बन रही है…</div>'; go.disabled = true; if (A) { chhoti(); badi(); } else SS.innerHTML = ""; }
+      else { Vw.innerHTML = '<div class="shr-r">' + U("फ़ोटो बन रही है…") + '</div>'; go.disabled = true; if (A) { chhoti(); badi(); } else SS.innerHTML = ""; }
     }
     dikhao();
     tayyar(it).then(function (a) { if (!w.isConnected) return; A = a; LL = kaun(it, A); st.lo = LL[gn % LL.length]; if (foto()) dikhao(); }).catch(function () { if (foto()) { st.t = "m"; dikhao(); } });
@@ -300,14 +316,14 @@ window.__kcShare = function (K) {
       if (k === "ch") { st.ch++; it = chuno(it0, st.ch); return dikhao(); }
       if (k === "jg") { var n = +cj[1], J = null; try { J = JSON.parse(store.get("jagran", "null")); } catch (x) {} J = J && J.l ? J : { n: "", l: [] }; if (J.l.indexOf(n) < 0) J.l.push(n); store.set("jagran", JSON.stringify(J)); band(); toast("✓ सूची में जुड़ी (" + J.l.length + ")", "सूची देखें", function () { K.goTo("/jagran/"); }); return; }
       ga("share", { method: k === "go" ? { f: "photo", s: "status", m: "whatsapp", q: "link" }[st.t] : { cl: "link", ct: "text", sv: "photo_save", ns: "apps" }[k], item_id: it.u, content_type: foto() ? st.lo : "sandesh" + st.dh }); agla(); // अगली बार दूसरा रूप सामने
-      if (k === "go" && foto()) { if (F && navigator.canShare && navigator.canShare({ files: [F] })) navigator.share({ files: [F], text: st.t === "s" ? patra(it, 0, 4) : t }).catch(function () {}); else { sev(); copyText(t); toast("फ़ोटो सेव हो गई और संदेश कॉपी हो गया। अब WhatsApp में भेजिए"); } }
+      if (k === "go" && foto()) { if (F && navigator.canShare && navigator.canShare({ files: [F] })) navigator.share({ files: [F], text: st.t === "s" ? patra(it, 0, 4) : t }).catch(function () {}); else { sev(); copyText(t); toast(U("फ़ोटो सेव हो गई और संदेश कॉपी हो गया। अब WhatsApp में भेजिए")); } }
       else if (k === "go") whatsapp(st.t === "m" ? t : patra(it, 0, 4));
-      else if (k === "cl") copyText(url).then(function () { toast("लिंक कॉपी हो गया"); }, function () { toast("कॉपी नहीं हो पाया"); });
-      else if (k === "ct") copyText(patra(it, 1)).then(function () { toast("पाठ और लिंक कॉपी हो गया, कहीं भी पेस्ट करें"); }, function () { toast("कॉपी नहीं हो पाया"); });
+      else if (k === "cl") copyText(url).then(function () { toast(U("लिंक कॉपी हो गया")); }, function () { toast("कॉपी नहीं हो पाया"); });
+      else if (k === "ct") copyText(patra(it, 1)).then(function () { toast(U("पाठ और लिंक कॉपी हो गया, कहीं भी पेस्ट करें")); }, function () { toast("कॉपी नहीं हो पाया"); });
       else if (k === "sv") sev(); else if (k === "ns") navigator.share({ text: t }).catch(function () {});
     });
   }
   /* WhatsApp का सीधा बटन: हर बार अगला संदेश, अगला अंतरा */
   function naya(it) { var n = ginti(), t = patra(chuno(it, it.aur && it.aur.length ? n % Math.min(it.aur.length + 1, 6) : 0), 0, n % 4); agla(); return t; }
-  return { open: open, band: band, itemOf: itemOf, chirja: chirja, patra: patra, naya: naya, whatsapp: whatsapp, _j: { bana: bana, tayyar: tayyar, kaun: kaun, chuno: chuno, LN: LN, KR: KR } };
+  return { bhasha: bhasha, open: open, band: band, itemOf: itemOf, chirja: function (n) { return gujaru(chirja(n)); }, patra: patra, naya: naya, whatsapp: whatsapp, _j: { bana: bana, tayyar: tayyar, kaun: kaun, chuno: chuno, LN: LN, KR: KR } };
 };
