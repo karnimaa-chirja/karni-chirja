@@ -29,7 +29,7 @@
 
 ## अगला कदम (विक्रम जी के हाथ से, 29-12 दोपहर 3 बजे के बाद)
 ऊपर "Inspect any URL" में एक-एक पता → Enter → REQUEST INDEXING। "Quota exceeded" आए तो बाकी अगले दिन। हो जाए तो यहाँ [x] लगाओ:
-- [ ] https://karni-chirja.web.app/
+- [x] https://karni-chirja.web.app/
 - [ ] https://karni-chirja.web.app/chirja/
 - [ ] https://karni-chirja.web.app/mata/karni/
 - [ ] https://karni-chirja.web.app/mata/aavad/
@@ -48,3 +48,6 @@
 - हमारी तरफ़ रुकावट नहीं: sitemap.xml और पाँचों भाग ठीक (5,380 पते), noindex नहीं, robots.txt Google को नहीं रोकता, `pahunch_jaanch.py` पास। v159 के बाद IndexNow: 2,175 पेज, जवाब 200।
 - Analytics (22 से 28-12): 356 लोग, 5,180 पेज; Google में न होने से ये लिंक और शेयर से आए माने जाते हैं।
 - गायकों के संदेश उनके अपने लिंक के साथ विक्रम जी को दिए। अगला कदम वही: 29-12 दोपहर 3 बजे के बाद REQUEST INDEXING।
+
+## नापा हुआ (30-12-2026, 14:36, विक्रम जी के फ़ोन से)
+- **मुख्य पेज Google में आ गया** (`site:` में 1 पेज)। बाकी पेज अभी नहीं। नतीजे में साइट का नाम "Google" दिख रहा है (web.app का)। अगला: बाकी 6 पतों पर REQUEST INDEXING।
