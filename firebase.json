@@ -793,6 +793,11 @@
         "type": 301
       },
       {
+        "source": "/kalakar/brijrajdangadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/chiranjivivlogs{,/**}",
         "destination": "/kalakar/",
         "type": 301
@@ -804,6 +809,11 @@
       },
       {
         "source": "/kalakar/jagmalbarotbhogat{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jaydeepgadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },
@@ -848,12 +858,27 @@
         "type": 301
       },
       {
+        "source": "/kalakar/lalitaghodadra{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/lalitaghodadramathurkanjariya{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },
       {
         "source": "/kalakar/manidharmogalofficial{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/mitrajgadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/narubhagadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },
