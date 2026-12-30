@@ -197,6 +197,7 @@
 - `tools/naam_gali.py`: गली-आयात के समय गायकों के नाम एक करने के नियम (गली 2 में बने) — उपयोग: बदलें P फिर चलाएँ
 - `tools/naksha.py`: v39: घेराव चरण 1 का YouTube नक्शा (data/gherav/channels.csv, singers.csv — Perplexity) साइट पर दिखाना.
 - `tools/natija_parakh.py`: दूसरे खाते से आए अर्थ (natija-*.txt) की परख, लगाने से पहले. kist.py lagao ढाँचा जाँचता है; यह बात जाँचता है.
+- `tools/nirdesh.py`: विक्रम जी के रूप वाले निर्देश: फ़ोटो + उन्हीं के शब्द, नंबर के साथ।
 - `tools/paath.py`: v73 — पूरा संग्रह साइट के अंदर: data/kosh/paath/<पोस्ट>.json → /kosh/r/<पोस्ट>/ (लंबा लेख भागों में /kosh/r/<पोस्ट>/2/ …).
 - `tools/pahunch_jaanch.py`: Google के नज़रिए से पूरी बनी साइट की जाँच (v140). check_site.py हर build में चलाता है; अलग से: python3 tools/pahunch_jaanch.py
 - `tools/parche.py`: v54: परचों के गोल चिह्न — साइट के अपने रेखा-चित्र (माँ की कोई बनाई हुई तस्वीर नहीं).
