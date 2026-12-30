@@ -1,16 +1,17 @@
 """कोश से पक्के हुए कठिन शब्द हमारे अर्थ में लगाना (v184). मूल पाठ को छूता ही नहीं: सिर्फ़ data/kosh/bhav और data/sangrah/bhav.
   python3 tools/shabd_faisla.py dekho <CSV> [28.1.6 …]   → आई CSV का हर शब्द: कोश का अर्थ, हमारी पूरी पंक्ति और अभी का अर्थ, साथ-साथ (फ़ैसला ख़ुद पढ़कर)
+  python3 tools/shabd_faisla.py agle <कवि/रचना> [40]     → Perplexity के अगले दौर के लिए शब्द और पंक्तियाँ (जो पहले पूछे गए वे छोड़कर)
   python3 tools/shabd_faisla.py lagao <फ़ैसला-फ़ाइल>       → फ़ैसले लगाना; एक भी जगह न मिले तो कुछ नहीं लिखता
 फ़ैसले की पंक्ति: काम|फ़ाइल|छंद (#6, या * = पूरी फ़ाइल)|पुराना|नया. पुराना "+शब्द=अर्थ" = उस छंद के कठिन शब्दों में जोड़ना. नमूना: data/gherav/natija-bhandar/shabd-faisla.txt
 सावधान: कोश में शब्द मिल जाना काफ़ी नहीं. अर्थ उसी पंक्ति में बैठे तभी (सीखा: "मुर-सुत" में मुर = तीन, दैत्य नहीं; "डीकरां" = वंशज, बेटी नहीं)."""
-import csv, glob, re, sys
+import csv, glob, json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; D = R / "data"
 
 
 def dekho(f, *I):
     S = {}
-    for q in ("28", "32"):
+    for q in ("28", "32", "34"):
         for l in open(glob.glob(str(D / f"gherav/sawal/perplexity-{q}-*.txt"))[0], encoding="utf-8"):
             if m := re.match(r"(1\.\d+) (.+)", l): S[f"{q}.{m[1]}"] = [x.strip() for x in m[2].split(" | ")]
     SG = sorted((D / "sangrah/bhav").rglob("*.txt"))
@@ -22,6 +23,15 @@ def dekho(f, *I):
             if p.exists():
                 for l in p.read_text(encoding="utf-8").split("\n"):
                     if w in l and "पक्का नहीं" in l and (i[:2] == "32" or re.search(rf"[;|]\s*{re.escape(w)}=[^;|]*पक्का नहीं", l)): print(f"   {p.relative_to(D)} | {l[:900]}")
+
+
+def agle(k, n=40):
+    """अगले दौर के लिए: रचना k (कवि/रचना) के "पक्का नहीं" वाले शब्द, उनकी मूल पंक्ति के साथ"""
+    J = json.loads((D / f"sangrah/rachna/{k}.json").read_text(encoding="utf-8")); L = [re.sub(r"\s+", " ", l) for kh in J["खंड"] for x in kh["p"] for l in x.get("l", [])]
+    pehle = " ".join(p.read_text(encoding="utf-8") for p in (D / "gherav/sawal").glob("perplexity-*kathin*.txt")); m = 0
+    for a, b in re.findall(r"[;|]\s*([^\s;|=]+)=([^;|\n]*पक्का नहीं[^;|\n]*)", (D / f"sangrah/bhav/{k}.txt").read_text(encoding="utf-8")):
+        l = next((l for l in L if re.search(rf"(?<![\u0900-\u097f]){re.escape(a)}(?![\u0900-\u097f])", l)), None)
+        if l and f" {a} | " not in pehle and m < int(n): m += 1; print(f"{a} | {l[:90]} | {b}")
 
 
 def lagao(f):
@@ -51,5 +61,5 @@ def lagao(f):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("dekho", "lagao"): sys.exit(__doc__)
+    if not a or a[0] not in ("dekho", "lagao", "agle"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])

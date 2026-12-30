@@ -1,0 +1,27 @@
+# दूसरा दौर (30-12-2026, 16:09): 34 शब्द, लालस के कोश के पन्ने से; अगराण और विमाळ डॉ. शक्तिदान कविया के 1988 वाले संस्करण की टिप्पणी से
+28.1.29|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#10|उसे ताइयों के हाथ से छुड़ा लिया|उसे शत्रुओं के हाथ से छुड़ा लिया
+28.1.29|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#10|ताइयाँ=ताई लोगों से (पक्का नहीं)|ताइयाँ=शत्रुओं से
+28.1.29|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#16|ताजिकों पर तलवारें बजती हैं (पक्का नहीं)|शत्रुओं पर तलवारें बजती हैं
+28.1.29|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#16|ताइयाँ=ताजिकों पर (पक्का नहीं)|ताइयाँ=शत्रुओं पर
+28.1.33|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#23|गोरियाँ=गोरी, गौड़ के राजा (पक्का नहीं)|गोरियाँ=गोरी, मुसलमान
+28.1.33|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#28|गोरियों (ग़ोरी मुसलमानों, पक्का नहीं) ने|गोरियों (मुसलमान फ़ौज) ने
+28.1.33|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#28|गोरियाँ=ग़ोरी, मुसलमान (पक्का नहीं)|गोरियाँ=गोरी, मुसलमान
+28.1.34|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#10|(दुरवेस कन्हा गरहावि का ठीक अर्थ पक्का नहीं)|(गरहावि का ठीक अर्थ पक्का नहीं)
+28.1.34|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#10|दुरवेस=अर्थ पक्का नहीं मिला|दुरवेस=मुसलमान बादशाह
+28.1.34|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#17|जब दरवेश (शत्रु, पक्का नहीं) गढ़|जब बादशाह का दल गढ़
+28.1.34|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#17|दुरवेस=दरवेश, शत्रु (पक्का नहीं)|दुरवेस=मुसलमान, बादशाह
+28.1.36|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#24|जब वे घोड़े की पीठ पर चमकते जइत को देखते हैं|जब वे चमकते जइत को खुलेआम सामने देखते हैं
+28.1.36|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#24|चापड़इ=घोड़े की पीठ पर (पक्का नहीं)|चापड़इ=खुलेआम, प्रकट
+28.1.38|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|*|अगराण=घोड़े का नाम (पक्का नहीं)|अगराण=घोड़े का नाम
+28.1.39|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#24|विमाळ=देर (पक्का नहीं)|विमाळ=देर
+28.1.39|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#19|देर नहीं करेंगे (पक्का नहीं)।|देर नहीं करेंगे।
+28.1.39|sangrah/bhav/suja-vithu/jaitsi-chhand.txt|#19|विमाळ=देर, टालमटोल (पक्का नहीं)|विमाळ=देर, टालमटोल
+28.1.14|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#39|चुँगलाळों (कलगी वाले मुग़ल सवारों) को|चुँगलाळों (मुग़ल सैनिकों) को
+28.1.14|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#39|चुँगलाळाँ=कलगी (चुंगल) वाले, मुग़ल सवार (पक्का नहीं)|चुँगलाळाँ=मुसलमान, यवन, यहाँ मुग़ल सैनिक
+28.1.14|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#45|चुँगलाळाँ=कलगी वाले, मुग़ल सवार (पक्का नहीं)|चुँगलाळाँ=मुसलमान, यवन, यहाँ मुग़ल सैनिक
+28.1.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#14|अरेह=अर्थ पक्का नहीं मिला|अरेह=निष्कलंक, निर्दोष
+28.1.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#32|अरेह=निर्दोष (पक्का नहीं)|अरेह=निष्कलंक, निर्दोष
+28.1.65|sangrah/bhav/anek-kavi/prachin-geet-mewar.txt|#11|जोधपुर को कँपाकर खड़ा है|जोधपुर वालों का संहार करके खड़ा है
+28.1.65|sangrah/bhav/anek-kavi/prachin-geet-mewar.txt|#11|काप=कँपाकर, या काटकर (पक्का नहीं)|काप=मारकर, संहार करके
+28.1.66|sangrah/bhav/anek-kavi/prachin-geet-mewar.txt|#3|बेछंगा=भयंकर, बेडौल (पक्का नहीं)|बेछंगा=चपल, उच्छृंखल
+28.1.69|sangrah/bhav/bankidas-asiya/jehal-jas-jadav.txt|#71|कीप=द्वीप (पक्का नहीं)|कीप=काला

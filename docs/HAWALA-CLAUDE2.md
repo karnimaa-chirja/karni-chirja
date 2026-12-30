@@ -16,3 +16,8 @@ CSV `data/gherav/natija-thaila/bhandar-*.csv`, रिपोर्ट `data/ghera
 - **ग. "मिला, पढ़ना बाकी" वाले 58 गीत** (`docs/PERPLEXITY-BAKI.md`)।
 - **घ. Perplexity का दूसरा दौर** (`data/gherav/sawal/SANDESH-2.txt`, 48 काम) लौटे तो `pplx_kaam.py natija_sab`, फिर क वाला तरीका।
 - `sahitya_milan.py` अब कागवाणी के पाठ से 16 नए वीडियो भी जोड़ता है, जिनमें कुछ ग़लत हैं (जैसे अखा भगत की आरती): हर एक देखकर ही रखो, नहीं तो `यह_जोड़_नहीं` में। v184 में सिर्फ़ 4 हाथ से रखे।
+
+## 30-12-2026, 16:20: दूसरा दौर लग गया (v185), काम घ पूरा
+- लगे: 11 शब्द (`shabd-faisla-2.txt`), सांयाजी झूला के साल (1575–1646)। काम करने का यही तरीका रहे: एक दौर में 35-40 शब्द, सिर्फ़ उन छपे ग्रंथों के जिनकी पंक्तियाँ लालस के कोश में उदाहरण हैं।
+- **ङ. पन्ने पढ़ने हैं (छोटे और पक्के):** वीरभाण रतनू की एकाक्षरी नाममाला, 34 छंद (jycy_ekakshara-nama-kosha-sangraha-by-vividha-vidvat-editor-muni-ramanika-vijaya, n190-192); दूदा आसिया के दो गीत (429310, n77-78)। `docs/gherav-sahitya.md` का दो बार पढ़ने वाला नियम।
+- **च. तीसरा दौर** (`data/gherav/sawal/SANDESH-3.txt`, 37 शब्द, 34.1-34.37) लौटे तो: `pplx_kaam.py natija_sab <csv>` → `shabd_faisla.py dekho <csv>` → फ़ैसला-फ़ाइल → `lagao` → `tay`। चौथे दौर के शब्द: `shabd_faisla.py agle suja-vithu/jaitsi-chhand`।
