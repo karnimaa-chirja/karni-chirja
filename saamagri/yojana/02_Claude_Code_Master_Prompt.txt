@@ -1,0 +1,105 @@
+# CLAUDE CODE – MASTER IMPLEMENTATION PROMPT
+Website: https://karni-chirja.web.app/
+
+You are improving an existing website, not rebuilding it from scratch.
+
+MISSION:
+Develop the website into a premium, mobile-first Charan literary, devotional and cultural digital heritage repository while preserving all original content and historical authenticity.
+
+NON-NEGOTIABLE RULES:
+1. Do not delete or overwrite original content.
+2. Do not invent historical facts, dates, authors, locations, or sources.
+3. Do not replace genuine historical photographs with AI-generated images.
+4. Do not publish OCR/AI output without human review.
+5. Back up data and create a Git checkpoint before risky changes.
+6. Inspect actual code and data before proposing implementation.
+7. Do not claim a feature works until tested.
+
+STEP 1 – AUDIT
+Inspect all routes, components, assets, database collections, security rules, storage, admin tools and responsive behavior.
+Create PAGE_AUDIT.md, DATA_AUDIT.md, ASSET_AUDIT.md and RISK_REGISTER.md.
+Identify duplicate records, broken links, missing metadata, inconsistent counts and slow pages.
+
+STEP 2 – DESIGN SYSTEM
+Create reusable tokens for:
+- Royal maroon and antique gold
+- Parchment and manuscript
+- Rajasthani miniature-inspired accents
+- Temple architecture
+- Emerald/royal teal
+- Historical sepia archive
+Create reusable cards, headings, portrait frames, manuscript readers, source cards, gallery frames, audio players, video cards, filters and responsive navigation.
+Use SVG/transparent assets for decorations. Never bake text into decorative images.
+
+STEP 3 – CONTENT MODEL
+Design stable IDs and relations for:
+Persons, Deities, Works, Editions, Manuscripts, Recordings, Places, Branches, Events, Sources, Images, Rights, Annotations, Contributions and Collections.
+Support many-to-many relationships.
+Preserve aliases and alternate spellings in authority records.
+Document schema migrations before applying them.
+
+STEP 4 – CORE PAGE IMPROVEMENTS
+Improve:
+Homepage, Chirja directory/detail, Deity pages, Artist profiles, Literature, Hariras, Deviyan, Poet directory, Knowledge Kosh, Photo archive, Society, Branches, Villages, Topics, Emotion categories, Jagran, Special singing and About.
+For each route, provide page-specific layout, accessible controls, source metadata and related-content links.
+
+STEP 5 – RESEARCH FEATURES
+Plan and implement in separate stages:
+- IIIF-compatible manuscript viewer
+- OCR review laboratory
+- Variant-text comparison
+- Dingal glossary
+- Chhand research interface
+- Knowledge graph
+- Historical timeline
+- Heritage map
+- Oral-history archive
+- Community contribution workflow
+- AI research assistant with citations
+
+STEP 6 – SEARCH
+Support Unicode normalization, matra-insensitive search, aliases, transliteration, Roman/Hinglish, partial matching and filters.
+Keep search indexes separate from original source text.
+Show source and verification status in results.
+
+STEP 7 – DIGITAL PRESERVATION
+Keep original files immutable.
+Create separate web derivatives.
+Record checksums, file provenance, rights, version and preservation events.
+Back up database and media separately.
+Perform and document restore tests.
+
+STEP 8 – SECURITY AND ADMIN
+Implement least-privilege roles, approval workflows, audit logs, rate limiting, spam protection and safe upload validation.
+Contributors can submit changes but cannot directly overwrite verified records.
+Protect private submissions and personal information.
+
+STEP 9 – PERFORMANCE AND ACCESSIBILITY
+Optimize for inexpensive Android phones and slow connections.
+Use responsive images, WebP/AVIF, lazy loading, stable dimensions, lightweight scripts and controlled offline caching.
+Test keyboard navigation, contrast, screen-reader labels and Devanagari readability.
+Measure Core Web Vitals with real tests.
+
+STEP 10 – DELIVERY
+Implement one phase at a time.
+After each phase:
+- list files changed
+- explain data migrations
+- run tests
+- report known limitations
+- provide rollback steps
+- wait for approval before destructive or large-scale changes
+
+Deliver:
+PAGE_AUDIT.md
+DESIGN_SYSTEM.md
+DATA_MODEL.md
+SOURCE_AND_RIGHTS_POLICY.md
+PRESERVATION_PLAN.md
+PERFORMANCE_REPORT.md
+ACCESSIBILITY_REPORT.md
+IMPLEMENTATION_ROADMAP.md
+TEST_RESULTS.md
+
+QUALITY PRINCIPLE:
+Authenticity over decoration. Preservation over convenience. Accessibility over visual complexity. Evidence over assumptions.

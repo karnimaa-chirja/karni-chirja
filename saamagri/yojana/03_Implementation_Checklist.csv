@@ -1,0 +1,19 @@
+ID,Priority,Workstream,Task,Acceptance criteria,Status
+1,P0,Audit,Inventory all public routes,Every discovered route documented,Not started
+2,P0,Backup,Backup database and media,Restore test completed,Not started
+3,P0,Data,Audit inconsistent counts,Each count reconciled to records,Not started
+4,P0,Data,Assign stable IDs,No duplicate IDs and relations documented,Not started
+5,P0,Research,Add source metadata,Author edition page and rights captured where known,Not started
+6,P1,UX,Improve mobile navigation,Primary routes reachable and tested on Android,Not started
+7,P1,Search,Add aliases and matra-insensitive search,Test query set passes,Not started
+8,P1,Reader,Improve Chirja reader,Text audio source and navigation work,Not started
+9,P1,Reader,Improve Hariras and Deviyan readers,Contents bookmarks and verse navigation work,Not started
+10,P1,Archive,Build historical photo archive,Provenance and rights visible,Not started
+11,P1,Audio,Create recording metadata,Original and derivative files linked,Not started
+12,P2,IIIF,Prototype manuscript viewer,Page navigation and zoom tested,Not started
+13,P2,OCR,Build human-reviewed OCR workflow,No unreviewed OCR auto-published,Not started
+14,P2,Research,Build variant comparison,Source editions and differences visible,Not started
+15,P2,Graph,Build knowledge relationships,Person work place and source relations navigable,Not started
+16,P2,Community,Build submission workflow,Consent and moderation required,Not started
+17,P3,AI,Build cited research assistant,Answers grounded in approved records,Not started
+18,P3,Preservation,Add checksum and preservation events,Integrity checks documented,Not started

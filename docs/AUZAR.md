@@ -219,6 +219,7 @@
 - `tools/purkhe.py`: v71 — पुरखों की तस्वीरें: /samaj/tasveer/ (सूची, सिर्फ़ छोटी तस्वीरें) और /samaj/tasveer/<id>/ (हर एक का अपना पेज, बड़ी तस्वीर वहीं).
 - `tools/pustak_sls.py`: शक्ति लीला सागर (सोहनदान जी सिंहढायच, देशनोक) — विक्रम जी की Word फ़ाइल से साइट का डेटा.
 - `tools/roop.py`: v176: विक्रम जी की दी डिज़ाइन पैक (पोथीघर में भी) की दो चादरों से साफ़ कटे टुकड़े, पीछे का काग़ज़ हटाकर.
+- `tools/saamagri.py`: डिज़ाइन सामग्री का पक्का भंडार (30-12-2026): saamagri/ में 542 चीज़ें, पारदर्शी पृष्ठभूमि, हर एक का नाम, नाप, रंग और कहाँ लगे.
 - `tools/sahitya.py`: साहित्य हिस्सा: data/sahitya/<संत>/<ग्रंथ>/<ग्रंथ>.json से public/sahitya/ बनाता है.
 - `tools/sahitya_milan.py`: साहित्य के वीडियो छाँटना और जोड़ना (v75): YouTube API से आई कच्ची सूचियाँ → data/sahitya-video.json, और माँ की कथाएँ (v76) → data/maa-katha.json
 - `tools/sajavat.py`: सजावट की खुली फ़ोटो (Action "चुनी फ़ोटो लाओ" से) → assets/img/page/<पेज>.jpg (2:1) और श्रेय data/photo/sajavat.json
