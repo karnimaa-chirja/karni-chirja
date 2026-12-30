@@ -254,10 +254,12 @@ def paath(kh, pg, nichod=(), adha=False, sk=(), gu=False):
     def ln(l, al=""):
         a, z, b = l.partition(", ")  # v77: दोहे की पंक्ति छोटे फ़ोन पर टूटे तो बीच के विराम पर ही टूटे
         return f'<div class="ln"{al}><span class="adhp">{e(a)},</span> <span class="adhp">{nb_(b)}</span></div>' if adha and z and ", " not in b and len(l) < 90 else f'<div class="ln"{al}>{nb_(l)}</div>'
-    def tip(b, chhand):
+    def tip(b, chhand, dohra=False):
         """टुकड़े के नीचे की बात: छंद के बाद का गद्य अर्थ है; शीर्षक, सूची, तालिका, चित्र अपने रूप में"""
-        P = kpaath.panktiyan([b]); pg.extend(("a", x) for x in P)
-        if gu and b.get("sr") in ("t", "s"): pg.append(("a", nagari(b["x"]))); l_, x_ = b["x"].split(": ", 1); return "".join(f'<p class="mtl sr-{"p" if b["sr"] == "t" else "s"} {c}"{g}><b>{e(l_)}:</b> {e(f(x_))}</p>' for c, g, f in (("gu", ' lang="gu"', str), ("dv", "", nagari)))
+        P = list(kpaath.panktiyan([b])); pg.extend(("a", x) for x in P)
+        if gu and b.get("sr") in ("t", "s"): pg.append(("a", nagari(b["x"]))); l_, x_ = b["x"].split(": ", 1); return "".join(f'<p class="mtl sr-{"p" if b["sr"] == "t" else "s"} {c}"{g}><b>{e(l_)}:</b> {e(f(x_))}</p>' for c, g, f in (("gu", ' lang="gu"', str), ("dvn", "", nagari)))
+        if gu and not dohra and any("\u0a80" <= z <= "\u0aff" for x in P for z in x):  # v179: नोट के भीतर का गुजराती शब्द भी चुनी हुई लिपि में
+            del pg[-len(P):]; na0 = R.arth; o = tip(b, chhand, True); pg.extend(("a", nagari(x)) for x in P); R.arth = min(R.arth, na0 + 1); return f'<div class="gu">{o}</div><div class="dvn ntd">{nagari(o)}</div>'
         if "sr" in b:  # v96: भावार्थ, कठिन शब्द, विचार — तीनों अलग पहचान के साथ
             l_, x_ = b["x"].split(": ", 1); R.arth += b["sr"] == "a"; return f'<p class="mtl sr-{b["sr"]}"><b>{e(l_)}:</b> {e(x_)}</p>'
         if chhand and ("x" in b and "h" not in b and "i" not in b or "l" in b) and not b.get("q"):
@@ -275,7 +277,7 @@ def paath(kh, pg, nichod=(), adha=False, sk=(), gu=False):
             n += 1; pg += [("m", l) for l in x["l"]]
             if gu:  # v178: वही पंक्तियाँ दोनों लिपियों में; कौन-सी दिखे, पढ़ने वाला चुने (ui.lipi)
                 D_ = [nagari(l) for l in x["l"]]; pg += [("m", l) for l in D_]
-                h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}"><span class="kga">{e(x["n"])}</span><div class="gu" lang="gu">{"".join(map(ln, x["l"]))}</div><div class="dv">{"".join(map(ln, D_))}</div><a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>'); h += [tip(b, True) for b in N.get(j, [])]; continue
+                h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}"><span class="kga">{e(x["n"])}</span><div class="gu" lang="gu">{"".join(map(ln, x["l"]))}</div><div class="dvn">{"".join(map(ln, D_))}</div><a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>'); h += [tip(b, True) for b in N.get(j, [])]; continue
             h.append(f'<div class="gc{" gd" if max(map(len, x["l"])) > 120 else ""}" id="c{n}">{"".join(ln(l, f' data-al="{n}-{z}"' if f"{n}-{z}" in sk else "") for z, l in enumerate(x["l"]))}<a class="gn" href="#c{n}" data-sh="sheet" aria-label="यह छंद भेजें"></a></div>')
         h += [tip(b, "s" not in x) for b in N.get(j, [])]
     return (bhum, nb), "".join(h), R.arth
@@ -377,7 +379,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
             pg = []; (bh, nb), h, na = paath(m, pg, A[i - 1], "पुस्तक" in r, sk, bool(r.get("लिपि"))); JA.append((u, pg)); tt = r["शीर्षक"] + (f' — {m["t"]}' if bahu else "")
             kpaath.KHOJ.append((u, tt, k["छोटा"], "\n".join([tt, k["नाम"], *(m.get(x, "") for x in ("g", "h")), *(l for _, l in pg), *arth_paath(r, i)])))
             bh = "" if not bh else f'<section class="gr lyr pth bhm">{bh}</section>' if nb <= 1500 else f'<details class="kdx bhd"><summary>भूमिका और प्रसंग <small>{kpaath.samay(nb)}</small></summary><section class="gr lyr pth bhm">{bh}</section></details>'
-            return kpaath.chitra_naam(f'{sbt}<div class="ptx"{" data-lp=g" if r.get("लिपि") else ""}>{bh}' + (f'{ui.lipi()}<div class="artg noprint">{ui.arpt().replace("</i>अर्थ<", "</i>हिंदी<")}</div>{seedha(m)}' if r.get("लिपि") else f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
+            return kpaath.chitra_naam(f'{sbt}<div class="ptx"{" data-lp=d" if r.get("लिपि") else ""}>{bh}' + (f'{ui.lipi()}<div class="artg noprint">{ui.arpt().replace("</i>अर्थ<", "</i>हिंदी<")}</div>{seedha(m)}' if r.get("लिपि") else f'<div class="artg noprint">{ui.arpt()}</div>' if na or 'class="mtl' in h else "") + f'<article class="gr lyr{" pth" if A[i - 1] else ""}">{h}</article></div>', tt)
         vh = "".join(x for x in map(vcard, r.get("वीडियो", [])) if x) + suno.kaam(f'{k["id"]}/{r["id"]}', r.get("वीडियो", []))  # v75: साहित्य के वीडियो भी
         vh = f'<h2 class="sec" id="sunie">इसी पाठ को सुनें</h2><div class="hs gvs">{vh}</div>' if vh else ""
         vh += suno.inhi_par(f'{k["id"]}/{r["id"]}')

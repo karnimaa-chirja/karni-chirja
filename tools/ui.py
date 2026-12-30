@@ -140,4 +140,4 @@ def arpt(teen=True, nitya=False, x=""):
 def lipi():
     """v178: गुजराती रचना — तीन स्विच: ગુજરાતી (मूल), देवनागरी (वही शब्द), हिंदी अर्थ. कम से कम एक लिपि हमेशा चालू; याद app.js applyLipi()"""
     B = lambda k, t, on, l="": f'<button type="button" role="switch" data-lpk="{k}" aria-checked="{"true" if on else "false"}"{l}><i class="sw"></i>{t}</button>'
-    return '<div class="lpp noprint" role="group" aria-label="कौन-सी लिपि दिखे">' + B("g", "ગુજરાતી", True, ' lang="gu"') + B("d", "देवनागरी", False) + '</div>'
+    return '<div class="lpp noprint" role="group" aria-label="कौन-सी लिपि दिखे">' + B("g", "ગુજરાતી", False, ' lang="gu"') + B("d", "देवनागरी", True) + '</div>'

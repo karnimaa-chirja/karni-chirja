@@ -438,8 +438,9 @@ import paath as kpaath  # v73: ज्ञान-कोश का पूरा प
 def dirgha():
     """v143: साहित्य के ऊपर पुरखों की दीर्घा: असली पुराने चित्र और हाथ के लिखे पन्ने (tasveer.json), सुनहरे चौखट में, अपने-आप बदलते हुए"""
     T = {x["id"]: x for x in json.loads((ROOT / "data/sangrah/tasveer.json").read_text(encoding="utf-8"))["तस्वीर"]}
-    L = [("pabuji-phad", "/vishay/pabuji/", "पाबूजी की पड़", "कपड़े पर चित्रों में लिखी वीर-गाथा", "फ़ोटो: " + _by(SAJ["pabuji-phad"]))]
-    L += [(i, f"/samaj/tasveer/{i}/", T[i]["नाम"], T[i]["काल"], T[i]["पंक्ति"]) for i in ("avtar-charitra", "hinglajdan", "suryamal-patra", "shyamaldas", "gangaram-pothi", "kesari-singh", "hathi-siropav", "balabaksh", "krishnasingh") if i in T]
+    # v179: विक्रम जी का क्रम: केसरीसिंह जी, सूर्यमल्ल जी का पत्र, श्यामलदास जी, फिर तेजस्वी कवि, फिर धरोहर, पाबूजी की पड़ सबसे अंत में
+    L = [(i, f"/samaj/tasveer/{i}/", T[i]["नाम"], T[i]["काल"], T[i]["पंक्ति"]) for i in ("kesari-singh", "suryamal-patra", "shyamaldas", "hinglajdan", "dula-kag", "krishnasingh", "joravarsingh", "pratapsingh", "balabaksh", "avtar-charitra", "gangaram-pothi", "hathi-siropav")]
+    L.append(("pabuji-phad", "/vishay/pabuji/", "पाबूजी की पड़", "कपड़े पर चित्रों में लिखी वीर-गाथा", "फ़ोटो: " + _by(SAJ["pabuji-phad"])))
     src = lambda i: img("page/pabuji-phad") if i == "pabuji-phad" else f"/img/purani/{i}-s.webp"
     return ('<section class="pdr"><div class="show" id="show" role="region" aria-label="पुरखों की दीर्घा"><div class="shw">' + "".join(
         f'<a class="sld{" on" if j == 0 else ""}" href="{u}"><span class="pdf"><img ' + (f'src="{src(i)}" fetchpriority="high"' if j == 0 else f'data-src="{src(i)}"') + f' alt="{e(a)}" decoding="async"></span><span class="pdx"><b>{e(a)}</b><em>{e(b_)}</em><small>{e(c_)}</small></span></a>' for j, (i, u, a, b_, c_) in enumerate(L))
