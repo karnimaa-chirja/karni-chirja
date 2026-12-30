@@ -51,3 +51,4 @@
 
 ## नापा हुआ (30-12-2026, 14:36, विक्रम जी के फ़ोन से)
 - **मुख्य पेज Google में आ गया** (`site:` में 1 पेज)। बाकी पेज अभी नहीं। नतीजे में साइट का नाम "Google" दिख रहा है (web.app का)। अगला: बाकी 6 पतों पर REQUEST INDEXING।
+- 30-12, 14:40: /chirja/ पर REQUEST INDEXING → फिर "Quota exceeded" (दूसरी बार, 28-12 के बाद)। पेज "unknown to Google", sitemap "No referring sitemaps detected"। अगला: Sitemaps पेज की हालत देखना; बटन पर निर्भर न रहना।
