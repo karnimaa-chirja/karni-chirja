@@ -66,7 +66,7 @@ def kavi_parivar(k, have):
 
 def shakha(w, nk):
     """शाखा के पेज पर: उस शाखा के पुरखे, जिनका कवि-पेज नहीं"""
-    return [kvg(t) for t in T.values() if t["वर्ग"] != "panna" and not t.get("कवि") and nk(t.get("शाखा") or "").split()[:1] == [nk(w)]]
+    return [kvg(t) for t in T.values() if (t["वर्ग"] != "panna" or t.get("शाखा_में")) and not t.get("कवि") and nk(t.get("शाखा") or "").split()[:1] == [nk(w)]]
 
 
 def dhaancha(ROOT, S):
@@ -113,7 +113,7 @@ def build(S, put, crumbs, bc, K, site):
             + f'<div class="tdw tek1"><div class="tbd">{badi(i, naam, True)}</div><p class="tch">{ui.ic("search")} तस्वीर छूकर पूरी स्क्रीन पर देखें</p><h2>{e(naam)}</h2><p>{e(t["काल"] if t["काल"] not in t["पंक्ति"] else "")}<br>{e(t["पंक्ति"])}</p><div class="shr noprint" data-su="{u}" data-st="{e(naam)}"></div></div>'
             + '<div class="box kprc">' + "".join(f"<p>{e(x)}</p>" for x in t["परिचय"]) + "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in tathy if b) + "</dl></div>"
             + (f'<h2 class="sec">इसी पन्ने का पूरा पाठ</h2><div class="books">{S.card(r, False)}</div>' if r else "")
-            + (f'<h2 class="sec">{"और पन्ने" if panna else "और तस्वीरें"} <small class="cnt">{len(t["और"])}</small></h2>{aur}' if aur else "")
+            + (f'<h2 class="sec">{"और पन्ने" if panna and not t.get("शाखा_में") else "और तस्वीरें"} <small class="cnt">{len(t["और"])}</small></h2>{aur}' if aur else "")
             + (f'<h2 class="sec">{"जिनसे जुड़ा है" if panna else "परिवार और साथी"}</h2>{nate}' if nate else "")
             + (f'<h2 class="sec">इनकी रचनाएँ</h2>{S.krow(k, f"{len(S.KRC[k['id']])} रचना{'एँ' if len(S.KRC[k['id']]) > 1 else ''}, पूरे पाठ के साथ")}' if k else "")
             + (f'<h2 class="sec">इनकी रचना</h2><div class="books">{"".join(S.card(S.RC[tuple(x)], False) for x in t["रचनाएँ"])}</div>' if t.get("रचनाएँ") else "")  # v88: जिनका अपना कवि-पेज नहीं

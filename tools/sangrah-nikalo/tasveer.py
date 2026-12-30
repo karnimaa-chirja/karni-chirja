@@ -37,6 +37,9 @@ T = {
     "kesari-singh-sonyana": dict(f="xx156a", c=[(67, 16), (437, 15), (438, 620), (70, 620)], x=3, dhun=1.15, uj=(.4, 99.6), dh=.7, jaali=1, rang=1, ch=(.23, .08, .56)),
     "durgadan": dict(f="DurgadanJiKaviraj", c=box(18, 12, 588, 727), x=2, dh=.5, ch=(.37, .11, .21)),
     "shobhawas-tamrapatra": dict(f="Shobhawas-TamrPatr01", c=box(0, 0, 854, 1280), x=1.4, dh=.35),
+    # v183: बस्सी के मानावत आसिया परिवार ने WhatsApp पर भेजी (30-12-2026); साफ़ मूल फ़ोटो आए तो यहीं बदलें
+    "bassi-tamrapatra": dict(f="IMG-20261230-WA0103", c=box(0, 294, 720, 1250), x=1.6, dh=.35, ch=(.44, .02, .52)),
+    "bassi-jhunjhar": dict(aur=1, f="IMG-20261230-WA0105", c=box(0, 163, 493, 840), x=2.4, dhun=.4, dh=.3),
     "avtar-charitra": dict(f="NarharidasBarhat02-AvtarCharit", c=box(0, 0, 400, 886), x=2.6, dhun=.3, dh=.45, q=74),
     "hathi-siropav": dict(f="HathiSaropavTo19Charans", c=box(125, 13, 353, 333), x=4.4, dhun=.7, bw=1, uj=(.5, 99), dh=.5, jaali=1),
     "suryamal-patra": dict(f="SuryamalJi-Hastlikhit-Patra", c=box(34, 38, 398, 912), x=2.8, dhun=.3, dh=.45, q=76),
