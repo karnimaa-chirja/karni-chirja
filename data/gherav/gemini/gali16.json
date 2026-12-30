@@ -3191,63 +3191,51 @@
 },
 "_6Uut-VyUsc": {
 "id": "_6Uut-VyUsc",
-"rakho": true,
-"karan": "सोनल माताजी का प्रसंग",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite"
+"rakho": false,
+"karan": "कथा/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "jc0BztsQKYY": {
 "id": "jc0BztsQKYY",
 "rakho": true,
-"karan": "मोगल माता का गीत",
-"kalakar": "Jignesh Kaviraj जी",
+"karan": "चारण-शक्ति मोगल माता का गीत",
+"kalakar": "जिग्नेश कविराज जी",
 "artist_english": "Jignesh Kaviraj",
-"tek": "",
+"tek": "મોગલમાં નુ નવું ગીત",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "OZhop5rMcYA": {
 "id": "OZhop5rMcYA",
 "rakho": true,
-"karan": "मोगल व नागबाई माता की वार्ता",
-"kalakar": "Ishardan Gadhvi जी",
+"karan": "चारण-शक्ति मोगल माता व नागबाई माता की कथा",
+"kalakar": "इसरदान गढ़वी जी",
 "artist_english": "Ishardan Gadhvi",
-"tek": "",
+"tek": "મોગલ માં અને આઈ નગબાઈ માં ની આ વાર્તા",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "MJwrHYd16z0": {
 "id": "MJwrHYd16z0",
-"rakho": true,
-"karan": "खोडियार माँ की वार्ता",
-"kalakar": "मायाभाई अहीर जी",
-"artist_english": "Mayabhai Ahir Ji",
-"tek": "દરબારે ચારણ ની દિકરી ઓળખી લીધી",
-"devi": "खोडियार माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "माताजी की कथा/वार्ता",
+"m": "gemini-3-flash-preview"
 },
 "Y4WRqGgFm6U": {
 "id": "Y4WRqGgFm6U",
 "rakho": true,
-"karan": "सोनल माँ का भजन",
+"karan": "आई श्री सोनल माताजी का गीत",
 "kalakar": "भगवती गोस्वामी जी",
-"artist_english": "Bhagwati Goswami Ji",
+"artist_english": "Bhagwati Goswami",
 "tek": "સોનબાઈ સુણીલે મારા સાદ ને",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "-1rbslELwIg": {
 "id": "-1rbslELwIg",

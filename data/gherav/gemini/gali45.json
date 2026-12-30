@@ -242,50 +242,50 @@
 "UXl2L16T6i4": {
 "id": "UXl2L16T6i4",
 "rakho": true,
-"karan": "सोनबाई माता का गीत",
-"kalakar": "Vishaldan Gadhvi जी",
-"artist_english": "Vishaldan Gadhvi",
+"karan": "सोनाल माँ (सोनबाई) गीत",
+"kalakar": "विशालदान गढ़वी (बाटी) जी",
+"artist_english": "Vishaldan Gadhvi (Bati) जी",
 "tek": "Sonbai Sami Aave",
-"devi": "सोनबाई माता",
+"devi": "सोनाल माँ",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite"
+"m": "gemini-3.5-flash"
 },
 "Lnp2CGEQyZE": {
 "id": "Lnp2CGEQyZE",
 "rakho": true,
-"karan": "सोनल माता का गीत",
-"kalakar": "Jiludan Gadhavi जी",
+"karan": "सोनल माताजी का गीत",
+"kalakar": "जीलुदान गढवी जी",
 "artist_english": "Jiludan Gadhavi",
-"tek": "ચારણો ને વાલી સોનબાઈ સોળે સોળ આની",
+"tek": "चारणो ने वाली सोनबाई सोळे सोळ आनी",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "0sASi2Bb27w": {
 "id": "0sASi2Bb27w",
 "rakho": true,
-"karan": "सोनल माँ का गीत",
+"karan": "आई श्री सोनल माताजी का गीत",
 "kalakar": "तन्वी चौहान जी",
-"artist_english": "Tanvi Chauhan Ji",
+"artist_english": "Tanvi Chauhan",
 "tek": "સુખકારી સોનબાઈ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "mBZU1NmoV2o": {
 "id": "mBZU1NmoV2o",
 "rakho": true,
-"karan": "आवड़ माता गीत",
-"kalakar": "अनीता गढ़वी जी",
+"karan": "આવડ મા ગીત",
+"kalakar": "अनीता गढवी जी",
 "artist_english": "Anita Gadhavi",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
 },
 "m9Xv8GSVorQ": {
 "id": "m9Xv8GSVorQ",
