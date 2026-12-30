@@ -56,7 +56,7 @@ def kard(u, chehra, naam, kis, ginti="", rachna=()):
     """v179: कवि का पूरा कार्ड (निर्देश 15, 18): बड़ी फ़ोटो या बीच में नाम, सुनहरे अक्षर, और नीचे खिसकने वाली रचनाएँ जो सीधे खुलें. rachna: [(नाम, पता)]"""
     chehra = badi(chehra); pk = "pk" in chehra.split(">")[0]; R = list(dict.fromkeys(rachna))
     return (f'<article class="kvc{" bn" if pk else ""}"><a class="kvh" href="{u}">{"" if pk else chehra}<span><b>{e(naam)}</b>' + (f'<em>{e(khyati(kis)[0])}</em>' if khyati(kis)[0] else "") + (f'<small>{e(ginti)}</small>' if ginti else "") + '</span></a>'
-            + (f'<div class="kvr">{"".join(f"""<a{' class="kvp"' if tara(w) else ""} href="{w}">{tara(w)}{e(t)}</a>""" for t, w in R[:12])}{f"""<a class="kvs" href="{u}">सब {len(R)} ›</a>""" if len(R) > 12 else ""}</div>' if R else "") + '</article>')
+            + (f'<div class="kvr">{"".join(f"""<a{' class="kvp"' if tara(w) else ""} href="{w}">{tara(w)}{e(t)}</a>""" for t, w in R[:8])}{f"""<a class="kvs" href="{u}">सब {len(R)} ›</a>""" if len(R) > 8 else ""}</div>' if R else "") + '</article>')
 def dibba(naam, andar, cls=""): return f'<details class="kdx prc {cls}"><summary>{naam}</summary><div class="prd">{andar}</div></details>' if andar.strip() else ""
 
 
