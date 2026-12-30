@@ -42,6 +42,7 @@ def lagao(f):
             ok = [k for k in N if a in L[k]]
             if not ok or (ch != "*" and len(ok) != 1): bhul.append(l); continue
             for k in ok: L[k] = L[k].replace(a, b)
+            if "sangrah" in str(p) and any(";" in b and "=" in b and not all("=" in w for w in b.split(";")) for _ in [0]): bhul.append("अर्थ में ; नहीं, कॉमा: " + l)
         kaam.append(i)
     if bhul: sys.exit("कुछ नहीं लिखा. ये जगह नहीं मिलीं:\n" + "\n".join(bhul))
     for p, L in T.items(): p.write_text("\n".join(L), encoding="utf-8")

@@ -42,7 +42,7 @@
 32.1.66|kosh/bhav/12752.txt|#10.9|+अलांम=दुष्ट|
 28.1.6|sangrah/bhav/brahmanand-swami/rasashtak-renki.txt|*|गोम=ढोल जैसी धुन (पक्का नहीं)|गोम=नगाड़ा
 28.1.6|sangrah/bhav/brahmanand-swami/rang-bhar-sundar.txt|*|गोम=ढोल जैसी गंभीर धुन (पक्का नहीं)|गोम=नगाड़ा, नगाड़े जैसी गहरी धुन
-28.1.13|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|*|खुंदालिम=ख़ुदा-आलम, बादशाह (पक्का नहीं)|खुंदालिम=यवन; बादशाह
+28.1.13|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|*|खुंदालिम=ख़ुदा-आलम, बादशाह (पक्का नहीं)|खुंदालिम=यवन, बादशाह
 28.1.18|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#45|अपहड़=अडिग (पक्का नहीं)|अपहड़=निडर, उदार
 28.1.18|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#45|अडिग मन से|निडर और उदार मन से
 28.1.18|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#25|अपहड़=बेरोक (पक्का नहीं)|अपहड़=उदार, निडर
