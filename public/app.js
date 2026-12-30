@@ -182,7 +182,7 @@ if (m) { store.set("dark", m.getAttribute("data-md")); applyPrefs(); return; }
 if (e.target.closest(".aab")) {
 if (p) { p._c(); return; }
 p = document.createElement("div"); p.id = "aap"; p.className = "aap noprint"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "अक्षर और रंग");
-p.innerHTML = '<div class="aaf"><button type="button" class="fsm" aria-label="अक्षर छोटे करें"><i>−</i><small>छोटे</small></button><span><b>अ</b><i class="aas"><i id="aan"></i></i></span><button type="button" class="fsp" aria-label="अक्षर बड़े करें"><i>+</i><small>बड़े</small></button></div><div class="aar aam mod4"><button type="button" data-md="0">' + ic("sun") + ' दिन</button><button type="button" data-md="1">' + ic("moon") + ' रात</button><button type="button" data-md="2">' + ic("half") + ' काला-सफ़ेद</button><button type="button" data-md="3">' + ic("book") + ' किंडल</button></div><div class="aar aam hindi"><span>लिपि</span><button type="button" data-lp0=""' + (store.get("lipi", "") ? "" : ' class="on"') + '>हिंदी</button><button type="button" data-lp0="gu"' + (store.get("lipi", "") ? ' class="on"' : "") + '>ગુજરાતી</button></div><div class="aar aal"><a href="/khata/">' + ic("user") + ' मेरा खाता</a><a href="/pasand/">' + ic("heart") + ' मेरी पसंद</a></div>';
+p.innerHTML = '<div class="aaf"><button type="button" class="fsm" aria-label="अक्षर छोटे करें"><i>−</i><small>छोटे</small></button><span><b>अ</b><i class="aas"><i id="aan"></i></i></span><button type="button" class="fsp" aria-label="अक्षर बड़े करें"><i>+</i><small>बड़े</small></button></div><div class="aar aam mod4"><button type="button" data-md="0">' + ic("sun") + ' दिन</button><button type="button" data-md="1">' + ic("moon") + ' रात</button><button type="button" data-md="2">' + ic("half") + ' काला-सफ़ेद</button><button type="button" data-md="3">' + ic("book") + ' किंडल</button></div><div class="aar aal"><a href="/khata/">' + ic("user") + ' मेरा खाता</a><a href="/pasand/">' + ic("heart") + ' मेरी पसंद</a></div>';
 document.body.appendChild(p); applyPrefs(); p._c = function () { p.remove(); ovShut(p._c); }; ovOpen(p._c); return;
 }
 if (p && !p.contains(e.target)) p._c();
@@ -193,13 +193,29 @@ fs = b.classList.contains("fsp") ? Math.min(34, fs + 2) : Math.max(15, fs - 2); 
 });
 var GUX = { "ऎ": "એ", "ऒ": "ઓ", "ॆ": "ે", "ॊ": "ો", "ऴ": "ળ", "ऱ": "ર", "ऩ": "ન", "ॲ": "ઍ", "ॅ": "ૅ", "ॐ": "ૐ", "ँ": "ં", "ड़": "ડ", "ढ़": "ઢ", "फ़": "ફ", "ज़": "જ", "क़": "ક", "ख़": "ખ", "ग़": "ગ", "़": "" };
 function guj(s) { return s.normalize("NFC").replace(/[\u0901-\u0963\u0966-\u096f\u0972]/g, function (c) { return GUX[c] !== undefined ? GUX[c] : String.fromCharCode(c.charCodeAt(0) + 0x180); }).replace(/([\u0a80-\u0aff])(?=[।॥])/g, "$1\u2009"); } // खड़ी पाई आ की मात्रा जैसी न लगे
-function gujBadlo(r) { var w = document.createTreeWalker(r, 4), n; while ((n = w.nextNode())) { if (!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName) && !n.parentNode.closest(".hindi") && /[\u0901-\u0963\u0966-\u0972]/.test(n.data)) n.data = guj(n.data); } }
-if (store.get("lipi", "") === "gu") {
-gujBadlo(document.body); [].forEach.call(document.querySelectorAll("input[placeholder]"), function (i) { i.placeholder = guj(i.placeholder); });
-var guO = new MutationObserver(function (L) { if (!live()) { guO.disconnect(); return; } L.forEach(function (m) { if (m.type === "characterData") { if (/[\u0901-\u0963]/.test(m.target.data) && m.target.parentNode && !m.target.parentNode.closest(".hindi,script,style")) m.target.data = guj(m.target.data); } else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 3 ? !n.parentNode || n.parentNode.closest(".hindi,script,style") : n.nodeType !== 1) return; if (n.nodeType === 3) { if (/[\u0901-\u0963]/.test(n.data)) n.data = guj(n.data); } else gujBadlo(n); }); }); });
+function lipi() { return store.get("lipi", "") === "gu" ? "gu" : ""; }
+var guO = null, DVR = /[\u0901-\u0963\u0966-\u0972]/;
+function gujEk(n) { var h = n.data; n.data = guj(h); n._hi = h; n._gu = n.data; }
+function gujBadlo(r) { var w = document.createTreeWalker(r, 4), n; while ((n = w.nextNode())) { if (!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName) && !n.parentNode.closest(".hindi") && DVR.test(n.data)) gujEk(n); } }
+function gujWapas() { var w = document.createTreeWalker(document.body, 4), n; while ((n = w.nextNode())) if (n._hi && n.data === n._gu) { n.data = n._hi; n._hi = n._gu = null; } }
+function lipiLagao() {
+var g = lipi(), H = document.documentElement; H.classList.toggle("guj", !!g);
+[].forEach.call(document.querySelectorAll(".lpb"), function (b) { b.setAttribute("aria-pressed", g ? "true" : "false"); b.lastChild.textContent = g ? "देवनागरी" : "ગુજરાતી"; b.setAttribute("aria-label", g ? "वापस देवनागरी में देखें" : "पूरी साइट गुजराती लिपि में देखें"); });
+[].forEach.call(document.querySelectorAll("[data-lp]"), function (x) { x.setAttribute("data-lp", g ? "g" : "d"); });
+if (guO) { guO.disconnect(); guO = null; }
+[].forEach.call(document.querySelectorAll("input[placeholder]"), function (i) { if (g) { if (DVR.test(i.placeholder)) { i._hi = i.placeholder; i.placeholder = guj(i._hi); } } else if (i._hi) { i.placeholder = i._hi; i._hi = null; } });
+if (!g) return gujWapas();
+gujBadlo(document.body);
+guO = new MutationObserver(function (L) { if (!live()) { if (guO) guO.disconnect(); return; } L.forEach(function (m) { if (m.type === "characterData") { var t = m.target; if (DVR.test(t.data) && t.data !== t._gu && t.parentNode && !t.parentNode.closest(".hindi,script,style")) gujEk(t); } else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 3 ? !n.parentNode || n.parentNode.closest(".hindi,script,style") : n.nodeType !== 1) return; if (n.nodeType === 3) { if (DVR.test(n.data)) gujEk(n); } else gujBadlo(n); }); }); });
 guO.observe(document.body, { childList: true, subtree: true, characterData: true });
 }
-docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-lp0]"); if (b) { store.set("lipi", b.getAttribute("data-lp0")); location.reload(); } });
+function lipiChuno(v) { // v: "gu" या ""; खाता हो तो उसमें भी (नियम न लगे हों तो फ़ोन की याद से काम चलता है)
+store.set("lipi", v); store.set("lipichuni", "1"); var a = document.elementFromPoint(innerWidth / 2, innerHeight / 2), y = a && a.getBoundingClientRect().top; lipiLagao(); if (a && a.isConnected && !a.closest(".top,.tabbar,.shs")) scrollBy(0, a.getBoundingClientRect().top - y);
+var u = me(); if (u && window.KC_FB) fbReady(function (F) { F.save(u.phone, { lipi: v ? "g" : "d" }).catch(function () {}); });
+}
+docOn("click", function (e) { var b = e.target.closest && e.target.closest(".lpb,[data-lpc]"); if (!b) return; lipiChuno(b.hasAttribute("data-lpc") ? b.getAttribute("data-lpc") : lipi() ? "" : "gu"); [].forEach.call(document.querySelectorAll("[data-lpc]"), function (x) { x.setAttribute("aria-checked", x.getAttribute("data-lpc") === lipi() ? "true" : "false"); }); });
+function lipiPuchho() { return '<div class="lpq hindi" role="radiogroup" aria-label="लिपि"><b>हमेशा किस लिपि में देखें?</b><button type="button" role="radio" data-lpc="" aria-checked="' + (lipi() ? "false" : "true") + '">देवनागरी</button><button type="button" role="radio" data-lpc="gu" aria-checked="' + (lipi() ? "true" : "false") + '">ગુજરાતી</button></div>'; }
+lipiLagao(); // हर पेज पर, चाहे मुख्य हो या पाठ
 function applyPrefs() {
 document.documentElement.style.setProperty("--fs", fs + "px");
 var md = store.get("dark", "0"), an = document.getElementById("aan"), w = document.querySelector(".wrap"), z = document.querySelector(".lyr,.gr,.s-title,#flow") ? 1 : Math.min(1.2, Math.max(.9, 1 + (fs - 21) * .02)); if (an) an.style.width = Math.round((fs - 15) / 19 * 100) + "%";
@@ -672,6 +688,8 @@ if (d.village && !gTodo(d.village)[1]) gaonLao(function () { // v156: पहल�
 var m = saafGaon(d.village), u = me(); if (!m || !u || u.phone !== phone) return; var g = gLikho(m.g, m.d); if (g === d.village) return;
 F.save(phone, { village: g }).then(function () { setMe(Object.assign({}, me(), { village: g })); toast("🏡 आपका गाँव “" + g + "” लिख दिया। सही न हो तो “खाता” में बदल लीजिए।"); }, function () {});
 });
+if (d.lipi && !store.get("lipichuni", "")) { store.set("lipi", d.lipi === "g" ? "gu" : ""); store.set("lipichuni", "1"); lipiLagao(); }
+else if (store.get("lipichuni", "") && d.lipi !== (lipi() ? "g" : "d")) F.save(phone, { lipi: lipi() ? "g" : "d" }).catch(function () {});
 paintFav(); paintVfav(); redrawP();
 }
 var ERR = { "auth/email-already-in-use": "यह नंबर पहले से जुड़ा है। अपना पुराना 6 अंकों का PIN यहीं डालिए, खाता खुल जाएगा। PIN भूल गए हों तो “खाता खोलें” में नीचे WhatsApp का बटन है।", "auth/invalid-credential": "मोबाइल नंबर या PIN सही नहीं है।", "auth/wrong-password": "PIN सही नहीं है।", "auth/user-not-found": "इस नंबर से कोई खाता नहीं — \"नया खाता\" बनाइए।", "auth/too-many-requests": "बहुत बार कोशिश हुई — थोड़ी देर बाद फिर कीजिए।", "auth/network-request-failed": "नेट नहीं चल रहा — जाँचकर फिर कीजिए।", "auth/operation-not-allowed": "खाते अभी चालू नहीं हुए — विक्रम जी को बताइए।", "auth/requires-recent-login": "सुरक्षा के लिए एक बार बाहर निकलकर फिर खाता खोलें, फिर मिटाएँ।", "permission-denied": "अनुमति नहीं मिली — विक्रम जी को बताइए।" };
@@ -696,7 +714,9 @@ box.innerHTML = '<div class="wlc"><div class="wjai">जय माँ हिं�
 var t = (u.name || "") + " हुकुम", i = 0, el = box.querySelector(".wname");
 (function ty() { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(ty, 70); else { box.querySelector(".wvil").textContent = u.village ? "🏡 " + u.village : ""; box.querySelector(".wph").textContent = "📱 " + mask(u.phone); if (cb) setTimeout(cb, 900); } })();
 }
+function malikHai() { return store.get("kcowner", "") === "1"; } // इस फ़ोन में एडमिन लॉगिन है
 function openAcc(mode) {
+if (malikHai() && !me()) { goTo("/sankalankarta/"); return; } // v179: एडमिन से "खाता बनाइए" नहीं कहना
 closeShs(); closeAcc();
 var u = me(), w = document.createElement("div"); w.id = "acc"; w.className = "shs noprint"; w.setAttribute("role", "dialog");
 w.innerHTML = '<div class="shb acb"><button class="mb shx" type="button" aria-label="बंद करें">✕</button><div class="acbody"></div></div>';
@@ -740,7 +760,7 @@ function showMe() {
 var u = me(); if (!u) return form("in");
 var nf = favs().length, nv = vfavs().length;
 B.innerHTML = '<div class="wlc sm"><div class="wpad">पधारो सा 🙏</div><div class="wname">' + esc(u.name) + ' हुकुम</div><div class="wvil">' + (u.village ? "🏡 " + esc(u.village) : "") + '</div><div class="wph">📱 ' + mask(u.phone) + '</div></div>' +
-'<a class="acrow" href="/khata/"><svg class=ic aria-hidden=true><use href=#i-heart /></svg> मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
+lipiPuchho() + '<a class="acrow" href="/khata/"><svg class=ic aria-hidden=true><use href=#i-heart /></svg> मेरी पसंद <small>' + nv + ' वीडियो · ' + nf + ' पाठ</small><i>›</i></a>' +
 '<form class="acf ace"><label>शुभ नाम<input name="name" maxlength="60" value="' + esc(u.name || "") + '"></label>' + gaonKhana(u.village) + '<button class="acgo" type="submit">बदलाव सेव करें</button><div class="acerr"></div></form>' +
 '<div class="acbtns"><button type="button" data-ac="out">' + ic("exit") + ' बाहर निकलें</button><button type="button" data-ac="del" class="danger">' + ic("trash") + ' खाता मिटाएँ</button></div>';
 gaonJodo(B.querySelector(".ace"));
@@ -760,7 +780,8 @@ if (u) showMe(); else form(mode || "new");
 }
 function paintAccBar() {
 paintTabAcc(); khataPage();
-[].forEach.call(document.querySelectorAll(".hacc"), function (a) { var u = me(), nm = u && (u.name || "").trim(); a.classList.toggle("andar", !!u); a.firstChild.innerHTML = u ? '<b>' + esc((nm.match(/^.[\u0900-\u0903\u093a-\u094c\u094e\u094f\u0a81-\u0a83\u0abe-\u0acc]*/) || ["✓"])[0]) + '</b>' : ic("user"); a.lastChild.textContent = u ? (nm.split(" ")[0] || "खाता").slice(0, 8) : "खाता"; });
+if (malikHai()) [].forEach.call(document.querySelectorAll(".hacc"), function (a) { a.classList.add("andar"); a.setAttribute("href", "/sankalankarta/"); a.setAttribute("aria-label", "एडमिन"); a.firstChild.innerHTML = "<b>वि</b>"; a.lastChild.textContent = "एडमिन"; }); // v179: एडमिन लॉगिन है तो यहीं से सीधे
+else [].forEach.call(document.querySelectorAll(".hacc"), function (a) { var u = me(), nm = u && (u.name || "").trim(); a.classList.toggle("andar", !!u); a.firstChild.innerHTML = u ? '<b>' + esc((nm.match(/^.[\u0900-\u0903\u093a-\u094c\u094e\u094f\u0a81-\u0a83\u0abe-\u0acc]*/) || ["✓"])[0]) + '</b>' : ic("user"); a.lastChild.textContent = u ? (nm.split(" ")[0] || "खाता").slice(0, 8) : "खाता"; });
 var wrap = document.querySelector("[data-home], #pasand, #khata"); if (!wrap) return;
 var host = document.getElementById("khata") || (document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode);
 if (!host || !window.KC_FB) return;
@@ -776,7 +797,7 @@ t.innerHTML = u ? TIU + '<span>' + esc((u.name || "खाता").split(" ")[0].
 }
 function khataPage() {
 var k = document.getElementById("khata"); if (!k) return;
-var u = me(), info = k.querySelector(".kinfo");
+var u = me(), info = k.querySelector(".kinfo"); if (malikHai() && !k.querySelector(".kmal")) k.insertAdjacentHTML("afterbegin", '<a class="card srow kmal" href="/sankalankarta/"><span class="ax"><b>एडमिन लॉगिन चालू है</b><small>रिपोर्ट, खाते और पसंद यहाँ देखिए</small></span><i class="cv">›</i></a>');
 if (!info) { info = document.createElement("div"); info.className = "kinfo"; k.appendChild(info); }
 info.innerHTML = (u ? '<div class="kgrid"><button type="button" class="kb" data-acc="">' + ic("pen") + ' नाम / गाँव बदलें</button><a class="kb" href="#pasand"><svg class=ic aria-hidden=true><use href=#i-note /></svg> मेरी प्लेलिस्ट</a></div>'
 : '<div class="pempty kwhy"><div style="font-size:42px"><svg class=ic aria-hidden=true><use href=#i-user /></svg></div><b>अपना खाता क्यों बनाएँ?</b><p>आपकी पसंद की चिरजाएँ, वीडियो-प्लेलिस्ट और साहित्य हमेशा सुरक्षित रहें — फ़ोन बदलें तब भी, नए फ़ोन में खाता खोलते ही सब वापस। बस नाम, गाँव, मोबाइल नंबर और अपना 6 अंकों का PIN।</p><div class="kgrid"><button type="button" class="kb on" data-acc="new"><svg class=ic aria-hidden=true><use href=#i-spark /></svg> नया खाता बनाएँ</button><button type="button" class="kb" data-acc="in"><svg class=ic aria-hidden=true><use href=#i-key /></svg> खाता खोलें</button></div></div>') +
@@ -883,7 +904,7 @@ var a = ev.target.closest && ev.target.closest("a[data-go]");
 if (a && D && !document.querySelector("[data-sahitya],[data-home]")) { ev.preventDefault(); go(a.getAttribute("href")); }
 });
 winOn("popstate", function () { if (keepP()) return; route(); });
-var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div>';
+var JAI = '<div class="jai">जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़</div><button class="lpb hindi noprint" type="button" aria-pressed="false" aria-label="पूरी साइट गुजराती लिपि में देखें"><i></i><b>ગુજરાતી</b></button>';
 var FOOT = '<div class="foot">संकलन एवं सेवा: <b>विक्रम चारण</b>, बाड़मेर (राजस्थान)<br><a class="fwa" href="https://wa.me/919509553600"><svg class=ic aria-hidden=true><use href=#i-chat /></svg> सुझाव / संपर्क: 9509553600</a> · <a href="/about/" data-go>परिचय</a></div>';
 function standalone() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
 function canInst() { if (!standalone() && store.get("inst", "") === "done") store.set("inst", ""); } // Chrome यह तभी भेजता है जब ऐप फ़ोन में न हो → हटाया गया ऐप, बटन लौटे
@@ -1763,6 +1784,18 @@ openSp(n, "", id);
 [].forEach.call(document.querySelectorAll("article[data-n]"), function (a) { csTaiyar(a).catch(function () {}); });
 if (window.__kcSPGO) { var spg = window.__kcSPGO; window.__kcSPGO = 0; setTimeout(function () { if (csArt(spg[0]) && !(window.__kcSA && window.__kcSA.n === spg[0])) openSp(spg[0], spg[1], spg[2]); }, 0); }
 if (window.__kcSUN) { window.__kcSUN = 0; setTimeout(function () { var b = saBtn(); if (b) b.click(); }, 0); }
+function peeliJhalak() {
+var b = saBtn() || document.querySelector(".spb"), r = b && document.querySelector(".gr.lyr, .lyr[data-sy], .paper.lyr, .lyr"); if (!r || r._pj) return; r._pj = 1;
+var L = [].filter.call(r.querySelectorAll(".ln"), function (x) { return x.getClientRects().length; }).slice(0, 4); if (!L.length) return;
+var p = document.createElement("button"); p.type = "button"; p.className = "sgb noprint"; p.innerHTML = '<i>★</i><span><b>सुनते हुए पढ़िए</b><small>यहाँ दबाइए, गाना और पाठ साथ चलेंगे</small></span>' + ic("play");
+p.onclick = function () { band(); b.click(); }; r.parentNode.insertBefore(p, r);
+var i = 0, t = 0, n = 0; function band() { clearTimeout(t); n = 99; L.forEach(function (x) { x.classList.remove("sgl"); }); }
+function chal() { if (!live() || n > 1 || window.__kcSA || !r.isConnected) return band(); L.forEach(function (x, k) { x.classList.toggle("sgl", k === i); }); i++; if (i > L.length) { i = 0; n++; } t = setTimeout(chal, 1500); }
+if (matchMedia("(prefers-reduced-motion:reduce)").matches || !window.IntersectionObserver) return;
+var o = new IntersectionObserver(function (E) { if (E[0].isIntersecting) { o.disconnect(); t = setTimeout(chal, 500); } }, { threshold: 1 }); o.observe(L[0]);
+r.addEventListener("click", band, { once: true });
+}
+setTimeout(peeliJhalak, 300);
 function gaaye() {
 var g = document.getElementById("gaa"), d = document.getElementById("gaad"); if (!g || !d || g._d) return; g._d = 1;
 var J = JSON.parse(d.textContent), L = J[0], now = new Date(), k = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % L.length, i = 0, vis = true, tm = 0, calm = false;
@@ -2100,15 +2133,6 @@ function applyArth(root) {
 var on = arthOn(); arRang();
 [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
 }
-function applyLipi() { // v178: गुजराती रचना किस लिपि में: "d" देवनागरी, "g" ગુજરાતી, "b" दोनों
-var v = store.get("kaglipi", "d"); [].forEach.call(document.querySelectorAll("[data-lp]"), function (x) { x.setAttribute("data-lp", v); });
-[].forEach.call(document.querySelectorAll("[data-lpk]"), function (b) { b.setAttribute("aria-checked", v === "b" || v === b.getAttribute("data-lpk") ? "true" : "false"); });
-}
-docOn("click", function (e) {
-var b = e.target.closest && e.target.closest("[data-lpk]"); if (!b) return;
-var k = b.getAttribute("data-lpk"), v = store.get("kaglipi", "d"), o = k === "g" ? "d" : "g", y = b.getBoundingClientRect().top;
-store.set("kaglipi", v === "b" ? o : v === k ? o : "b"); applyLipi(); scrollBy(0, b.getBoundingClientRect().top - y);
-});
 function applyArt2() { // कोश और पुरानी रचनाएँ: अर्थ छंद के नीचे; "सिर्फ़ मूल" में भी हर छंद के पास "अर्थ" का छोटा बटन
 var v = store.get("arq", "1"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); arRang();
 [].forEach.call(document.querySelectorAll(".gr .mtl.khul"), function (x) { x.classList.remove("khul"); });
@@ -2192,7 +2216,7 @@ document.title = i === start ? T0 : F.items[i].t + " — " + F.book + " | सा
 }).catch(function () {});
 }
 function sahitya() {
-var b = function (id) { return document.getElementById(id); }; applyPrefs(); applyLipi(); applyArth(); applyArt2(); applyArtJ(); decorateSah(); sahityaFlow();
+var b = function (id) { return document.getElementById(id); }; applyPrefs(); lipiLagao(); applyArth(); applyArt2(); applyArtJ(); decorateSah(); sahityaFlow();
 var sheet = null;
 function closeSheet() { if (sheet) { sheet.remove(); sheet = null; ovShut(closeSheet); } }
 docOn("click", function (e) {

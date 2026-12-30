@@ -6,18 +6,20 @@ var now = Date.now(), D = 864e5;
 L.forEach(function (u) { u.visits = Math.max(0, Math.floor(Number(u.visits) || 0)); u.created = Number(u.created) || 0; u.seen = Number(u.seen) || 0; u.id = String(u.id).replace(/\D/g, ""); ["fav", "vfav"].forEach(function (k) { u[k] = Array.isArray(u[k]) ? u[k].filter(function (x) { return x && typeof x === "object"; }) : []; }); u.name = String(u.name || ""); u.village = String(u.village || ""); });
 function cs(x) { x = String(x).replace(/"/g, "'"); return '"' + (/^[=+\-@\t\r]/.test(x) ? "'" + x : x) + '"'; }
 function cnt(f) { return L.filter(f).length; }
-var vil = {}, zil = {}, nahi = {}, fv = {}, vv = {}, vt = {}, ar = {}, day = [0, 0, 0, 0, 0, 0, 0], visits = 0;
+var pt = {}, vil = {}, zil = {}, nahi = {}, fv = {}, vv = {}, vt = {}, ar = {}, day = [0, 0, 0, 0, 0, 0, 0], visits = 0;
 var t0 = new Date(); t0.setHours(0, 0, 0, 0); t0 = t0.getTime();
 L.forEach(function (u) {
 visits += u.visits || 0;
 var m = saafGaon(u.village), t = m ? [m.g, m.d] : gTodo(u.village), g = m ? m.g + (m.d ? " (" + m.d + ")" : "") : u.village.trim() || "—"; u.gd = t; u.gs = m ? gLikho(m.g, m.d) : u.village; vil[g] = (vil[g] || 0) + 1;
 var z = t[1] || "जिला नहीं लिखा"; zil[z] = (zil[z] || 0) + 1; if (!m && u.village.trim()) nahi[u.village.trim()] = 1;
 var di = Math.floor((t0 + D - u.created) / D); if (u.created && di >= 0 && di < 7) day[6 - di]++;
-(u.fav || []).forEach(function (f) { var k = f.t || f.u; fv[k] = (fv[k] || 0) + 1; });
-(u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); if (f.a) ar[f.a] = (ar[f.a] || 0) + 1; });
+(u.fav || []).forEach(function (f) { var k = f.t || f.u; fv[k] = (fv[k] || 0) + 1; if (/^\/[\w\-\/#%?=]+$/.test(f.u || "")) pt[k] = f.u; });
+(u.vfav || []).forEach(function (f) { vv[f.v] = (vv[f.v] || 0) + 1; if (/^[\w-]{11}$/.test(f.v)) pt[f.v] = +f.n > 0 ? "/c/" + (+f.n) + "/" : "https://youtu.be/" + f.v; vt[f.v] = (f.a || "") + (f.n ? " · चिरजा " + f.n : "") + " — " + (f.t || "").slice(0, 50); if (f.a) ar[f.a] = (ar[f.a] || 0) + 1; });
 });
 function top(o, n) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n); }
-function li(o, n, lab) { var k = top(o, n); return k.length ? '<ol class="mtop">' + k.map(function (x) { return '<li>' + esc(lab ? lab[x] : x) + ' <small>(' + o[x] + ')</small></li>'; }).join("") + '</ol>' : '<p class="intro">अभी कुछ नहीं।</p>'; }
+function li(o, n, lab, L) { // v179: हर नाम दबाने पर वही चीज़ खुले
+function nam(x) { var t = esc(lab ? lab[x] : x), u = L && L[x]; return u ? '<a href="' + esc(u) + '"' + (u.charAt(0) === "/" ? "" : ' target="_blank" rel="noopener"') + '>' + t + ' ›</a>' : t; }
+var k = top(o, n); return k.length ? '<ol class="mtop">' + k.map(function (x) { return '<li>' + nam(x) + ' <small>(' + o[x] + ')</small></li>'; }).join("") + '</ol>' : '<p class="intro">अभी कुछ नहीं।</p>'; }
 L.sort(function (a, b) { return b.created - a.created; });
 var csv = "नाम,गाँव,जिला,जो लिखा था,मोबाइल,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return [cs(u.name), cs(u.gd[0]), cs(u.gd[1]), cs(u.village), u.id, new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
 var mx = Math.max.apply(null, day.concat([1])), dn = ["र", "सो", "मं", "बु", "गु", "शु", "श"];
@@ -30,8 +32,8 @@ box.innerHTML = '<div class="mst">' +
 '<h3 class="sec">🏡 गाँव-वार</h3><div class="chips wrapc">' + top(vil, 60).map(function (k) { return '<span class="chip">' + esc(k) + ' <small>' + vil[k] + '</small></span>'; }).join("") + '</div>' +
 (Object.keys(nahi).length ? '<h3 class="sec">➕ सूची में नहीं मिले गाँव</h3><p class="intro">नाम और जिला पक्का करके भेज दीजिए, सूची में जुड़ते ही सबको दिखेंगे।</p><textarea class="gnahi" readonly rows="4">' + esc(Object.keys(nahi).join("\n")) + '</textarea><button type="button" class="kb" data-own="c">📋 कॉपी करें</button>' : "") +
 '<h3 class="sec">🎤 सबसे पसंद के कलाकार</h3>' + li(ar, 10) +
-'<h3 class="sec">❤️ सबसे पसंद के वीडियो</h3>' + li(vv, 15, vt) +
-'<h3 class="sec">📜 सबसे पसंद के पाठ</h3>' + li(fv, 15) +
+'<h3 class="sec">❤️ सबसे पसंद के वीडियो</h3>' + li(vv, 15, vt, pt) +
+'<h3 class="sec">📜 सबसे पसंद के पाठ</h3>' + li(fv, 15, null, pt) +
 '<h3 class="sec">👥 सभी खाते (नए पहले)</h3><ul class="mus">' + L.map(function (u) { return '<li><b>' + esc(u.name || "—") + '</b> <small>' + esc(u.gs || "") + (u.gs !== u.village ? ' <i>(लिखा था: ' + esc(u.village) + ')</i>' : "") + '</small><div class="mub"><a href="tel:+91' + u.id + '">' + K.ic("phone") + ' कॉल</a><button type="button" data-cp="' + u.id + '">' + K.ic("copy") + ' <b>' + u.id + '</b></button><button type="button" class="wa" data-wn="' + u.id + '" data-nm="' + esc(u.name) + '">' + K.ic("wa") + ' WhatsApp</button></div><small>जुड़े ' + new Date(u.created).toLocaleDateString("hi-IN") + ' · आख़िरी बार ' + new Date(u.seen).toLocaleDateString("hi-IN") + ' · ' + (u.visits || 0) + ' बार · ❤️ ' + ((u.fav || []).length + (u.vfav || []).length) + '</small></li>'; }).join("") + '</ul>' +
 '<p class="intro"><small>ताज़ा: ' + new Date().toLocaleString("hi-IN") + '</small></p>';
 function cop(n) { K.copyText(n).then(function () { toast("नंबर " + n + " कॉपी हो गया"); }, function () { toast("कॉपी नहीं हो पाया"); }); }
