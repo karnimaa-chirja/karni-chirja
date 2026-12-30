@@ -229,6 +229,7 @@
 - `tools/samagam_jaanch.py`: v114 — charans.org का आज का पाठ हमारे डेटा से मिलाओ (GitHub Action से चलता है; .github/workflows/samagam.yml).
 - `tools/sangrah.py`: v70 — संग्रह: पुराने कवियों का मूल पाठ, विषय, चारण समाज, और सबका आपसी जुड़ाव.
 - `tools/saral.py`: सरल अर्थ और कठिन शब्द (v96): data/sangrah/bhav/<कवि>/<रचना>.txt → हर छंद के ठीक नीचे, खुले हुए.
+- `tools/shabd_faisla.py`: कोश से पक्के हुए कठिन शब्द हमारे अर्थ में लगाना (v184). मूल पाठ को छूता ही नहीं: सिर्फ़ data/kosh/bhav और data/sangrah/bhav.
 - `tools/share.py`: v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; बोल src/share-bol.js, संदेश और फ़ोटो src/share.js, पूरी जाँच tools/share_jaanch.py.
 - `tools/share_jaanch.py`: v181: शेयर की पूरी जाँच: हर तरह का पेज × हर लेआउट × दोनों नाप × दोनों लिपि. हर चीज़ पर 7+ लेआउट, 5 अलग संदेश, एक ही लिंक, गुजराती में देवनागरी न रहे, अक्षर बहुत छोटे न हों.
 - `tools/shodh.py`: v83 — चारण साहित्य पर शोध-प्रबंध: /sahitya/shodh/. डेटा data/shodh.json (शोधगंगा); शोध का पाठ यहाँ नहीं, सिर्फ़ सूची और उनका लिंक.
