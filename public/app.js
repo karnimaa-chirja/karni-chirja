@@ -2101,13 +2101,13 @@ var on = arthOn(); arRang();
 [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
 }
 function applyLipi() { // v178: गुजराती रचना किस लिपि में: "d" देवनागरी, "g" ગુજરાતી, "b" दोनों
-var v = store.get("lipi", "g"); [].forEach.call(document.querySelectorAll("[data-lp]"), function (x) { x.setAttribute("data-lp", v); });
+var v = store.get("kaglipi", "d"); [].forEach.call(document.querySelectorAll("[data-lp]"), function (x) { x.setAttribute("data-lp", v); });
 [].forEach.call(document.querySelectorAll("[data-lpk]"), function (b) { b.setAttribute("aria-checked", v === "b" || v === b.getAttribute("data-lpk") ? "true" : "false"); });
 }
 docOn("click", function (e) {
 var b = e.target.closest && e.target.closest("[data-lpk]"); if (!b) return;
-var k = b.getAttribute("data-lpk"), v = store.get("lipi", "g"), o = k === "g" ? "d" : "g", y = b.getBoundingClientRect().top;
-store.set("lipi", v === "b" ? o : v === k ? o : "b"); applyLipi(); scrollBy(0, b.getBoundingClientRect().top - y);
+var k = b.getAttribute("data-lpk"), v = store.get("kaglipi", "d"), o = k === "g" ? "d" : "g", y = b.getBoundingClientRect().top;
+store.set("kaglipi", v === "b" ? o : v === k ? o : "b"); applyLipi(); scrollBy(0, b.getBoundingClientRect().top - y);
 });
 function applyArt2() { // कोश और पुरानी रचनाएँ: अर्थ छंद के नीचे; "सिर्फ़ मूल" में भी हर छंद के पास "अर्थ" का छोटा बटन
 var v = store.get("arq", "1"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); arRang();
