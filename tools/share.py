@@ -1,4 +1,4 @@
-"""v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; संदेश और फ़ोटो src/share.js बनाता है."""
+"""v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; बोल src/share-bol.js, संदेश और फ़ोटो src/share.js, पूरी जाँच tools/share_jaanch.py."""
 import html, json, re
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; _X = {}
@@ -15,10 +15,11 @@ def granth(base, d):
     return f' data-sx="{html.escape(x[0] + (chr(10) * 2 + chr(10).join(x[1]) if x[1] else ""), quote=True)}"'
 def jaanch(OUT):
     """check_site: हर बड़े पेज के शेयर में बात हो; share.js में कोई किस्म अधूरी न हो"""
-    bad = []; s = (R / "src/share.js").read_text(encoding="utf-8")
-    for k in ("chirja", "chhand", "rachna", "arth", "kavi", "kalakar", "maa", "jagran", "home", "lekh"):
-        if not re.search(rf'\b{k}: \["[^"]+", "[^"]+", "[^"]+"\]', s): bad.append(f"share.js: {k} का संदेश अधूरा")
+    import subprocess
+    bad = []; j = subprocess.run(["node", "-e", 'global.window={};require(process.argv[1]);const B=window.__kcBOL,o=[];for(const k in B.d){const d=B.d[k],g=B.g[k];if(!g||d.q.length!==2||new Set(d.c).size!==3||!d.l||!d.f||!d.s||g.q.length!==2||new Set(g.c).size!==3||!g.l||!g.f)o.push(k)}if(/भजन|मज़ा|AI|Claude/.test(JSON.stringify(B)))o.push("मना शब्द");console.log(o.join(","))', str(R / "src/share-bol.js")], capture_output=True, text=True)
+    if j.returncode or j.stdout.strip(): bad.append(f"share-bol.js अधूरा: {j.stdout.strip() or j.stderr[-200:]}")
+    import share_jaanch; bad += share_jaanch.jaanch(OUT)  # v181: हर पेज × हर लेआउट × दोनों लिपि
     for f in (OUT / "sahitya").glob("*/*/index.html"):
         m = re.search(r'<div class="shr noprint" data-su="([^"]+)"[^>]*>', f.read_text(encoding="utf-8"))
         if m and "suno" not in m[1] and "data-sx" not in m[0]: bad.append(f"शेयर में बात नहीं: {m[1]} (data/share.txt या jhalak.txt में लिखो)")
-    return bad[:6]
+    return bad[:12]

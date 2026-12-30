@@ -730,3 +730,6 @@ html.naam body:has(.mukh):has(.hub) .top .tt{opacity:0}
 /* v180: खुदे अक्षर: लाल पट्टी पर सोने में, चर्मपत्र पर दोनों ओर रेखा */
 html:not(.bw):not(.kin) :is(.sech h2,:is(.wrap,.uds,[data-lp])>.sec){color:#FBDD98;font-size:20px;text-shadow:0 -1px 0 #2A0004,0 1px 0 rgba(255,205,150,.42),0 2px 4px rgba(0,0,0,.45)}
 .ptt{align-items:center;gap:9px}.ptt h3{font-size:19.5px}html:not(.bw):not(.dark) .ptt h3{color:#6E1018;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(70,0,0,.28)}.ptt::after{content:"";order:1;flex:1;height:5px;background:linear-gradient(#C9952B,#C9952B) 0 50%/100% 1px no-repeat;-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}.ptt a{order:2}
+/* v181: शेयर का चिह्न (कमल से उठता तीर), सोने के गोले में */
+.ib[data-sh=sheet]{background:radial-gradient(circle at 40% 30%,#FFF6D2,#E2AC42);color:#6E1018;border-color:#C9962F}html.bw .ib[data-sh=sheet]{background:#fff;color:#000;border-color:#000}
+@media (max-width:345px){.ahead .abar{gap:2px}.ahead .abar .ib{width:37px;height:37px}}

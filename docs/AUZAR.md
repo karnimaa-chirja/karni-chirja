@@ -199,6 +199,7 @@
 - `tools/naksha.py`: v39: घेराव चरण 1 का YouTube नक्शा (data/gherav/channels.csv, singers.csv — Perplexity) साइट पर दिखाना.
 - `tools/natija_parakh.py`: दूसरे खाते से आए अर्थ (natija-*.txt) की परख, लगाने से पहले. kist.py lagao ढाँचा जाँचता है; यह बात जाँचता है.
 - `tools/nirdesh.py`: विक्रम जी के रूप वाले निर्देश: फ़ोटो + उन्हीं के शब्द, नंबर के साथ।
+- `tools/og_diwar.py`: v181: लिंक की झलक (WhatsApp का अपने-आप वाला चित्र) की दीवार: लाल-सोने का झरोखा, 1200×630 → assets/og/diwar.png. रूप mandana.darbar का ही; बदलो तो यह फिर चलाओ.
 - `tools/paath.py`: v73 — पूरा संग्रह साइट के अंदर: data/kosh/paath/<पोस्ट>.json → /kosh/r/<पोस्ट>/ (लंबा लेख भागों में /kosh/r/<पोस्ट>/2/ …).
 - `tools/pahunch_jaanch.py`: Google के नज़रिए से पूरी बनी साइट की जाँच (v140). check_site.py हर build में चलाता है; अलग से: python3 tools/pahunch_jaanch.py
 - `tools/parche.py`: v54: परचों के गोल चिह्न — साइट के अपने रेखा-चित्र (माँ की कोई बनाई हुई तस्वीर नहीं).
@@ -228,7 +229,8 @@
 - `tools/samagam_jaanch.py`: v114 — charans.org का आज का पाठ हमारे डेटा से मिलाओ (GitHub Action से चलता है; .github/workflows/samagam.yml).
 - `tools/sangrah.py`: v70 — संग्रह: पुराने कवियों का मूल पाठ, विषय, चारण समाज, और सबका आपसी जुड़ाव.
 - `tools/saral.py`: सरल अर्थ और कठिन शब्द (v96): data/sangrah/bhav/<कवि>/<रचना>.txt → हर छंद के ठीक नीचे, खुले हुए.
-- `tools/share.py`: v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; संदेश और फ़ोटो src/share.js बनाता है.
+- `tools/share.py`: v158: शेयर की बात (data/share.txt) और शेयर की जाँच. नियम docs/share-prompt.md; बोल src/share-bol.js, संदेश और फ़ोटो src/share.js, पूरी जाँच tools/share_jaanch.py.
+- `tools/share_jaanch.py`: v181: शेयर की पूरी जाँच: हर तरह का पेज × हर लेआउट × दोनों नाप × दोनों लिपि. हर चीज़ पर 7+ लेआउट, 5 अलग संदेश, एक ही लिंक, गुजराती में देवनागरी न रहे, अक्षर बहुत छोटे न हों.
 - `tools/shodh.py`: v83 — चारण साहित्य पर शोध-प्रबंध: /sahitya/shodh/. डेटा data/shodh.json (शोधगंगा); शोध का पाठ यहाँ नहीं, सिर्फ़ सूची और उनका लिंक.
 - `tools/shuru.py`: शुरू (v116): किसी भी Claude खाते के लिए पहली कमांड. लिमिट ख़त्म हो जाए तो दूसरा खाता ठीक वहीं से उठाता है.
 - `tools/sitemap.py`: v89 — sitemap भागों में. तारीख़ तभी बदले जब पेज का पढ़ने वाला पाठ बदले (data/naksha-tarikh.json: पता → [पाठ की छाप, तारीख़]).

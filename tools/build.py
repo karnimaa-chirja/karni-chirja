@@ -43,10 +43,10 @@ _poster = (OUT / "poster.pdf").read_bytes() if (OUT / "poster.pdf").exists() els
 if OUT.exists():
     shutil.rmtree(OUT)
 (OUT / "fonts").mkdir(parents=True)
-for f in ("yatra.woff2",):
+for f in ("yatra.woff2", "rozha.woff2", "tiro.woff2", "mogra.woff2", "rasa.woff2"):  # बाकी चार सिर्फ़ शेयर की फ़ोटो में, माँगने पर (v181)
     shutil.copy(ROOT / "fonts" / f, OUT / "fonts" / f)
 from PIL import Image
-import mandana, chitra  # v69: गेरू-मांडणा और हाथ से चुनी तस्वीरें
+import gujarati, mandana, chitra  # v69: गेरू-मांडणा और हाथ से चुनी तस्वीरें
 import ui  # v43: चिह्न (sprite), emoji→चिह्न, हल्की फ़ाइलें
 shutil.copy(ROOT / "src/vendor/qr.js", OUT / "qr.js")
 shutil.copy(ROOT / "src/vendor/fb.js", OUT / "fb.js")  # v35 खाते: Firebase auth+firestore (ज़रूरत पर ही लोड)  # QR बनाने के लिए (शेयर-पत्र खुलने पर ही लोड)
@@ -206,7 +206,7 @@ def _spkram():
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
-(OUT / "share.js").write_text(ui.min_js((ROOT / "src/share.js").read_text(encoding="utf-8")), encoding="utf-8")  # v158: संदेश और फ़ोटो, शेयर दबाने पर ही
+(OUT / "share.js").write_text(ui.min_js((ROOT / "src/share-bol.js").read_text(encoding="utf-8") + (ROOT / "src/share.js").read_text(encoding="utf-8")), encoding="utf-8")  # v158: संदेश और फ़ोटो, शेयर दबाने पर ही
 (OUT / "admin.js").write_text(ui.min_js((ROOT / "src/admin.js").read_text(encoding="utf-8")), encoding="utf-8")  # v156: एडमिन की रिपोर्ट, लॉगिन के बाद ही
 (OUT / "tasveer.js").write_text(ui.min_js((ROOT / "src/tasveer.js").read_text(encoding="utf-8")), encoding="utf-8")  # पुरखों की तस्वीर पूरी स्क्रीन पर: छूने पर ही उतरता है
 # v74: हर चीज़ की अपनी मुहर (पहले एक ही थी, तो एक पंक्ति बदलने पर सब कुछ दोबारा उतरता था). JSON की मुहरें version.json में
@@ -912,6 +912,9 @@ def _foto(sl):
     if asl(sl, 1): return [chhota(f"asli/{sl}-1", 640, 460, None, 56), "फ़ोटो: " + " · ".join(dict.fromkeys(_by(z) + " (" + z["lic"] + ")" for z in ASLI[sl][0]["src"]))]
     if img("devi/" + sl): return [chhota("devi/" + sl, 640, 460), ""]
     x = SAJ.get("mata-" + sl); return [chhota("page/mata-" + sl, 640, 460), f"फ़ोटो: {_by(x)} ({x['lic']})" if x else ""]
+shutil.copytree(ROOT / "assets/img/share", OUT / "img/share", dirs_exist_ok=True)  # v181: शेयर की फ़ोटो की सामग्री, शेयर खुलने पर ही
+for f_, h_ in (("jharokha", 240), ("jharokha-l", 330)): (OUT / f"img/share/{f_}.svg").write_text(mandana.darbar(h_).replace('<svg class="jhs"', f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h_ * 1080 // 390}"').replace("var(--wall)", "#6E1018"), encoding="utf-8")
+(OUT / "img/share/chowk.svg").write_text(mandana.chowk("#FFE9A8").replace("<svg ", '<svg width="940" height="940" ', 1), encoding="utf-8")
 (OUT / "img/jharokha.svg").write_text(_re0.sub(r"var\(--sona2?,(#\w+)\)", r"\1", mandana.jharokha(242)).replace('<svg class="jhs"', '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="670"').replace("var(--wall)", "#8C2F1B").replace("var(--khadi,#FFFDF8)", "#FFFDF8").replace("var(--khadi)", "#FFFDF8"), encoding="utf-8")
 (OUT / "mata.json").write_text(json.dumps({nm: [sl, len(MATA[(nm, sl)]), MDN(nm)] + _foto(sl) for nm, sl in MORDER}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -1254,31 +1257,34 @@ def _ogfoto(sl):
 def _ogbg(st):
     """st = फ़ोटो, या "फ़ोटो@28" (मूरत बाएँ से 28% पर)"""
     if st not in _OB:
-        im = Image.new("RGB", (1200, 630), "#8C2F1B"); s0, _, x0 = st.partition("@"); u = f"/img/{s0}.webp" if s0.startswith("purani/") else img(s0)
+        im = Image.new("RGB", (1200, 630), "#3A0A08"); s0, _, x0 = st.partition("@"); u = f"/img/{s0}.webp" if s0.startswith("purani/") else img(s0)
         if u:
             h_ = Image.open(OUT / u.lstrip("/")).convert("RGB")
+            if s0 == "purani/dula-kag": h_ = h_.crop(tuple(int(z_ * q_) for z_, q_ in zip((h_.width, h_.height) * 2, (.14, .14, .865, .84))))  # पन्ने की किनारी नहीं, सिर्फ़ तस्वीर
             if s0 == "asli/mataji-1": h_ = h_.crop((0, int(h_.height * .235), h_.width, int(h_.height * .765))); x0 = x0 or 31  # सप्त मातृका: ऊपर की दीवार और नीचे की पट्टिका नहीं
-            w, h = 476, 566; k_ = min(h_.width / w, h_.height / h); cw, ch = w * k_, h * k_
+            w, h = 484, 612; k_ = min(h_.width / w, h_.height / h); cw, ch = w * k_, h * k_
             l_ = max(0, min(h_.width - cw, h_.width * float(x0 or chitra.NAZAR.get(s0, 50)) / 100 - cw / 2)); t_ = (h_.height - ch) * (.18 if h_.height > h_.width else .5)
-            im.paste(h_.crop((int(l_), int(t_), int(l_ + cw), int(t_ + ch))).resize((w, h), Image.LANCZOS), (683, 42))
+            im.paste(h_.crop((int(l_), int(t_), int(l_ + cw), int(t_ + ch))).resize((w, h), Image.LANCZOS), (660, 14))
         im.paste(_DW, (0, 0), _DW); _OB[st] = im
     return _OB[st].copy()
 def _ogcard(out, sl, small, big, line, star=False, full=False, chhota=False):
-    st, shrey = _ogfoto(sl); im = _ogbg(st); d = ImageDraw.Draw(im); Y = lambda t: "yatra.woff2" if all(ord(ch) in _YC or ch == " " for ch in t) else "mb.ttf"
-    d.text((56, 40), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(27), fill="#F9D9A6")
-    d.text((56, 92), small, font=_ft(46, Y(small)), fill="#FFCF3F")
+    small, big, line = map(gujarati.nagari, (small, big, line)); st, shrey = _ogfoto(sl); im = _ogbg(st); d = ImageDraw.Draw(im); Y = lambda t: "yatra.woff2" if all(ord(ch) in _YC or ch == " " for ch in t) else "mb.ttf"
+    d.text((56, 42), "जय माँ हिंगलाज · जय माँ करणी · जय माँ आवड़", font=_ft(26), fill="#F3C980")
+    sz_ = 46
+    while d.textlength(small, font=_ft(sz_, Y(small))) > 545 and sz_ > 24: sz_ -= 2  # लंबा नाम झरोखे पर न चढ़े
+    d.text((56, 92 + (46 - sz_) // 2), small, font=_ft(sz_, Y(small)), fill="#FFD95A")
     for z in (76, 66, 58, 50, 43):  # जितना बड़ा उस जगह में आ जाए
         f, L, cur = _ft(z, Y(big)), [], ""
         for w in big.split():
             t = (cur + " " + w).strip()
-            if d.textlength(t, font=f) <= 590: cur = t
+            if d.textlength(t, font=f) <= 545: cur = t
             else: L.append(cur); cur = w
         L = [x for x in L + [cur] if x]
-        if len(L) * z * 1.3 <= 258 and max(d.textlength(x, font=f) for x in L) <= 590: break
+        if len(L) * z * 1.3 <= 258 and max(d.textlength(x, font=f) for x in L) <= 545: break
     for i_, t in enumerate(L[:4]): d.text((56, 172 + i_ * int(z * 1.3)), t, font=f, fill="#FFFDF8")
     f = _ft(33, "mb.ttf")
-    if chhota and d.textlength(line, font=f) > 600:
-        while d.textlength(line + "…", font=f) > 600: line = line[:-1]
+    if not star and d.textlength(line, font=f) > 545:
+        while d.textlength(line + "…", font=f) > 545: line = line[:-1]
         line = line.rstrip(" ,।॥-") + "…"
     if star:
         w = d.textlength(line, font=f); d.rounded_rectangle([56, 440, 56 + w + 86, 504], 32, fill="#5B2391")

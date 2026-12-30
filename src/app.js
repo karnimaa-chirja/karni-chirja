@@ -211,6 +211,7 @@
   var GUX = { "ऎ": "એ", "ऒ": "ઓ", "ॆ": "ે", "ॊ": "ો", "ऴ": "ળ", "ऱ": "ર", "ऩ": "ન", "ॲ": "ઍ", "ॅ": "ૅ", "ॐ": "ૐ", "ँ": "ં", "ड़": "ડ", "ढ़": "ઢ", "फ़": "ફ", "ज़": "જ", "क़": "ક", "ख़": "ખ", "ग़": "ગ", "़": "" };
   function guj(s) { return s.normalize("NFC").replace(/[\u0901-\u0963\u0966-\u096f\u0972]/g, function (c) { return GUX[c] !== undefined ? GUX[c] : String.fromCharCode(c.charCodeAt(0) + 0x180); }).replace(/([\u0a80-\u0aff])(?=[।॥])/g, "$1\u2009"); } // खड़ी पाई आ की मात्रा जैसी न लगे
   function lipi() { return store.get("lipi", "") === "gu" ? "gu" : ""; }
+  if (/[?&]lipi=gu\b/.test(location.search)) { if (!store.get("lipichuni", "") && !store.get("lipi", "")) store.set("lipi", "gu"); history.replaceState(history.state, "", location.pathname + location.search.replace(/[?&]lipi=gu\b/, "").replace(/^&/, "?") + location.hash); } // v181: गुजराती से भेजा लिंक गुजराती में खुले; अपनी चुनी लिपि न बदले
   /* v179: एक ही बटन (ऊपर की पट्टी), बिना पेज दोबारा खोले: हर अक्षर का मूल रूप साथ रखते हैं, इसलिए वापसी में एक अक्षर भी नहीं बदलता; गाना और जगह वहीं रहे */
   var guO = null, DVR = /[\u0901-\u0963\u0966-\u0972]/;
   function gujEk(n) { var h = n.data; n.data = guj(h); n._hi = h; n._gu = n.data; }
@@ -667,7 +668,7 @@
   }
   function SH(cb) {
     if (window.__kcSH) return cb(window.__kcSH); if (SHQ) { SHQ.push(cb); return; } SHQ = [cb];
-    verLao().then(function () { var o = document.createElement("script"); o.src = uv("/share.js"); o.onload = function () { window.__kcSH = window.__kcShare({ ic: ic, esc: esc, toast: toast, copyText: copyText, store: store, ga: ga, getJ: getJ, uv: uv, terOf: terOf, dn: dn, goTo: goTo, ovOpen: ovOpen, ovShut: ovShut, D: function () { return D; } }); var Q = SHQ; SHQ = null; Q.forEach(function (c) { c(window.__kcSH); }); }; o.onerror = function () { SHQ = null; toast("नेट जाँचें"); }; document.head.appendChild(o); });
+    verLao().then(function () { var o = document.createElement("script"); o.src = uv("/share.js"); o.onload = function () { window.__kcSH = window.__kcShare({ ic: ic, esc: esc, toast: toast, copyText: copyText, store: store, ga: ga, getJ: getJ, uv: uv, lipi: lipi, guj: guj, ghar: function (u) { return wahan() ? PGH + u : ""; }, terOf: terOf, dn: dn, goTo: goTo, ovOpen: ovOpen, ovShut: ovShut, D: function () { return D; } }); var Q = SHQ; SHQ = null; Q.forEach(function (c) { c(window.__kcSH); }); }; o.onerror = function () { SHQ = null; toast("नेट जाँचें"); }; document.head.appendChild(o); });
   }
   function closeShs() { if (window.__kcSH) window.__kcSH.band(); }
   function decorShr(root) {
@@ -681,7 +682,7 @@
     var b = e.target.closest && e.target.closest("[data-sh]"); if (!b) return;
     e.preventDefault();
     var wa = b.getAttribute("data-sh") === "wa";
-    (/^\/c\/\d/.test(location.pathname) || b.closest("article[data-n]") ? DP().catch(function () {}) : Promise.resolve()).then(function () { SH(function (S) { var it = S.itemOf(b); if (wa) { ga("share", { method: "whatsapp", item_id: it.u }); S.whatsapp(S.patra(it)); } else S.open(it); }); });
+    (/^\/c\/\d/.test(location.pathname) || b.closest("article[data-n]") ? DP().catch(function () {}) : Promise.resolve()).then(function () { SH(function (S) { var it = S.itemOf(b); if (wa) { ga("share", { method: "whatsapp", item_id: it.u }); S.whatsapp(S.naya(it)); } else S.open(it); }); });
   });
   function decorateSah(root) {
     [].forEach.call((root || document).querySelectorAll("[data-flow] article, .sflow article"), function (a) {
@@ -694,7 +695,7 @@
   }
   docOn("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-sa]"); if (!b) return;
-    SH(function (S) { S.whatsapp(S.patra(S.itemOf(b))); });
+    SH(function (S) { S.whatsapp(S.naya(S.itemOf(b))); });
   });
 
   /* 📊 v32: Google Analytics घटनाएँ (gtag हो तभी) */
@@ -2138,7 +2139,7 @@
       var m = +b.closest("article").getAttribute("data-n"), act = b.getAttribute("data-a");
       DP().then(function () {
         if (act === "pm") return pathMode(m);
-        SH(function (S) { var it = S.chirja(m); if (act === "wa") { ga("share", { method: "whatsapp", item_id: it.u }); S.whatsapp(S.patra(it)); } else copyText(S.patra(it, 1)).then(function () { toast("पाठ और लिंक कॉपी हो गया, कहीं भी पेस्ट करें"); }); });
+        SH(function (S) { var it = S.chirja(m); if (act === "wa") { ga("share", { method: "whatsapp", item_id: it.u }); S.whatsapp(S.naya(it)); } else copyText(S.patra(it, 1)).then(function () { toast("पाठ और लिंक कॉपी हो गया, कहीं भी पेस्ट करें"); }); });
       }, function () { toast("नेट जाँचकर फिर दबाएँ"); });
     };
     applyPrefs(); wake();

@@ -70,7 +70,8 @@ def yt(v, q="hqdefault"): return f"https://i.ytimg.com/vi/{v}/{q}.jpg"
 
 
 def shaili(x, aspect=1.0):
-    v, cx, cy, w = x[:4]; h = w * aspect
+    v, cx, cy, w = x[:4]; w = min(w, 270 / aspect); h = w * aspect  # v181: YouTube के चित्र के ऊपर-नीचे 45-45 की काली पट्टी कभी न दिखे
+    cy = min(max(cy, 45 + h / 2), 315 - h / 2); cx = min(max(cx, w / 2), 480 - w / 2)
     return f"width:{48000 / w:.1f}%;left:{-(cx - w / 2) / w * 100:.1f}%;top:{-(cy - h / 2) / h * 100:.1f}%"
 
 
