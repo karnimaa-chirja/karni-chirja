@@ -819,7 +819,7 @@
     paintTabAcc(); khataPage();
     if (malikHai()) [].forEach.call(document.querySelectorAll(".hacc"), function (a) { a.classList.add("andar"); a.setAttribute("href", "/sankalankarta/"); a.setAttribute("aria-label", "एडमिन"); a.firstChild.innerHTML = "<b>वि</b>"; a.lastChild.textContent = "एडमिन"; }); // v179: एडमिन लॉगिन है तो यहीं से सीधे
     else [].forEach.call(document.querySelectorAll(".hacc"), function (a) { var u = me(), nm = u && (u.name || "").trim(); a.classList.toggle("andar", !!u); a.firstChild.innerHTML = u ? '<b>' + esc((nm.match(/^.[\u0900-\u0903\u093a-\u094c\u094e\u094f\u0a81-\u0a83\u0abe-\u0acc]*/) || ["✓"])[0]) + '</b>' : ic("user"); a.lastChild.textContent = u ? (nm.split(" ")[0] || "खाता").slice(0, 8) : "खाता"; });
-    var wrap = document.querySelector("[data-home], #pasand, #khata"); if (!wrap) return;
+    var wrap = document.querySelector("#pasand, #khata"); if (!wrap) return; // v180: मुख्य पेज पर खाता सिर्फ़ ऊपर की पट्टी में, दो जगह नहीं
     var host = document.getElementById("khata") || (document.querySelector("[data-home]") ? document.querySelector(".wrap") : document.getElementById("pasand").parentNode);
     if (!host || !window.KC_FB) return;
     var bar = document.getElementById("accbar");
@@ -1875,6 +1875,34 @@
     r.addEventListener("click", band, { once: true });
   }
   setTimeout(peeliJhalak, 300);
+  /* v180: छँटाई के बटन (टॉप ट्रेंडिंग, पोथीघर): एक समय में एक पट्टी */
+  docOn("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-chn]"); if (!b) return; var g = b.parentNode, k = b.getAttribute("data-chn");
+    [].forEach.call(g.children, function (x) { var on = x === b, p = document.querySelector('[data-chp="' + x.getAttribute("data-chn") + '"]'); x.setAttribute("aria-selected", on ? "true" : "false"); if (p) p.hidden = !on; });
+    var P = document.querySelector('[data-chp="' + k + '"]'); if (P) duurKi(P); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  });
+  /* "लोगों की पसंद": साइट के ♡ की कुल गिनती (jan/pasand, एडमिन के रिपोर्ट खोलने पर ताज़ा). इसमें किसी का नाम या नंबर नहीं; 5 से कम चीज़ें हों तो दिखे ही नहीं */
+  function pasandLao() {
+    var T = document.getElementById("trend"), C = window.KC_FB, now = Date.now(); if (!T || !C || !window.fetch) return;
+    function lagao(L) {
+      L = L.filter(function (x) { return Array.isArray(x) && /^\/[\w\-\/]+$/.test(x[0]) && x[1] && x[2] > 1; }); if (L.length < 5) return;
+      T.querySelector('[data-chn="pasand"]').hidden = false;
+      T.querySelector('[data-chp="pasand"]').innerHTML = '<div class="hs psd">' + L.map(function (x, i) { return '<a href="' + esc(x[0]) + '"><i class="tkn">' + (i + 1) + '</i><b>' + esc(x[1]) + '</b><small>♥ ' + (+x[2]) + ' लोगों की पसंद</small></a>'; }).join("") + '</div>';
+    }
+    var s = {}; try { s = JSON.parse(store.get("janpas", "{}")); } catch (x) {} if (s.L) lagao(s.L); if (now - (s.t || 0) < (s.L ? 216e5 : 864e5)) return;
+    fetch("https://firestore.googleapis.com/v1/projects/" + C.projectId + "/databases/(default)/documents/jan/pasand?key=" + C.apiKey).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var L = null; try { L = JSON.parse(j.fields.t.stringValue); } catch (x) {} store.set("janpas", JSON.stringify({ t: now, L: L })); if (L && !s.L) lagao(L);
+    }, function () {});
+  }
+  /* धीरे चलती पट्टी: बाएँ से दाएँ, आख़िर में लौटे; छूते ही रुके और फिर न चले; कम हलचल माँगने वालों पर नहीं */
+  function chalti() {
+    var E = document.querySelector(".chal"); if (!E || E._c || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion:reduce)").matches) return; E._c = 1;
+    var d = 1, on = false, x = 0, t0 = 0; function ruk() { on = null; }
+    ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (k) { E.addEventListener(k, ruk, { passive: true }); });
+    function chal(t) { if (!on || !live() || !E.isConnected) return; var dt = Math.min(50, t - (t0 || t)); t0 = t; x += d * dt * .022; if (x >= E.scrollWidth - E.clientWidth) d = -1; else if (x <= 0) { d = 1; x = 0; } E.scrollLeft = x; requestAnimationFrame(chal); }
+    new IntersectionObserver(function (L) { if (on === null) return; var v = L[0].isIntersecting && !document.hidden; if (v && !on) { on = true; t0 = 0; x = E.scrollLeft; requestAnimationFrame(chal); } else if (!v) on = false; }, { threshold: .6 }).observe(E);
+  }
+  setTimeout(function () { chalti(); pasandLao(); }, 1200);
   /* ---------- मुख्य पेज: ★ की पंक्तियाँ असली चाल से पीली होती हुई ---------- */
   function gaaye() {
     var g = document.getElementById("gaa"), d = document.getElementById("gaad"); if (!g || !d || g._d) return; g._d = 1;

@@ -14,7 +14,8 @@ service cloud.firestore {
     function valid(phone) {
       let d = request.resource.data;
       return phone.matches('^[6-9][0-9]{9}$')
-        && d.keys().hasOnly(['name', 'village', 'phone', 'consent', 'created', 'seen', 'fav', 'vfav', 'visits'])
+        && d.keys().hasOnly(['name', 'village', 'phone', 'consent', 'created', 'seen', 'fav', 'vfav', 'visits', 'lipi'])
+        && (!('lipi' in d) || d.lipi in ['d', 'g'])
         && d.phone == phone
         && d.name is string && d.name.size() > 0 && d.name.size() <= 60
         && d.village is string && d.village.size() <= 80
@@ -26,6 +27,10 @@ service cloud.firestore {
       allow read: if isMe(phone) || isOwner();
       allow create, update: if isMe(phone) && valid(phone);
       allow delete: if isMe(phone) || isOwner();
+    }
+    match /jan/pasand { // v180: कुल गिनती, सब पढ़ें; लिखे सिर्फ़ मालिक
+      allow get: if true;
+      allow write: if isOwner() && request.resource.data.keys().hasOnly(['t', 'at']) && request.resource.data.t is string && request.resource.data.t.size() < 20000;
     }
     match /{document=**} {
       allow read, write: if false;

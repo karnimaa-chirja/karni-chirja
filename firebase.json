@@ -63,7 +63,7 @@
         ]
       },
       {
-        "source": "@(app.css|app.js|tasveer.js|admin.js|share.js|kavi.css|data.json|qr.js|fb.js|search-sahitya.json|search-ent.json|gaon.json|kalakar.json|kosh.json|kosh-pata.json|kosh-rel.json|mata.json)",
+        "source": "@(app.css|app.js|tasveer.js|admin.js|share.js|kavi.css|ghar.css|data.json|qr.js|fb.js|search-sahitya.json|search-ent.json|gaon.json|kalakar.json|kosh.json|kosh-pata.json|kosh-rel.json|mata.json)",
         "headers": [
           {
             "key": "Cache-Control",

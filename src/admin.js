@@ -2,6 +2,13 @@
 window.__kcAdmin = function (K) {
   (function (c) { var s = document.createElement("style"); s.textContent = c; document.head.appendChild(s); })('.mub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin:9px 0 7px}.mub>*{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:600 14px "Noto Sans Devanagari",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}.mub b{font-size:15px}.mub .ic{flex:none;width:17px;height:17px;color:var(--mar)}.mub .wa{border-color:#0F7A3D;color:#0F7A3D}.mub .wa .ic{color:#0F7A3D;stroke:none;fill:currentColor}.wse a{display:flex;align-items:center;gap:13px;padding:13px 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.wse a i{flex:none;width:40px;height:40px;border-radius:50%;background:#0F7A3D;color:#fff;font:700 19px/40px system-ui,sans-serif;text-align:center}.wse a b{display:block;font-size:17px}.wse a small{color:var(--mute);font-size:14px}.wse button:not(.mb){display:block;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;color:var(--mar);font:600 15.5px "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}'); // इसी काम की शैली, ताकि app.css हल्की रहे
   var esc = K.esc, toast = K.toast, getJ = K.getJ, fbReady = K.fbReady, errMsg = K.errMsg, store = K.store, saafGaon = K.saafGaon, gTodo = K.gTodo, gLikho = K.gLikho, ownerReport = K.dikhao;
+  /* v180: मुख्य पेज की "लोगों की पसंद". सिर्फ़ रचना का पता, साइट का अपना नाम और कितने लोगों ने ♡ किया. किसी का नाम, नंबर या लिखा हुआ शब्द नहीं जाता */
+  function janPasand(L) {
+    var n = {}; L.forEach(function (u) { var s = {}; (u.fav || []).forEach(function (f) { var p = String(f.u || "").split(/[#?]/)[0]; if (/^\/(c|sahitya|kosh)\/[\w\-\/]+\/$/.test(p)) s[p] = 1; }); (u.vfav || []).forEach(function (f) { if (+f.n > 0 && +f.n < 1000) s["/c/" + (+f.n) + "/"] = 1; }); Object.keys(s).forEach(function (k) { n[k] = (n[k] || 0) + 1; }); });
+    var P = Object.keys(n).filter(function (k) { return n[k] > 1; }).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).slice(0, 30);
+    Promise.all(P.map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) { var m = new DOMParser().parseFromString(h, "text/html").querySelector('meta[property="og:title"]'); return m ? [u, m.content.split(" | ")[0].slice(0, 90), n[u]] : null; }).catch(function () { return null; }); }))
+      .then(function (R) { fbReady(function (F) { if (F.janLikho) F.janLikho(JSON.stringify(R.filter(Boolean))).catch(function () {}); }); });
+  }
   function ownerDikhao(box, L) {
     var now = Date.now(), D = 864e5;
     // v43: खाते वाला अपने दस्तावेज़ में कुछ भी लिख सकता है — इसलिए संख्या को संख्या, सूची को सूची बनाकर ही लो
@@ -24,6 +31,7 @@ window.__kcAdmin = function (K) {
       var k = top(o, n); return k.length ? '<ol class="mtop">' + k.map(function (x) { return '<li>' + nam(x) + ' <small>(' + o[x] + ')</small></li>'; }).join("") + '</ol>' : '<p class="intro">अभी कुछ नहीं।</p>'; }
     L.sort(function (a, b) { return b.created - a.created; });
     var csv = "नाम,गाँव,जिला,जो लिखा था,मोबाइल,जुड़े,आख़िरी बार,बार आए,पसंद-पाठ,पसंद-वीडियो\n" + L.map(function (u) { return [cs(u.name), cs(u.gd[0]), cs(u.gd[1]), cs(u.village), u.id, new Date(u.created).toLocaleDateString("hi-IN"), new Date(u.seen).toLocaleDateString("hi-IN"), u.visits || 0, (u.fav || []).length, (u.vfav || []).length].join(","); }).join("\n");
+    janPasand(L);
     var mx = Math.max.apply(null, day.concat([1])), dn = ["र", "सो", "मं", "बु", "गु", "शु", "श"];
     var bars = day.map(function (n, i) { var d = new Date(t0 - (6 - i) * D); return '<div><i style="height:' + Math.round(n / mx * 60 + 2) + 'px"></i><b>' + n + '</b><small>' + (i === 6 ? "आज" : dn[d.getDay()]) + '</small></div>'; }).join("");
     box.innerHTML = '<div class="mst">' +

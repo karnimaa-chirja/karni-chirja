@@ -38,6 +38,7 @@ const api = {
   async ownerLogin() { initO(); const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); const u = (await signInWithPopup(oauth, p)).user; if (u.email !== OWNER) { await signOut(oauth); throw { code: "owner/wrong" }; } return u; },
   ownerUser(cb) { initO(); const off = onAuthStateChanged(oauth, (u) => { off(); cb(u && u.email === OWNER ? u : null); }); },
   async ownerLogout() { initO(); await signOut(oauth); },
+  async janLikho(t) { initO(); await setDoc(doc(odb, "jan", "pasand"), { t, at: serverTimestamp() }); }, // v180: सबकी पसंद की कुल गिनती (किसी का नाम नहीं)
   async allUsers() { initO(); const q = await getDocs(collection(odb, "users")); return q.docs.map((d) => Object.assign({ id: d.id }, d.data(), { created: d.data().created && d.data().created.toDate ? d.data().created.toDate().getTime() : 0, seen: d.data().seen && d.data().seen.toDate ? d.data().seen.toDate().getTime() : 0 })); },
 };
 window.KCFB = api;

@@ -191,3 +191,25 @@ if __name__ == "__main__":
     .p{{height:9px;background:var(--wall) var(--patti)}}.q{{height:9px;margin:20px 0;background:var(--pattig)}}.c{{height:230px;background:var(--wall) var(--chowk) center/220px no-repeat}}.m{{display:inline-block;width:92px;height:104px;margin:8px;background:url(/tmp/w/j.jpg) center/cover;-webkit-mask:var(--mehrab) center/100% 100%;mask:var(--mehrab) center/100% 100%}}</style>
     <div class=j>{jharokha()}</div><div class=q></div><div class=p></div><div class=c></div><div class=m></div><div class=m></div><div class=m></div>''')
     print(len(jharokha()), len(css()))
+
+
+def darbar(H=330):
+    """v180: मुख्य झरोखा: लाल-सोने की उभरी मेहराब, सोने के खंभे, कमल. सब रेखा से, इसलिए बड़े फ़ोन पर भी साफ़"""
+    khula = _mehrab_d(JL, JR, JS, JT, H); m = lambda d: _mehrab_d(JL - d, JR + d, JS, JT - d, H + 9)
+    s = lambda d, w, c: f'<path d="{m(d)}" fill="none" stroke="{c}" stroke-width="{w}"/>'
+    def khambha(x):
+        r = lambda y, w, h, rx=2: f'<rect x="{_f(x - w / 2)}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#dk)" stroke="#5B3205" stroke-width=".7"/>'
+        y0 = JS + 4; o = r(y0 + 34, 15, H - y0 - 34, 0)
+        o += "".join(f'<path d="M{_f(x + a)} {y0 + 40}V{H - 40}" stroke="#7A4A0C" stroke-opacity=".5" stroke-width=".9"/>' for a in (-3.6, 0, 3.6))
+        return o + r(y0, 28, 7) + r(y0 + 7, 23, 5) + f'<path d="M{_f(x - 11)} {y0 + 12}h22l-3 15h-16z" fill="url(#dk)" stroke="#5B3205" stroke-width=".7"/>' + r(y0 + 27, 20, 7, 3.5) + r(H - 42, 20, 7, 3.5) + r(H - 35, 24, 18, 8) + r(H - 17, 29, 17, 1)
+    def kamal(x, y, z):
+        P = [(0, 1), (-28, .92), (28, .92), (-56, .78), (56, .78)]
+        return f'<g transform="translate({x} {y}) scale({z})">' + "".join(f'<path transform="rotate({a}) scale({k})" d="M0 3C-6-5-5-14 0-21 5-14 6-5 0 3z" fill="url(#ds)" stroke="#5B3205" stroke-width=".7"/>' for a, k in reversed(P)) + '<path d="M-9 4q9 5 18 0" fill="none" stroke="#F6D88A" stroke-width="1.6"/></g>'
+    def bel(q):  # कंधे की बेल: एक ओर बनाकर दूसरी ओर पलटो
+        X = f' transform="translate({JW} 0) scale(-1 1)"' if q else ""
+        d = "M14 96C10 70 22 58 34 60s12 18 1 17-8-13-1-14M20 62C16 42 30 28 46 32s13 20 1 19-9-14 0-15M42 31C52 14 74 10 88 17s8 17-2 15-6-12 1-12"
+        pt = "".join(f'<path transform="translate({x} {y}) rotate({a})" d="M0 0q6-6 13 0-7 6-13 0z" fill="#EBC262"/>' for x, y, a in ((12, 82, -120), (18, 52, -150), (13, 66, 160), (33, 35, -120), (54, 20, -100), (66, 13, -60), (90, 14, -20), (98, 11, 10)))
+        return f'<g{X}><path d="{d}" fill="none" stroke="#3A0508" stroke-width="3.6" stroke-linecap="round" opacity=".6"/><path d="{d}" fill="none" stroke="#EBC262" stroke-width="1.9" stroke-linecap="round"/>{pt}</g>'
+    return (f'<svg class="jhs" viewBox="0 0 {JW} {H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dk"><stop offset="0" stop-color="#7E4F10"/><stop offset=".22" stop-color="#E9B94C"/><stop offset=".42" stop-color="#FFF0B8"/><stop offset=".62" stop-color="#D79A34"/><stop offset="1" stop-color="#6A3F08"/></linearGradient>'
+            '<linearGradient id="ds" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#E2AC42"/><stop offset="1" stop-color="#94600F"/></linearGradient><radialGradient id="dl" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#A3222A"/><stop offset="1" stop-color="var(--wall)"/></radialGradient></defs>'
+            f'<path d="M0 0H{JW}V{H}H0Z{khula}Z" fill="url(#dl)" fill-rule="evenodd"/>' + bel(0) + bel(1) + s(12.5, 1.1, "#EBC262") + s(3, 11, "#4A2803") + s(3, 9, "url(#ds)") + s(5.6, 1.6, "#FFF6D2") + s(.4, 1.8, "#7A4A0C") + khambha(19) + khambha(JW - 19) + '</svg>')
