@@ -391,7 +391,7 @@ if "--quick" not in sys.argv:
         c = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block"); c.route(re.compile(r"^https://"), lambda r: r.abort()); g = c.new_page()
         try:
             g.goto(base + "/"); g.wait_for_timeout(500)
-            n = g.evaluate("async()=>{const o=[];for(const p of document.querySelectorAll('[data-pt][data-kul]')){const k=+p.dataset.kul,h=p.closest('[data-chp][hidden]');if(h)document.querySelector('[data-chn="'+h.dataset.chp+'"]').click();p.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));p.scrollLeft=260;for(let i=0;i<40&&p.children.length<k;i++)await new Promise(r=>setTimeout(r,60));o.push([k,p.children.length])}return o}")
+            n = g.evaluate("async()=>{const o=[];for(const p of document.querySelectorAll('[data-pt][data-kul]')){const k=+p.dataset.kul,h=p.closest('[data-chp][hidden]');if(h)[...document.querySelectorAll('[data-chn]')].find(x=>x.dataset.chn===h.dataset.chp).click();p.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));p.scrollLeft=260;for(let i=0;i<40&&p.children.length<k;i++)await new Promise(r=>setTimeout(r,60));o.push([k,p.children.length])}return o}")
             if len(n) < 8 or any(x != y for x, y in n): bad.append(f"पट्टी पूरी नहीं भरी: {n}")
             g.goto(base + "/kosh/r/2053/"); g.wait_for_timeout(500); DK = "()=>{const v=s=>[...document.querySelectorAll('.gr .mtl'+s)].filter(e=>e.offsetHeight).length;return [v(':not(.sr-s):not(.sr-v):not(.sr-p)'),v('.sr-s')]}"; AP = {}
             AP["1"] = g.evaluate(DK)
