@@ -52,3 +52,4 @@
 ## नापा हुआ (30-12-2026, 14:36, विक्रम जी के फ़ोन से)
 - **मुख्य पेज Google में आ गया** (`site:` में 1 पेज)। बाकी पेज अभी नहीं। नतीजे में साइट का नाम "Google" दिख रहा है (web.app का)। अगला: बाकी 6 पतों पर REQUEST INDEXING।
 - 30-12, 14:40: /chirja/ पर REQUEST INDEXING → फिर "Quota exceeded" (दूसरी बार, 28-12 के बाद)। पेज "unknown to Google", sitemap "No referring sitemaps detected"। अगला: Sitemaps पेज की हालत देखना; बटन पर निर्भर न रहना।
+- 30-12, 14:41: Sitemaps में sitemap.xml: Type Unknown, Last read ख़ाली, "Couldn't fetch"। live फ़ाइल browser में खुलती है, छहों XML सही (5,606 पते)। यह नई साइटों की आम हालत है; विक्रम जी को एक बार `sitemap-chirja.xml` अलग से जमा करने को कहा।
