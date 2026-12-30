@@ -634,6 +634,7 @@ try { if (navigator.clipboard && window.isSecureContext) return navigator.clipbo
 return new Promise(function (ok) { var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); ok(); });
 }
 function SH(cb) {
+var cb0 = cb; cb = function (S) { S.bhasha(function () { cb0(S); }); }; // v182: गुजराती हो तो पहले गुजराती बोल
 if (window.__kcSH) return cb(window.__kcSH); if (SHQ) { SHQ.push(cb); return; } SHQ = [cb];
 verLao().then(function () { var o = document.createElement("script"); o.src = uv("/share.js"); o.onload = function () { window.__kcSH = window.__kcShare({ ic: ic, esc: esc, toast: toast, copyText: copyText, store: store, ga: ga, getJ: getJ, uv: uv, lipi: lipi, guj: guj, ghar: function (u) { return wahan() ? PGH + u : ""; }, terOf: terOf, dn: dn, goTo: goTo, ovOpen: ovOpen, ovShut: ovShut, D: function () { return D; } }); var Q = SHQ; SHQ = null; Q.forEach(function (c) { c(window.__kcSH); }); }; o.onerror = function () { SHQ = null; toast("नेट जाँचें"); }; document.head.appendChild(o); });
 }
