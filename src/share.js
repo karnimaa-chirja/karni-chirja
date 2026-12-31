@@ -177,7 +177,7 @@ window.__kcShare = function (K) {
       o = o || {}; var s, Q, h, mx = (o.mx || 1.5) * (lamba ? 1.25 : 1) * (B.reduce(function (a, b) { return a + b[0].length; }, 0) < 90 ? 1.35 : 1), cx = o.cx || W / 2;
       var fl, ld = 1.46, hua = 0; for (fl = 1; fl >= 0 && !hua; fl--) for (s = mx; s >= .42; s -= .04) { Q = []; h = 0; var ok = true;
         B.forEach(function (b, n) { var z = b[1] * Math.max(s, fl && b[7] || 0), f = fo(z, b[3], b[4]), T = tod(b[0], f, w); if (b[6] && T.length > 1 && s > .66) ok = false; if (T.some(function (t) { return x.measureText(t).width > w; })) ok = false; if (n) h += (b[5] || 0) * Math.min(s, 1.2); T.forEach(function (t) { h += z * 1.46; Q.push([t, f, b[2], h - z * .42]); }); });
-        if (ok && h <= y1 - y0) { hua = 1; break; } }
+        if (ok && h <= y1 - y0) { if (fl && s < .66) break; hua = 1; break; } }
       s = Math.max(s, .42); ld = Math.min(1.3, Math.max(1, (y1 - y0) * .82 / h)); if (o.up || ld < 1.04) ld = 1; else { Q.forEach(function (l) { l[3] *= ld; }); h *= ld; }
       nap = Math.min(nap, s); var up = y0 + (o.up ? 0 : Math.max(0, (y1 - y0 - h) / 2)); x.textAlign = o.al || "center";
       Q.forEach(function (l) { x.font = l[1]; if (o.khuda) { x.fillStyle = o.khuda; x.fillText(l[0], cx, up + l[3] + 2.5); } x.fillStyle = l[2]; x.fillText(l[0], cx, up + l[3]); }); x.textAlign = "center"; return up + h;

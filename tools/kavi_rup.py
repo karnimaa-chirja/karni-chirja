@@ -118,5 +118,5 @@ def kosh_rachna(rs, kosh, mukhya=True):
 
 def mukh(t, up, chhota, kavi, share, suno_=False, bhag=False, jh=""):
     """रचना का मुखपृष्ठ: बड़ी सुनहरी पोथी पर नाम, नीचे कवि"""
-    return (f'<div class="box binfo gbi mukh"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}"><b>{e(t)}</b></h2>' + (f'<p class="sub">{up}</p>' if up else "") + f'<small class="bcount">{chhota}</small>' + jh
-            + (f'<div class="mkr">{kavi}{share}</div>') + ('<a class="snb noprint" href="#sunie">' + ui.ic("play") + ' सुनिए</a>' if suno_ else "") + '</div>')
+    return (f'<div class="box binfo gbi mukh"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}"><b>{e(t)}</b></h2>' + f'<div class="mkr">{kavi}{share}</div>'  # v202: नाम के ठीक नीचे सिर्फ़ कवि
+            + (f'<p class="sub">{up}</p>' if up else "") + f'<small class="bcount">{chhota}</small>' + jh + ('<a class="snb noprint" href="#sunie">' + ui.ic("play") + ' सुनिए</a>' if suno_ else "") + '</div>')

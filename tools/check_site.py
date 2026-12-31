@@ -295,8 +295,8 @@ for f in [*OUT.rglob("*.json"), OUT / "app.js"]:
     if x: bad.append(f"बंद वीडियो डेटा में: {f.relative_to(OUT)} {sorted(x)[:3]}")
 print(f"माँ की कथाएँ: {suno.tn(suno.TARAH[0]) if suno.PRAK else sum(suno.maa_n(sl) for sl, _ in suno.MAA):,} वीडियो, {len(suno.MALA)} कथा-मालाएँ; बंद वीडियो {len(band.BAND)}, साइट पर एक भी नहीं")
 _gz = lambda x: len(__import__("gzip").compress((OUT / x).read_bytes(), 9)) / 1024  # मुख्य पेज और चिरजा-पेज पर साहित्य का बोझ न आए
-# v179: साहित्य 16 → 19, क्योंकि हर कवि के नीचे उनकी रचनाओं के सीधे रास्ते हैं (विक्रम जी, निर्देश 18)
-for x, m in (("index.html", 20), ("chirja/index.html", 18), ("c/1/index.html", 10), ("app.js", 87), ("app.css", 44), ("kavi.css", 8), ("ghar.css", 4), ("sahitya/suno/index.html", 18), ("sahitya/index.html", 19)):
+# v202: 19 → 20 (Google वाली सूची साथ); v179: साहित्य 16 → 19, क्योंकि हर कवि के नीचे उनकी रचनाओं के सीधे रास्ते हैं (विक्रम जी, निर्देश 18)
+for x, m in (("index.html", 20), ("chirja/index.html", 18), ("c/1/index.html", 10), ("app.js", 87), ("app.css", 44), ("kavi.css", 8), ("ghar.css", 4), ("sahitya/suno/index.html", 18), ("sahitya/index.html", 20)):
     if _gz(x) > m: bad.append(f"वज़न बढ़ा: /{x} {_gz(x):.0f} KB (हद {m})")
 print(f"साहित्य सुनिए: {len(_NAY):,} वीडियो, {_jd} जोड़ अपने पाठ पर जाँचे")
 for a, z in (("आवड़", {"vd", "vr"}), ("करणी", {"krni"}), ("karni", {"krni"}), ("કરણી", {"krni"}), ("हिंगलाज", {"inglj", "hinglj"}), ("६", {"6"}), ("liveआरती", {"live", "liv", "rti"})):  # app.js rk() जैसी ही चाबी
