@@ -4,7 +4,7 @@
 जोड़: शाखा ⇄ गाँव ⇄ कवि का पेज ⇄ खोज (/kvk/, app.js KVK)."""
 import html, json, re, unicodedata
 from collections import Counter, defaultdict
-import khoj, kosh, purani, ui
+import gaon_pej, khoj, kosh, purani, ui
 
 e = html.escape
 B = "/samaj/kavi/"
@@ -64,7 +64,7 @@ def stri(o): return o["u"] == "/sahitya/saman-bai/" or o["नाम"] in ("न�
 def jagah(o):
     """गाँव · राज्य · आज का जिला. गाँव का नाम गाँव-खोज में खुलता है"""
     g, r, out = o.get("गाँव", ""), o.get("राज", ""), []; z = S.GN["गाँव"][o["gi"]] if o["gi"] is not None else None
-    if g: out.append((f'<a href="/samaj/gaon/?q={e(gbase(o["gi"]))}+{e(z[1] or z[2])}">{e(g)}</a>' if z else e(g)) + (f' ({e(o["पास"])})' if o.get("पास") else "") + (" (गाँव की वर्तनी पक्की नहीं)" if o.get("शक") and not z else ""))
+    if g: out.append((f'<a href="{gaon_pej.pata(o["gi"])}">{e(g)}</a>' if z else e(g)) + (f' ({e(o["पास"])})' if o.get("पास") else "") + (" (गाँव की वर्तनी पक्की नहीं)" if o.get("शक") and not z else ""))
     if r and _ek(r.split()[0]) != _ek((g or " ").split()[0] if g else ""): out.append(e(r))
     if z and _ek(z[2].split()[0]) not in {_ek(x.split()[0]) for x in (r, g) if x}: out.append("आज पाकिस्तान में" if z[2] == "पाकिस्तान" else f"आज जिला {e(z[2])}")
     return " · ".join(out)

@@ -8,7 +8,7 @@ from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
 R = Path(__file__).resolve().parent.parent; A = [a for a in sys.argv[1:] if a[:2] != "--"]; OUT = Path(A[0]).resolve() if A else R / "public"
 N = lambda s: unicodedata.normalize("NFC", s)
-_g = json.load(open(R / "public/gaon.json", encoding="utf-8")); _p = R / "data/gaon-pata.json"; _p = json.load(open(_p, encoding="utf-8"))["पते"] if _p.exists() else {}
+_g = json.load(open(R / "public/gaon.json", encoding="utf-8")); _p = R / "data/gaon-pata.json"; _p = json.load(open(_p, encoding="utf-8"))["पते"] if _p.exists() else {}; _p = {str(i): _p[k] for i, x in enumerate(_g["g"]) if (k := "|".join(N(y) for y in x[:3])) in _p}
 
 
 def G(*I):

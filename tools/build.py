@@ -206,6 +206,8 @@ def _spkram():
 SPR = _spkram()
 (OUT / "app.css").write_text(ui.min_css((ROOT / "src/app.css").read_text(encoding="utf-8") + mandana.css() + (ROOT / "src/jharokha.css").read_text(encoding="utf-8") + SPCSS), encoding="utf-8")
 (OUT / "app.js").write_text(ui.min_js(ui.emo_js((ROOT / "src/app.js").read_text(encoding="utf-8").replace("__N__", str(len(D))).replace("__RN__", str(len(list((ROOT / "data/sangrah/rachna").glob("*/*.json"))))).replace("__GHAR__", (json.load(open(ROOT / "data/site.json", encoding="utf-8")).get("awaz") or "").rstrip("/")).replace("__KN__", f"{len(list((ROOT / 'data/kosh/paath').glob('*.json'))) + len(list((ROOT / 'data/sangrah/rachna').glob('*/*.json'))):,}").replace("__SPR__", json.dumps(SPR, separators=(",", ":"))).replace("__KAVX__", json.dumps({k_: [x_[0], chitra.shaili(x_)] for k_, x_ in chitra.KAL.items()}, separators=(",", ":"))).replace("__SPH__", json.dumps({str(n_): x_["h"] for n_, x_ in SY.items()}, separators=(",", ":"))))), encoding="utf-8")
+_ks = (ROOT / "src/app.js").read_text(encoding="utf-8"); _kw = (ROOT / "src/khoj-w.js").read_text(encoding="utf-8"); assert _ks.count("/*SANJHA>*/") == _ks.count("/*<SANJHA*/") == 2 and "/*__SANJHA__*/" in _kw
+(OUT / "khojw.js").write_text(ui.min_js(_kw.replace("/*__SANJHA__*/", "\n".join(x_.split("/*<SANJHA*/")[0] for x_ in _ks.split("/*SANJHA>*/")[1:]))), encoding="utf-8")  # v197: खोज का दिमाग Web Worker में; चाबी वाला हिस्सा app.js से ज्यों का त्यों
 (OUT / "share.js").write_text(ui.min_js((ROOT / "src/share-bol.js").read_text(encoding="utf-8") + (ROOT / "src/share.js").read_text(encoding="utf-8")), encoding="utf-8")  # v158: संदेश और फ़ोटो, शेयर दबाने पर ही
 (OUT / "share-gu.json").write_text(json.dumps({l_.split("|", 1)[0]: l_.split("|", 1)[1] for l_ in (ROOT / "data/share-gu.txt").read_text(encoding="utf-8").splitlines() if l_[:1] == "/"}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # v182: गुजराती शेयर की बात, सिर्फ़ गुजराती लिपि में शेयर खुलने पर
 (OUT / "admin.js").write_text(ui.min_js((ROOT / "src/admin.js").read_text(encoding="utf-8")), encoding="utf-8")  # v156: एडमिन की रिपोर्ट, लॉगिन के बाद ही
@@ -451,6 +453,8 @@ def dirgha():
         + '</div><button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button><div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if j == 0 else ""}></i>' for j in range(len(L))) + '</div></div></section>')
 sahitya.BAN = dirgha()
 kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); sangrah.kavi_kosh.load(ROOT, sangrah)  # v70: पुराने कवि, विषय, समाज
+import gaon_pej; gaon_pej.load(ROOT, sangrah, [(k_, KAL[k_]["नाम"], KCNT[k_], KPH.get(k_, ("",))[0]) for k_ in KORDER])  # v197: गाँव के अपने पेज
+GAY = {x_[0]: i_ for i_, L_ in gaon_pej.GY.items() for x_ in L_}  # गायक → उनका गाँव
 KOSHK = {k_: (kosh.LINK[n_], sum(x_["p"] == n_ for x_ in kosh.load(ROOT)["rows"])) for n_, k_ in json.load(open(ROOT / "data/kosh/kavi-id.json", encoding="utf-8"))["कलाकार"].items()}  # कलाकार ⇄ कोश का कवि
 sahitya.GVIDS = [b_["ग्रंथ"].replace(" ", "") for b_, _ in ALLB if b_.get("ग्रंथ")]
 HOME_SAH = ""
@@ -701,7 +705,7 @@ for k in KORDER:
     page(f"/kalakar/{k}/", " — ".join(x_ for x_ in (v["नाम"], v.get("उपाधि", "")) if x_) + f" | चिरजा | {NAME}", v["नाम"] + (f" ({v['उपाधि']})" if v.get("उपाधि") else "") + f" की आवाज़ में {(MDN(_tm[0][0][0]) + ' की ') if _tm else ''}चिरजाएँ और लोक साहित्य: {len(mine)} वीडियो" + (f", जैसे “{_re0.sub(chr(34), '', mine[0][0]['शीर्षक'])[:60].strip()}”" if mine else "") + "। सुनें और पाठ पढ़ें।",
          f'<header class="top"><a class="back" href="/kalakar/" aria-label="कलाकार">‹</a><div class="tt">{JAI}<div class="h1">{"चैनल" if v.get("समूह") == "चैनल" else "चिरजा गायक"}</div></div>{HZ}</header>'
          f'<div class="wrap" data-sahitya>{_hero}'
-         + (f'<a class="card srow" href="{v["साहित्य"]}"><span class="n">📖</span><span class="ax"><b>इनकी रचनाएँ पढ़ें — साहित्य</b><small>आरती, वांणी और दूसरी रचनाएँ</small></span><i class="cv">›</i></a>' if v.get("साहित्य") else "") + f'{read_}{html_}{same_}' + (f'<h2 class="sec">किस माँ की कितनी</h2>{_mchips(mine)}' if _mchips(mine) else "") + others + f'{NAK.kalakar(v)}{FOOT}</div>',
+         + (f'<a class="card srow" href="{v["साहित्य"]}"><span class="n">📖</span><span class="ax"><b>इनकी रचनाएँ पढ़ें — साहित्य</b><small>आरती, वांणी और दूसरी रचनाएँ</small></span><i class="cv">›</i></a>' if v.get("साहित्य") else "") + (f'<a class="card srow" href="{gaon_pej.pata(GAY[k])}"><span class="n">{ui.ic("home")}</span><span class="ax"><b>गाँव {e(gaon_pej.naam(GAY[k]))}</b><small>यहाँ के कवि, गायक और इतिहास</small></span><i class="cv">›</i></a>' if k in GAY else "") + f'{read_}{html_}{same_}' + (f'<h2 class="sec">किस माँ की कितनी</h2>{_mchips(mine)}' if _mchips(mine) else "") + others + f'{NAK.kalakar(v)}{FOOT}</div>',
          crumb_ld(("कलाकार", "/kalakar/"), (v["नाम"], f"/kalakar/{k}/")) + ("" if v.get("समूह") == "चैनल" else '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": v["नाम"].removesuffix(" जी"), "alternateName": khojnam.roman(v["नाम"].removesuffix(" जी")), "jobTitle": "चिरजा गायक", "url": f"{SITE}/kalakar/{k}/"}}, ensure_ascii=False) + "</script>"))
     KURLS.append(f"/kalakar/{k}/")
 
@@ -1161,7 +1165,12 @@ for _s in sahitya.load(ROOT):
     for _b in _s.books:
         for _n, _c, _kk in _b.chh:
             _si.append([_b.chh_url(_n), _b.d["शीर्षक"], sahitya.chhand_label(_c), " / ".join(sahitya.plain(l) for l in _c.get("मूल_पाठ", []))])
-(OUT / "search-sahitya.json").write_text(json.dumps(_si, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+_khoj.pothi(OUT, "sah", _si, [x_[3] for x_ in _si])  # v197: 72 KB की पूरी सूची की जगह टुकड़ों में; सिर्फ़ माँगे शब्द का उतरता है
+(OUT / "search-sahitya.json").unlink(missing_ok=True); _ank = {}  # "हरिरस 5" के लिए: ग्रंथ → [छंद का नाम, पहला अंक, पते का पहला अंक, कितने]
+for u_, _, n_, _ in _si:
+    b_, k_ = u_.rstrip("/").rsplit("/", 1); w_, a_ = n_.rsplit(" ", 1); L_ = _ank.setdefault(b_ + "/", []); k_, a_ = int(k_), int(a_) if a_.isdigit() else 0
+    if L_ and L_[-1][0] == w_ and L_[-1][1] + L_[-1][3] == a_ and L_[-1][2] + L_[-1][3] == k_: L_[-1][3] += 1
+    else: L_.append([w_, a_, k_, 1])
 KOSH = kosh.build(ROOT, OUT, page, JAI, FOOT)
 KOSH += kpaath.build(ROOT, OUT, page, JAI, FOOT, SITE, sangrah)  # v73: हर रचना और लेख का पूरा पाठ: /kosh/r/<पोस्ट>/
 # v43: सर्व-खोज में सबसे ऊपर: माँ, ग्रंथ, संत, कवि, खास पेज — [प्रकार, पता, नाम, छोटी पंक्ति, खोज के और शब्द]
@@ -1176,6 +1185,9 @@ if CHARIT: _ent += [["page", "/mata/karni/charitra/", "करणी माँ �
 _ent += sangrah.ENT + suno.ent() + [["kavi", u_, n_, f"{c_} रचनाएँ · ज्ञान-कोश", "कवि"] for n_, u_, c_ in kosh.KAVI]
 _ent += [["page", "/pasand/", "मेरी पसंद", "पसंद के वीडियो और पाठ", "playlist प्लेलिस्ट favourite"],
          ["page", "/khata/", "मेरा खाता", "नाम, गाँव, PIN", "account login लॉगिन"], ["page", "/about/", "साइट के बारे में और संपर्क", "विक्रम चारण", "contact परिचय संकलन"], ["page", "/kosh/", "ज्ञान-कोश", "कवि, गीत, छंद, लेख", ""], ["page", "/mata/", "माँ का गुणगान", f"{len(MORDER)} देवी शक्तियाँ", ""]]
+_bada = {sangrah.base(r_): r_["छंद"] or 0 for r_ in sangrah.RC.values()} | {b_.base: len(b_.chh) for b_ in _books}; _bada["/sahitya/isardas-ji/hariras/"] = 99999; _bada["/sahitya/isardas-ji/deviyaan/"] = 99998  # v197: कवि के नीचे उनके बड़े ग्रंथ पहले
+_ent = [[*x_[:5], _bada[x_[1]], *([_ank[x_[1]]] if x_[1] in _ank else [])] if x_[0] == "book" and _bada.get(x_[1]) else x_ for x_ in _ent]; gaon_pej.suchi(OUT)
+_ent += [["hub", u_, t_, s_, a_] for u_, t_, s_, a_ in (("/chirja/", "सभी चिरजाएँ", f"{len(D)} चिरजाएँ, पूरे बोल", "चिरजा|चिरजाएँ|भजन|chirja|bhajan"), ("/aarti-darshan/", "लाइव आरती दर्शन", "देशनोक और दूसरे धाम", "आरती|आरती दर्शन|लाइव दर्शन|दर्शन|live aarti|aarti"), ("/jagran/", "जागरण", "चिरजाओं की अपनी सूची बनाकर गाएँ", "जागरण|रातीजगा|jagran"), ("/special/", "साथ गाएँ", "गायक के साथ, पंक्ति-पंक्ति", "स्पेशल|साथ गाएँ|karaoke|कराओके|special"), ("/kalakar/", "माँ के गायक", f"{len(KORDER):,} गायक और चैनल", "गायक|कलाकार|singer|भजन सम्राट"), ("/pasand/", "मेरी पसंद", "जो चिरजाएँ आपने सहेजीं", "पसंद|favourite"), ("/about/", "साइट के बारे में", "संकलन, उद्देश्य और संपर्क", "संपर्क|विक्रम चारण|परिचय|contact|vikram charan"))]  # v197: साइट के अपने पेज भी नाम से खुलें
 (OUT / "search-ent.json").write_text(json.dumps(_ent, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 # v29: ज्ञान-कोश अब साहित्य के अंदर — /sahitya/ में संतों के नीचे कोश की टाइलें अपने-आप
 _sp = OUT / "sahitya/index.html"
@@ -1341,7 +1353,7 @@ import sitemap; sitemap.likho(OUT, ROOT, SITE, urls, lastmod)  # v89: भाग�
 # v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी
 _BB = "AhrefsBot SemrushBot MJ12bot DotBot BLEXBot DataForSeoBot PetalBot Bytespider SeekportBot serpstatbot Barkrowler ZoominfoBot Amazonbot meta-externalagent ImagesiftBot GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended cohere-ai cohere-training-data-crawler Diffbot omgili omgilibot FacebookBot img2dataset AI2Bot Timpibot HTTrack WebCopier WebZIP SiteSnagger TeleportPro WebStripper Offline Scrapy".split()  # v140: AI को सिखाने और पूरी साइट उतारने वाले भी; खोज वाले (Googlebot, Bingbot, OAI-SearchBot) खुले
 (OUT / "robots.txt").write_text("".join(f"User-agent: {x_}\n" for x_ in _BB) + "Disallow: /\n\n" + "".join(f"User-agent: {x_}\n" for x_ in ("OAI-SearchBot", "PerplexityBot", "*")) + "Allow: /\n"
-    + "".join(f"Disallow: {x_}\n" for x_ in ("/audio/", "/khoj/", "/vid/", "/chh/", "/more/", "/patti/", "/samay/", "/*-b.webp$")) + f"\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    + "".join(f"Disallow: {x_}\n" for x_ in ("/audio/", "/khoj/", "/vid/", "/chh/", "/sah/", "/more/", "/patti/", "/samay/", "/*-b.webp$")) + f"\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / "llms.txt").write_text(f"# {NAME}\n\n> करणी माता और आवड़ माता की {len(D)} चिरजाएँ (Charan devotional songs, Rajasthani). हर चिरजा का स्थायी नंबर है। {CREDIT}\n\n" + "\n".join(f"- [चिरजा {c['n']}: {c['t']}]({SITE}/c/{c['n']}/)" for c in D) + (f"\n\n## साहित्य\n\n- [संतों के ग्रंथ]({SITE}/sahitya/)\n" + "\n".join(f"- [{t}]({SITE}{u})" for t, u in sahitya.LLMS) + "\n" + "\n".join(f"- [{r_['शीर्षक']} ({sangrah.KV[r_['कवि']]['नाम']})]({SITE}{sangrah.base(r_)})" for r_ in sangrah.KRAM()) + f"\n- [चारण समाज: शाखाएँ, गाँव, इतिहास]({SITE}/samaj/)\n- [विषय-सूची]({SITE}/vishay/)" if SAH else "") + "\n", encoding="utf-8")
 
 # PDF — ऐतिहासिक किनारे वाले पेज (assets/pdf/frame.svg): पूरी पुस्तक, हर चिरजा अलग, हर ग्रंथ अलग
@@ -1465,7 +1477,7 @@ _sh0.rmtree(OUT / "pack", ignore_errors=True)  # v140: "पूरी साइ�
 # v74: v = app.js, c = app.css, d = सब पेज (कोई भी पेज बदला तो), m = बाकी हर फ़ाइल (चित्र, आवाज़, PDF, बंडल; GitHub वाली प्रति आज वाली है या नहीं, यह इन्हीं से), j = {JSON या उसका फ़ोल्डर: मुहर}, b = बचत (data/site.json "bachat")
 _SITE = json.load(open(ROOT / "data/site.json", encoding="utf-8"))
 _fold = lambda d_: hashlib.sha1(b"".join(f_.name.encode() + f_.read_bytes() for f_ in sorted((OUT / d_).glob("*")) if f_.is_file())).hexdigest()[:8]
-JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("tasveer.js", "admin.js", "share.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
+JV = {**{f"/{f_.name}": _mh(f_.name) for f_ in sorted(OUT.glob("*.json")) if f_.name != "version.json"}, **{f"/{d_}/": _fold(d_) for d_ in ("khoj", "vid", "chh", "kvk", "sah", "more") if (OUT / d_).is_dir()}, **{f"/{x_}": _mh(x_) for x_ in ("khojw.js", "tasveer.js", "admin.js", "share.js", "qr.js", "fb.js", "img/jharokha.svg") if (OUT / x_).exists()}}
 PAGE_V = hashlib.sha1(b"".join(hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("index.html")))).hexdigest()[:8]
 BHARI_V = hashlib.sha1(b"".join(f_.relative_to(OUT).as_posix().encode() + hashlib.sha1(f_.read_bytes()).digest() for f_ in sorted(OUT.rglob("*")) if f_.is_file() and f_.suffix != ".html" and f_.name not in ("version.json", "sw.js"))).hexdigest()[:8]
 (OUT / "version.json").write_text(json.dumps({"v": JS_V, "c": CSS_V, "d": PAGE_V, "m": BHARI_V, "j": JV, **({"b": 1} if _SITE.get("bachat") else {})}, separators=(",", ":")), encoding="utf-8")

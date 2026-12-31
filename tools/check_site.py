@@ -215,9 +215,9 @@ if "__" in re.sub(r"/__gh|id=\W*app", "", _SWT): bad.append("sw.js में क
 for f, v in {**{k[1:]: v for k, v in _VJ["j"].items() if not k.endswith("/")}, "app.js": _VJ["v"], "app.css": _VJ["c"]}.items():
     if _h8((OUT / f).read_bytes()) != v: bad.append(f"version.json: {f} की मुहर अलग")
 if f'/app.js?v={_VJ["v"]}"' not in _H0 or f'/app.css?v={_VJ["c"]}"' not in _H0 or "data-dv" in _H0: bad.append("पेज में app.js/app.css की मुहर version.json से अलग")
-for f in ("data.json", "kosh.json", "kalakar.json", "search-sahitya.json", "search-ent.json"):
+for f in ("data.json", "kosh.json", "kalakar.json", "gaon-khoj.json", "search-ent.json"):
     if f"/{f}" not in _VJ["j"]: bad.append(f"version.json में {f} नहीं")
-for f in [*(OUT / "vid").glob("*"), *(OUT / "chh").glob("*"), *(OUT / "khoj").glob("*")]:
+for f in [*(OUT / "vid").glob("*"), *(OUT / "chh").glob("*"), *(OUT / "sah").glob("*"), *(OUT / "khoj").glob("*")]:
     if not re.fullmatch(r"[a-z0-9]+\.json", f.name): bad.append(f"खोज के टुकड़े का नाम अजीब: {f.relative_to(OUT)}")
 def _pothi(nm, want, khoje):
     T = [r for i in range(9999) if (OUT / nm / f"t{i}.json").exists() for r in json.load(open(OUT / nm / f"t{i}.json", encoding="utf-8"))]; S = {}
@@ -233,11 +233,13 @@ import band, suno  # v76: जो वीडियो साइट के अं�
 _SV = [r for r in json.load(open(ROOT / "data/sahitya-video.json", encoding="utf-8")) if r[0] not in band.BAND]; _NAY = {r[0] for r in _SV if r[1] and len(r) < 11}  # v75: साहित्य के वीडियो (11वाँ खाना = कथा जो चिरजाओं में पहले से है)
 suno.maa_load(ROOT)
 _nv = _pothi("vid", sum(x[3] for x in json.load(open(OUT / "kalakar.json", encoding="utf-8"))) + len(_NAY) + len(suno.MALA), lambda r: r[1])
-import kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + sangrah.gujarat.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT)  # v79, v80
+import gaon_pej, kosh, sangrah, kavi_kosh, purani; kosh.load(ROOT); sangrah.load(ROOT); kosh.pate(ROOT); kavi_kosh.load(ROOT, sangrah); sangrah.kag.load(ROOT); bad += kavi_kosh.jaanch(OUT) + sangrah.gujarat.jaanch(OUT) + purani.jaanch(OUT) + sangrah.kag.jaanch(OUT) + gaon_pej.jaanch(OUT)  # v79, v80, v197
 for r in _RN:  # v81: मूल रचना का कोई छंद नहीं रुका, और तीखी रचना पर संदर्भ की पंक्ति है (विक्रम जी, 26-12-2026)
     t = (OUT / f'sahitya/{r["कवि"]}/{r["id"]}/index.html').read_text(encoding="utf-8")
     if sangrah.mool(r) and sangrah.MOOL not in t: bad.append(f'मूल विचार की पंक्ति नहीं: {r["कवि"]}/{r["id"]}')
     if "अभी नहीं लगा" in t: bad.append(f'रुका हुआ छंद: {r["कवि"]}/{r["id"]}')
+_nsah = _pothi("sah", 1001, lambda r: r[3])  # v197: हरिरस, देवियांण जैसे ग्रंथों के छंद
+if "/*__SANJHA__*/" in (_kw := (OUT / "khojw.js").read_text(encoding="utf-8")) or "function rkD" not in _kw: bad.append("khojw.js में app.js का साझा हिस्सा नहीं")
 _nk79 = _pothi("kvk", len(kavi_kosh.L), lambda r: r[1])
 _nc = _pothi("chh", sum("l" in x for f in (_S / "rachna").glob("*/*.json") for m in json.load(open(f, encoding="utf-8"))["खंड"] for x in m["p"]), lambda r: r[4][:100].rsplit(" ", 1)[0])
 for f in ("hariras", "deviyaan"):

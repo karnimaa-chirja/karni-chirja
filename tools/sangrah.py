@@ -8,7 +8,7 @@
 import functools, html, json, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-import band, chitra, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, saral, shodh, suno, ui
+import band, chitra, gaon_pej, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, saral, shodh, suno, ui
 import jod
 from gujarati import nagari
 
@@ -342,7 +342,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         L = KRC[k["id"]]; w = (k.get("शाखा") or " ").split()[:1]
         sh = next((s for s in SH if s["नाम"].split()[:1] == w), None)
         tathy = [("काल", e(k["काल"])), ("शाखा", (f'<a href="/samaj/shakha/#{sid(sh)}">{e(k["शाखा"])}</a>' if sh else e(k["शाखा"])) if k.get("शाखा") else ""),
-                 ("गाँव", e(", ".join(dict.fromkeys(x for x in (k.get("गाँव"), k.get("जिला")) if x)))),
+                 ("गाँव", (lambda t, i: f'<a href="{gaon_pej.pata(i[0])}">{t}</a>' if len(i) == 1 else t)(e(", ".join(dict.fromkeys(x for x in (k.get("गाँव"), k.get("जिला")) if x))), GKI.get(k["id"], []))),
                  ("परिवार", ", ".join(f'<a href="{u}">{e(n)}</a>' for n, u in k.get("परिवार", [])))]
         put(kbase(k["id"]), f'{k["नाम"]} — परिचय और रचनाएँ | साहित्य', f'{k["नाम"]} ({k["काल"]}): {k["परिचय"][:130]}',
             crumbs(("/sahitya/", "साहित्य"), (None, k["नाम"])) +
@@ -424,7 +424,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     VSTRIP = '<div class="prr vsr">' + "".join(map(vgol, ("pabuji", "maharana-pratap", "aauwa-dharna", "jamar", "krantikari", "niti", "nari", "ritu"))) + f'</div><p><a class="btn go" href="/vishay/">सभी {len(vk)} विषय</a></p>'
     kosh.VISHAY = VSTRIP
 
-    samaj(put, crumbs, K); kavi_kosh.build(put, crumbs, bc); gujarat.build(put, crumbs, bc, sys.modules[__name__]); shodh.build(put, crumbs, bc, sys.modules[__name__])
+    samaj(put, crumbs, K); kavi_kosh.build(put, crumbs, bc); __import__("gaon_pej").build(put, crumbs, bc); gujarat.build(put, crumbs, bc, sys.modules[__name__]); shodh.build(put, crumbs, bc, sys.modules[__name__])
     purkhe.build(__import__("sys").modules[__name__], put, crumbs, bc, K, SITE)
     jaanch(OUT, JA)
     # पाठ के अंदर की खोज: P = [पता, रचना, कवि], X = [पेज, छंद, पाठ]
@@ -441,7 +441,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
     gj = _j(ROOT, "data/gaon-jode.json"); gg = GN["गाँव"] + [[*x, ""] for x in gj["नए"]]; gu = []  # v156: नए गाँव और लोगों की वर्तनी (खाते के फ़ॉर्म और खोज में)
     for x in gj["दूसरे_नाम"]:
         z = [i for i, g in enumerate(gg) if [unicodedata.normalize("NFC", y) for y in (g[0], g[2])] == [unicodedata.normalize("NFC", y) for y in x[1:3]]]; assert len(z) == 1, f"data/gaon-jode.json: {x} निर्देशिका में {len(z)} बार"; gu.append([x[0], z[0]] + ([1] if x[3:] else []))
-    (OUT / "gaon.json").write_text(json.dumps({"j": GN["जिले"], "g": gg, "u": gu, "k": kavi_kosh.gaon_k(gk)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); kavi_kosh.khoj_likho(OUT)
+    (OUT / "gaon.json").write_text(json.dumps({"j": GN["जिले"], "g": gg, "u": gu, "k": kavi_kosh.gaon_k(gk), "p": {i: gaon_pej.PATA[gaon_pej.kunji(gaon_pej.G[i])] for i in gaon_pej.KH}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); kavi_kosh.khoj_likho(OUT)
     return urls
 
 
@@ -535,25 +535,25 @@ def samaj(put, crumbs, K):
     for k in KV.values():
         for z in dict.fromkeys([GN["गाँव"][i][2] for i in GKI.get(k["id"], [])] + ([_nk(k["जिला"])] if k.get("जिला") else [])): KJ[z].append(k["छोटा"])
     for j in GN["जिले"]: st[j[1]].append(j)
-    GJ = defaultdict(list)
+    GJ = defaultdict(list); GIX = {id(g): i for i, g in enumerate(GN["गाँव"])}
     for g in GN["गाँव"]: GJ[g[2]].append(g)
     def jl(j):  # v72: जिला दबाते ही उसके गाँव यहीं, तहसील के हिसाब से; v73: हर गाँव की शाखा, और जहाँ इतिहास लिखा है वह भी
         T = defaultdict(list); tip = []
         for g in GJ[j[0]]:
-            T[g[1] if g[1] != g[2] else ""].append((g[0], g[3])); l = g[5] if len(g) > 5 else ""
+            T[g[1] if g[1] != g[2] else ""].append((g[0], g[3], GIX[id(g)])); l = g[5] if len(g) > 5 else ""
             if len(g) > 4:
                 lk = f' <a href="{kpaath.link(f"""<a href="{l}">x</a>""").split(chr(34))[1]}">पूरा लेख ›</a>' if l.startswith("k:") else ""
                 tip.append(f'<p class="gtp"><b>{e(g[0])}</b> {e(g[4]) if g[4] not in ("इतिहास",) else "का इतिहास:"}{lk}</p>' + (f'<a class="gbd" href="/img/kosh/{l[2:]}.webp" data-bada="{e(g[0])} का ताम्रपत्र"><img src="/img/kosh/{l[2:]}.webp" alt="{e(g[0])} का ताम्रपत्र" loading="lazy"></a>' if l.startswith("i:") else ""))
         return (f'<details class="kdx jld" id="j{j[3]}"><summary>{e(j[0])} <small>{j[2]} गाँव</small></summary>' + (f'<p class="jl">कवि: {e(", ".join(KJ[j[0]]))}</p>' if KJ.get(j[0]) else "")
-                + "".join(f'<p>' + (f'<b>{e(t)}</b> ' if t else "") + ", ".join(e(g) + (f' <i>{e(s)}</i>' if s else "") for g, s in sorted(L)) + '</p>' for t, L in sorted(T.items())) + "".join(tip) + (f'<p><a href="{kavi_kosh.B}?q={e(j[0])}">इस जिले के कवि ›</a></p>' if j[0] in kavi_kosh.jile() else "") + '</details>')
+                + "".join(f'<p>' + (f'<b>{e(t)}</b> ' if t else "") + ", ".join((f'<a href="{gaon_pej.pata(i)}">{e(g)}</a>' if gaon_pej.pej(i) else e(g)) + (f' <i>{e(s)}</i>' if s else "") for g, s, i in sorted(L)) + '</p>' for t, L in sorted(T.items())) + "".join(tip) + (f'<p><a href="{kavi_kosh.B}?q={e(j[0])}">इस जिले के कवि ›</a></p>' if j[0] in kavi_kosh.jile() else "") + '</details>')
     def rajya(s, L):
         L = sorted(L, key=lambda j: -j[2]); return (f'<h2 class="sec">{e(s)} <small class="cnt">{sum(j[2] for j in L)} गाँव</small></h2><div class="box kbx">{"".join(map(jl, L[:10]))}'
             + (f'<details class="kdx"><summary>बाकी {len(L) - 10} जिले</summary>{"".join(map(jl, L[10:]))}</details>' if len(L) > 10 else "") + '</div>')
     put("/samaj/gaon/", "चारणों के गाँव — अपना गाँव खोजें", f"{ngaon:,} चारण गाँव, {njila} जिलों में: राजस्थान, गुजरात, मध्य प्रदेश, हरियाणा और सिंध। नाम लिखते ही जिला, तहसील और शाखा मिले।",
-        crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<input type="hidden" id="gaonq"><div id="gaonr" aria-live="polite"></div>'
+        crumbs(("/samaj/", "चारण समाज"), (None, "गाँव")) + '<div id="gaonr" aria-live="polite"></div>'
         '<p class="intro">गाँव का नाम खोजना हो तो सबसे ऊपर "खोजें" दबाइए। जिला दबाइए तो उसके सब गाँव तहसील के हिसाब से खुलेंगे। गाँव के साथ वहाँ की शाखा लिखी है।</p>' + suno.kaam_patti("g/gaon", h="मोतीसर की ज़ुबानी: चारणों के गाँव")
         + "".join(rajya(s, L) for s, L in sorted(st.items(), key=lambda x: -sum(j[2] for j in x[1])))
-        + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{kbase(k["id"])}">{e(re.split(r"[,(]", k["गाँव"])[0].strip())} <small>{e(k["छोटा"])}</small></a>' for k in KV.values() if k.get("गाँव")) + '</div><p class="gsrc">गाँवों की सूची पहले charans.org पर छपी थी। किसी गाँव की शाखा या जानकारी में सुधार हो तो नीचे के नंबर पर बताएँ।</p>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
+        + '<h2 class="sec">कवियों के गाँव</h2><div class="chips wrapc">' + "".join(f'<a class="chip" href="{gaon_pej.pata(i)}">{e(gaon_pej.naam(i))} <small>{len(gaon_pej.KH[i]["कवि"])} कवि</small></a>' for i in sorted((i for i in gaon_pej.KH if gaon_pej.KH[i]["कवि"]), key=lambda i: -len(gaon_pej.KH[i]["कवि"]))) + '</div><p class="gsrc">गाँवों की सूची पहले charans.org पर छपी थी। किसी गाँव की शाखा या जानकारी में सुधार हो तो नीचे के नंबर पर बताएँ।</p>', "/samaj/", "गाँव", f"{ngaon:,} गाँव, {njila} जिले")
     ENT.append(["page", "/samaj/gaon/", "अपना गाँव खोजें", f"{ngaon:,} चारण गाँव", "गांव गाव village जिला तहसील"])
 
 
