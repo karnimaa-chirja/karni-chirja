@@ -1,0 +1,36 @@
+# तीसरा दौर (31-12-2026, 06:32): 37 शब्द, लालस के कोश के पन्ने से. जो नहीं लगे और क्यों: PLAN.md v187
+34.1|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#4|जो गरिमा वाले, ज्ञानी|जो भाग्यवान, ज्ञानी
+34.1|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#4|ग्रहवन्त=गरिमा वाले (पक्का नहीं)|ग्रहवन्त=भाग्यवान, सौभाग्यशाली
+34.3|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#1|और उड़ते झंडों से धरती और आकाश जैसे उलट-पलट हो रहे हैं|और धरती और आकाश के बीच, बहुत ऊँचे पर, झंडे उड़ रहे हैं
+34.3|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#1|आधोफरै=उलट-पलट होते (पक्का नहीं)|आधोफरै=धरती और आकाश के बीच, बहुत ऊँचे पर
+34.4|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#2|जुंग=ऊँट (पक्का नहीं)|जुंग=ऊँट
+34.5|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#9|चारण और भाट जयकार करने लगे|चारण और भाट ऊँचे स्वर में यश गाने लगे
+34.5|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#9|चगाहटाँ=जयकार, शोर (पक्का नहीं)|चगाहटाँ=यश गाने की गूँज
+34.8|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#11|दौड़ते घोड़ों ने टापों से पाताल|दौड़ते घोड़ों ने टापों की चोट से पाताल
+34.8|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#11|पड़ताळाँ=टापों से (पक्का नहीं)|पड़ताळाँ=चोट से, यहाँ टापों की चोट
+34.12|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#13|राजा, रण का भार मुझे दे दीजिए|राजा, यह पूरा रण मुझे दे दीजिए
+34.12|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#13|आवगो=रण का भार (पक्का नहीं)|आवगो=पूरा, सारा
+34.13|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#17|रसोई करवाई, कड़ाहे चढ़वाए|भोज रखा, कड़ाहे चढ़वाए
+34.13|sangrah/bhav/jaga-khidiya/ratansingh-vachanika.txt|#17|भुंजाई=रसोई (पक्का नहीं)|भुंजाई=बड़ा भोज
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#22|झौक=वाह-वाह, शाबाशी (पक्का नहीं)|झौक=वाह-वाह, शाबाशी
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#63|उन्होंने एक क्षण में अपने हाथों से लंका जैसा दान दे दिया (पक्का नहीं)।|उनके दान पर वाह-वाह होती है: उन्होंने एक क्षण में अपने हाथों से लंका जैसा दान दे दिया।
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#63|छिनक मझ=एक क्षण में|झौक=वाह-वाह, शाबाशी; छिनक मझ=एक क्षण में
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#63|"आचारी झौक लागै" का अर्थ मुझे साफ़ नहीं मिला (पक्का नहीं)।|"आचारी" को यहाँ दान के अर्थ में लिया है (पक्का नहीं)।
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#3|दस सिर वाले को रोका, मैं प्रणाम करता हूँ, प्रणाम करता हूँ (पक्का नहीं)।|दस सिर वाले को रोका, आपके हाथों को वाह, आपके हाथों को वाह।
+34.16|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#3|थोका=झुंड|थोका=झुंड; झौका=वाह, शाबाश
+34.20|sangrah/bhav/kisnaji-adha/raghuvar-jas-prakas.txt|#84|महमहण=मधुसूदन, कृष्ण (पक्का नहीं)|महमहण=श्रीकृष्ण का एक नाम
+34.21|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#7|जो कोटों, बागी ठिकानों (पक्का नहीं) और गढ़ों को निगल जाते हैं|जो कोटों से बड़े हैं (पक्का नहीं), गढ़ों को निगल जाते हैं
+34.21|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#7|मेवट=मेवास, बागी ठिकाने (पक्का नहीं)|मेवट=महान, बड़ा
+34.22|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#7|वे गाजीशाह मानो दुर्जय पुरखे मालदेव का नया रूप हैं|वे गाजीशाह उन दुर्जय मालदेव के वंशज हैं, जो उनके पुरखे (दादा) थे
+34.22|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#7|अभिन्नमौ=अभिनव, नया रूप (पक्का नहीं)|अभिन्नमौ=वंशज, पोता या पड़पोता
+34.27|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#9|गठीले शरीर के प्रचंड पहलवान|बलवान, भारी शरीर के प्रचंड पहलवान
+34.27|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#9|ग्रीठ=गठीले (पक्का नहीं)|ग्रीठ=गरीठ, बलवान और भारी-भरकम
+34.28|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#11|पाच=हरा रत्न (पक्का नहीं)|पाच=एक मणि
+34.29|sangrah/bhav/kesodas-gadan/gaj-gun-rupak.txt|#12|चौतार=एक कपड़ा (पक्का नहीं)|चौतार=एक तरह का कपड़ा
+34.31|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#1|भामइ=वारे जाते हैं, बलैयाँ ली जाती हैं (पक्का नहीं)|भामइ=वारे जाते हैं (पक्का नहीं), राजस्थानी सबद कोस में इसी पंक्ति में "भागइ" छपा है, यानी संकट तुझसे भागते हैं
+34.33|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#9|पड़िहार के दोनों हाथों में कटार कसकर लड़ने|पड़िहार के दोनों हाथों से कटार का वार करके लड़ने
+34.33|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#9|निहसि=खींचकर, कसकर (पक्का नहीं)|निहसि=प्रहार करके (पक्का नहीं)
+34.34|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#1|बादशाह (आलम) की छावनी और तंबू पास आए देखकर|बादशाह (आलम) के तंबू, जो शत्रु को शूल जैसे चुभते हैं, पास आए देखकर
+34.34|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#1|अड़साल=छावनी, पड़ाव (पक्का नहीं)|अड़साल=शत्रु के लिए शूल जैसा, बहादुर
+34.37|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#16|जिसकी मर्यादा का घेरा कोई लाँघ नहीं पाता (पक्का नहीं)|जिसका परकोटा कोई लाँघ नहीं पाता
+34.37|sangrah/bhav/shivdas-gadan/achaldas-vachanika.txt|#16|पगार=मर्यादा का घेरा या परकोटा (पक्का नहीं)|पगार=परकोटा, शहरपनाह
