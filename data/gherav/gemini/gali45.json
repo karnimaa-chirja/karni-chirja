@@ -290,61 +290,49 @@
 "m9Xv8GSVorQ": {
 "id": "m9Xv8GSVorQ",
 "rakho": true,
-"karan": "सोनल माताजी का डयरो",
-"kalakar": "પરેશદાન ગઢવી जी",
+"karan": "चारण-शक्ति (सोनल माता) का जन्मोत्सव डायरो",
+"kalakar": "Pareshdan Gadhvi जी",
 "artist_english": "Pareshdan Gadhvi",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "QBJa29q1Cv0": {
 "id": "QBJa29q1Cv0",
-"rakho": true,
-"karan": "सोनल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "શું પુછો છો મુજને",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "संतवाणी ग़ज़ल भजन",
+"m": "gemini-4-hydrogen"
 },
 "wYrg2E0HpK0": {
 "id": "wYrg2E0HpK0",
 "rakho": true,
-"karan": "मोगल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "Jay Mogal Ma",
+"karan": "मोगल माता गीत",
+"kalakar": "सागरदान गढवी जी",
+"artist_english": "Sagardan Gadhavi",
+"tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "w5_aJWJqQ9M": {
 "id": "w5_aJWJqQ9M",
 "rakho": true,
-"karan": "सोनल माँ का गीत",
-"kalakar": "Haresh Gadhavi जी",
-"artist_english": "Haresh Gadhavi",
-"tek": "હજી સોનબાઈ જાગે છે",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
-},
-"D5JBMn3c5LE": {
-"id": "D5JBMn3c5LE",
-"rakho": true,
-"karan": "सोनल माताजी सन्तवाणी",
-"kalakar": "भगुदान गढवी जी",
-"artist_english": "Bhagudan Gadhavi",
+"karan": "सोनल माता संतवाणी",
+"kalakar": "हरेश गढवी जी",
+"artist_english": "Haresh Gadhavi ji",
 "tek": "",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
+},
+"D5JBMn3c5LE": {
+"id": "D5JBMn3c5LE",
+"rakho": false,
+"karan": "संतवाणी डायरो",
+"m": "gemini-4-hydrogen"
 }
 }

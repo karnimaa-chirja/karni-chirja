@@ -1591,134 +1591,92 @@
 },
 "RZMHtMMc3zE": {
 "id": "RZMHtMMc3zE",
-"rakho": true,
-"karan": "नागबाई माताजी स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "જય ભગવતી નાગબાઈ માં",
-"devi": "नागबाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "व्हाट्सएप स्टेटस/रील",
+"m": "gemini-3.5-flash"
 },
 "JMC10fQyfJA": {
 "id": "JMC10fQyfJA",
-"rakho": true,
-"karan": "सोनल माता स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "મળે નહિ કદી મલકમાં તારી કૃપા વગર",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "सिर्फ स्टेटस/रील",
+"m": "gemini-3-flash-preview"
 },
 "jFV6zvANwhY": {
 "id": "jFV6zvANwhY",
-"rakho": true,
-"karan": "सोनल माता स्टेटस",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "स्टेटस/रील वीडियो",
+"m": "gemini-3-flash-preview"
 },
 "Pm0dmF9Ag9U": {
 "id": "Pm0dmF9Ag9U",
-"rakho": true,
-"karan": "सोनल माताजी का गीत",
-"kalakar": "",
-"artist_english": "",
-"tek": "મઢડે રે માનવ મેરામણ ઉમટ્યું",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "स्टेटस/रील वीडियो",
+"m": "gemini-4-hydrogen"
 },
 "QLuG6wtqepA": {
 "id": "QLuG6wtqepA",
-"rakho": true,
-"karan": "सोनल माता शोभायात्रा",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "શોભાયાત્રા વ્લોગ",
+"m": "gemini-3.6-flash"
 },
 "GH3ljBLJtLM": {
 "id": "GH3ljBLJtLM",
-"rakho": true,
-"karan": "सोनल माता वंदना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "સ્ટેટસ રીલ",
+"m": "gemini-3.6-flash"
 },
 "uHXwZidQXtQ": {
 "id": "uHXwZidQXtQ",
 "rakho": true,
 "karan": "सोनल माता भजन",
-"kalakar": "",
-"artist_english": "",
-"tek": "ઘણાં ઘણાં કર્યા છે મારાં કામ માં સોનબાઈ",
+"kalakar": "अभयदान गढवी जी",
+"artist_english": "Abhaydan Gadhavi",
+"tek": "ઘણાં ઘણાં કર્યા છે મારાં કામ માં સોનબાઈ કેમ ભૂલું",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
 },
 "BKr7AZBoJ2s": {
 "id": "BKr7AZBoJ2s",
 "rakho": true,
-"karan": "सोनल माताजी का गीत",
-"kalakar": "विशालदान कविया जी",
-"artist_english": "Vishaldan Kaviya",
+"karan": "सोनल माता भजन",
+"kalakar": "विशालदान गढवी जी",
+"artist_english": "Vishaldan Gadhavi",
 "tek": "વાલી સોનબાઈ ની વાતુ રે",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
 },
 "r42GNjh90uE": {
 "id": "r42GNjh90uE",
 "rakho": true,
-"karan": "सोनबाई माता का भजन",
+"karan": "सोनल माता गीत",
 "kalakar": "",
 "artist_english": "",
-"tek": "सुखकारी सोनबाई",
-"devi": "सोनबाई माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
-},
-"isf8C48B7As": {
-"id": "isf8C48B7As",
-"rakho": true,
-"karan": "सोनल माता वंदना",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
+"tek": "સુખકારી સોનબાઈ",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
+},
+"isf8C48B7As": {
+"id": "isf8C48B7As",
+"rakho": false,
+"karan": "शॉर्ट्स/स्टेटस",
+"m": "gemini-3.6-flash"
 },
 "n4BEwqtRYz4": {
 "id": "n4BEwqtRYz4",
 "rakho": true,
-"karan": "सोनल माता चिरजा",
+"karan": "सोणल माता का भजन",
 "kalakar": "",
 "artist_english": "",
 "tek": "આઇ સોનલ ના ચરણ માં મારે",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
 }
 }

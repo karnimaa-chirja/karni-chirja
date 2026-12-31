@@ -658,27 +658,21 @@
 },
 "MCjDcn-SW1U": {
 "id": "MCjDcn-SW1U",
-"rakho": true,
-"karan": "सोनल माताजी वार्ता",
-"kalakar": "भिखुदान गढ़वी जी",
-"artist_english": "Bhikhudan Gadhvi",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "कथा/लोक वार्ता",
+"m": "gemini-3.5-flash"
 },
 "OZpLRDqNocg": {
 "id": "OZpLRDqNocg",
 "rakho": true,
-"karan": "मोगल माताजी का पाटोत्सव",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगलधाम पाटोत्सव लाइव",
+"kalakar": "किर्तिदान गढवी जी",
+"artist_english": "Kirtidan Gadhvi",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "_prOflt1tOM": {
 "id": "_prOflt1tOM",
@@ -689,14 +683,14 @@
 "7uu_WV_VoU8": {
 "id": "7uu_WV_VoU8",
 "rakho": true,
-"karan": "आवड़ माँ की रचना",
-"kalakar": "",
-"artist_english": "",
+"karan": "आवड़ माँ रचना",
+"kalakar": "देवराज गढ़वी जी",
+"artist_english": "Devraj Gadhvi",
 "tek": "",
 "devi": "आवड़ माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "hJxwkYUh6FY": {
 "id": "hJxwkYUh6FY",
@@ -706,15 +700,9 @@
 },
 "R-aUjeiWTbk": {
 "id": "R-aUjeiWTbk",
-"rakho": true,
-"karan": "मोगल माताजी धाम",
-"kalakar": "मयभाई अहीर जी",
-"artist_english": "Mayabhai Ahir",
-"tek": "",
-"devi": "मोगल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "डायरो प्रसंग वार्ता",
+"m": "gemini-4-hydrogen"
 },
 "QNpVkDtlW7M": {
 "id": "QNpVkDtlW7M",
@@ -724,62 +712,50 @@
 },
 "aqnwGz_Ae-c": {
 "id": "aqnwGz_Ae-c",
-"rakho": true,
-"karan": "सोनल माता रचना",
-"kalakar": "भिखुदान गढ़वी जी",
-"artist_english": "Bhikhudan Gadhvi",
-"tek": "सोनल माने गमती रचना",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "लोक साहित्य रचना",
+"m": "gemini-4-hydrogen"
 },
 "NcKcY4NUg00": {
 "id": "NcKcY4NUg00",
 "rakho": true,
 "karan": "राजल माता गीत",
-"kalakar": "राजभा गढ़वी जी",
-"artist_english": "Rajbha Gadhavi Ji",
-"tek": "Gagde Nagara Rajal Naa Dham Maa",
+"kalakar": "राजभा गढवी जी",
+"artist_english": "Rajbha Gadhvi Ji",
+"tek": "",
 "devi": "राजल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "tQKjcV6vrL4": {
 "id": "tQKjcV6vrL4",
 "rakho": true,
-"karan": "सोनल माताजी गीत",
-"kalakar": "राजभा गढ़वी जी",
+"karan": "सोनल माता स्तुति/गीत",
+"kalakar": "Rajbha Gadhvi जी",
 "artist_english": "Rajbha Gadhvi",
 "tek": "સોનલ માં આભ કાપડી",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.8-flash"
 },
 "PmdVV8hZm18": {
 "id": "PmdVV8hZm18",
-"rakho": true,
-"karan": "राजल माता की वार्ता",
-"kalakar": "मायाभाई आहिर जी",
-"artist_english": "Mayabhai Ahir",
-"tek": "",
-"devi": "राजल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "कथा/प्रसंग",
+"m": "gemini-3.6-flash"
 },
 "IjaQnI00g3g": {
 "id": "IjaQnI00g3g",
 "rakho": true,
-"karan": "मोगल माता गीत",
+"karan": "",
 "kalakar": "Kirtidan Gadhvi जी",
-"artist_english": "Kirtidan Gadhvi",
-"tek": "",
+"artist_english": "Kirtidan Gadhvi Ji",
+"tek": "મોગલ માનુ ગીત ગાતા થયો રૂપિયાનો વરસાદ",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3.6-flash"
 }
 }
