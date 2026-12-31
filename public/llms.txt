@@ -283,6 +283,7 @@
 - [લાગો મને નટવરથી નેડો (स्वामी ब्रह्मानंद जी)](https://karni-chirja.web.app/sahitya/brahmanand-swami/natwar-nedo/)
 - [जोगण चाळकनेच जयो (महादान जी मेहडू)](https://karni-chirja.web.app/sahitya/mahadan-mehdu/chalkanechi-jogan/)
 - [गीत घोड़ी री तारीफ रो (महादान जी मेहडू)](https://karni-chirja.web.app/sahitya/mahadan-mehdu/ghodi-geet/)
+- [रघुनाथ रूपक गीतां रो (मंछाराम जी सेवग)](https://karni-chirja.web.app/sahitya/manchharam-sevag/raghunath-rupak/)
 - [रघुवरजसप्रकास (किसनाजी आढ़ा)](https://karni-chirja.web.app/sahitya/kisnaji-adha/raghuvar-jas-prakas/)
 - [महाराणा भीमसिंघ रा गीत (किसनाजी आढ़ा)](https://karni-chirja.web.app/sahitya/kisnaji-adha/bhimsingh-ra-geet/)
 - [पांडव यशेन्दु चन्द्रिका (स्वामी स्वरूपदास जी)](https://karni-chirja.web.app/sahitya/swarupdas-swami/pandav-yashendu-chandrika/)
