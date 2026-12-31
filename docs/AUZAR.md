@@ -186,6 +186,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/karkhana.py`: कारख़ाना (v115): ज्ञान-कोश की कविताओं का अर्थ, एक ही औज़ार से शुरू से अंत तक.
 - `tools/kavi_kosh.py`: v79 — चारण कवि कोश: /samaj/kavi/ और हर शाखा का पेज /samaj/kavi/<शाखा>/. sangrah.py बुलाता है.
 - `tools/kavi_rup.py`: v142 — कवि का सम्मान: हर कवि और हर रचना का रूप एक ही जगह (sangrah.py, sahitya.py, kosh.py, paath.py, kag.py, suno.py सब यहीं से लेते हैं).
+- `tools/khate_jodo.py`: एक ही गायक के दो-तीन खाते एक करना (v190): फ़ैसला data/khate-jodo.json में, चैनल और वीडियो देखकर; अंदाज़े से नहीं.
 - `tools/khoj.py`: v73 — पूरे पाठ की खोज और "बिना नेट" वाले बंडल (build.py के अंत में चलता है).
 - `tools/khojnam.py`: v89 — खोज वाला शीर्षक: लोग Google पर जो शब्द लिखते हैं ("करणी माता चिरजा लिरिक्स", "karni mata chirja") वे <title> में, पहले " / " के बाद.
 - `tools/kist.py`: किस्त (v124): ज्ञान-कोश के अर्थ का पूरा काम एक ही औज़ार से. भीतर वही पुराने औज़ार (karkhana, kosh_kist, kosh_arth, shuru, phone_chitra) चलते हैं.

@@ -1,0 +1,670 @@
+{
+ "नियम": "जोड़: बचने वाला खाता → नाम और पुराने. वीडियो: ग़लत खाते में पड़े वीडियो का सही खाता. अलग: नाम मिलता है, पर एक ही व्यक्ति होने का सबूत नहीं, इसलिए नहीं जोड़े",
+ "जोड़": {
+  "aasthamali": {
+   "नाम": "आस्था माली जी",
+   "पुराने": [
+    "aasthamali2"
+   ],
+   "पुराने_नाम": [
+    "Aastha Mali की मधुर आवाज में प",
+    "में सुनिए चित्तौड़गढ़ की बाण माता ज"
+   ]
+  },
+  "adityagadhvi2": {
+   "नाम": "आदित्य गढवी जी",
+   "पुराने": [
+    "adityagadhvi"
+   ],
+   "पुराने_नाम": [
+    "Aditya Gadhvi"
+   ]
+  },
+  "anubhagadhvi": {
+   "नाम": "अनुभा गढवी जी",
+   "पुराने": [
+    "andsongwriter"
+   ],
+   "पुराने_नाम": [
+    "Anubha Gadhvi"
+   ]
+  },
+  "manjudeval": {
+   "नाम": "मंजू देवळ जी",
+   "पुराने": [
+    "manjudeval2"
+   ],
+   "पुराने_नाम": [
+    "मंजू देवल"
+   ]
+  },
+  "bhanwarlalbiramlalpur": {
+   "नाम": "भंवरलाल बीरम (लालपुर) जी",
+   "पुराने": [
+    "bhanwarlalbiramlalpur2"
+   ],
+   "पुराने_नाम": [
+    "भंवरलाल बीरम (लालपुर)",
+    "भंवर लाल बिरमलालपुर"
+   ]
+  },
+  "bherusinghcharan2": {
+   "नाम": "भेरू सिंह चारण जी",
+   "पुराने": [
+    "bherusinghcharan"
+   ],
+   "पुराने_नाम": [
+    "Bheru Singh Charan"
+   ]
+  },
+  "bhikhudangadhvi": {
+   "नाम": "भीखुदान गढवी जी",
+   "पुराने": [
+    "bhikhudangadhvi2"
+   ],
+   "पुराने_नाम": [
+    "भीखुदान गढवी",
+    "Bhikhudan Gadhvi"
+   ]
+  },
+  "chotusinghrawna": {
+   "नाम": "छोटू सिंह रावणा जी",
+   "पुराने": [
+    "chotusinghrawna2"
+   ],
+   "पुराने_नाम": [
+    "Chotu Singh Rawna"
+   ]
+  },
+  "daducharan2": {
+   "नाम": "दादू चारण जी",
+   "पुराने": [
+    "daducharan"
+   ],
+   "पुराने_नाम": [
+    "Dadu Charan"
+   ]
+  },
+  "damyantibarot": {
+   "नाम": "दमयंती बारोट जी",
+   "पुराने": [
+    "damyantibarot2"
+   ],
+   "पुराने_नाम": [
+    "दमयंती बारोट",
+    "Damyanti Barot"
+   ]
+  },
+  "devrajgadhvi": {
+   "नाम": "देवराज गढवी जी",
+   "पुराने": [
+    "devrajgadhvi2"
+   ],
+   "पुराने_नाम": [
+    "देवराज गढवी",
+    "Devraj Gadhvi"
+   ]
+  },
+  "fakirkhanbhadresh": {
+   "नाम": "फकीरा खान (भादरेश) जी",
+   "पुराने": [
+    "fakirkhanbhadresh2"
+   ],
+   "पुराने_नाम": [
+    "फकीर खान भादरेश"
+   ]
+  },
+  "faridbhai": {
+   "नाम": "फरीद खान (वेसरोली) जी",
+   "पुराने": [
+    "faridbhai2"
+   ],
+   "पुराने_नाम": [
+    "फ़रिद भाई"
+   ]
+  },
+  "hakamkhannimbla": {
+   "नाम": "हाकम खान (निम्बला) जी",
+   "पुराने": [
+    "hakamkhannimbla2"
+   ],
+   "पुराने_नाम": [
+    "हाकम खां निम्बला"
+   ]
+  },
+  "hamidkhan": {
+   "नाम": "हमीद खान जी",
+   "पुराने": [
+    "hamidkhan2",
+    "hamidkhan3"
+   ],
+   "पुराने_नाम": [
+    "Hamid Khan",
+    "हामिद खान"
+   ]
+  },
+  "hareshdangadhvi": {
+   "नाम": "हरेशदान गढवी जी",
+   "पुराने": [
+    "hareshdangadhvi2"
+   ],
+   "पुराने_नाम": [
+    "हरेशदान गढवी",
+    "Hareshdan Gadhvi"
+   ]
+  },
+  "harigadhvi": {
+   "नाम": "हरि गढवी जी",
+   "पुराने": [
+    "harigadhvi2"
+   ],
+   "पुराने_नाम": [
+    "हरि गढ़वी",
+    "Hari Gadhvi"
+   ]
+  },
+  "hariomgadhvi": {
+   "नाम": "हरिओम गढवी जी",
+   "पुराने": [
+    "hariomgadhaviji"
+   ],
+   "पुराने_नाम": [
+    "हरिओम गढ़वी"
+   ]
+  },
+  "harshdangadhvi": {
+   "नाम": "हर्षदान गढवी जी",
+   "पुराने": [
+    "harshdangadhvi2"
+   ],
+   "पुराने_नाम": [
+    "हर्षदान गढवी",
+    "Harshdan Gadhvi"
+   ]
+  },
+  "harshvyas": {
+   "नाम": "हर्ष व्यास (मोहनी म्यूज़िक) जी",
+   "पुराने": [
+    "harshvyas2"
+   ],
+   "पुराने_नाम": [
+    "Harsh Vyas Music By Harsh Vyas",
+    "Harsh Vyas"
+   ]
+  },
+  "hemantchauhan": {
+   "नाम": "हेमंत चौहान जी",
+   "पुराने": [
+    "hemantchauhan2"
+   ],
+   "पुराने_नाम": [
+    "हेमंत चौहान",
+    "Hemant Chauhan"
+   ]
+  },
+  "hiteshcharanpurawa": {
+   "नाम": "हितेश चारण पुरावा जी",
+   "पुराने": [
+    "hiteshcharanpurawa2"
+   ],
+   "पुराने_नाम": [
+    "हितेश चारण पुरावा",
+    "Hitesh Charan Purawa"
+   ]
+  },
+  "jagdishbhaijathliya": {
+   "नाम": "जगदीश भाई जठलिया जी",
+   "पुराने": [
+    "jagdishbhaijathliya2"
+   ],
+   "पुराने_नाम": [
+    "जगदीश भाई जाठलिया"
+   ]
+  },
+  "jagdishcharan": {
+   "नाम": "जगदीश चारण जी",
+   "पुराने": [
+    "jagdishcharan2"
+   ],
+   "पुराने_नाम": [
+    "Jagdish Charan"
+   ]
+  },
+  "jaydeepgadhvi": {
+   "नाम": "जयदीप गढवी जी",
+   "पुराने": [
+    "k78230"
+   ],
+   "पुराने_नाम": [
+    "जयदीप गढ़वी"
+   ]
+  },
+  "jigneshbarot": {
+   "नाम": "जिग्नेश बारोट जी",
+   "पुराने": [
+    "jigneshbarot2",
+    "jigneshbarot3"
+   ],
+   "पुराने_नाम": [
+    "Jignesh Barot",
+    "जिग्नेश बारोट"
+   ]
+  },
+  "jiludangadhvi": {
+   "नाम": "जीलुदान गढवी जी",
+   "पुराने": [
+    "jiludangadhavi"
+   ],
+   "पुराने_नाम": [
+    "जीलुदान गढ़वी"
+   ]
+  },
+  "k65640": {
+   "नाम": "नवरत्न सिंह रावल जी",
+   "पुराने": [
+    "k22341"
+   ],
+   "पुराने_नाम": [
+    "नवरतन सिंह रावल"
+   ]
+  },
+  "udaydan2": {
+   "नाम": "उदयदान जी",
+   "पुराने": [
+    "k40206"
+   ],
+   "पुराने_नाम": [
+    "उदय दान"
+   ]
+  },
+  "kanchanvarshabithu": {
+   "नाम": "कंचनवर्षा बीठू जी",
+   "पुराने": [
+    "kanchanvarshabithu2",
+    "kanchanvarshabithu3"
+   ],
+   "पुराने_नाम": [
+    "कंचन वर्षा बिठू खानपुरा",
+    "कंचन वर्षा बिथू"
+   ]
+  },
+  "karnidanbithu": {
+   "नाम": "करणी दान बीठू जी",
+   "पुराने": [
+    "karnidanbithu2"
+   ],
+   "पुराने_नाम": [
+    "करणी दान बीठू",
+    "Karni Dan Bithu"
+   ]
+  },
+  "kinjalrabari": {
+   "नाम": "किंजल रबारी जी",
+   "पुराने": [
+    "kinjalrabari2"
+   ],
+   "पुराने_नाम": [
+    "किंजल रबारी",
+    "KINJAL RABARI"
+   ]
+  },
+  "kirtidangadhvi": {
+   "नाम": "कीर्तिदान गढवी जी",
+   "पुराने": [
+    "kirtidangadhvi2"
+   ],
+   "पुराने_नाम": [
+    "किर्तिदान गढवी",
+    "Kirtidan Gadhvi"
+   ]
+  },
+  "komalamrawat2": {
+   "नाम": "कोमल अमरावत जी",
+   "पुराने": [
+    "komalamrawat"
+   ],
+   "पुराने_नाम": [
+    "Komal Amrawat"
+   ]
+  },
+  "lajpatdandetha": {
+   "नाम": "लाजपतदान देथा जी",
+   "पुराने": [
+    "lajpatdandetha2",
+    "lajpatdandetha3"
+   ],
+   "पुराने_नाम": [
+    "Lajpat Dan Detha",
+    "लजपतदान देथा"
+   ]
+  },
+  "manishsharma2": {
+   "नाम": "मनीष शर्मा जी",
+   "पुराने": [
+    "manishsharma"
+   ],
+   "पुराने_नाम": [
+    "Manish Sharma"
+   ]
+  },
+  "meenapatel": {
+   "नाम": "मीना पटेल जी",
+   "पुराने": [
+    "meenapatel2",
+    "meenapatel3"
+   ],
+   "पुराने_नाम": [
+    "Meena Patel",
+    "मीना पटेल",
+    "Meena Patel - Mathur Kanjariya"
+   ]
+  },
+  "mitachauhan": {
+   "नाम": "मीता चौहान जी",
+   "पुराने": [
+    "mitachauhan2"
+   ],
+   "पुराने_नाम": [
+    "Mita Chauhan"
+   ]
+  },
+  "navneetshukla2": {
+   "नाम": "नवनीत शुक्ला जी",
+   "पुराने": [
+    "navneetshukla"
+   ],
+   "पुराने_नाम": [
+    "Navneet Shukla"
+   ]
+  },
+  "pareshdangadhvi": {
+   "नाम": "परेशदान गढवी जी",
+   "पुराने": [
+    "pareshdangadhvi2"
+   ],
+   "पुराने_नाम": [
+    "परेशदान गढवी",
+    "Pareshdan Gadhvi"
+   ]
+  },
+  "rajbhagadhvi": {
+   "नाम": "राजभा गढवी जी",
+   "पुराने": [
+    "rajbhagadhvi2"
+   ],
+   "पुराने_नाम": [
+    "राजभा गढवी",
+    "Rajbha Gadhvi"
+   ]
+  },
+  "rajendrakaviya": {
+   "नाम": "राजेन्द्र कविया जी",
+   "पुराने": [
+    "rajendrakaviya2",
+    "rajendrakaviya3"
+   ],
+   "पुराने_नाम": [
+    "Rajendra Kaviya",
+    "राजेंद्र कविया"
+   ]
+  },
+  "k15075": {
+   "नाम": "राजेन्द्र कविया सीकर जी",
+   "पुराने": [
+    "k60097"
+   ],
+   "पुराने_नाम": [
+    "राजेन्द्र कविया सीकर🌷🌷सुपरहिट चीरजा",
+    "राजेन्द्र कविया सीकर 🌹🌹"
+   ]
+  },
+  "ranveersinghrathore": {
+   "नाम": "रणवीर सिंह राठौड़ जी",
+   "पुराने": [
+    "ranveersinghrathore2"
+   ],
+   "पुराने_नाम": [
+    "ranveer singh rathore // भाखरी"
+   ]
+  },
+  "rekharathod": {
+   "नाम": "रेखा राठौड़ जी",
+   "पुराने": [
+    "rekharathod2"
+   ],
+   "पुराने_नाम": [
+    "रेखा राठौड़",
+    "Rekha Rathod"
+   ]
+  },
+  "rohitratnu": {
+   "नाम": "रोहित रतनू जी",
+   "पुराने": [
+    "rohitratnu2",
+    "k26471"
+   ],
+   "पुराने_नाम": [
+    "रोहित रतनू चोपासनी",
+    "रोहित रतनू चौपासनी"
+   ]
+  },
+  "ruchitaprajapati": {
+   "नाम": "रुचिता प्रजापति जी",
+   "पुराने": [
+    "ruchitaprajapati2",
+    "ruchitaprajapati3"
+   ],
+   "पुराने_नाम": [
+    "Ruchita Prajapati. This Gujara",
+    "रुचिता प्रजापति",
+    "Ruchita Prajapati"
+   ]
+  },
+  "shankarsinghsandu": {
+   "नाम": "शंकर सिंह सांदू जी",
+   "पुराने": [
+    "shankarsinghsandu2",
+    "shankarsinghsandu3"
+   ],
+   "पुराने_नाम": [
+    "Shankar Singh Sandu",
+    "शंकर सिंह सांडू"
+   ]
+  },
+  "shekhargadhvi": {
+   "नाम": "शेखर गढवी जी",
+   "पुराने": [
+    "shekhargadhvi2"
+   ],
+   "पुराने_नाम": [
+    "शेखर गढवी",
+    "Shekhar gadhvi"
+   ]
+  },
+  "udaydhadhal": {
+   "नाम": "उदय धाधल जी",
+   "पुराने": [
+    "udaydhandhalji",
+    "k8743"
+   ],
+   "पुराने_नाम": [
+    "उदय धांधल",
+    "~ Udaybhai Dhadhal"
+   ]
+  },
+  "ugamdanbarhath": {
+   "नाम": "ऊगमदांन बारहठ जी",
+   "पुराने": [
+    "ugamdanbarhath2"
+   ],
+   "पुराने_नाम": [
+    "उगम दान बारहठ"
+   ]
+  },
+  "ugamdanbarhathomdanratnu": {
+   "नाम": "ऊगमदांन बारहठ जी व ओमदांन रतनु जी",
+   "पुराने": [
+    "ugamdanbarhathomdanratnu2"
+   ],
+   "पुराने_नाम": [
+    "उगमदांन बारहठ व ओमदांन रतनु"
+   ]
+  },
+  "urmilakanwarratnu2": {
+   "नाम": "ऊरमिला कंवर रतनु जी",
+   "पुराने": [
+    "urmilakanwarratnu3"
+   ],
+   "पुराने_नाम": [
+    "उरमिला कंवर रतनु"
+   ]
+  },
+  "vasudevbarhath": {
+   "नाम": "वासुदेव बरहठ जी",
+   "पुराने": [
+    "vasudevbarhath2"
+   ],
+   "पुराने_नाम": [
+    "वासुदेव बरहठ",
+    "Vasudev Barhath"
+   ]
+  },
+  "vikramsinghcharan": {
+   "नाम": "विक्रम सिंह चारण जी",
+   "पुराने": [
+    "vikramsinghcharan2"
+   ],
+   "पुराने_नाम": [
+    "विक्रम सिंह चारण",
+    "Vikram Singh Charan"
+   ]
+  },
+  "poonamgadhvi": {
+   "नाम": "पूनम गढवी जी",
+   "पुराने": [
+    "poonambengadhvi"
+   ],
+   "पुराने_नाम": [
+    "पूनम गढवी",
+    "Poonam Gadhvi"
+   ]
+  },
+  "tarabavadha": {
+   "नाम": "ताराबा वाघा जी",
+   "पुराने": [
+    "tarabavadhajignaba"
+   ],
+   "पुराने_नाम": [
+    "ताराबा वाघा",
+    "ताराबा वाधा"
+   ]
+  },
+  "devinodedara": {
+   "नाम": "देविन ओडेदरा जी",
+   "पुराने": [
+    "devinodedra"
+   ],
+   "पुराने_नाम": [
+    "डेविन ओडेदरा"
+   ]
+  },
+  "kamleshbarot": {
+   "नाम": "कमलेश बारोट जी",
+   "पुराने": [
+    "kamleshbarot2"
+   ],
+   "पुराने_नाम": [
+    "कमलेश बारोट",
+    "Kamlesh Barot"
+   ]
+  },
+  "jitudadgadhvi": {
+   "नाम": "जीतूदाद गढवी जी",
+   "पुराने": [
+    "jitudaadgadhvi"
+   ],
+   "पुराने_नाम": [
+    "जीतूदान गढवी",
+    "Jitudad Gadhvi"
+   ]
+  },
+  "vishaldan": {
+   "नाम": "विशाल दान जी",
+   "पुराने": [
+    "vishaldanji"
+   ],
+   "पुराने_नाम": [
+    "Vishal Dan ji"
+   ]
+  },
+  "harishbhaijitubhai": {
+   "नाम": "हरीश भाई जी व जीतू भाई जी",
+   "पुराने": [
+    "harisbhaijitubhai"
+   ],
+   "पुराने_नाम": [
+    "हरिस भाई वतू भाई"
+   ]
+  },
+  "sagardangadhvi": {
+   "नाम": "सागरदान गढवी जी",
+   "पुराने": [],
+   "पुराने_नाम": [
+    "Sagardan Gadhvi"
+   ]
+  }
+ },
+ "वीडियो": {
+  "Qd9u1ROHLwk": "sagardangadhvi",
+  "6TP-JluFQNo": "sagardangadhvi",
+  "JUl46SZBDyE": "faridamir",
+  "Eu7jta6mwDs": "faridamir"
+ },
+ "अलग": [
+  [
+   "bhanwar",
+   "k31477"
+  ],
+  [
+   "bhanwardanji",
+   "k13614",
+   "k60747"
+  ],
+  [
+   "k35073",
+   "k54735"
+  ],
+  [
+   "k11469",
+   "shankardan2"
+  ],
+  [
+   "shankardan",
+   "shankardan2"
+  ],
+  [
+   "rajdeepcharan",
+   "rajdeepcharan2"
+  ],
+  [
+   "vijaychauhan",
+   "vijaychauhan2"
+  ],
+  [
+   "vishaldan",
+   "vishaldan2"
+  ],
+  [
+   "harshvyas",
+   "harshvyas3"
+  ],
+  [
+   "vasudevbarhath",
+   "vasudevsabarhath"
+  ],
+  [
+   "harshvyas",
+   "k30191"
+  ]
+ ]
+}

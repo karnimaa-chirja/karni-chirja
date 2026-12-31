@@ -133,6 +133,366 @@
     ],
     "redirects": [
       {
+        "source": "/kalakar/aasthamali2{,/**}",
+        "destination": "/kalakar/aasthamali/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/adityagadhvi{,/**}",
+        "destination": "/kalakar/adityagadhvi2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/andsongwriter{,/**}",
+        "destination": "/kalakar/anubhagadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/manjudeval2{,/**}",
+        "destination": "/kalakar/manjudeval/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bhanwarlalbiramlalpur2{,/**}",
+        "destination": "/kalakar/bhanwarlalbiramlalpur/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bherusinghcharan{,/**}",
+        "destination": "/kalakar/bherusinghcharan2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/bhikhudangadhvi2{,/**}",
+        "destination": "/kalakar/bhikhudangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/chotusinghrawna2{,/**}",
+        "destination": "/kalakar/chotusinghrawna/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/daducharan{,/**}",
+        "destination": "/kalakar/daducharan2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/damyantibarot2{,/**}",
+        "destination": "/kalakar/damyantibarot/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/devrajgadhvi2{,/**}",
+        "destination": "/kalakar/devrajgadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/fakirkhanbhadresh2{,/**}",
+        "destination": "/kalakar/fakirkhanbhadresh/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/faridbhai2{,/**}",
+        "destination": "/kalakar/faridbhai/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hakamkhannimbla2{,/**}",
+        "destination": "/kalakar/hakamkhannimbla/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hamidkhan2{,/**}",
+        "destination": "/kalakar/hamidkhan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hamidkhan3{,/**}",
+        "destination": "/kalakar/hamidkhan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hareshdangadhvi2{,/**}",
+        "destination": "/kalakar/hareshdangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/harigadhvi2{,/**}",
+        "destination": "/kalakar/harigadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hariomgadhaviji{,/**}",
+        "destination": "/kalakar/hariomgadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/harshdangadhvi2{,/**}",
+        "destination": "/kalakar/harshdangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/harshvyas2{,/**}",
+        "destination": "/kalakar/harshvyas/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hemantchauhan2{,/**}",
+        "destination": "/kalakar/hemantchauhan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/hiteshcharanpurawa2{,/**}",
+        "destination": "/kalakar/hiteshcharanpurawa/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jagdishbhaijathliya2{,/**}",
+        "destination": "/kalakar/jagdishbhaijathliya/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jagdishcharan2{,/**}",
+        "destination": "/kalakar/jagdishcharan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k78230{,/**}",
+        "destination": "/kalakar/jaydeepgadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jigneshbarot2{,/**}",
+        "destination": "/kalakar/jigneshbarot/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jigneshbarot3{,/**}",
+        "destination": "/kalakar/jigneshbarot/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jiludangadhavi{,/**}",
+        "destination": "/kalakar/jiludangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k22341{,/**}",
+        "destination": "/kalakar/k65640/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k40206{,/**}",
+        "destination": "/kalakar/udaydan2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kanchanvarshabithu2{,/**}",
+        "destination": "/kalakar/kanchanvarshabithu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kanchanvarshabithu3{,/**}",
+        "destination": "/kalakar/kanchanvarshabithu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/karnidanbithu2{,/**}",
+        "destination": "/kalakar/karnidanbithu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kinjalrabari2{,/**}",
+        "destination": "/kalakar/kinjalrabari/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kirtidangadhvi2{,/**}",
+        "destination": "/kalakar/kirtidangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/komalamrawat{,/**}",
+        "destination": "/kalakar/komalamrawat2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/lajpatdandetha2{,/**}",
+        "destination": "/kalakar/lajpatdandetha/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/lajpatdandetha3{,/**}",
+        "destination": "/kalakar/lajpatdandetha/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/manishsharma{,/**}",
+        "destination": "/kalakar/manishsharma2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/meenapatel2{,/**}",
+        "destination": "/kalakar/meenapatel/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/meenapatel3{,/**}",
+        "destination": "/kalakar/meenapatel/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/mitachauhan2{,/**}",
+        "destination": "/kalakar/mitachauhan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/navneetshukla{,/**}",
+        "destination": "/kalakar/navneetshukla2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/pareshdangadhvi2{,/**}",
+        "destination": "/kalakar/pareshdangadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rajbhagadhvi2{,/**}",
+        "destination": "/kalakar/rajbhagadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rajendrakaviya2{,/**}",
+        "destination": "/kalakar/rajendrakaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rajendrakaviya3{,/**}",
+        "destination": "/kalakar/rajendrakaviya/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k60097{,/**}",
+        "destination": "/kalakar/k15075/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ranveersinghrathore2{,/**}",
+        "destination": "/kalakar/ranveersinghrathore/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rekharathod2{,/**}",
+        "destination": "/kalakar/rekharathod/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/rohitratnu2{,/**}",
+        "destination": "/kalakar/rohitratnu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k26471{,/**}",
+        "destination": "/kalakar/rohitratnu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ruchitaprajapati2{,/**}",
+        "destination": "/kalakar/ruchitaprajapati/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ruchitaprajapati3{,/**}",
+        "destination": "/kalakar/ruchitaprajapati/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/shankarsinghsandu2{,/**}",
+        "destination": "/kalakar/shankarsinghsandu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/shankarsinghsandu3{,/**}",
+        "destination": "/kalakar/shankarsinghsandu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/shekhargadhvi2{,/**}",
+        "destination": "/kalakar/shekhargadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/udaydhandhalji{,/**}",
+        "destination": "/kalakar/udaydhadhal/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/k8743{,/**}",
+        "destination": "/kalakar/udaydhadhal/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ugamdanbarhath2{,/**}",
+        "destination": "/kalakar/ugamdanbarhath/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ugamdanbarhathomdanratnu2{,/**}",
+        "destination": "/kalakar/ugamdanbarhathomdanratnu/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/urmilakanwarratnu3{,/**}",
+        "destination": "/kalakar/urmilakanwarratnu2/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/vasudevbarhath2{,/**}",
+        "destination": "/kalakar/vasudevbarhath/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/vikramsinghcharan2{,/**}",
+        "destination": "/kalakar/vikramsinghcharan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/poonambengadhvi{,/**}",
+        "destination": "/kalakar/poonamgadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/tarabavadhajignaba{,/**}",
+        "destination": "/kalakar/tarabavadha/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/devinodedra{,/**}",
+        "destination": "/kalakar/devinodedara/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/kamleshbarot2{,/**}",
+        "destination": "/kalakar/kamleshbarot/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/jitudaadgadhvi{,/**}",
+        "destination": "/kalakar/jitudadgadhvi/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/vishaldanji{,/**}",
+        "destination": "/kalakar/vishaldan/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/harisbhaijitubhai{,/**}",
+        "destination": "/kalakar/harishbhaijitubhai/",
+        "type": 301
+      },
+      {
         "source": "/sahitya/shodh/",
         "destination": "/sahitya/",
         "type": 301
@@ -409,7 +769,7 @@
       },
       {
         "source": "/kalakar/hareshdangadhvi3{,/**}",
-        "destination": "/kalakar/hareshdangadhvi2/",
+        "destination": "/kalakar/hareshdangadhvi/",
         "type": 301
       },
       {
@@ -439,7 +799,7 @@
       },
       {
         "source": "/kalakar/rajabhagadhavi/",
-        "destination": "/kalakar/rajbhagadhvi2/",
+        "destination": "/kalakar/rajbhagadhvi/",
         "type": 301
       },
       {
