@@ -230,7 +230,8 @@ document.documentElement.classList.toggle("bw", md === "2");
 applyPrefs();
 function naamDikhe() { // v145: पट्टी में सिर्फ़ बटन और जयकारा; पेज का नाम सरकते ही जाए; किताब हो तो नाम तभी तैरे जब ऊपर वाली किताब निकल जाए
 var R0 = document.documentElement, mk0 = document.querySelector(".mukh .mk"), y = window.scrollY > 14;
-R0.classList.toggle("sarka", y); R0.classList.toggle("naam", !!mk0 && y && mk0.getBoundingClientRect().bottom < 50);
+R0.classList.toggle("sarka", y); var on = !!mk0 && y && mk0.getBoundingClientRect().bottom < 50, h = on && !R0.classList.contains("naam") && document.querySelector(".top h1"); R0.classList.toggle("naam", on);
+if (h) for (var f = 17; f >= 12; f -= .5) { h.style.setProperty("--nf", f + "px"); if (h.scrollHeight <= h.clientHeight + 1) break; } // v191: लंबा नाम दो पंक्ति में पूरा आए, कटे नहीं
 }
 winOn("scroll", naamDikhe, { passive: true }); naamDikhe();
 var RK = { "क": "k", "ख": "k", "ग": "g", "घ": "g", "ङ": "n", "च": "c", "छ": "c", "ज": "j", "झ": "j", "ञ": "n", "ट": "t", "ठ": "t", "ड": "d", "ढ": "d", "ण": "n", "त": "t", "थ": "t", "द": "d", "ध": "d", "न": "n", "प": "p", "फ": "p", "ब": "b", "भ": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "ळ": "l", "व": "v", "श": "s", "ष": "s", "स": "s", "ह": "h",
