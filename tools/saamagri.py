@@ -34,6 +34,8 @@ def jodo(f, kat, naam, D):
     import numpy as np; i = Image.open(f).convert("RGBA"); a = np.array(i)
     if a[..., 3].min() > 250:  # सफ़ेद पृष्ठभूमि: किनारे से जुड़ा सफ़ेद हटाओ
         from scipy import ndimage as nd; L, _ = nd.label(a[..., :3].min(2) > 242); b = np.unique(np.r_[L[0], L[-1], L[:, 0], L[:, -1]]); a[..., 3] = np.where(np.isin(L, b[b > 0]), 0, 255); i = Image.fromarray(a)
+    from scipy import ndimage as nd  # ChatGPT की PNG: उड़ते बिंदु हटाओ, 253 वाली पारदर्शिता को पूरा भरो
+    a = np.array(i); L, n = nd.label(a[..., 3] > 8); g = nd.sum(a[..., 3] > 8, L, range(1, n + 1)); a[..., 3] = np.where(np.isin(L, 1 + np.flatnonzero(g > max(g) * .002)), a[..., 3], 0); m = np.median(a[..., 3][a[..., 3] > 200]); a[..., 3] = np.clip((a[..., 3].astype(float) - 10) * 255 / (m - 12), 0, 255).astype("uint8"); a[a[..., 3] == 0] = 0; i = Image.fromarray(a)
     i = i.crop(i.getbbox()); assert kat in D["shreni"], f"श्रेणी इनमें से: {', '.join(D['shreni'])}"
     n = max([int(o["id"].split("-")[1]) for o in D["cheez"] if o["shreni"] == kat] + [0]) + 1; q = f"{kat}-{n:02d}"; p = S / f"chitr/{q}.webp"; i.save(p, "WEBP", quality=92, method=6); m = max(i.size)
     D["cheez"].append({"id": q, "naam": naam, "shreni": kat, "w": i.width, "h": i.height, "kb": round(p.stat().st_size / 1024, 1), "rang": [], "khali": None, "chadar": Path(f).name, "jagah": None, "darja": "क" if m >= 260 else "ख" if m >= 150 else "ग", "chaudai_px": i.width // 2}); D["shreni"][kat]["ginti"] += 1; rakho(D); print(q, i.size)
