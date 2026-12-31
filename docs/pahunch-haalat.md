@@ -53,3 +53,7 @@
 - **मुख्य पेज Google में आ गया** (`site:` में 1 पेज)। बाकी पेज अभी नहीं। नतीजे में साइट का नाम "Google" दिख रहा है (web.app का)। अगला: बाकी 6 पतों पर REQUEST INDEXING।
 - 30-12, 14:40: /chirja/ पर REQUEST INDEXING → फिर "Quota exceeded" (दूसरी बार, 28-12 के बाद)। पेज "unknown to Google", sitemap "No referring sitemaps detected"। अगला: Sitemaps पेज की हालत देखना; बटन पर निर्भर न रहना।
 - 30-12, 14:41: Sitemaps में sitemap.xml: Type Unknown, Last read ख़ाली, "Couldn't fetch"। live फ़ाइल browser में खुलती है, छहों XML सही (5,606 पते)। यह नई साइटों की आम हालत है; विक्रम जी को एक बार `sitemap-chirja.xml` अलग से जमा करने को कहा।
+
+## नापा हुआ (31-12-2026, 14:51, विक्रम जी के फ़ोन से)
+- पता "karni-chirja.web.app" खोजने पर मुख्य पेज **पहला नतीजा**, चित्र और विवरण के साथ, और Google का AI Overview साइट का सही परिचय देता है (165+ चिरजाएँ, 13,700+ वीडियो, 215+ रचनाएँ, गायक, ईसरदास जी)। यह पते की खोज है; आम खोज ("करणी माता चिरजा") में जगह अभी नहीं नापी।
+- साइट का नाम अब भी "Google" दिखता है। WebSite में `name` और `og:site_name` पहले से सही; अब `alternateName` जोड़ा (build.py, अगले लाइव में)। लाइव के बाद मुख्य पेज पर एक बार REQUEST INDEXING।

@@ -430,7 +430,7 @@ devi_tiles = "".join(
     f'<a class="dt" href="/chirja/?d={t}"><span class="dc dc-{slug}">{pic("devi/" + slug, "dimg", name) or dcirc(t)}</span>'
     f'<b>{e(name)}</b><small>{gin(cnt[t])}</small></a>' for t, slug, name in DEVI if cnt.get(t))
 aaj = json.dumps([[c["n"], c["t"], c["tags"]] for c in D], ensure_ascii=False, separators=(",", ":"))
-home_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "hi", "creator": {"@type": "Person", "name": "विक्रम चारण"}}, ensure_ascii=False)
+home_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "alternateName": ["करणी चिरजा", "Karni Chirja", "karni-chirja.web.app"], "url": SITE + "/", "inLanguage": "hi", "creator": {"@type": "Person", "name": "विक्रम चारण"}}, ensure_ascii=False)
 devi_stories = "".join(
     f'<a class="dv" href="/chirja/?d={t}"><span class="dc dc-{slug}">{pic("devi/" + slug, "dimg", name) or dcirc(t)}</span>'
     f'<b>{e(name)}</b><small>{gin(cnt[t])}</small></a>' for t, slug, name in DEVI if cnt.get(t))
