@@ -231,6 +231,20 @@ def saath(ROOT, OUT, i, t, pat=None):
         (OUT / f"samay/{nf}.json").write_text(js, encoding="utf-8")
         o.append(f'<button class="saath spk noprint" type="button" data-tf="/samay/{nf}.json?v={hashlib.md5(js.encode()).hexdigest()[:8]}" data-yv="{v}" data-c="0"><span class="ai">{ui.ic("play")}</span><span><b>सुनें और साथ पढ़ें</b><small>{e(vi[v][2])} · {vi[v][3]}<br>किसी भी पंक्ति को दबाइए, वहीं से बजेगी</small></span></button>')
     return "".join(o), {f"{a}-{b}" for _, a, b, _ in T}
+def sirf_arth(h, mool=False):
+    """v202 (विक्रम जी): छंद के नीचे सिर्फ़ एक अर्थ खुला रहे. हर छंद के बाद की बातों में: हमारा भावार्थ हो तो वही; न हो तो छपा हुआ पहला अर्थ.
+    बाकी (शब्दार्थ, टिप्पणी, टीका) पर "tk" लगता है, जो "शब्द व कथा" से खुलता है. लेख के बीच का गद्य (जो "अर्थ/टीका" से शुरू नहीं) कोश में नहीं छिपता."""
+    P = h.split('<div class="gc'); o = [P[0]]
+    for s in P[1:]:
+        a = 'class="mtl sr-a"' in s; mila = [a]
+        def x(m):
+            t = re.sub("<[^>]+>", "", m[1])[:60].strip(); sh = re.match(r"[\W\d]*(कठिन|शब्दार्थ|शब्द|टिप्पणी|विशेष|प्रसंग|नोट|पाठ)", t)
+            if a: return m[0].replace('class="mtl"', 'class="mtl tk"', 1) if mool or ARTH.match(t) or sh else m[0]
+            return m[0].replace('class="mtl"', 'class="mtl tk"', 1) if sh and ('भावार्थ' in s or 'अर्थ' in s[s.find(m[0]) + len(m[0]):]) and mool else m[0]
+        o.append(re.sub(r'<p class="mtl">(.*?)</p>', x, s, flags=re.S))
+    return '<div class="gc'.join(o)
+
+
 def bhav_padho(ROOT, i):
     """v114: ज्ञान-कोश की रचना के अर्थ, हमारे लिखे. पंक्ति: "#छंद:पहला शब्द|भावार्थ|शब्द=अर्थ; …|विचार|प्रसंग" (औज़ार tools/kosh_arth.py)"""
     f = ROOT / f"data/kosh/bhav/{i}.txt"; O = {}
@@ -370,7 +384,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             ld = [{"@context": "https://schema.org", "@type": "Article" if r["v"] in ("लेख", "बात", "जीवनी") else "CreativeWork", "headline" if r["v"] in ("लेख", "बात", "जीवनी") else "name": tt, "inLanguage": "en" if re.match(r"^[\x00-\x7f–]+$", t) else "gu" if re.search("[\u0a80-\u0aff]{3}", t) else "hi", "url": SITE + u, **({"author": {"@type": "Person", "name": nm}} if nm else {}), **({"datePublished": r["d"]} if r["d"] else {}), "genre": r["v"], **({"about": [{"@type": "Thing", "name": S.VS[v]["नाम"]} for v in tg if v in S.VS]} if tg else {}), "isAccessibleForFree": True, "isPartOf": {"@type": "WebSite", "name": "करणी माँ की चिरजाएँ", "url": SITE + "/"}}, bc(("साहित्य", "/sahitya/"), ("ज्ञान-कोश", "/kosh/"), (t, u0))]
             body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(KR.saaf(t, nm) + (f" — भाग {n}" if n > 1 else ""))}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
-                    + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot + sandarbh.kosh_dibba(i))}{FOOT}</div>')
+                    + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam(sirf_arth("".join(h)), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot + sandarbh.kosh_dibba(i))}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: " + (jb + " " + " ".join(jp) if jb and n == 1 else q), body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), f"/og/r/{i}.jpg")
             if n == 1: OGL.append((i, KR.saaf(t, nm), nm, (jp[0] if jb and jp else next((x for x in panktiyan(m) if len(x) > 14), "")).strip()))
             urls.append(u); zz = DEVN.get(i, 0); JA.append((u, list(panktiyan(m[zz:] + m[:zz])))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))

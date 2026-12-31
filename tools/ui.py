@@ -133,7 +133,7 @@ def min_js(j):
 def arpt(teen=True, nitya=False, x=""):
     """v140: अर्थ कितना दिखे — तीन खुले विकल्प (सिर्फ़ मूल, भावार्थ, पूरा अर्थ); जहाँ भावार्थ अलग नहीं, वहाँ दो. चुनाव फ़ोन में याद: app.js applyAr(). नित्य पाठ (हरिरस, देवियांण) अलग याद रखता है और छिपा खुलता है"""
     # v142: खाने वाली ऐप जैसे सरकने वाले छोटे स्विच: चालू = हरा. "b" = अर्थ, "1" = शब्द और प्रसंग भी
-    S = lambda k, t: f'<button type="button" role="switch" data-arth="{k}" aria-checked="{"false" if nitya else "true"}"><i class="sw"></i>{t}</button>'
+    S = lambda k, t: f'<button type="button" role="switch" data-arth="{k}" aria-checked="{"false" if nitya or teen and k == "1" else "true"}"><i class="sw"></i>{t}</button>'
     return f'<div class="arp" role="group" aria-label="अर्थ दिखाएँ या छिपाएँ"{" data-nitya" if nitya else ""}{x}>' + (S("b", "अर्थ") + S("1", "शब्द व कथा") if teen else S("1", "अर्थ")) + '</div>'
 
 

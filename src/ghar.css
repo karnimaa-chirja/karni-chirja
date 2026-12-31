@@ -1,9 +1,9 @@
 /* v180: सिर्फ़ मुख्य पेज. बाकी पेज इसे नहीं उतारते */
 /* नाम: सोने के उभरे अक्षर */
 .top.home h1{overflow:visible;font-size:min(23px,6.1vw)!important;color:#FFE6A3!important;text-shadow:0 1px 0 #C48E33,0 2px 0 #7E4F10,0 3px 5px rgba(0,0,0,.55)}
-.jh{aspect-ratio:390/318;background:var(--wall)}.jh .show{left:10%;right:10%;top:5.4%}.jh .cap,[data-home] .jh .cap{padding:64px 12px 40px;background:linear-gradient(transparent,rgba(50,4,8,.55) 45%,rgba(40,2,6,.94))}
-.jh .cap b,[data-home] .jh .cap b{font-size:26px;color:#FFE6A3;text-shadow:0 1px 0 #B9812A,0 2px 0 #6E440C,0 3px 6px rgba(0,0,0,.7)}.jh .cap small{font-size:13.5px;color:#FFE9C6}
-.jh .shp{bottom:44px}
+.jh{aspect-ratio:390/402;overflow:visible;background:radial-gradient(90% 60% at 50% 45%,#8E1D22,transparent),var(--wall)}.jhf{height:109%}.jh .show{top:25%;bottom:8.5%}.jh .cap,[data-home] .jh .cap{padding:54px 10px 16px;background:linear-gradient(transparent,rgba(50,4,8,.55) 45%,rgba(40,2,6,.94))}
+.jh .cap b,[data-home] .jh .cap b{font-size:23px;color:#FFE6A3;text-shadow:0 1px 0 #B9812A,0 2px 0 #6E440C,0 3px 6px rgba(0,0,0,.7)}.jh .cap small{font-size:13.5px;color:#FFE9C6}
+.jh .shp{bottom:16px;right:8px}
 [data-home]>.sech{margin:26px 0 12px}[data-home] .ptt{margin:18px 0 8px}
 /* खोज और दो काम: एक ही चौखट में */
 [data-home] .khoj{margin:14px 0 8px}

@@ -791,11 +791,12 @@ if KRN:  # v154: करणीन्द्र-कला-प्रकाश की
          f'<p>आप इनके परिवार से हैं, या कुछ जोड़ना-सुधारना हो तो विक्रम चारण को बताएँ: <a href="https://wa.me/919509553600">9509553600</a></p></div>{FOOT}</div>',
          crumb_ld(("चिरजाएँ", "/chirja/"), ("करणीन्द्र-कला-प्रकाश", KRNU)))
     KURLS.append(KRNU)
-def jharokha(L, aria):
+JHROOP = {"karni": "lal", "aavad": "jais", "hinglaj": "sang", "indra-baisa": "chandi", "rajal": "sang", "deval": "jais", "khodiyar": "lal", "mogal": "chandi", "sonal": "jais", "saini": "sang", "gatrad": "lal", "chalkanechi": "jais", "bayan": "chandi", "chandu": "lal"}  # v202: किस माँ का झरोखा किस रूप का (tools/dharohar.py)
+def jharokha(L, aria, rup="lal"):
     """गेरू की दीवार में झरोखा; फ़ोटो app.js homeShow() बदलता है. L = [(चित्र, नाम, जगह/श्रेय, पता)]"""
     return ('<section class="jh"><div class="show" id="show" role="region" aria-label="' + aria + '"><div class="shw">' + "".join(
         f'<a class="sld{" on" if i == 0 else ""}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ""}>' + (chitra.kata(src, "", .985) if isinstance(src, tuple) else '<img ' + (f'src="{src}" fetchpriority="high"' if i == 0 else f'data-src="{src}"') + f' alt="{e(t)}" decoding="async">') + f'<span class="cap"><b>{e(t)}</b><small>{e(x)}</small></span></a>' for i, (src, t, x, u) in enumerate(L))
-        + '</div>' + ('<button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button>' if len(L) > 1 else "") + '<div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div>' + mandana.darbar() + '</section>')
+        + '</div>' + ('<button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button>' if len(L) > 1 else "") + '<div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div>' + f'<img class="jhf" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lz="/img/roop/jb-{rup}.webp" alt="" width="640" height="870" decoding="async"></section>')
 def chhota(stem, w, h, x=None, q=64):
     """फ़ोटो का ठीक उतना हिस्सा और नाप जितना दिखना है (कम डेटा); x = मूरत कहाँ, बाएँ से %"""
     d_ = stem.startswith("asli/") and img("darshan/" + stem[5:]); u = d_ or img(stem)
@@ -820,8 +821,8 @@ def maa_jh(sl, nm):
         x = chitra.MAA[sl]; L = [((x[0], max(136, min(344, x[1])), 180, 270), x[4], "वीडियो से · YouTube", f"https://www.youtube.com/watch?v={x[0]}")]
     if not L and img("devi/" + sl): L = [(chhota("devi/" + sl, 640, 630), nm, "", "#kalakar")]
     if not L and img("page/mata-" + sl): L = [(chhota("page/mata-" + sl, 640, 630), "जय " + nm, "", "/about/#photo")]
-    return (jharokha(L, nm + " के दर्शन") + '<div class="jhb"></div>') if L else ""
-def mj(nm, sl, x, u=None): return f'<a class="mj" href="{u or f"/mata/{sl}/"}"><span class="ar">{maa_img(sl)}</span><b>{nm}</b><small>{x}</small></a>'
+    return (jharokha(L, nm + " के दर्शन", JHROOP.get(sl, "lal")) + '<div class="jhb"></div>') if L else ""
+def mj(nm, sl, x, u=None): return f'<a class="mj" href="{u or f"/mata/{sl}/"}"><span class="ar">{maa_img(sl)}<img class="jf" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lz="/img/roop/jh-{JHROOP.get(sl, "lal")}.webp" alt="" width="300" height="410" decoding="async"></span><b>{nm}</b><small>{x}</small></a>'
 for (nm, sl), l in MATA.items():
     any_ = [x for x in l if x[0].get("वर्ग") == "अन्य"]; l = [x for x in l if x[0].get("वर्ग") != "अन्य"]  # प्रवचन, स्वागत, लाइव → सबसे नीचे
     neeche = nm == "देवल"  # पुस्तक का प्रसंग बिना उभारे, नीचे
@@ -999,6 +1000,7 @@ APPSV = '<button class="appsv noprint" type="button" data-inst><span class="n">'
 KHOJ = ('<div class="khoj"><button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><button class="kmic" type="button" aria-label="बोलकर खोजें">' + ui.ic("mic") + '</button>'
         f'<form class="nb3" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर, 1 से {len(D)}" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="नंबर"><button>खोलें</button></form></div>')
 _sec = lambda t, u="", x="": f'<div class="sech"><h2>{t}</h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'
+_bsec = lambda k, t, u="", x="": f'<div class="bsh"><h2><img src="/img/roop/pt-{k}.webp" alt="" width="640" height="214" loading="lazy" decoding="async"><b>{t}</b></h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'  # v202: बड़ी धरोहर पट्टी
 HOMESX = f"चिरजा गाते-गाते बोल भूल जाएँ, तो अब हर शब्द आपके फ़ोन में है।\n\n• {len(D)} चिरजाएँ, पूरे बोल के साथ\n• गायक गाए और पंक्ति साथ-साथ चले\n• हर माँ की चिरजाएँ अलग, {len(ALLB):,} वीडियो\n• हरिरस, देवियांण और पुराने कवियों की वाणी, सरल अर्थ के साथ"  # v158: शेयर का संदेश
 # v180: मुख्य पेज के हिस्से. हर पट्टी डेटा से: नई चिरजा, नया ग्रंथ या नया कवि जुड़े तो यहाँ भी अपने-आप
 _chh = lambda t, u="", x="सब": f'<div class="ptt"><h3>{t}</h3>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'  # छोटा शीर्षक
@@ -1026,14 +1028,14 @@ HOME = (
     f'<div class="wrap" data-home data-su="/" data-st="करणी माँ की चिरजाएँ — जागरण में सब साथ गाएँ" data-sx="{e(HOMESX)}">{jharokha(SLIDES, "माँ के दर्शन")}<div class="jhb"></div>{GAAS}{KHOJ}{KAAM}<div id="cont"></div>'
     + DOORS + hot_html()
     + (_sec('<i class="st0">★</i>स्पेशल', "/special/", f"सभी {len(SY)}") + f'<div class="hs">{_re0.sub(' data-vs="[^"]*"', "", "".join(map(spt, SPR)))}</div>' if SY else "")
-    + _sec("माँ का दरबार", "/mata/", f"सभी {len(MORDER)}") + MAAS
+    + '<section class="darb">' + _bsec("hathi", "माँ का दरबार", "/mata/", f"सभी {len(MORDER)} माँ के दर्शन") + MAAS + '</section>'
     + (_chh("करणी माँ के परचे", "/mata/karni/charitra/", f"सभी {len(_KP)}") + pring([next(x for x in _KP if x["छोटा"] == y) for y in parche.MUKHYA], True).replace('"prr"', '"prr hs"') if CHARIT else "")
     + _chh("भाव से चिरजा चुनें", "/bhav/") + BHAVS + '<div id="hfav"></div>'
-    + '<section class="gyk">' + _sec("माँ के गायक", "/kalakar/", f"सभी {len(KTOP)}") + SAMRAT.replace('<div class="hs smr">', '<p class="gyn">भजन-सम्राट: 40 से ज़्यादा वीडियो, 20 लाख से ज़्यादा बार सुने गए</p><div class="hs smr">')
+    + '<section class="gyk">' + _bsec("mor", "माँ के गायक", "/kalakar/", f"सभी {len(KTOP)} गायक") + SAMRAT.replace('<div class="hs smr">', '<p class="gyn">भजन-सम्राट: 40 से ज़्यादा वीडियो, 20 लाख से ज़्यादा बार सुने गए</p><div class="hs smr">')
     + KSTRIP(sorted((k for k in KTOP if k not in SAMR), key=lambda k: (-len({b_["चिरजा"] for b_, _ in ALLB if b_["कलाकार"] == k and b_.get("चिरजा")}), KORDER.index(k)))[:48]) + '</section>'
-    + _sec("पोथीघर", "/sahitya/", "सारा साहित्य") + GRANTH2 + _naya() + _pothiyan()
+    + _bsec("oont", "पोथीघर", "/sahitya/", "सारा साहित्य") + GRANTH2 + _naya() + _pothiyan()
     + _chh("विषय के दरवाज़े", "/vishay/", "सब विषय") + sangrah.dwar()
-    + _chh("कवि और पुरखे", "/samaj/kavi/", "कवि कोश") + _purkhe()
+    + _bsec("kamal", "कवि और पुरखे", "/samaj/kavi/", "पूरा कवि कोश") + _purkhe()
     + f'<div class="kdo kdn"><a href="/samaj/"><i>{ui.ic("group")}</i><span><b>हमारी धरोहर</b><small>वंश, शाखाएँ, {len(sangrah.GN["गाँव"]):,} गाँव</small></span></a>'
     + (f'<a href="/sahitya/sohandan-ji/"><i>{ui.ic("book")}</i><span><b>शक्ति लीला सागर</b><small>गुरुदेव सोहनदान जी</small></span></a>' if SLS else "") + f'</div>{FOOT}</div>')
 # v144: ★ के बाकी दो हिस्से: छंद (पंक्ति साथ चले) और लोकगीत (माँ की छावली; गाने वाले लोक गायक)
@@ -1349,6 +1351,7 @@ def lastmod(u):
         return gdate("data/sahitya/" + "/".join(parts[1:3])) if len(parts) >= 3 else max(gdate("data/sahitya"), d_sang)
     return d_site
 import feed; feed.likho(OUT, ROOT, SITE, NAME)  # v140: नई और बदली रचनाओं की फ़ीड
+import khula; khula.bharo(OUT)  # v202: सीधे खुली पुस्तकें
 import sitemap; sitemap.likho(OUT, ROOT, SITE, urls, lastmod)  # v89: भागों में, हर पेज की सच्ची तारीख़; और IndexNow की चाबी
 # v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी
 _BB = "AhrefsBot SemrushBot MJ12bot DotBot BLEXBot DataForSeoBot PetalBot Bytespider SeekportBot serpstatbot Barkrowler ZoominfoBot Amazonbot meta-externalagent ImagesiftBot GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended cohere-ai cohere-training-data-crawler Diffbot omgili omgilibot FacebookBot img2dataset AI2Bot Timpibot HTTrack WebCopier WebZIP SiteSnagger TeleportPro WebStripper Offline Scrapy".split()  # v140: AI को सिखाने और पूरी साइट उतारने वाले भी; खोज वाले (Googlebot, Bingbot, OAI-SearchBot) खुले

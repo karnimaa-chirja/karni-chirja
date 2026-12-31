@@ -101,6 +101,10 @@ def pramukh(rs, n=6):
     P = sorted((r for r in rs if r["v"] in PADYA), key=ank, reverse=True); return P[:n] if len(P) > n + 1 else P
 def kosh_rachna(rs, kosh, mukhya=True):
     """ज्ञान-कोश वाली रचनाएँ: मुख्य सुनहरी पोथी में, बाकी विधा से पाण्डुलिपि में, गद्य लेख में"""
+    if mukhya and len(rs) == 1 and rs[0]["v"] in PADYA and (u := kosh.LOC[rs[0]["u"].replace(kosh.SRC, "")]).startswith("/kosh/r/"):  # v202: एक ही रचना है तो खुली हुई
+        import khula; r = rs[0]; t = saaf(r["t"], r["p"])
+        return (f'<div class="box binfo gbi mukh khm"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}" id="rachna"><b>{e(t)}</b></h2><small class="bcount">{r["v"]}</small></div>' + khula.jagah(u, e(t), e(r["p"]))
+                + f'<p class="khp"><a class="chip" href="{u}">इस रचना का पेज: वीडियो और संदर्भ ›</a></p>')
     M = pramukh(rs) if mukhya else []; hai = {r["id"] for r in M}; G = defaultdict(list)
     for r in rs:
         if r["id"] not in hai: G[r["v"]].append(r)

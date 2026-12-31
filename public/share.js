@@ -121,7 +121,7 @@ function itemOf(b) { return gujaru(itemHi(b)); }
 function itemHi(b) {
 var x = b && b.closest && b.closest(".rc");
 if (x) { var a = x.querySelector(".rcn"); return { u: a.getAttribute("href"), k: "chhand", t: mool(a.querySelector("b")), by: rnam(), v: lns(x, ".ln") }; }
-if (x = b && b.closest && b.closest(".gc")) return { u: location.pathname + "#" + x.id, k: "chhand", t: rnam(), by: mool((q1(".kby > span:last-of-type") || {}).firstChild).trim(), v: lns(x, ".ln"), ar: bhav(x) };
+if (x = b && b.closest && b.closest(".gc")) { var kh = x.closest("[data-khu]"); if (kh) return { u: kh.getAttribute("data-khu") + "#" + x.id, k: "chhand", t: kh.getAttribute("data-kht"), by: kh.getAttribute("data-khb"), v: lns(x, ".ln"), ar: bhav(x) }; return { u: location.pathname + "#" + x.id, k: "chhand", t: rnam(), by: mool((q1(".kby > span:last-of-type") || {}).firstChild).trim(), v: lns(x, ".ln"), ar: bhav(x) }; }
 if (x = b && b.closest && b.closest("[data-su]")) return banao(x.getAttribute("data-su"), x.getAttribute("data-st"), x.getAttribute("data-sx"));
 if (x = b && b.closest && b.closest("article")) return lekhArt(x);
 var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/); if (m && K.D() && K.D()[+m[1] - 1]) return chirja(+m[1]);

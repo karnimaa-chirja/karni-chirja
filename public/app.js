@@ -2135,7 +2135,7 @@ else if (p === "/") landing();
 else if (document.querySelector("[data-offline]")) offlinePage();
 else chirjaList();
 }
-function arVal(p) { var n = !p || p.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "1"); }
+function arVal(p) { var n = !p || p.hasAttribute("data-nitya"); return store.get(n ? "arth" : "arq", n ? "0" : "b"); } // v202: शुरू में सिर्फ़ अर्थ; शब्द, कथा और टीका बंद
 function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function (p) { var v = arVal(p), B = p.querySelectorAll("[data-arth]"); [].forEach.call(B, function (x) { x.setAttribute("aria-checked", v === "1" || v === "b" && (B.length < 2 || x.getAttribute("data-arth") === "b") ? "true" : "false"); }); }); }
 function arthOn() { return arVal(document.getElementById("arb")) !== "0"; }
 function applyArth(root) {
@@ -2143,11 +2143,11 @@ var on = arthOn(); arRang();
 [].forEach.call((root || document).querySelectorAll("details.arth"), function (d) { d.open = on; });
 }
 function applyArt2() { // कोश और पुरानी रचनाएँ: अर्थ छंद के नीचे; "सिर्फ़ मूल" में भी हर छंद के पास "अर्थ" का छोटा बटन
-var v = store.get("arq", "1"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); arRang();
+var v = store.get("arq", "b"), H = document.documentElement.classList; H.toggle("noar", v === "0"); H.toggle("arbh", v === "b"); H.toggle("arsb", v === "1"); arRang();
 [].forEach.call(document.querySelectorAll(".gr .mtl.khul"), function (x) { x.classList.remove("khul"); });
 [].forEach.call(document.querySelectorAll(".gr .gc"), function (g) {
 var n = g.nextElementSibling, x = g.querySelector(".arx"); if (!n || !n.classList.contains("mtl")) return;
-var aur = n.nextElementSibling, chahiye = v === "0" || v === "b" && !!aur && aur.classList.contains("mtl");
+var aur = n.nextElementSibling, chahiye = v === "0"; // v202: "शब्द और प्रसंग" हर छंद पर नहीं, ऊपर के एक बटन से
 if (!chahiye) { if (x) x.remove(); return; }
 if (!x) { x = document.createElement("button"); x.type = "button"; x.className = "arx noprint"; g.appendChild(x); }
 x.setAttribute("aria-expanded", "false"); x.textContent = v === "0" ? "अर्थ" : "शब्द और प्रसंग";
@@ -2189,7 +2189,7 @@ var b = e.target.closest && e.target.closest("[data-arth]"), p = b && b.closest(
 var G = document.querySelectorAll(".gr .gc,.rc,.mool"), i = 0, el = p, U = p.getBoundingClientRect().bottom + 4; while (i < G.length && G[i].getBoundingClientRect().bottom < U) i++; if (i && G[i]) el = G[i]; // जो छंद सामने है, वह अपनी जगह रहे
 var y = el.getBoundingClientRect().top, th = function () { scrollBy(0, el.getBoundingClientRect().top - y); };
 var K = b.getAttribute("data-arth"), V = arVal(p), do_ = p.querySelectorAll("[data-arth]").length > 1;
-store.set(p.hasAttribute("data-nitya") ? "arth" : "arq", K === "b" ? (V === "0" ? "b" : "0") : V === "1" ? (do_ ? "b" : "0") : "1"); applyArth(); applyArt2(); var P = applyArtJ(); if (P) P.then(th); th();
+store.set(p.hasAttribute("data-nitya") ? "arth" : "arq", K === "b" ? (V === "0" ? "b" : "0") : do_ ? (V === "1" ? "b" : "1") : V !== "0" ? "0" : "b"); applyArth(); applyArt2(); var P = applyArtJ(); if (P) P.then(th); th();
 });
 docOn("click", function (e) {
 if (!e.target.closest || !document.querySelector("[data-sahitya]")) return;

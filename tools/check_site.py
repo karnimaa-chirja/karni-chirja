@@ -106,6 +106,7 @@ for r in _RN:
         if not all(x in _p.read_text(encoding="utf-8") for x in ("<b>आभार:</b>", 'href="tel:+919509553600"')): bad.append(f"आभार या फ़ोन नहीं दिखता: {_p.relative_to(OUT)}")
     for nd in ('class="gsrc"', f'इस पुस्तक से पढ़कर लिखा है: “{html.escape(r["पुस्तक"]["नाम"])}”' if r.get("पुस्तक") else 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
+import khula; khula.jaanch(OUT, bad)
 import sandarbh; sandarbh.jaanch(OUT, bad)  # v199: हर रचना कहाँ से ली गई
 _gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
 if "charans.org/villages" in _gh: bad.append("गाँव-पेज से बाहर का लिंक")
@@ -397,8 +398,9 @@ if "--quick" not in sys.argv:
             n = g.evaluate("async()=>{const o=[];for(const p of document.querySelectorAll('[data-pt][data-kul]')){const k=+p.dataset.kul,h=p.closest('[data-chp][hidden]');if(h)[...document.querySelectorAll('[data-chn]')].find(x=>x.dataset.chn===h.dataset.chp).click();p.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));p.scrollLeft=260;for(let i=0;i<40&&p.children.length<k;i++)await new Promise(r=>setTimeout(r,60));o.push([k,p.children.length])}return o}")
             if len(n) < 8 or any(x != y for x, y in n): bad.append(f"पट्टी पूरी नहीं भरी: {n}")
             g.goto(base + "/kosh/r/2053/"); g.wait_for_timeout(500); DK = "()=>{const v=s=>[...document.querySelectorAll('.gr .mtl'+s)].filter(e=>e.offsetHeight).length;return [v(':not(.sr-s):not(.sr-v):not(.sr-p)'),v('.sr-s')]}"; AP = {}
-            AP["1"] = g.evaluate(DK)
-            for x, d in (("b", "1"), ("0", "b")): g.evaluate("x=>document.querySelector('.arp [data-arth=\"'+x+'\"]').click()", d); g.wait_for_timeout(200); AP[x] = g.evaluate(DK)  # दोनों चालू → "शब्द व कथा" बंद → "अर्थ" बंद
+            AP["b0"] = g.evaluate(DK)  # v202: शुरू में सिर्फ़ अर्थ
+            if not AP["b0"][0] or AP["b0"][1]: bad.append(f"शुरू में सिर्फ़ अर्थ नहीं दिखता: {AP}")
+            for x, d in (("1", "1"), ("b", "1"), ("0", "b")): g.evaluate("x=>document.querySelector('.arp [data-arth=\"'+x+'\"]').click()", d); g.wait_for_timeout(200); AP[x] = g.evaluate(DK)  # दोनों चालू → "शब्द व कथा" बंद → "अर्थ" बंद
             if AP["0"] != [0, 0] or not AP["b"][0] or AP["b"][1] or not (AP["1"][0] and AP["1"][1]): bad.append(f"अर्थ के बटन: {AP}")
             kx = g.evaluate("()=>{const k=document.querySelectorAll('.gr .kw')[2];k.scrollIntoView({block:'center'});const r=k.getClientRects()[0];return [r.x+r.width/2,r.y+r.height/2,document.documentElement.scrollWidth]}"); g.touchscreen.tap(kx[0], kx[1]); g.wait_for_timeout(250)
             if kx[2] > 390: bad.append(f"लंबे नाम वाले कवि की रचना {kx[2]}px चौड़ी")
