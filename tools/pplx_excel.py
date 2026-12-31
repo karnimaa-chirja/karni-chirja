@@ -114,4 +114,43 @@ def bana():
     (O / "SANDESH.txt").write_text(SANDESH, encoding="utf-8"); pk.rakho(D); print(f"✓ 5 किस्त, 50 काम, {len(L)} कवि, साइट की {len(SI)} रचनाएँ")
 
 
-if __name__ == "__main__": bana()
+def daur(n, ids, aur=""):
+    """एक दौर = एक Excel + एक संदेश, दोनों साथ (विक्रम जी, 31-12-2026). Excel में पिछली रिपोर्ट और पहले मिली चीज़ें भी, ताकि नई बातचीत में डालें तब भी कुछ दोहराया न जाए.
+    python3 tools/pplx_excel.py daur 3 35.15,35.16,35.17 "छोटी अतिरिक्त खोज" """
+    import csv
+    from openpyxl import load_workbook
+    P = {str(r[0]): r for k in range(1, 6) for r in load_workbook(O / f"kist-{k}.xlsx")["10 काम"].iter_rows(min_row=2, values_only=True)}; D = pk.lo()["काम"]
+    for i in ids: assert D[i]["स्थिति"] == "माँगा", f"{i} पहले ही आ चुका: {D[i]['स्थिति']}"
+    T = R / "data/gherav/natija-thaila"; mila = []
+    for f in sorted(T.glob("vg-*.csv")):
+        for r in csv.DictReader(f.read_text(encoding="utf-8-sig").splitlines(True)):
+            v = (r["काम_नंबर"], r["रचना_या_ग्रंथ"], r["कवि_या_लेखक"], r["सीधा_लिंक"])
+            if v not in mila: mila.append(v)
+    rp = max(T.glob("vg-*-report.txt"), key=lambda f: ("daur" in f.name, [int(x) for x in re.findall(r"\d+", f.name)])); N = [x.replace("इस फ़ाइल में सिर्फ़ 10 काम हैं", f"इस फ़ाइल में सिर्फ़ {len(ids)} काम हैं").replace("ऊपर-ऊपर से दसों करने", "ऊपर-ऊपर से सब करने") for x in NIYAM]
+    N += ["ज़्यादा से ज़्यादा 60 पंक्तियाँ। जहाँ मूल कविता छपी है और स्कैन पूरा खुलता है, वे पहले। चारण कवि पहले; दूसरे कवि बाद में, नोट में लिखकर।", "छपी रचना की पहली पंक्ति जैसी छपी है वैसी लिखिए, और लिंक उसी पन्ने का दीजिए जहाँ से मूल पाठ शुरू होता है।"]
+    wb = Workbook(); wb.remove(wb.active)
+    for nm, H, W, V in (("नियम", ["क्रम", f"दौर {n}"], [8, 110], enumerate(N, 1)), ("काम", ["काम_नंबर", "काम", "कहाँ और क्या खोजना है", "क्या लाना है"], [12, 34, 80, 50], [P[i] for i in ids] + ([("ख़ास", "छोटी खोज", aur, "रिपोर्ट में 2-3 पंक्ति")] if aur else [])),
+        ("जवाब का रूप", ["CSV का खाना", "इसमें क्या लिखना है"], [30, 80], zip(KHAANE, MAANE)), ("पिछली रिपोर्ट", ["पिछले दौर में क्या मिला, क्या नहीं"], [120], [(x,) for x in rp.read_text(encoding="utf-8").splitlines() if x.strip()]),
+        ("पहले मिल चुका", ["काम_नंबर", "रचना", "कवि", "लिंक"], [12, 60, 34, 60], mila), ("साइट पर है", ["कवि", "रचना"], [34, 70], site())):
+        ws = wb.create_sheet(nm); ws.append(H)
+        for v in V: ws.append(list(v))
+        for r in ws.iter_rows():
+            for c in r: c.font = Font(name="Arial", size=11, bold=c.row == 1, color="FFFFFF" if c.row == 1 else "000000"); c.alignment = Alignment(wrap_text=True, vertical="top"); c.fill = PatternFill("solid", fgColor="7A1420") if c.row == 1 else PatternFill()
+        for c, w in zip("ABCD", W): ws.column_dimensions[c].width = w
+        ws.freeze_panes = "A2"
+    wb.save(O / f"daur-{n}.xlsx")
+    s = f"""Deep Research कीजिए। साथ में एक Excel फ़ाइल है: daur-{n}.xlsx। यह दौर {n} है।
+
+1. पहले "नियम" और "पिछली रिपोर्ट" शीट पढ़िए, फिर "काम" शीट के काम क्रम से कीजिए: {", ".join(ids)}{" और एक छोटी ख़ास खोज" if aur else ""}।
+2. "पहले मिल चुका" और "साइट पर है" वाली चीज़ें दोबारा मत लाइए।
+3. हर लिंक ख़ुद खोलकर देखिए। अंदाज़ा नहीं। न मिले तो "नहीं मिला" और कहाँ देखा।
+4. नतीजा दो फ़ाइलों में, दोनों एक साथ: daur-{n}.csv ("जवाब का रूप" वाले खाने) और daur-{n}-report.txt (10 से 15 पंक्ति)।
+5. सब पूरा न हो तो जितना हुआ उसकी यही दो फ़ाइलें दीजिए और लिखिए कि कहाँ रुके। इसके बाद रुक जाइए, अगला काम अपने-आप शुरू मत कीजिए।
+"""
+    (O / f"daur-{n}.txt").write_text(s, encoding="utf-8"); print(s)
+
+
+if __name__ == "__main__":
+    import sys
+    a = sys.argv[1:]
+    daur(a[1], a[2].split(","), *a[3:4]) if a[:1] == ["daur"] else bana()
