@@ -31,6 +31,7 @@ def jaanch(OUT, dekho=None, sirf=None):
                     o = g.evaluate(JS, [bool(dekho), lipi])
                 except Exception as x: bad.append(f"शेयर {lipi or 'd'} {nm}: {str(x)[:200]} {E[-2:]}"); continue
                 n_ += len(o["nap"]); W = f"शेयर {lipi or 'देव'} {nm} ({o['k']})"
+                if lipi and nm == "kagchhand": o["baat"] = o["t"]  # यहाँ भाव पुस्तक की असली गुजराती टीका है; उसका "કે" गुजराती शब्द है, हिंदी नहीं
                 if lipi and re.search(r"(^|[\s“])(હૈ|હૈં|ઔર|મેં|કો|સે|કા|કી|કે|પર ભી|થા|થે|વાલે|યહ|વહ|રચનાએઁ|રચનાએં|ચિરજાએઁ|ચિરજાએં)(?=[\s,.।:]|$)", re.sub("મુખ્ય રચનાઓ:.*|“[^”]*”", "", g.evaluate("s=>s", o["baat"]))) or lipi and re.search("[\u0904-\u0939]", re.sub("मुख्य रचनाएँ:.*|મુખ્ય રચનાઓ:.*|[^¦]* ¦ ?$", "", o["baat"]) if o["k"] not in ("kavi", "kalakar", "chirja", "saath", "arth", "rachna", "chhand", "lekh", "tasveer", "maa", "parcha", "suno", "vishay") else ""): bad.append(f"{W}: गुजराती शेयर में हिंदी बात: {o['baat'][:160]}")  # v182
                 if len(o["L"]) < 7: bad.append(f"{W}: सिर्फ़ {o['L']}")
                 if len(set(o["M"])) < 5: bad.append(f"{W}: संदेश एक जैसे")
