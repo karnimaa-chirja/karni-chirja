@@ -1831,37 +1831,31 @@
 "gvWRpmELNWk": {
 "id": "gvWRpmELNWk",
 "rakho": true,
-"karan": "सोनल माताजी गीत",
-"kalakar": "हरेशदान गढ़वी जी",
+"karan": "सोनबाई माताजी (चारण शक्ति)",
+"kalakar": "Hareshdan Gadhvi जी",
 "artist_english": "Hareshdan Gadhvi",
 "tek": "સોનબાઈમાં નું ગીત",
-"devi": "सोनल माता",
+"devi": "सोनबाई माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "BLGM-qplW3I": {
 "id": "BLGM-qplW3I",
-"rakho": true,
-"karan": "सोनल माताजी का डयरो",
-"kalakar": "હરેશદાન ગઢવી जी",
-"artist_english": "Hareshdan Gadhvi",
-"tek": "",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "शिव भजन",
+"m": "gemini-3-flash-preview"
 },
 "MdqINs0jLmQ": {
 "id": "MdqINs0jLmQ",
 "rakho": true,
-"karan": "मोगल माताजी की वंदना",
-"kalakar": "हरेशदान गढवी जी",
-"artist_english": "Hareshdan Gadhvi",
+"karan": "मोगल माता वंदना",
+"kalakar": "हरेशदान गढ़वी जी",
+"artist_english": "Hareshdan Gadhvi Ji",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 }
 }

@@ -3239,27 +3239,21 @@
 },
 "-1rbslELwIg": {
 "id": "-1rbslELwIg",
-"rakho": true,
-"karan": "सोनल माताजी वार्ता",
-"kalakar": "इसरदान गढ़वी जी",
-"artist_english": "Ishardan Gadhvi",
-"tek": "સોનલમાં એ વાવાઝોડું પાકિસ્તાન મોકલી દીધું",
-"devi": "सोनल माता",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"rakho": false,
+"karan": "कथा/परचा",
+"m": "gemini-3.5-flash"
 },
 "ZKJYHhLLFOM": {
 "id": "ZKJYHhLLFOM",
 "rakho": true,
 "karan": "हिंगलाज माता की स्तुति",
-"kalakar": "",
-"artist_english": "",
-"tek": "માં હિંગળાજ ની સ્તુતિ",
+"kalakar": "पूनम गढवी जी",
+"artist_english": "Poonam Gadhvi",
+"tek": "",
 "devi": "हिंगलाज माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "-Jozy5AafOU": {
 "id": "-Jozy5AafOU",
@@ -3270,26 +3264,26 @@
 "AN90Jz334MM": {
 "id": "AN90Jz334MM",
 "rakho": true,
-"karan": "सोनल माता गीत",
-"kalakar": "Pareshdan Gadhvi जी",
-"artist_english": "Pareshdan Gadhvi",
+"karan": "सोनल माताजी का गीत",
+"kalakar": "जिग्नेश बारोट जी व परेशदान गढवी जी",
+"artist_english": "Jignesh Barot & Pareshdan Gadhvi",
 "tek": "મઢડા થી સોનલ વેલી આવશે",
 "devi": "सोनल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-3-flash-preview"
 },
 "Ap77caUcPxM": {
 "id": "Ap77caUcPxM",
 "rakho": true,
-"karan": "मोगल माता चिरजा",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल माता गीत",
+"kalakar": "उमेश बारोट जी",
+"artist_english": "Umesh Barot",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "wLc8tKkkU3w": {
 "id": "wLc8tKkkU3w",
@@ -3300,49 +3294,43 @@
 "bvH-8j0aTI8": {
 "id": "bvH-8j0aTI8",
 "rakho": true,
-"karan": "खोडियार माताजी का भजन",
-"kalakar": "",
-"artist_english": "",
+"karan": "खोडियार माता भजन",
+"kalakar": "ललिता घोडादरा जी",
+"artist_english": "Lalita Ghodadra ji",
 "tek": "",
 "devi": "खोडियार माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
 },
 "SuiXm31dEpk": {
 "id": "SuiXm31dEpk",
 "rakho": true,
-"karan": "મોગલ માઁની આરતી",
-"kalakar": "",
-"artist_english": "",
-"tek": "",
-"devi": "મોગલ માઁ",
-"granth": "",
-"prakar": "दर्शन",
-"m": "gemini-3.1-flash-lite-preview"
-},
-"stp40imOyk8": {
-"id": "stp40imOyk8",
-"rakho": true,
-"karan": "મોગલ માઁનું ભજન",
-"kalakar": "Dhruv Ahir જી",
-"artist_english": "Dhruv Ahir",
-"tek": "",
-"devi": "મોગલ માઁ",
-"granth": "",
-"prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
-},
-"1K8nImRz6PE": {
-"id": "1K8nImRz6PE",
-"rakho": true,
-"karan": "मोगल माताजी की कथा",
-"kalakar": "",
-"artist_english": "",
+"karan": "मोगल माता आरती",
+"kalakar": "जिग्नेश कविराज जी व मायाभाई आहीर जी",
+"artist_english": "Jignesh Kaviraj Ji and Mayabhai Ahir Ji",
 "tek": "",
 "devi": "मोगल माता",
 "granth": "",
 "prakar": "",
-"m": "gemini-3.1-flash-lite-preview"
+"m": "gemini-4-hydrogen"
+},
+"stp40imOyk8": {
+"id": "stp40imOyk8",
+"rakho": true,
+"karan": "मोगल माता गीत",
+"kalakar": "ध्रुव आहीर जी",
+"artist_english": "Dhruv Ahir Ji",
+"tek": "",
+"devi": "मोगल माता",
+"granth": "",
+"prakar": "",
+"m": "gemini-4-hydrogen"
+},
+"1K8nImRz6PE": {
+"id": "1K8nImRz6PE",
+"rakho": false,
+"karan": "प्रसंग और वार्ता",
+"m": "gemini-4-hydrogen"
 }
 }
