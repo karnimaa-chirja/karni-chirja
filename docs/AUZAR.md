@@ -216,6 +216,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/paath.py`: v73 — पूरा संग्रह साइट के अंदर: data/kosh/paath/<पोस्ट>.json → /kosh/r/<पोस्ट>/ (लंबा लेख भागों में /kosh/r/<पोस्ट>/2/ …).
 - `tools/pahunch_jaanch.py`: Google के नज़रिए से पूरी बनी साइट की जाँच (v140). check_site.py हर build में चलाता है; अलग से: python3 tools/pahunch_jaanch.py
 - `tools/parche.py`: v54: परचों के गोल चिह्न — साइट के अपने रेखा-चित्र (माँ की कोई बनाई हुई तस्वीर नहीं).
+- `tools/pari.py`: पारी का औज़ार (v198): Perplexity की हर पारी रिपोर्ट से साइट तक, एक ही रास्ते से. पूरा प्रॉम्प्ट और क्रम docs/PARI-PROMPT.md
 - `tools/parse.py`: docx (pandoc plain text) -> data/chirja.json. Text is kept exactly as in the source.
 - `tools/patra.py`: v145: विक्रम जी के दिए स्क्रॉल के चित्रों से तीन टुकड़े (ऊपर का बेलन, दोहरने वाला काग़ज़, नीचे का बेलन), ताकि लंबाई बढ़े तो बेलन न खिंचे.
 - `tools/patti.py`: खिसकने वाली पट्टियाँ (v140): पूरी सूची लिखो, पेज का वज़न यह संभालता है.

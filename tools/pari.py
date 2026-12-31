@@ -140,10 +140,15 @@ def kholo(f):
             else: raise ValueError
         except (ValueError, IndexError): sys.exit(f"{Path(f).name} पंक्ति {no} समझ नहीं आई: {l[:60]}")
     return M, Z
+def jhalak_(M, Z):
+    """लिखने वाला 1 से गिनता है (खंड.छंद.पंक्ति), jhalak.txt 0 से और छंद का शीर्षक भी गिनता है"""
+    b, p = " ".join(M["झलक"]).split("|"); z, c, l = map(int, p.split(".")); assert Z[z - 1]["C"][c - 1]["l"][l - 1:l + 1]; return f"{b.strip()}|{z - 1}.{c - 1 + bool(Z[z - 1]['छंद'])}.{l - 1}"
 def dosh(f):
     M, Z = kholo(f); o = [f"@{k} नहीं लिखा" for k in ZAROORI if not M[k]]; V = {x["id"] for x in (lambda v: v if isinstance(v, list) else v["विषय"])(json.loads((S / "vishay.json").read_text(encoding="utf-8")))}
     o += [f"विषय नहीं है: {v}" for v in " ".join(M["विषय"]).split() if v not in V]; KN = {x["n"]: x["नाम"] for x in json.loads((R / "data/kavi-kosh/kavi.json").read_text(encoding="utf-8"))["कवि"]}
     if not Z: o.append("कोई रचना नहीं")
+    try: jhalak_(M, Z)
+    except (ValueError, IndexError, AssertionError): o.append("@झलक ऐसे: बात|खंड.छंद.पंक्ति (1 से गिनो)")
     for z in Z:
         if not z["कवि"]: o.append(f"{z['t']}: कवि का नाम नहीं (पता न हो तो “अज्ञात”)")
         if z["kn"] and int(z["kn"]) not in KN: o.append(f"{z['t']}: कवि कोश में {z['kn']} नहीं")
@@ -176,7 +181,7 @@ def lagao(f, I):
     bh = [f"# {d['शीर्षक']}", "!विचार"]
     for zi, z in enumerate(Z, 1): bh += ([f"@{zi}"] if zi > 1 else []) + [f"#{c['n']}|" + "|".join(x.strip() for x in c["&"]).rstrip("|") for c in z["C"]]
     for p, t in ((jid, json.dumps(d, ensure_ascii=False, indent=1) + "\n"), (S / f"bhav/{kv}/{i}.txt", "\n".join(bh) + "\n"), *([(S / f"arth/{kv}/{i}.json", json.dumps({"पोस्ट": [], "p": AR}, ensure_ascii=False) + "\n")] if AR else [])): p.parent.mkdir(exist_ok=True); p.write_text(t, encoding="utf-8")
-    J = S / "jhalak.txt"; L = [x for x in J.read_text(encoding="utf-8").rstrip("\n").split("\n") if not x.startswith(f"{kv}/{i}|")] + [f"{kv}/{i}|{m('झलक')}"]; J.write_text("\n".join(L) + "\n", encoding="utf-8")
+    J = S / "jhalak.txt"; L = [x for x in J.read_text(encoding="utf-8").rstrip("\n").split("\n") if not x.startswith(f"{kv}/{i}|")] + [f"{kv}/{i}|{jhalak_(M, Z)}"]; J.write_text("\n".join(L) + "\n", encoding="utf-8")
     if M["गुजराती_झलक"]: G = R / "data/share-gu.txt"; u = f"/sahitya/{kv}/{i}/|"; G.write_text("\n".join([x for x in G.read_text(encoding="utf-8").rstrip("\n").split("\n") if not x.startswith(u)] + [u + m("गुजराती_झलक")]) + "\n", encoding="utf-8")
     ho(",".join(I), f"/sahitya/{kv}/{i}/"); print(f"✓ लगा: {kv}/{i}, {len(Z)} रचना, {len(N)} छंद. आगे: python3 tools/mohar.py naya → python3 tools/saral.py → build → check_site → पन्ने से आख़िरी मिलान")
 

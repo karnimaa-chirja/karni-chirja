@@ -581,7 +581,7 @@ rakho("full", '<h3 class="ugh" id="us6">रचनाओं और लेखो�
 setTimeout(function () { var j = out.querySelector("[data-j]"), u = document.getElementById("us6"); if (j) j._L = function () { return d.J.map(li).join(""); }; if (jao && u) u.scrollIntoView({ block: "start" }); }, 30);
 });
 }
-function pbtn(m) { return '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>' + (m || "1,614 रचनाओं, लेखों और अर्थों के हर शब्द में") + '</small></span><i class="cv">›</i></button>'; }
+function pbtn(m) { return '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>' + (m || "1,615 रचनाओं, लेखों और अर्थों के हर शब्द में") + '</small></span><i class="cv">›</i></button>'; }
 function run() {
 clearTimeout(t); var q = inp.value.trim(); if (!q) { blank(); return; } if (q === last) return;
 delete KHC[ab]; last = q; N = {}; if (!out.querySelector("[data-h]")) khane(); o.scrollTop = 0; out.setAttribute("data-wait", "");
