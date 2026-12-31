@@ -813,11 +813,6 @@
         "type": 301
       },
       {
-        "source": "/kalakar/jaydeepgadhvi{,/**}",
-        "destination": "/kalakar/",
-        "type": 301
-      },
-      {
         "source": "/kalakar/jivanbhaigadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
@@ -858,6 +853,11 @@
         "type": 301
       },
       {
+        "source": "/kalakar/karandangadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/lalitaghodadra{,/**}",
         "destination": "/kalakar/",
         "type": 301
@@ -883,12 +883,22 @@
         "type": 301
       },
       {
+        "source": "/kalakar/niratlimbani{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/rohitsaaratnuchopasani{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },
       {
         "source": "/kalakar/sureshparekhnavnisha{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/vejalgadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
       }
