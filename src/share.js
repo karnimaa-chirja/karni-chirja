@@ -9,8 +9,13 @@ window.__kcShare = function (K) {
   function lns(el, sel) { // मूल गुजराती रचना: गुजराती में .gu, देवनागरी में .dvn
     return [].filter.call(el.querySelectorAll(sel), function (x) { return x.closest(".gu") ? G() : x.closest(".dvn") ? !G() : true; }).map(function (x) { return mool(x).replace(/\s+/g, " ").trim(); }).filter(Boolean);
   }
-  function vakya(x, n) { x = String(x || "").replace(/\s+/g, " ").trim(); if (x.length <= n) return x; var c = x.slice(0, n), i = Math.max(c.lastIndexOf("।"), c.lastIndexOf("?")); return i > n * .4 ? c.slice(0, i + 1) : c.slice(0, c.lastIndexOf(" ")) + "…"; }
-  function bhav(gc) { for (var n = gc.nextElementSibling; n && !n.classList.contains("gc") && !/^H\d/.test(n.tagName); n = n.nextElementSibling) if (n.matches("p.mtl:not(.sr-s)")) { var t = mool(n).replace(/\s+/g, " ").trim(); if (/^(कठिन|शब्दार्थ)/.test(t)) continue; return t.replace(/^(सरल\s+)?(भावार्थ|अर्थ|भाव|हिंदी अर्थ)\s*[:：\-–]+\s*/, ""); } return ""; }
+  function vakya(x, n) { x = String(x || "").replace(/\s+/g, " ").trim(); if (x.length <= n) return x; var c = x.slice(0, n), i = Math.max(c.lastIndexOf("।"), c.lastIndexOf("?")), o = i > n * .4 ? c.slice(0, i + 1) : c.slice(0, c.lastIndexOf(" ")) + "…", k = o.lastIndexOf("("); return k > 30 && o.indexOf(")", k) < 0 ? o.slice(0, k).trim() : o; } // आधा खुला कोष्ठक न जाए
+  function bhav(gc) { // v191: जो भाषा पेज पर चुनी है उसी का अर्थ. गुजराती टीका (.gu/.dvn) देवनागरी पेज के शेयर में कभी नहीं, वहाँ हिंदी भावार्थ
+    var A = []; for (var n = gc.nextElementSibling; n && !n.classList.contains("gc") && !/^H\d/.test(n.tagName); n = n.nextElementSibling) if (n.matches("p.mtl:not(.sr-s)") && !/^\s*(कठिन|शब्दार्थ)/.test(mool(n))) A.push(n);
+    var f = function (s) { return A.filter(function (x) { return x.matches(s); })[0]; }, x = G() && f(".gu") || f(".sr-a") || f(":not(.gu):not(.dvn)");
+    return x ? mool(x).replace(/\s+/g, " ").trim().replace(/^(सरल\s+)?(पुस्तक की टीका|भावार्थ|अर्थ|भाव|हिंदी अर्थ)\s*[:：\-–]+\s*/, "") : "";
+  }
+  function rnam() { var h = txt(".binfo h2"), a = txt(".top h1"); return !h || !G() && a && /[\u0a81-\u0aef]/.test(h) ? a : h; } // गुजराती रचना का हिंदी नाम ऊपर वाली पट्टी में है
   function padya(l) { return l.length > 1 && l.every(function (z) { return z.length < 86; }) && l.slice(0, 4).join("").length < 280; } // छंद है, गद्य का अनुच्छेद नहीं
   function kism(u) {
     if (u === "/") return "home"; if (/^\/c\/\d+\//.test(u)) return "chirja"; if (/^\/mata\/[^\/]+\/(charitra\/)?#/.test(u)) return "parcha"; if (/^\/mata\/./.test(u)) return "maa"; if (/^\/kalakar\/./.test(u)) return "kalakar";
@@ -54,8 +59,8 @@ window.__kcShare = function (K) {
   function itemOf(b) { return gujaru(itemHi(b)); }
   function itemHi(b) {
     var x = b && b.closest && b.closest(".rc");
-    if (x) { var a = x.querySelector(".rcn"); return { u: a.getAttribute("href"), k: "chhand", t: mool(a.querySelector("b")), by: txt(".binfo h2"), v: lns(x, ".ln") }; }
-    if (x = b && b.closest && b.closest(".gc")) return { u: location.pathname + "#" + x.id, k: "chhand", t: txt(".binfo h2") || txt(".top h1"), by: mool((q1(".kby > span:last-of-type") || {}).firstChild).trim(), v: lns(x, ".ln"), ar: bhav(x) };
+    if (x) { var a = x.querySelector(".rcn"); return { u: a.getAttribute("href"), k: "chhand", t: mool(a.querySelector("b")), by: rnam(), v: lns(x, ".ln") }; }
+    if (x = b && b.closest && b.closest(".gc")) return { u: location.pathname + "#" + x.id, k: "chhand", t: rnam(), by: mool((q1(".kby > span:last-of-type") || {}).firstChild).trim(), v: lns(x, ".ln"), ar: bhav(x) };
     if (x = b && b.closest && b.closest("[data-su]")) return banao(x.getAttribute("data-su"), x.getAttribute("data-st"), x.getAttribute("data-sx"));
     if (x = b && b.closest && b.closest("article")) return lekhArt(x);
     var p = location.pathname, m = p.match(/^\/c\/(\d+)\/?$/); if (m && K.D() && K.D()[+m[1] - 1]) return chirja(+m[1]);
