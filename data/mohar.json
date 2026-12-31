@@ -1665,7 +1665,7 @@
 "s/kriparam-khidiya/rajiya-ra-duha": "f9bf55ab803fb2dc61f9c8aa",
 "s/mahadan-mehdu/chalkanechi-jogan": "87bdd3fc5461baba54331858",
 "s/mahadan-mehdu/ghodi-geet": "f1b97045d0f36d996bb2e276",
-"s/manchharam-sevag/raghunath-rupak": "06ae07e959e5b730f411f443",
+"s/manchharam-sevag/raghunath-rupak": "9cc3adf2718fea7f039784b5",
 "s/meghani-zaverchand/charan-kanya": "5e75c3700fa3d7ed51055da4",
 "s/mehaji-vithu/dungrechi-chhand": "21ee42536fe455da1dcf8ff1",
 "s/mehaji-vithu/gorakhnath-chhand": "25784ac097d77a0b27a2e94b",
@@ -1767,6 +1767,13 @@
 "06ae07e959e5b730f411f443",
 "06ae07e959e5b730f411f443",
 "v194 पहली किस्त"
+],
+[
+"2026-12-31",
+"s/manchharam-sevag/raghunath-rupak",
+"06ae07e959e5b730f411f443",
+"9cc3adf2718fea7f039784b5",
+"v195 दूसरी किस्त"
 ]
 ]
 }
