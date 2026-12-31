@@ -1,55 +1,119 @@
-"""दूसरे खाते (Duet) के लिए ज्ञान-कोश के अर्थ का थैला (v164): बचे छंद क्रम से, हर फ़ाइल में पूरी रचनाएँ, मापदंड और जाँच साथ.
-python3 tools/duet_thaila.py <पहले हिस्से के छंद> [एक किस्त के छंद]   → /home/claude/kaam/duet3-kaam.zip
-वापसी: ZIP खोलो → python3 tools/kist.py lagao natija-*.txt (वही कड़ी जाँच). साइट के पेज नहीं बदलता; सिर्फ़ लंबी कविताओं का बँटवारा लिखता है."""
-import collections, contextlib, io, json, re, sys, zipfile
+"""फ्री (Duet) खातों के थैले (v200): हर थैला अपने नाम से, अपनी जाँच के साथ, ताकि "आगे" पर पुराना काम न दोहरे.
+  python3 tools/duet_thaila.py gora     → gora-geet-1.zip, gora-geet-2.zip (गोरा हट जा के 24 गीत, 12-12)
+  python3 tools/duet_thaila.py sookha <v192 commit>  → sookhe-arth-3.zip (बचे सूखे छंद; पहले gahrai_thaila.py चलता है)
+वापसी: gora → pari.py parakh/lagao (एक ही रचना gora-hat-ja में खंड जोड़ो, पन्नों से मिलाकर); sookha → gahrai.py lagao"""
+import subprocess, sys, zipfile
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
-import kist as T
-K, KK, paath, nf, R = T.K, T.KK, T.paath, T.nf, T.R
-JAANCH = (Path(__file__).parent / "duet_jaanch.txt").read_text(encoding="utf-8")
+R = Path(__file__).resolve().parent.parent; K = Path("/home/claude/kaam"); SHURU = "जय माँ हिंगलाज, जय माँ करणी, जय माँ आवड़।\n"
+# (नाम, कवि जैसा छपा, हमारे कवि कोश का नंबर ("" = पक्का नहीं), छपा पन्ना जहाँ शुरू)
+G = {1: [("गीत भरतपुर रो", "कविराजा बांकीदास", "4", 58), ("गीत नींबावतां रै महंत रो", "कविराजा बांकीदास", "4", 63), ("गीत मानसिंहजी रो (दूहो और गीत)", "कविराजा बांकीदास", "4", 76), ("गीत मानसिंहजी रा", "नाथूराम लाळस", "8", 77),
+         ("गीत मानसिंहजी रो", "नवलजी लाळस", "6", 78), ("मानसिंहजी रो गीत", "जवानजी आढ़ा", "20", 80), ("गीत नरसिंहगढ़ चैनसिंह रो", "बुधसिंह सिंढायच (मोगड़ा)", "55", 82), ("गीत बलवन्तसिंह हाडा रो", "दुर्गादत्त बारहठ (लोळावास)", "46", 90),
+         ("गीत सलूंबर रावत केसरीसिंह रो (दूहो और गीत)", "राघोदास सांदू (मिरगेसर)", "142", 92), ("गीत चांपावत अभैसिंह चिमनसिंह रो", "जादूराम आढ़ा (पांचेटिया)", "", 94), ("गीत चांपावत चिमनसिंह रो", "बुधजी आसिया", "11", 96), ("गीत डूंगजी रो (दूहा और गीत)", "गिरवरदान कविया", "36", 97)],
+     2: [("गीत भरतपुर रो (दूसरा)", "कविराजा बांकीदास", "4", 107), ("गीत आउवा रो", "तिलोकदान बारहठ", "52", 107), ("गीत आउवा रो", "बिसनदास (सूची में बिसनदान) बारहठ", "", 108), ("गीत आउवा खुसालसिंह रो", "सूर्यमल्ल मीसण", "130", 110),
+         ("गीत मानसिंहजी रो", "चिमनजी आढ़ा", "", 113), ("गीत मानसिंहजी रो", "गोपाळजी दधवाड़िया", "", 113), ("गीत मानसिंहजी रो", "चैनजी वणसूर", "", 114), ("गीत सेखावाटी रै सरदारां रो", "गोपाळदान खिड़िया", "", 115),
+         ("गीत चांपावत चिमनसिंह रो (दूसरा)", "बुधजी आसिया", "11", 119), ("गीत डूंगजी जवारजी रो: आगरा रै जुद्ध रो", "लिखमीदान ऊजळ", "", 119), ("गीत डूंगजी जवारजी रो (चार कवियों का मिलकर)", "गंगादान सांदू, जीवराज सांदू, भारतदान आसिया, गिरवरदान कविया", "", 120), ("गीत डूंगजी जवारजी रो", "बुधजी आसिया", "11", 122)]}
+SAN = SHURU + """यह नया काम है, नाम "गोरा हट जा, किस्त {n}"। शुरू करने की मेरी पूरी हाँ है। इस बातचीत का कोई पुराना काम (kaam, sookha, gahra) मत उठाना।
+
+किताब: "गोरा हट जा" (परम्परा), संपादक नारायणसिंह भाटी, राजस्थानी शोध संस्थान, चौपासनी, जोधपुर, 1956। संपादक की टीका ज्यों की त्यों लेने की अनुमति है।
+पन्ने का चित्र, cloud browser में: https://archive.org/download/dli.ernet.507112/page/n56_w1600.jpg
+चित्र का नंबर = छपा पन्ना - 2 (छपा पन्ना 58 = n56)।
+
+=== इस किस्त के 12 गीत
+{suchi}
+
+=== क्रम
+1. NIYAM.txt और NAMUNA.txt एक बार पूरा पढ़ो।
+2. एक गीत लो: उसके पन्ने बड़े करके पढ़ो, अर्थ लिखो, पन्ना फिर खोलकर पंक्ति-पंक्ति मिलाओ। फिर अगला गीत।
+3. सब एक ही फ़ाइल gora-{n}.txt में, गीत इसी सूची के क्रम से।
+4. हर 3 गीत पर: python3 jaanch.py gora-{n}.txt , और अब तक की फ़ाइल मुझे दे दो ताकि कुछ खोए नहीं। फिर बिना पूछे आगे चलो।
+
+=== इस किताब की ख़ास बातें
+- गीत अगले पन्ने पर भी चलता है। जहाँ "• • •" या नया शीर्षक आए, वहीं ख़त्म।
+{khas}
+- नाम के ऊपर † या ‡ हो तो नीचे की या किताब के अंत की टिप्पणी भी पढ़ो; जो कहे वह प्रसंग में आए।
+- सूची के बीच के पन्नों पर दूसरी रचनाएँ भी हैं। उन्हें लिखो मत; सिर्फ़ रिपोर्ट में नाम, कवि और छपा पन्ना बता दो।
+- पन्ने पर कवि का नाम सूची से अलग छपा हो तो पन्ने वाला लिखो और रिपोर्ट में बताओ।
+
+=== रफ़्तार
+एक समय में एक गीत। सहायक मत लगाओ, दो काम साथ मत चलाओ। सीमा आ जाए तो जितना हुआ उतनी फ़ाइल दे दो।
+पूरा होने पर gora-{n}.txt को gora-geet-{n}-natija.zip में दो, 5 पंक्ति की रिपोर्ट के साथ, और रुक जाओ।
+GitHub, वेबसाइट या मेरे किसी ऐप को मत छूना।
+"""
+KHAS = {1: "- गीत के नीचे छपी टीका हर छंद के लिए अलग अनुच्छेद में है (¤ या ••)। हर अनुच्छेद अपने छंद के नीचे \">\" में, ज्यों का त्यों। टीका अगले पन्ने पर भी चलती है। एक अनुच्छेद में दो छंद की बात हो तो पहले वाले के नीचे रखो और \"~\" में लिखो।",
+        2: "- ये गीत \"परिशिष्ट\" के हैं। जो पन्ने मैंने देखे (107, 113, 123) उन पर टीका नहीं छपी। टीका मिले तो \">\" में; न मिले तो \">\" पंक्ति मत बनाओ और अपना भावार्थ संपादक के नाम से मत लिखो। यहाँ सहारा कम है, इसलिए \"(पक्का नहीं)\" लिखने में झिझको मत।"}
+JAANCH = r'''"""python3 jaanch.py gora-1.txt : भेजने से पहले की जाँच (गिनती, ढाँचा, कठिन शब्द छंद में हैं या नहीं)"""
+import re, sys, unicodedata
+def vy(t):
+    t = unicodedata.normalize("NFD", t).replace("ळ", "ल").replace("ण", "न").replace("श", "स").replace("ष", "स"); return re.sub("[^\u0915-\u0939]", "", t)
+Z, o = [], []
+for no, l in enumerate(open(sys.argv[1], encoding="utf-8-sig"), 1):
+    l = l.strip()
+    if not l or l[0] in "#@": continue
+    if l[0] == "=":
+        a = l[1:].split("|"); Z.append((a[0], []))
+        if len(a) != 5: o.append(f"पंक्ति {no}: =नाम|छंद|कवि|नंबर|पन्ना, पाँच खाने चाहिए")
+    elif not Z: o.append(f"पंक्ति {no}: पहले = वाली पंक्ति चाहिए")
+    elif re.match(r"\d+\|", l): a = l.split("|"); Z[-1][1].append({"n": int(a[0]), "l": a[1:], "a": None, "t": 0})
+    elif not Z[-1][1]: o.append(f"पंक्ति {no}: इससे पहले कोई छंद नहीं")
+    elif l[0] == "&": Z[-1][1][-1]["a"] = l[1:].split("|")
+    elif l[0] == ">": Z[-1][1][-1]["t"] += 1
+    elif l[0] != "~": o.append(f"पंक्ति {no} समझ नहीं आई: {l[:50]}")
+for t, C in Z:
+    if [c["n"] for c in C] != list(range(1, len(C) + 1)): o.append(f"{t}: छंद के नंबर क्रम में नहीं")
+    for c in C:
+        w, a = f"{t} छंद {c['n']}", c["a"]
+        if any("{" in x for x in c["l"]): o.append(f"{w}: {{?}} है, एक बार और बड़ा करके देखो; तब भी न दिखे तो रहने दो और रिपोर्ट में लिखो")
+        if any(re.search("ल़|अै", x) for x in c["l"]): o.append(f"{w}: ल़ की जगह ळ, अै की जगह ऐ")
+        if not a or len(a) != 4: o.append(f"{w}: &भावार्थ|शब्द=अर्थ; …|विचार|प्रसंग, चार खाने चाहिए"); continue
+        if len(a[0]) < 40: o.append(f"{w}: भावार्थ बहुत छोटा")
+        for y in a[1].split(";"):
+            if "=" not in y: o.append(f"{w}: कठिन शब्द ऐसे: शब्द=अर्थ")
+            elif vy(y.split("=")[0]) not in vy(" ".join(c["l"])): o.append(f"{w}: शब्द “{y.split('=')[0].strip()}” छंद में नहीं")
+        if c["n"] == 1 and not a[3].strip(): o.append(f"{w}: पहले छंद पर प्रसंग ज़रूरी")
+        if "भजन" in " ".join(a): o.append(f"{w}: “भजन” शब्द नहीं")
+    if C and not any(c["a"] and len(c["a"]) > 2 and c["a"][2].strip() for c in C): o.append(f"{t}: एक भी विचार नहीं")
+    print(f"{t}: {len(C)} छंद, पंक्तियाँ {[len(c['l']) for c in C]}, टीका {sum(c['t'] for c in C)}")
+print("\n".join("  ✗ " + x for x in o) or "✓ ठीक")
+'''
 
 
-def rachna(i, H):
-    for n, L, m in K.chhand(i):
-        if len(L) > KK.LAMBA and not m and not paath.jodi(R, i, n) and len(paath.tukde(L)) < 2:
-            P, _ = T.bante(L, paath.ROW[i]["v"])
-            if P:
-                with contextlib.redirect_stdout(io.StringIO()): KK.baanto(str(i), str(n), ",".join(map(str, P)))
-                paath.jodi.cache_clear()
-    r = paath.ROW[i]; C = K.dohe(i); o = [f"=== {i} {r['t'][:80]} | {r['p'][:40]} | {r['v']}"]; g = T.gadya(i, 1500); o += [re.sub(r" … \(और.*", " …", g)] if g else []; n = 0
-    for k, L, m in C:
-        if m or T.sada_v(L) in H: continue
-        o.append(f"{k}| " + " / ".join(l.strip() for l in L)); n += 1
-    return ("\n".join(o), n) if n else ("", 0)
+def gora():
+    p = (R / "docs/dingal-granth/pari/prompt/4.1.md").read_text(encoding="utf-8"); niyam = p[p.index("## क. पढ़ना"):p.index("## ग.")].replace("## ", "=== ").replace("**", "")
+    niyam += """=== ग. ढाँचा (सिर्फ़ ये पंक्तियाँ; @ वाली पंक्तियाँ मैं ख़ुद लिख लूँगा)
+=रचना का नाम|गीत या दूहा|कवि|नंबर (सूची में हो तो, नहीं तो ख़ाली)|छपा पन्ना, जैसे 58-60
+1|पहली पंक्ति|दूसरी पंक्ति|तीसरी|चौथी
+&भावार्थ|शब्द=अर्थ; शब्द=अर्थ|विचार|प्रसंग
+~नोट (छपाई की भूल, पाठ-भेद, या टीका से अलग अर्थ)
+>नारायणसिंह भाटी, गोरा हट जा, पृ. 58|उनकी टीका ज्यों की त्यों
+दूहो और गीत साथ हों तो दूहा छंद 1, गीत उसके बाद; नंबर चलते रहें।
+कवि के मूल शब्द, चाहे कितने तीखे हों, जैसे छपे हैं वैसे ही। अपनी राय नहीं।
+"""
+    nam = "\n".join(l for l in (R / "docs/dingal-granth/pari/gora-hat-ja-1.txt").read_text(encoding="utf-8").splitlines() if l[:1] not in "@#")
+    for n, L in G.items():
+        s = "\n".join(f"{i}. {t} · {k} · शुरू छपा पन्ना {q} (n{q - 2})" + (f" · नंबर {kn}" if kn else " · नंबर ख़ाली छोड़ो") for i, (t, k, kn, q) in enumerate(L, 1))
+        with zipfile.ZipFile(K / f"gora-geet-{n}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("SANDESH.txt", SAN.replace("{n}", str(n)).replace("{suchi}", s).replace("{khas}", KHAS[n])); z.writestr("NIYAM.txt", niyam); z.writestr("jaanch.py", JAANCH); z.writestr("NAMUNA.txt", nam + "\n")
 
 
-def main(pehla, ek=100):
-    paath.load(R, T.kosh.LOC); H = T.samaan(); F, c, s, kul, W = [], [], 0, 0, []
-    for i, _ in list(T.kram()):
-        t, n = rachna(i, H)
-        if not n: continue
-        if c and (s + n > ek * 1.25 or sum(map(len, c)) + len(t) > 60000): F.append((c, s)); c, s = [], 0
-        c.append(t); s += n; kul += n; W.append(i)
-        if s >= ek: F.append((c, s)); c, s = [], 0
-    if c: F.append((c, s))
-    j, had = 0, 0
-    for a, (_, n) in enumerate(F, 1):
-        had += n
-        if had >= pehla: j = a; break
-    j = j or len(F); print(len(W), "रचनाएँ", kul, "छंद", len(F), "किस्तें; पहला हिस्सा 1 से", j, "=", sum(n for _, n in F[:j]), "छंद; सबसे बड़ी", max(n for _, n in F))
-    G = T.pakke_shabd(); namuna = []
-    for i, ks in ((4322, "1.5"), (4459, "3.1 3.12"), (4721, "1.5 1.9"), (4312, "1.8"), (5047, "2.4")):
-        D = {k: L for k, L, _ in K.dohe(i)}; B = {l[1:].split(":")[0].split("|")[0]: l for l in (R / f"data/kosh/bhav/{i}.txt").read_text(encoding="utf-8").splitlines() if l.startswith("#")}
-        for k in ks.split():
-            q = (B[k].split("|") + [""] * 4)[:5]; namuna.append(f"मूल: {' / '.join(D[k])}\n{k}|" + "|".join(q[1:]))
-    S = JAANCH.replace("{KUL}", str(kul)).replace("{FILE}", str(len(F))).replace("{J}", str(j)).replace("{JCH}", str(sum(n for _, n in F[:j]))).replace("{J1}", str(j + 1))
-    sandesh, niyam, py = S.split("\n@@@@\n")
-    Z = Path("/home/claude/kaam/duet3-kaam.zip")
-    with zipfile.ZipFile(Z, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("SANDESH.txt", sandesh); z.writestr("NIYAM.txt", niyam.replace("{NAMUNE}", "\n\n".join(namuna))); z.writestr("jaanch.py", py)
-        z.writestr("shabd-kosh.txt", "\n".join(f"{a}={b}" for a, b in sorted(G.items())))
-        for a, (c, n) in enumerate(F, 1): z.writestr(f"kaam-{a:02d}.txt", "\n\n".join(c) + "\n")
-    Path("/home/claude/kaam/duet3-sandesh.txt").write_text(sandesh, encoding="utf-8"); print(Z, Z.stat().st_size // 1024, "KB; शब्द", len(G))
+def sookha(c):
+    subprocess.run([sys.executable, str(R / "tools/gahrai_thaila.py")], check=True, cwd=R)
+    d = subprocess.run(["git", "diff", "-U0", f"{c}^", c, "--", "data/kosh/bhav"], capture_output=True, text=True, cwd=R).stdout; N, old, f = [], {}, ""
+    for l in d.splitlines():
+        if l.startswith("+++"): f, old = l.split("/")[-1], {}
+        elif l.startswith("-#"): old[l[2:].split("|")[0].split(":")[0]] = l[2:]
+        elif l.startswith("+#"):
+            k = l[2:].split("|")[0].split(":")[0]; q = l[2:].split("|")
+            if k in old and len(q) > 3 and q[3].strip() and 80 < len(q[1]) < 400: N.append(f"रचना {f[:-4]}, छंद {k}\nपहले: {old[k]}\nअब: {l[2:]}")
+    N = N[::max(1, len(N) // 14)][:14]; assert N
+    a = zipfile.ZipFile(K / "duet-gahrai-auzar.zip"); kist = sum(x.startswith("sookha-") for x in a.namelist())
+    with zipfile.ZipFile(K / "sookhe-arth-3.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for x in a.namelist():
+            t = a.read(x).decode()
+            if x == "NAMUNE.txt": t = "असली नमूने: पहले का अर्थ, और गहरा करने के बाद\n\n" + "\n\n".join(N) + "\n"
+            if x == "SANDESH.txt":
+                i, j = t.index("यह नया काम है"), t.index("काम: राजस्थानी"); t = t[:i] + 'यह नया काम है, नाम "सूखे अर्थ, हिस्सा 3"। शुरू करने की मेरी पूरी हाँ है। इस ZIP को नए ख़ाली फ़ोल्डर में खोलो, पुराने थैले की फ़ाइलों से मत मिलाओ। रघुनाथ रूपक या कोई और पुराना काम अभी मत उठाना।\n\n' + t[j:]
+                i, j = t.index("- हिस्सा 1 (अभी)"), t.index("- मैं \"रुको\""); t = t[:i] + f"- सब {kist} किस्त पूरी होते ही: python3 kaam.py zip 1 {kist} gahra-hissa-3.zip , वह ZIP मुझे दो और रुक जाओ।\n- हर 2 किस्त पर अब तक की ZIP दे दो (जैसे python3 kaam.py zip 1 2 gahra-3-ab-tak.zip), ताकि कुछ खोए नहीं; फिर बिना पूछे आगे चलो।\n" + t[j:]
+            z.writestr(x, t)
 
 
-if __name__ == "__main__": main(int(sys.argv[1]), *map(int, sys.argv[2:]))
+if __name__ == "__main__": K.mkdir(exist_ok=True); gora() if sys.argv[1] == "gora" else sookha(sys.argv[2])
