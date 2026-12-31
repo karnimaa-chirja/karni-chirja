@@ -265,7 +265,7 @@ var CH = lamba ? .25 : V.length > 2 ? .17 : .23, KRM = lamba || V.length < 3 ? "
 var LK = {
 mahal: function () { // v202: नया राज-झरोखा, भीतर दर्शन
 rang(["#A3232B", "#6E1018", "#3E0A0F"], .32); if (S.chowk) { x.globalAlpha = .1; x.drawImage(S.chowk, W / 2 - 620, H * .3 - 620, 1240, 1240); x.globalAlpha = 1; }
-var im = S.mahal, h = lamba ? 1090 : bahut || m.tp && V.length > 2 ? 600 : 760, w = h * im.width / im.height * 1.06, X = W / 2 - w / 2, y = 26, a = X + w * .15, b = y + h * .245, c = w * .7, d = h * .6; x.save(); x.beginPath(); x.moveTo(a, b + d); x.lineTo(a, b + c * .34); x.quadraticCurveTo(a, b, W / 2, b); x.quadraticCurveTo(a + c, b, a + c, b + c * .34); x.lineTo(a + c, b + d); x.closePath(); x.clip(); x.fillStyle = "#1A0A08"; x.fillRect(a, b, c, d);
+var im = S.mahal, h = lamba ? 1090 : V.length > 1 || m.jh ? 600 : 760, w = h * im.width / im.height * 1.06, X = W / 2 - w / 2, y = 26, a = X + w * .15, b = y + h * .245, c = w * .7, d = h * .6; x.save(); x.beginPath(); x.moveTo(a, b + d); x.lineTo(a, b + c * .34); x.quadraticCurveTo(a, b, W / 2, b); x.quadraticCurveTo(a + c, b, a + c, b + c * .34); x.lineTo(a + c, b + d); x.closePath(); x.clip(); x.fillStyle = "#1A0A08"; x.fillRect(a, b, c, d);
 if (P.k === "thumb") { var z = d * 16 / 9; thumb(W / 2 - z / 2, b, z); } else dhako(P.im, a, b, c, d, P.k === "maa" ? .4 : .12); x.restore(); chhaya(26, 12); x.drawImage(im, X, y, w, h); saaf(); shrey(y + h - 6);
 bharo(likh(KRM.replace("up by nam", "up nam by"), { up: [38, "#F3C980", "Y"], nam: [62, "#FFDF94", "Y"], by: [36, "#F3C980", "Y"], v: [45, "#FFFDF8", "S", 600], tr: [49, "#FFD95A", "S", 700], jh: [38, "#FFFDF8", "S", 500] }), y + h + 14, H - 274, W - 120, { mx: 1.35 }); pair("#FFD95A", "#FFFDF8");
 },

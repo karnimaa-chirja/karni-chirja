@@ -1133,6 +1133,11 @@
         "type": 301
       },
       {
+        "source": "/kalakar/abhaygadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/bhagatkhetaram{,/**}",
         "destination": "/kalakar/",
         "type": 301
@@ -1149,11 +1154,6 @@
       },
       {
         "source": "/kalakar/bhawanidancharan{,/**}",
-        "destination": "/kalakar/",
-        "type": 301
-      },
-      {
-        "source": "/kalakar/brijrajdangadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },
@@ -1244,6 +1244,11 @@
       },
       {
         "source": "/kalakar/niratlimbani{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/parsotampurigoswami{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },

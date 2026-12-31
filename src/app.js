@@ -2009,8 +2009,8 @@
   });
   // साथ चलता प्लेयर: प्लेयर खुला हो तो साइट के अंदर के लिंक पर पूरा पेज रीलोड नहीं, सिर्फ़ #app बदलता है
   function softGo(url, push) {
-    return fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
-      var d = new DOMParser().parseFromString(h, "text/html"), na = d.getElementById("app"), oa = document.getElementById("app");
+    pothiKhul(); return fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      pothiBand(); var d = new DOMParser().parseFromString(h, "text/html"), na = d.getElementById("app"), oa = document.getElementById("app");
       if (!na || !oa) throw 0;
       if (push) history.pushState({ soft: 1 }, "", url);
       document.title = d.title;
@@ -2587,6 +2587,48 @@ function arRang() { [].forEach.call(document.querySelectorAll(".arp"), function 
       if (A) likho("आवाज़", (/^blob/.test(A.currentSrc) ? "टुकड़ों में" : "सीधे") + ", " + Math.round(A.currentTime) + " सेकंड पर" + (A.buffered.length ? ", " + Math.round(A.buffered.end(A.buffered.length - 1)) + " तक उतरी" : ""));
     }, 1000);
   })();
+  /* v202: "राह": यह फ़ोन कहाँ ज़्यादा जाता है, सिर्फ़ इसी फ़ोन में रहे (कहीं नहीं भेजा जाता). उसी से मुख्य पेज अपने-आप ढलता है:
+     ज़्यादा खुली चीज़ें टॉप ट्रेंडिंग में "आपकी राह" बनकर ऊपर; जो हिस्सा कभी न खुला वह छोटा (एक दबाव पर पूरा); क्रम कभी नहीं बदलता */
+  (function () {
+    function kism(p) { return /^\/(c|special|jagran|bhav|chirja)\//.test(p) ? "chirja" : /^\/mata\//.test(p) ? "maa" : /^\/kalakar\//.test(p) ? "gayak" : /^\/samaj\//.test(p) || /^\/kosh\/kavi\//.test(p) ? "kavi" : /^\/(sahitya|kosh|vishay)\//.test(p) ? "pothi" : ""; }
+    var R; try { R = JSON.parse(store.get("raah", "")); } catch (e) {} if (!R || !R.p || !R.k) R = { p: {}, k: {}, g: 0 };
+    var u = location.pathname, k = kism(u), H = document.querySelector("[data-home]"), aaj = Math.floor(Date.now() / 864e5);
+    if (H) R.g++; else if (k) {
+      R.k[k] = (R.k[k] || 0) + 1; var h = document.querySelector("#app h1"), n = h && h.textContent.trim();
+      if (n && u.split("/").length > 3) { var o = R.p[u] || [0, "", 0]; R.p[u] = [Math.min(99, o[0] + (o[2] === aaj ? .34 : 1)), n.slice(0, 60), aaj]; } // एक दिन में बार-बार खोलना एक आदत नहीं
+      var L0 = Object.keys(R.p); if (L0.length > 60) L0.sort(function (a, b) { return vazan(a) - vazan(b); }).slice(0, 20).forEach(function (x) { delete R.p[x]; });
+    }
+    function vazan(x) { return R.p[x][0] * Math.pow(.97, aaj - R.p[x][2]); } // पुरानी आदत धीरे-धीरे हल्की
+    if (H || k) store.set("raah", JSON.stringify(R)); if (!H) return;
+    var T = document.getElementById("trend"), A = Object.keys(R.p).filter(function (x) { return vazan(x) >= 1.6; }).sort(function (a, b) { return vazan(b) - vazan(a); }).slice(0, 12);
+    if (T && A.length >= 3 && !T.querySelector('[data-chn="raah"]')) {
+      var c = T.querySelector(".chn"), P = document.createElement("div"); P.setAttribute("data-chp", "raah"); P.hidden = true;
+      P.innerHTML = '<div class="hs psd">' + A.map(function (x, i) { return '<a href="' + esc(x) + '"><i class="tkn">' + (i + 1) + '</i><b>' + esc(R.p[x][1]) + '</b><small>आप यहाँ ज़्यादा आते हैं</small></a>'; }).join("") + '</div>';
+      c.insertAdjacentHTML("beforeend", '<button type="button" role="tab" data-chn="raah" aria-selected="false">आपकी राह</button>'); T.appendChild(P);
+    }
+    var kul = Object.keys(R.k).reduce(function (a, x) { return a + R.k[x]; }, 0); if (R.g < 8 || kul < 15) return;
+    function chhota(sir, B) { if (!sir || B.length < 2) return; var b = document.createElement("button"); b.type = "button"; b.className = "kamb"; b.textContent = "और दिखाएँ"; B.slice(1).forEach(function (x) { x.classList.add("kam"); }); B[0].insertAdjacentElement("afterend", b); b.onclick = function () { B.forEach(function (x) { x.classList.remove("kam"); }); b.remove(); }; }
+    function aage(q) { var s = H.querySelector(q), B = []; if (s) for (var x = s.nextElementSibling; x && !/\b(bsh|ptt|foot|kdo)\b/.test(x.className) && x.tagName !== "FOOTER"; x = x.nextElementSibling) B.push(x); return [s, B]; }
+    if (!R.k.gayak) { var g = aage(".gyk .bsh"); chhota(g[0], g[1].filter(function (x) { return !/gyn/.test(x.className); })); }
+    if (!R.k.pothi) { var q = aage(".bsh.b-oont"); chhota(q[0], q[1]); }
+  })();
+  /* v202: रुकना पड़े तो पोथी खुलती दिखे. सिर्फ़ तब, जब पन्ना आधे सेकंड में न आए; नेट न हो तो साफ़ बात */
+  function pothiKhul() {
+    if (window.__kcPK) return; window.__kcPK = setTimeout(function () {
+      var d = document.createElement("div"); d.className = "pkh noprint"; d.setAttribute("role", "status"); d.innerHTML = '<div class="pkb"><i></i><i></i><i></i><i></i><i></i></div><b>पोथी खुल रही है…</b>'; document.body.appendChild(d);
+      window.__kcPK = setTimeout(function () { var b = d.querySelector("b"); if (b) b.textContent = navigator.onLine === false ? "इंटरनेट नहीं है, जुड़ते ही खुलेगी" : "नेट धीमा है, बस आ ही गई…"; window.__kcPK = setTimeout(pothiBand, 12000); }, 6000);
+    }, 550);
+  }
+  function pothiBand() { clearTimeout(window.__kcPK); window.__kcPK = 0; [].forEach.call(document.querySelectorAll(".pkh"), function (x) { x.remove(); }); }
+  pothiBand();
+  if (!window.__kcRaah) { window.__kcRaah = 1; // एक ही बार, चाहे app.js की पीढ़ी बदले
+    window.addEventListener("pageshow", pothiBand); window.addEventListener("pagehide", pothiBand);
+    var andar = function (e) { var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href"); if (!a || a.target || a.hasAttribute("download") || !/^\/(?!\/)/.test(h) || /\.\w+($|[?#])/.test(h)) return ""; h = h.split("#")[0]; return h && h !== location.pathname + location.search ? h : ""; };
+    document.addEventListener("click", function (e) { if (!e.button && !e.ctrlKey && !e.metaKey && andar(e)) setTimeout(function () { if (!e.defaultPrevented) pothiKhul(); }, 0); }); // जिसने लिंक ख़ुद सँभाला, वहाँ नहीं
+    var chhua = 0; document.addEventListener("touchstart", function (e) { var h = andar(e), c = navigator.connection; clearTimeout(chhua); if (!h || c && c.saveData) return; chhua = setTimeout(function () { if (document.querySelector('link[rel=prefetch][href="' + h + '"]')) return; var l = document.createElement("link"); l.rel = "prefetch"; l.href = h; document.head.appendChild(l); }, 70); }, { passive: true }); // उँगली रखते ही पन्ना चल पड़े; सरकाने पर नहीं
+    document.addEventListener("touchmove", function () { clearTimeout(chhua); }, { passive: true });
+  }
+  document.documentElement.classList.toggle("halka", (navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 8) <= 4 && (navigator.deviceMemory || 4) <= 3 || !!(navigator.connection && navigator.connection.saveData)); // साधारण फ़ोन: परछाईं, धुंध और हलचल कम
   /* v74: बिना नेट वाला सामान (sw.js, क़रीब 200 KB) उसी फ़ोन में जो रुके: 15 सेकंड देखे, दूसरा पेज खोले या पहले आ चुका हो. एक झलक देखकर जाने वाले पर ख़र्च नहीं */
   function swChalu() {
     if (swChalu.h || !("serviceWorker" in navigator)) return; swChalu.h = 1;

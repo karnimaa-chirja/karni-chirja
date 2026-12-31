@@ -1000,7 +1000,7 @@ APPSV = '<button class="appsv noprint" type="button" data-inst><span class="n">'
 KHOJ = ('<div class="khoj"><button class="usbig" type="button" aria-label="सब में खोजें"><span class="ui">' + ui.ic("search") + '</span><span class="tw" id="tw">माँ की आराधना खोजें…</span></button><button class="kmic" type="button" aria-label="बोलकर खोजें">' + ui.ic("mic") + '</button>'
         f'<form class="nb3" id="nf" action="/chirja/"><input id="ni" aria-label="चिरजा नंबर, 1 से {len(D)}" name="n" type="number" inputmode="numeric" min="1" max="{len(D)}" placeholder="नंबर"><button>खोलें</button></form></div>')
 _sec = lambda t, u="", x="": f'<div class="sech"><h2>{t}</h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'
-_bsec = lambda k, t, u="", x="": f'<div class="bsh"><h2><img src="/img/roop/pt-{k}.webp" alt="" width="640" height="214" loading="lazy" decoding="async"><b>{t}</b></h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'  # v202: बड़ी धरोहर पट्टी
+_bsec = lambda k, t, u="", x="": f'<div class="bsh b-{k}"><h2><img src="/img/roop/pt-{k}.webp" alt="" width="640" height="214" loading="lazy" decoding="async"><b>{t}</b></h2>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'  # v202: बड़ी धरोहर पट्टी
 HOMESX = f"चिरजा गाते-गाते बोल भूल जाएँ, तो अब हर शब्द आपके फ़ोन में है।\n\n• {len(D)} चिरजाएँ, पूरे बोल के साथ\n• गायक गाए और पंक्ति साथ-साथ चले\n• हर माँ की चिरजाएँ अलग, {len(ALLB):,} वीडियो\n• हरिरस, देवियांण और पुराने कवियों की वाणी, सरल अर्थ के साथ"  # v158: शेयर का संदेश
 # v180: मुख्य पेज के हिस्से. हर पट्टी डेटा से: नई चिरजा, नया ग्रंथ या नया कवि जुड़े तो यहाँ भी अपने-आप
 _chh = lambda t, u="", x="सब": f'<div class="ptt"><h3>{t}</h3>' + (f'<a href="{u}">{x} ›</a>' if u else "") + '</div>'  # छोटा शीर्षक
@@ -1352,6 +1352,7 @@ def lastmod(u):
     return d_site
 import feed; feed.likho(OUT, ROOT, SITE, NAME)  # v140: नई और बदली रचनाओं की फ़ीड
 import khula; khula.bharo(OUT)  # v202: सीधे खुली पुस्तकें
+import google_pannen; google_pannen.bharo(OUT)  # v202: जिस पेज पर Google वाली जानकारी कम हो
 import sitemap; sitemap.likho(OUT, ROOT, SITE, urls, lastmod)  # v89: भागों में, हर पेज की सच्ची तारीख़; और IndexNow की चाबी
 # v74: भारी फ़ोल्डर किसी बॉट के काम के नहीं. _BB वाले बॉट सिर्फ़ डेटा खींचते हैं, पाठक नहीं लाते; Google, Bing, ChatGPT-खोज, Perplexity, WhatsApp/Facebook की झलक पहले जैसी
 _BB = "AhrefsBot SemrushBot MJ12bot DotBot BLEXBot DataForSeoBot PetalBot Bytespider SeekportBot serpstatbot Barkrowler ZoominfoBot Amazonbot meta-externalagent ImagesiftBot GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended cohere-ai cohere-training-data-crawler Diffbot omgili omgilibot FacebookBot img2dataset AI2Bot Timpibot HTTrack WebCopier WebZIP SiteSnagger TeleportPro WebStripper Offline Scrapy".split()  # v140: AI को सिखाने और पूरी साइट उतारने वाले भी; खोज वाले (Googlebot, Bingbot, OAI-SearchBot) खुले
