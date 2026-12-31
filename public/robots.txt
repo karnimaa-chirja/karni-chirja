@@ -46,6 +46,7 @@ Disallow: /audio/
 Disallow: /khoj/
 Disallow: /vid/
 Disallow: /chh/
+Disallow: /sah/
 Disallow: /more/
 Disallow: /patti/
 Disallow: /samay/
