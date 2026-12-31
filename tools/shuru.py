@@ -142,7 +142,7 @@ def dikhao():
     import importlib.util as u; K = [a for a, b in (("Pillow", "PIL"), ("playwright", "playwright"), ("fonttools", "fontTools"), ("reportlab", "reportlab"), ("numpy", "numpy")) if re.search(rf"^\s*(import|from) .*\b{b}\b", "\n".join(f.read_text(encoding="utf-8") for f in (R / "tools").glob("*.py")), re.M) and not u.find_spec(b)] + ([] if u.find_spec("brotli") else ["brotli"])  # brotli: build में woff2 अक्षर खोलने को (v133)
     if K: print("\n⚠ यहाँ नहीं है, पहले लगाओ: pip install --break-system-packages " + " ".join(K))
     print("""
-नया खाता हो तो सबसे पहले: docs/HAWALA.md, फिर docs/arth-gahrai.md (अर्थ कितने गहरे हों, नमूनों के साथ).
+नया खाता हो तो सबसे पहले: docs/HAWALA-CLAUDE2.md का पहला हिस्सा (ताज़ा हैंडओवर), फिर docs/HAWALA.md, फिर docs/arth-gahrai.md (अर्थ कितने गहरे हों, नमूनों के साथ).
 काम का चक्कर: kist.py lao 150 → पूरी रचना पढ़कर लिखो → kist.py lagao <फ़ाइल> (परखता और सहेजता है) → kist.py pakka "<बात>" "<पता>|<पाठ>" (पीछे build, जाँच, redesign) → अगली किस्त
 दूसरा काम हो तो: shuru.py lo → build.py → check_site.py ("✓ सब ठीक") → commit → git push origin HEAD:redesign → shuru.py ho-gaya "<बात>"
 औज़ार: docs/AUZAR.md पढ़ो (कौन-सा काम किस औज़ार से, अच्छा अर्थ कैसा, कौन-सी गलती हो चुकी); अपना नया तरीका मत बनाओ. ढूँढो: python3 tools/auzar.py <शब्द>
