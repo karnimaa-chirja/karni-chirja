@@ -30,6 +30,12 @@ def lagao(o, naam, W, D):
         t, r, b, l = (round(x * s / 100) for x, s in ((k[1], h), (100 - k[0] - k[2], w), (100 - k[1] - k[3], h), (k[0], w))); print(f'.{naam}{{border-style:solid;border-width:{t // 2}px {r // 2}px {b // 2}px {l // 2}px;border-image:url({u}) {t} {r} {b} {l} fill / 1 / 0 stretch}}  /* नाम जितना लंबा, पट्टी उतनी */')
     elif k: print(f'.{naam}{{position:relative;aspect-ratio:{w}/{h};background:url({u}) center/100% 100% no-repeat}}\n.{naam}>*{{position:absolute;left:{k[0]}%;top:{k[1]}%;width:{k[2]}%;height:{k[3]}%}}  /* पाठ या फ़ोटो की जगह; "ख़ाली" मेहराब में फ़ोटो पीछे (z-index:-1) */')
     else: print(f'<img src="{u}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">')
+def khali(i):
+    """बीच की पारदर्शी जगह: [बाएँ, ऊपर, चौड़ाई, ऊँचाई] प्रतिशत में; बीच भरा हो तो None"""
+    import numpy as np; from scipy import ndimage as nd
+    a = np.array(i)[..., 3]; h, w = a.shape; L, _ = nd.label(a < 128); k = L[h // 2, w // 2]
+    if not k: return None
+    y, x = np.where(L == k); return [round(100 * float(v), 1) for v in (x.min() / w, y.min() / h, (x.max() + 1 - x.min()) / w, (y.max() + 1 - y.min()) / h)]
 def jodo(f, kat, naam, D):
     import numpy as np; i = Image.open(f).convert("RGBA"); a = np.array(i)
     if a[..., 3].min() > 250:  # सफ़ेद पृष्ठभूमि: किनारे से जुड़ा सफ़ेद हटाओ
@@ -38,7 +44,7 @@ def jodo(f, kat, naam, D):
     a = np.array(i); L, n = nd.label(a[..., 3] > 8); g = nd.sum(a[..., 3] > 8, L, range(1, n + 1)); a[..., 3] = np.where(np.isin(L, 1 + np.flatnonzero(g > max(g) * .002)), a[..., 3], 0); m = np.median(a[..., 3][a[..., 3] > 200]); a[..., 3] = np.clip((a[..., 3].astype(float) - 10) * 255 / (m - 12), 0, 255).astype("uint8"); a[a[..., 3] == 0] = 0; i = Image.fromarray(a)
     i = i.crop(i.getbbox()); assert kat in D["shreni"], f"श्रेणी इनमें से: {', '.join(D['shreni'])}"
     n = max([int(o["id"].split("-")[1]) for o in D["cheez"] if o["shreni"] == kat] + [0]) + 1; q = f"{kat}-{n:02d}"; p = S / f"chitr/{q}.webp"; i.save(p, "WEBP", quality=92, method=6); m = max(i.size)
-    D["cheez"].append({"id": q, "naam": naam, "shreni": kat, "w": i.width, "h": i.height, "kb": round(p.stat().st_size / 1024, 1), "rang": [], "khali": None, "chadar": Path(f).name, "jagah": None, "darja": "क" if m >= 260 else "ख" if m >= 150 else "ग", "chaudai_px": i.width // 2}); D["shreni"][kat]["ginti"] += 1; rakho(D); print(q, i.size)
+    D["cheez"].append({"id": q, "naam": naam, "shreni": kat, "w": i.width, "h": i.height, "kb": round(p.stat().st_size / 1024, 1), "rang": [], "khali": khali(i), "chadar": Path(f).name, "jagah": None, "darja": "क" if m >= 260 else "ख" if m >= 150 else "ग", "chaudai_px": i.width // 2}); D["shreni"][kat]["ginti"] += 1; rakho(D); print(q, i.size)
 def pustika(o, D):
     """हर श्रेणी का एक इकट्ठा चित्र + सूची: कम फ़ाइलें, जल्दी खुले"""
     import shutil; o = Path(o); (o / "c").mkdir(parents=True, exist_ok=True); (o / "mool").mkdir(exist_ok=True); L = []
