@@ -383,6 +383,7 @@
 - [चारण पत्रिका के कवि (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/charan-patrika-kavi/)
 - [चारण पत्रिका के गुजराती कवि (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/charan-patrika-gujarati/)
 - [झीमा चारणी के दोहे (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/jhima-dohe/)
+- [गोरा हट जा (अलग-अलग कवि)](https://karni-chirja.web.app/sahitya/anek-kavi/gora-hat-ja/)
 - [शिव वंदना (प्रवीण सागर)](https://karni-chirja.web.app/sahitya/pravin-sagar/shiv-vandana/)
 - [झरोंखे दृग लायके (प्रवीण सागर)](https://karni-chirja.web.app/sahitya/pravin-sagar/jharokhe-drag/)
 - [ચારણ-કન્યા (झवेरचंद मेघाणी)](https://karni-chirja.web.app/sahitya/meghani-zaverchand/charan-kanya/)

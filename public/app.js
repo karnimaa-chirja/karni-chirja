@@ -581,7 +581,7 @@ rakho("full", '<h3 class="ugh" id="us6">रचनाओं और लेखो�
 setTimeout(function () { var j = out.querySelector("[data-j]"), u = document.getElementById("us6"); if (j) j._L = function () { return d.J.map(li).join(""); }; if (jao && u) u.scrollIntoView({ block: "start" }); }, 30);
 });
 }
-function pbtn(m) { return '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>' + (m || "1,615 रचनाओं, लेखों और अर्थों के हर शब्द में") + '</small></span><i class="cv">›</i></button>'; }
+function pbtn(m) { return '<button type="button" class="card srow gkh" data-gkh=""><span class="n">' + ic("book") + '</span><span class="ax"><b>पूरे पाठ में भी खोजें</b><small>' + (m || "1,616 रचनाओं, लेखों और अर्थों के हर शब्द में") + '</small></span><i class="cv">›</i></button>'; }
 function run() {
 clearTimeout(t); var q = inp.value.trim(); if (!q) { blank(); return; } if (q === last) return;
 delete KHC[ab]; last = q; N = {}; if (!out.querySelector("[data-h]")) khane(); o.scrollTop = 0; out.setAttribute("data-wait", "");
@@ -608,6 +608,7 @@ if (fl.length) hf.innerHTML = '<div class="sech"><h2>मेरी पसंद</
 return '<li><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="n">' + ic(/^\/c\//.test(f.u) ? "diya" : /^\/sahitya\//.test(f.u) ? "book" : "books") + '</span><span><span class="t">' + esc(f.t || f.u) + '</span><span class="tags">' + esc(f.s || "") + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>'; }
 }
 docOn("click", function (e) { var b = e.target.closest && e.target.closest(".usb,.usbig,.kmic"); if (b) { e.preventDefault(); openSearch("", b.classList.contains("kmic")); } });
+docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-ndr]"); if (b) { var t = new Date(); copyText(b.getAttribute("data-ndr") + " (देखा: " + t.getDate() + "-" + (t.getMonth() + 1) + "-" + t.getFullYear() + ")").then(function () { toast("संदर्भ कॉपी हो गया"); }); } }); // v199
 if (!SRC) [].forEach.call(document.querySelectorAll(".kmic"), function (b) { b.remove(); });
 var WASVG = ic("wa"), SHQ = null;
 function copyText(t) {

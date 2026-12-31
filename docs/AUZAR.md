@@ -243,6 +243,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/sahitya_milan.py`: साहित्य के वीडियो छाँटना और जोड़ना (v75): YouTube API से आई कच्ची सूचियाँ → data/sahitya-video.json, और माँ की कथाएँ (v76) → data/maa-katha.json
 - `tools/sajavat.py`: सजावट की खुली फ़ोटो (Action "चुनी फ़ोटो लाओ" से) → assets/img/page/<पेज>.jpg (2:1) और श्रेय data/photo/sajavat.json
 - `tools/samagam_jaanch.py`: v114 — charans.org का आज का पाठ हमारे डेटा से मिलाओ (GitHub Action से चलता है; .github/workflows/samagam.yml).
+- `tools/sandarbh.py`: संदर्भ (v199): हर रचना कहाँ से ली गई, सब पेजों पर एक ही ढाँचे में. नियम docs/SANDARBH.md
 - `tools/sangrah.py`: v70 — संग्रह: पुराने कवियों का मूल पाठ, विषय, चारण समाज, और सबका आपसी जुड़ाव.
 - `tools/saral.py`: सरल अर्थ और कठिन शब्द (v96): data/sangrah/bhav/<कवि>/<रचना>.txt → हर छंद के ठीक नीचे, खुले हुए.
 - `tools/shabd_faisla.py`: कोश से पक्के हुए कठिन शब्द हमारे अर्थ में लगाना (v184). मूल पाठ को छूता ही नहीं: सिर्फ़ data/kosh/bhav और data/sangrah/bhav.

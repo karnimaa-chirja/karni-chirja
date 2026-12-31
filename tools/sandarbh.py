@@ -9,23 +9,28 @@ from collections import defaultdict
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; e = html.escape
 PRATI = json.loads((ROOT / "data/sandarbh/pratiyan.json").read_text(encoding="utf-8"))["और_प्रतियाँ"]; SITE = "https://karni-chirja.web.app"; U = "/sahitya/sandarbh/"
+PANNE = json.loads((ROOT / "data/sandarbh/panne.json").read_text(encoding="utf-8"))
 JIG = "चारण साहित्य का इतिहास, भाग 2"
 def panna(r, m=None):
     """छपा पन्ना: खंड का अपना, नहीं तो पुस्तक का, नहीं तो नोट में लिखा"""
-    p = r.get("पुस्तक") or {}; x = (m or {}).get("पन्ना") or p.get("पन्ना", "")
+    p = r.get("पुस्तक") or {}; k = f'{r["कवि"]}/{r["id"]}'; x = (m or {}).get("पन्ना") or PANNE["गीत"].get(k, {}).get(str((m or {}).get("गीत_अंक"))) or p.get("पन्ना", "") or PANNE["रचना"].get(k, "") or ("हर गीत के साथ लिखे हैं" if k in PANNE["गीत"] else "")
     if not x and (z := re.search(r"पन्न(?:ा|े) ((?:अंक |गुजराती )?[^।]*?\d[^।]*)।", p.get("नोट", ""))) and "इस प्रति में नह" not in z[1]: x = z[1]
     return x.replace(" से हैं", "").strip()
+def prpn(x): return x if "हर गीत" in x else f"पृ. {x}"
 def darja(r):
     """भरोसा, तीन दर्जे (docs/SANDARBH.md): डेटा से निकलता है, हाथ से नहीं"""
     p = r.get("पुस्तक")
-    if p: return "छपी पुस्तक के पन्ने से मिलाया" if panna(r) else "छपी पुस्तक से पढ़ा; पन्ने का नंबर जोड़ना बाकी"
+    if r.get("घेराव"): return "छपे पन्ने से दो बार मिलाया"
+    if p: return "छपी पुस्तक से पढ़ा; पन्ना साथ लिखा है" if panna(r) else "छपी पुस्तक से पढ़ा; पन्ने का नंबर जोड़ना बाकी"
     return "संग्रह से लिया; छपी पुस्तक से मिलाना बाकी"
-def pustak(p, pn=""): return ", ".join(x for x in (f'“{p["नाम"].strip("“”")}”' if "“" not in p["नाम"] else p["नाम"], f'सं. {p["संपादक"]}' if p.get("संपादक") else "", p.get("प्रकाशक", ""), str(p["साल"]), f"पृ. {pn}" if pn else "") if x)
+def pustak(p, pn=""): return ", ".join(x for x in (f'“{p["नाम"].strip("“”")}”' if "“" not in p["नाम"] else p["नाम"], f'सं. {p["संपादक"]}' if p.get("संपादक") else "", p.get("प्रकाशक", ""), str(p["साल"]), prpn(pn) if pn else "") if x)
+def gin(n): return f"{n} रचना{'एँ' if n > 1 else ''}"
 def bhejne(r): return ", ".join(r.get("भेजा", [])[:2])
 def pankti(r, m=None):
     """रचना के नाम के नीचे, हमेशा दिखने वाली एक पंक्ति"""
     p = r.get("पुस्तक"); pn = panna(r, m)
-    t = (f'{p["नाम"].split(" (")[0]}' + (f', सं. {p["संपादक"].split(",")[0]}' if p.get("संपादक") else "") + f', {p["साल"]}' + (f', पृ. {pn}' if pn and len(pn) < 24 else "")) if p else "charans.org का संग्रह" + (f' ({bhejne(r)})' if bhejne(r) else "")
+    t = (f'{p["नाम"].split(" (")[0]}' + (f', सं. {p["संपादक"].split(",")[0]}' if p.get("संपादक") else "") + f', {p["साल"]}' + (f', {prpn(pn)}' if pn and len(pn) < 24 else "")) if p else "charans.org का संग्रह" + (f' ({bhejne(r)})' if bhejne(r) else "")
+    if p and not pn and (m or {}).get("गीत"): t += f', गीत {m["गीत"]}'
     return f'<p class="skr ndr"><b>कहाँ से:</b> {e(t)}</p>'
 def uddharan(kavi, naam, p, pn, u): return f'{kavi}, “{naam}”. ' + (pustak(p, pn) if p else "charans.org का संग्रह") + f'. करणी माँ की चिरजाएँ, {SITE}{u}'
 def dibba(r, kavi, u):
@@ -59,16 +64,16 @@ def pej(put, RC, KV, base, extra=()):
         p = r.get("पुस्तक")
         if p: G[p["नाम"].split(" (")[0].split(", वर्ष")[0].split(", अंक")[0]].append(r)
         else: nahi.append(r)
-    ek = lambda r: f'<a class="chip" href="{base(r)}">{e(r["शीर्षक"])}' + (f' <small>पृ. {e(panna(r))}</small>' if panna(r) and len(panna(r)) < 16 else "") + '</a>'
+    ek = lambda r: f'<a class="chip" href="{base(r)}">{e(r["शीर्षक"])}' + (f' <small>{e(prpn(panna(r)))}</small>' if panna(r) and len(panna(r)) < 16 else "") + '</a>'
     def kitab(n, L):
         p = L[0]["पुस्तक"]; s = sorted({str(x["पुस्तक"]["साल"]) for x in L})
-        return f'<details class="kdx"><summary>{e(n.strip("“”"))} <small>{len(L)} रचनाएँ</small></summary><p class="ndp">' + e("; ".join(x for x in (f'संपादक {p["संपादक"]}' if p.get("संपादक") else "संपादक का नाम पता नहीं", p.get("प्रकाशक", ""), ", ".join(s)) if x)) + '</p><div class="chips wrapc">' + "".join(map(ek, L)) + '</div></details>'
+        return f'<details class="kdx"><summary>{e(re.sub("[“”]", "", n))} <small>{gin(len(L))}</small></summary><p class="ndp">' + e("; ".join(x for x in (f'संपादक {p["संपादक"]}' if p.get("संपादक") else "संपादक का नाम पता नहीं", p.get("प्रकाशक", ""), ", ".join(s)) if x)) + '</p><div class="chips wrapc">' + "".join(map(ek, L)) + '</div></details>'
     H = defaultdict(list)
     for k, L in PRATI.items():
         for a, b, c, d, s, _ in L:
             if a == "हस्तप्रति": H[b, s.split(", पृ.")[0]].append((k, c))
     NM = {f'{r["कवि"]}/{r["id"]}': (r["शीर्षक"], base(r)) for r in RC.values()} | dict(extra)
-    hh = "".join(f'<details class="kdx"><summary>{e(b)} <small>{len(L)} रचनाएँ</small></summary><p class="ndp">{e(s)}</p><ul class="ndl">' + "".join(f'<li><a href="{NM[k][1]}">{e(NM[k][0])}</a>: ग्रंथ-संख्या {e(c)}</li>' for k, c in L if k in NM) + '</ul></details>' for (b, s), L in H.items())
+    hh = "".join(f'<details class="kdx"><summary>{e(b)} <small>{gin(len(L))}</small></summary><p class="ndp">{e(s)}</p><ul class="ndl">' + "".join(f'<li><a href="{NM[k][1]}">{e(NM[k][0])}</a>: ग्रंथ-संख्या {e(c)}</li>' for k, c in L if k in NM) + '</ul></details>' for (b, s), L in H.items())
     n = sum(map(len, G.values())); pn = sum(bool(panna(r)) for L in G.values() for r in L)
     put(U, "संदर्भ ग्रंथ — कौन-सी रचना कहाँ से ली गई", "साइट की हर मूल रचना किस पुस्तक, पत्रिका या हाथ की लिखी पोथी से है: नाम, संपादक, प्रकाशक, साल और पन्ना।",
         f'<p class="intro">यहाँ की हर मूल रचना कहाँ से ली गई, वह यहाँ है। {len(G)} छपी पुस्तकों और पत्रिकाओं से {n} रचनाएँ, जिनमें {pn} पर पन्ने का नंबर भी लिखा है। {len(nahi)} रचनाएँ charans.org के संग्रह से हैं; उन्हें छपी पुस्तक से मिलाना बाकी है।</p>'
