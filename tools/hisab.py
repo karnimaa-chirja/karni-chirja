@@ -38,7 +38,7 @@ def jod():
 def chhuta():
     """पढ़ा हुआ पाठ जो किसी औज़ार से साइट तक नहीं पहुँचता, और नतीजे के फ़ोल्डर जिनका कहीं ज़िक्र नहीं"""
     A = " ".join(f.read_text(encoding="utf-8") for f in [*(R / "docs/dingal-granth/auzar").glob("*.py"), *(R / "tools").glob("*.py")] if f.name != "hisab.py"); o = []
-    o += [f"पाठ पढ़ा है पर साइट पर नहीं: {f.name}" for f in (R / "docs/dingal-granth/path").glob("*.txt") if f.stem not in A]
+    o += [f"पाठ पढ़ा है पर साइट पर नहीं: {f.name}" for f in (R / "docs/dingal-granth/path").glob("*.txt") if f.stem not in A and not (f.stem.startswith("raghunath-rupak-") and "raghunath-rupak-*.txt" in A)]
     K = set(lo()["नतीजे"]); SW = sorted(set(re.findall(r"perplexity-(\d+)-", " ".join(f.name for f in (G / "sawal").iterdir()))))
     o += [f"इस नतीजे का हिसाब नहीं लिखा: {d.name}" for d in sorted(G.glob("natija-*")) if d.name not in K]
     X = json.loads((G / "pplx-khata.json").read_text(encoding="utf-8")); o += [f"सवाल {q} की फ़ाइल खाते में नहीं" for q in SW if q not in X["सवाल"]]

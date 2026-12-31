@@ -280,6 +280,15 @@ def _banao(c1, baat, *chitra):
     if chitra: likho(चित्र=ch(sys.executable, "tools/phone_chitra.py", "kist", *chitra, cwd=PRATI, t=200)[1][-500:])
     likho(कदम="push"); git("add", "-A", cwd=PRATI); git("commit", "-qm", baat + " (बनी हुई साइट)", cwd=PRATI); c2 = git("rev-parse", "HEAD", cwd=PRATI)[1]
     c, o = git("push", "-q", "origin", f"{c2}:refs/heads/redesign", cwd=PRATI)
+    for _ in range(3):  # v196: दूसरा खाता बीच में सिर्फ़ सूची या दस्तावेज़ डाल गया हो तो ख़ुद जोड़ो; साइट का कुछ बदला हो या टकराव हो तो रुको
+        if not c: break
+        git("fetch", "-q", "origin", "redesign", cwd=PRATI); b = git("merge-base", "HEAD", "FETCH_HEAD", cwd=PRATI)[1]; N = [x for x in git("diff", "--name-only", "-z", b, "FETCH_HEAD", cwd=PRATI)[1].split("\0") if x]
+        if not N or not all(x.startswith(("docs/", "data/gherav/")) or x in ("data/hisab.json", "CLAUDE.md", "PLAN.md", "HANDOFF.md") for x in N): break
+        if git("merge", "-q", "--no-edit", "-m", baat + " (दूसरे खाते की सूची के साथ)", "FETCH_HEAD", cwd=PRATI)[0]:
+            T = [x for x in git("diff", "--name-only", "-z", "--diff-filter=U", cwd=PRATI)[1].split("\0") if x]
+            if T != ["docs/HISAB.md"]: git("merge", "--abort", cwd=PRATI); break
+            ch(sys.executable, "tools/hisab.py", cwd=PRATI); git("add", "docs/HISAB.md", cwd=PRATI); git("commit", "-qm", baat + " (दूसरे खाते की सूची के साथ)", cwd=PRATI)  # यह सूची हिसाब की बही से फिर बनती है
+        c2 = git("rev-parse", "HEAD", cwd=PRATI)[1]; c, o = git("push", "-q", "origin", f"{c2}:refs/heads/redesign", cwd=PRATI)
     if c: likho(कदम="push रुका", पाठ=o[-600:]); return
     with taala():  # मुख्य प्रति को आगे लाओ; इस बीच लिखी चीज़ें न छुएँ
         F = [x for x in git("diff", "--name-only", "-z", c1, c2)[1].split("\0") if x]; badli = set(git("diff", "--name-only", "-z", "HEAD")[1].split("\0")); L = [x for x in F if x not in badli]

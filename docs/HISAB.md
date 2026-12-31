@@ -13,11 +13,7 @@
 
 ## 2. कुछ छूटा तो नहीं
 
-- ⚠ पाठ पढ़ा है पर साइट पर नहीं: raghunath-rupak-2.txt
-- ⚠ पाठ पढ़ा है पर साइट पर नहीं: raghunath-rupak-1.txt
-- ⚠ पाठ पढ़ा है पर साइट पर नहीं: raghunath-rupak-3.txt
 - ⚠ पाठ पढ़ा है पर साइट पर नहीं: raghunath-ruka-n124.txt
-- ⚠ पाठ पढ़ा है पर साइट पर नहीं: raghunath-rupak-4.txt
 
 ## 3. हमारे पास काम (26)
 
