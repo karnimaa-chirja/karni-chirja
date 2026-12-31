@@ -112,7 +112,7 @@ def lagao(f):
 
 
 def milao():
-    """एक ही छंद दो रचनाओं में छपा हो तो गहरा अर्थ दोनों में: जहाँ विचार है या जो देखा जा चुका, वहाँ से सूखे जोड़ीदार में"""
+    """एक ही छंद दो रचनाओं में छपा हो तो गहरा अर्थ दोनों में: जहाँ विचार है या जो देखा जा चुका, वहाँ से सूखे जोड़ीदार में. जोड़ीदार का अपना पूरा भावार्थ नहीं दबता (v192), उसमें सिर्फ़ विचार और छूटे शब्द जुड़ते हैं"""
     B = bahi(); G, naya = {}, {}
     for x in (T.R / "data/kosh/bhav").glob("*.txt"):
         i = int(x.stem)
@@ -129,7 +129,7 @@ def milao():
     o = []
     for i, Q in naya.items():
         P = T.likha(i)
-        for k, (_, _, q) in Q.items(): P[k] = [q[0], "; ".join(dict.fromkeys(w.strip() for w in (q[1] + ";" + P[k][1]).split(";") if w.strip())), q[2], P[k][3]]
+        for k, (_, _, q) in Q.items(): P[k] = [P[k][0] if len(P[k][0]) > .85 * len(q[0]) else q[0], "; ".join(dict.fromkeys(w.strip() for w in (q[1] + ";" + P[k][1]).split(";") if w.strip())), q[2], P[k][3]]
         o += [f"=== {i}", *("|".join([k, *q]) for k, q in P.items())]
     out = T.GHAR / "gahra-sab.txt"; out.write_text("\n".join(o) + "\n", encoding="utf-8"); T.lagao(out)
     for i, Q in naya.items(): b = B.setdefault(str(i), {}); b["ठीक"] = sorted({*b.get("ठीक", []), *(k for k, x in Q.items() if not x[2][2])}, key=lambda x: [int(y) for y in x.split(".")])
