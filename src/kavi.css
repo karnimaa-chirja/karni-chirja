@@ -134,8 +134,8 @@ html.dark .kjk{background:var(--card);box-shadow:var(--sh);color:var(--ink)}html
 .ndr b{color:var(--ink)}.ndh{margin:14px 0 4px;font-size:16px}.ndl{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.6}.ndl small{color:var(--mute)}.ndp{margin:4px 0 8px;font-size:15px;line-height:1.6}.ndb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ndb button{font:inherit;cursor:pointer}
 
 /* v202: अर्थ के आगे सोने की मुहर में कलम; कवि का नाम बड़ा */
-.mtl.sr-a>b:first-child,html:not(.arsb) .gr.lyr .mtl:not(.tk)>b:first-child{display:inline-flex;align-items:center;margin-right:3px;font:400 1.12em/1.2 Yatra,"Noto Sans Devanagari",sans-serif}
-.mtl.sr-a>b:first-child::before{flex:none;width:29px;height:29px;margin-right:8px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--kalamS) center/17px no-repeat,radial-gradient(circle at 35% 28%,#B32E36,#6E1018 72%);box-shadow:0 0 0 1.5px #E8BD62,0 0 0 2.5px #8A5A14,0 2px 4px rgba(60,20,0,.35)}
+.mtl.sr-a>b:first-child,html:not(.arsb) .gr.lyr .mtl:not(.tk)>b:first-child{display:inline;margin-right:3px;font:400 1.12em/1.2 Yatra,"Noto Sans Devanagari",sans-serif}
+.mtl.sr-a>b:first-child::before{display:inline-block;vertical-align:-8px;width:29px;height:29px;margin-right:8px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--kalamS) center/17px no-repeat,radial-gradient(circle at 35% 28%,#B32E36,#6E1018 72%);box-shadow:0 0 0 1.5px #E8BD62,0 0 0 2.5px #8A5A14,0 2px 4px rgba(60,20,0,.35)}
 .gr.lyr .mtl.sr-a{padding:11px 13px 13px;font-size:1em;line-height:1.78}
 .mukh .mkr{margin-top:14px}.mukh .kby{font:400 23px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.mukh .kby small{margin-top:3px;font-size:14px}.mukh .kby .sp.xs{width:54px;height:54px}
 .khl .artg{margin-top:0}.mukh.khm{padding-bottom:4px}.mukh.khm .bcount{display:block}
