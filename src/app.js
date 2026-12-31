@@ -640,6 +640,7 @@
         return '<li><a href="' + esc(f.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="n">' + ic(/^\/c\//.test(f.u) ? "diya" : /^\/sahitya\//.test(f.u) ? "book" : "books") + '</span><span><span class="t">' + esc(f.t || f.u) + '</span><span class="tags">' + esc(f.s || "") + '</span></span><i class="cv">›</i></a></li>'; }).join("") + '</ul>'; }
   }
   docOn("click", function (e) { var b = e.target.closest && e.target.closest(".usb,.usbig,.kmic"); if (b) { e.preventDefault(); openSearch("", b.classList.contains("kmic")); } });
+  docOn("click", function (e) { var b = e.target.closest && e.target.closest("[data-ndr]"); if (b) { var t = new Date(); copyText(b.getAttribute("data-ndr") + " (देखा: " + t.getDate() + "-" + (t.getMonth() + 1) + "-" + t.getFullYear() + ")").then(function () { toast("संदर्भ कॉपी हो गया"); }); } }); // v199
   if (!SRC) [].forEach.call(document.querySelectorAll(".kmic"), function (b) { b.remove(); });
 
   /* ---------- 📤 आगे भेजिए (v158): संदेश, फ़ोटो और QR का काम src/share.js में, दबाने पर ही उतरता है ---------- */

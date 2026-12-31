@@ -3,6 +3,7 @@
 पाठ का एक अक्षर नहीं बदलता: jaanch() हर पंक्ति को बने हुए पेज में उसी क्रम में ढूँढती है; न मिले तो build रुकता है.
 रूप (पद्य, अर्थ, गद्य) सिर्फ़ दिखाने का फ़र्क है और यहीं तय होता है. डेटा का ढाँचा: tools/sangrah-nikalo/paath_lao.py; नियम: data/kosh/README.md
 हटाना हो: data/kosh/hatao.json में पोस्ट का नंबर या लेखक का नाम."""
+import sandarbh
 import hashlib, html, json, re, shutil
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -369,7 +370,7 @@ def build(ROOT, OUT, page, JAI, FOOT, SITE, S):
             ld = [{"@context": "https://schema.org", "@type": "Article" if r["v"] in ("लेख", "बात", "जीवनी") else "CreativeWork", "headline" if r["v"] in ("लेख", "बात", "जीवनी") else "name": tt, "inLanguage": "en" if re.match(r"^[\x00-\x7f–]+$", t) else "gu" if re.search("[\u0a80-\u0aff]{3}", t) else "hi", "url": SITE + u, **({"author": {"@type": "Person", "name": nm}} if nm else {}), **({"datePublished": r["d"]} if r["d"] else {}), "genre": r["v"], **({"about": [{"@type": "Thing", "name": S.VS[v]["नाम"]} for v in tg if v in S.VS]} if tg else {}), "isAccessibleForFree": True, "isPartOf": {"@type": "WebSite", "name": "करणी माँ की चिरजाएँ", "url": SITE + "/"}}, bc(("साहित्य", "/sahitya/"), ("ज्ञान-कोश", "/kosh/"), (t, u0))]
             body = (f'<header class="top"><a class="back" href="{ku if nm else "/kosh/"}" aria-label="पीछे">‹</a><div class="tt">{JAI}<h1>{e(KR.saaf(t, nm) + (f" — भाग {n}" if n > 1 else ""))}</h1>' + (f'<div class="hsub">{e(nm)}</div>' if nm else "") + '</div><div class="hz"></div></header>'
                     f'<div class="wrap" data-sahitya data-kosh>{crm}{sir(su, u)}{yh if n == 1 else ""}{suchi(n)}' + (nv if n > 1 else "")
-                    + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot)}{FOOT}</div>')
+                    + sbt + '<div class="ptx">' + (f'<div class="artg noprint">{ui.arpt()}</div>' if 'class="mtl' in "".join(h) else "") + f'<article class="gr lyr pth">{chitra_naam("".join(h), tt)}</article></div>{nv}{sunie if n == 1 else ""}{gnav if n == len(M) else ""}{niche if n == len(M) else ""}{KR.dibba("अन्य जानकारी: श्रेय और स्रोत", (mv if n == 1 else "") + srot + sandarbh.kosh_dibba(i))}{FOOT}</div>')
             page(u, f"{tt}{' — ' + nm if nm else ''} | चारण साहित्य", f"{t}{' — ' + nm if nm else ''}: " + (jb + " " + " ".join(jp) if jb and n == 1 else q), body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld), f"/og/r/{i}.jpg")
             if n == 1: OGL.append((i, KR.saaf(t, nm), nm, (jp[0] if jb and jp else next((x for x in panktiyan(m) if len(x) > 14), "")).strip()))
             urls.append(u); zz = DEVN.get(i, 0); JA.append((u, list(panktiyan(m[zz:] + m[:zz])))); KHOJ.append((u, tt, nm, "\n".join([t, nm, *JA[-1][1], bhav_shabd(ROOT, i) if len(M) == 1 or n == 1 else ""])))

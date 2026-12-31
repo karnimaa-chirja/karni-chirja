@@ -106,6 +106,7 @@ for r in _RN:
         if not all(x in _p.read_text(encoding="utf-8") for x in ("<b>आभार:</b>", 'href="tel:+919509553600"')): bad.append(f"आभार या फ़ोन नहीं दिखता: {_p.relative_to(OUT)}")
     for nd in ('class="gsrc"', f'इस पुस्तक से पढ़कर लिखा है: “{html.escape(r["पुस्तक"]["नाम"])}”' if r.get("पुस्तक") else 'पहले प्रकाशित: charans.org', f'href="/sahitya/{r["कवि"]}/"', 'data-su="'):
         if nd not in t: bad.append(f"संग्रह: {u} में {nd} नहीं")
+import sandarbh; sandarbh.jaanch(OUT, bad)  # v199: हर रचना कहाँ से ली गई
 _gh = (OUT / "samaj/gaon/index.html").read_text(encoding="utf-8")  # v72: गाँव-पेज किसी को बाहर न भेजे, हर गाँव यहीं हो; समूह-फ़ोटो अपनी जगह
 if "charans.org/villages" in _gh: bad.append("गाँव-पेज से बाहर का लिंक")
 for g in json.load(open(ROOT / "data/kosh/gaon.json", encoding="utf-8"))["गाँव"]:
