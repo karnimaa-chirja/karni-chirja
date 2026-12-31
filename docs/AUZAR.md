@@ -272,6 +272,8 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `docs/dingal-granth/auzar/milao.py`: मिलान-पत्र: छपी पंक्ति के ठीक नीचे मेरा लिखा पाठ, शब्द के नीचे शब्द
 - `docs/dingal-granth/auzar/motiya.py`: मोतिया रा सोरठा (रायसिंह सांदू): path/motiya-sortha.txt → data/sangrah/rachna/raysingh-sandu/motiya-sortha.json
 - `docs/dingal-granth/auzar/patre.py`: सब पन्नों की पंक्तियाँ लगातार पत्रों में (हर पत्र में ~34 पंक्ति)
+- `docs/dingal-granth/auzar/raghunath.py`: रघुनाथ रूपक गीतां रो (मंछाराम सेवग): path/raghunath-rupak-*.txt → data/sangrah/rachna/manchharam-sevag/raghunath-rupak.json और arth/ (संपादक की छपी टीका, उन्हीं के नाम से)
+- `docs/dingal-granth/auzar/raghunath_saf.py`: रघुनाथ रूपक (v194): पहली पढ़ाई (raghunath-nNNN-nNNN.txt) → साफ़ मसौदा. मूल छंद नहीं छूता, सिर्फ़ संपादक की टीका में छपाई की घिसावट ठीक करता है:
 - `docs/dingal-granth/auzar/ratansingh.py`: वचनिका राठौड़ रतनसिंघजी री (खिड़िया जगा): path/ratansingh-vachanika.txt और ratansingh-ra-geet.txt → data/sangrah/rachna/jaga-khidiya/ और arth/
 - `docs/dingal-granth/auzar/vachanika.py`: अचळदास खीची री वचनिका (शिवदास गाडण): path/achaldas-vachanika.txt → data/sangrah/rachna/shivdas-gadan/achaldas-vachanika.json और arth/…
 

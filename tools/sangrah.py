@@ -465,7 +465,7 @@ def kavi_sec(pahle=""):
 
 
 # v99: विषय से पोथियाँ (मुख्य पेज और /sahitya/)। नई बड़ी रचना आए तो उसका id यहीं जोड़ें
-PATTI = [("कृष्ण, राम और महाभारत", "krishna", ["nagdaman", "veli", "pandav-yashendu-chandrika", "draupadi-vinay", "raghuvar-jas-prakas", "jhamal-radhika-sikh-nakh"]),
+PATTI = [("कृष्ण, राम और महाभारत", "krishna", ["nagdaman", "veli", "pandav-yashendu-chandrika", "draupadi-vinay", "raghunath-rupak", "raghuvar-jas-prakas", "jhamal-radhika-sikh-nakh"]),
          ("माँ की स्तुतियाँ", "shakti-stuti", ["durga-bahattari", "mehai-mahima", "devi-charit", "salgirah-shatak", "karniji-chhand", "chalkanechi-raas", "chalkanechi-jogan", "birwadi-chhand", "avataran-pravada", "chalkanechi-chamunda", "aashapura-mahima"]),
          ("वीर रस", "veer-ras", ["veer-satsai", "hala-jhala", "virud-chhihattari", "jaitsi-chhand", "ratansingh-vachanika", "achaldas-vachanika", "gaj-gun-rupak", "lavarasa", "indrasingh-jhamal", "dingal-geet", "prachin-geet-mewar", "gogade-rupak"]),
          ("नीति और भक्ति", "niti", ["rajiya-ra-duha", "chetavani-ra-chungatya", "santosh-bavani", "moh-mardan", "gangalahari", "kripan-darpan", "vilap-bavani", "bhajan-mahima", "charan-vani-geet", "chhapna-ro-chhand"])]
