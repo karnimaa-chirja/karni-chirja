@@ -18,7 +18,7 @@ def dekho(f, *I):
     for r in csv.DictReader(open(f, encoding="utf-8-sig")):
         i, w = re.sub(r"^(\d+)\.(\d+)$", r"\1.1.\2", r["काम_नंबर"]), r["शब्द"].strip()  # "34.5" भी चले
         if (I and i not in I) or i not in S or r["पक्का_या_शायद"].startswith("नहीं") or not r["पक्का_या_शायद"].strip(): continue
-        print(f"\n== {i} {w} | पंक्ति: {S[i][1]}\n   कोश: {r['कोश_का_अर्थ']} ({r['कोश_का_नाम']}; {r['पक्का_या_शायद'][:12]}) | नोट: {r['नोट']}")
+        print(f"\n== {i} {w} | पंक्ति: {S[i][1]}\n   कोश: {r.get('कोश_का_अर्थ') or r.get('संस्करण_का_अर्थ') or ''} ({r.get('कोश_का_नाम') or r.get('संस्करण (संपादक और साल)') or ''}; {r['पक्का_या_शायद'][:12]}) | नोट: {r['नोट']}")
         for p in [D / f"kosh/bhav/{S[i][-1].split()[-1]}.txt"] if i[:2] == "32" else SG:
             if p.exists():
                 for l in p.read_text(encoding="utf-8").split("\n"):
