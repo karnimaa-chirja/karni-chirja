@@ -99,12 +99,19 @@ def pramukh(rs, n=6):
     import kosh, suno
     def ank(r): return (max((x[4] for x in suno.KAAM.get(f"k/{r['id']}", [])), default=0) + (2000 if r["yt"] else 0) + (1500 if r["id"] in kosh.ARTH else 0), -r["id"])
     P = sorted((r for r in rs if r["v"] in PADYA), key=ank, reverse=True); return P[:n] if len(P) > n + 1 else P
+def apni(r, n):
+    """जीवनी ख़ुद इसी व्यक्ति की है? (अक्षर दो तरह से लिखे होते हैं, जैसे ड़; इसलिए पहले एक जैसे)"""
+    import unicodedata; N = lambda x: unicodedata.normalize("NFC", x)
+    return N(n.split("“")[0].split()[-1]) in N(r["t"])
+
+
 def kosh_rachna(rs, kosh, mukhya=True):
     """ज्ञान-कोश वाली रचनाएँ: मुख्य सुनहरी पोथी में, बाकी विधा से पाण्डुलिपि में, गद्य लेख में"""
-    if mukhya and len(rs) == 1 and rs[0]["v"] in PADYA and (u := kosh.LOC[rs[0]["u"].replace(kosh.SRC, "")]).startswith("/kosh/r/"):  # v202: एक ही रचना है तो खुली हुई
-        import khula; r = rs[0]; t = saaf(r["t"], r["p"])
+    ek_ = [r for r in rs if r["v"] in PADYA]
+    if mukhya and len(ek_) == 1 and (u := kosh.LOC[ek_[0]["u"].replace(kosh.SRC, "")]).startswith("/kosh/r/"):  # v202: एक ही रचना है तो खुली हुई; v205: साथ में लेख या जीवनी हो तब भी, वे उसके नीचे
+        import khula; r = ek_[0]; t = saaf(r["t"], r["p"])
         return (f'<div class="box binfo gbi mukh khm"><h2 class="pn ch mk{" lm" if len(t) > 26 else ""}{" xm" if len(t) > 52 else ""}" id="rachna"><b>{e(t)}</b></h2><small class="bcount">{r["v"]}</small></div>' + khula.jagah(u, e(t), e(r["p"]))
-                + f'<p class="khp"><a class="chip" href="{u}">इस रचना का पेज: वीडियो और संदर्भ ›</a></p>')
+                + f'<p class="khp"><a class="chip" href="{u}">इस रचना का पेज: वीडियो और संदर्भ ›</a></p>' + kosh_rachna([x for x in rs if x is not r], kosh, False))
     M = pramukh(rs) if mukhya else []; hai = {r["id"] for r in M}; G = defaultdict(list)
     for r in rs:
         if r["id"] not in hai: G[r["v"]].append(r)
@@ -113,7 +120,7 @@ def kosh_rachna(rs, kosh, mukhya=True):
     if len(ek) <= 14: o += panne(ek, "और रचनाएँ" if M else "गीत, छंद और दोहे", kosh, 14)
     else:
         for v in PADYA: o += panne(G[v], {"गीत": "गीत", "छंद": "छंद", "दोहे": "दोहे और सोरठे", "काव्य": "काव्य", "कविता": "कविताएँ", "चिरजा": "चिरजाएँ"}.get(v, v), kosh, 6)
-    return o + lekhan([r for v in kosh.VORDER if v not in PADYA and v != "जीवनी" for r in G[v]] + [r for v in G if v not in kosh.VORDER for r in G[v]], "लेख और बातां", kosh)
+    return o + lekhan([r for v in kosh.VORDER if v not in PADYA and v != "जीवनी" for r in G[v]] + [r for v in G if v not in kosh.VORDER for r in G[v]], "लेख और बातां", kosh) + lekhan([r for r in G["जीवनी"] if not apni(r, r["p"])], "इनकी लिखी जीवनियाँ", kosh)  # v205: पहले ये चुपचाप छूट जाती थीं
 
 
 def mukh(t, up, chhota, kavi, share, suno_=False, bhag=False, jh=""):

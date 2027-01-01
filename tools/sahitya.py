@@ -428,7 +428,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
         pk = lambda b: KR.pothi(b.d["शीर्षक"], b.base, book_line(b))
         apni = [pk(b) for b in s.books if not b.d.get("रचयिता", "") or stem in b.d["रचयिता"]] + [pk(b) for b in other_own] + ADHIK.get(s.id, [])
         if s.id == "isardas-ji": apni = [x for x in apni if "/hariras/" not in x and "/deviyaan/" not in x]
-        kitaben = (FEATX if s.id == "isardas-ji" else "") + (KR.almari(apni, "इनकी पोथियाँ" if s.id != "isardas-ji" else "और पोथियाँ", ids=' id="rachna"') if apni else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>')
+        kitaben = (FEATX if s.id == "isardas-ji" else "") + (__import__("khula").sant(s.books[0], KR, book_line(s.books[0])) if len(apni) == 1 and len(s.books) == 1 else KR.almari(apni, "इनकी पोथियाँ" if s.id != "isardas-ji" else "और पोथियाँ", ids=' id="rachna"') if apni else f'<h2 class="sec">रचनाएँ</h2><p class="intro">{e(s.name)} की अपनी रचनाएँ जल्दी जुड़ेंगी।</p>')
         put(f"/sahitya/{s.id}/", f"{s.name} — रचनाएँ | साहित्य", f"{s.name}: रचनाएँ, ग्रंथ और परिचय — मूल पाठ और व्याख्या सहित।",
             crumbs((None, s.name)) +
             KR.patta(s.name, portrait(s, "sp big"), s.id, KAL(s.id), f'{len(s.books) + len(other_own) + len(ADHIK.get(s.id, []))} {"रचनाएँ" if len(s.books) + len(other_own) + len(ADHIK.get(s.id, [])) > 1 else "रचना"}', pata=f"/sahitya/{s.id}/", kaam=[b.d["शीर्षक"] for b in s.books]) +
@@ -465,16 +465,17 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
                 info.append(f'<div class="fromb">“{e(b.parent.d["शीर्षक"])}” पुस्तक से · <a href="{b.parent.base}">पूरी पुस्तक ›</a></div>')
             # v22: नंबर-ग्रिड नहीं — मूल रचना सीधे, लगातार
             chips, read, tp = [], [], []
+            koi = any(is_mool(k) for k in K)  # v205: जिस पुस्तक में सिर्फ़ परिचय या चरित्र हो (मूल छंद नहीं), उसका वही पाठ खुला रहे, ख़ाली पन्ना कभी नहीं
             b.img_i = 0
             for ki, k in enumerate(K, 1):
                 nums = [(n, c) for n, c, kk in b.chh if kk == ki]
-                if not is_mool(k):
+                if koi and not is_mool(k):
                     tp.append(f'<a class="crow" href="{b.k_url(ki)}"><span class="n">📖</span><span><span class="t">{e(k["शीर्षक"])}</span></span><i class="cv">›</i></a>')
                     continue
                 chips.append(f'<a class="chip" href="#k{ki}">{e(k["शीर्षक"])}</a>')
                 sec_ = [f'<section class="rk" id="k{ki}"><h3 class="rkh"><span>{pg.txt(k["शीर्षक"])}</span>' + (f'<small>{e(type_count_n(nums))}</small>' if nums else "") + '</h3>']
-                if has_prose(k):
-                    sec_.append(f'<div class="rkp{" aarti" if k.get("शैली") == "आरती" else ""}">{render_items(pg, b, k.get("सामग्री", []))}</div>')
+                if has_prose(k) or not koi:
+                    sec_.append(f'<div class="rkp{"" if koi else " lekh"}{" aarti" if k.get("शैली") == "आरती" else ""}">{render_items(pg, b, k.get("सामग्री", []))}</div>')
                 last_pr = None
                 for n, c in nums:
                     pr_ = b.prasang.get(id(c))
@@ -489,7 +490,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
                    (f'<div class="ptx"><div class="artg artn noprint">{ui.arpt(False, b.base.strip("/").split("/")[-1] in NITYA, f' data-artj="{b.base}arth.json"')}</div>' if "अर्थ ▾" in "".join(read) else "<div>") + f'<div class="rread lyr">{"".join(read)}</div></div>' + \
-                   ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
+                   ("" if b.chh or not koi else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo mukh">{head.replace("<h2>", """<h2 class="pn ch mk"><b>""", 1).replace("</h2>", "</b></h2>", 1)}<small class="bcount">{e(book_line(b))}</small><div class="mkr"><a class="kby" href="/sahitya/{s.id}/">{portrait(s, "sp xs")}<span>{e(s.name)}</span></a></div>' +

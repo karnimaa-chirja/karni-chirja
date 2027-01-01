@@ -207,7 +207,7 @@ def build(ROOT, OUT, page, JAI, FOOT):
     for n in [*pc, *PL]:
         if n in SAHT: continue  # इनका पेज साहित्य में है
         rs = sorted([r for r in R if r["p"] == n], key=lambda r: (r["g"] or "~", r["d"])); ab = BM.get(n, [])
-        jv = next((r for r in rs + ab if r["v"] == "जीवनी" and n.split("“")[0].split()[-1] in r["t"]), None)  # कवि का अपना परिचय सबसे ऊपर
+        jv = next((r for r in rs + ab if r["v"] == "जीवनी" and KR.apni(r, n)), None)  # कवि का अपना परिचय सबसे ऊपर
         jv = f'<a class="card srow" href="{LOC[jv["u"].replace(SRC, "")]}"><span class="n">{VICON["जीवनी"]}</span><span class="ax"><b>पूरा परिचय</b><small>जीवन, काम, सम्मान और तस्वीरें</small></span><i class="cv">›</i></a>' if jv else ""
         anya, vid = KAVI_X(n, rs)  # v142: कवि और रचना पहले, वीडियो नीचे, विषय "अन्य जानकारी" में
         put(f"/kosh/kavi/{pid[n]}/", n, n, KR.patta(n, CHEHRA(n), n, "", f"{len(rs)} रचनाएँ" if len(rs) > 1 else "", pata=f"/kosh/kavi/{pid[n]}/", kaam=[KR.saaf(r["t"], n) for r in KR.pramukh(rs, 4)][:4]) + jv + KR.kosh_rachna(rs, sys.modules[__name__])
