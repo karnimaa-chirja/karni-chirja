@@ -1138,6 +1138,16 @@
         "type": 301
       },
       {
+        "source": "/kalakar/adityakhadiya{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/ankitasoni{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
         "source": "/kalakar/bhagatkhetaram{,/**}",
         "destination": "/kalakar/",
         "type": 301
@@ -1214,6 +1224,16 @@
       },
       {
         "source": "/kalakar/karandangadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/karubhaigadhvi{,/**}",
+        "destination": "/kalakar/",
+        "type": 301
+      },
+      {
+        "source": "/kalakar/krishnabagadhvi{,/**}",
         "destination": "/kalakar/",
         "type": 301
       },

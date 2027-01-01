@@ -339,3 +339,6 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/purane/shabd.py`: शब्द-भंडार से जाँच: जो शब्द कहीं और नहीं मिलता, पर एक अक्षर बदलने पर बहुत जगह मिलता है, वह दिखाओ
 - `tools/purane/shirsh.py`: हर पेज के शीर्षक, विवरण और h1 एक नज़र में (Google की पहुँच वाले काम के लिए)
 - `tools/purane/varna.py`: वर्णिक छंद की जाँच: लघु-गुरु का साँचा। शिखरिणी = यमनसभलग
+
+## ⚠️ प्रीव्यू और लाइव वही दिखाते हैं जो `public/` में commit है (01-01-2027)
+Action ख़ुद build नहीं करता। इसलिए build और "✓ सब ठीक" के बाद **`public/`, `firebase.json` और `data/naksha-tarikh.json` भी commit करो**; `git checkout -- public` सिर्फ़ तब, जब build टूटा हो। लिंक देने से पहले प्रीव्यू का नया पेज cloud browser में खोलकर देखो: Action का "success" काफ़ी नहीं।
