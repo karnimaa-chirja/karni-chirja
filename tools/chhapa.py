@@ -57,6 +57,11 @@ def lagao(f):
     (S / f"rachna/{p}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); ar.parent.mkdir(exist_ok=True); ar.write_text(json.dumps(A, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     if B: bh.parent.mkdir(exist_ok=True); bh.write_text(f"# {d['शीर्षक']}\n!विचार\n" + "\n".join(f"#{i}|{B[i]}" for i in sorted(B)) + "\n", encoding="utf-8")
     subprocess.run([sys.executable, str(R / "tools/mohar.py"), "badla", "s/" + p, f"छपी पुस्तक से मिलाया: {e('नाम')}, पन्ना {e('पन्ना')}"], check=True); print(f"✓ {p}: {len(C)} छंद, पुस्तक का पाठ मुख्य")
+RUKE = {  # पन्ना देखा, पर छपा पाठ मुख्य नहीं बन सकता: कारण (v213)
+    "kesari-singh-ji/chetavani-ra-chungatya": "दोहा संग्रह (325505 n61-65) में 13 हैं पर बिंदियाँ टूटी; जिज्ञासु (401026 n292) में 8 ही. पाठ-भेद लग गए. साफ़ प्रति चाहिए: “चारण” वर्ष 2 अंक 4 में कवि का अपना लेख",
+    "mahadan-mehdu/chalkanechi-jogan": "परम्परा 20 (442351 n93-94) में अलग रूप: 9 छंद, रचयिता अज्ञात. ब्योरा पेज पर लगा; हमारे 25 छंद वाला पाठ रहे",
+    "isardas-ji/hala-jhala": "प्राचीन राजस्थानी गीत 6 में इसका सिर्फ़ एक छंद (छपा 118) है; 50 छंद वाली पूरी छपी पुस्तक का स्कैन चाहिए",
+    "suryamal-mishran/duv-sen-udaggan": "यह मिलान झूठा है: नक्शाघर में सिर्फ़ भाषा-सूचना “प्रायो व्रजदेशीया…” मिली, जो वंशभास्कर में हर जगह है. छंद का असली पन्ना ढूँढना है"}
 def suchi():
     import nakshaghar as ng
     O = ng.lo_(); L = {}
@@ -69,6 +74,7 @@ def suchi():
     for p, X in sorted(L.items()):
         d = J(S / f"rachna/{p}.json")
         if d.get("पुस्तक") or "anek-kavi" in p: continue
+        if p in RUKE: print(f"[देखी हुई] {p}: {RUKE[p]}"); continue
         n += 1; print(f"{p} ({d['छंद']} छंद): " + " · ".join(f"{a[:34]} n{x['n'][0]} (छपा {x['छपा'][0]}) [{x['id']}]" for a, x in X if x.get("n")))
     print(f"{n} रचनाओं का मिलान बाकी")
 if __name__ == "__main__":

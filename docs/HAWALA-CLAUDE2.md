@@ -1,6 +1,8 @@
 # 👉👉 हैंडओवर, 01-01-2027, 20:30: सब कुछ यहीं से शुरू
 मुख्य खाते की लिमिट ख़त्म हो रही है। **यही हिस्सा सबसे ताज़ा है;** नीचे का सब पुराना इतिहास है, फ़र्क़ हो तो यही सही। विक्रम जी वही बात दोबारा न बताएँ, और यहाँ लिखी कोई बात उनसे दोबारा न पूछी जाए।
 
+> **21:20, दूसरे खाते से जोड़ा (v213):** हिस्सा 8 का काम 1 आगे बढ़ा। करणी रक्षा कवच छपी पत्रिका से (5 छंद, आगे के 3 अलग शीर्षक में); चेतावणी रा चूंगट्या और चाळकनेच पर पाठ-भेद और दूसरे मत। `chhapa.py suchi` में अब 2 बाकी (राजिया, रघुवरजसप्रकास)। build और `check_site.py` पास। **कल का लाइव अब v204 से v213;** नीचे के आदेश इसी हिसाब से ठीक किए हैं।
+
 ## 1. पहले पाँच मिनट
 1. repo `karnimaa-chirja/karni-chirja`, branch `redesign`:
    `git fetch origin redesign && git checkout -B redesign FETCH_HEAD && python3 tools/shuru.py`
@@ -8,11 +10,11 @@
 3. विक्रम जी को पाँच पंक्ति में बताओ कि क्या समझा। जवाब "जय माँ हिंगलाज, जय माँ करणी, जय माँ आवड़" से, सरल हिंदी, छोटा।
 
 ## 2. हालत
-- **असली साइट:** v203 (01-01-2027, 07:27)। **प्रीव्यू:** v212, https://karni-chirja--redesign-brbanvgk.web.app
-- कोई काम आधा नहीं, सब push है। v212 के बाद सिर्फ़ दस्तावेज़ और Perplexity की फ़ाइलें बदलीं, साइट का कुछ नहीं।
-- मूल रचनाएँ 206, छंद 13,278, अर्थ सब पर। ज्ञान-कोश 14,069/14,091 (बची सिर्फ़ 14023, छपाई टूटी)।
+- **असली साइट:** v203 (01-01-2027, 07:27)। **प्रीव्यू:** v213, https://karni-chirja--redesign-brbanvgk.web.app
+- कोई काम आधा नहीं, सब push है।
+- मूल रचनाएँ 206, छंद 13,285, अर्थ सब पर। ज्ञान-कोश 14,069/14,091 (बची सिर्फ़ 14023, छपाई टूटी)।
 
-## 3. 🔴 कल सुबह का लाइव (v204 से v212)
+## 3. 🔴 कल सुबह का लाइव (v204 से v213)
 विक्रम जी ने 01-01, 20:21 पर कहा "कल सुबह कर देंगे"। **यह हाँ नहीं है;** वे 02-01 को उसी बातचीत में साफ़ "लाइव कर दो" लिखें, तभी। दिन में एक ही बार।
 
 तैयारी हो चुकी: build rc 0; `check_site.py` "✓ सब ठीक"; `khula_dekho.py` से 2,091 पेज फ़ोन की तरह खोले, 0 दोष (01-01, 20:28); `main` पूरा `redesign` के भीतर है, टकराव नहीं।
@@ -21,8 +23,8 @@
 git fetch origin main redesign
 git status -s                                   # ख़ाली होना चाहिए
 git ls-remote origin main                       # be940979 हो तो ठीक; बदला हो तो पहले origin/main को redesign में merge, फिर build और check
-git diff --stat 325cd7fde3c HEAD -- src data/sangrah data/kosh public   # ख़ाली हो तो दोबारा build नहीं चाहिए
-git commit --allow-empty -m "लाइव: v204 से v212 (रघुनाथ रूपक वनकांड-किष्किंधाकांड, गोरा हट जा, छपी पुस्तक के पाठ, ख़ाली पन्ने ठीक)"
+git log -1 --format=%h --grep='^v213'         # v213 में build साथ है; उसके बाद src या data न बदला हो तो दोबारा build नहीं चाहिए
+git commit --allow-empty -m "लाइव: v204 से v213 (रघुनाथ रूपक वनकांड-किष्किंधाकांड, गोरा हट जा, छपी पुस्तक के पाठ, ख़ाली पन्ने ठीक)"
 git push origin HEAD:main
 git push origin HEAD:redesign
 gh run list -R karnimaa-chirja/karni-chirja -b main -L 2     # "Deploy to Firebase Hosting" success
@@ -30,9 +32,9 @@ gh run list -R karnimaa-chirja/karni-chirja -b main -L 2     # "Deploy to Fireba
 - ⚠ **आख़िरी commit के संदेश में `[skip ci]` हो तो लाइव होता ही नहीं।** आज का आख़िरी commit ऐसा ही है, इसलिए ऊपर वाला ख़ाली commit ज़रूरी है।
 - लाइव `public/` में जो commit है वही चढ़ाता है, ख़ुद build नहीं करता।
 - इसके बाद cloud browser से karni-chirja.web.app पर मुख्य पेज और ये पेज खोलकर देखो, तभी विक्रम जी को "हो गया" और लिंक: `/sahitya/` में काली स्तवन (11 छंद), बाँकीदास जी का पाबूजी गीत, करणीदान जी का शाहपुरा गीत (प्रीव्यू पर खोलकर देखा, ठीक), रघुनाथ रूपक के भाग 26 से 30।
-- पते: `/sahitya/pravin-sagar/kali-stavan/`, `/sahitya/bankidas-asiya/pabuji-geet/`, `/sahitya/karnidan-kaviya/shahpura-geet/`, `/sahitya/manchharam-sevag/raghunath-rupak/`।
+- पते: `/sahitya/pravin-sagar/kali-stavan/`, `/sahitya/bankidas-asiya/karni-kavach/`, `/sahitya/bankidas-asiya/pabuji-geet/`, `/sahitya/karnidan-kaviya/shahpura-geet/`, `/sahitya/manchharam-sevag/raghunath-rupak/`।
 - वज़न (`firebase_naap.py public`, 01-01): मुख्य पेज पहली बार 310 KB, चिरजा 190 KB, कवि 246 KB। मुख्य पेज CLAUDE.md की 210 KB वाली सीमा से ऊपर है; घटाने का काम बाकी, लाइव इससे नहीं रुकता।
-- फिर `CLAUDE.md` में "v212 तक लाइव, हाँ v212 पर ख़त्म" लिखो।
+- फिर `CLAUDE.md` में "v213 तक लाइव, हाँ v213 पर ख़त्म" लिखो।
 - उस दिन लाइव से पहले कुछ नया लगे (रचना, अर्थ, रूप) तो पहले पूरा build और check।
 
 ## 4. अभी किसके पास क्या है
@@ -88,7 +90,7 @@ git add -A && git commit -m "v213: …" && git push origin HEAD:redesign
 - पोथीघर (Drive) में आज की पारी 12 से 30, नक्शाघर, और Duet के नतीजे रखे हैं।
 
 ## 8. कोई नतीजा न आया हो तो अपना काम
-1. `python3 tools/chhapa.py suchi`: 7 रचनाएँ छपी पुस्तक से मिलानी बाकी। छोटी पहले।
+1. `python3 tools/chhapa.py suchi`: 2 रचनाएँ बाकी (राजिया रा दूहा के चुने हुए दोहे; रघुवरजसप्रकास बड़ा है, Duet का)। देखी हुई चीज़ें कारण के साथ वहीं लिखी हैं।
 2. रुके हुए, स्कैन साफ़ नहीं: चौहथ के 2 करणी-छप्पय (308914, n77; दूसरी प्रति 38.14 में माँगी है), सीताहरण (444007, n82-83; 38.20)। अंदाज़े से मत लगाना।
 3. `python3 tools/hisab.py` की बही; परचों के दोहे; गहरे गुजराती अर्थ (कागवाणी 3 और 4 पहले)।
 
