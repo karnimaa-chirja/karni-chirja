@@ -161,7 +161,7 @@ def dosh(f):
         if [c["n"] for c in z["C"]] != list(range(1, len(z["C"]) + 1)): o.append(f"{z['t']}: छंद के अंक क्रम में नहीं {[c['n'] for c in z['C']]}")
         for c in z["C"]:
             w = f"{z['t']} छंद {c['n']}"; a = c.get("&")
-            if any(re.search(r"\{[^}]*\}|\?", x) for x in c["l"]): o.append(f"{w}: अक्षर पक्का नहीं ({{?}}); दूसरी प्रति से मिले बिना नहीं लगेगा")
+            if any(re.search(r"\{[^}]*\}|\?(?!$)", x) for x in c["l"]): o.append(f"{w}: अक्षर पक्का नहीं ({{?}}); दूसरी प्रति से मिले बिना नहीं लगेगा")
             if any(re.search("ल़|अै|[A-Za-z]|<", x) for x in c["l"]): o.append(f"{w}: ल़ की जगह ळ, अै की जगह ऐ; पाठ में और कोई निशान नहीं")
             if not a or len(a[0]) < 40: o.append(f"{w}: भावार्थ नहीं या बहुत छोटा"); continue
             if not a[1].strip() or any("=" not in y for y in a[1].split(";")): o.append(f"{w}: कठिन शब्द (शब्द=अर्थ; …) नहीं")
