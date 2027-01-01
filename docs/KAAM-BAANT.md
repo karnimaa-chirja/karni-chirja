@@ -18,6 +18,8 @@
 | Perplexity (पुराना खाता) | 378 काम में से चरण 1-10 | 29-12, 09:00 | charan-NN.csv | लौटा 30-12, 00:02; v177 में लगा. चरण 11-19 नए झोलों में |
 | Perplexity (नया खाता) | 642 काम, 5 झोले, 25 चरण (Perplexity-5-jhole.zip) | 30-12, 00:30 | naya-NN.csv | जवाब बाकी |
 
+**01-01, 14:25:** विक्रम जी को उलझन हुई, इसलिए हर Duet को अब एक ही ZIP (SANDESH.txt भीतर) और एक ही छोटा संदेश: `1-GORA-wale-Duet-ko.zip`, `2-SOOKHE-ARTH-wale-Duet-ko.zip`। आगे हमेशा ऐसे ही दो; लंबा संदेश अलग से नहीं।
+
 ## मुख्य खाता: नतीजा आने पर
 
 1. natija ZIP → अलग फ़ोल्डर में खोलो → `KIST=sirf kist.py lagao natija-*.txt` (सिर्फ़ जाँच) → `natija_parakh.py natija-*.txt` (शक वाले शब्द, बाहर की संख्या, विषय) → हर फ़ाइल के 2-3 छंद मूल से मिलाओ → सुधार और `विषय:` पंक्ति → `kist.py lagao` → `kist.py pakka`।
