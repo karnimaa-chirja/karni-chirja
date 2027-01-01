@@ -46,7 +46,7 @@ def chhapi():
     O, D = ng.lo_(), ng.hath(); o = defaultdict(list); R = {f'{r["कवि"]}/{r["id"]}': (r.get("पुस्तक") or {}).get("नाम", "") for r in sab()}
     for x in O["गीत"] + [{**y, "स्कैन": s, "कवि": g["कवि"]} for s, g in O["ग्रंथ"].items() for y in g["टुकड़े"] if isinstance(y, dict)]:
         q = D["ग्रंथ"].get(x["स्कैन"], {}).get("छपा_नाम")
-        if not q or x["स्कैन"] not in D["पन्ना_देखा"] or x["छपा"][0] is None: continue
+        if not q or x["स्कैन"] not in D["पन्ना_देखा"] or x.get("छपा", [None])[0] is None: continue
         for u in x.get("साइट", {}):
             k = u.replace("sangrah/rachna/", "").replace("kosh/paath/", "")
             if R.get(k, "").split(" (")[0] != q[0]: o[k].append((", ".join(y for y in (f"“{q[0]}”", *q[1:]) if y), "-".join(str(y) for y in dict.fromkeys(x["छपा"])), re.sub(r"^गीत [^:]*: ?(गीत )?|^कोश \d+ |, नायक:.*| \(.*?\)", "", x["नाम"]).strip(), re.sub(r" ?\(.*", "", x["कवि"])))

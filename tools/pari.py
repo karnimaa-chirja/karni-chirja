@@ -18,7 +18,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "tools")); import pplx_kaam as pk
 T = R / "data/gherav/natija-thaila"; F = R / "data/gherav/pari-katar.json"; D = R / "docs/dingal-granth/pari"; S = R / "data/sangrah"
 SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "geet": "गीत-संग्रह का एक गीत (नक्शाघर में)", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला", "awaz": "पुरानी रिकॉर्डिंग", "sanstha": "संस्था और अनुमति का रास्ता"}
-POTHI = ("35.7", "35.8", "35.9", "35.10", "35.1.1", "35.11.1")  # सूचीपत्र वाले काम: हर पंक्ति किसी भंडार की हस्तप्रति का पता है, छपा पाठ नहीं
+POTHI = ("35.5", "35.6", "35.7", "35.8", "35.9", "35.10", "35.1.1", "35.11.1")  # सूचीपत्र वाले काम: हर पंक्ति किसी भंडार की हस्तप्रति का पता है, छपा पाठ नहीं
 KH = ["काम_नंबर", "रचना_या_ग्रंथ", "कवि_या_लेखक", "शाखा", "काल", "किस्म", "संपादक_प्रकाशक_साल", "कहाँ_रखा_है", "हस्तप्रति_नंबर_या_अंक", "पन्ने", "कितना_खुलता_है", "सीधा_लिंक", "अधिकार", "पहली_पंक्ति_जैसी_छपी", "पक्का_या_शायद", "कैसे_जाँचा", "नोट"]
 ab = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d-%m-%Y")
 def lo_(): return json.loads(F.read_text(encoding="utf-8")) if F.exists() else {"_": "औज़ार tools/pari.py; हाथ से नहीं", "चीज़ें": {}}
@@ -53,6 +53,8 @@ def shreni(r, H):
     if "उल्लेख" in r["पक्का_या_शायद"]: return "ullekh"
     if r["काम_नंबर"] in ("35.46", "35.48"): return "awaz" if r["काम_नंबर"] == "35.46" else "sanstha"
     if r["काम_नंबर"] in POTHI: return "pothi"
+    if r["काम_नंबर"] == "35.51": return "ullekh" if "सूची" in r["पक्का_या_शायद"] or pata(r["सीधा_लिंक"])[1] is None else "sandarbh" if "इतिहास" in k else "teeka"  # v215: उसी ग्रंथ की दूसरी टीका
+    if re.search("साइट-सूचना|नक्शा-नोट", k + x): return "sandarbh"
     if r["काम_नंबर"][:3] in ("36.", "37.", "38."):  # v206: बड़े ग्रंथ और गीत-संग्रह के टुकड़े नक्शाघर में जाते हैं
         import nakshaghar as ng
         if (q := ng.kism(r)) == "गीत": return "hai" if H else "geet"
@@ -108,16 +110,16 @@ def zip(*Z):
             d = tmp / f"z{k}"; d.mkdir()
             with zipfile.ZipFile(z) as y:
                 for m in y.infolist():
-                    if re.fullmatch(r"pari-\d+(-[a-z]|-report)?\.(csv|txt)", b := Path(m.filename).name): (d / b).write_bytes(y.read(m))
+                    if re.fullmatch(r"pari-\d+(-[a-z\d]|-report)?\.(csv|txt)", b := Path(m.filename).name): (d / b).write_bytes(y.read(m))
                     elif not m.is_dir(): print("  छोड़ा (पारी की फ़ाइल नहीं):", m.filename)
         for f in sorted(d.rglob("pari-*")):
-            if m := re.fullmatch(r"pari-(\d+)(?:-([a-z]|report))?\.(csv|txt)", f.name): assert (x := m[2] or "a") not in P[int(m[1])], f"दो बार: {f.name}"; P[int(m[1])][x] = f
+            if m := re.fullmatch(r"pari-(\d+)(?:-([a-z\d]|report))?\.(csv|txt)", f.name): assert (x := m[2] or "a") not in P[int(m[1])], f"दो बार: {f.name}"; P[int(m[1])][x] = f
     for n, H in sorted(P.items()):  # पहले सबकी जाँच, ताकि आधा न लगे
         assert "a" in H and "report" in H, f"पारी {n}: CSV या रिपोर्ट नहीं {list(H)}"; L = []
-        for x in sorted(set(H) - {"report"}):
+        for x in sorted(set(H) - {"report"}, key=lambda x: (x != "a", x)):
             r = list(csv.reader(io.StringIO(H[x].read_text(encoding="utf-8-sig")))); assert r[0] == KH, f"{H[x].name}: खाने अलग {r[0]}"
             if b := [i for i, y in enumerate(r, 1) if len(y) != 17]: sys.exit(f"{H[x].name}: टेढ़ी पंक्तियाँ {b}")
-            L += r if not L else r[1:]
+            L += r if not L else [y for y in r[1:] if y not in L]  # v215: दूसरे हिस्से में दोहराई गई पहली पंक्ति एक ही बार
         o = io.StringIO(); csv.writer(o, lineterminator="\n").writerows(L); H["जुड़ी"] = tmp / f"pari-{n}-jodi.csv"; H["जुड़ी"].write_text(o.getvalue(), encoding="utf-8"); print(f"पारी {n}: {len(L) - 1} पंक्तियाँ" + (f" ({len(H) - 2} हिस्से जोड़े)" if len(H) > 3 else ""))
     if g := sorted(set(range(min(P), max(P) + 1)) - set(P)): print("⚠ बीच में नहीं आई:", g)
     for n, H in sorted(P.items()): lo(str(n), str(H["जुड़ी"]), str(H["report"]))
