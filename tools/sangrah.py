@@ -78,10 +78,13 @@ def log(): return [k for k in KV.values() if not k.get("संकलन")]  # �
 def mkavi(m):
     """v82: संकलन के भाग का अपना कवि; कवि कोश में हों तो वहीं खुलता है"""
     o = next((o for o in kavi_kosh.L if o["n"] == m.get("kn")), None)
+    if m.get("kn_aur"):  # v209: कई कवियों ने मिलकर कही रचना; हर नाम अपने कवि से जुड़े
+        N = [x.strip() for x in m["कवि"].split(",")]; KN = [m["kn"]] + m["kn_aur"]; assert len(N) == len(KN), m["कवि"]
+        return '<p class="kvn">कवि: ' + ", ".join(f'<a href="{kavi_kosh.spata(next(o for o in kavi_kosh.L if o["n"] == k))}">{e(x)}</a>' for x, k in zip(N, KN)) + "</p>"
     return "" if not m.get("कवि") else f'<p class="kvn">कवि: ' + (f'<a href="{kavi_kosh.spata(o)}">{e(m["कवि"])}</a>' if o else e(m["कवि"])) + "</p>"
 def kn_rachna(n):
     """v88: कवि कोश का नंबर → उनकी रचनाएँ [(पता, नाम)]; डिंगळ गीत "गीत" से पहले से जुड़े हैं"""
-    return [(murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"]) for r in RC.values() for i, m in enumerate(r["खंड"], 1) if m.get("kn") == n and not m.get("गीत")]
+    return [(murl(r, i), m["t"] if len(r["खंड"]) > 1 else r["शीर्षक"]) for r in RC.values() for i, m in enumerate(r["खंड"], 1) if n in [m.get("kn"), *m.get("kn_aur", [])] and not m.get("गीत")]
 def lekh_wapas(p):
     """v88: ज्ञान-कोश की पोस्ट → वे मूल रचनाएँ, जिनके "लेख" में यह पोस्ट है"""
     return sorted((r for r in RC.values() if p in r.get("लेख", [])), key=lambda r: r["क्रम"])

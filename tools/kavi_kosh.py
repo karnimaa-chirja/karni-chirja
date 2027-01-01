@@ -166,9 +166,9 @@ def jaanch(OUT):
     P = lambda u: (OUT / u.strip("/") / "index.html").read_text(encoding="utf-8")  # v88: जोड़ दोनों ओर से
     for r in S.RC.values():
         for m, u in ((m, S.murl(r, i)) for i, m in enumerate(r["खंड"], 1) if m.get("kn")):
-            o = next(o for o in L if o["n"] == m["kn"])
-            if f'href="{spata(o)}"' not in P(u): bad.append(f"जोड़: {u} से कवि कोश नहीं")
-            if not m.get("गीत") and f'href="{u}"' not in P(f'{B}{o["शाखा"]}/'): bad.append(f"जोड़: कवि कोश से {u} नहीं")
+            for o in (o for o in L if o["n"] in [m["kn"], *m.get("kn_aur", [])]):
+                if f'href="{spata(o)}"' not in P(u): bad.append(f"जोड़: {u} से कवि कोश नहीं")
+                if not m.get("गीत") and f'href="{u}"' not in P(f'{B}{o["शाखा"]}/'): bad.append(f"जोड़: कवि कोश से {u} नहीं")
         for p in r.get("लेख", []):
             f = [x.read_text(encoding="utf-8") for x in (OUT / f"kosh/r/{p}").rglob("index.html")]
             if f and not any(f'href="{S.base(r)}"' in t for t in f): bad.append(f"जोड़: लेख {p} से {S.base(r)} नहीं")

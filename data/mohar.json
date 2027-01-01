@@ -1553,7 +1553,7 @@
 "s/anek-kavi/charan-patrika-gujarati": "f1da10b8ff6a12e123db974b",
 "s/anek-kavi/charan-patrika-kavi": "9537353c79192f9cf432fd24",
 "s/anek-kavi/dingal-geet": "9a128b31018209246f550b91",
-"s/anek-kavi/gora-hat-ja": "c1fb2fbe1135428c259d8835",
+"s/anek-kavi/gora-hat-ja": "ddbb11b4f522f50788e15c61",
 "s/anek-kavi/jawansingh-manhar": "bf55056e340da9915e51749f",
 "s/anek-kavi/jhima-dohe": "a21846bb29e4dc33e24897a3",
 "s/anek-kavi/krishnasingh-vedna": "654c10a8eb02fb4d9fdfa32f",
@@ -1804,6 +1804,13 @@
 "00d779a4b22b2ba2c18b41d1",
 "c1fb2fbe1135428c259d8835",
 "बाकी 12 गीत जुड़े (v207); पुराने 5 गीत अक्षरशः वही"
+],
+[
+"2027-01-01",
+"s/anek-kavi/gora-hat-ja",
+"c1fb2fbe1135428c259d8835",
+"ddbb11b4f522f50788e15c61",
+"गोरा हट जा: परिशिष्ट के 12 गीत जुड़े, हर पंक्ति पन्ने से मिलाई"
 ]
 ]
 }

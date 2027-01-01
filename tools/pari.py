@@ -157,7 +157,7 @@ def dosh(f):
     except (ValueError, IndexError, AssertionError): o.append("@झलक ऐसे: बात|खंड.छंद.पंक्ति (1 से गिनो)")
     for z in Z:
         if not z["कवि"]: o.append(f"{z['t']}: कवि का नाम नहीं (पता न हो तो “अज्ञात”)")
-        if z["kn"] and int(z["kn"]) not in KN: o.append(f"{z['t']}: कवि कोश में {z['kn']} नहीं")
+        o += [f"{z['t']}: कवि कोश में {y} नहीं" for y in z["kn"].split(",") if y and int(y) not in KN]
         if [c["n"] for c in z["C"]] != list(range(1, len(z["C"]) + 1)): o.append(f"{z['t']}: छंद के अंक क्रम में नहीं {[c['n'] for c in z['C']]}")
         for c in z["C"]:
             w = f"{z['t']} छंद {c['n']}"; a = c.get("&")
@@ -180,7 +180,7 @@ def lagao(f, I):
     d = {"id": i, "क्रम": float(m("क्रम") or 0) or round(max(KR + [80]) + .1, 2), "कवि": kv, "शीर्षक": m("शीर्षक"), **({"उपशीर्षक": m("उपशीर्षक")} if M["उपशीर्षक"] else {}), "विधा": m("विधा"), "माँ": m("माँ").split(), "विषय": m("विषय").split(), "पंक्तियाँ": sum(len(c["l"]) for c in N), "छंद": len(N), "स्रोत": [],
          "पुस्तक": {"नाम": m("पुस्तक"), "संपादक": m("संपादक"), "प्रकाशक": m("प्रकाशक"), "साल": m("साल"), "पन्ना": m("पन्ना"), "नोट": f"छपा पन्ना {m('पन्ना')}। " + (m("नोट") or "मूल पाठ जैसा छपा है वैसा।")}, **{k: m(k) for k in ("अर्थ_आधार", "अर्थकार") if M[k]}, "परिचय": M["परिचय"], "मूल_विचार": True, **({"लेख": [int(x) for x in m("लेख").split()]} if M["लेख"] else {}),
          "घेराव": [{"id": x, "लिंक": A[x]["सीधा_लिंक"], "कहाँ": A[x]["कहाँ_रखा_है"], "अंक": A[x]["हस्तप्रति_नंबर_या_अंक"]} for x in I],
-         "खंड": [{"t": z["t"], "कवि": z["कवि"], **({"kn": int(z["kn"])} if z["kn"] else {}), **({"पन्ना": z["पन्ना"]} if z["पन्ना"] else {}), "p": ([{"s": z["छंद"]}] if z["छंद"] else []) + [{"l": c["l"]} for c in z["C"]]} for z in Z]}
+         "खंड": [{"t": z["t"], "कवि": z["कवि"], **({"kn": int(z["kn"].split(",")[0])} if z["kn"] else {}), **({"kn_aur": [int(y) for y in z["kn"].split(",")[1:]]} if "," in z["kn"] else {}), **({"पन्ना": z["पन्ना"]} if z["पन्ना"] else {}), "p": ([{"s": z["छंद"]}] if z["छंद"] else []) + [{"l": c["l"]} for c in z["C"]]} for z in Z]}
     AR = []
     for zi, z in enumerate(Z):
         for ci, c in enumerate(z["C"]): AR += [[zi, ci + bool(z["छंद"]), {"x": x}] for x in c["~"]] + [[zi, ci + bool(z["छंद"]), {"x": f"टीका ({x.split('|')[0]}): " + x.split("|", 1)[1]}] for x in c[">"]]
