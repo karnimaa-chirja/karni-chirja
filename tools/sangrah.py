@@ -387,7 +387,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         ck = f'{k["id"]}/{r["id"]}'; jb, jp = jhalak.ab(ck); sx = f' data-sx="{e(chr(10).join([jb, *([""] + jp if jp else [])]))}"' if jb else ""  # v143: भेजते समय झलक साथ जाए
         def sir(h2, sub, su, st, bhag_=None, m=None):
             if m and k.get("संकलन") and m.get("कवि"):  # v202: संकलन में ऊपर उसी गीत के कवि का नाम
-                mk_ = mkavi(m); u_ = re.search(r'href="([^"]+)"', mk_); kd_ = f'<a class="kby" href="{u_[1]}"><span>{e(m["कवि"])}</span></a>' if u_ else f'<span class="kby"><span>{e(m["कवि"])}</span></span>'
+                mk_ = mkavi(m); u_ = re.search(r'href="([^"]+)"', mk_); kd_ = '<div class="kbyk">' + "".join(f'<a class="kby" href="{x}"><span>{y}</span></a>' for x, y in re.findall(r'<a href="([^"]+)">(.*?)</a>', mk_)) + "</div>" if m.get("kn_aur") else f'<a class="kby" href="{u_[1]}"><span>{e(m["कवि"])}</span></a>' if u_ else f'<span class="kby"><span>{e(m["कवि"])}</span></span>'
             else: kd_ = f'<a class="kby" href="{kbase(k["id"])}">{chehra(k, "sp xs")}<span>{e(k["नाम"])}<small>{e(kal(k))}</small></span></a>'
             return KR.mukh(h2, e(sub), f"{bhag_} {'अनुच्छेद' if r.get('गद्य') else 'खंड' if r.get('लिपि') else 'छंद'}" if bhag_ else e(r["विधा"]) + " · " + ginti(r) + " · " + samay(r),
                            kd_, f'<div class="shr noprint" data-su="{su}" data-st="{e(st)}"{sx if not bhag_ else ""}></div>', bool(vh) and not bhag_, jh="" if bhag_ else jhalak.dabba(ck))

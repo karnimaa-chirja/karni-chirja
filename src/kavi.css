@@ -139,3 +139,4 @@ html.dark .kjk{background:var(--card);box-shadow:var(--sh);color:var(--ink)}html
 .gr.lyr .mtl.sr-a{padding:11px 13px 13px;font-size:1em;line-height:1.78}
 .mukh .mkr{margin-top:14px}.mukh .kby{font:400 23px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.mukh .kby small{margin-top:3px;font-size:14px}.mukh .kby .sp.xs{width:54px;height:54px}
 .khl .artg{margin-top:0}.mukh.khm{padding-bottom:4px}.mukh.khm .bcount{display:block}
+.kbyk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;flex:1 1 100%}.mukh .kbyk .kby{flex:none;font-size:18px}
