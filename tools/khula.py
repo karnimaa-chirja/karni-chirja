@@ -72,7 +72,13 @@ def bharo(OUT):
             if "data-khula=" not in h: continue
             def x(m):
                 return f'<div class="khl" data-khu="{m[1]}" data-kht="{m[2]}" data-khb="{m[3]}">{path_(OUT, m[1])}</div>'
-            f.write_text(RX.sub(x, h), encoding="utf-8"); n += 1
+            h = RX.sub(x, h); i = h.find('<div class="khl"'); k = pura(h, i)
+            for v in set(re.findall(r'data-v="([^"]+)"', k)):  # v205: खुले पाठ में जो वीडियो है वह नीचे की पट्टी में दोबारा नहीं
+                def y(m):
+                    c = int(m[2]) - 1; b = re.sub(r'<div class="kc"><button[^>]*data-v="' + re.escape(v) + r'"(?:(?!</button>).)*</button></div>', "", m[3], flags=re.S)
+                    return m[0] if b == m[3] else "" if not c else m[1] + str(c) + b
+                z = i + len(k); h = h[:z] + re.sub(r'(<h2 class="sec"[^>]*>(?:(?!</h2>).)*?<small class="cnt">)(\d+)(</small></h2><div class="hs gvs[^"]*"[^>]*>(?:<div class="kc">(?:(?!</button>).)*</button></div>)+(?:</div>)?)', y, h[z:], flags=re.S)
+            f.write_text(h, encoding="utf-8"); n += 1
     print(f"  📖 सीधे खुली पुस्तकें: {n} पेज"); return n
 
 

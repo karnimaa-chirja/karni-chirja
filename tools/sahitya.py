@@ -490,7 +490,7 @@ def build(ROOT, OUT, page, JAI, FOOT, img=lambda stem: None, SITE_=""):
             b.img_i = 0
             tabs = (f'<nav class="rtoc hs">{"".join(chips)}</nav>' if len(chips) > 1 else '<nav class="rtoc"></nav>') + \
                    (f'<div class="ptx"><div class="artg artn noprint">{ui.arpt(False, b.base.strip("/").split("/")[-1] in NITYA, f' data-artj="{b.base}arth.json"')}</div>' if "अर्थ ▾" in "".join(read) else "<div>") + f'<div class="rread lyr">{"".join(read)}</div></div>' + \
-                   ("" if b.chh or not koi else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
+                   ("" if b.chh else f'<a class="btn go sm" href="{b.k_url(first_mool)}">🎶 सिर्फ़ पाठ — बड़े पन्ने पर ›</a>') + \
                    (f'<details class="box rintro"><summary>📖 परिचय व भूमिका <small>{len(tp)}</small></summary>{"".join(tp)}</details>' if tp else "")
             inner = (crumbs((f"/sahitya/{s.id}/", s.name), (None, d["शीर्षक"])) +
                      f'<div class="box binfo mukh">{head.replace("<h2>", """<h2 class="pn ch mk"><b>""", 1).replace("</h2>", "</b></h2>", 1)}<small class="bcount">{e(book_line(b))}</small><div class="mkr"><a class="kby" href="/sahitya/{s.id}/">{portrait(s, "sp xs")}<span>{e(s.name)}</span></a></div>' +
