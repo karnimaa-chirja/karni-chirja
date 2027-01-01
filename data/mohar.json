@@ -1582,7 +1582,7 @@
 "s/bankidas-asiya/moh-mardan": "3f989528d59c5740f1dfaa58",
 "s/bankidas-asiya/munji-ro-geet": "539cf4d72c790efa791f58a2",
 "s/bankidas-asiya/niti-ra-geet": "c9db378727d3d0edebbc3c59",
-"s/bankidas-asiya/pabuji-geet": "3e5a2cc90ee74ff847cc7c95",
+"s/bankidas-asiya/pabuji-geet": "cb313962bbd126eca6668422",
 "s/bankidas-asiya/samasya-purti": "dd1b0435f8bdb319b484e6a6",
 "s/bankidas-asiya/santosh-bavani": "c8f7b137e956bd5afa1eba28",
 "s/bankidas-asiya/sidhrav-chhatisi": "aebb53d936887d9239f6f2d7",
@@ -1649,7 +1649,7 @@
 "s/kandas-mehdu/birwadi-chhand": "51aa2d0e5c8a7a23a6651084",
 "s/kandas-mehdu/hanuman-vandana": "3d80df71d2a08a59c449bacc",
 "s/kandas-mehdu/khodiyar-chhand": "0e94c174b484941d2826925b",
-"s/karnidan-kaviya/shahpura-geet": "a4f708014b635ae2264e7de9",
+"s/karnidan-kaviya/shahpura-geet": "ca1bb8b2f228838574a7b8b6",
 "s/kesari-singh-ji/bida": "1031d89de446c74889a55316",
 "s/kesari-singh-ji/chabuk-sparsh": "431cfb7e9804cd3a9d3986e9",
 "s/kesari-singh-ji/chetavani-ra-chungatya": "8c0d034d6b5b8b22e394dbde",
@@ -1687,7 +1687,7 @@
 "s/pingalshi-narela/khodiyar-stuti": "c453c86e533452b819978dba",
 "s/pravin-sagar/het-hu-ki": "55cd3d569d2dd99f731510ca",
 "s/pravin-sagar/jharokhe-drag": "c9de941083dfaafb0110cc5c",
-"s/pravin-sagar/kali-stavan": "bdc066af102b94499ebcaaee",
+"s/pravin-sagar/kali-stavan": "318c159cdfb1548c182a9309",
 "s/pravin-sagar/khat-bhasha": "4f12aa65a1612252a6e11e93",
 "s/pravin-sagar/sharda-stuti": "856d48d096e90833a329a537",
 "s/pravin-sagar/shiv-vandana": "943e8e58196eab40c5d29099",
@@ -1839,6 +1839,27 @@
 "760447013ea9d21fc94f8c0f",
 "4808dcac2a39d4354ce5ff6f",
 "रघुनाथ रूपक: छपे पन्ने 144 से 165, किष्किंधाकांड पूरा, दोनों प्रतियों से मिलाकर"
+],
+[
+"2027-01-01",
+"s/pravin-sagar/kali-stavan",
+"bdc066af102b94499ebcaaee",
+"318c159cdfb1548c182a9309",
+"छपी पुस्तक से मिलाया: सटीक प्रवीन सागर, पन्ना 711-712"
+],
+[
+"2027-01-01",
+"s/bankidas-asiya/pabuji-geet",
+"3e5a2cc90ee74ff847cc7c95",
+"cb313962bbd126eca6668422",
+"छपी पुस्तक से मिलाया: बाँकीदास-ग्रंथावली, तीसरा भाग, पन्ना 99-101"
+],
+[
+"2027-01-01",
+"s/karnidan-kaviya/shahpura-geet",
+"a4f708014b635ae2264e7de9",
+"ca1bb8b2f228838574a7b8b6",
+"छपी पुस्तक से मिलाया: करणीदान कविया (भारतीय साहित्य के निर्माता), पन्ना 28"
 ]
 ]
 }
