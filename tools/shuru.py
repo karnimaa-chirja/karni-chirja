@@ -146,7 +146,7 @@ def dikhao():
 काम का चक्कर: kist.py lao 150 → पूरी रचना पढ़कर लिखो → kist.py lagao <फ़ाइल> (परखता और सहेजता है) → kist.py pakka "<बात>" "<पता>|<पाठ>" (पीछे build, जाँच, redesign) → अगली किस्त
 दूसरा काम हो तो: shuru.py lo → build.py → check_site.py ("✓ सब ठीक") → commit → git push origin HEAD:redesign → shuru.py ho-gaya "<बात>"
 औज़ार: docs/AUZAR.md पढ़ो (कौन-सा काम किस औज़ार से, अच्छा अर्थ कैसा, कौन-सी गलती हो चुकी); अपना नया तरीका मत बनाओ. ढूँढो: python3 tools/auzar.py <शब्द>
-नियम: main पर कुछ भी विक्रम जी की साफ़ हाँ के बिना नहीं (पिछली हाँ v127 तक की थी). पूरे नियम CLAUDE.md, योजना docs/YOJANA.md.""")
+नियम: main पर कुछ भी विक्रम जी की साफ़ हाँ के बिना नहीं (पिछली हाँ v203 तक की थी). पूरे नियम CLAUDE.md, योजना docs/YOJANA.md.""")
 
 
 if __name__ == "__main__":

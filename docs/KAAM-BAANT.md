@@ -74,3 +74,5 @@
 - 01-01-2027, 17:31: pirdan-01-natija.zip आई (n27-n46, 329 छंद)। पाठ `docs/dingal-granth/pari/pirdan-01-padhai.txt` में; n36, n45, n46 पन्नों से मिलाए, पढ़ाई अच्छी है। **साइट पर अभी नहीं: पूरे ग्रंथ का पाठ आने के बाद अर्थ लिखवाने हैं।** अब उसी Duet के पास `PIRDAN-2-Duet-ko.zip` (n47-n99, दो हिस्से), लौटाएगा pirdan-02-03-natija.zip।
 
 - 01-01-2027, 17:55: raghunath-5.zip आई (n188-n207, 19 छंद, {?} 2)। v211 में मिलाकर लग गई। Duet की 24 घंटे की लिमिट ख़त्म, शनिवार 14:32 पर खुलेगी। तब `RAGHUNATH-6-Duet-ko.zip` (n209-n228), लौटाएगा raghunath-6.zip।
+
+- 01-01-2027, 20:30: मुख्य खाते की लिमिट ख़त्म; पूरा हैंडओवर `docs/HAWALA-CLAUDE2.md` का पहला हिस्सा। Duet की तैयार ZIP `docs/dingal-granth/pari/thaile/` में।
