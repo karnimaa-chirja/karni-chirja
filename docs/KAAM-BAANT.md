@@ -65,3 +65,5 @@
   - Duet "गोरा वाला": `2-GORA-wale-Duet-ko.zip` (पीरदान लालस, pirdan-01), लौटाएगा pirdan-01-natija.zip
 
 - 01-01-2027, 16:57: Duet "रघुनाथ वाला" n166-n185 पहले ही कर चुका था, raghunath-4.zip आई और लगी (v210)। `1-RAGHUNATH-wale-Duet-ko.zip` रद्द। अब उसके पास `RAGHUNATH-5-Duet-ko.zip` (n188 से n207), लौटाएगा raghunath-5.zip।
+
+- 01-01-2027, 17:31: pirdan-01-natija.zip आई (n27-n46, 329 छंद)। पाठ `docs/dingal-granth/pari/pirdan-01-padhai.txt` में; n36, n45, n46 पन्नों से मिलाए, पढ़ाई अच्छी है। **साइट पर अभी नहीं: पूरे ग्रंथ का पाठ आने के बाद अर्थ लिखवाने हैं।** अब उसी Duet के पास `PIRDAN-2-Duet-ko.zip` (n47-n99, दो हिस्से), लौटाएगा pirdan-02-03-natija.zip।
