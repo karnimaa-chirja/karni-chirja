@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "tools")); import pplx_kaam as pk
 T = R / "data/gherav/natija-thaila"; F = R / "data/gherav/pari-katar.json"; D = R / "docs/dingal-granth/pari"; S = R / "data/sangrah"
-SR = {"paath": "मूल रचना पढ़कर लगानी है", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला"}
+SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला"}
 KH = ["काम_नंबर", "रचना_या_ग्रंथ", "कवि_या_लेखक", "शाखा", "काल", "किस्म", "संपादक_प्रकाशक_साल", "कहाँ_रखा_है", "हस्तप्रति_नंबर_या_अंक", "पन्ने", "कितना_खुलता_है", "सीधा_लिंक", "अधिकार", "पहली_पंक्ति_जैसी_छपी", "पक्का_या_शायद", "कैसे_जाँचा", "नोट"]
 ab = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d-%m-%Y")
 def lo_(): return json.loads(F.read_text(encoding="utf-8")) if F.exists() else {"_": "औज़ार tools/pari.py; हाथ से नहीं", "चीज़ें": {}}
@@ -48,6 +48,7 @@ def shak_(r, purani):
 def shreni(r, H):
     k, n, x = r["किस्म"] or "", (r["पक्का_या_शायद"] or "") + (r["सीधा_लिंक"] or ""), f'{r["रचना_या_ग्रंथ"]} {r["कितना_खुलता_है"]} {r["नोट"]}'
     if r["पक्का_या_शायद"].startswith("नहीं मिल") or not k.strip("— "): return "nahi"
+    if "नक्शा" in k: return "naksha"  # v204: बड़े ग्रंथ का पन्ना-नक्शा (tools/pplx_bade.py)
     if "उल्लेख" in k or "उल्लेख" in r["पक्का_या_शायद"] or r["कितना_खुलता_है"].startswith("उल्लेख"): return "ullekh"
     if "पोथी-सूची" in k or "हस्तप्रति" in k and "eGangotri" not in r["संपादक_प्रकाशक_साल"]: return "pothi"
     if re.search("शोध|इतिहास|आलोचना|भूमिका|छंद-शास्त्र, गुजराती", k): return "sandarbh"
@@ -79,7 +80,7 @@ def lo(n, f, rp=""):
         for a, b in (("शक", shak_(r, pu)), ("साइट", H)):
             if b: x[a] = b
             else: x.pop(a, None)
-        for c in re.findall(r"35\.\d+(?:\.\d+)?", r["काम_नंबर"]): W[c].append(x["श्रेणी"])
+        for c in re.findall(r"3[56]\.\d+(?:\.\d+)?", r["काम_नंबर"]): W[c].append(x["श्रेणी"])
     if naya:  # बही: पढ़ने लायक या पता मिला = आया; सिर्फ़ ज़िक्र = शायद; कुछ नहीं = नहीं_मिला
         for c, L in W.items():
             if c in B["काम"]: pk.lagao(B, "आया" if set(L) - {"ullekh", "nahi"} else "शायद" if "ullekh" in L else "नहीं_मिला", c, f"पारी {n}: " + ", ".join(f"{SR[a].split(',')[0]} {b}" for a, b in Counter(L).most_common()))

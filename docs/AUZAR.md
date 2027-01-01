@@ -229,6 +229,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/photo_lao.py`: CSV (Perplexity) की दर्जा A वाली Wikimedia फ़ोटो: लाइसेंस Commons API से खुद लेकर मिलाना, फिर डाउनलोड → photo-lao/<n>.jpg, list.json
 - `tools/poster.py`: Temple QR poster (A4 PDF). Usage: python3 tools/poster.py [SITE_URL]
 - `tools/pothighar.py`: पोथीघर (v106): सारी सामग्री को ZIP में बाँधना, ताकि विक्रम जी के गूगल ड्राइव में रहे.
+- `tools/pplx_bade.py`: सवाल 36: "बड़े ग्रंथों का घेराव" (विक्रम जी, 01-01-2027, 07:59: "बड़ी बड़ी रचनाएं ऐड कर दो, भावार्थ वाला मामला बाद में"). bada-kaam (सवाल 35) की अगली कड़ी, उसी ढंग से: एक Excel, एक संदेश, पारी-पारी.
 - `tools/pplx_excel.py`: Perplexity का "विश्व घेराव" (सवाल 35): 50 काम, 5 Excel फ़ाइलें, हर एक में 10 काम. वह ZIP नहीं लेता और 50 काम साथ दो तो ऊपर-ऊपर करता है, इसलिए एक बार में एक फ़ाइल.
 - `tools/pplx_jaanch.py`: शक वाले वीडियो में से सबसे काम के चुनकर Perplexity के छोटे प्रॉम्प्ट (30-30 वीडियो) बनाना.
 - `tools/pplx_jodo.py`: Perplexity की भरी Excel (भाग, नंबर, …, फ़ैसला, माँ, गायक, कारण) → आयात वाली CSV.
