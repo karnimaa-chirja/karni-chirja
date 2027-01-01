@@ -59,3 +59,7 @@
 
 - 01-01-2027, 13:29: पारी 12 से 20 लौटीं (869 पंक्तियाँ), सब सहेजी और `nakshaghar.py` में। Perplexity के **नए खाते** के लिए `bade-granth-2.xlsx` + `bade-granth-2.txt`: पारी 21 से 39।
 - पढ़ने की पहली किस्त तैयार: `docs/dingal-granth/pari/kist/pirdan-01.txt` (पीरदान लालस, 20 पन्ने, "गुण हींगळाज रासौ" समेत)। किसी Duet खाते को तभी, जब उसका चालू काम पूरा हो; देते समय `nakshaghar.py diya pirdan-01 "<खाता>"`।
+
+- 01-01-2027, 15:57: gora-geet-2-natija.zip और raghunath-3.zip आए, मिलाकर लगे (v209)। अगला काम, हर खाते को एक ZIP और एक संदेश:
+  - Duet "रघुनाथ वाला": `1-RAGHUNATH-wale-Duet-ko.zip` (n166 से n185), लौटाएगा raghunath-4.zip
+  - Duet "गोरा वाला": `2-GORA-wale-Duet-ko.zip` (पीरदान लालस, pirdan-01), लौटाएगा pirdan-01-natija.zip
