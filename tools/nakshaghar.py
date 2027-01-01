@@ -21,14 +21,20 @@ def hath(): return json.loads(H.read_text(encoding="utf-8")) if H.exists() else 
 def hath_rakho(D): H.write_text(json.dumps(D, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 def panne(t):
     """'n45-n46 = छपे 6-7' → (45, 46, 6, 7); छपा नंबर न हो तो None"""
-    t = re.sub(r"^k\d+ ", "", t or ""); m = re.match(r"\s*n(\d+)(?:\s*[-–]\s*n?(\d+))?(?: से)?\s*(?:=\s*(?:छप[ेा]\s*)?[~\[]*(\d+)\]?(?:\s*[-–]\s*[~\[]*(\d+))?)?", t)
+    t = re.sub(r"^k\d+ ", "", t or "")
+    if m := re.match(r"\s*पत्र (\d+)(?:\s*[-–]\s*(\d+))?(?:.*?छपा पन्ना (\d+)(?:\s*[-–]\s*(\d+))?)?", t): a, b, c, d = (int(x) if x else None for x in m.groups()); return a, b or a, c, d or c  # v214: "पत्र 43, छपा पन्ना 21"
+    if m := re.match(r"\s*(?:छप[ेा] )?(?:पृ\.?|पन्ना|छप[ेा]) ?(\d+)(?:\s*[-–]\s*(\d+))?\s*=\s*(?:चित्र )?n(\d+)(?:\s*[-–]\s*n?(\d+))?", t): c, d, a, b = (int(x) if x else None for x in m.groups()); return a, b or a, c, d or c  # "पृ. 1 = n37"
+    if m := re.match(r"\s*छप[ेा] पृ\. ?(\d+)(?:\s*[-–]\s*(\d+))?\s*[,;]\s*चित्र n(\d+)(?:\s*[-–]\s*n?(\d+))?", t): c, d, a, b = (int(x) if x else None for x in m.groups()); return a, b or a, c, d or c  # "छपा पृ. 389, चित्र n449"
+    t = re.sub(r"^\s*(\d{6}): ", "", t); t = re.sub(r"^(\s*n\d+) से \(छपा (\d+)\)", r"\1 से = छपे \2", t)
+    t = re.sub(r"=\s*खंड \d+,?\s*(?=छप)", "= ", t)  # "n53 = खंड 1 छपे 31"
+    m = re.match(r"\s*n(\d+)(?:\s*[-–]\s*n?(\d+))?(?: से)?\s*(?:=\s*(?:छप[ेा]\s*)?[~\[]*(\d+)\]?(?:\s*[-–]\s*[~\[]*(\d+))?)?", t)
     if not m: return None
     a, b, c, d = (int(x) if x else None for x in m.groups()); return a, b or a, c, d or c
 def kism(r):
     k, g = r["किस्म"], r["रचना_या_ग्रंथ"]
     if r["पक्का_या_शायद"].startswith("नहीं मिल") or not r["सीधा_लिंक"].startswith("http"): return "नहीं"
     if "गीत संग्रह भाग" in g or "राजस्थानी गीत भाग" in g: return "गीत"
-    if re.search("भूमिका|अध्ययन", k): return "भूमिका"
+    if re.search("भूमिका|अध्ययन|^लेख", k): return "भूमिका"
     if "सूची" in k: return "सूची"
     if "परिशिष्ट" in k: return "परिशिष्ट"
     if re.search("दूसरी प्रति|हस्तप्रति|पोथी", k) or "मेटाडेटा" in r["पन्ने"]: return "प्रति"
@@ -82,7 +88,10 @@ def kavi_jodo(naam, KV):
 def bana():
     D = hath(); A = {i: {**r, **{k: v for k, v in D["सुधार"].get(i, {}).items() if k != "क्यों"}} for i, r in pari.sab().items() if int(i.split(".")[0]) >= PEHLI}; A = dict(sorted(A.items(), key=lambda x: [int(y) for y in x[0].split(".")])); KV = kavi_suchi(); M = Milan(panktiyan()); G, GT, NA = {}, [], []
     for i, r in A.items():
-        k = kism(r); s, _ = pari.pata(r["सीधा_लिंक"]); p = panne(r["पन्ने"]); nm = [x.strip() for x in re.split(r" › | — ", r["रचना_या_ग्रंथ"])]; t = r["पहली_पंक्ति_जैसी_छपी"].strip(" —"); t = "" if t.startswith("(खंड") else t
+        if r["काम_नंबर"] in pari.POTHI + ("35.46", "35.48"): continue  # v214: सूचीपत्र, रिकॉर्डिंग और संस्थाएँ पारी की बही में; यहाँ सिर्फ़ छपे पन्ने
+        k = "नहीं" if int(i.split(".")[0]) >= 31 and "उल्लेख" in r["पक्का_या_शायद"] + r["कितना_खुलता_है"][:7] else kism(r); s, _ = pari.pata(r["सीधा_लिंक"]); p = panne(r["पन्ने"]); nm = [x.strip() for x in re.split(r" › | — ", r["रचना_या_ग्रंथ"])]
+        if len(nm) > 1 and re.search(r"वीर-गीत भाग 1$|^डिंगल गीत$|^કાગવાણી ભાગ \d$|^ऊमर-काव्य$|^उद्धरण \(", nm[-1]): nm = [nm[-1], *nm[:-1]]  # v214: नाम उलटे क्रम में लिखा हो (गीत — संग्रह)
+        t = r["पहली_पंक्ति_जैसी_छपी"].strip(" —"); t = "" if t.startswith("(खंड") else t
         if k == "नहीं": NA.append({"id": i, "नाम": r["रचना_या_ग्रंथ"][:120], "कवि": r["कवि_या_लेखक"], "देखा": r["कैसे_जाँचा"], "नोट": r["नोट"]}); continue
         m = {u: q for u, q in M.dhoondo(t).items() if u not in D["नहीं_मिलान"].get(i, [])} if t else {}
         x = {"id": i, "नाम": " › ".join(nm[1:]) or nm[0], "किस्म": k, **({"n": p[:2], "छपा": p[2:]} if p else {}), **({"पंक्ति": t} if t else {}), **({"नोट": r["नोट"]} if r["नोट"] and k != "गीत" else {}), **({"शायद": 1} if "शायद" in r["पक्का_या_शायद"] else {}), **({"साइट": m} if m else {})}
@@ -104,7 +113,7 @@ def bana():
     for s, g in G.items():
         T = sorted((x for x in g["टुकड़े"] if isinstance(x, dict) and x.get("n")), key=lambda x: x["n"])
         for a, b in zip(T, T[1:]):  # "n665 से": अंत नहीं लिखा, अगला टुकड़ा जहाँ शुरू वहीं तक
-            if re.search(r"^n\d+ से", A[a["id"]]["पन्ने"]): a["n"] = [a["n"][0], b["n"][0]]
+            if re.search(r"^n\d+ से|^छप[ेा] पृ\. ?\d+[,;] चित्र n\d+", A[a["id"]]["पन्ने"]) and b["n"][0] >= a["n"][1]: a["n"] = [a["n"][0], b["n"][0]]
         mo = [x for x in g["टुकड़े"] if isinstance(x, dict) and x["किस्म"] == "मूल" and "n" in x]; g["मूल_पन्ने"] = len({n for x in mo for n in range(x["n"][0], x["n"][1] + 1)})
         if kn := kavi_jodo(g["कवि"], KV): g["kn"] = kn
     O = {"_": "tools/nakshaghar.py bana से बनता है; हाथ से नहीं. n = archive.org का चित्र-नंबर, छपा = किताब पर छपा पन्ना", "ग्रंथ": G, "गीत": GT, "नहीं_मिले": NA}

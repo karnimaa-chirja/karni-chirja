@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """पारी का औज़ार (v198): Perplexity की हर पारी रिपोर्ट से साइट तक, एक ही रास्ते से. पूरा प्रॉम्प्ट और क्रम docs/PARI-PROMPT.md
   python3 tools/pari.py lo <पारी> <csv> [रिपोर्ट.txt]    → सहेजो, जाँचो (दावा, लिंक, दोहराव, साइट पर पहले से), श्रेणी दो, बही में निशान
+  python3 tools/pari.py zip <ZIP या फ़ोल्डर> [और ZIP …]    → एक खाते की सारी पारियाँ एक साथ (v214): pari-N.csv, -b और -c हिस्से जोड़कर, पहले सबकी जाँच, फिर एक-एक `lo`; कौन-सी पारी नहीं आई वह भी
   python3 tools/pari.py haal                            → हर पारी और हर श्रेणी की गिनती
   python3 tools/pari.py katar [श्रेणी]                   → क्या करना है, छोटा और पक्का पहले (paath teeka prati pothi sandarbh hai ullekh nahi)
   python3 tools/pari.py shak [पारी]                     → जिन पंक्तियों के दावे पर शक है
@@ -16,7 +17,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "tools")); import pplx_kaam as pk
 T = R / "data/gherav/natija-thaila"; F = R / "data/gherav/pari-katar.json"; D = R / "docs/dingal-granth/pari"; S = R / "data/sangrah"
-SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "geet": "गीत-संग्रह का एक गीत (नक्शाघर में)", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला"}
+SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "geet": "गीत-संग्रह का एक गीत (नक्शाघर में)", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला", "awaz": "पुरानी रिकॉर्डिंग", "sanstha": "संस्था और अनुमति का रास्ता"}
+POTHI = ("35.7", "35.8", "35.9", "35.10", "35.1.1", "35.11.1")  # सूचीपत्र वाले काम: हर पंक्ति किसी भंडार की हस्तप्रति का पता है, छपा पाठ नहीं
 KH = ["काम_नंबर", "रचना_या_ग्रंथ", "कवि_या_लेखक", "शाखा", "काल", "किस्म", "संपादक_प्रकाशक_साल", "कहाँ_रखा_है", "हस्तप्रति_नंबर_या_अंक", "पन्ने", "कितना_खुलता_है", "सीधा_लिंक", "अधिकार", "पहली_पंक्ति_जैसी_छपी", "पक्का_या_शायद", "कैसे_जाँचा", "नोट"]
 ab = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d-%m-%Y")
 def lo_(): return json.loads(F.read_text(encoding="utf-8")) if F.exists() else {"_": "औज़ार tools/pari.py; हाथ से नहीं", "चीज़ें": {}}
@@ -38,8 +40,8 @@ def pehle(r, P):
     """पहली पंक्ति साइट के किस पाठ में है (सिर्फ़ व्यंजन मिलाकर, ताकि मात्रा की चूक से न छूटे)"""
     k = vyanjan(max(re.split(r"\{[^}]*\}", r["पहली_पंक्ति_जैसी_छपी"] or ""), key=len)); return [f for f, t in P.items() if len(k) >= 11 and k[:14] in t][:3]
 def shak_(r, purani):
-    o = []; j = r["कैसे_जाँचा"] or ""; pk_ = (r["पक्का_या_शायद"] or "").startswith("पक्का"); i, n = pata(r["सीधा_लिंक"]); m = re.search(r"\bn(\d+)", r["पन्ने"] or "")
-    if pk_ and not re.search("पन्न|बड़ा कर|पढ़ा;|PDF खोल", re.sub("पन्ना खोज|मूल पाठ का पहला पन्ना नहीं|पन्ना नहीं", "", j)): o.append("“पक्का” लिखा, पर पन्ना ख़ुद नहीं देखा")
+    o = []; j = r["कैसे_जाँचा"] or ""; pk_ = (r["पक्का_या_शायद"] or "").startswith("पक्का") and "सूची" not in r["पक्का_या_शायद"]; i, n = pata(r["सीधा_लिंक"]); m = re.search(r"\bn(\d+)", r["पन्ने"] or "")
+    if pk_ and not re.search("पन्न|बड़ा कर|पढ़ा;|PDF खोल|चित्र[^;।]{0,40}(?:खोल|पढ़|देख)", re.sub("पन्ना खोज|मूल पाठ का पहला पन्ना नहीं|पन्ना नहीं", "", j)): o.append("“पक्का” लिखा, पर पन्ना ख़ुद नहीं देखा")
     if n is not None and m and abs(int(m[1]) - n) > 1 and not re.search(rf"\bn{n}\b", r["पन्ने"]): o.append(f"लिंक n{n}, पन्ने में n{m[1]}")
     if pk_ and r["किस्म"].startswith("छपा मूल") and not (r["पहली_पंक्ति_जैसी_छपी"] or "").strip(): o.append("पहली पंक्ति नहीं लिखी")
     if "{?}" in (r["पहली_पंक्ति_जैसी_छपी"] or ""): o.append("पहली पंक्ति में {?}")
@@ -48,7 +50,10 @@ def shak_(r, purani):
 def shreni(r, H):
     k, n, x = r["किस्म"] or "", (r["पक्का_या_शायद"] or "") + (r["सीधा_लिंक"] or ""), f'{r["रचना_या_ग्रंथ"]} {r["कितना_खुलता_है"]} {r["नोट"]}'
     if r["पक्का_या_शायद"].startswith("नहीं मिल") or not k.strip("— "): return "nahi"
-    if r["काम_नंबर"][:3] in ("36.", "37."):  # v206: बड़े ग्रंथ और गीत-संग्रह के टुकड़े नक्शाघर में जाते हैं
+    if "उल्लेख" in r["पक्का_या_शायद"]: return "ullekh"
+    if r["काम_नंबर"] in ("35.46", "35.48"): return "awaz" if r["काम_नंबर"] == "35.46" else "sanstha"
+    if r["काम_नंबर"] in POTHI: return "pothi"
+    if r["काम_नंबर"][:3] in ("36.", "37.", "38."):  # v206: बड़े ग्रंथ और गीत-संग्रह के टुकड़े नक्शाघर में जाते हैं
         import nakshaghar as ng
         if (q := ng.kism(r)) == "गीत": return "hai" if H else "geet"
         if q in ("मूल", "परिशिष्ट", "सूची") and ng.panne(r["पन्ने"]): return "naksha"
@@ -84,13 +89,38 @@ def lo(n, f, rp=""):
         for a, b in (("शक", shak_(r, pu)), ("साइट", H)):
             if b: x[a] = b
             else: x.pop(a, None)
-        for c in re.findall(r"3[567]\.\d+(?:\.\d+)?", r["काम_नंबर"]): W[c].append(x["श्रेणी"])
+        for c in re.findall(r"3[5-9]\.\d+(?:\.\d+)?", r["काम_नंबर"]): W[c].append(x["श्रेणी"])
     if naya:  # बही: पढ़ने लायक या पता मिला = आया; सिर्फ़ ज़िक्र = शायद; कुछ नहीं = नहीं_मिला
         for c, L in W.items():
             if c in B["काम"]: pk.lagao(B, "आया" if set(L) - {"ullekh", "nahi"} else "शायद" if "ullekh" in L else "नहीं_मिला", c, f"पारी {n}: " + ", ".join(f"{SR[a].split(',')[0]} {b}" for a, b in Counter(L).most_common()))
         pk.rakho(B)
     rakho(K); print(f"✓ पारी {n} सहेजी"); haal(n); shak(n)
     if int(n) >= 12: import nakshaghar as ng; ng.bana(); print("आगे: python3 tools/nakshaghar.py jaanch, हर नई स्कैन का एक पन्ना ख़ुद खोलो और nakshaghar-hath.json के पन्ना_देखा में लिखो")
+
+
+def zip(*Z):
+    """खाते की ZIP से सारी पारियाँ. नाम: pari-N.csv, pari-N-b.csv, pari-N-report.txt"""
+    import tempfile, zipfile
+    P = defaultdict(dict); tmp = Path(tempfile.mkdtemp())
+    for k, z in enumerate(Z):
+        d = Path(z)
+        if d.is_file():
+            d = tmp / f"z{k}"; d.mkdir()
+            with zipfile.ZipFile(z) as y:
+                for m in y.infolist():
+                    if re.fullmatch(r"pari-\d+(-[a-z]|-report)?\.(csv|txt)", b := Path(m.filename).name): (d / b).write_bytes(y.read(m))
+                    elif not m.is_dir(): print("  छोड़ा (पारी की फ़ाइल नहीं):", m.filename)
+        for f in sorted(d.rglob("pari-*")):
+            if m := re.fullmatch(r"pari-(\d+)(?:-([a-z]|report))?\.(csv|txt)", f.name): assert (x := m[2] or "a") not in P[int(m[1])], f"दो बार: {f.name}"; P[int(m[1])][x] = f
+    for n, H in sorted(P.items()):  # पहले सबकी जाँच, ताकि आधा न लगे
+        assert "a" in H and "report" in H, f"पारी {n}: CSV या रिपोर्ट नहीं {list(H)}"; L = []
+        for x in sorted(set(H) - {"report"}):
+            r = list(csv.reader(io.StringIO(H[x].read_text(encoding="utf-8-sig")))); assert r[0] == KH, f"{H[x].name}: खाने अलग {r[0]}"
+            if b := [i for i, y in enumerate(r, 1) if len(y) != 17]: sys.exit(f"{H[x].name}: टेढ़ी पंक्तियाँ {b}")
+            L += r if not L else r[1:]
+        o = io.StringIO(); csv.writer(o, lineterminator="\n").writerows(L); H["जुड़ी"] = tmp / f"pari-{n}-jodi.csv"; H["जुड़ी"].write_text(o.getvalue(), encoding="utf-8"); print(f"पारी {n}: {len(L) - 1} पंक्तियाँ" + (f" ({len(H) - 2} हिस्से जोड़े)" if len(H) > 3 else ""))
+    if g := sorted(set(range(min(P), max(P) + 1)) - set(P)): print("⚠ बीच में नहीं आई:", g)
+    for n, H in sorted(P.items()): lo(str(n), str(H["जुड़ी"]), str(H["report"]))
 
 
 def haal(n=""):
@@ -194,5 +224,5 @@ def lagao(f, I):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("lo", "haal", "katar", "shak", "faisla", "dekha", "prompt", "parakh", "lagao", "ho"): sys.exit(__doc__)
+    if not a or a[0] not in ("lo", "zip", "haal", "katar", "shak", "faisla", "dekha", "prompt", "parakh", "lagao", "ho"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])
