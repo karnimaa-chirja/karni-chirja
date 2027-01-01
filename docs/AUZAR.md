@@ -165,6 +165,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/chauki.py`: v171: "समय की चौकी" — विक्रम जी का पेज (artifact), जहाँ एक-एक वीडियो की पंक्तियों का समय दो तरह से भरता है: AI Studio में पेस्ट करके, या कान से सुनकर दबाते हुए.
 - `tools/check_site.py`: टूट-जाँच (v40): python3 tools/check_site.py [--quick]
 - `tools/chhand_samay.py`: v142: डिंगल छंद, गीत और दोहों के वीडियो में कौन-सी पंक्ति कब बोली गई (★ स्पेशल का "छंद" और "लोकगीत" हिस्सा). तरीका और कसौटी वही जो चिरजा की: chirja_samay.py.
+- `tools/chhapa.py`: छपा पाठ (v212): साइट पर पहले से लगी रचना को छपी पुस्तक के पन्ने से मिलाकर पुस्तक का पाठ मुख्य बनाना.
 - `tools/chirja_apne.py`: अपने ही वीडियो में छूटी चिरजाएँ (v153): साइट पर पहले से रखे वीडियो के शीर्षक (देवनागरी और अंग्रेज़ी, दोनों अक्षर) उन चिरजाओं से मिलाना जिन पर पक्का वीडियो नहीं है.
 - `tools/chirja_milan.py`: घेराव योजना, चरण 2 का साथी: Perplexity से आई "चैनल/गायक की पूरी सूची" (बिना चिरजा-नंबर) को
 - `tools/chirja_samay.py`: v65: चिरजा के वीडियो में कौन-सी पंक्ति कब गाई गई — Gemini सार्वजनिक YouTube लिंक सुनकर बताता है (Action "चिरजा का समय").
@@ -266,6 +267,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/suchna.py`: v89 — IndexNow: बदले हुए पेज Bing और साथी खोज-इंजनों को बताना. GitHub Action (deploy.yml) चलाता है.
 - `tools/suno.py`: v75 — साहित्य, आवाज़ में: data/sahitya-video.json (tools/sahitya_milan.py बनाता है) →
 - `tools/suraksha.py`: साइट की सुरक्षा के header (v156): firebase.json में. build ख़ुद चलाता है; अकेले: python3 tools/suraksha.py (जाँच, ग़लत हो तो exit 1)
+- `tools/thaila.py`: अगला थैला (v212): कोई भी Duet खाता ख़ाली हो, एक आदेश से उसका पूरा काम, एक ZIP और एक छोटा संदेश. नक्शाघर (tools/nakshaghar.py) से जुड़ा हुआ.
 - `tools/ui.py`: v43: पूरी साइट के एक जैसे रेखा-चिह्न, और JS/CSS को हल्का करना.
 - `tools/webm_suchi.py`: v74 — आवाज़ (webm) की विषय-सूची: किस सेकंड का टुकड़ा फ़ाइल में कहाँ है.
 - `tools/yt_api.py`: YouTube Data API v3 से चैनल के सारे वीडियो (गली-वार) — GitHub Action "YouTube सूची" से चलता है.
@@ -339,6 +341,3 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/purane/shabd.py`: शब्द-भंडार से जाँच: जो शब्द कहीं और नहीं मिलता, पर एक अक्षर बदलने पर बहुत जगह मिलता है, वह दिखाओ
 - `tools/purane/shirsh.py`: हर पेज के शीर्षक, विवरण और h1 एक नज़र में (Google की पहुँच वाले काम के लिए)
 - `tools/purane/varna.py`: वर्णिक छंद की जाँच: लघु-गुरु का साँचा। शिखरिणी = यमनसभलग
-
-## ⚠️ प्रीव्यू और लाइव वही दिखाते हैं जो `public/` में commit है (01-01-2027)
-Action ख़ुद build नहीं करता। इसलिए build और "✓ सब ठीक" के बाद **`public/`, `firebase.json` और `data/naksha-tarikh.json` भी commit करो**; `git checkout -- public` सिर्फ़ तब, जब build टूटा हो। लिंक देने से पहले प्रीव्यू का नया पेज cloud browser में खोलकर देखो: Action का "success" काफ़ी नहीं।

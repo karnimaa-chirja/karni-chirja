@@ -86,7 +86,9 @@ def bana():
         if k == "नहीं": NA.append({"id": i, "नाम": r["रचना_या_ग्रंथ"][:120], "कवि": r["कवि_या_लेखक"], "देखा": r["कैसे_जाँचा"], "नोट": r["नोट"]}); continue
         m = {u: q for u, q in M.dhoondo(t).items() if u not in D["नहीं_मिलान"].get(i, [])} if t else {}
         x = {"id": i, "नाम": " › ".join(nm[1:]) or nm[0], "किस्म": k, **({"n": p[:2], "छपा": p[2:]} if p else {}), **({"पंक्ति": t} if t else {}), **({"नोट": r["नोट"]} if r["नोट"] and k != "गीत" else {}), **({"शायद": 1} if "शायद" in r["पक्का_या_शायद"] else {}), **({"साइट": m} if m else {})}
-        g = G.setdefault(s, {"ग्रंथ": nm[0], "कवि": r["कवि_या_लेखक"] if k != "गीत" else "अनेक कवि", "छापा": r["संपादक_प्रकाशक_साल"], "अधिकार": adhikar(r["अधिकार"] + r["संपादक_प्रकाशक_साल"]), "अधिकार_लिखा": r["अधिकार"], "टुकड़े": []})
+        hg = D.get("ग्रंथ", {}).get(s, {})  # v212: नाम, कवि और "गीत" (संग्रह है, हर टुकड़ा एक गीत) हाथ से
+        if hg.get("गीत") and k == "मूल" and t and p and not re.match("कई|—|पता नहीं", r["कवि_या_लेखक"]): k = "गीत"
+        g = G.setdefault(s, {"ग्रंथ": hg.get("नाम", nm[0]), "कवि": hg["कवि"] if "कवि" in hg else r["कवि_या_लेखक"] if k != "गीत" else "अनेक कवि", "छापा": r["संपादक_प्रकाशक_साल"], "अधिकार": adhikar(r["अधिकार"] + r["संपादक_प्रकाशक_साल"]), "अधिकार_लिखा": r["अधिकार"], "टुकड़े": []})
         if k == "गीत":
             x["कवि"] = r["कवि_या_लेखक"]; x["नायक"] = (re.search("नायक: (.*)", r["किस्म"]) or [0, ""])[1]; kn = kavi_jodo(r["कवि_या_लेखक"], KV); x["kn"] = kn
             if not kn: x.pop("kn")
@@ -123,11 +125,14 @@ def dosh(O):
             if x in P:
                 f = (x["n"][1] - x["n"][0]) - (x["छपा"][1] - x["छपा"][0])
                 if f and x["छपा"][0] != x["छपा"][1] and not re.search(MAANA, nt): E.append((x["id"], f"चित्र {x['n'][1] - x['n'][0] + 1}, छपे पन्ने {x['छपा'][1] - x['छपा'][0] + 1}, कारण नहीं लिखा"))
-        for x, y in zip(Q := sorted((x for x in P if x["किस्म"] in ("मूल", "गीत")), key=lambda x: x["n"]), Q[1:]):
+        pr = lambda x: x["id"].split(".")[0]  # v212: दो पारियों के नक्शे एक-दूसरे पर चढ़ते हैं, यह दोष नहीं; छेद और टक्कर एक ही पारी के भीतर देखो
+        for x, y in zip(Q := sorted((x for x in P if x["किस्म"] in ("मूल", "गीत")), key=lambda x: (pr(x), x["n"])), Q[1:]):
+            if pr(x) != pr(y): continue
             d, f = x["n"][0] - x["छपा"][0], y["n"][0] - y["छपा"][0]
             if d != f and not re.search(MAANA, "".join(A[z["id"]][k] for z in (x, y) for k in ("नोट", "कैसे_जाँचा", "पन्ने"))): E.append((y["id"], f"फ़र्क़ {d} से {f} हुआ ({x['id']} के बाद), कारण नहीं लिखा"))
-        mo = sorted((x for x in T if x["किस्म"] != "गीत" and x["किस्म"] != "प्रति" and x.get("n") and x["n"][1] >= x["n"][0]), key=lambda x: x["n"])
+        mo = sorted((x for x in T if x["किस्म"] != "गीत" and x["किस्म"] != "प्रति" and x.get("n") and x["n"][1] >= x["n"][0]), key=lambda x: (pr(x), x["n"]))
         for a, b in zip(mo, mo[1:]):
+            if pr(a) != pr(b) or any(isinstance(y, str) for y in g["टुकड़े"]): continue
             if b["n"][0] > a["n"][1] + 1: E.append((b["id"], f"बीच में छेद: n{a['n'][1] + 1}-n{b['n'][0] - 1} किसी टुकड़े में नहीं ({a['id']} के बाद)"))
             if b["n"][0] < a["n"][1]: E.append((b["id"], f"{a['id']} से टकराता है: n{b['n'][0]}-n{a['n'][1]}"))
             p, q = chhand(a.get("नोट")), chhand(b.get("नोट"))
@@ -215,7 +220,7 @@ def kist(chabi, kitne=20):
     for n in P[1:kitne]:
         if n != Q[-1] + 1: break
         Q.append(n)
-    a, b = Q[0], Q[-1]; T = [x for x in M if x["n"][0] <= b and x["n"][1] >= a]; x = T[0]; off = x["n"][0] - x["छपा"][0] if x["छपा"][0] is not None else None; y = T[-1]; of2 = y["n"][0] - y["छपा"][0] if y["छपा"][0] is not None else None
+    a, b = Q[0], Q[-1]; T = [x for x in M if x["n"][0] <= b and x["n"][1] >= a]; T = [x for x in T if x["n"][1] - x["n"][0] < 45 or not any(y is not x and y["id"].split(".")[0] != x["id"].split(".")[0] and x["n"][0] <= y["n"][0] and y["n"][1] <= x["n"][1] for y in T)]; x = T[0]; off = x["n"][0] - x["छपा"][0] if x["छपा"][0] is not None else None; y = T[-1]; of2 = y["n"][0] - y["छपा"][0] if y["छपा"][0] is not None else None
     N = sum(k["स्कैन"] == s for k in D["किस्त"].values()) + 1; nm = f"{f.get('चाबी', s[:20])}-{N:02d}"
     t = KS.format(nm=nm, gr=g["ग्रंथ"], kv=g["कवि"], ch=g["छापा"], a=a, b=b, g=len(Q), s=s, cp=f", छपे {a - off} से {b - of2}" if off is not None and of2 is not None else "", c=a - off if off is not None else "छपा नंबर", tk="\n".join(f"- n{x['n'][0]}-n{x['n'][1]}: {x['नाम']}" + (f"; पहली पंक्ति कुछ ऐसी: \"{x['पंक्ति']}\"" if x.get("पंक्ति") else "") + (f"; {x['नोट']}" if x.get("नोट") else "") for x in T), kh=("\nइस किताब की ख़ास बात: " + f["बात"] + "\n") if f.get("बात") else "")
     KD.mkdir(parents=True, exist_ok=True); p = KD / f"{nm}.txt"; p.write_text(t, encoding="utf-8"); D["किस्त"][nm] = {"स्कैन": s, "n": [a, b], "हालत": "बनी"}; hath_rakho(D); print(t); print("→", p.relative_to(R), file=sys.stderr)
