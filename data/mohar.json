@@ -1553,7 +1553,7 @@
 "s/anek-kavi/charan-patrika-gujarati": "f1da10b8ff6a12e123db974b",
 "s/anek-kavi/charan-patrika-kavi": "9537353c79192f9cf432fd24",
 "s/anek-kavi/dingal-geet": "9a128b31018209246f550b91",
-"s/anek-kavi/gora-hat-ja": "ddbb11b4f522f50788e15c61",
+"s/anek-kavi/gora-hat-ja": "2994c4f86f43b34fb3c0f933",
 "s/anek-kavi/jawansingh-manhar": "bf55056e340da9915e51749f",
 "s/anek-kavi/jhima-dohe": "a21846bb29e4dc33e24897a3",
 "s/anek-kavi/krishnasingh-vedna": "654c10a8eb02fb4d9fdfa32f",
@@ -1818,6 +1818,13 @@
 "9bb76aa8720a69cfcb171d16",
 "a7a373563ddc6a17e6eec47c",
 "रघुनाथ रूपक: छपे पन्ने 102 से 121 (चौथा विलास पूरा, पाँचवाँ शुरू), दोनों प्रतियों से मिलाकर"
+],
+[
+"2027-01-01",
+"s/anek-kavi/gora-hat-ja",
+"ddbb11b4f522f50788e15c61",
+"2994c4f86f43b34fb3c0f933",
+"छंद के अंत का निशान ।। की जगह ॥ (अक्षर वही)"
 ]
 ]
 }
