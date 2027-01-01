@@ -29,7 +29,9 @@ gh run list -R karnimaa-chirja/karni-chirja -b main -L 2     # "Deploy to Fireba
 ```
 - ⚠ **आख़िरी commit के संदेश में `[skip ci]` हो तो लाइव होता ही नहीं।** आज का आख़िरी commit ऐसा ही है, इसलिए ऊपर वाला ख़ाली commit ज़रूरी है।
 - लाइव `public/` में जो commit है वही चढ़ाता है, ख़ुद build नहीं करता।
-- इसके बाद cloud browser से karni-chirja.web.app पर मुख्य पेज और ये पेज खोलकर देखो, तभी विक्रम जी को "हो गया" और लिंक: `/sahitya/` में काली स्तवन (11 छंद), बाँकीदास जी का पाबूजी गीत, करणीदान जी का शाहपुरा गीत (**यह पेज प्रीव्यू पर भी खोलकर नहीं देखा था**), रघुनाथ रूपक के भाग 26 से 30।
+- इसके बाद cloud browser से karni-chirja.web.app पर मुख्य पेज और ये पेज खोलकर देखो, तभी विक्रम जी को "हो गया" और लिंक: `/sahitya/` में काली स्तवन (11 छंद), बाँकीदास जी का पाबूजी गीत, करणीदान जी का शाहपुरा गीत (प्रीव्यू पर खोलकर देखा, ठीक), रघुनाथ रूपक के भाग 26 से 30।
+- पते: `/sahitya/pravin-sagar/kali-stavan/`, `/sahitya/bankidas-asiya/pabuji-geet/`, `/sahitya/karnidan-kaviya/shahpura-geet/`, `/sahitya/manchharam-sevag/raghunath-rupak/`।
+- वज़न (`firebase_naap.py public`, 01-01): मुख्य पेज पहली बार 310 KB, चिरजा 190 KB, कवि 246 KB। मुख्य पेज CLAUDE.md की 210 KB वाली सीमा से ऊपर है; घटाने का काम बाकी, लाइव इससे नहीं रुकता।
 - फिर `CLAUDE.md` में "v212 तक लाइव, हाँ v212 पर ख़त्म" लिखो।
 - उस दिन लाइव से पहले कुछ नया लगे (रचना, अर्थ, रूप) तो पहले पूरा build और check।
 
