@@ -687,7 +687,7 @@ button.yt.kgs.kgv{position:relative;display:block;width:min(100%,340px);padding:
 .dwr .dw-lal{background-image:url(/img/roop/dwar-lal.webp)}.dwr .dw-hara{background-image:url(/img/roop/dwar-hara.webp)}.dwr .dw-kesar{background-image:url(/img/roop/dwar-kesar.webp)}.dwr .dw-ped{background-image:url(/img/roop/dwar-ped.webp)}.dwr .dw-neel{background-image:url(/img/roop/dwar-neel.webp)}
 .foot{margin-top:34px;padding-top:calc(min(100vw,860px)*.1116 + 30px)}.foot::before{top:0;left:calc(50% - 50vw);right:calc(50% - 50vw);height:calc(min(100vw,860px)*.1116);background:url(/img/roop/dhora.webp) center/min(100vw,860px) 100% repeat-x var(--bg);transform:none}
 html.dark .foot::before,html.dark .mj .ar::after,html.dark .dwr a{opacity:1;filter:brightness(.82)}
-html.bw .mj .ar::after,html.bw .jf,html.bw .jhf,html.bw .bsh img,html.bw .sech::after{display:none}html.bw .prr .prg,html.bw .prg.sm{background:#fff;border:2px solid #000}html.bw .prg svg{fill:none;stroke:#000}html.bw .mj .ar>*{inset:0;left:0;top:0;width:100%;height:100%}html.bw .dwr a{background:#fff;border:2px solid #000;aspect-ratio:auto;padding:14px}html.bw .dwr b{color:#000}
+html.bw .mj .ar::after,html.bw .jf,html.bw .bsh img,html.bw .sech::after{display:none}html.bw .prr .prg,html.bw .prg.sm{background:#fff;border:2px solid #000}html.bw .prg svg{fill:none;stroke:#000}html.bw .mj .ar>*{inset:0;left:0;top:0;width:100%;height:100%}html.bw .dwr a{background:#fff;border:2px solid #000;aspect-ratio:auto;padding:14px}html.bw .dwr b{color:#000}
 
 /* ==================== v179: धरोहर का रूप (विक्रम जी के नमूने और भंडार से) ==================== */
 :root{--wall:#6E1018}html:not(.dark):not(.bw){--bg:#F9EED6;--card:#FFFBF1;--ink:#2A0F0A;--mute:#5E4636;--line:#E7D3A6;--tek:#F7E3B8;--mar:#7A1218;--on:#7A1218;--gold:#C9952B;--sh:0 0 0 1px #DEC58D,0 3px 10px -4px rgba(90,50,10,.22)}
@@ -734,15 +734,15 @@ html:not(.bw):not(.kin) :is(.sech h2,:is(.wrap,.uds,[data-lp])>.sec){color:#FBDD
 @media (max-width:345px){.ahead .abar{gap:2px}.ahead .abar .ib{width:37px;height:37px}}
 
 /* v202: नया झरोखा (tools/dharohar.py): फ़ोटो पीछे, नक़्क़ाशी आगे. ख़ाली जगह भंडार की नाप से */
-.jh{aspect-ratio:390/440}.jhf{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:fill;pointer-events:none}.jh .show{left:14%;right:14%;top:23%;bottom:15.5%;border-radius:36% 36% 0 0/24% 24% 0 0}
+
 /* दरबार की दीवार, और बड़ी धरोहर पट्टी */
 .darb,.mjg{margin:26px -12px 0;padding:14px 12px 20px;background:radial-gradient(120% 60% at 50% 0,#8E1D22,transparent 70%),linear-gradient(#5E0D14,#3E0A0F);box-shadow:inset 0 2px 0 #C98F2B,inset 0 -2px 0 #C98F2B;color:#FFF0D2}.mjg{margin-top:-10px}:is(.darb,.mjg) .mj small{color:#F6D9A8}.darb,.mjg .mj{content-visibility:auto;contain-intrinsic-size:auto 440px}
 .bsh{text-align:center;margin:0 0 12px}.bsh h2{position:relative;width:min(100%,350px);aspect-ratio:640/214;margin:0 auto}.bsh img{position:absolute;inset:0;width:100%;height:100%}.bsh b{position:absolute;inset:37% 19% 31%;display:grid;place-items:center;font:400 min(27px,7vw)/1 Yatra,"Noto Sans Devanagari",sans-serif;color:#6E1018;text-shadow:0 1px 0 #fff8e2}.bsh a{display:inline-block;margin-top:2px;padding:8px 10px;color:#FFDF94;font-size:14.5px;font-weight:600;text-decoration:none}[data-home]>.bsh{margin-top:26px}[data-home]>.bsh a{color:var(--mar)}
-html.dark :is(.jhf,.jf,.bsh img){filter:brightness(.86)}html:is(.kin,.bw) :is(.darb,.mjg){background:none;box-shadow:none}html:is(.kin,.bw) .bsh h2{aspect-ratio:auto}html:is(.kin,.bw) .bsh b{position:static;color:inherit;text-shadow:none}html.kin .bsh img{display:none}html.bw :is(.darb,.mjg) .mj small{color:#000}
+html.dark :is(.jf,.bsh img){filter:brightness(.86)}html:is(.kin,.bw) :is(.darb,.mjg){background:none;box-shadow:none}html:is(.kin,.bw) .bsh h2{aspect-ratio:auto}html:is(.kin,.bw) .bsh b{position:static;color:inherit;text-shadow:none}html.kin .bsh img{display:none}html.bw :is(.darb,.mjg) .mj small{color:#000}
 /* v202: सीधे खुली पुस्तक; अर्थ पर कलम; नीचे "अन्य जानकारी" */
 .khl{margin-top:10px}.khm{margin-top:20px}.khp{text-align:center;margin:14px 0 4px}.skl{margin:14px 0 0}.skl .list{margin:0}.skl summary small,.skb1 small{font-weight:500}.chjd .chj{padding:10px 0}
 
 /* v202: पोथी खुलने वाला इंतज़ार */
 .pkh{position:fixed;inset:0;z-index:9990;display:grid;place-content:center;justify-items:center;gap:20px;background:rgba(62,10,15,.82);color:#FFDF94;pointer-events:none;animation:pkd .25s}.pkh b{font:400 20px/1.4 Yatra,sans-serif}.pkb{position:relative;width:132px;height:88px;perspective:700px}.pkb::before{content:"";position:absolute;inset:-6px;border-radius:7px;background:#8E1A24;border:2px solid #E2B04E}.pkb i{position:absolute;top:0;left:50%;width:50%;height:100%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#D9B878,#FFF6DC 18%,#FBEBC6);box-shadow:inset 0 0 0 1px #E2C27E;transform-origin:left;animation:pkp 1.9s infinite cubic-bezier(.5,.1,.4,1)}.pkb i:first-child{animation:none}.pkb i:nth-child(3){animation-delay:.22s}.pkb i:nth-child(4){animation-delay:.44s}.pkb i:nth-child(5){animation-delay:.66s}@keyframes pkp{0%{transform:rotateY(0)}70%,100%{transform:rotateY(-180deg)}}@keyframes pkd{from{opacity:0}}
-html.halka *{backdrop-filter:none!important}html.halka :is(.jhf,.jf){filter:none!important}html.halka :is(.st,.card,.pj,.mtl){box-shadow:none}
+html.halka *{backdrop-filter:none!important}html.halka .jf{filter:none!important}html.halka :is(.st,.card,.pj,.mtl){box-shadow:none}
 @media (prefers-reduced-motion:reduce){.pkb i{animation-duration:4s}}

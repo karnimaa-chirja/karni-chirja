@@ -792,11 +792,11 @@ if KRN:  # v154: करणीन्द्र-कला-प्रकाश की
          crumb_ld(("चिरजाएँ", "/chirja/"), ("करणीन्द्र-कला-प्रकाश", KRNU)))
     KURLS.append(KRNU)
 JHROOP = {"karni": "lal", "aavad": "jais", "hinglaj": "sang", "indra-baisa": "chandi", "rajal": "sang", "deval": "jais", "khodiyar": "lal", "mogal": "chandi", "sonal": "jais", "saini": "sang", "gatrad": "lal", "chalkanechi": "jais", "bayan": "chandi", "chandu": "lal"}  # v202: किस माँ का झरोखा किस रूप का (tools/dharohar.py)
-def jharokha(L, aria, rup="lal"):
+def jharokha(L, aria):  # v203: विक्रम जी (01-01-2027): बड़े झरोखे में माँ की फ़ोटो बड़ी, चौखट पतली; चित्र वाला भारी झरोखा यहाँ नहीं
     """गेरू की दीवार में झरोखा; फ़ोटो app.js homeShow() बदलता है. L = [(चित्र, नाम, जगह/श्रेय, पता)]"""
     return ('<section class="jh"><div class="show" id="show" role="region" aria-label="' + aria + '"><div class="shw">' + "".join(
         f'<a class="sld{" on" if i == 0 else ""}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ""}>' + (chitra.kata(src, "", .985) if isinstance(src, tuple) else '<img ' + (f'src="{src}" fetchpriority="high"' if i == 0 else f'data-src="{src}"') + f' alt="{e(t)}" decoding="async">') + f'<span class="cap"><b>{e(t)}</b><small>{e(x)}</small></span></a>' for i, (src, t, x, u) in enumerate(L))
-        + '</div>' + ('<button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button>' if len(L) > 1 else "") + '<div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div>' + f'<img class="jhf" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lz="/img/roop/jb-{rup}.webp" alt="" width="640" height="870" decoding="async"></section>')
+        + '</div>' + ('<button class="shp" type="button" aria-label="चित्र रोकें या चलाएँ">' + ui.ic("pause") + '</button>' if len(L) > 1 else "") + '<div class="dots" aria-hidden="true">' + "".join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(len(L))) + '</div></div>' + mandana.darbar() + '</section>')
 def chhota(stem, w, h, x=None, q=64):
     """फ़ोटो का ठीक उतना हिस्सा और नाप जितना दिखना है (कम डेटा); x = मूरत कहाँ, बाएँ से %"""
     d_ = stem.startswith("asli/") and img("darshan/" + stem[5:]); u = d_ or img(stem)
@@ -821,7 +821,7 @@ def maa_jh(sl, nm):
         x = chitra.MAA[sl]; L = [((x[0], max(136, min(344, x[1])), 180, 270), x[4], "वीडियो से · YouTube", f"https://www.youtube.com/watch?v={x[0]}")]
     if not L and img("devi/" + sl): L = [(chhota("devi/" + sl, 640, 630), nm, "", "#kalakar")]
     if not L and img("page/mata-" + sl): L = [(chhota("page/mata-" + sl, 640, 630), "जय " + nm, "", "/about/#photo")]
-    return (jharokha(L, nm + " के दर्शन", JHROOP.get(sl, "lal")) + '<div class="jhb"></div>') if L else ""
+    return (jharokha(L, nm + " के दर्शन") + '<div class="jhb"></div>') if L else ""
 def mj(nm, sl, x, u=None): return f'<a class="mj" href="{u or f"/mata/{sl}/"}"><span class="ar">{maa_img(sl)}<img class="jf" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lz="/img/roop/jh-{JHROOP.get(sl, "lal")}.webp" alt="" width="300" height="410" decoding="async"></span><b>{nm}</b><small>{x}</small></a>'
 for (nm, sl), l in MATA.items():
     any_ = [x for x in l if x[0].get("वर्ग") == "अन्य"]; l = [x for x in l if x[0].get("वर्ग") != "अन्य"]  # प्रवचन, स्वागत, लाइव → सबसे नीचे

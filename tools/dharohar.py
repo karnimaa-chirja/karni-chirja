@@ -6,8 +6,7 @@ import json
 from pathlib import Path
 from PIL import Image
 R = Path(__file__).resolve().parent.parent; S = R / "saamagri"; O = R / "assets/img/roop"
-CHEEZ = {"jb-lal": ("jharokha-49", 640, 50), "jb-sang": ("jharokha-46", 640, 50), "jb-jais": ("jharokha-47", 640, 50), "jb-chandi": ("jharokha-48", 640, 50),
-         "jh-lal": ("jharokha-49", 300, 52), "jh-sang": ("jharokha-46", 300, 52), "jh-jais": ("jharokha-47", 300, 52), "jh-chandi": ("jharokha-48", 300, 52),
+CHEEZ = {"jh-lal": ("jharokha-49", 300, 30), "jh-sang": ("jharokha-46", 300, 30), "jh-jais": ("jharokha-47", 300, 30), "jh-chandi": ("jharokha-48", 300, 30),
          "pt-hathi": ("patti-31", 640, 50), "pt-mor": ("patti-29", 640, 50), "pt-oont": ("patti-30", 640, 50), "pt-kamal": ("patti-33", 640, 50)}
 SHARE = {"mahal": ("jharokha-49", 720, 60), "hathi": ("patti-31", 980, 58), "mor": ("patti-29", 980, 58), "oont": ("patti-30", 980, 58), "kamal": ("patti-33", 980, 58)}  # शेयर की फ़ोटो के लिए, शेयर दबाने पर ही
 if __name__ == "__main__":
