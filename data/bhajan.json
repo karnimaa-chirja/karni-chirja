@@ -11668,6 +11668,414 @@
    "उपाधि": "",
    "प्राथमिकता": 9,
    "समूह": "अन्य"
+  },
+  "karshanmasura": {
+   "नाम": "करशन मसुरा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "devrajbhaigadhvi": {
+   "नाम": "देवराजभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "divypatel": {
+   "नाम": "दिव्य पटेल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "vardanbarot": {
+   "नाम": "वरदान बारोट जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "devrajgadhvinanodero": {
+   "नाम": "देवराज गढवी (नानो डेरो) जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "nathagadhvi": {
+   "नाम": "नाथा गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "dolargadhvi": {
+   "नाम": "डोलर गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "desurgadhviloksahitya": {
+   "नाम": "Desur Gadhvi - Loksahitya",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "yogeshpurigoswami": {
+   "नाम": "योगेश पुरी गोस्वामी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "haribhaigadhvi": {
+   "नाम": "हरिभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "gopalstudiovadhera": {
+   "नाम": "Gopal Studio Vadhera",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "radhikamakwana": {
+   "नाम": "राधिका मकवाणा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "harshdangadhaviofficial": {
+   "नाम": "Harshdan Gadhavi Official",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "jaymantdave": {
+   "नाम": "जयमंत दवे जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "nathabhaigadhvi": {
+   "नाम": "नाथाभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "ranveergadhvi": {
+   "नाम": "रणवीर गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "kishordangadhvi": {
+   "नाम": "किशोरदान गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "jaydevgadhvi": {
+   "नाम": "जयदेव गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "lirbaifilms": {
+   "नाम": "Lirbai Films",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "mahendrasinhrajput": {
+   "नाम": "महेंद्रसिंह राजपूत जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "valjigadhvi": {
+   "नाम": "वालजी गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "dalsukhprajapati": {
+   "नाम": "दलसुख प्रजापति जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "pratapdangadhvi": {
+   "नाम": "प्रतापदान गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "virambhaigadhvi": {
+   "नाम": "विरमभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "rajubhaigadhvi": {
+   "नाम": "राजूभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "vandnabagadhvi": {
+   "नाम": "वंदनाबा गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "devalbengadhvi": {
+   "नाम": "देवलबेन गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "kalyangadhvi": {
+   "नाम": "कल्याण गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "savrajgadhvi": {
+   "नाम": "सवराज करशनभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "manojgargoswami": {
+   "नाम": "मनोजगर गोस्वामी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "gopalbhaigadhvi": {
+   "नाम": "गोपालभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "samrabhagadhvi": {
+   "नाम": "सामरा भा गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "karshankarani": {
+   "नाम": "करशन कारानी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "adityakhadiya": {
+   "नाम": "आदित्य खडीया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "dipalibengadhvi": {
+   "नाम": "दीपालीबेन गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "valbaigadhvi": {
+   "नाम": "वालबाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "shamjiahir": {
+   "नाम": "शामजी आहीर जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "srutidudhrejiya": {
+   "नाम": "श्रुति दुधरेजिया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "tinabenraval": {
+   "नाम": "टीनाबेन रावल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "poonambharvad": {
+   "नाम": "पूनम भरवाड़ जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "daxaraval": {
+   "नाम": "दक्षा रावल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "rameshbhairaval": {
+   "नाम": "रमेशभाई रावल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "povubhagadhvi": {
+   "नाम": "पोवुभा गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "lalubhal": {
+   "नाम": "लालू भाल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "champakalalmakwana": {
+   "नाम": "चंपकलाल मकवाना जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "bhartibenvanvi": {
+   "नाम": "भारतीबेन वाणवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "santramdesani": {
+   "नाम": "संतराम देसाणी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "kailashbenvyas": {
+   "नाम": "कैलाशबेन व्यास जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "jorubhairathod": {
+   "नाम": "जोरूभाई राठौड़ जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "alpagabu": {
+   "नाम": "अल्पा गाबू जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "anuradharaval": {
+   "नाम": "अनुराधा रावल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "dharmeshraval": {
+   "नाम": "धर्मेश रावल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "nileshbhairavaldev": {
+   "नाम": "नीलेशभाई रावळदेव जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "shitalpatel": {
+   "नाम": "शीतल पटेल जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "bhumigadhvi": {
+   "नाम": "भूमि गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "devsurbhacharan": {
+   "नाम": "देवसूरभा चारण जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "mittalujediya": {
+   "नाम": "मित्तल उजेडिया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "rajveergadhvi": {
+   "नाम": "राजवीर गढवी (गियाड) जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "ketanbhaidevaliya": {
+   "नाम": "केतनभाई देवळीया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "shreeaavadvideojamkhmbhalia": {
+   "नाम": "shree aavad video jamkhmbhalia",
+   "उपाधि": "चैनल (गायक का नाम नहीं लिखा)",
+   "प्राथमिकता": 5,
+   "समूह": "चैनल"
+  },
+  "jiyabengadhvi": {
+   "नाम": "जीयाबेन गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "rahulgondaliya": {
+   "नाम": "राहुलभाई गोंडलिया जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "kantibhairathod": {
+   "नाम": "कांतिभाई राठोड जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "pratapgorbha": {
+   "नाम": "प्रताप गोरभा जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
+  },
+  "aavaddangadhvi": {
+   "नाम": "आवड़दान गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "krishnabagadhvi": {
+   "नाम": "क्रिष्नाबा गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "karubhaigadhvi": {
+   "नाम": "कारूभाई गढवी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 3,
+   "समूह": "चारण"
+  },
+  "ankitasoni": {
+   "नाम": "अंकिता सोनी जी",
+   "उपाधि": "",
+   "प्राथमिकता": 9,
+   "समूह": "अन्य"
   }
  },
  "भजन": [
@@ -215658,6 +216066,3603 @@
    "views": 1205,
    "likes": 38,
    "तारीख": "2019-09-19",
+   "अवधि": "8:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/TKOC2fdb1r0",
+   "कलाकार": "bharatdangadhvi",
+   "शीर्षक": "કિસ્મતના કાયદા | Bharatdan Gadhvi | Nagbai Maa Song | Aarav Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aarav Studio Gujarati",
+   "views": 480,
+   "likes": 22,
+   "तारीख": "2024-11-15",
+   "अवधि": "16:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IV8eegH2XHw",
+   "कलाकार": "bharatdangadhvi",
+   "शीर्षक": "મર્યાદાવાળા કલાકારના કંઠે આઈ સોનલ મા નો ગીત | Bharatdan Gadhvi | Sonalbij Special Song |Aarav Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aarav Studio Gujarati",
+   "views": 548,
+   "likes": 19,
+   "तारीख": "2025-12-18",
+   "अवधि": "10:15"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/QtYwJV7og8Y",
+   "कलाकार": "karshanmasura",
+   "शीर्षक": "હું નાગબાઈ હરજોગની | Karshan Masura | Kotaya Kutch | ભવ્ય રાસોત્સવ | Nagbai Maa Song | Aarav Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aarav Studio Gujarati",
+   "views": 2244,
+   "likes": 88,
+   "तारीख": "2025-09-03",
+   "अवधि": "11:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0QfIoNIltbs",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "Aai Maro Dhingo Dhani || Rajbha Gadhvi || Jay Nagbai Maa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 1058,
+   "likes": 16,
+   "तारीख": "2026-02-02",
+   "अवधि": "8:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/gKTm93gcSxw",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "Aavi Ruli Sonalbij | આવી રૂડી સોનલબીજ  | Vijay gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 543,
+   "likes": 23,
+   "तारीख": "2023-11-25",
+   "अवधि": "13:37"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/rBNaE8LFd8g",
+   "कलाकार": "hardangadhvi",
+   "शीर्षक": "Hardan Gadhvi | Mer Karide Sonbai",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 1074,
+   "likes": 13,
+   "तारीख": "2026-10-29",
+   "अवधि": "9:53"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LT9ZT06Q99o",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "Sad Tu Sabhar Sonal Ma || Vijaybhai Gadhavi || Aavadkrupa video",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 2103,
+   "likes": 102,
+   "तारीख": "2022-06-28",
+   "अवधि": "3:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XLbbPAJDWCc",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "Sonal Ma Nu Geet | Vijay Gadhvi | @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 678,
+   "likes": 27,
+   "तारीख": "2023-11-04",
+   "अवधि": "9:56"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Ea6nCstuWXo",
+   "कलाकार": "harshukhgirigoswamiji",
+   "शीर्षक": "Sonal Maa Aabh Kapani | Harsukhgiri Goswami | @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 472,
+   "likes": 18,
+   "तारीख": "2024-10-28",
+   "अवधि": "10:08"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Phvpl5aU6po",
+   "कलाकार": "prakashgohil",
+   "शीर्षक": "Su Mangu Sonbai | શું માંગું સોનબાઇ | પ્રકાશ ગોહિલ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 440,
+   "likes": 11,
+   "तारीख": "2024-06-16",
+   "अवधि": "10:36"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/F3ZL46WVCsM",
+   "कलाकार": "devinodedara",
+   "शीर्षक": "||Koi Notu Te Di Mari Sonal Hati|| ||Devin Odedra||Aavadkrupa video",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 690,
+   "likes": 33,
+   "तारीख": "2021-03-05",
+   "अवधि": "3:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_SeVhKh4mEU",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "આતો આવ સોનબાઈ |  Aato Aav Sonbai | Vishaldan Gadhvi | @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 962,
+   "likes": 51,
+   "तारीख": "2023-01-13",
+   "अवधि": "12:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Ex9LjvGKbx8",
+   "कलाकार": "hareshdangadhvi",
+   "शीर्षक": "પરગટ પરચાળી કરનલ માડી | Hareshdan Gadhavi | @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 392,
+   "likes": 13,
+   "तारीख": "2025-02-05",
+   "अवधि": "5:18"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XRbY2PJcnS4",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "શિરે છે લોબડી ચારણ છું... | Vijay Gadhvi | @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 513,
+   "likes": 12,
+   "तारीख": "2025-03-14",
+   "अवधि": "10:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7M9hx3t8mq0",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "સોનલ ખબરૂ તું રાખજે Sonal Khabru Tu Rakhaje | Vishaldan Gadhvi @Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 802,
+   "likes": 37,
+   "तारीख": "2023-01-14",
+   "अवधि": "8:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ve1HsRhfaXA",
+   "कलाकार": "kdgadhaviji",
+   "शीर्षक": "હજી મારી માં આવડ  જાગે છે | Haji Mari Ma Aavad Jage Che | K D Gadhvi |@Aavadkrupavideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aavadkrupa video",
+   "views": 774,
+   "likes": 10,
+   "तारीख": "2025-11-18",
+   "अवधि": "10:29"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DMLFQIQR25E",
+   "कलाकार": "hardevcharan",
+   "शीर्षक": "DEVAL MAA SONG || DEVAL MAA KATARIYA || HARDEV CHARAN || CHARAN HARDEV",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aayal Music",
+   "views": 850,
+   "likes": 89,
+   "तारीख": "2023-01-09",
+   "अवधि": "3:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/rBPWh1qY6c8",
+   "कलाकार": "hardevcharan",
+   "शीर्षक": "SONAL MAA NO GARBO | SONAL MAA NEW SONG | CHAITRA NAVRATRI SPECIAL SONG | MP3 SONG | HARDEV CHARAN",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aayal Music",
+   "views": 2078,
+   "likes": 106,
+   "तारीख": "2023-03-21",
+   "अवधि": "11:54"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yq8v5T8UO1Q",
+   "कलाकार": "hardevcharan",
+   "शीर्षक": "આઇ સોનબાઇ નો ભાવ// હરદેવ ચારણ  Sonbai maa no bhav // HARDEV CHARAN",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aayal Music",
+   "views": 388,
+   "likes": 28,
+   "तारीख": "2024-05-14",
+   "अवधि": "3:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Z1AIYP89-Fo",
+   "कलाकार": "hardevcharan",
+   "शीर्षक": "🙏🚩સોનલ મા ની ચરજ🚩|| હરદેવ ચારણ|| sonal maa ni charaj|| hardev Charan||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aayal Music",
+   "views": 481,
+   "likes": 47,
+   "तारीख": "2023-06-10",
+   "अवधि": "2:37"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/33er6XWc0mg",
+   "कलाकार": "hardevcharan",
+   "शीर्षक": "🚩🙏🚩હવે નથી રેહવતું રવેચી 🚩🙏🚩// 🙏have Nathi revatu ravechi 🙏 🎤 swar Hardev Charan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Aayal Music",
+   "views": 457,
+   "likes": 20,
+   "तारीख": "2024-04-16",
+   "अवधि": "4:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DNT7zZqZklY",
+   "कलाकार": "devrajbhaigadhvi",
+   "शीर्षक": "મોગલમાં આવોને મારે આંગણીયે | Devrajbhai Gadhvi | Anubha Gadhvi Official",
+   "प्रकार": "चिरजा",
+   "चैनल": "Anubha Gadhvi Official",
+   "views": 893,
+   "likes": 45,
+   "तारीख": "2022-06-02",
+   "अवधि": "5:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pXgowQEeLWU",
+   "कलाकार": "indubengadhvi",
+   "शीर्षक": "Moniye Nagalmat | Induben Gadhvi | Nagbai Maa No Bhediyo | Mataji Na Gujarati 🎵 | Ashok Sound",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ashok Sound Official Channel",
+   "views": 1832,
+   "likes": 24,
+   "तारीख": "2025-10-07",
+   "अवधि": "7:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/cjI-7tNpyxw",
+   "कलाकार": "divypatel",
+   "शीर्षक": "મચ્છરાળી મારી માવળી રે.. | Divy Patel | Aai Mogal Ma ni Charaj",
+   "प्रकार": "चिरजा",
+   "चैनल": "BS Digital Studio",
+   "views": 854,
+   "likes": 42,
+   "तारीख": "2023-01-17",
+   "अवधि": "5:58"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/JZtf_9bMsTY",
+   "कलाकार": "viveksanchala",
+   "शीर्षक": "પુકારે આવતી કાયમ આઈ | Vivek Sanchala | sonalmaa song | Sonalmaa Nirvan Tithi Kaneri",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bansidhar Studio - Official",
+   "views": 682,
+   "likes": 7,
+   "तारीख": "2026-10-12",
+   "अवधि": "8:45"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ioE-32ydeko",
+   "कलाकार": "viveksanchala",
+   "शीर्षक": "મારી સોનલ માવડી | Vivek Sanchala | sonalmaa song | Sonalmaa Nirvan Tithi Kaneri 2025",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bansidhar Studio - Official",
+   "views": 922,
+   "likes": 21,
+   "तारीख": "2026-02-25",
+   "अवधि": "10:54"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/FZNbO2YYhos",
+   "कलाकार": "vardanbarot",
+   "शीर्षक": "મોગલ માઁ બની સહારો | Vardan Barot | Mogalmaa Song 2025 | Bansidhar Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bansidhar Studio - Official",
+   "views": 735,
+   "likes": 27,
+   "तारीख": "2025-10-16",
+   "अवधि": "13:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/TWc8I_SwSo0",
+   "कलाकार": "viveksanchala",
+   "शीर्षक": "સોનલ છોરૂ જાગો | Vivek Sanchala | Navratri 2026 | Sonalmaa Nirvan Tithi Kaneri",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bansidhar Studio - Official",
+   "views": 508,
+   "likes": 3,
+   "तारीख": "2026-10-13",
+   "अवधि": "11:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/axXiyKTqRSg",
+   "कलाकार": "devrajgadhvinanodero",
+   "शीर्षक": "!! Sonal Ma Madha Vara Re !! સોનલ માં મઢડા વાળા રે !! Devraj Gadhvi ! Nano Dero !! સિંધોડી - કચ્છ !!",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bhagvati Krupa Studio",
+   "views": 893,
+   "likes": 33,
+   "तारीख": "2026-07-07",
+   "अवधि": "12:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/gw8F9ra8zWE",
+   "कलाकार": "devrajgadhvi",
+   "शीर्षक": "!! દેવ દાઢાડી આવડ માં !! Aavad Maa !!  Devraj Gadhvi !! Nano Dero !! Shindhodi Moti - Kutch !!",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bhagvati Krupa Studio",
+   "views": 753,
+   "likes": 25,
+   "तारीख": "2026-08-04",
+   "अवधि": "12:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Zlma0p9FHUM",
+   "कलाकार": "nathagadhvi",
+   "शीर्षक": "!! ભેળીયો !! Maa Aavad Ne Bhediyo !! Natha Gadhvi !! Bhagvati krupa studio !!",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bhagvati Krupa Studio",
+   "views": 774,
+   "likes": 51,
+   "तारीख": "2024-01-26",
+   "अवधि": "8:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/SJyhUdllFyI",
+   "कलाकार": "jigneshgadhvi",
+   "शीर्षक": "Maa Mogal Taro Aashro {માઁ મોગલ તારો આશરો}  (Jignesh Gadhvi)",
+   "प्रकार": "चिरजा",
+   "चैनल": "Bhagvati Krupa Studio",
+   "views": 852,
+   "likes": 74,
+   "तारीख": "2021-01-16",
+   "अवधि": "4:31"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wEt80uQ1xow",
+   "कलाकार": "charajcharannegayako",
+   "शीर्षक": "MOGAL MAA DUHA CHHAND CHHAPPAY | SINGER PRAVINDAN | LYRICS ADAN AVICHALDAN MAHEDU #viral #viralvideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Charaj Charan Ne Gayako",
+   "views": 404,
+   "likes": 0,
+   "तारीख": "2026-06-08",
+   "अवधि": "4:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wOiPtuEt0vw",
+   "कलाकार": "charajcharannegayako",
+   "शीर्षक": "Mogal Tano Vishvas Rakhi Halajo Himmat Dhari Charaj with Lyrics | #મોગલ માં  સોન્ગ- મોગલ તણો વિશ્વાસ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Charaj Charan Ne Gayako",
+   "views": 289,
+   "likes": 0,
+   "तारीख": "2026-06-22",
+   "अवधि": "3:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ftlTPuqQFis",
+   "कलाकार": "dolargadhvi",
+   "शीर्षक": "જાનલ સોનલ જીવણી જપુ || SINGER DOLAR GADHVI || LYRICS CHARAN KAVI DILU GHEVALIYO #viral #viralvideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Charaj Charan Ne Gayako",
+   "views": 483,
+   "likes": 0,
+   "तारीख": "2026-06-11",
+   "अवधि": "6:48",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0zENc_JkhOs",
+   "कलाकार": "charajcharannegayako",
+   "शीर्षक": "મોગલ હું તો બહુ મુઝાણો || SINGER VASHRAMBHA || LYRICS ADAN AVICHALDAN MAHEDU #viral #viralvideo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Charaj Charan Ne Gayako",
+   "views": 425,
+   "likes": 0,
+   "तारीख": "2026-06-07",
+   "अवधि": "5:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/z42qL8OBfqU",
+   "कलाकार": "charajcharannegayako",
+   "शीर्षक": "શિર્ફને શિર્ફ મોગલ નામ જપો ચારણો🚩 #મોગલ માં...",
+   "प्रकार": "चिरजा",
+   "चैनल": "Charaj Charan Ne Gayako",
+   "views": 207,
+   "likes": 0,
+   "तारीख": "2026-08-02",
+   "अवधि": "9:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/c2Veh3m1_fA",
+   "कलाकार": "rashmitarabaritruptigadhvi",
+   "शीर्षक": "માં વખતે વેલી આવજે મોગલ માં | રશ્મિતા રબારી |  મોગલ માં નું ભક્તિ ગીત   | Maa Mogal Song | #song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 473,
+   "likes": 3,
+   "तारीख": "2026-11-13",
+   "अवधि": "6:47"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pOeYtOEqUh0",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "Sire se Lobadi Charan Chu Gadh Junala ni Nagbai |Rajbha Gadhvi  #video #dayra #rajbhagadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 247,
+   "likes": 1,
+   "तारीख": "2026-10-16",
+   "अवधि": "3:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/J2ae1Tsonpc",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "Sonal Karti Sahay | સોનલ કરતી સહાય  | Sagardan Gadhvi   #sonalmaa #sonal #sagardan_gadhvi #viral",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 95,
+   "likes": 1,
+   "तारीख": "2026-10-23",
+   "अवधि": "4:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sZRR9qimWfo",
+   "कलाकार": "rajgadhvi",
+   "शीर्षक": "મઢડા થી સોનલ વેલી આવશે ❤️ | Raj Gadhvi | રાજ ગઢવી |   #RajGadhvi #GujaratiSong #",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 750,
+   "likes": 0,
+   "तारीख": "2026-10-18",
+   "अवधि": "6:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0iHVgDdxRIA",
+   "कलाकार": "pareshdangadhvi",
+   "शीर्षक": "મોગલ આવે નવરાત રમવા | Mogal Aave Navrat Ramva | Pareshdan Gadhvi | Mogal Maa Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 98,
+   "likes": 2,
+   "तारीख": "2026-11-19",
+   "अवधि": "3:30"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Eu3cYqHtw4k",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "મોગલ માં નો પ્રાગટ્ય દિવસ | દિવડા જગમગ થાય | સાગરદાન ગઢવી | Mogal Maa No Pragatya Divas #mogal #maa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 311,
+   "likes": 0,
+   "तारीख": "2026-10-24",
+   "अवधि": "3:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BAAXrIxLmFU",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "મોગલ હોય રાજી || સાગરદાનગઢવી |||| Mogal Hoy Raji  || Gujarati New Song||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 155,
+   "likes": 3,
+   "तारीख": "2026-11-15",
+   "अवधि": "4:38"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/KHBVSnqGBkY",
+   "कलाकार": "kirtidangadhvi",
+   "शीर्षक": "સોનલ કરતી સહાય ❤️🙏 | Kirtidan Gadhvi | Sagardan Gadhvi | New Gujarati Song  #viral #song #sonalmaa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 177,
+   "likes": 3,
+   "तारीख": "2026-12-20",
+   "अवधि": "6:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/5S21up7t1wY",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "🙏 Mogal Aavse  | મોગલ આવશે  | Sagardan Gadhavi | Gujarati Song |🙏#sagardangadhavi #mogalma #viral",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 54,
+   "likes": 0,
+   "तारीख": "2026-11-16",
+   "अवधि": "2:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/l93sntXItBY",
+   "कलाकार": "desurgadhviloksahitya",
+   "शीर्षक": "🙏 દુનિયા અમારી કોઈ સગી નથી | કોઈના તું ત્યારે મારી મોગલ હતી ❤️ | મોગલ માં 🙏 #MogalMaa #GujaratiSong",
+   "प्रकार": "चिरजा",
+   "चैनल": "Desur Gadhvi - Loksahitya",
+   "views": 195,
+   "likes": 1,
+   "तारीख": "2026-11-15",
+   "अवधि": "5:45"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zNYplAh3xN0",
+   "कलाकार": "yogeshpurigoswami",
+   "शीर्षक": "Mogal Chedta Kado Nag - Yogesh Puri Gowsvami - Naran Thakar",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio",
+   "views": 993,
+   "likes": 25,
+   "तारीख": "2018-07-08",
+   "अवधि": "8:32"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/G-vOhpAs6qI",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "Sagardan Gadhvi !! Madhde Bethi Sonal Mat !! સાગરદાન  ગઢવી !! મઢડે બેઠી સોનલ માત !! Sonal Ma Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio",
+   "views": 599,
+   "likes": 19,
+   "तारीख": "2022-12-31",
+   "अवधि": "6:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WSCrZgzno9I",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "Vishaldan Gadhvi !! Sonabai Sambhre !! દાદો સુરજ સોનબાઇ અમને સાંભરે !! સોનલ માં !! વિશાલદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio",
+   "views": 421,
+   "likes": 11,
+   "तारीख": "2023-02-09",
+   "अवधि": "7:58"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/u6upD5J9Lv4",
+   "कलाकार": "kirtidangadhvi",
+   "शीर्षक": "Kirtidan Gadhvi !! Mogal Ma No Bhav !! Sonal Dham Nerana !! Murti Partishtha !! Mogal Ma Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio Official",
+   "views": 652,
+   "likes": 14,
+   "तारीख": "2023-07-27",
+   "अवधि": "8:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2M_h02WdS7s",
+   "कलाकार": "kirtidangadhvi",
+   "शीर्षक": "Kirtidan Gadhvi !! Muru Barot !! સોનલ માં આભ કૃપાળી !! દાંડિયારાસ !! Audio Song !! Kirtidan Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio Official",
+   "views": 304,
+   "likes": 10,
+   "तारीख": "2022-09-05",
+   "अवधि": "18:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XmjRu8yQF8M",
+   "कलाकार": "bhikhudangadhvi",
+   "शीर्षक": "Padm Shri Bhikhudan Gadhvi !! Sonal Maye Dipavo !! સોનલ માંયે દીપાવો સોરઠ દેશ !! સોનલ ધામ નેરાણા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio Official",
+   "views": 679,
+   "likes": 15,
+   "तारीख": "2023-07-23",
+   "अवधि": "8:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BqsgVNKDwQU",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "Vijay Gadhvi !! Madhde Me Mukam !! વિજય ગઢવી !! આઈ સોનલ જા મઢડે મુકામ !! Sonal Ma New Song !! Madhda",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dharti Studio Official",
+   "views": 952,
+   "likes": 21,
+   "तारीख": "2023-07-06",
+   "अवधि": "6:22"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/1tj2f73L9ws",
+   "कलाकार": "maheshgadhvi",
+   "शीर्षक": "Mahesh gadhvi .. આઈ શ્રી શ્રી સોનલ માં નો ભાવ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dinesh Gadhvi",
+   "views": 88,
+   "likes": 6,
+   "तारीख": "2025-07-27",
+   "अवधि": "7:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/jewZmFrr_AM",
+   "कलाकार": "dineshgadhvi",
+   "शीर्षक": "આઈ શ્રી સોનલ માં ના દુહા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dinesh Gadhvi",
+   "views": 792,
+   "likes": 31,
+   "तारीख": "2019-01-09",
+   "अवधि": "5:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ajgiLjVCoqU",
+   "कलाकार": "dineshgadhvi",
+   "शीर्षक": "આઈ શ્રી સોનલ માં.. સુરજ રે ઉગે ને સોનબાઈ સાભરે",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dinesh Gadhvi",
+   "views": 612,
+   "likes": 17,
+   "तारीख": "2019-01-15",
+   "अवधि": "3:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YaH8fgHE3TQ",
+   "कलाकार": "haribhaigadhvi",
+   "शीर्षक": "સોનલ માં આભ કપાળી ભજાતોય ભેળીયા વાળી ||હરીભાઈ ગઢવી|| Haribha Gadhvi|| પાવાગઢ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dinesh Gadhvi",
+   "views": 383,
+   "likes": 23,
+   "तारीख": "2021-09-29",
+   "अवधि": "6:15"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YxITI9GEK9I",
+   "कलाकार": "haribhaigadhvi",
+   "शीर्षक": "સોનલ માં નો ભાવ   હરિભાઈ ગઢવી #Haribha_gadhvi.....Budsi......",
+   "प्रकार": "चिरजा",
+   "चैनल": "Dinesh Gadhvi",
+   "views": 291,
+   "likes": 15,
+   "तारीख": "2022-06-11",
+   "अवधि": "2:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/UJ5h-tko2v0",
+   "कलाकार": "dishagadhvi",
+   "शीर्षक": "Avadma ni Araj by Disha Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gadhavi Disha",
+   "views": 376,
+   "likes": 40,
+   "तारीख": "2020-07-20",
+   "अवधि": "4:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Ql5fxfMqoQ4",
+   "कलाकार": "dishagadhvi",
+   "शीर्षक": "Ladi ladi paay lagu he Mogal madi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gadhavi Disha",
+   "views": 300,
+   "likes": 33,
+   "तारीख": "2019-10-29",
+   "अवधि": "4:19"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pmhNueP_icA",
+   "कलाकार": "dishagadhvi",
+   "शीर्षक": "MA Rajal ni Charaj",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gadhavi Disha",
+   "views": 146,
+   "likes": 28,
+   "तारीख": "2023-12-01",
+   "अवधि": "3:00"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/9Ajhieiy160",
+   "कलाकार": "dishagadhvi",
+   "शीर्षक": "Mogal ma ni Araj by Disha Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gadhavi Disha",
+   "views": 203,
+   "likes": 14,
+   "तारीख": "2024-09-10",
+   "अवधि": "2:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/iHaS2dPlalY",
+   "कलाकार": "dishagadhvi",
+   "शीर्षक": "Mogalmaa ni charaj by Disha Gadhavi #mogalmaa #Bhakti #blessings",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gadhavi Disha",
+   "views": 81,
+   "likes": 6,
+   "तारीख": "2026-12-07",
+   "अवधि": "3:29"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4shlVvZ_BM8",
+   "कलाकार": "gopalstudiovadhera",
+   "शीर्षक": "MA KHODAL  TARU SHAPANU  RUPAL GOAVSHAVAMI",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gopal Studio Vadhera",
+   "views": 218,
+   "likes": 13,
+   "तारीख": "2022-06-11",
+   "अवधि": "2:30"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/FjTa9-Aj_IQ",
+   "कलाकार": "radhikamakwana",
+   "शीर्षक": "મોગલ મારા માં બાપ છે  રાધિકા મકવાણા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gopal Studio Vadhera",
+   "views": 229,
+   "likes": 6,
+   "तारीख": "2023-09-02",
+   "अवधि": "4:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/R3mHSxTUCeM",
+   "कलाकार": "kinjalrabari",
+   "शीर्षक": "આઈ રાજલ માનો અવસર | Aai Rajal Mano Avsar | Kinjal Rabari Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 277,
+   "likes": 3,
+   "तारीख": "2026-10-27",
+   "अवधि": "6:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/aitaJfJ4OUU",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "આવો મોગલ મા | Aavo Mogal Maa | Jignesh Barot Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 581,
+   "likes": 4,
+   "तारीख": "2026-10-15",
+   "अवधि": "6:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/I-bh97Z1buk",
+   "कलाकार": "parasbaagadhavi",
+   "शीर्षक": "નવલખ રૂપા સોનલ | Navlakh Rupa Sonal | Parasba Gadhvi Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 177,
+   "likes": 2,
+   "तारीख": "2026-11-06",
+   "अवधि": "9:35"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Tg5zGT9nwz4",
+   "कलाकार": "harigadhvi",
+   "शीर्षक": "મા હિંગળાજ | Maa Hinglaj | Hari Gadhvi | Jignesh Barot Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 216,
+   "likes": 1,
+   "तारीख": "2026-10-13",
+   "अवधि": "4:34"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/65n0NuZYawk",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "સવાયુ કરે મારી માધવાળી સોનબાઈ | Savayu Kare Mari Madhdavadi Sonbai | Jignesh Barot Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 200,
+   "likes": 3,
+   "तारीख": "2026-11-05",
+   "अवधि": "5:29",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/dK2j3jiWuWQ",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "સોનલ ને સાદ કરી જો | Sonal Ne Sad Kari Jo | Jignesh Barot Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 351,
+   "likes": 5,
+   "तारीख": "2026-10-12",
+   "अवधि": "8:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MDz26N1hyrY",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "સોનલ માં વેલી આવશે | Sonal Maa Veli Aavse | Jignesh Barot | Sagardan Gadhvi Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 169,
+   "likes": 2,
+   "तारीख": "2026-10-27",
+   "अवधि": "6:19"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WXDuAhRvzVY",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "સોનલ સમરથ સરકાર છે | Sonal Samrath Sarkar Chhe | Jignesh Barot | Sagardan Gadhvi Songs",
+   "प्रकार": "चिरजा",
+   "चैनल": "Gujarati Bhakti Songs",
+   "views": 560,
+   "likes": 5,
+   "तारीख": "2026-12-14",
+   "अवधि": "5:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zGf6GEGRD-Y",
+   "कलाकार": "harshdangadhaviofficial",
+   "शीर्षक": "Mogal no Tarvado.. Dudhrej vadvala dham ni Moj",
+   "प्रकार": "चिरजा",
+   "चैनल": "Harshdan Gadhavi Official",
+   "views": 456,
+   "likes": 37,
+   "तारीख": "2018-05-19",
+   "अवधि": "4:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/imuC0XuigV8",
+   "कलाकार": "jaymantdave",
+   "शीर्षक": "Jaymant Dave_ Ugamna Orada Vadi_ Sonal Bij 2022 Valsad_ સોનલ બીજ વલસાડ KANAIYA STUDIO KUTCH",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 394,
+   "likes": 23,
+   "तारीख": "2023-01-08",
+   "अवधि": "2:24",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/VuygNUBugc0",
+   "कलाकार": "nathabhaigadhvi",
+   "शीर्षक": "Nathabhai Gadhvi_ Mogal Ne Roj Bolavu_ Valsad Sonal Bij 25.12.2022 KANAIYA STUDIO KUTCH",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 897,
+   "likes": 30,
+   "तारीख": "2023-01-14",
+   "अवधि": "2:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/etTfxHyS8Fw",
+   "कलाकार": "poonamgadhvi",
+   "शीर्षक": "ખોડલ થઈ મડી Poonamben Gadhvi Khodal Thai Mali ચિ. અમીતભા ગઢવી New Dandiya 2023 KANAIYA STUDIO KUTCH",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 2697,
+   "likes": 64,
+   "तारीख": "2023-03-24",
+   "अवधि": "13:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DJfY2tr9OuM",
+   "कलाकार": "devinodedara",
+   "शीर्षक": "ડેવિન ઓડેદરા Devin Odedra II માં મોગલ રમવા આવે II ચિ. સુરજભાઈ_ સાગર પરિવાર કપાયા  KANAIYA STUDIO",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 719,
+   "likes": 18,
+   "तारीख": "2025-05-28",
+   "अवधि": "11:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/TRRp2qPMo_s",
+   "कलाकार": "ranveergadhvi",
+   "शीर्षक": "શ્રી સોનલમા જન્મ શતાબ્દી મહોત્સવ_ મઢડા વાળી માતા ને વંદન Ranveer Gadhvi 13.1.2024  KANAIYA STUDIO",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 843,
+   "likes": 65,
+   "तारीख": "2024-01-15",
+   "अवधि": "15:46",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sP1Y-37Kz9M",
+   "कलाकार": "jaymantdave",
+   "शीर्षक": "સ્વ મુખે Jaymant Dave New સ્વ રચીત સોનલમાનો ભાવ Sonal Bij Valsad 25/12/2022 Kanaiya Studio Kutch",
+   "प्रकार": "चिरजा",
+   "चैनल": "KANAIYA STUDIO",
+   "views": 714,
+   "likes": 29,
+   "तारीख": "2023-01-30",
+   "अवधि": "12:55"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/9buuw4j_zvU",
+   "कलाकार": "ilaprajapati",
+   "शीर्षक": "II AAI MOGAL NA SARNE II  ELA PRAJAPATI II KAVIRAJ PRODUCTION",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kaviraj Productions",
+   "views": 276,
+   "likes": 16,
+   "तारीख": "2023-11-07",
+   "अवधि": "12:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/FJPkW7J2D4o",
+   "कलाकार": "ilaprajapati",
+   "शीर्षक": "Kaviraj Production.MOGAL MANIDHAR MAVADI.Ela Prajapati..Mafabhai Maldhari",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kaviraj Productions",
+   "views": 335,
+   "likes": 15,
+   "तारीख": "2023-05-20",
+   "अवधि": "10:55"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/3jKiefrt3oc",
+   "कलाकार": "ilaprajapati",
+   "शीर्षक": "MULDHARI NI AAI MOGAL II  ELA PRAJAPATI II KAVIRAJ PRODUCTION",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kaviraj Productions",
+   "views": 392,
+   "likes": 17,
+   "तारीख": "2024-03-03",
+   "अवधि": "14:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ONY5lQwKhWw",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "Mogal tu cho mane bap Sagardan Gadhvi ii સાગરદન ગઢવી મોગલ માના ન્યૂ સોન્ગ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Khodal Studio Barwala Haresh Makwana",
+   "views": 952,
+   "likes": 25,
+   "तारीख": "2022-03-01",
+   "अवधि": "8:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/JcvyhlKeqh8",
+   "कलाकार": "kishordangadhvi",
+   "शीर्षक": "Khodiyar vandana || by kishordan gadhavi || khodal aardhna",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kishordan Gadhavi",
+   "views": 135,
+   "likes": 8,
+   "तारीख": "2019-06-18",
+   "अवधि": "2:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XdkRu5x0tc8",
+   "कलाकार": "kishordangadhvi",
+   "शीर्षक": "mogal ma nu sapakhru by kishordan gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kishordan Gadhavi",
+   "views": 575,
+   "likes": 56,
+   "तारीख": "2020-04-23",
+   "अवधि": "7:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/bSZy4xbVcHE",
+   "कलाकार": "kishordangadhavi",
+   "शीर्षक": "ખોડિયાર વંદના   -  3",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kishordan Gadhavi",
+   "views": 50,
+   "likes": 0,
+   "तारीख": "2017-08-05",
+   "अवधि": "4:59"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BJrmzyNWmrA",
+   "कलाकार": "kishordangadhavi",
+   "शीर्षक": "માં મોગલ ના દુહા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kishordan Gadhavi",
+   "views": 67,
+   "likes": 5,
+   "तारीख": "2019-08-02",
+   "अवधि": "3:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/d6_TJh6RsSk",
+   "कलाकार": "vijaychauhan",
+   "शीर्षक": "કરણીમાં જમવા આવો🙏| Vijay Chauhan | New Gujarati Devotional Song | કરણી  માં ભજન 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "Koo Koo Tv Gujarati Bhakti",
+   "views": 196,
+   "likes": 1,
+   "तारीख": "2026-11-12",
+   "अवधि": "4:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XEisPqEzK_Q",
+   "कलाकार": "vijaychauhan",
+   "शीर्षक": "ખોડલ મા પધારીયા મામડ ઘેર | Khodal Maa Song | Vijay Chauhan | Gujarati Bhajan 2025",
+   "प्रकार": "चिरजा",
+   "चैनल": "Koo Koo Tv Gujarati Bhakti",
+   "views": 908,
+   "likes": 5,
+   "तारीख": "2025-09-15",
+   "अवधि": "7:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/bzKOW_RmhKs",
+   "कलाकार": "urvashipandya",
+   "शीर्षक": "રવેચીમાના રવ ગામે બેસણા | રવેચી માંનું લોકપ્રિય ભજન New Gujarati Bhakti Geet | Urvashi Pandya | 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "Koo Koo Tv Gujarati Bhakti",
+   "views": 88,
+   "likes": 1,
+   "तारीख": "2026-08-04",
+   "अवधि": "9:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/rI3PyGzVR_M",
+   "कलाकार": "jaydevgadhvi",
+   "शीर्षक": "Devi Dayali Sonbai Maa ll  દેવી દયાલી સોનબાઈ મા ll JAYDEV GADHVI ll New Song 2024",
+   "प्रकार": "चिरजा",
+   "चैनल": "Krishna Studio Bagdana",
+   "views": 1906,
+   "likes": 146,
+   "तारीख": "2024-05-20",
+   "अवधि": "6:56"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/P-QeHUOBJRY",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Maa Sonal Stuti || #માંસોનલ સ્તુતિ #નમ: સોનલ આઈ #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 46,
+   "likes": 2,
+   "तारीख": "2024-04-16",
+   "अवधि": "5:49"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/5BHX9puvbNE",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Mogal  Ni Dhabli Chaye Chraj || #મોગલનીધાબળીછાયે ચરજ #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 43,
+   "likes": 7,
+   "तारीख": "2024-03-26",
+   "अवधि": "5:37"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/AQGh-PPGRPs",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Mogal Maa Ni Stuti | #મોગલમાંનીસ્તુતિ #bhakti #pratima P. Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 114,
+   "likes": 8,
+   "तारीख": "2024-01-02",
+   "अवधि": "4:52"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/8P4WzDbCjZ8",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Maa Sonal Stuti  | #SonalStuti #madhada_gam_aj_sonaldham #bhakti #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 126,
+   "likes": 7,
+   "तारीख": "2024-01-10",
+   "अवधि": "9:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/OpO_QEMHW-Y",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Maa Sonal Stuti | #SonalSonalJapu #bhakti #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 185,
+   "likes": 12,
+   "तारीख": "2024-01-12",
+   "अवधि": "7:20"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IQqAejhpSDQ",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Mogal Maa Ni Stuti | #MogalMaa Limdavada #bhakti #trending #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 43,
+   "likes": 5,
+   "तारीख": "2024-01-29",
+   "अवधि": "3:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/npkfnLthPDg",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Mogal Maa Ni Stuti | #મોગલરૂઠેતોઈગોયતાનોજડે #bhakti #pratima P.Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 103,
+   "likes": 9,
+   "तारीख": "2023-11-07",
+   "अवधि": "3:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IYqziCcDjq8",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Mogal Maa Ni Stuti🌷🌿#new2023અવધોળનીછેઆટી🌷#માંમોગલ પ્રાગટ્ય🌿#pratima P.Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 61,
+   "likes": 8,
+   "तारीख": "2023-10-27",
+   "अवधि": "7:09"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/AeX6qAgyLX0",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Mogal Maa Ni Stuti🌷🌿#new2023લળીલળીપાયલાગુમોગલમાડી🌷HareKrishna🌿#pratima P.Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 378,
+   "likes": 7,
+   "तारीख": "2023-10-16",
+   "अवधि": "5:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MJWcwvRo86Q",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Sonal Ma Ni Stuti | #shreeસોનલમાં નો ભાવ #bhakti #pratima P.Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 279,
+   "likes": 11,
+   "तारीख": "2023-12-07",
+   "अवधि": "8:52"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/PCGvmVVnLp0",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "Shree Sonal Maa Ni Stuti | #મઢડાવાડીમાતાનેવંદનઅમારા #bhakti #pratima P. Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 122,
+   "likes": 17,
+   "तारीख": "2023-12-31",
+   "अवधि": "8:10"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/v2qgCVaG3O4",
+   "कलाकार": "pratimagadhvi",
+   "शीर्षक": "તારા બાળની ભેરે આવજો મોગલ આઈ || #માંમોગલનોભાવ #pratima P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 151,
+   "likes": 11,
+   "तारीख": "2024-07-15",
+   "अवधि": "6:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/iplxMpDfy84",
+   "कलाकार": "kushpgadhavi",
+   "शीर्षक": "સોનલ માં નો ભાવ || #સોનલસ્તુતિ #રચના મનુબેન ગઢવી #kusu P. Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Kush P. Gadhavi",
+   "views": 86,
+   "likes": 8,
+   "तारीख": "2025-12-16",
+   "अवधि": "8:15"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/p3LrPt1QMgw",
+   "कलाकार": "rajugadhvi",
+   "शीर्षक": "DESHI DHOL VAGE MARI MOGAL RAME RASDE || PRATIBHA BARIYA || RAJU GADHVI || THOYANA DANDIYA 2022 ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Lirbai Films",
+   "views": 1843,
+   "likes": 28,
+   "तारीख": "2022-10-14",
+   "अवधि": "9:17"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/G4csnIWDO38",
+   "कलाकार": "devinodedara",
+   "शीर्षक": "DEVIN ODEDARA || DIVANI DIVETE MOGAL KARTI MARA KAM || KACCHI DANDIYA || દિવાની દીવેટે  મોગલ કરતી||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Lirbai Films",
+   "views": 1982,
+   "likes": 67,
+   "तारीख": "2021-12-14",
+   "अवधि": "10:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vBqq1uwklHw",
+   "कलाकार": "devinodedara",
+   "शीर्षक": "Mogal Ramva Aave || devin odedara || divya vegada || bapodara parivar ayojit dandiya rass || new ras",
+   "प्रकार": "चिरजा",
+   "चैनल": "Lirbai Films",
+   "views": 1843,
+   "likes": 68,
+   "तारीख": "2022-01-20",
+   "अवधि": "14:38"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/N-Os9Y1cupg",
+   "कलाकार": "poonamgadhvi",
+   "शीर्षक": "Poonamben Gadhvi || Muji Madhde Vali Sonbai || New Song || Lirbai Films || poonam gadhvi khambhaliya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Lirbai Films",
+   "views": 2125,
+   "likes": 60,
+   "तारीख": "2025-03-25",
+   "अवधि": "8:46",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ABRdqSLgJw8",
+   "कलाकार": "lirbaifilms",
+   "शीर्षक": "સોનલ તું શ્વાસ અમારો || SONAL TU SVAS AMARO || DEVIN ODEDARA || LAKHANSHI ANTROLIYA || JUGALBANDHI",
+   "प्रकार": "चिरजा",
+   "चैनल": "Lirbai Films",
+   "views": 381,
+   "likes": 13,
+   "तारीख": "2026-05-18",
+   "अवधि": "12:31"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Uob8QiQe8rA",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "13- VACHHRAJDHAM RANAVAV || RAJBHA GADHAVI | MOGAL NO HOY MELO",
+   "प्रकार": "चिरजा",
+   "चैनल": "MAHER SANDIP",
+   "views": 416,
+   "likes": 18,
+   "तारीख": "2024-06-23",
+   "अवधि": "15:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2MDT5xLpH9M",
+   "कलाकार": "mahendrasinhrajput",
+   "शीर्षक": "Bharoso Mogal Par   Mahendrasinh Rajput   ભરોસો મોગલ પર   Mogal Maa Song 2026   New Gujarati Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Maa Meldi Digital Music",
+   "views": 292,
+   "likes": 5,
+   "तारीख": "2026-07-17",
+   "अवधि": "5:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/lV9rt_eELiA",
+   "कलाकार": "vardanbarot",
+   "शीर्षक": "મને દુઃખમાં જોઈ મોગલ જોડા પેરવાના રઈ | Vardan Barot | Mane Dukh Ma Joi Mogal Joda Perva Na Rai",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mogal Films Live",
+   "views": 541,
+   "likes": 14,
+   "तारीख": "2025-09-20",
+   "अवधि": "11:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Anx9r_7fUso",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "હા મોગલ આવે | Sagardan Gadhvi | Ha Mogal Aave | New Mogal Maa Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mogal Films Live",
+   "views": 935,
+   "likes": 12,
+   "तारीख": "2026-12-17",
+   "अवधि": "8:17"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qPoPc2htazA",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "Mogal hoy raji || Sagardan gadhvi || Gujarati new song || મોગલ હોય રાજી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mogal studio",
+   "views": 340,
+   "likes": 12,
+   "तारीख": "2026-12-12",
+   "अवधि": "11:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xU9vJ5Ycji4",
+   "कलाकार": "devalgadhvi",
+   "शीर्षक": "ઝાંઝરના ઝણકારે મોગલ માં આયા || deval gadhvi || zazar na zankare mogal ma aya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mogal studio",
+   "views": 853,
+   "likes": 20,
+   "तारीख": "2026-12-11",
+   "अवधि": "6:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/97d_YfIhJyo",
+   "कलाकार": "vishalgadhvi",
+   "शीर्षक": "Sonal Mane Shabhare Bhai || Dandiyarass || Vishal Gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mv Studio Bidada",
+   "views": 2102,
+   "likes": 25,
+   "तारीख": "2017-06-21",
+   "अवधि": "3:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/6MvIomcMjDs",
+   "कलाकार": "valjigadhvi",
+   "शीर्षक": "Valji Gadhavi || Odhilyo Sonal Maa Kalo Bhediyo || Dandiyarass ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mv Studio Bidada",
+   "views": 1674,
+   "likes": 26,
+   "तारीख": "2017-06-20",
+   "अवधि": "7:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ypsADo2mlcY",
+   "कलाकार": "vishalgadhvi",
+   "शीर्षक": "આઈ સોનબાઈ માં ની બઉ મહેરબાની !! Vishal Gadhvi !! નવરાત્રી 2018 !! Mandvi-Kutch !! Mv Photography",
+   "प्रकार": "चिरजा",
+   "चैनल": "Mv Studio Bidada",
+   "views": 677,
+   "likes": 21,
+   "तारीख": "2018-10-16",
+   "अवधि": "2:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Mp5F-Ihos9s",
+   "कलाकार": "rambhaigadhaviji",
+   "शीर्षक": "JENE SONAL SARNO NI - જેને સોનલ ચરણો ની - રામભાઈ ગઢવી - RAMBHAI GADHVI",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 200,
+   "likes": 6,
+   "तारीख": "2025-01-31",
+   "अवधि": "5:36"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/NmNXyyw3rIA",
+   "कलाकार": "meramanodedara",
+   "शीर्षक": "MANIYARO :: મણીયારો :: આવડ માં તુ આવજે વેલી રે :: AAVAD MA TU AAVJE VELI RE :: MERAMAN ODEDARA",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 838,
+   "likes": 50,
+   "तारीख": "2024-07-27",
+   "अवधि": "15:38"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yzzY06XABx4",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "આઈ સોનલ જા મઢડે મે મુકામ :: aai sonal ja madhde me mukam :: વિજય ગઢવી :: Vijay Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 700,
+   "likes": 30,
+   "तारीख": "2021-10-10",
+   "अवधि": "10:49"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BFP7YuZmrNo",
+   "कलाकार": "dalsukhprajapati",
+   "शीर्षक": "કેરાળા ગામે આઈ આવળ બીરાજે :: KERARA GAME AAI AAVAD BIRAJE :: DALSUKH PRAJAPATI :: વછરાજ મંદીર કેરાળા",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 264,
+   "likes": 13,
+   "तारीख": "2025-04-26",
+   "अवधि": "14:58"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7XDR4222MAQ",
+   "कलाकार": "rajgadhvi",
+   "शीर्षक": "બેઠી તુ બીરદાળી મોગલ !! Bethi Tu Birdali Mogal !! Raj Gadhvi. @Prachi_Mogalchoru",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 977,
+   "likes": 30,
+   "तारीख": "2023-06-21",
+   "अवधि": "7:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/hgTQ5HmMTlw",
+   "कलाकार": "pratapdangadhvi",
+   "शीर्षक": "સોનલ એવી સાયતા કરજે :: SONAL AEVI SAYTA KARJE :: PRATAPDAN GADHVI:: પ્રતાપદાન ગઢવી:: #2022 #madhda",
+   "प्रकार": "चिरजा",
+   "चैनल": "NARVAI VIDEO JUNAGADH OFFICIAL",
+   "views": 783,
+   "likes": 17,
+   "तारीख": "2022-09-05",
+   "अवधि": "16:29"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/J5TBw7YsqlQ",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "અડાણે  જીવને મુકો સોનલના વેણ ને ના ચૂકો  ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 68,
+   "likes": 1,
+   "तारीख": "2025-11-02",
+   "अवधि": "9:56"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MsklAJiHLsM",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "અરજી સુણી ને આઈ  આવતીતી રે  હો હો રે મારી ખોડલ ખમકારી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 190,
+   "likes": 4,
+   "तारीख": "2026-11-10",
+   "अवधि": "5:38",
+   "देवी": [
+    "खोडियार"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/emc-8q7ejtA",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "આખા નભ રે મંડળ નો મોગલ મા નો ભેળીયો રચયિતા ગાયક નરહરી ગઢવી કોલવડા aakha nabhre mandlno  mano moglno",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 278,
+   "likes": 9,
+   "तारीख": "2022-12-15",
+   "अवधि": "9:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2sBD8p54BlY",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "આતો મારી ખોડલમાના રથનો રણકાર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 235,
+   "likes": 1,
+   "तारीख": "2025-12-07",
+   "अवधि": "3:00"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_4qUEfVxNXo",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "આદિ આવડ માની પચીસી ગાયક નરહરદાન ગઢવી રચયિતા ભુપતદાન રોહડિયા aadi aavd mani pachhisi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 69,
+   "likes": 7,
+   "तारीख": "2023-10-31",
+   "अवधि": "11:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/x9GAirkzH7Y",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "એવો દનરે ઉગેને સોનલમા  સાંભરે ચરજ રચયિતા અને ગાયક નરહરી ગઢવી કોલવડા ગાંધીનગર evo dn re ugene sonlma",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 85,
+   "likes": 15,
+   "तारीख": "2023-06-08",
+   "अवधि": "9:46"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/JgvNyGKwUgw",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ઓઢી તે કાળી કામળી ખોડલમાંની ચરજ રચયિતા નરહરદાન ગઢવી ગાંધીનગર 🙏🏻",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 577,
+   "likes": 5,
+   "तारीख": "2026-10-23",
+   "अवधि": "5:02"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sXSMmglfD7s",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "કચ્છ ધરાની રવરાય ની રવેચી માનો છંદ  ગાયક નરહરી ગઢવી કોલવડા ગાંધીનગર rvechi mano chhand",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 82,
+   "likes": 6,
+   "तारीख": "2023-05-18",
+   "अवधि": "6:17"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/jg9Ol3aLTJg",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "કોઈ રાજપરા જઈને તેડાવો ખોડલમા ખમકારે",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 77,
+   "likes": 4,
+   "तारीख": "2026-03-22",
+   "अवधि": "3:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/5oCEVji36Y4",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "કોઈ રાજપરા જઈને રિઝાવો જગજનની  koi rajpra jine rijhavo jgjnni ખોડલમાનો ગરબો ગાયક બ્રહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 194,
+   "likes": 7,
+   "तारीख": "2025-07-24",
+   "अवधि": "5:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/cNr87op1Nic",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખમકાર કરતી ખોડલી ના પથ્થર ગુણ ગાતા રિયા khmkar krti khodlina pththr  gun gata riya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 200,
+   "likes": 7,
+   "तारीख": "2024-02-15",
+   "अवधि": "8:18"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/F8Nw3818L7o",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલ માના સંગ વિના એકલી જીરે  ગાયક નરહર દાન ગઢવી કોલવડા ગાંધીનગર  khodl mana sang vinaekla jire",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 79,
+   "likes": 9,
+   "तारीख": "2023-10-04",
+   "अवधि": "4:32"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/a9Pgb_SbPC8",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલ માનો ગરબો khodl mano grbo ગાયક નરહરદાન ગઢવીઅંગત ફોન",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 291,
+   "likes": 5,
+   "तारीख": "2024-09-16",
+   "अवधि": "4:32"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YwOr-bqDrzc",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલ માનો ગરબો રચયિતા ગાયક અને સંગીત  નરહરદાન ગઢવી  khodlmano grbo",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 336,
+   "likes": 15,
+   "तारीख": "2023-11-01",
+   "अवधि": "8:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/OoGvCk7Vuho",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલમા  અમણા દુઃખ હરજે  khodlma amna dukh  hrje",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 114,
+   "likes": 8,
+   "तारीख": "2024-03-11",
+   "अवधि": "4:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qh51a82w8gY",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલમા રાખજો લાજડીયું ચરજ ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 140,
+   "likes": 2,
+   "तारीख": "2026-01-20",
+   "अवधि": "5:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Xazk_SJ8wUU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલમાનો છંદ khodlmano chhand ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 146,
+   "likes": 6,
+   "तारीख": "2025-01-29",
+   "अवधि": "7:22"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_k_L06Tbsuw",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલમાનો છંદ ગાયક નરહરદાન ગઢવી કોલવડા ગાંધીનગર રચયિતા ભુપતદાન રોહડિયા khodlmano chhand",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 153,
+   "likes": 5,
+   "तारीख": "2023-10-25",
+   "अवधि": "6:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/G0TiYbpCTn0",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડલમાનો છન્દ રચયિતા નરહરદાન khodlmano chhnd",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 69,
+   "likes": 6,
+   "तारीख": "2023-12-17",
+   "अवधि": "2:10"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/L7H3RNasmu0",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર ખ્યાતા અન્નદાતા જગતમાતા જોગણી khodiyar khyata jgtmata jogni",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 723,
+   "likes": 13,
+   "तारीख": "2024-02-17",
+   "अवधि": "7:35"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/kyoMTge9120",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર ચારણ કુળની માવડી રે khodiyar chsrn kulni mavdi re ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 344,
+   "likes": 8,
+   "तारीख": "2025-02-03",
+   "अवधि": "8:25"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/a-mWXZ0wbtI",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર છે જોગમાયા khodiyar chhe jogmaya  ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 150,
+   "likes": 9,
+   "तारीख": "2025-01-30",
+   "अवधि": "10:10"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/izD6Sv522aA",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર માની \"ચરજ- ગરબો\"- રચયિતા નરહરદાન ગઢવી(બાટી )કોલવડા ગાંધીનગર 🙏🏻🙏🏻",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 295,
+   "likes": 3,
+   "तारीख": "2026-10-28",
+   "अवधि": "8:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/eIuHJn-BRUE",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર માની ચરજ  khodiyar mani chrj  ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 689,
+   "likes": 11,
+   "तारीख": "2025-05-07",
+   "अवधि": "7:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/9UEqv4g5VRY",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ખોડિયાર માનો ગરબો khodiyar mano grbo રચયિતા,ગાયક અને સંગીત નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 76,
+   "likes": 5,
+   "तारीख": "2025-09-01",
+   "अवधि": "7:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/o193XFd_d2k",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ગુજરાતી માતાજીની ચરજ ભલેરે ઓઢ્યો આવડ મા તમે ભેરીયો નરહરદાન ગઢવી ગુજરાત ગાંધીનગર 🙏🏻",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 117,
+   "likes": 2,
+   "तारीख": "2026-06-04",
+   "अवधि": "7:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xqu9mLaK3Zw",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ચારણોને મા સોનલનો ઉપદેશ charnone ma sonlno updesh ગાયક નરહરી ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 295,
+   "likes": 5,
+   "तारीख": "2024-11-08",
+   "अवधि": "11:24"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/TbEuo_wxReo",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "છે માટેલ ધરા મહી ખોડલમા ગાયક સંગીત રચયિતા  નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 113,
+   "likes": 8,
+   "तारीख": "2025-10-26",
+   "अवधि": "2:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vR3rpSLJ4DU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "જય હો મા ખોડલમા  ગાયક રચયિતા અને સંગીત નરહરદાન ગઢવી કોલવડા ગાંધીનગર jy ho  ma khodl ma",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 285,
+   "likes": 11,
+   "तारीख": "2023-10-06",
+   "अवधि": "4:25"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/1F-rsQpdGdQ",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "ડાકલીયા બોલાવો મઢમાં પાવલીયા બોલાવો  આતો મોગલનો તરવેડ઼ો",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 58,
+   "likes": 5,
+   "तारीख": "2026-10-18",
+   "अवधि": "9:04"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wGeOqoUYnik",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "તાં તણીયા ઘરેથી તેડાવો ખોડલ રમવા આવે ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 123,
+   "likes": 4,
+   "तारीख": "2025-09-22",
+   "अवधि": "3:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qqXnlncZIDQ",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "નેહમાં નેહમાં નેહમાં રે ખોડલ રમતીતી લીલુડા નેસમાં રચયિતા ગાયક નરહરી ગઢવી કોલવડા ગાંધીનગર nehma nehma",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 220,
+   "likes": 9,
+   "तारीख": "2023-06-19",
+   "अवधि": "7:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/8XBj-CK6MFY",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મઢડામાં ભારી મે સોનલમા તમારી મુરતિ  mdhdama bhari me sonlma tmari murti",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 50,
+   "likes": 6,
+   "तारीख": "2024-03-09",
+   "अवधि": "10:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ExN-X86WwgE",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "માઁ ખોડલનો ખમકારો",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 113,
+   "likes": 2,
+   "तारीख": "2026-03-20",
+   "अवधि": "2:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BGMS6oPQnIs",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "માટેલ ધરાની માઁ ખોડલ matel dhrani ma khodl રચયિતા કવી હેમ ગાયક નરહરદાન ગઢવી ફોન",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 266,
+   "likes": 5,
+   "तारीख": "2024-10-05",
+   "अवधि": "6:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/APSITr_0vXI",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "માડી તોળા વારણા લઉ હુ વિસ ભુજારી ગાયક નરહરદાન ગઢવી ગાંધીનગર  સોનલમાની ચરજ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 126,
+   "likes": 2,
+   "तारीख": "2025-11-27",
+   "अवधि": "2:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/UMpgYbdw1Fk",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મામડના મેણલા  ભાગ્યા મોરી મા જય ખોડિયારમા જટ ખોડિયાર ગાયક નરહરદાન ગઢવી ગાંધીનગર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 32,
+   "likes": 3,
+   "तारीख": "2026-08-26",
+   "अवधि": "8:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/GA-vBw_vBqk",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલ આવે નવરાત રમવા કેવા કેવા વેશે",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 116,
+   "likes": 6,
+   "तारीख": "2026-04-07",
+   "अवधि": "8:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IYFNPz5b4QM",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલ ગુંજે નવેખંડ માંય 🙏🏻🙏🏻🙏🏻",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 66,
+   "likes": 3,
+   "तारीख": "2026-10-08",
+   "अवधि": "2:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qQH_doXA2wY",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલમાંની ચરજ રચયિતા, સંગીત અને ગાયક નરહર દાન ગઢવી moglmani chrj",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 265,
+   "likes": 10,
+   "तारीख": "2024-07-09",
+   "अवधि": "11:53"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2ZBXuWHMTzc",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલમાની ચરજ mogl mani chrj ગાયક નરહરદાન ગઢવી કોલવડા બાટી ગાંધીનગર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 184,
+   "likes": 8,
+   "तारीख": "2024-11-24",
+   "अवधि": "12:19"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IDVao8rzVUU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલમાની ચરજ moglmani chrj  રચયિતા ગાયક અને સંગીત નરહરદાન ગઢવી કોલવડા ફોન અંગત",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 259,
+   "likes": 5,
+   "तारीख": "2024-12-03",
+   "अवधि": "4:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/urz-48-dIzQ",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલમાને ભેરીયો મારી આવડ માને ભેરીયો ગાયક નરહરદાન ગઢવી ગાંધીનગર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 60,
+   "likes": 4,
+   "तारीख": "2026-02-04",
+   "अवधि": "6:06",
+   "देवी": [
+    "मोगल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/b7739CyqIYU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "મોગલમાનો છંદ ગાયક નરહરદાન ગઢવી કોલવડા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 298,
+   "likes": 4,
+   "तारीख": "2025-12-25",
+   "अवधि": "3:00"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/lbFpX_H8aF4",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "રમવાને આવો ખોડલ માત રચયિતા અને ગાયક નરહરી ગઢવી કોલવડા ગાંધીનગર rmvane aavo khodl mat",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 142,
+   "likes": 10,
+   "तारीख": "2023-03-29",
+   "अवधि": "5:29"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4aYDOLZdnXA",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "રવરાય રવેચી ચાળકનેચી  ચામુંડા છંદ ગાયક નરહરી ગઢવી કોલવડા ગાંધીનગર   રવરાય રવેચી chalknechi ચામુંડા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 90,
+   "likes": 3,
+   "तारीख": "2023-08-15",
+   "अवधि": "8:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/9YFv8w-sq9c",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "રવેચી માનો ગરબો rvechi mano grbo  રચના \"કવિ હેમ \"ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 158,
+   "likes": 3,
+   "तारीख": "2024-10-03",
+   "अवधि": "10:38"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/fFIa5M9fBuM",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "રાજસ્થાન ના કરનલ માનો (કરણી માનો )છંદ ગાયક નરહરદાન ગઢવી રચયિતા ભુપતદાન રોહડિયા karnl ma krni mano",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 130,
+   "likes": 9,
+   "तारीख": "2023-10-26",
+   "अवधि": "4:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/tqjuwsEywfo",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "લળી  લળી પાય લાગુ દયાળી દયા માગુ રે મોગલ માડી  ગાયક નરહરદાન ગઢવી કોલવડા  lali lali pay  lsgu dyali",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 132,
+   "likes": 5,
+   "तारीख": "2023-09-01",
+   "अवधि": "11:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/5wS5z8Xlu1Q",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "વાગે ઢોલને નગારા vage dholne ngara   રચયિતા, સંગીત અને ગાયક નરહરદાન ગઢવી મોગલમાંની ચરજ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 445,
+   "likes": 3,
+   "तारीख": "2025-07-03",
+   "अवधि": "5:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WVXvT-JbpVE",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "સોનલમાંની ચરજ sonlmani chrj રચયિતા ગાયક અને સંગીત નરહરદાન ગઢવી કોલવડા ગાંધીનગર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 290,
+   "likes": 15,
+   "तारीख": "2024-12-27",
+   "अवधि": "9:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/AwliwvAr56Y",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "સોનલમાની ચરજ  sonlmani chrj ગાયક નરહરદાન ગઢવી ગાંધીનગર  કોલવડા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 98,
+   "likes": 8,
+   "तारीख": "2024-12-30",
+   "अवधि": "7:28"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vf7OMD0ujRo",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "સોનલમાની ચરજ sonlmani chrj ગાયક નરહરદાન ગઢવી ગાંધીનગર",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 454,
+   "likes": 7,
+   "तारीख": "2025-06-23",
+   "अवधि": "6:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4lHvbAvYZao",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "સ્વ રચિત ખોડિયાર માનો ગરબો",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 183,
+   "likes": 8,
+   "तारीख": "2026-09-19",
+   "अवधि": "7:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/dIfa_znrcH4",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "હવે દિવાળીના દીવસુ આવ્યા ખોડલમા રચયિતા સંગીત અને ગાયક નરહરદાન ગઢવી ફોન",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 43,
+   "likes": 4,
+   "तारीख": "2025-10-13",
+   "अवधि": "5:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/QuwDfnYDKZU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "હિંગળાજ માની ચરજ hingraj mani chrj  gayk nrhrdan gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 37,
+   "likes": 4,
+   "तारीख": "2025-08-13",
+   "अवधि": "7:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/VecDObHOKiU",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "હિંગળાજ માનો છંદ hingraj mano chhsnd ગાયક નરહરદાન ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 402,
+   "likes": 6,
+   "तारीख": "2025-04-14",
+   "अवधि": "7:45"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/afpREVWfB3g",
+   "कलाकार": "narhardangadhavi",
+   "शीर्षक": "હે એવા ધમ ઘમે નગારા રે હો મારી ખોડલમાના ધામમાં  ગાયક નરહરદાન કોલવડા ગાંધીનગર ( બાટી )",
+   "प्रकार": "चिरजा",
+   "चैनल": "Narhardan Gadhavi",
+   "views": 80,
+   "likes": 5,
+   "तारीख": "2026-09-30",
+   "अवधि": "4:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/27-EilHjtJs",
+   "कलाकार": "dalsukhprajapati",
+   "शीर्षक": "Aai Shree Sonal Ma Ni Vandna... By Dalsukh Prajapati... Jam - Khambhalia",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raghu Digital Studio",
+   "views": 330,
+   "likes": 23,
+   "तारीख": "2020-02-28",
+   "अवधि": "6:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/fSfQeoTk5Tw",
+   "कलाकार": "virambhaigadhvi",
+   "शीर्षक": "|| હું જ્ઞાની નથી પણ ગાવ છું આદેશ સોનલ આઈનો || વિરમભાઈ ગઢવી ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raghu Digital Studio",
+   "views": 204,
+   "likes": 28,
+   "तारीख": "2021-08-20",
+   "अवधि": "3:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Cyv2EI7lF_s",
+   "कलाकार": "bharatdangadhvi",
+   "शीर्षक": "મારે જાવું મઢડા ધામ સોનલ બીજ આવી ગઈ.......... સ્વર - ભરતદાન ગઢવી........ \" મઢડા ધામ એજ સોનલ ધામ \"",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raghu Digital Studio",
+   "views": 472,
+   "likes": 31,
+   "तारीख": "2020-11-20",
+   "अवधि": "3:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7o-pbaKhAWw",
+   "कलाकार": "rajugadhviisharani",
+   "शीर्षक": "Jay ho karni maa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raju Gadhvi Isharani",
+   "views": 166,
+   "likes": 7,
+   "तारीख": "2025-03-23",
+   "अवधि": "8:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_K2_JWowYug",
+   "कलाकार": "rajubhaigadhvi",
+   "शीर्षक": "khodiyar matajino bhedio rajubhai gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raju Gadhvi Isharani",
+   "views": 55,
+   "likes": 9,
+   "तारीख": "2022-06-07",
+   "अवधि": "10:35"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/l5wQvJuLwVk",
+   "कलाकार": "rajugadhviisharani",
+   "शीर्षक": "જય મોગલમાં મચ્છરાંળી (છંદ) નવરાત્રિ સ્પેશિયલ 🙏🏻🙏🏻🙏🏻",
+   "प्रकार": "चिरजा",
+   "चैनल": "Raju Gadhvi Isharani",
+   "views": 693,
+   "likes": 30,
+   "तारीख": "2023-10-12",
+   "अवधि": "8:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YbZY8KOJ_CQ",
+   "कलाकार": "vishalgadhvi",
+   "शीर्षक": "Ekaj Adhar Mogal || એકજ આધાર મોગલ || Vishal Gadhvi || વિશાલ ગઢવી || 2022",
+   "प्रकार": "चिरजा",
+   "चैनल": "Royal Studio Panchotiya",
+   "views": 862,
+   "likes": 67,
+   "तारीख": "2022-03-06",
+   "अवधि": "8:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4sbGbyJl82Q",
+   "कलाकार": "hariomgadhvi",
+   "शीर्षक": "સોનબાઈ સુણી લે મારા સાદ ને‌...|| Hariom Gadhavi || Bada 2023 ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "Royal Studio Panchotiya",
+   "views": 1350,
+   "likes": 45,
+   "तारीख": "2023-07-13",
+   "अवधि": "11:56"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/nElgilrAJQw",
+   "कलाकार": "vandnabagadhvi",
+   "शीर्षक": "Vandnaba gadhavi ll aai shree nagbai ll #rupaldham rampara ll આઇ નાગબાઇ માં નો ભાવ : વંદનબા ગઢવી",
+   "प्रकार": "चिरजा",
+   "चैनल": "Rupal Ma Dham Official",
+   "views": 1742,
+   "likes": 77,
+   "तारीख": "2020-04-30",
+   "अवधि": "2:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/KY8DiTWWDVA",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "સોનલ માઁ વેલી આવશે || Vishaldan Gadhavi (Bati) || Sonal Maa Veli Aavse #rupalmaa #rupalmaarampara",
+   "प्रकार": "चिरजा",
+   "चैनल": "Rupal Ma Dham Official",
+   "views": 335,
+   "likes": 5,
+   "तारीख": "2026-01-02",
+   "अवधि": "3:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/krk0BuZOaPU",
+   "कलाकार": "devalbengadhvi",
+   "शीर्षक": "2020 || SONAL MA MANE SHAMBHRE || DEVALBEN GADHAVI || #devalben",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 182,
+   "likes": 13,
+   "तारीख": "2020-01-16",
+   "अवधि": "6:49"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/atE1typW3sg",
+   "कलाकार": "kalyangadhvi",
+   "शीर्षक": "AVAD MA NO BHEDIYO , KALYAN GADHAVI || આવળ મા નો ભેડિયો || કલ્યાણ ગઢવી ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 246,
+   "likes": 25,
+   "तारीख": "2021-05-20",
+   "अवधि": "6:26"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/P5w8M1hs320",
+   "कलाकार": "devrajgadhvi",
+   "शीर्षक": "DEVRAJ GADHAVI - NANO DERO ,HINGARIYA - 2020 , AVO SONAL MA",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 651,
+   "likes": 23,
+   "तारीख": "2020-01-10",
+   "अवधि": "6:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/x4_kQZUHt3Y",
+   "कलाकार": "savrajgadhvi",
+   "शीर्षक": "| સવરાજ કરશનભાઈ ગઢવી | વોહી સોનલ અવતરી | ૧૫-૦૧-૨૦૨૧  / શુક્રવાર #savraj #sonalbij",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 168,
+   "likes": 10,
+   "तारीख": "2021-01-16",
+   "अवधि": "2:19"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/j_3RKXHyMXc",
+   "कलाकार": "haribhaigadhvi",
+   "शीर्षक": "દાદો સુરજ ઉગે ને સોનબાઈ સાંભરે ..... હરિભાઈ ગઢવી , મોટી ખાખર , સોનલધામ , 07 / 08 / 2022",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 209,
+   "likes": 14,
+   "तारीख": "2022-08-23",
+   "अवधि": "3:32"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DkeMx3gMgR4",
+   "कलाकार": "manojgargoswami",
+   "शीर्षक": "બાળ કલાકાર - મનોજગર ગોસ્વામી - કોઈ  નહોતું ત્યારે મારી માં સોનલ હતી. | MANOJGAR GOSWAMI |",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 153,
+   "likes": 17,
+   "तारीख": "2021-12-27",
+   "अवधि": "3:46"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2oPbIWWJhy4",
+   "कलाकार": "gopalbhaigadhvi",
+   "शीर्षक": "ભેળિયા વાળી ભેળી રેજો આઈ સોનલ અવતારી -  ગોપાલભાઈ ગઢવી.",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 147,
+   "likes": 9,
+   "तारीख": "2026-02-09",
+   "अवधि": "8:20"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/gloZ0O_zzoY",
+   "कलाकार": "samrabhagadhvi",
+   "शीर्षक": "સામરા ભા ગઢવી ,  વોહી સોનલ અવતરી , VOHI SONAL AVTARI ,  SAMRA BHA GADHAVI",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 258,
+   "likes": 23,
+   "तारीख": "2019-12-31",
+   "अवधि": "6:45"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/hLRKyYtQ01c",
+   "कलाकार": "khimrajgadhvi",
+   "शीर्षक": "સોનલ તારું સપનું પૂરું કરશે - ખીમરાજ ગઢવી  || KHIMRAJ GADHVI - MANDVI SONAL BIJ SAPTABDI MAHOTSAV ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 814,
+   "likes": 34,
+   "तारीख": "2022-12-28",
+   "अवधि": "7:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MgaJ0pCYnps",
+   "कलाकार": "karshankarani",
+   "शीर्षक": "સોનલ માં સમર્યા દેજો સાદ , સોનલ ધામ મોટી ખાખર. || કરશન કારાણી ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 170,
+   "likes": 17,
+   "तारीख": "2022-12-27",
+   "अवधि": "13:04"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vlhainMNh-c",
+   "कलाकार": "haribhaigadhvi",
+   "शीर्षक": "સોનલ માં સમર્યા દેજો સાદ | હરિભાઈ ગઢવી |#sadguruvideo #harigadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 534,
+   "likes": 20,
+   "तारीख": "2024-01-11",
+   "अवधि": "8:08"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/HckwlpeeXnM",
+   "कलाकार": "hariomgadhvi",
+   "शीर्षक": "હરિઓમ ગઢવી , ભજું તુને ભવાની મા સોનલ . HARIOM GADHAVI",
+   "प्रकार": "चिरजा",
+   "चैनल": "SADGURU VIDEO",
+   "views": 457,
+   "likes": 18,
+   "तारीख": "2022-06-16",
+   "अवधि": "5:04"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WS8MIV38Vs8",
+   "कलाकार": "kirtidangadhvi",
+   "शीर्षक": "Kirtidan Gadhvi / Pargat Parchadi / પરગટ પરચાડી / કીર્તિદાન ગઢવી / Karni Mata Bhajan",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 454,
+   "likes": 19,
+   "तारीख": "2024-08-22",
+   "अवधि": "5:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/6kvB2DquIM0",
+   "कलाकार": "adityakhadiya",
+   "शीर्षक": "MOGAL HUKAM NI HAKDAR | આદિત્ય ખડીયા । મોગલ ધામ ભીમરાણા | AADITYA GADHVI | Mogal Maa Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 745,
+   "likes": 24,
+   "तारीख": "2023-12-22",
+   "अवधि": "7:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Xah62Edy9Gg",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "Sagardan Gadhavi ||Sonal mataji no Adesh ||Raji raji madhada ni sonal hoy raji ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 643,
+   "likes": 23,
+   "तारीख": "2024-07-25",
+   "अवधि": "8:22"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/egvStbUL6oY",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "ઝાલર ના ઝણકારે આવળ મા આયા || Vishaldan Gadhvi || Zalar Na Zankare Aavad ma Aaya",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 580,
+   "likes": 36,
+   "तारीख": "2025-03-10",
+   "अवधि": "8:30"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ojMqJuaz5mc",
+   "कलाकार": "sagardangadhvi",
+   "शीर्षक": "તુ મારો દરિયો || Sagardan Gadhavi || Madhada Thi Sonal Veli Aavse ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 704,
+   "likes": 36,
+   "तारीख": "2024-06-26",
+   "अवधि": "7:52"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/e9MWwbEiME4",
+   "कलाकार": "kirtidangadhvi",
+   "शीर्षक": "મોગલની ધાબળી । કિર્તીદાન ગઢવી । મોગલધામ ભીમરાણા | Mogal Ni Dhabdi | Mogal Maa Song | KIrtidan Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 917,
+   "likes": 22,
+   "तारीख": "2023-07-21",
+   "अवधि": "8:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/aqwtk827HXQ",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "વાલી સોનબાઈ ની વાતુ | Vishaldan Gadhavi | VALI SONBAI NI VATU | SHREE RAM STUDIO BHOGAT",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 593,
+   "likes": 35,
+   "तारीख": "2024-12-16",
+   "अवधि": "8:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/dTOkoDz_7qE",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "હજી સોનબાઈ જાગે છે | Vishaldan Gadhavi | Haji Sonbai Jage Chhe |",
+   "प्रकार": "चिरजा",
+   "चैनल": "ShreeRam Studio Bhogat",
+   "views": 1011,
+   "likes": 36,
+   "तारीख": "2024-12-27",
+   "अवधि": "7:21"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/R_xmVfF0RBw",
+   "कलाकार": "dipalibengadhvi",
+   "शीर्षक": "Dipaliben Gadhavi ll મારી નેજાળી નાગબાઈ મા ll સુપર હિટ નાગાબાઈ મા નો ભાવ ll ગાંધીધામ નવરાત્રી 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sonal Video Official",
+   "views": 1403,
+   "likes": 19,
+   "तारीख": "2026-10-24",
+   "अवधि": "12:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/kKy1nF2F-WA",
+   "कलाकार": "devrajgadhvi",
+   "शीर्षक": "madhda mukame jati aavu//મઢડા મુકામે જાતિ આવું//devraj gadhavi (nano dero) gadhidham sonal bij 2020",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sonal Video Official",
+   "views": 643,
+   "likes": 43,
+   "तारीख": "2021-07-15",
+   "अवधि": "4:38",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/GoDDVUlih7g",
+   "कलाकार": "valbaigadhvi",
+   "शीर्षक": "જાજી રે ખમાયુ સોનલ ll jaji re khamayu sonal llવાલબાઈ ગઢવી ll sonal video Mota bhadiya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sonal Video Official",
+   "views": 784,
+   "likes": 29,
+   "तारीख": "2024-12-29",
+   "अवधि": "6:09"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/aWKVjbyw-qE",
+   "कलाकार": "khimrajgadhvi",
+   "शीर्षक": "મોગલ ના માર્ગ //new song //khimaraj gadhavi 2021//Vinganiya Kutch sonal video official",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sonal Video Official",
+   "views": 504,
+   "likes": 40,
+   "तारीख": "2021-09-09",
+   "अवधि": "6:18"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/29-juOwIGcM",
+   "कलाकार": "shamjiahir",
+   "शीर्षक": "મોજીલા મોગલ છોરું // mojila mogal choru// શામજી આહિર //રાપર કચ્છ sonal video mota bhadiya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sonal Video Official",
+   "views": 411,
+   "likes": 33,
+   "तारीख": "2021-09-22",
+   "अवधि": "4:53"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0B7z8_BOV5k",
+   "कलाकार": "surshabd",
+   "शीर्षक": "/Khodal mano Khamkaro/દેવળીયાની ખોડલમાં નો ખમકારો/Mansukh Bhagat/Kiran parjapati",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 482,
+   "likes": 16,
+   "तारीख": "2019-08-18",
+   "अवधि": "8:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/1hAJDZbLfB8",
+   "कलाकार": "surshabd",
+   "शीर्षक": "Aai Mogal ne Araj/આઈ મોગલ ને અરજ/Gigna Gaghavi/Mogalma Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 297,
+   "likes": 10,
+   "तारीख": "2021-02-07",
+   "अवधि": "3:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zidMRrhu4EQ",
+   "कलाकार": "srutidudhrejiya",
+   "शीर्षक": "Bhagavati Sonal ma/ભગવતી સોનલ માં/Sruti Dudhrejiya/Dhaval Patel/Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 787,
+   "likes": 66,
+   "तारीख": "2022-03-27",
+   "अवधि": "5:58"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/akNMkwdTJto",
+   "कलाकार": "tinabenraval",
+   "शीर्षक": "Ghingli ne Potiye Khodal ma Rame/Tinaben Raval/ઢીંગલી ને પોતીયે ખોડલમા રમે/",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 396,
+   "likes": 17,
+   "तारीख": "2021-02-18",
+   "अवधि": "7:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/8Pf59p9yV7Y",
+   "कलाकार": "poonambharvad",
+   "शीर्षक": "Halo Maghda Dham/હાલો મઢડા ધામ/Punam Bharvad/Sonalma Best nyu Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 657,
+   "likes": 56,
+   "तारीख": "2025-01-12",
+   "अवधि": "3:56",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/2aFtPoA43ec",
+   "कलाकार": "daxaraval",
+   "शीर्षक": "I Mogal Sonal ni Mer se/આઈ મોગલ સોનલ ની મેર છે/Daxa Raval/Best Nyu Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 500,
+   "likes": 42,
+   "तारीख": "2023-06-01",
+   "अवधि": "7:04"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/3ZF-FZw4hQs",
+   "कलाकार": "rameshbhairaval",
+   "शीर्षक": "Jariya Vali Khodiyar/ઝરીયાવાળી ખોડીયાર/મોઢુકા/દુહા છંદ/રમેશભાઈ રાવળ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 495,
+   "likes": 22,
+   "तारीख": "2020-11-17",
+   "अवधि": "3:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_zZqy5tSqZY",
+   "कलाकार": "rameshbhairaval",
+   "शीर्षक": "Jay ho mogal ma/જય હો મોંગલ માં/Rameshbhai Raval/Mogal Dham Botad",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 305,
+   "likes": 6,
+   "तारीख": "2024-02-28",
+   "अवधि": "5:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Fnj0LTfR4F4",
+   "कलाकार": "povubhagadhvi",
+   "शीर्षक": "Khodiyar mani Stuti/ખોડીયાર માંની સ્તુતિ/Povubha Ghaghvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 419,
+   "likes": 7,
+   "तारीख": "2019-11-21",
+   "अवधि": "8:18"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/tFwsqjBrffY",
+   "कलाकार": "surshabd",
+   "शीर्षक": "Magda ni Sonal ma/મઢડાની સોનલ માં સપને આવે/Suresh Dharjiya/Menaben Vaja",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 377,
+   "likes": 22,
+   "तारीख": "2020-02-19",
+   "अवधि": "2:00"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_kpyzJm8UdY",
+   "कलाकार": "dhavalpatel",
+   "शीर्षक": "Maghda ma Sonal ma/મઢડા માં સોનલ માં/Dhaval Patel/Stuti Dudhrejiya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 558,
+   "likes": 40,
+   "तारीख": "2021-11-29",
+   "अवधि": "5:59"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/mPhE71aOBJs",
+   "कलाकार": "sureshdharjiya",
+   "शीर्षक": "Maghda ni jogmaya Sonbai ma/Suresh Dharjiya/મઢડા ની જોગમાયા સોનબાઈ માં/સુરેશ ઘરજીયા",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 576,
+   "likes": 66,
+   "तारीख": "2021-08-08",
+   "अवधि": "8:52",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Rx7Jtl7WWG0",
+   "कलाकार": "lalubhal",
+   "शीर्षक": "Mogal Aavo ne/મોગલ આવોને/Lalu Bhal/Ramamandal Jaliya",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 558,
+   "likes": 4,
+   "तारीख": "2023-08-29",
+   "अवधि": "5:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/R0oaXtPcbOE",
+   "कलाकार": "champakalalmakwana",
+   "शीर्षक": "Mogal Mano Jaykaro/મોગલ માનો જયકારો/Champaplala Makwana/Nayu Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 585,
+   "likes": 53,
+   "तारीख": "2022-10-17",
+   "अवधि": "6:00"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yEn2XykDmpM",
+   "कलाकार": "sureshdharjiya",
+   "शीर्षक": "Mogal Mano Tarvedo/મોગલ માનો તરવેડો/Suresh Dharjiya/Puja Rathod",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 298,
+   "likes": 24,
+   "तारीख": "2022-09-28",
+   "अवधि": "8:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/fSROqsSReuQ",
+   "कलाकार": "bakulparmar",
+   "शीर्षक": "Mogal macharali/મોગલ મચ્છરાળી/Bakul Parmar/Mogal ma Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 632,
+   "likes": 40,
+   "तारीख": "2022-06-29",
+   "अवधि": "7:30"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BKhulwWvaIc",
+   "कलाकार": "bhartibenvanvi",
+   "शीर्षक": "Mogal masrali/BhartiBen Vanvi/મોગલ મછરાળી/ભારતીબેન વાણવી/Mogal ma Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 327,
+   "likes": 26,
+   "तारीख": "2021-02-06",
+   "अवधि": "5:45"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/rIA6Gyf29I0",
+   "कलाकार": "rameshbhairaval",
+   "शीर्षक": "Mogal ramva avo/મોગલ રમવા આવો/Rameshbhai Raval",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 234,
+   "likes": 12,
+   "तारीख": "2025-09-01",
+   "अवधि": "6:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/9Y5GcJhFSIk",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "Mogal sedata kalo nag/Suresh Rabari/મોગલ છેડતા કાળો નાગ/સુરેશ રબારી/Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 323,
+   "likes": 21,
+   "तारीख": "2021-06-23",
+   "अवधि": "5:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/WLs-19huync",
+   "कलाकार": "santramdesani",
+   "शीर्षक": "Nankada Nehdama Mogal ma Ramati/નાનકડા નેહડામાં મોગલ માં રમતી/Santram Desani",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 943,
+   "likes": 53,
+   "तारीख": "2023-03-26",
+   "अवधि": "7:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Crve6D5BdiY",
+   "कलाकार": "surshabd",
+   "शीर्षक": "Raveci na Rakhopa/રવેચી ના રખોપા/Bhavesh Ramna/Saya Vagher/",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 382,
+   "likes": 34,
+   "तारीख": "2021-10-23",
+   "अवधि": "6:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ZpDxEPlf-3M",
+   "कलाकार": "kailashbenvyas",
+   "शीर्षक": "Sonal ma Sambhare/સોનલ માં સાંભરે/Kailashben vyas/Best Sonal ma Nayu Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 647,
+   "likes": 45,
+   "तारीख": "2023-06-29",
+   "अवधि": "3:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/O1-QaQ5P6qc",
+   "कलाकार": "kailashbenvyas",
+   "शीर्षक": "Sonal mano Divdo/સોનલ માનો દીવડો/Kailash vyas/Sonal ma nyu song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 411,
+   "likes": 18,
+   "तारीख": "2025-01-17",
+   "अवधि": "3:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_FgrAB4SKiw",
+   "कलाकार": "sureshravalbatukmaharaj",
+   "शीर्षक": "Sonbai Mano Bheliyo/Suresh Raval/સોનબાઈ માં નો ભેળીયો/સુરેશ રાવળ/Best Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 2882,
+   "likes": 88,
+   "तारीख": "2020-09-11",
+   "अवधि": "5:02"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/a_R1AktM31M",
+   "कलाकार": "povubhagadhvi",
+   "शीर्षक": "Sonbai ma Rachit Stuti/સોનબાઈમા રચિત સ્તુતિ/Povubha Gaghavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 197,
+   "likes": 16,
+   "तारीख": "2020-05-25",
+   "अवधि": "2:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/J9fxtCwlsas",
+   "कलाकार": "jorubhairathod",
+   "शीर्षक": "Suraj ugene Bhaju Sonbai Nam/Jorubhai Rathod/Mahesh Rathod/સોનબાઈ માં ન્યુ સોંગ",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 1252,
+   "likes": 103,
+   "तारीख": "2021-07-11",
+   "अवधि": "8:52"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/eUHAgxmaXoY",
+   "कलाकार": "alpagabu",
+   "शीर्षक": "Suraj ugene Ma Sonal Sambhre/સુરજ ઉગેને માં સોનલ સાંભરે/Alpa Gabu",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 806,
+   "likes": 52,
+   "तारीख": "2026-04-06",
+   "अवधि": "9:08"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/T4ckxS_Ee0k",
+   "कलाकार": "saileshbarot",
+   "शीर्षक": "mogal aave navrat ramava/મોગલ આવે નવરાત રમવા/Sailesh Barot/Dandiya Ras",
+   "प्रकार": "चिरजा",
+   "चैनल": "Sur Shabd",
+   "views": 223,
+   "likes": 11,
+   "तारीख": "2019-10-29",
+   "अवधि": "5:52"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/AX9MEfx0p3I",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "Aai Sonal No Avtar - Suresh Rabari || New Sonalmaasong",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 875,
+   "likes": 25,
+   "तारीख": "2025-09-27",
+   "अवधि": "7:38"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/x5PCM2s4gDg",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "Charne Rakhjo Saday Ravechi Ravvali - Suresh Rabari",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 1044,
+   "likes": 35,
+   "तारीख": "2023-10-08",
+   "अवधि": "5:32"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/SF9dY_cQXQ0",
+   "कलाकार": "anuradharaval",
+   "शीर्षक": "Khabaru Rakhe Khodal Maa - Anuradha Raval -",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 693,
+   "likes": 19,
+   "तारीख": "2022-09-21",
+   "अवधि": "6:34"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/soGy1WYDYeY",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "Mogal Charnoma Rakhjo - Suresh Rabari",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 447,
+   "likes": 19,
+   "तारीख": "2022-09-25",
+   "अवधि": "5:35"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Hq4GaCMCrvA",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "Rav Game Ruda Dham Ravrayna   - Suresh Rabari || Ravechimaa Albums",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 1852,
+   "likes": 25,
+   "तारीख": "2025-09-22",
+   "अवधि": "6:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0kPXW0duA_4",
+   "कलाकार": "sureshrabari",
+   "शीर्षक": "વાગડ ધરામાં રવેચીધામ - સુરેશ રબારી  || Vagad Dharama Ravechidham - Suresh Rabari",
+   "प्रकार": "चिरजा",
+   "चैनल": "Suresh Rabari",
+   "views": 1695,
+   "likes": 24,
+   "तारीख": "2025-09-17",
+   "अवधि": "6:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/EFCW3Rwu-8U",
+   "कलाकार": "dharmeshraval",
+   "शीर्षक": "\"કોઈ નતું તેદી મારી મોગલ હતી\"ધર્મેશ રાવળ (Dharmesh Raval)",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 734,
+   "likes": 11,
+   "तारीख": "2026-12-17",
+   "अवधि": "15:37"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/sc_zfdZJEr8",
+   "कलाकार": "nileshbhairavaldev",
+   "शीर्षक": "\"ખમ્મા આવડ ને\" માં જગદંબાના ચરણોમાં વંદન , નીલેશભાઈ રાવળદેવ, વી.કે.સ્ટુડિયો જામનગર,",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 753,
+   "likes": 11,
+   "तारीख": "2026-06-02",
+   "अवधि": "15:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4F2eUFYJHPc",
+   "कलाकार": "jigneshkaviraj",
+   "शीर्षक": "Hinglaj Hajra Hajur | Jignesh Kaviraj (Barot) | Superhit Dadiya Raas | VK Studio Jamnagar",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 307,
+   "likes": 3,
+   "तारीख": "2026-07-24",
+   "अवधि": "15:02"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/kh9VWQeHd6U",
+   "कलाकार": "milankakadiya",
+   "शीर्षक": "Milan Kakadiya , મા મોગલ તારો આશરો ,  V.K. Studio Jamnagar,",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 279,
+   "likes": 6,
+   "तारीख": "2024-06-22",
+   "अवधि": "16:15"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/_eFJBcnqgUA",
+   "कलाकार": "shitalpatel",
+   "शीर्षक": "Sonal Maa Sukhakari Madhda Vari Madi Shital Patel   Gujarati New Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 286,
+   "likes": 5,
+   "तारीख": "2023-08-11",
+   "अवधि": "5:04"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/alA5yEu9o2Y",
+   "कलाकार": "poonamgondaliya",
+   "शीर्षक": "ચંદ્ર ખીલ્યો છે સોળે કળાએ મા ખોડલ રમવા આવે રે   પૂનમ ગોંડલીયા",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 405,
+   "likes": 12,
+   "तारीख": "2024-06-06",
+   "अवधि": "5:09"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ved11Y7_C9g",
+   "कलाकार": "milankakadiya",
+   "शीर्षक": "દીવા ની દીવેટે મોગલ કરતિ અમારા કામ   મિલન કાકડીયા   તોરણીયા રામામંડળ",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 369,
+   "likes": 2,
+   "तारीख": "2023-07-20",
+   "अवधि": "15:21"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DAO9yZeblu8",
+   "कलाकार": "bhagvatigoswami",
+   "शीर्षक": "હિંગળાજ હાજરાહજૂર માડી બેઠી મકરાણમાં | Hinglaj Mataji Bhajan | Bhagwati Goswami | VK Studio Jamnagar",
+   "प्रकार": "चिरजा",
+   "चैनल": "V.K. Studio",
+   "views": 181,
+   "likes": 1,
+   "तारीख": "2026-07-29",
+   "अवधि": "3:07"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/vN9jT8AeNqk",
+   "कलाकार": "vanitapatel",
+   "शीर्षक": "Vanita Patel - Jape Mogal Ni Mala | Rajaldham Zinjuvada | આઇ શ્રી રાજલ માં નો અવસર | VP Digital",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 499,
+   "likes": 0,
+   "तारीख": "2025-07-26",
+   "अवधि": "13:05"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/B8RH6JkNMO0",
+   "कलाकार": "vishaldangadhvi",
+   "शीर्षक": "આઇ તારી દયાથી - સોનલ આઇ ની વાતું | Vishaldan Gadhvi | Aai Tari Daya Thi | Sonal Aai Ni Vatu",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 2834,
+   "likes": 79,
+   "तारीख": "2024-04-04",
+   "अवधि": "3:30"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zVhPlLvpfCg",
+   "कलाकार": "harigadhvi",
+   "शीर्षक": "દાદો સુરજ ઉગેને સોનબાઇ સાંભરે - Hari Gadhvi | દ્વારકા ધ્વજારોહણ  | Sonbai Sambhre | VP Digital",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 2477,
+   "likes": 107,
+   "तारीख": "2024-01-10",
+   "अवधि": "18:02"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Q1LqDME5VvU",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "નેજાળી નાગબાઇ - રાજભા ગઢવી | Nejadi Nagbai | Rajbha Gadhvi | Nagaldham Moniya Asadhi Bij 2024",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 2690,
+   "likes": 55,
+   "तारीख": "2024-07-25",
+   "अवधि": "8:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/KDgU1xuz_jY",
+   "कलाकार": "abhaydangadhvi",
+   "शीर्षक": "બેઠી તું બિરદાડી મોગલ - અભયદાન ગઢવી | ગોવિંદ ગઢવી | Abhaydan Gadhvi | Govind Gadhvi | Mogal Ma Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 876,
+   "likes": 50,
+   "तारीख": "2023-11-08",
+   "अवधि": "8:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/aKuncgpRdA8",
+   "कलाकार": "nathabhaigadhvi",
+   "शीर्षक": "મઢડાવાળી સોનબાઇ ખમાં રે ખમાં - નાથાભાઇ ગઢવી | Nathabhai Gadhvi | Madhda Vadi Sonbai | VP Digital",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 860,
+   "likes": 29,
+   "तारीख": "2024-07-05",
+   "अवधि": "9:50",
+   "देवी": [
+    "सोनल"
+   ]
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qCgRhxvUQXI",
+   "कलाकार": "jigneshbarot",
+   "शीर्षक": "મોગલ માં રે મારી મોગલ માં - જીગ્નેશ બારોટ | Jignesh Barot | Mogal Ma Re Mari Mogal Ma | Mogal Ma",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 682,
+   "likes": 54,
+   "तारीख": "2023-11-06",
+   "अवधि": "11:51"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/IMo2HQ9nolI",
+   "कलाकार": "dipaligadhvi",
+   "शीर्षक": "રવરાય - દિપાલી ગઢવી | Ravray | Dipali Gadhvi | Ravechi Ma Song | VP Digital Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 1053,
+   "likes": 41,
+   "तारीख": "2024-10-08",
+   "अवधि": "12:49"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Egd9qsHZjxk",
+   "कलाकार": "adityadangadhvi",
+   "शीर्षक": "રાજલ માં નાં નામથી માયા બંધાય - આદિત્યદાન ગઢવી | Adityadan Gadhvi | Rajaldham Zinzuvada | VP Digital",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 506,
+   "likes": 35,
+   "तारीख": "2024-11-18",
+   "अवधि": "10:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/c22-EjB5yGo",
+   "कलाकार": "ranveergadhvi",
+   "शीर्षक": "સોનલ ના સપનાં આવે - રણવીર ગઢવી | Sonal Na Sapna Aave | Ranveer Gadhvi | VP Digital Studio",
+   "प्रकार": "चिरजा",
+   "चैनल": "VP DIGITAL STUDIO",
+   "views": 421,
+   "likes": 28,
+   "तारीख": "2024-02-25",
+   "अवधि": "9:59"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XZdP-QPXMmE",
+   "कलाकार": "bhumigadhvi",
+   "शीर्षक": "માં સોનબાઈ મઢડા વારી | MAA SONBAI MADHADA VAARI | BHUMI GADHAVI | SONALDHAM | SONAL BIJ |",
+   "प्रकार": "चिरजा",
+   "चैनल": "Viem Films",
+   "views": 876,
+   "likes": 106,
+   "तारीख": "2026-12-21",
+   "अवधि": "5:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/weZ-HFlzfGc",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "Aai Sonal Ne Madhade Jaata | આઈ સોનલ ને મઢડે જાતા | #sonalmaa",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 653,
+   "likes": 11,
+   "तारीख": "2025-12-22",
+   "अवधि": "6:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/neYTBsYXoHA",
+   "कलाकार": "devsurbhacharan",
+   "शीर्षक": "Khodal Taaro Aashro By Devsurbha Charan || ખોડલ તારો આશરો || #navratri",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 410,
+   "likes": 35,
+   "तारीख": "2025-09-13",
+   "अवधि": "3:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/4rvvlvHASn8",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "Madhade Bethi Mayalu Aai | મઢડે બેઠી માયાળું આઈ | જય સોનલ માઁ  | #charan",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 528,
+   "likes": 17,
+   "तारीख": "2024-12-26",
+   "अवधि": "3:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yBAS7IqH_yA",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "|| માઁ મોગલ તમે મંગલકારી || Vitthal Vandana ||#mogal #bhayla",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 689,
+   "likes": 11,
+   "तारीख": "2023-12-31",
+   "अवधि": "7:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/DsWjY52iFXY",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "ખબરું ખોડિયાર તું લેજે || Khabaru Khodiyaar tu leje || Stuti",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 565,
+   "likes": 22,
+   "तारीख": "2023-10-15",
+   "अवधि": "6:39"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/RAZi-QfknuY",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "છંદ રેણકી ( ચારણ ઘર નેક જનમ ધાર આયલ ) || આઈ ખોડલ નો છંદ |#khodaldham",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 393,
+   "likes": 7,
+   "तारीख": "2024-09-16",
+   "अवधि": "4:06"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/yYGJlZ5D-Y4",
+   "कलाकार": "vitthalvandana",
+   "शीर्षक": "મોગલ માઁ તારું નામ સમરતા 🙏 | Mogal Maa Bhajan | Gujarati Mataji Arji #mogal",
+   "प्रकार": "चिरजा",
+   "चैनल": "Vitthal Vandana",
+   "views": 939,
+   "likes": 9,
+   "तारीख": "2026-10-18",
+   "अवधि": "4:37"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/lGV9poL4Fsg",
+   "कलाकार": "jigarbhatiya",
+   "शीर्षक": "મોગલ નો રંગ | Mogal No Rang | Jigar Bhatiya | New Gujarati Mataji Song 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "YLO INDIA",
+   "views": 543,
+   "likes": 5,
+   "तारीख": "2026-11-08",
+   "अवधि": "8:50"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/bLT-OnN0eY4",
+   "कलाकार": "jigarbhatiya",
+   "शीर्षक": "મોગલ રીજી જાય | Mogal Riji Jay | Jigar Bhatiya | New Gujarati Mataji Song 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "YLO INDIA",
+   "views": 787,
+   "likes": 7,
+   "तारीख": "2026-11-16",
+   "अवधि": "10:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Zy0eF3DYaS8",
+   "कलाकार": "mittalujediya",
+   "शीर्षक": "હિંગળાજ હાજરા હાજુર | Hinglaj Hajara Hajur | Gujarati Mataji Song | Mittal Ujediya | New Mataji Geet",
+   "प्रकार": "चिरजा",
+   "चैनल": "YLO INDIA",
+   "views": 814,
+   "likes": 10,
+   "तारीख": "2026-10-09",
+   "अवधि": "12:24"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ueO82rdgLns",
+   "कलाकार": "jigarbhatiya",
+   "शीर्षक": "ભગુડાવાળી મોગલ | Bhagudavali Mogal | Jigar Bhatiya | New Gujarati Song 2026 | YLO Digital",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ylo Digital",
+   "views": 424,
+   "likes": 6,
+   "तारीख": "2026-11-17",
+   "अवधि": "14:10"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Spj87bgiVIw",
+   "कलाकार": "jigarbhatiya",
+   "शीर्षक": "મોગલ ના લીધે લીલા લેર | Mogal Na Lidha Lila Ler | Jigar Bhatiya | New Gujarati Mataji Song 2026",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ylo Digital",
+   "views": 686,
+   "likes": 4,
+   "तारीख": "2026-12-18",
+   "अवधि": "19:34"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/l2uxz7206R8",
+   "कलाकार": "mitachauhan",
+   "शीर्षक": "વ્હાલું ખોડલ તારું નામ | Vahlu Khodal Taru Naam | Mita Chauhan | New Gujarati Song | Khodal Maa Song",
+   "प्रकार": "चिरजा",
+   "चैनल": "Ylo Digital",
+   "views": 600,
+   "likes": 8,
+   "तारीख": "2026-11-15",
+   "अवधि": "10:13"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wf7ZvWqTk3g",
+   "कलाकार": "rajveergadhvi",
+   "शीर्षक": "અમારું સિમ્બોલ સરાકડીયા આઈ સોનબાઈ છે || sonal ma no bhav | rajveer gadhavi",
+   "प्रकार": "चिरजा",
+   "चैनल": "charani sahitya",
+   "views": 407,
+   "likes": 40,
+   "तारीख": "2023-11-08",
+   "अवधि": "7:46"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ngeU-5ACVtg",
+   "कलाकार": "bharatdangadhvi",
+   "शीर्षक": "સોનલ થાજે સાબદી |ભરતદાન ગઢવી| અદ્ભુત રચના અદ્ભુત સ્વર",
+   "प्रकार": "चिरजा",
+   "चैनल": "charani sahitya",
+   "views": 357,
+   "likes": 28,
+   "तारीख": "2021-04-29",
+   "अवधि": "5:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/pdKWQCq-H4c",
+   "कलाकार": "bharatdangadhvi",
+   "शीर्षक": "સોનલ માઁ આભ કપાળી |ભરતદાન ગઢવી|",
+   "प्रकार": "चिरजा",
+   "चैनल": "charani sahitya",
+   "views": 278,
+   "likes": 25,
+   "तारीख": "2021-04-30",
+   "अवधि": "8:14"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qjWNBgKMmHs",
+   "कलाकार": "pravindanbgadhvi",
+   "शीर्षक": "કરણી માના દુહા છંદ સ્તુતી રસિયતા સ્વર પ્રવીણ દાન બી ગઢવી ,,jaydev digital chenal,",
+   "प्रकार": "चिरजा",
+   "चैनल": "jaydev digital chenal",
+   "views": 348,
+   "likes": 41,
+   "तारीख": "2022-06-15",
+   "अवधि": "3:59"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0q7WinG8bRE",
+   "कलाकार": "mitalgadhvi",
+   "शीर्षक": "મોગલ છેડતા કાળો નાગ દુહા છંદ કલાકાર મિત્તલ ગઢવી,,,,jaydev digital chenal",
+   "प्रकार": "चिरजा",
+   "चैनल": "jaydev digital chenal",
+   "views": 141,
+   "likes": 13,
+   "तारीख": "2022-05-24",
+   "अवधि": "6:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/zTn781cufRM",
+   "कलाकार": "umeshbarot",
+   "शीर्षक": "mogal aave || umesh barot",
+   "प्रकार": "चिरजा",
+   "चैनल": "kr Digital",
+   "views": 673,
+   "likes": 18,
+   "तारीख": "2019-08-17",
+   "अवधि": "3:16"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ugVpwcrHpJM",
+   "कलाकार": "harigadhvi",
+   "शीर्षक": "Hari Gadhavi Full HD video || mari mogal chhe machhradi || મારી મોગલ છે મચ્છરાળી mogal dham kabrau",
+   "प्रकार": "चिरजा",
+   "चैनल": "manidhar mogal official",
+   "views": 737,
+   "likes": 29,
+   "तारीख": "2021-10-18",
+   "अवधि": "14:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ciRtJ-33-44",
+   "कलाकार": "ketanbhaidevaliya",
+   "शीर्षक": "ધિંગી રેધજાયું મોગલ તારા દેવળે નવરાત્રીપાવન અવસરે માંમોગલ નો ભાવ ||કેતનભાઇ દેવળીયા || vadvaristudio",
+   "प्रकार": "चिरजा",
+   "चैनल": "manidhar mogal official",
+   "views": 920,
+   "likes": 31,
+   "तारीख": "2021-04-17",
+   "अवधि": "10:55"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/-sl7sYPl8Q4",
+   "कलाकार": "shreeaavadvideojamkhmbhalia",
+   "शीर्षक": "Namu mangla rup mogal madi   duha chhand",
+   "प्रकार": "चिरजा",
+   "चैनल": "shree aavad video jamkhmbhalia",
+   "views": 128,
+   "likes": 1,
+   "तारीख": "2017-08-12",
+   "अवधि": "2:27"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ONeEU3Pcb3g",
+   "कलाकार": "rashmitarabaritruptigadhvi",
+   "शीर्षक": "મોગલ રુઠે  તો ઈ ગોત્યા નો જડે રસ્મિતા રબારી. (mogal ruthe to e gotiya no jade rasmita rabari",
+   "प्रकार": "चिरजा",
+   "चैनल": "shree aavad video jamkhmbhalia",
+   "views": 375,
+   "likes": 13,
+   "तारीख": "2022-01-13",
+   "अवधि": "4:59"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/dQM6hZJuz9Q",
+   "कलाकार": "udaydangadhvi",
+   "शीर्षक": "આ તો મારી મોગલ નો મેળો Udaydan Gadhavi #udaydangadhavi #mogal #music #rupalmaa",
+   "प्रकार": "चिरजा",
+   "चैनल": "udaydan gadhavi official",
+   "views": 334,
+   "likes": 13,
+   "तारीख": "2025-05-02",
+   "अवधि": "2:11"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/MFUW2ixt-jY",
+   "कलाकार": "udaydangadhvi",
+   "शीर्षक": "ભજો તમે મોગલ ને દિન રાત ઉદયદાન ગઢવી #udaydangadhavi #music",
+   "प्रकार": "चिरजा",
+   "चैनल": "udaydan gadhavi official",
+   "views": 221,
+   "likes": 1,
+   "तारीख": "2025-09-25",
+   "अवधि": "2:55"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/7uu_WV_VoU8",
+   "कलाकार": "devrajgadhvi",
+   "शीर्षक": "Devraj Gadhvi | Kavi Dad Bapi A Lakheli Aavad Mani Rachna",
+   "प्रकार": "चिरजा",
+   "चैनल": "અલબેલું - Sahitya",
+   "views": 861,
+   "likes": 5,
+   "तारीख": "2025-01-19",
+   "अवधि": "14:36"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/tQKjcV6vrL4",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "Rajbha Gadhvi | Sonal Ma Aabh Kapadi | રાજભા ગઢવી | સોનલ માં આભ કાપડી",
+   "प्रकार": "चिरजा",
+   "चैनल": "અલબેલું - Sahitya",
+   "views": 376,
+   "likes": 7,
+   "तारीख": "2025-08-07",
+   "अवधि": "11:43"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/NcKcY4NUg00",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "રાજભા ગઢવી | ગગડે નગારા રાજલ ના ધામમાં રે | Gagde Nagara Rajal Naa Dham Maa | Rajbha Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "અલબેલું - Sahitya",
+   "views": 486,
+   "likes": 12,
+   "तारीख": "2025-09-14",
+   "अवधि": "16:20"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/FNBRKMcONvc",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "rajbha gadhvi l મોગલ માં તારું જગમાં ધાર્યુ થાતું l rajbha gadhvi song l ગુજરાતી-loksahitya",
+   "प्रकार": "चिरजा",
+   "चैनल": "ગુજરાતી-Loksahitya",
+   "views": 195,
+   "likes": 2,
+   "तारीख": "2026-01-22",
+   "अवधि": "19:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ilWNkJmF7vs",
+   "कलाकार": "rajbhagadhvi",
+   "शीर्षक": "rajbha gadhvi l મોગલ માં રે મારી મોગલ માં l rajbha gadhvi song l ગુજરાતી-loksahitya",
+   "प्रकार": "चिरजा",
+   "चैनल": "ગુજરાતી-Loksahitya",
+   "views": 195,
+   "likes": 1,
+   "तारीख": "2026-04-01",
+   "अवधि": "8:09"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/o_JUQmWo-YA",
+   "कलाकार": "jiyabengadhvi",
+   "शीर्षक": "\"સ્વર શકિત \"આઇ શ્રી મોગલ માં નો ભાવ....જીયાબેન ગઢવી (શ્રી સોનલ સંકલ્પ અભિયાન)",
+   "प्रकार": "चिरजा",
+   "चैनल": "શ્રી સોનલ સંકલ્પ અભિયાન",
+   "views": 399,
+   "likes": 34,
+   "तारीख": "2022-05-22",
+   "अवधि": "4:01"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YIZsOG5CvZk",
+   "कलाकार": "k9654",
+   "शीर्षक": "આઇ શ્રી સોનલ સ્તુતિ (શ્રી સોનલ સંકલ્પ અભિયાન)",
+   "प्रकार": "चिरजा",
+   "चैनल": "શ્રી સોનલ સંકલ્પ અભિયાન",
+   "views": 51,
+   "likes": 3,
+   "तारीख": "2022-11-24",
+   "अवधि": "2:12"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/YBR6Rdlc-Lc",
+   "कलाकार": "rahulgondaliya",
+   "शीर्षक": "Mongal Hukam Ni Hakdar || મોગલ હુકમ ને હકદાર || રાહુલભાઈ ગોંડલીયા || Rahul Godalia || New Song 2020",
+   "प्रकार": "चिरजा",
+   "चैनल": "સંતવાણી સાંનિધ્ય",
+   "views": 46,
+   "likes": 5,
+   "तारीख": "2021-02-21",
+   "अवधि": "6:44"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/LBLhvUuocbk",
+   "कलाकार": "kantibhairathod",
+   "शीर्षक": "તાતણીયા ધરા વાળા ખોડલ માં // ગાયક કાંન્તી ભાઈ રાઠોડ // Tataniya Dhara Vala Khodal Maa // Kanti bhai",
+   "प्रकार": "चिरजा",
+   "चैनल": "સંતવાણી સાંનિધ્ય",
+   "views": 210,
+   "likes": 7,
+   "तारीख": "2020-11-07",
+   "अवधि": "12:31"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/QtFkktUifg0",
+   "कलाकार": "rahulgondaliya",
+   "शीर्षक": "દયાળી દયા માગુ રે મોગલ માડી | રાહુલ ભાઈ ગોંડલીયા | Dayali Daya Mangu Re Mogal Madi | Rahul Gondalya",
+   "प्रकार": "चिरजा",
+   "चैनल": "સંતવાણી સાંનિધ્ય",
+   "views": 81,
+   "likes": 6,
+   "तारीख": "2021-01-21",
+   "अवधि": "7:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/fAb7CTexUjA",
+   "कलाकार": "pratapgorbha",
+   "शीर्षक": "સોનલ માત નો આવો અદભુત ભાવ | sonal mat no aatabhut bhav | પ્રતાપ ગોરભા | pratap gorbha | સોનલ માં |",
+   "प्रकार": "चिरजा",
+   "चैनल": "સંતવાણી સાંનિધ્ય",
+   "views": 90,
+   "likes": 3,
+   "तारीख": "2023-01-09",
+   "अवधि": "2:28"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/Z2utVmhN2Jw",
+   "कलाकार": "brijrajdangadhvi",
+   "शीर्षक": "BRIJRAJDAN GADHAVI || NAGBAI MA MONIYA VAT || JUNGIVARA DHAM BEH || 2023",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐇𝐈𝐕 𝐒𝐓𝐔𝐃𝐈𝐎 𝐉𝐀𝐌𝐊𝐇𝐀𝐌𝐁𝐇𝐀𝐋𝐈𝐀",
+   "views": 1985,
+   "likes": 52,
+   "तारीख": "2023-12-05",
+   "अवधि": "8:25"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/6nZH6DxZLOk",
+   "कलाकार": "jigneshkaviraj",
+   "शीर्षक": "JIGNESH KAVIRAJ || MOGAL MAA TARU DHARYU JAG MA THATU || SONALDHAM MADHDA || 2023 ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐇𝐈𝐕 𝐒𝐓𝐔𝐃𝐈𝐎 𝐉𝐀𝐌𝐊𝐇𝐀𝐌𝐁𝐇𝐀𝐋𝐈𝐀",
+   "views": 435,
+   "likes": 30,
+   "तारीख": "2023-08-22",
+   "अवधि": "5:18"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/ab1a1xo7SUk",
+   "कलाकार": "devrajgadhvi",
+   "शीर्षक": "Sonal Mataji No Bhav || Devraj Gadhavi ||",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐇𝐈𝐕 𝐒𝐓𝐔𝐃𝐈𝐎 𝐉𝐀𝐌𝐊𝐇𝐀𝐌𝐁𝐇𝐀𝐋𝐈𝐀",
+   "views": 439,
+   "likes": 30,
+   "तारीख": "2022-11-26",
+   "अवधि": "2:33"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/XI7BcoLV8a8",
+   "कलाकार": "dhirajodedra",
+   "शीर्षक": "Dhiraj Odedra ધીરજ ઓડેદરા....નાગબાઈ માતાજીનો ભાવ",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 1889,
+   "likes": 61,
+   "तारीख": "2018-10-05",
+   "अवधि": "7:23"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/wPFHc0gOm8c",
+   "कलाकार": "charanhamirvejalbengadhvi",
+   "शीर्षक": "Nagbai Mat Che Nejali | Nagbai New Song | Jay Ambe Garbi Mandal Navratri | Charan Hamir #Swar_Shakti",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 1499,
+   "likes": 50,
+   "तारीख": "2021-10-09",
+   "अवधि": "16:19"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/S3RrrGV19Vg",
+   "कलाकार": "k85837",
+   "शीर्षक": "Sonal ma Song / Madhade Sonal Mat Rame / Parma Mataji / સોનલ માતાજી / પરમા માતાજી",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 806,
+   "likes": 19,
+   "तारीख": "2025-12-17",
+   "अवधि": "9:24"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/qHYgNPM96lY",
+   "कलाकार": "aavaddangadhvi",
+   "शीर्षक": "આઈ જાહલ જન્મયા માવલ કુળમાં | Jahal Maa Song | Charan Hamir | Aavaddan Gadhvi #Swar_Shakti",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 1824,
+   "likes": 55,
+   "तारीख": "2023-06-10",
+   "अवधि": "14:03"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/BVPG2XIeiwI",
+   "कलाकार": "dhirajodedra",
+   "शीर्षक": "કેરમોરાવાળી કૃપાળી સમરૂં આવડ સુખકારી ગાયક ધીરજ ઓડેદરા",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 541,
+   "likes": 24,
+   "तारीख": "2018-10-06",
+   "अवधि": "5:42"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/C8zb7_AgMlw",
+   "कलाकार": "charanhamirvejalbengadhvi",
+   "शीर्षक": "ધન ધન તુને જાહલ આઈ / Dhan Dhan Dhan Tune Jahal Aai | Jahal Maa Song | Charan Hamir | Aavaddan Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 1036,
+   "likes": 38,
+   "तारीख": "2023-07-14",
+   "अवधि": "4:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/8-jv46gNG2s",
+   "कलाकार": "charanhamirvejalbengadhvi",
+   "शीर्षक": "નાગબાઈ માંની નવી રચના !! કવિરાજશ્રી જોરુદાનભાઈ ગઢવીના આંગણે મોજ  !! Charan Hamir #Swar_Shakti",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 971,
+   "likes": 57,
+   "तारीख": "2021-05-19",
+   "अवधि": "3:08"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/xgUy7MoW0Pw",
+   "कलाकार": "krishnabagadhvi",
+   "शीर्षक": "નાગબાઈ માંની સાવ નવી રચના | ક્રિષ્નાબા ગઢવી | Nagbai Maa Song | Charan Hamir | Swar Shakti",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 2047,
+   "likes": 108,
+   "तारीख": "2019-12-08",
+   "अवधि": "5:57"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/0Nzzut9UDg0",
+   "कलाकार": "bhikhudangadhvi",
+   "शीर्षक": "ભીખુદાન ગઢવી / નાગબાઈ નેજાળી / કિસ્મતના કાયદા  / Bhikhudan Gadhvi / Nagbai Nejali",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 1312,
+   "likes": 30,
+   "तारीख": "2023-11-20",
+   "अवधि": "18:36"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/r1ktq8bGurA",
+   "कलाकार": "karubhaigadhvi",
+   "शीर्षक": "શિખ આપે સોનલઆઈ સુખદાની...કારૂભાઈ ગઢવી ની મોજ",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 601,
+   "likes": 20,
+   "तारीख": "2018-06-03",
+   "अवधि": "2:40"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/draU8kZidQI",
+   "कलाकार": "charanhamirvejalbengadhvi",
+   "शीर्षक": "શિખામણ આપે સોનલ આઈ / ચારણ હમીર / Shikhaman Aape Sonal Aai / Charan Hamir",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 425,
+   "likes": 11,
+   "तारीख": "2026-02-28",
+   "अवधि": "5:41"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/SByH6BNQ6g4",
+   "कलाकार": "vijaygadhvi",
+   "शीर्षक": "સોનલ આઇજા મઢળે મેં મુકામ / વિજય ગઢવી  / Sonal Maa Song / Vijay Gadhvi",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 547,
+   "likes": 10,
+   "तारीख": "2024-12-01",
+   "अवधि": "6:48"
+  },
+  {
+   "यूट्यूब": "https://youtu.be/3wr6TVmBH9M",
+   "कलाकार": "ankitasoni",
+   "शीर्षक": "સોનલમાં આભ કપાળી / Sonal Ma Aabh Kapadi | Sonal Ma Song | Sonal Ma Song | અંકિતા સોની | Ankita Soni",
+   "प्रकार": "चिरजा",
+   "चैनल": "𝐒𝐖𝐀𝐑 𝐒𝐇𝐀𝐊𝐓𝐈",
+   "views": 264,
+   "likes": 5,
+   "तारीख": "2024-11-09",
    "अवधि": "8:40"
   }
  ]

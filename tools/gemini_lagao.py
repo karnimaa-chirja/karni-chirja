@@ -61,6 +61,7 @@ def gayak(x, K):
 def lagao(f, v):
     K = json.loads((D / "bhajan.json").read_text(encoding="utf-8"))["कलाकार"]; pakke = {}
     J = json.loads(T.read_text(encoding="utf-8")); L = J["L"]; C = J["C"]; S = {}
+    for x in L + C: x["वीडियो_शीर्षक"] = re.sub(r"\s*(?:\+?91[\s-]?)?(?<!\d)[6-9]\d{4}[\s-]?\d{5}(?!\d)", "", x["वीडियो_शीर्षक"]).strip()  # लोगों के फ़ोन नंबर साइट पर नहीं
     for l in Path(f).read_text(encoding="utf-8").split("\n"):
         if not (m := re.match(r"([-~])\s*([\d,\s-]+)\|\s*(.+)", l)): continue
         for a in m[2].replace(" ", "").split(","):
