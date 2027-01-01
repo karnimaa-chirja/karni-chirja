@@ -39,9 +39,22 @@ def dibba(r, kavi, u):
     if p and not pn: L.append(("पन्ना", "अभी नहीं लिखा"))
     return ('<h3 class="ndh">संदर्भ</h3><dl class="box shry">' + "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in L) + "</dl>" + pratiyan(f'{r["कवि"]}/{r["id"]}')
             + f'<p class="ndb noprint"><button type="button" class="chip" data-ndr="{e(uddharan(kavi, r["शीर्षक"], p, pn, u))}">संदर्भ कॉपी करें</button> <a class="chip" href="{U}">सभी संदर्भ ग्रंथ ›</a></p>')
+@functools.cache
+def chhapi():
+    """नक्शाघर (v206): साइट का जो गीत या ग्रंथ किसी और छपी किताब में भी मिला. सिर्फ़ वे किताबें, जिनका पन्ना ख़ुद खोलकर देखा है {पाठ: [(छपा नाम, पन्ना, नाम, कवि)]}"""
+    import nakshaghar as ng
+    O, D = ng.lo_(), ng.hath(); o = defaultdict(list); R = {f'{r["कवि"]}/{r["id"]}': (r.get("पुस्तक") or {}).get("नाम", "") for r in sab()}
+    for x in O["गीत"] + [{**y, "स्कैन": s, "कवि": g["कवि"]} for s, g in O["ग्रंथ"].items() for y in g["टुकड़े"] if isinstance(y, dict)]:
+        q = D["ग्रंथ"].get(x["स्कैन"], {}).get("छपा_नाम")
+        if not q or x["स्कैन"] not in D["पन्ना_देखा"] or x["छपा"][0] is None: continue
+        for u in x.get("साइट", {}):
+            k = u.replace("sangrah/rachna/", "").replace("kosh/paath/", "")
+            if R.get(k, "").split(" (")[0] != q[0]: o[k].append((", ".join(y for y in (f"“{q[0]}”", *q[1:]) if y), "-".join(str(y) for y in dict.fromkeys(x["छपा"])), re.sub(r"^गीत [^:]*: ?(गीत )?|^कोश \d+ |, नायक:.*| \(.*?\)", "", x["नाम"]).strip(), re.sub(r" ?\(.*", "", x["कवि"])))
+    return {k: sorted(set(v)) for k, v in o.items()}
+def chhapi_li(k): return "".join(f'<li><b>छपी पुस्तक:</b> {e(a)}, पृ. {e(p)}. <small>{e(", ".join(y for y in dict.fromkeys((n, c)) if y))}</small></li>' for a, p, n, c in chhapi().get(k, []))
 def pratiyan(k):
-    L = PRATI.get(k, [])
-    return '<h3 class="ndh">यह रचना और कहाँ है</h3><ul class="ndl">' + "".join(f'<li><b>{e(a)}:</b> {e(b)}' + (f', ग्रंथ-संख्या {e(c)}' if c else "") + (f'. {e(d)}' if d else "") + f'. <small>{e(s)}</small></li>' for a, b, c, d, s, _ in L) + '</ul>' if L else ""
+    L = PRATI.get(k, []); C = chhapi_li(k)
+    return '<h3 class="ndh">यह रचना और कहाँ है</h3><ul class="ndl">' + "".join(f'<li><b>{e(a)}:</b> {e(b)}' + (f', ग्रंथ-संख्या {e(c)}' if c else "") + (f'. {e(d)}' if d else "") + f'. <small>{e(s)}</small></li>' for a, b, c, d, s, _ in L) + C + '</ul>' if L or C else ""
 @functools.cache
 def kosh():
     """ज्ञान-कोश के जिस लेख में जो रचना आई है, वह जिज्ञासु जी की छपी पुस्तक में किस पन्ने पर है: पारी की बही से अपने-आप"""
@@ -53,8 +66,8 @@ def kosh():
             for y in [z for z in x.get("साइट", []) if z.startswith("kosh/paath/")][-1:]: O[int(y.split("/")[-1])].append((int(m[1]), re.split(r" \(|;|: नई| - नई", r["रचना_या_ग्रंथ"])[0], re.split(r" \(", r["कवि_या_लेखक"])[0]))
     return {k: sorted(set(v)) for k, v in O.items()}
 def kosh_dibba(i):
-    L = kosh().get(i, [])
-    return f'<h3 class="ndh">छपी पुस्तक में</h3><p class="ndp">“{JIG}”, डॉ. मोहनलाल जिज्ञासु, जैन ब्रदर्स, जोधपुर</p><ul class="ndl">' + "".join(f'<li>पृ. {n}: {e(a)}' + (f', {e(b)}' if b else "") + '</li>' for n, a, b in L) + f'</ul><p class="ndb noprint"><a class="chip" href="{U}">सभी संदर्भ ग्रंथ ›</a></p>' if L else ""
+    L = kosh().get(i, []); C = chhapi_li(str(i))
+    return '<h3 class="ndh">छपी पुस्तक में</h3>' + (f'<p class="ndp">“{JIG}”, डॉ. मोहनलाल जिज्ञासु, जैन ब्रदर्स, जोधपुर</p><ul class="ndl">' + "".join(f'<li>पृ. {n}: {e(a)}' + (f', {e(b)}' if b else "") + '</li>' for n, a, b in L) + '</ul>' if L else "") + (f'<p class="ndp">इस पेज की ये रचनाएँ इन पुस्तकों में भी छपी हैं, पहली पंक्ति से मिलाई हुई:</p><ul class="ndl">{C}</ul>' if C else "") + f'<p class="ndb noprint"><a class="chip" href="{U}">सभी संदर्भ ग्रंथ ›</a></p>' if L or C else ""
 
 
 def pej(put, RC, KV, base, extra=()):
@@ -91,8 +104,8 @@ def jaanch(OUT, bad):
         f = OUT / f'sahitya/{r["कवि"]}/{r["id"]}/index.html'; t = f.read_text(encoding="utf-8") if f.exists() else ""; u = f'{r["कवि"]}/{r["id"]}'
         if 'class="skr ndr"' not in t or "data-ndr=" not in t: bad.append(f"संदर्भ नहीं दिखता: {u}")
         if r.get("घेराव") and kami(r): bad.append(f"नई रचना का संदर्भ अधूरा: {u}: {kami(r)}")
-        if u in PRATI and "यह रचना और कहाँ है" not in t: bad.append(f"और प्रतियाँ नहीं दिखतीं: {u}")
-    for i in kosh():
+        if (u in PRATI or u in chhapi()) and "यह रचना और कहाँ है" not in t: bad.append(f"और प्रतियाँ नहीं दिखतीं: {u}")
+    for i in {*map(str, kosh()), *(k for k in chhapi() if k.isdigit())}:
         if "छपी पुस्तक में</h3>" not in (OUT / f"kosh/r/{i}/index.html").read_text(encoding="utf-8"): bad.append(f"कोश के लेख पर पुस्तक का पन्ना नहीं: {i}")
 
 
