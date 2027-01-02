@@ -24,7 +24,7 @@ SD = JAY + """
 {suchi}
 
 ## खर्च: सलीके से, पूरी ताक़त से नहीं
-जल्दी नहीं है। 12-13 घंटे आराम से चलना है। लिमिट पन्ने पढ़ने और लिखने में लगे, और किसी चीज़ में नहीं।
+जल्दी नहीं है, आराम से चलना है। लिमिट पन्ने पढ़ने और लिखने में लगे, और किसी चीज़ में नहीं।
 - **एक समय में एक काम, एक पन्ना।** सहायक (subagent) नहीं, दो काम साथ नहीं, कई टैब नहीं।
 - पन्ने का चित्र सीधे पते से खोलो (`…/page/nNN_w1000.jpg`)। अक्षर साफ़ न हों तभी `_w1600`; तब भी न खुलें तो सिर्फ़ उस हिस्से का बड़ा चित्र। किताब का पूरा पेज, उसका मेन्यू या OCR मत खोलो।
 - **एक पन्ना दो बार:** एक बार पढ़कर लिखने को, एक बार मिलाने को। तीसरी बार सिर्फ़ उस पंक्ति के लिए जहाँ {{?}} है।
@@ -34,7 +34,7 @@ SD = JAY + """
 
 ## सँभालकर रखना
 - हर 5 पन्ने पर फ़ाइल सहेजो।
-- **हर 3 काम के बाद** `python3 jaanch.py zip` चलाओ और `{nm}-natija.zip` मुझे दे दो (नाम हर बार यही)। लिमिट अचानक ख़त्म हो तो भी मेरे पास सब रहे।
+- **हर {har}काम के बाद, और रोज़ की लिमिट ख़त्म होने से पहले भी,** `python3 jaanch.py zip` चलाओ और `{nm}-natija.zip` मुझे दे दो (नाम हर बार यही)। लिमिट अचानक ख़त्म हो तो भी मेरे पास सब रहे।
 - रुकना पड़े और मैं बाद में सिर्फ़ "आगे चलो" लिखूँ: `python3 jaanch.py haal` बताएगा कि कहाँ से उठाना है।
 
 ## आख़िर में
@@ -50,7 +50,7 @@ def niyam(nm):
     vi = J(R / "data/sangrah/vishay.json"); vi = vi if isinstance(vi, list) else vi["विषय"]
     return f"""# {nm}: नियम (एक बार पूरा पढ़ो; हर काम पर यही)
 
-हर `kaam.md` में ऊपर "रूप" लिखा है: **रूप क**, **रूप ख** या **खोज**।
+हर `kaam.md` में ऊपर "रूप" लिखा है: **रूप क**, **रूप ख**, **रूप ग** (नमूना साथ में) या **खोज**।
 
 ## 1. पन्ना पढ़ना (रूप क और ख, दोनों)
 1. जैसा छपा है वैसा: वर्तनी, अनुस्वार, चंद्रबिंदु, सब। सिर्फ़ ल़ → ळ और अै → ऐ। छपाई की भूल मत सुधारो, नीचे `~` में लिखो। गुजराती लिपि का पाठ गुजराती में ही।
@@ -126,6 +126,12 @@ def ek(x):
         for q in x.get("साइट", []): D[f"site-{q.split('/')[-1]}.txt"] = th.site_path(q)[2]
         if x.get("साइट"): D["kaam.md"] += "\n`site-….txt` = वह पाठ जो आज साइट पर है। पन्ना लिख लेने के बाद मिलाओ; हर फ़र्क़ `~` पंक्ति में।\n"
         return D, "क", len(P), x.get("गिनती", len(x["पंक्ति"]))
+    if x["किस्म"] == "अपना":  # काम का पूरा संदेश कतार में ही लिखा है; साथ की फ़ाइल repo से, या "थैला.zip!फ़ाइल"
+        def la(p):
+            if "!" in p:
+                with zipfile.ZipFile(R / p.split("!")[0]) as z: return z.read(p.split("!")[1]).decode("utf-8")
+            return (R / p).read_text(encoding="utf-8")
+        return {"kaam.md": sr + {"क": "**रूप क** (मूल पाठ और अर्थ)", "ख": "**रूप ख**", "ग": "**रूप ग** (ढाँचा NAMUNA.txt वाला)"}[x["रूप"]] + f"\n\nकाम: {x['क्या']}\n\n{x['बात']}\n", **{a: la(b) for a, b in x.get("साथ", {}).items()}}, x["रूप"], x.get("पन्ने_गिने", 0), x.get("गिनती", 0)
     if x["किस्म"] == "खोज": return {"kaam.md": sr + f"**खोज**\n\nकाम: {x['क्या']}\n\n{x.get('बात', '')}\n\nसवाल, इसी क्रम से:\n" + "\n".join(f"{i}. {y}" for i, y in enumerate(x["सवाल"], 1)) + "\n"}, "खोज", 0, len(x["सवाल"])
     with contextlib.redirect_stdout(io.StringIO()): th.bana(nm, tempfile.gettempdir())
     with zipfile.ZipFile(Path(tempfile.gettempdir()) / f"{nm}-Duet-ko.zip") as z: A = {n: z.read(n).decode("utf-8") for n in z.namelist()}
@@ -152,6 +158,7 @@ def ek(k):
             try: M, Z, o = dosh(f); h += len(Z); E += [f"{f.name}: {x}" for x in o if "अक्षर पक्का नहीं" not in x]
             except SystemExit as e: E.append(str(e))
             except Exception as e: E.append(f"{f.name}: ढाँचा टूटा ({type(e).__name__}: {e})")
+        elif k["रूप"] == "ग": P = {int(x) for x in re.findall(r"^@n(\\d+)", t, re.M)}; h += len(P); E += [f"{f.name}: बीच के पन्ने छूटे: {g}"] if P and (g := sorted(set(range(min(P), max(P) + 1)) - P)) else []
         elif k["रूप"] == "ख":
             P = [int(x) for x in re.findall(r"^\\[n(\\d+)", t, re.M)]; h += len(set(P))
             if P != sorted(set(P)): E.append(f"{f.name}: पन्ने क्रम में नहीं या दो बार")
@@ -161,12 +168,12 @@ def ek(k):
             if "@साइट" not in t and k.get("साइट") and P: E.append(f"{f.name}: किसी छंद पर @साइट नहीं")
         else:
             L = list(csv.DictReader(io.StringIO(t))); h += len({r.get("सवाल", "") for r in L if r.get("सवाल")}); E += [f"{f.name} पंक्ति {i}: लिंक या दर्जा नहीं" for i, r in enumerate(L, 1) if not (r.get("दर्जा") or "").strip() or (r["दर्जा"].startswith("पक्का") and "http" not in (r.get("लिंक") or ""))]
-    return h, k["पन्ने"] if k["रूप"] == "ख" else k["चीज़ें"], q, E
+    return h, k["पन्ने"] if k["रूप"] in "खग" else k["चीज़ें"], q, E
 def haal():
     ag = None
     for i, k in enumerate(K["काम"], 1):
         h, g, q, E = ek(k); s = "बाकी" if not files(k) else "पूरा" if h >= g and not E else "चल रहा"; ag = ag or (k["नाम"] if s != "पूरा" else None)
-        print(f"{i:2} {k['नाम']:15} {s:8} {h}/{g} {'पन्ने' if k['रूप'] == 'ख' else 'चीज़ें'} | {{?}} {q} | ग़लती {len(E)}")
+        print(f"{i:2} {k['नाम']:15} {s:8} {h}/{g} {'पन्ने' if k['रूप'] in 'खग' else 'चीज़ें'} | {{?}} {q} | ग़लती {len(E)}")
     print("आगे:", ag or "सब पूरा")
 def dekho(nm):
     k = next(x for x in K["काम"] if x["नाम"] == nm); h, g, q, E = ek(k); print(f"{nm}: {h}/{g}, {{?}} {q}"); print("\\n".join("  ✗ " + x for x in E) or "✓ ढाँचा ठीक")
@@ -186,9 +193,9 @@ def bana(nm, suchi, kahan="/home/claude/kaam/dena"):
     T = {x["नाम"]: x for x in J(th.F)["कतार"]}; A, K, S = {}, [], []; L = suchi.split(",")
     if n := [x for x in L if x not in T or T[x]["हालत"] != "तैयार"]: sys.exit(f"ये तैयार नहीं (पहले thaila.py bana, या पहले ही दिए): {n}")
     for i, k in enumerate(L, 1):
-        D, r, p, c = ek(T[k]); f = f"kaam/{i:02d}-{k}"; A |= {f"{f}/{a}": b for a, b in D.items()}; K.append({"नाम": k, "रूप": r, "पन्ने": p, "चीज़ें": c, **({"साइट": 1} if "site-ka-path.txt" in D else {})})
+        D, r, p, c = ek(T[k]); f = f"kaam/{i:02d}-{k}"; A |= {f"{f}/{a}": b for a, b in D.items()}; K.append({"नाम": k, "रूप": r, "पन्ने": p, "चीज़ें": c, **({"साइट": 1} if "site-ka-path.txt" in D and r == "ख" else {})})
         S.append(f"{i}. **{k}** ({f'करीब {p} पन्ने' if p else f'{c} सवाल'}): {T[k]['क्या']}")
-    KV = [{"n": x["n"], "नाम": x["नाम"]} for x in ng.kavi_suchi()]; A |= {"SANDESH.txt": SD.format(nm=nm, g=len(L), suchi="\n".join(S)), "NIYAM.md": niyam(nm), "jaanch.py": jaanch_(), "natija/REPORT.md": f"# {nm}: रिपोर्ट\n", "samaan/kaam.json": json.dumps({"नाम": nm, "काम": K}, ensure_ascii=False, indent=1), "samaan/vishay.json": (R / "data/sangrah/vishay.json").read_text(encoding="utf-8"), "samaan/data/kavi-kosh/kavi.json": json.dumps({"कवि": KV}, ensure_ascii=False)}
+    KV = [{"n": x["n"], "नाम": x["नाम"]} for x in ng.kavi_suchi()]; A |= {"SANDESH.txt": SD.format(har="3 " if len(K) > 8 else "", nm=nm, g=len(L), suchi="\n".join(S)), "NIYAM.md": niyam(nm), "jaanch.py": jaanch_(), "natija/REPORT.md": f"# {nm}: रिपोर्ट\n", "samaan/kaam.json": json.dumps({"नाम": nm, "काम": K}, ensure_ascii=False, indent=1), "samaan/vishay.json": (R / "data/sangrah/vishay.json").read_text(encoding="utf-8"), "samaan/data/kavi-kosh/kavi.json": json.dumps({"कवि": KV}, ensure_ascii=False)}
     if any(k["रूप"] == "खोज" for k in K):
         q = Path(tempfile.gettempdir()) / "nakshaghar.xlsx"
         with contextlib.redirect_stdout(io.StringIO()): ng.excel(q)
