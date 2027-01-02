@@ -43,5 +43,14 @@
   "sha256": "5aeadbca607faac2b1d7344192f09ff95743fcaba7ae5a2a3fb49da2d3bcc26d",
   "कब": "02-01-2027, 22:56",
   "क्या": "Duet (रघुनाथ वाला खाता) को दिया काम, 5 काम"
+ },
+ {
+  "नाम": "BADA-1-natija-21kaam_03-01-2027.zip",
+  "id": "1bPMsWg3ZBfSISwtEHaamPqV9nPg_mH10",
+  "फ़ोल्डर": "1skbC_hos9CNxqqI9IM10Tp0rthkqeG4R",
+  "बाइट": 732247,
+  "sha256": "054594d8541924e03c6dd0839b24e53dbfa17982b5c85206ef11584cf8b43288",
+  "कब": "03-01-2027, 00:55",
+  "क्या": "Duet का पहला नतीजा: 28 में से 21 काम, JANKARI.csv 11,400 पंक्तियाँ"
  }
 ]

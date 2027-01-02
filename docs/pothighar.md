@@ -52,3 +52,4 @@
 - **02-01-2027, 20:28: `BADA-1-Duet-ko.zip`** फ़ोल्डर 4 में (Drive id `1OHeqn0heF6qyyaYLJT2keQGRKjC-qtlE`, 581,724 बाइट): Duet का रात भर का काम: 28 काम, 491 पन्ने, नियम और जाँच-औज़ार समेत (v219)
 - **02-01-2027, 22:56: `BADA-2-Duet-ko_02-01-2027.zip`** फ़ोल्डर 4 में (Drive id `1RT1QOsbXLuHiyHEKhSUAYSEImbM-Z_Nx`, 56,434 बाइट): Duet (पीरदान वाला खाता) को दिया काम, 6 काम
 - **02-01-2027, 22:56: `BADA-3-Duet-ko_02-01-2027.zip`** फ़ोल्डर 4 में (Drive id `1VaqQQRiSMML5mc04lWErx3k5aH6CjO1A`, 35,519 बाइट): Duet (रघुनाथ वाला खाता) को दिया काम, 5 काम
+- **03-01-2027, 00:55: `BADA-1-natija-21kaam_03-01-2027.zip`** फ़ोल्डर 4 में (Drive id `1bPMsWg3ZBfSISwtEHaamPqV9nPg_mH10`, 732,247 बाइट): Duet का पहला नतीजा: 28 में से 21 काम, JANKARI.csv 11,400 पंक्तियाँ
