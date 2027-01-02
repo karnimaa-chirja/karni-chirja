@@ -212,7 +212,7 @@ def aayi(nm, z):
     o = subprocess.run([sys.executable, "-I", str(d / "jaanch.py"), "haal"], capture_output=True, text=True); print(o.stdout, o.stderr[-800:], "\nनतीजा:", d / "natija")
     for l in o.stdout.splitlines():
         if m := re.match(r"\s*\d+ (\S+)\s+पूरा", l): th.aayi(m[1], f"{nm} में पूरा, {pari.ab()}")
-    B[nm].update({"हालत": "आई", "आया": pari.ab()}); F.write_text(json.dumps(B, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    hue = len(re.findall(r"^\s*\d+ \S+\s+पूरा", o.stdout, re.M)); kul = len(B[nm]["काम"]); B[nm].update({"हालत": "आई" if hue == kul else f"आधी आई ({hue}/{kul})", "आया": pari.ab()}); F.write_text(json.dumps(B, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] not in ("bana", "diya", "aayi"): sys.exit(__doc__)

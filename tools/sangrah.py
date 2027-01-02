@@ -9,7 +9,7 @@ import functools, html, json, re, shutil, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 import band, chitra, gaon_pej, gujarat, kag, kavi_kosh, kosh, paath as kpaath, parche, purani, purkhe, saral, shodh, suno, ui
-import jod, khula, sandarbh
+import jankari, jod, khula, sandarbh
 from gujarati import nagari
 
 e = html.escape
@@ -267,7 +267,7 @@ def paath(kh, pg, nichod=(), adha=False, sk=(), gu=False):
         if chhand and ("x" in b and "h" not in b and "i" not in b or "l" in b) and not b.get("q"):
             L = [b["x"]] if "x" in b else b["l"]; S = [kpaath.sada(x) for x in L]
             if len(S) == 1 and re.fullmatch(r"[\W\d_०-९]{1,9}", S[0].strip()): return f'<p class="pg">{L[0]}</p>'
-            if max(map(len, S)) > 60 or any(kpaath.ARTH.match(x) for x in S): R.arth += 1; return "".join(f'<p class="mtl">{kpaath.link(kpaath.surakshit(x))}</p>' for x in L)
+            if adha and "x" in b and "c" not in b or max(map(len, S)) > 60 or any(kpaath.ARTH.match(x) for x in S): R.arth += 1; return "".join(f'<p class="mtl">{kpaath.link(kpaath.surakshit(x))}</p>' for x in L)
         return R.ek(b)
     bhum = "".join(tip(b, False) for b in N.get(-1, [])); nb = sum(len(x) for b in N.get(-1, []) for x in kpaath.panktiyan([b]))
     for j, x in enumerate(kh["p"]):
@@ -395,21 +395,22 @@ def build(ROOT, OUT, page, JAI, FOOT, img, SITE, maa, vcard, vpatti):
         desc = f'{r["शीर्षक"]} — {k["नाम"]}: ' + (jb + " " + " ".join(jp) if jb else " ".join(lp(r, l) for x in M[0]["p"] for l in x.get("l", [])))[:180]
         crm = crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["नाम"]), (None, r["शीर्षक"])); st0 = f'{r["शीर्षक"]} — {k["नाम"]}'
         if not bahu:
-            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0, None, M[0])}{"" if k.get("संकलन") else mkavi(M[0])}{jch}{lagao(b, b, M[0], 1)}{prc}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+            put(b, f'{st0} | {"पाठ और अर्थ" if A[0] and not r.get("पुस्तक") else "मूल पाठ"}', desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0, None, M[0])}{"" if k.get("संकलन") else mkavi(M[0])}{jch}{lagao(b, b, M[0], 1)}{jankari.dibba(k["id"] + "__" + r["id"])}{prc}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
             continue
         def bhag(i, m):
             c = sum("l" in x for x in m["p"]); return f'<li><a href="{b}k/{i}/"><span class="n">{i}</span><span><span class="t">{e(m["t"])}</span><span class="tags">{e(m["कवि"]) + " · " if m.get("कवि") else ""}{c} {"अनुच्छेद" if r.get("गद्य") else "छंद"}</span></span><i class="cv">›</i></a></li>'
         if r.get("लिपि"): kag.pothi(put, b, r, k, M, dict(st0=st0, desc=desc, crm=crm, sir=sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0), parichay=prc, vh=vh, niche=niche, ld=ld(b, r["शीर्षक"]), back=kbase(k["id"])))
         else: put(b, f'{st0} | ' + ("मूल पाठ" if r.get("किस्त") else "पूरा ग्रंथ"), desc, f'{crm}{sir(r["शीर्षक"], r.get("उपशीर्षक", ""), b, st0)}<details class="kdx skl" id="suchi"><summary>विषय-सूची <small>{len(M)} भाग</small></summary><ul class="list card">'
-            + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul></details><h2 class="sec skb1">{e(M[0]["t"])} <small class="cnt">भाग 1/{len(M)}</small></h2>{khula.jagah(f"{b}k/1/", e(r["शीर्षक"]), e(k["नाम"]))}<div class="nav"><a href="#suchi">सूची</a><a href="{b}k/2/">अगला भाग →</a></div>{prc}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
+            + "".join(bhag(i, m) for i, m in enumerate(M, 1)) + f'</ul></details><h2 class="sec skb1">{e(M[0]["t"])} <small class="cnt">भाग 1/{len(M)}</small></h2>{khula.jagah(f"{b}k/1/", e(r["शीर्षक"]), e(k["नाम"]))}<div class="nav"><a href="#suchi">सूची</a><a href="{b}k/2/">अगला भाग →</a></div>{jankari.dibba(k["id"] + "__" + r["id"])}{prc}{vh}{niche}', kbase(k["id"]), r["शीर्षक"], k["छोटा"], ld(b, r["शीर्षक"]))
         for i, m in enumerate(M, 1):
             u = f"{b}k/{i}/"; L_ = bool(r.get("लिपि")); nx = ("← पिछली", "अगली →", "रचना") if L_ else ("← पिछला भाग", "अगला भाग →", "भाग")
             if L_: ENT.append(["book", u, m["t"], f'{r["शीर्षक"]} · {k["छोटा"]}', nagari(m["g"]) + " " + m["h"] if nagari(m["g"]) != m["t"] else m["h"]])  # v178: नाम से खोज; गुजराती में लिखें तब भी (khoj गुजराती को देवनागरी में बदलती है)
             nav = '<div class="nav">' + (f'<a href="{b}k/{i-1}/">{nx[0]}</a>' if i > 1 else "") + f'<a href="{b}">सूची</a>' + (f'<a href="{b}k/{i+1}/">{nx[1]}</a>' if i < len(M) else "") + '</div>'
             put(u, f'{m["t"]} — {r["शीर्षक"]} | {k["छोटा"]}', f'{r["शीर्षक"]}, {m["t"]}: ' + " ".join(lp(r, l) for x in m["p"] if "l" in x and len(x["l"][0]) < 120 for l in x["l"])[:130],
                 crumbs(("/sahitya/", "साहित्य"), (kbase(k["id"]), k["छोटा"]), (b, r["शीर्षक"]), (None, m["t"])) + sir(m["g"] if L_ else m["t"], (m["h"] + " · " if m.get("h") else "") + f'{r["शीर्षक"]} · {nx[2]} {i}/{len(M)}', u, f'{m["t"]} — {m["कवि"] if k.get("संकलन") and m.get("कवि") else r["शीर्षक"]}', sum("l" in x for x in m["p"]), m) + ("" if k.get("संकलन") else mkavi(m)) + (kag.sir(r, m) if L_ else "")
-                + f'{lagao(b, u, m, i)}{kag.niche(r, m, suno, kosh, K) if L_ else ""}{nav}{jod.html_naam(u)}{KR.dibba("अन्य जानकारी: कहाँ से, श्रेय और संदर्भ", sandarbh.pankti(r, m) + srot)}', b, m["t"], r["शीर्षक"], ld(u, f'{r["शीर्षक"]} — {m["t"]}'))
+                + f'{lagao(b, u, m, i)}{kag.niche(r, m, suno, kosh, K) if L_ else ""}{nav}{jod.html_naam(u)}{jankari.dibba(k["id"] + "__" + r["id"], i, "इस भाग की हर छोटी जानकारी")}{KR.dibba("अन्य जानकारी: कहाँ से, श्रेय और संदर्भ", sandarbh.pankti(r, m) + srot)}', b, m["t"], r["शीर्षक"], ld(u, f'{r["शीर्षक"]} — {m["t"]}'))
 
+    jankari.build(OUT, put, crumbs, RC); ENT.append(["page", jankari.U, "छोटी-छोटी जानकारी", "शब्द, पाठ-भेद, किस्से, पोथियाँ", "जानकारी शब्द अर्थ पाठ भेद पोथी किस्सा"])  # v221
     sandarbh.pej(put, RC, KV, base, {"isardas-ji/hariras": ("हरिरस", "/sahitya/isardas-ji/hariras/")})  # v199
     ENT.append(["page", sandarbh.U, "संदर्भ ग्रंथ", "कौन-सी रचना कहाँ से ली गई", "संदर्भ स्रोत पुस्तक सूची bibliography source reference"])
     # ---------- विषय ----------

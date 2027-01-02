@@ -884,6 +884,21 @@
   }
 
   /* ---------- helpers ---------- */
+  /* v221: रचना की छोटी-छोटी जानकारी, खोलने पर ही उतरती है (tools/jankari.py) */
+  document.addEventListener("toggle", function (ev) {
+    var d = ev.target, N = ["किस्से और मौके", "माँ और देवी", "कवि और सम्मान", "तारीख और जगह", "दूसरी रचनाएँ और पोथियाँ", "पाठ-भेद", "मूल पंक्ति और उसका अर्थ", "छपाई और पाठ की बात", "कठिन शब्द"];
+    if (!d.open || !d.hasAttribute || !d.hasAttribute("data-jnk") || d._f) return; d._f = 1; var b = d.querySelector(".jnd"), k = d.getAttribute("data-k"); b.textContent = "खुल रहा है…";
+    getJ("/jankari/" + d.getAttribute("data-jnk") + ".json").then(function (L) {
+      if (k) L = L.filter(function (x) { return String(x[1]) === k; });
+      b.innerHTML = N.map(function (n, i) {
+        var G = L.filter(function (x) { return x[0] === i; }); if (!G.length) return "";
+        return '<details class="jng"' + (L.length < 60 || i < 2 && G.length < 12 ? " open" : "") + "><summary>" + n + " <small>" + G.length + "</small></summary><ul>" + G.map(function (x) {
+          var s = [x[5], x[7], x[6] ? "पन्ना " + x[6] : "", x[4]].filter(Boolean).join(" · ");
+          return "<li>" + (x[2] ? "<b>" + esc(x[2]).replace(/ \/ /g, "<br>") + "</b>" : "") + (x[2] && x[3] ? (i === 8 ? " = " : "<br>") : "") + esc(x[3]) + (s ? "<small>" + esc(s) + "</small>" : "") + "</li>";
+        }).join("") + "</ul></details>";
+      }).join("");
+    }).catch(function () { d._f = 0; b.textContent = "नेट जाँचकर फिर खोलें"; });
+  }, true);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m, act, fn) { // एक समय में एक ही सूचना; act = "वापस लाएँ" जैसा बटन
     var o = document.querySelector(".toast"), t = document.createElement("div"); if (o) o.remove();

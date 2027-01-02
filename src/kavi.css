@@ -140,3 +140,6 @@ html.dark .kjk{background:var(--card);box-shadow:var(--sh);color:var(--ink)}html
 .mukh .mkr{margin-top:14px}.mukh .kby{font:400 23px/1.25 Yatra,"Noto Sans Devanagari",sans-serif}.mukh .kby small{margin-top:3px;font-size:14px}.mukh .kby .sp.xs{width:54px;height:54px}
 .khl .artg{margin-top:0}.mukh.khm{padding-bottom:4px}.mukh.khm .bcount{display:block}
 .kbyk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;flex:1 1 100%}.mukh .kbyk .kby{flex:none;font-size:18px}
+/* v221: हर छोटी जानकारी का डिब्बा */
+.jnk{margin:0 0 14px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.jnk>summary{border:0!important;padding:13px 14px}.jnb{margin:0;padding:0 14px 10px;color:var(--mute);font-size:14px}.jnd{padding:0 14px 12px}.jnh>.jnb{padding:0 2px 8px}
+.jng{border-top:1px solid var(--line)}.jng>summary{cursor:pointer;font-weight:700;padding:11px 0;color:var(--mar)}.jng ul{list-style:none;margin:0;padding:0 0 8px}.jng li{padding:8px 0;border-top:1px dashed var(--line);line-height:1.55;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 56px}.jng li small{display:block;color:var(--mute);font-size:12.5px}
