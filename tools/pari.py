@@ -2,6 +2,7 @@
 """पारी का औज़ार (v198): Perplexity की हर पारी रिपोर्ट से साइट तक, एक ही रास्ते से. पूरा प्रॉम्प्ट और क्रम docs/PARI-PROMPT.md
   python3 tools/pari.py lo <पारी> <csv> [रिपोर्ट.txt]    → सहेजो, जाँचो (दावा, लिंक, दोहराव, साइट पर पहले से), श्रेणी दो, बही में निशान
   python3 tools/pari.py zip <ZIP या फ़ोल्डर> [और ZIP …]    → एक खाते की सारी पारियाँ एक साथ (v214): pari-N.csv, -b और -c हिस्से जोड़कर, पहले सबकी जाँच, फिर एक-एक `lo`; कौन-सी पारी नहीं आई वह भी
+  python3 tools/pari.py muhar [naya]                    → ख़ज़ाने की मुहर (v216): सहेजी हर CSV और रिपोर्ट का sha256; बिना "naya" के सिर्फ़ जाँच (check_site.py भी चलाता है)
   python3 tools/pari.py haal                            → हर पारी और हर श्रेणी की गिनती
   python3 tools/pari.py katar [श्रेणी]                   → क्या करना है, छोटा और पक्का पहले (paath teeka prati pothi sandarbh hai ullekh nahi)
   python3 tools/pari.py shak [पारी]                     → जिन पंक्तियों के दावे पर शक है
@@ -12,13 +13,14 @@
   python3 tools/pari.py lagao <रचना.txt> <id,…>          → मूल पाठ, अर्थ, नोट, झलक साइट के डेटा में; अधूरा या {?} हो तो नहीं लगता
   python3 tools/pari.py ho <id,…> "<कहाँ लगा>"           → पूरा
 id = पारी.पंक्ति (जैसे 5.2). सहेजी CSV data/gherav/natija-thaila/vg-pari-N.csv, फ़ैसले data/gherav/pari-katar.json."""
-import csv, datetime as dt, glob, io, json, re, sys, unicodedata
+import csv, datetime as dt, glob, hashlib, io, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "tools")); import pplx_kaam as pk
 T = R / "data/gherav/natija-thaila"; F = R / "data/gherav/pari-katar.json"; D = R / "docs/dingal-granth/pari"; S = R / "data/sangrah"
-SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "geet": "गीत-संग्रह का एक गीत (नक्शाघर में)", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला", "awaz": "पुरानी रिकॉर्डिंग", "sanstha": "संस्था और अनुमति का रास्ता"}
+SR = {"paath": "मूल रचना पढ़कर लगानी है", "naksha": "बड़े ग्रंथ का पन्ना-नक्शा", "geet": "गीत-संग्रह का एक गीत (नक्शाघर में)", "teeka": "साइट वाले ग्रंथ की दूसरी टीका या संस्करण", "prati": "टूटे या अधूरे पन्नों की दूसरी प्रति", "pothi": "हाथ की लिखी पोथी का पता", "sandarbh": "इतिहास और शोध की पुस्तक (संदर्भ)", "hai": "साइट पर पहले से है", "ullekh": "सिर्फ़ ज़िक्र मिला, पाठ नहीं", "nahi": "नहीं मिला", "awaz": "पुरानी रिकॉर्डिंग", "sanstha": "संस्था और अनुमति का रास्ता", "pehchan": "कवि की पहचान या संपादक का जीवन-काल"}
 POTHI = ("35.5", "35.6", "35.7", "35.8", "35.9", "35.10", "35.1.1", "35.11.1")  # सूचीपत्र वाले काम: हर पंक्ति किसी भंडार की हस्तप्रति का पता है, छपा पाठ नहीं
+PEHCHAN = ("37.7", "37.8")
 KH = ["काम_नंबर", "रचना_या_ग्रंथ", "कवि_या_लेखक", "शाखा", "काल", "किस्म", "संपादक_प्रकाशक_साल", "कहाँ_रखा_है", "हस्तप्रति_नंबर_या_अंक", "पन्ने", "कितना_खुलता_है", "सीधा_लिंक", "अधिकार", "पहली_पंक्ति_जैसी_छपी", "पक्का_या_शायद", "कैसे_जाँचा", "नोट"]
 ab = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d-%m-%Y")
 def lo_(): return json.loads(F.read_text(encoding="utf-8")) if F.exists() else {"_": "औज़ार tools/pari.py; हाथ से नहीं", "चीज़ें": {}}
@@ -48,6 +50,7 @@ def shak_(r, purani):
     if i and (i, n) in purani: o.append("यही पन्ना पहले भी आया: " + purani[i, n])
     return o
 def shreni(r, H):
+    if r["काम_नंबर"] in PEHCHAN: return "nahi" if r["पक्का_या_शायद"].startswith("नहीं मिल") else "pehchan"  # v216
     k, n, x = r["किस्म"] or "", (r["पक्का_या_शायद"] or "") + (r["सीधा_लिंक"] or ""), f'{r["रचना_या_ग्रंथ"]} {r["कितना_खुलता_है"]} {r["नोट"]}'
     if r["पक्का_या_शायद"].startswith("नहीं मिल") or not k.strip("— "): return "nahi"
     if "उल्लेख" in r["पक्का_या_शायद"]: return "ullekh"
@@ -55,7 +58,7 @@ def shreni(r, H):
     if r["काम_नंबर"] in POTHI: return "pothi"
     if r["काम_नंबर"] == "35.51": return "ullekh" if "सूची" in r["पक्का_या_शायद"] or pata(r["सीधा_लिंक"])[1] is None else "sandarbh" if "इतिहास" in k else "teeka"  # v215: उसी ग्रंथ की दूसरी टीका
     if re.search("साइट-सूचना|नक्शा-नोट", k + x): return "sandarbh"
-    if r["काम_नंबर"][:3] in ("36.", "37.", "38."):  # v206: बड़े ग्रंथ और गीत-संग्रह के टुकड़े नक्शाघर में जाते हैं
+    if r["काम_नंबर"][:3] in ("36.", "37.", "38.", "39."):  # v206: बड़े ग्रंथ और गीत-संग्रह के टुकड़े नक्शाघर में जाते हैं
         import nakshaghar as ng
         if (q := ng.kism(r)) == "गीत": return "hai" if H else "geet"
         if q in ("मूल", "परिशिष्ट", "सूची") and ng.panne(r["पन्ने"]): return "naksha"
@@ -67,6 +70,15 @@ def shreni(r, H):
     if re.search("दूसरी प्रति|की दूसरी", r["रचना_या_ग्रंथ"]) or "eGangotri" in r["संपादक_प्रकाशक_साल"]: return "prati"
     if re.search("टीका|भावार्थ|अर्थ प्रबोधनी", r["रचना_या_ग्रंथ"]) and re.search("हरिरस|देवियांण", r["रचना_या_ग्रंथ"]): return "teeka"
     return "paath" if re.match("पूरा|अंश|शायद पूरा", r["कितना_खुलता_है"] or "") else "ullekh"
+
+
+def muhar(naya=""):
+    """ख़ज़ाना जैसा आया वैसा ही रहे: नई फ़ाइल जुड़ सकती है, पुरानी बदल या मिट नहीं सकती"""
+    g = T / "MUHAR.json"; P = json.loads(g.read_text(encoding="utf-8")) if g.exists() else {}; A = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(T.iterdir()) if f.is_file() and f != g}
+    E = [f"ख़ज़ाने की फ़ाइल मिटी: {k}" for k in P if k not in A] + [f"ख़ज़ाने की फ़ाइल बदली: {k}" for k in P if k in A and A[k] != P[k]]
+    if naya and not E: g.write_text(json.dumps(A, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    elif not naya: E += [f"मुहर नहीं लगी (pari.py muhar naya): {k}" for k in A if k not in P]
+    print("\n".join(E) or f"✓ ख़ज़ाने की मुहर ठीक: {len(A)} फ़ाइलें"); return E
 
 
 def lo(n, f, rp=""):
@@ -97,7 +109,7 @@ def lo(n, f, rp=""):
             if c in B["काम"]: pk.lagao(B, "आया" if set(L) - {"ullekh", "nahi"} else "शायद" if "ullekh" in L else "नहीं_मिला", c, f"पारी {n}: " + ", ".join(f"{SR[a].split(',')[0]} {b}" for a, b in Counter(L).most_common()))
         pk.rakho(B)
     rakho(K); print(f"✓ पारी {n} सहेजी"); haal(n); shak(n)
-    if int(n) >= 12: import nakshaghar as ng; ng.bana(); print("आगे: python3 tools/nakshaghar.py jaanch, हर नई स्कैन का एक पन्ना ख़ुद खोलो और nakshaghar-hath.json के पन्ना_देखा में लिखो")
+    if int(n) >= 12: import nakshaghar as ng; ng.bana(); muhar("naya"); print("आगे: python3 tools/nakshaghar.py jaanch, हर नई स्कैन का एक पन्ना ख़ुद खोलो और nakshaghar-hath.json के पन्ना_देखा में लिखो")
 
 
 def zip(*Z):
@@ -110,10 +122,14 @@ def zip(*Z):
             d = tmp / f"z{k}"; d.mkdir()
             with zipfile.ZipFile(z) as y:
                 for m in y.infolist():
-                    if re.fullmatch(r"pari-\d+(-[a-z\d]|-report)?\.(csv|txt)", b := Path(m.filename).name): (d / b).write_bytes(y.read(m))
+                    if re.fullmatch(r"pari-\d+(-[a-z\d]|-report)?\.(csv|txt)|[\w-]+-khoj(-report)?\.(csv|txt)", b := Path(m.filename).name): (d / b).write_bytes(y.read(m))
                     elif not m.is_dir(): print("  छोड़ा (पारी की फ़ाइल नहीं):", m.filename)
         for f in sorted(d.rglob("pari-*")):
             if m := re.fullmatch(r"pari-(\d+)(?:-([a-z\d]|report))?\.(csv|txt)", f.name): assert (x := m[2] or "a") not in P[int(m[1])], f"दो बार: {f.name}"; P[int(m[1])][x] = f
+        for f in sorted(d.rglob("*-khoj.csv")):  # v216: पारी के बाद की अलग खोज उसी पारी में जुड़ती है जिसमें वह काम था
+            c = next(csv.DictReader(io.StringIO(f.read_text(encoding="utf-8-sig"))))["काम_नंबर"]; n = next(n for n, H in P.items() if "a" in H and any(r["काम_नंबर"] == c for r in csv.DictReader(io.StringIO(H["a"].read_text(encoding="utf-8-sig"))))); P[n]["z"] = f; rp = f.with_name(f.stem + "-report.txt")
+            if rp.exists(): (T / f"vg-pari-{n}-khoj-report.txt").write_text(rp.read_text(encoding="utf-8"), encoding="utf-8")
+            print(f"  {f.name} → पारी {n} (काम {c})")
     for n, H in sorted(P.items()):  # पहले सबकी जाँच, ताकि आधा न लगे
         assert "a" in H and "report" in H, f"पारी {n}: CSV या रिपोर्ट नहीं {list(H)}"; L = []
         for x in sorted(set(H) - {"report"}, key=lambda x: (x != "a", x)):
@@ -149,7 +165,8 @@ def ho(I, baat): K = lo_(); [K["चीज़ें"][i].update({"हुआ": f"{
 
 # ---------- पढ़कर लगाने का प्रॉम्प्ट ----------
 def prompt(I):
-    I, A = chuno(I); K = lo_()["चीज़ें"]; AN = (R / "data/kosh/permissions.md").read_text(encoding="utf-8"); o = []
+    import nakshaghar as ng
+    I, A = chuno(I); K = lo_()["चीज़ें"]; A = {i: {**A[i], **{k: v for k, v in ng.hath()["सुधार"].get(i, {}).items() if k != "क्यों"}} for i in I}; AN = (R / "data/kosh/permissions.md").read_text(encoding="utf-8"); o = []
     for i in I:
         r, x = A[i], K[i]; a, n = pata(r["सीधा_लिंक"]); mukt = re.match("मुक्त|सार्वजनिक|CC0", r["अधिकार"] or ""); ed = re.sub(r"^['‘“]?.*?सं\. ?", "", r["संपादक_प्रकाशक_साल"]).split(",")[0].strip(); anu = len(ed) > 5 and ed in AN or "परम्परा" in r["संपादक_प्रकाशक_साल"]
         o += [f"### {i}: {r['रचना_या_ग्रंथ']}", *(f"- {k.replace('_', ' ')}: {r[k]}" for k in KH[2:] if (r[k] or "").strip(" —") and k != "पहली_पंक्ति_जैसी_छपी"),
@@ -226,5 +243,5 @@ def lagao(f, I):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("lo", "zip", "haal", "katar", "shak", "faisla", "dekha", "prompt", "parakh", "lagao", "ho"): sys.exit(__doc__)
+    if not a or a[0] not in ("lo", "zip", "muhar", "haal", "katar", "shak", "faisla", "dekha", "prompt", "parakh", "lagao", "ho"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])

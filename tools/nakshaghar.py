@@ -51,6 +51,12 @@ def adhikar(t):
     return "मूल पुराना; संपादक की टीका अपने शब्दों में"
 
 
+def jati(r):
+    """v216: शाखा के खाने में जो लिखा है उसी से, अंदाज़ा नहीं"""
+    t = r.get("शाखा") or ""
+    return "शायद नहीं" if "शायद चारण नहीं" in t else "नहीं" if "चारण नहीं" in t else "पता नहीं" if re.match("पता नहीं|नहीं मिल|—|$", t.strip()) else "शायद" if "शायद" in t + r["पक्का_या_शायद"] else "हाँ"
+
+
 # ---------- साइट और कवि कोश से मिलान ----------
 def panktiyan():
     """साइट की हर पंक्ति के व्यंजन: [(व्यंजन, पाठ का पता)]"""
@@ -91,9 +97,11 @@ def kavi_jodo(naam, KV):
 
 # ---------- बनाना ----------
 def bana():
-    D = hath(); A = {i: {**r, **{k: v for k, v in D["सुधार"].get(i, {}).items() if k != "क्यों"}} for i, r in pari.sab().items() if int(i.split(".")[0]) >= PEHLI}; A = dict(sorted(A.items(), key=lambda x: [int(y) for y in x[0].split(".")])); KV = kavi_suchi(); M = Milan(panktiyan()); G, GT, NA, DS, PK = {}, [], [], [], defaultdict(list)
+    D = hath(); A = {i: {**r, **{k: v for k, v in D["सुधार"].get(i, {}).items() if k != "क्यों"}} for i, r in pari.sab().items() if int(i.split(".")[0]) >= PEHLI}; A = dict(sorted(A.items(), key=lambda x: [int(y) for y in x[0].split(".")])); KV = kavi_suchi(); M = Milan(panktiyan()); G, GT, NA, DS, PK = {}, [], [], [], defaultdict(list); PH, SM = [], []
     for i, r in A.items():
         if i in D.get("बदला", {}): continue  # v215: बाद की पारी ने यही चीज़ बेहतर दी
+        if r["काम_नंबर"] in pari.PEHCHAN:  # v216: कवि की पहचान उसी के गीत से जुड़ती है, संपादक का जीवन-काल अलग सूची में
+            (PH if r["काम_नंबर"] == "37.7" else SM).append((i, r)); continue
         if r["काम_नंबर"] in pari.POTHI + ("35.46", "35.48"): continue  # v214: सूचीपत्र, रिकॉर्डिंग और संस्थाएँ पारी की बही में; यहाँ सिर्फ़ छपे पन्ने
         k = "नहीं" if int(i.split(".")[0]) >= 31 and "उल्लेख" in r["पक्का_या_शायद"] + r["कितना_खुलता_है"][:7] else kism(r); s, _ = pari.pata(r["सीधा_लिंक"]); p = panne(r["पन्ने"]); nm = [x.strip() for x in re.split(r" › | — ", r["रचना_या_ग्रंथ"])]
         if len(nm) > 1 and re.search(r"वीर-गीत भाग 1$|^डिंगल गीत$|^કાગવાણી ભાગ \d$|^ऊमर-काव्य$|^उद्धरण \(", nm[-1]): nm = [nm[-1], *nm[:-1]]  # v214: नाम उलटे क्रम में लिखा हो (गीत — संग्रह)
@@ -113,12 +121,17 @@ def bana():
                 q = vy(t.split(",")[0])[:14]; h = next((y for n in (p[0] - 1, p[0], p[0] + 1) for y in PK[s, n] if len(q) >= 6 and difflib.SequenceMatcher(None, q, vy(y.get("पंक्ति", "").split(",")[0])[:14], False).ratio() > .8), None)
                 if h: h.setdefault("फिर", []).append(i); continue
         if k == "गीत":
-            x.setdefault("छपा", [None, None]); x["कवि"] = r["कवि_या_लेखक"]; x["नायक"] = (re.search("नायक: (.*)", r["किस्म"]) or [0, ""])[1]; kn = kavi_jodo(r["कवि_या_लेखक"], KV); x["kn"] = kn
+            x.setdefault("छपा", [None, None]); x["कवि"] = r["कवि_या_लेखक"]; x["चारण"] = jati(r); x["नायक"] = (re.search("नायक: (.*)", r["किस्म"]) or [0, ""])[1]; kn = kavi_jodo(r["कवि_या_लेखक"], KV); x["kn"] = kn
             if not kn: x.pop("kn")
             x["स्कैन"] = s; GT.append(x); PK[s, p[0] if p else None].append(x); g["टुकड़े"].append(i)
         else:
             if r["कवि_या_लेखक"] != g["कवि"]: x["कवि"] = r["कवि_या_लेखक"]
             g["टुकड़े"].append(x)
+    for i, r in PH:  # "गीत कहाँ: …/details/<स्कैन>/page/n<चित्र>"
+        if r["पक्का_या_शायद"].startswith("नहीं मिल"): continue
+        s, n = pari.pata(r["नोट"].split("गीत कहाँ:")[-1]); k = vy(r["कवि_या_लेखक"])[:6]
+        for x in GT:
+            if x["स्कैन"] == s and x.get("n") and x["n"][0] <= (n or -1) <= x["n"][1] and vy(x["कवि"])[:3] == k[:3]: x["चारण"] = jati(r); x["पहचान"] = [i, r["शाखा"], r["कैसे_जाँचा"][:160]]
     # एक ही गीत दो किताबों में: पाठ-भेद का मौक़ा
     L = [(vy(x.get("पंक्ति", "").split(",")[0]), x) for x in GT]
     for a, (k, x) in enumerate(L):
@@ -130,7 +143,7 @@ def bana():
             if re.search(r"^n\d+ से|^छप[ेा] पृ\. ?\d+[,;] चित्र n\d+", A[a["id"]]["पन्ने"]) and b["n"][0] >= a["n"][1]: a["n"] = [a["n"][0], b["n"][0]]
         mo = [x for x in g["टुकड़े"] if isinstance(x, dict) and x["किस्म"] == "मूल" and "n" in x]; g["मूल_पन्ने"] = len({n for x in mo for n in range(x["n"][0], x["n"][1] + 1)})
         if kn := kavi_jodo(g["कवि"], KV): g["kn"] = kn
-    O = {"_": "tools/nakshaghar.py bana से बनता है; हाथ से नहीं. n = archive.org का चित्र-नंबर, छपा = किताब पर छपा पन्ना", "ग्रंथ": G, "गीत": GT, "नहीं_मिले": NA, "दूसरी_साइट": DS}
+    O = {"_": "tools/nakshaghar.py bana से बनता है; हाथ से नहीं. n = archive.org का चित्र-नंबर, छपा = किताब पर छपा पन्ना", "ग्रंथ": G, "गीत": GT, "नहीं_मिले": NA, "दूसरी_साइट": DS, "संपादक": [{"id": i, "नाम": r["कवि_या_लेखक"], "काल": r["काल"], "पक्का": r["पक्का_या_शायद"], "कहाँ": r["सीधा_लिंक"], "नोट": r["नोट"]} for i, r in SM], "पहचान_बाकी": [{"id": i, "कवि": r["कवि_या_लेखक"], "गीत": r["रचना_या_ग्रंथ"], "देखा": r["नोट"]} for i, r in PH if r["पक्का_या_शायद"].startswith("नहीं मिल")]}
     F.write_text(json.dumps(O, ensure_ascii=False, separators=(",", ":")).replace('{"id"', '\n{"id"').replace('"टुकड़े":[', '"टुकड़े":[\n') + "\n", encoding="utf-8"); md(O); print(f"✓ {len(G)} स्कैन, {len(GT)} गीत, {sum(g['मूल_पन्ने'] for g in G.values())} पन्ने मूल पाठ के"); return O
 def lo_(): return json.loads(F.read_text(encoding="utf-8"))
 
@@ -259,8 +272,10 @@ def excel(f):
     SA = lambda x: "साइट पर है" if any(a.startswith("sangrah") for a in x.get("साइट", {})) else "ज्ञान-कोश के लेख में" if x.get("साइट") else "नया"
     S = [("ग्रंथ", ["ग्रंथ", "कवि", "मूल के पन्ने", "संपादक, प्रकाशक, साल", "ख़ास बात"], [38, 28, 12, 60, 70], [(g["ग्रंथ"], g["कवि"], g["मूल_पन्ने"], g["छापा"], D.get(s, {}).get("बात", "")) for _, _, s, g, _ in kram_()]),
          ("ग्रंथ का नक्शा", ["id", "ग्रंथ", "हिस्सा", "किस्म", "चित्र से", "चित्र तक", "छपा से", "छपा तक", "पहली पंक्ति", "नोट", "लिंक"], [8, 30, 42, 11, 9, 9, 9, 9, 40, 60, 50], [(x["id"], g["ग्रंथ"], x["नाम"], x["किस्म"], *(x.get("n") or ("", "")), *(y if y is not None else "" for y in x.get("छपा", ("", ""))), x.get("पंक्ति", ""), x.get("नोट", ""), u(s, x["n"][0]) if x.get("n") else "") for s, g in O["ग्रंथ"].items() for x in g["टुकड़े"] if isinstance(x, dict)]),
-         ("गीत", ["id", "कवि", "गीत", "संग्रह", "छपा पन्ना", "पहली पंक्ति", "साइट पर?", "दूसरी किताब में भी", "कवि चारण?", "लिंक"], [8, 28, 55, 32, 11, 45, 20, 18, 12, 50], [(x["id"], x["कवि"], x["नाम"], O["ग्रंथ"][x["स्कैन"]]["ग्रंथ"], "-".join(str(y) for y in dict.fromkeys(z for z in x.get("छपा", ()) if z is not None)), x.get("पंक्ति", ""), SA(x), ", ".join(x.get("जोड़ीदार", [])), "शायद" if x.get("शायद") else "हाँ", u(x["स्कैन"], x["n"][0]) if x.get("n") else "") for x in sorted(O["गीत"], key=lambda x: x["कवि"])]),
-         ("नहीं मिले", ["ग्रंथ", "कवि", "कहाँ देखा", "नोट"], [50, 28, 70, 70], [(x["नाम"], x["कवि"], x["देखा"], x["नोट"]) for x in O["नहीं_मिले"]])]
+         ("गीत", ["id", "कवि", "गीत", "संग्रह", "छपा पन्ना", "पहली पंक्ति", "साइट पर?", "दूसरी किताब में भी", "कवि चारण?", "लिंक"], [8, 28, 55, 32, 11, 45, 20, 18, 12, 50], [(x["id"], x["कवि"], x["नाम"], O["ग्रंथ"][x["स्कैन"]]["ग्रंथ"], "-".join(str(y) for y in dict.fromkeys(z for z in x.get("छपा", ()) if z is not None)), x.get("पंक्ति", ""), SA(x), ", ".join(x.get("जोड़ीदार", [])), x.get("चारण", "शायद" if x.get("शायद") else "हाँ"), u(x["स्कैन"], x["n"][0]) if x.get("n") else "") for x in sorted(O["गीत"], key=lambda x: x["कवि"])]),
+         ("नहीं मिले", ["ग्रंथ", "कवि", "कहाँ देखा", "नोट"], [50, 28, 70, 70], [(x["नाम"], x["कवि"], x["देखा"], x["नोट"]) for x in O["नहीं_मिले"]]),
+         ("कवि की पहचान बाकी", ["id", "कवि", "गीत", "कहाँ देखा जा चुका"], [8, 28, 60, 90], [(x["id"], x["कवि"], x["गीत"], x["देखा"]) for x in O["पहचान_बाकी"]]),
+         ("संपादक", ["नाम", "जीवन-काल", "कितना पक्का", "कहाँ से", "नोट"], [26, 50, 18, 50, 70], [(x["नाम"], x["काल"], x["पक्का"], x["कहाँ"], x["नोट"]) for x in O["संपादक"]])]
     for nm, h, W, V in S:
         ws = wb.create_sheet(nm); ws.append(h); [ws.append(list(v)) for v in V]; ws.freeze_panes = "A2"; ws.auto_filter.ref = ws.dimensions
         for c, w in zip(ws[1], W): c.font = Font(name="Arial", bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor="7A1420"); ws.column_dimensions[c.column_letter].width = w

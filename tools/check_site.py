@@ -202,6 +202,9 @@ for x in ("pack", "karni-chirja.pdf"):
 if re.search(r"data-pack|kc-pack", (OUT / "app.js").read_text(encoding="utf-8") + (OUT / "sw.js").read_text(encoding="utf-8")): bad.append("पुराना 'पूरी साइट फ़ोन में' कोड बचा है")
 _mb, _mn, _mg, _ma = _mo.milao()
 if _mb: bad.append(f"मूल पाठ बदल गया (सोचकर किया हो तो tools/mohar.py badla): {_mb[:8]}")
+import contextlib as _khcl, io as _khio, pari as _khp  # v216: Perplexity के नतीजे जैसे आए वैसे ही रहें
+with _khcl.redirect_stdout(_khio.StringIO()): _khm = _khp.muhar()
+if _khm: bad.append(f"ख़ज़ाना (tools/pari.py muhar): {_khm[:8]}")
 if _mn: bad.append(f"नई रचना पर मुहर नहीं (tools/mohar.py naya): {_mn[:8]}")
 if _mg: bad.append(f"मुहर वाली रचना ग़ायब: {_mg[:8]}")
 _pb, _pn, _pg, _ = _pj.jaanch(); bad += _pb[:20]
