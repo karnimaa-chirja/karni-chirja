@@ -128,7 +128,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 | आवाज़ के साथ पाठ | `docs/audio-milan.md`, `tools/saath-samay/README.md`, `webm_suchi.py` |
 | तस्वीर | `add_img.py`; पुरखों की `tools/sangrah-nikalo/tasveer.py` |
 | charans.org से मिलान | `samagam_jaanch.py` (Action, `samagam` branch) |
-| गूगल ड्राइव का पोथीघर | `pothighar.py`, सूची `docs/pothighar.md` |
+| गूगल ड्राइव का पोथीघर | बनी-बनाई ZIP रखनी हो: **`pothi_rakho.py`** (`jaanch` → Drive connector → `darj`); पूरा भंडार बाँधना हो: `pothighar.py`; सूची `docs/pothighar.md`, बही `data/pothighar-bahi.json` |
 | Google की पहुँच | `khojnam.py`, `sitemap.py`, `suchna.py`; एक नज़र में `tools/purane/shirsh.py` |
 | Firebase की जगह | `firebase_jagah.py` |
 
@@ -236,6 +236,7 @@ cloud browser में सीधे `https://archive.org/download/<ग्रं
 - `tools/photo_khoj_api.py`: photo_khoj.py / photo_lao.py के साझा औज़ार
 - `tools/photo_lao.py`: CSV (Perplexity) की दर्जा A वाली Wikimedia फ़ोटो: लाइसेंस Commons API से खुद लेकर मिलाना, फिर डाउनलोड → photo-lao/<n>.jpg, list.json
 - `tools/poster.py`: Temple QR poster (A4 PDF). Usage: python3 tools/poster.py [SITE_URL]
+- `tools/pothi_rakho.py`: पोथी रखो (v218): विक्रम जी की दी हुई कोई ZIP उनके Drive पोथीघर में रखने का पूरा क्रम. चढ़ाता Claude का Drive connector है; यह औज़ार पहले और बाद की जाँच और बही करता है.
 - `tools/pothighar.py`: पोथीघर (v106): सारी सामग्री को ZIP में बाँधना, ताकि विक्रम जी के गूगल ड्राइव में रहे.
 - `tools/pplx_bade.py`: सवाल 36: "बड़े ग्रंथों का घेराव" (विक्रम जी, 01-01-2027, 07:59: "बड़ी बड़ी रचनाएं ऐड कर दो, भावार्थ वाला मामला बाद में"). bada-kaam (सवाल 35) की अगली कड़ी, उसी ढंग से: एक Excel, एक संदेश, पारी-पारी.
 - `tools/pplx_excel.py`: Perplexity का "विश्व घेराव" (सवाल 35): 50 काम, 5 Excel फ़ाइलें, हर एक में 10 काम. वह ZIP नहीं लेता और 50 काम साथ दो तो ऊपर-ऊपर करता है, इसलिए एक बार में एक फ़ाइल.
